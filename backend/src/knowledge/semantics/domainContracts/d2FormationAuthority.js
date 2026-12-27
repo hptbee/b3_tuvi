@@ -175,6 +175,45 @@ export const SCOPE006_DEFINITION_PROFILES = deepFreeze({
     'FD-V38B': scope006Profile('FD-V38B', 'combo_38', '531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a', SCOPE006_CATEGORY_C, ['S6-D2P3-EXT', 'S6-D2P7-PREFACE', 'S6-D2P8-OPS', 'S6-SP01-KONG'], ['OD-S6-MULTI-SCHOOL-CONTESTED-01']),
 });
 
+/**
+ * Scope-007 additive formation profiles (separate from SCOPE006_DEFINITION_PROFILES which stays frozen at 29 entries with
+ * historical W3-DISP-22-DINGGUI_08 allowlisted: false).
+ */
+export const SCOPE007_REQUIRED_AUTHORITY_KEYS = Object.freeze([
+    DK.D2_STRUCT,
+    DK.D2_DIGEST,
+    DK.D2_UNIT,
+    'MDC-SCOPE006-FORM/2#S6-D2P3-EXT',
+    'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+    'MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET',
+    DK.S7_DINGGUI08_CW62,
+]);
+
+export const SCOPE007_DEFINITION_PROFILES = deepFreeze({
+    'W3-DISP-22-DINGGUI_08_V2': {
+        definitionId: 'W3-DISP-22-DINGGUI_08_V2',
+        formationId: 'dinggui-08',
+        definitionDigestV1: '45192723512a6604dd2379675f52b2f93aa998543423058de4ec6bf3dba3a0a6',
+        requiredAuthorityKeys: [...SCOPE007_REQUIRED_AUTHORITY_KEYS],
+    },
+});
+
+/**
+ * Authorization check for additive Scope-007 formations (e.g. W3-DISP-22-DINGGUI_08_V2).
+ * Requires ALL of MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT), MDC-SCOPE006-FORM/2 (S6-D2P3-EXT, S6-D2P8-OPS, S6-EXT07-OFFSET),
+ * and MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62 active in AUTHORITY_V2, exact canonicalDefDigest match, and source_bound usage.
+ */
+export function isScope007FormationAuthorized(definition, authority = null) {
+    const defDigest = canonicalDefDigest(definition);
+    if (!defDigest || !isStr(definition?.definitionId) || definition.usage !== 'source_bound') return false;
+    const profile = Object.hasOwn(SCOPE007_DEFINITION_PROFILES, definition.definitionId)
+        ? SCOPE007_DEFINITION_PROFILES[definition.definitionId]
+        : null;
+    if (!profile || defDigest !== profile.definitionDigestV1) return false;
+    const activeKeys = v2ActiveStagedKeys(authority);
+    return profile.requiredAuthorityKeys.every((k) => activeKeys.has(k));
+}
+
 function buildScope006DelegatedAllowlists(contractVersion) {
     const out = {};
     for (const suffix of SCOPE006_KEY_SUFFIXES) {

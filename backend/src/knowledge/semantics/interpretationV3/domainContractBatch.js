@@ -145,6 +145,17 @@ export function domainContractChartGuards(trees, facts, l10) {
     return out;
 }
 
+function hasExactMvPairLeaf(tree, { excludeThaiDuongPalaces = null } = {}) {
+    if (!tree || typeof tree !== 'object') return false;
+    if (tree.op === 'brightness'
+        && Array.isArray(tree.grades) && tree.grades.length === 2 && tree.grades[0] === 'M' && tree.grades[1] === 'V'
+        && !(excludeThaiDuongPalaces && tree.star === 'thai_duong' && excludeThaiDuongPalaces.includes(tree.target))) {
+        return true;
+    }
+    return (Array.isArray(tree.items) && tree.items.some((n) => hasExactMvPairLeaf(n, { excludeThaiDuongPalaces })))
+        || hasExactMvPairLeaf(tree.item, { excludeThaiDuongPalaces });
+}
+
 function m3Intrinsic(handle, view, info, ctx) {
     const { chartHandle, capability, active } = ctx;
     const unit = info.unit;
@@ -179,6 +190,7 @@ function m3Intrinsic(handle, view, info, ctx) {
     const used = new Set(); // decisions that shaped this unit's evaluation
     if (d1) used.add(DK.D1);
     if (d1 && view.starId === 'thai_duong' && active.has(DK.DN_COMBINED) && view.locatorSource === 'J2') used.add(DK.DN_COMBINED);
+    if (d1 && active.has(DK.BR_MV_PAIR) && active.has(DK.DN_COMBINED) && view.locatorSource === 'J2' && (hasExactMvPairLeaf(unit.condition) || hasExactMvPairLeaf(unit.exclusion))) used.add(DK.BR_MV_PAIR);
     let hoaGuards = null;
     let base = run0, merge = null, cores = [run0], hookList = [null];
     const natalLayer = unit.calculationLayer === 'NATAL' && (view.timing === null || view.timing === 'NATAL');
@@ -779,10 +791,14 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         if (t.item) collect(t.item);
     };
     collect(unit.condition); collect(unit.exclusion);
-    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN), ct13Dn = pending.includes(DK.OD_CT13_01), supBr = pending.includes(DK.SUP_BR);
+    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN), ct13Dn = pending.includes(DK.OD_CT13_01), supBr = pending.includes(DK.SUP_BR), brMvPair = pending.includes(DK.BR_MV_PAIR);
+    const excludeTd = [...(brDn ? P2BR_DN_PALACES : []), ...(ct13Dn ? CT13_DN_PALACES : [])];
     if (br && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR}`);
     if (brDn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && P2BR_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR_DN}`);
     if (ct13Dn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && CT13_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.OD_CT13_01}`);
+    if (brMvPair && (!br || !(hasExactMvPairLeaf(unit.condition, { excludeThaiDuongPalaces: excludeTd }) || hasExactMvPairLeaf(unit.exclusion, { excludeThaiDuongPalaces: excludeTd })))) {
+        failures.push(`P2_DECISION_NOT_USED:${DK.BR_MV_PAIR}`);
+    }
     if (supBr && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.SUP_BR}`);
     if (br && supBr) failures.push(`P2_DECISION_CONFLICT:${DK.P2_BR}+${DK.SUP_BR}`);
     const supSetLeafKeys = [...new Set(supSetLeaves.map((l) => SUPSET_LEAF_TO_KEY[l.op]))];
@@ -793,7 +809,7 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const missingSupCtxListed = supCtxRequiredKeys.filter((k) => !pending.includes(k));
     for (const k of missingSupCtxListed) failures.push(`P2_DECISION_NOT_LISTED:${k}`);
     const d1 = br && brLeaves.length && !supBr
-        ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn, ct13Dn } }) : createProfileNotBoundHook())
+        ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn, ct13Dn }, mvPair: brMvPair && active.has(DK.BR_MV_PAIR) }) : createProfileNotBoundHook())
         : null;
     const supBrHook = supBr && brLeaves.length && !br
         ? createSupBrHook({ unit, active, profile: ctx.extras?.supBrProfile ?? null })
@@ -891,7 +907,7 @@ function evaluateUnderCapability(handles, chartHandle, capability, options) {
         chartHandle, capability, active, m3, extras, mode: authorityMode(capability), chart: chartInfo.chart, chartRef: chartInfo.chartRef, natalStem: chartInfo.natal.canIndex, canDedupeD3: true,
         hourBranch: chartInfo.chartRef?.hourBranch ?? null, inputMissing: chartInfo.requiredInputMissing === true,
         menhBranch: chartInfo.chart?.palaces?.find((p) => p.functionId === 'menh')?.branchId ?? null,
-        d1Hook: active.has(DK.D1) ? createD1Hook({ profiles: extras?.d1Profiles ?? null, dnCombined: active.has(DK.DN_COMBINED) }) : null,
+        d1Hook: active.has(DK.D1) ? createD1Hook({ profiles: extras?.d1Profiles ?? null, dnCombined: active.has(DK.DN_COMBINED), mvPair: active.has(DK.BR_MV_PAIR) }) : null,
         calendarCertainty: options !== null && typeof options === 'object' && typeof options.calendarCertainty === 'string' ? options.calendarCertainty : null,
         inventory: mainStarInventory(chartInfo.chart),
         castingProblem: (() => { let memo; return () => (memo === undefined ? (memo = runtimeCastingProblem(chartInfo.natal)) : memo); })(),

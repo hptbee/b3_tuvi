@@ -33,6 +33,7 @@ const EXT3_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json';
 const EXT4_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json';
 const EXT5_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json';
 const EXT6_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json';
+const EXT7_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json';
 const extension = (patch = {}) => JSON.stringify({ schema: V2_SCOPE_EXTENSION_SCHEMA, lane: 'AUTHORITY_V2', purpose: 'SYNTHETIC test extension only',
     extendsGenesisSha256: V2_GENESIS_SHA256,
     ownerInstruction: { decisionId: 'SYNTHETIC-OD', url: 'https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-1', verbatim: 'SYNTHETIC', recordedBy: 'synthetic fixture' },
@@ -47,6 +48,7 @@ test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPC
         { path: EXT4_PATH, sha256: 'ab644e26b2bba0fdaea088432b09e0a0327f9b30b68f5e573dd015acb9d514d5' },
         { path: EXT5_PATH, sha256: '7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577' },
         { path: EXT6_PATH, sha256: 'a5f8362242c57d8e37bb97bda5eb5990d3111736db4565c5d0bcada427009bf9' },
+        { path: EXT7_PATH, sha256: '453d81bcdaadcefd46782526f622a330464bb790ca52c8555401905b8878b50d' },
     ]);
     assert.deepEqual(V3_V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })));
     const text = readFileSync(join(root, EXT_PATH), 'utf8');
@@ -143,6 +145,25 @@ test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPC
         assert.equal(r.report.contracts[cid].adopted, false, cid);
     }
     assert.equal(r.report.scopeExtensions[5].active, false);
+    const text7 = readFileSync(join(root, EXT7_PATH), 'utf8');
+    assert.equal(hash(text7), V2_SCOPE_EXTENSIONS[6].sha256);
+    const ext7 = parseV2ScopeExtension(text7, hash(text7), [
+        ...PRIOR, 'MDC-P2BR/1', 'MDC-SUPCTX/1', 'MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1',
+        'MDC-P2-HAO/1', 'MDC-COSTAR/1', 'MDC-SUPBR-EXT/1', 'MDC-SPEC-AUX-VAR/1', 'MDC-D2/1', 'MDC-D4/1', 'MDC-D7/1', 'MDC-LEVELC/1',
+        'MDC-D2P3/1', 'MDC-D5/1', 'MDC-SUPCTX-S4/1', 'MDC-CT13/1', 'MDC-LEVELC-MAJOR/1', 'MDC-D4-ENTAIL/1', 'MDC-D3-TUHOA/1', 'MDC-TINHHE-DERIVED/1',
+        'MDC-LEVELC/2', 'MDC-SCOPE006-FORM/2', 'MDC-D4-SUMMARY/1', 'MDC-D5-MENH-STRUCT/1', 'MDC-D7-ASSESS/1',
+    ]);
+    assert.ok(ext7);
+    assert.equal(ext7.ownerInstruction.decisionId, 'OD-DOM-W11-SCOPE007-01');
+    assert.equal(ext7.ownerInstruction.url, 'https://github.com/hptbee/b3_tuvi/issues/1149#issuecomment-8116541614');
+    assert.deepEqual(ext7.contracts, [
+        { contractId: 'MDC-BR-COMPLETE/1', decisions: ['BR-MV-PAIR'] },
+        { contractId: 'MDC-SCOPE007-FORM/1', decisions: ['S7-DINGGUI08-CW62'] },
+    ]);
+    for (const cid of ['MDC-BR-COMPLETE/1', 'MDC-SCOPE007-FORM/1']) {
+        assert.equal(r.report.contracts[cid].adopted, false, cid);
+    }
+    assert.equal(r.report.scopeExtensions[6].active, false);
 });
 
 test('parseV2ScopeExtension: exact pinned bytes, genesis link, owner-instruction URL and add-only contracts', () => {

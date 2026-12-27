@@ -1,0 +1,26 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "One-off AUTHORITY_V2 scope extension scope-007 adding MDC-BR-COMPLETE/1 (BR-MV-PAIR) and separate-prefix MDC-SCOPE007-FORM/1 (S7-DINGGUI08-CW62) atop scope-006, authorized under the Owner 2026-12-27 written delegation (OWNER-DELEGATION-2026-12-27 / Issue #1149 comment 8116541614). The generic reusable scope-extension mechanism stays PROPOSED.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-DOM-W11-SCOPE007-01",
+    "url": "https://github.com/hptbee/b3_tuvi/issues/1149#issuecomment-8116541614",
+    "verbatim": "Owner Campaign Delegation Audit-Trail Record: `AUTHORITY_V2` Scope-007 Authorization (`MDC-BR-COMPLETE/1#BR-MV-PAIR` & `MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62`)\n\nRelay and authorship disclosure (`AGENTS.md`): Posted by Antigravity Single Main Orchestrator (Anti1) as an audit-trail record of the Owner's (`hptbee`) written Antigravity chat instructions (`OWNER-DELEGATION-2026-12-27`). The Owner delegated eligible technical, semantic, interpretive, editorial, and domain-contract decisions in writing and did NOT personally author individual option selections on GitHub. All specific option dispositions summarized below are AI choices made by Carbon High (`gemini-4-carbon-high`) via paired independent `PRIMARY_ANALYSIS` and `INDEPENDENT_ADVERSARIAL_REVIEW` under `AI_DELEGATED_DOMAIN_DECISION`, NOT Owner-authored option statements. A GitHub comment or merge under shared credentials is an audit trail, not cryptographic proof of human identity.\n\nReviewed pre-adoption baseline commit on `origin/main`:\n- Commit: `70a5c9cbc46cc7e4d41ed198358dee9836a13d32` (post Wave-11 PRs `#1154`, `#1155`, `#1156`)\n- Delegation record: `docs/planning/adoption/OD-DEL-CARBON-PHASE6C-7B-01.decision.md` (`instructionId: \"OWNER-DELEGATION-2026-12-27\"`)\n- Paired primary analysis: `docs/planning/adoption/records-2026-12-27/WAVE11-SCOPE007-BRMV-DG08.primary-analysis.md` (`conversation://ab4e227b-b3e1-4237-baa7-7714face604e`, `ADOPT_WITH_CONSTRAINTS`)\n- Paired adversarial review: `docs/planning/adoption/records-2026-12-27/WAVE11-SCOPE007-BRMV-DG08.adversarial-review.md` (`conversation://21b273e5-b8d5-40ee-860f-43926c01bd24`, `agentId: \"ac9f0508cb00716e8\"`, `F-01`..`F-11`)\n\nOne-off `AUTHORITY_V2` scope-007 extension authorization (`docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json`):\nAuthorizes one-off `AUTHORITY_V2` scope extension `scope-007` atop `scope-006`, adding:\n1. **`MDC-BR-COMPLETE/1#BR-MV-PAIR`** (`adoptionName: \"BR-COMPLETE\"`): strictly gated on exact 2-element ordered `['M','V']` (rejecting `['V','M']`, `['B','H']`, `['M','M']`); wired at both `d1Brightness.js:166` and `d1Brightness.js:201` (preserving `detailBase.contract` as `D1_CONTRACT`/`P2BR_CONTRACT`; recording `DK.BR_MV_PAIR` in `meta.decisions` only on non-P2-DN `['M','V']` leaves; `0` diff across all `1,246` live released units). `DEAD_MAJOR_UNIT_ALLOWLIST` remains size `2`.\n2. **`MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62`** (`adoptionName: \"SCOPE007-FORM\"`): separate contract prefix/adoptionName (never re-declaring `MDC-SCOPE006-FORM/2`). Authorizes additive `W3-DISP-22-DINGGUI_08_V2` (`[thien_ma, thien_tuong]@menh AND loc_ton@(menh+1)`, `PHASE5B_MING_W1`, `quantifier: 'all'`, `offset: 1`, `starIds: ['loc_ton']`), indexed in `DEF_BY_KEY` by `definitionId` only, leaving `candidates/loc-ma-boi-an/*` byte-identical.\n\nNon-delegable external holds preserved unchanged: `GATE-PLATE-NAJ-03` (`expertVerified: false`), `OD-RIGHTS-WIKISOURCE-02` (`rights: \"UNRESOLVED\"`), `GATE-HIST-AUTH-04` (`sourceAuthentication: \"UNRESOLVED\"`), `OD-SRC-TB-01`, `M0/M1 DEFERRED`, `Docker DEFERRED`.\n\nTwo-PR authority boundary:\nAdoption PR A (`W11-4A`, 2-commit `--no-ff` merge) records `AUTHORITY_V2.scope-007.json`, the 2 `AI_DELEGATED_DOMAIN_DECISION` V2 records, contracts, and pins without advancing `V3_DOMAIN_AUTHORITY_V2_BASE`. Runtime activation happens strictly in separate post-merge base-move PR B (`W11-4B`).\n",
+    "recordedBy": "Antigravity orchestrator audit-trail relay of the Owner 2026-12-27 written delegation and Carbon High AI_DELEGATED_DOMAIN_DECISION selections; the GitHub comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-BR-COMPLETE/1",
+      "decisions": [
+        "BR-MV-PAIR"
+      ]
+    },
+    {
+      "contractId": "MDC-SCOPE007-FORM/1",
+      "decisions": [
+        "S7-DINGGUI08-CW62"
+      ]
+    }
+  ]
+}

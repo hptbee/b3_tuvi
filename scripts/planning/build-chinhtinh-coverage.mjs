@@ -500,6 +500,10 @@ const LEFT_RULES = {
   'combo_25 remains CONTESTED/UNRESOLVED keeping ceiling at most 38 formations': { kind: 'NOT_CLAUSE', why: 'P3 formation combo_25 remains CONTESTED/UNRESOLVED; binds no P2 star-palace clause' },
   '39 overlapping :1 cards require concise clean-room re-authoring and fresh b3-release-policy/3 reviews in P6C-T007B': { kind: 'NOT_CLAUSE', why: 'Level-C supporting-star complement re-authoring and review gate in P6C-T007B; binds no P2 Chính Tinh clause' },
   '9 consumers including ChartPrintSummary.jsx, ChartReadings.jsx, and supportingExp4Prepared.js must update atomically in P6C-T007B': { kind: 'NOT_CLAUSE', why: 'Level-C consumer migration gate in P6C-T007B; binds no P2 Chính Tinh clause' },
+  // ---- Scope-007 AUTHORITY_V2 records (W11-4A) ----
+  'DEAD_MAJOR_UNIT_ALLOWLIST stays size 2 because M3:menh:that_sat:02 remains CONTESTED under Rule E against M3:menh:that_sat:03a': { kind: 'NOT_CLAUSE', why: 'Mệnh Rule-E contest boundary note; binds no P2 star-palace clause' },
+  'BR-CONTEST 8 cells, OVERLAY_PENDING_QBR01A 15 seats, 10 open Q3 hours, and LI_LIYI 13 cells remain fail-closed': { kind: 'NOT_CLAUSE', why: 'brightness open-boundary summary note; existing D-1/P2-BR rules handle cells fail-closed' },
+  'Historical W3-DISP-22-DINGGUI_08 and candidates/loc-ma-boi-an/* remain byte-identical; any future V2 candidate requires fresh b3-release-policy/3 editorial review': { kind: 'NOT_CLAUSE', why: 'P3 formation immutability and editorial review gate; binds no P2 Chính Tinh clause' },
 };
 const LEFT_UNMAPPED = AUTH_RECORDS.filter((r) => r.on).flatMap((r) => r.leftUnresolved.filter((x) => !LEFT_RULES[x]).map((x) => `${r.path}: ${x}`));
 // Lexical operand scan of one verbatim (J2 text) -> decision keys / open items it needs. Compounds are matched first and removed,

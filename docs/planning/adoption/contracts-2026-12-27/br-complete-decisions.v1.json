@@ -1,0 +1,67 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "BR-COMPLETE-DFR/1",
+  "contract": "MDC-BR-COMPLETE/1",
+  "adoptionName": "BR-COMPLETE",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "about": "Additive capability-gated domain decision enabling exact 2-element ordered [\"M\",\"V\"] (廟旺) decoding under w2-iztro-juan2 (J2) without mutating bare decodeWave1Letters, BR-CONTEST/1, OVERLAY_PENDING_QBR01A, DN-AGREE/1, Q3 open hours, LI_LIYI, DEAD_MAJOR_UNIT_ALLOWLIST (remains size 2), or live released P2 thai_duong DN units.",
+  "decisions": [
+    {
+      "id": "BR-MV-PAIR",
+      "statement": "S1",
+      "decisionKey": "MDC-BR-COMPLETE/1#BR-MV-PAIR",
+      "requires": [
+        "D1"
+      ],
+      "title": "Capability-gated exact 2-element ordered [\"M\",\"V\"] -> { form: \"WORDS\", words: [\"廟\", \"旺\"], negated: false } decoding wired at both d1Brightness.js call sites (lines 166 and 201), rejecting [\"V\",\"M\"], [\"M\",\"M\"], [\"B\",\"H\"], [\"M\",\"V\",\"Đ\"], and empty arrays. Preserves detailBase.contract as D1_CONTRACT / P2BR_CONTRACT and records MDC-BR-COMPLETE/1#BR-MV-PAIR in meta.decisions strictly on non-P2-DN [\"M\",\"V\"] leaves (0 diff across all 1,246 live released units).",
+      "strictEncodingRule": {
+        "acceptedLetters": [
+          "M",
+          "V"
+        ],
+        "orderedExactMatchRequired": true,
+        "decodedWords": [
+          "廟",
+          "旺"
+        ],
+        "negated": false,
+        "rejectedExamples": [
+          [
+            "V",
+            "M"
+          ],
+          [
+            "M",
+            "M"
+          ],
+          [
+            "B",
+            "H"
+          ],
+          [
+            "M",
+            "V",
+            "Đ"
+          ],
+          []
+        ]
+      },
+      "preservedBoundaries": {
+        "brContestCells": 8,
+        "overlayPendingQbr01aSeats": 15,
+        "openQ3Hours": 10,
+        "liLiyiPendingCells": 13,
+        "deadMajorUnitAllowlistSize": 2,
+        "liveReleasedP2ThaiDuongDnUnchanged": [
+          "P2:thai_duong:no_boc:1",
+          "P2:thai_duong:huynh_de:1"
+        ],
+        "thatSat02RuleEContestPreserved": true
+      }
+    }
+  ]
+}

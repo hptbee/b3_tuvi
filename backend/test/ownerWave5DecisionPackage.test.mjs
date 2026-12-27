@@ -310,14 +310,15 @@ test('Wave 5 decision keys reflect Scope-005 live authority while legacy MDC-SUP
       'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json',
       'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json',
       'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json',
+      'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json',
     ],
-    'only scope-001 (MDC-P2BR/1), scope-002 (MDC-SUPCTX/1), scope-003 (OD-SUP-TIER1-01), scope-004 (OD-DOM-CLUSTERS-94-01), scope-005 (OD-DOM-PHASE3-SCOPE005-01), and scope-006 (OD-DOM-PHASE6C-7B-SCOPE006-01) may be pinned'
+    'only scope-001 (MDC-P2BR/1), scope-002 (MDC-SUPCTX/1), scope-003 (OD-SUP-TIER1-01), scope-004 (OD-DOM-CLUSTERS-94-01), scope-005 (OD-DOM-PHASE3-SCOPE005-01), scope-006 (OD-DOM-PHASE6C-7B-SCOPE006-01), and scope-007 (OD-DOM-W11-SCOPE007-01) may be pinned'
   );
   const scope003 = JSON.parse(read('docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json'));
   const adoptedTier1AndSupctx = new Set(['MDC-SUPCTX/1', 'MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1']);
   assert.equal(scope003.contracts.some((c) => WAVE5_PACKAGES.some((pkg) => !adoptedTier1AndSupctx.has(pkg.contractId) && pkg.contractId === c.contractId)), false);
   for (const unpinnedScope of [
-    'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json',
+    'docs/planning/adoption/v2/AUTHORITY_V2.scope-008.json',
   ]) {
     assert.equal(existsSync(path.join(root, unpinnedScope)), false, `${unpinnedScope} must not exist before Owner approval`);
   }

@@ -289,13 +289,16 @@ function normaliseWord(profile, w) {
 // ---------------------------------------------------------------------------------------------------------------------
 // 6.3 Wave 1 letters
 
-export function decodeWave1Letters(letters) {
+export function decodeWave1Letters(letters, { allowMvPair = false } = {}) {
     const bad = { ok: false, reason: 'UNSUPPORTED_LEAF_ENCODING' };
     if (!Array.isArray(letters)) return bad;
     if (letters.length === 1) {
         const l = letters[0];
         if (typeof l === 'string' && Object.hasOwn(WAVE1_LETTER_WORDS, l)) return { ok: true, condition: { form: 'WORDS', words: [WAVE1_LETTER_WORDS[l]], negated: false } };
         return bad;
+    }
+    if (allowMvPair === true && letters.length === 2 && letters[0] === 'M' && letters[1] === 'V') {
+        return { ok: true, condition: { form: 'WORDS', words: ['廟', '旺'], negated: false } };
     }
     if (letters.length === 4 && letters.every((l) => typeof l === 'string')) {
         const set = new Set(letters);

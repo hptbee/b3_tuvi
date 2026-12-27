@@ -1,0 +1,58 @@
+{
+  "id": "BR-COMPLETE.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-27/br-complete-decisions.v1.json",
+    "specSha256": "b1ea77b89ade7f1e130152ba8e058b6a57ada2ad47b85ca68b6232d5e85a8278",
+    "decisionId": "BR-COMPLETE-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-27/DECISION_CONTRACT_BR_COMPLETE_V1.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-BR-COMPLETE/1#BR-MV-PAIR"
+    ],
+    "leftUnresolved": [
+      "sourceAuthentication and rights stay UNRESOLVED; expertVerified stays false",
+      "DEAD_MAJOR_UNIT_ALLOWLIST stays size 2 because M3:menh:that_sat:02 remains CONTESTED under Rule E against M3:menh:that_sat:03a",
+      "BR-CONTEST 8 cells, OVERLAY_PENDING_QBR01A 15 seats, 10 open Q3 hours, and LI_LIYI 13 cells remain fail-closed"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-27",
+    "date": "2026-12-27",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "dùng Carbon high để quyết định thay owner nha",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "afd0c3f94bc217f30",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-27/WAVE11-SCOPE007-BRMV-DG08.primary-analysis.md",
+      "sha256": "7a6257602908b298aff01cfcd57b4f4a6f433f038363cf534ddf8eeeb075ad92"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "ac9f0508cb00716e8",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-27/WAVE11-SCOPE007-BRMV-DG08.adversarial-review.md",
+      "sha256": "a651ee6ff793ff4042225e8607e2fc606cf0902de2db7c1630671e40834d2571"
+    }
+  },
+  "leadSelection": {
+    "by": "Anti1 Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OWNER-DELEGATION-2026-12-27 on 2026-12-27",
+    "option": "Adopt MDC-BR-COMPLETE/1#BR-MV-PAIR capability-gated exact ordered [\"M\",\"V\"] decoding across both d1Brightness.js call sites with zero diff across all 1,246 live released units.",
+    "rationale": "Primary analysis afd0c3f94bc217f30 and independent adversarial review ac9f0508cb00716e8 verified exact ordered [\"M\",\"V\"] decoding, split-brain closure across d1Brightness.js lines 166 and 201, BR-ATTRIBUTION/1 preservation, and DEAD_MAJOR_UNIT_ALLOWLIST remaining size 2. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "09a5a810e500bbad4e4314e33146c1c23aac6e91",
+  "recordedAt": "2026-12-27T09:10:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}
