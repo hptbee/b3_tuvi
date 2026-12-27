@@ -253,12 +253,13 @@ try {
         const POLICY_IMPORTERS = ['knowledge/stars/aiReleasePolicy.js', 'knowledge/contextualRelease/contextualReleasePolicy.js'];
         const PRIVATE_SYNTHESIS_IMPORTERS = ['interpretation/releasedSynthesis.js', 'interpretation/releasedSynthesisSections.js'];
         const SHARED_TEMPORAL_DISPLAY = 'time/sharedTemporalDisplay.js';
-        const reachableFrom = entry => {
+        const STRUCTURAL_SYNTHESIS_ROUTE = 'routes/structuralSynthesisRoutes.js';
+        const reachableFrom = (entry, blocked = new Set()) => {
             const seen = new Set(), stack = [entry];
             const spec = /(?:\bimport|\bexport)\b[^'";]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;
             while (stack.length) {
                 const file = stack.pop();
-                if (seen.has(file)) continue;
+                if (seen.has(file) || blocked.has(file)) continue;
                 seen.add(file);
                 if (!/\.m?js$/.test(file)) continue;
                 for (const m of readFileSync(file, 'utf8').matchAll(spec)) {
@@ -271,12 +272,13 @@ try {
             }
             return seen;
         };
-        const serverReach = reachableFrom(path.join(srcRoot, '../server.js'));
-        const appReach = reachableFrom(path.join(srcRoot, 'app.js'));
+        const routeBarrier = new Set([path.join(srcRoot, STRUCTURAL_SYNTHESIS_ROUTE)]);
+        const serverReach = reachableFrom(path.join(srcRoot, '../server.js'), routeBarrier);
+        const appReach = reachableFrom(path.join(srcRoot, 'app.js'), routeBarrier);
         for (const rel of [...PRIVATE_SYNTHESIS_IMPORTERS, SHARED_TEMPORAL_DISPLAY]) {
             const abs = path.join(srcRoot, rel);
-            assert.equal(serverReach.has(abs), false, `${rel} must never be reachable from server.js`);
-            assert.equal(appReach.has(abs), false, `${rel} must never be reachable from src/app.js`);
+            assert.equal(serverReach.has(abs), false, `${rel} must only be reachable via ${STRUCTURAL_SYNTHESIS_ROUTE} from server.js`);
+            assert.equal(appReach.has(abs), false, `${rel} must only be reachable via ${STRUCTURAL_SYNTHESIS_ROUTE} from src/app.js`);
         }
         const SERVED_CONTEXTUAL = 'knowledge/contextualRelease/contextualReleaseRuntime.js';
         const semanticsLines = (rel) => (readFileSync(path.join(srcRoot, rel), 'utf8').replace(/\r\n/g, '\n').match(/^[^\n]*\bsemantics\/[^\n]*$/gm) ?? [])
@@ -347,7 +349,11 @@ try {
             "import { DK } from '../knowledge/semantics/domainContracts/contracts.js';",
             "import { D7_DAU_QUAN_BOUNDARY_LOCK, D7_WAVE2_BOUNDARY_LOCKS, d7ConventionAdoption } from '../knowledge/semantics/domainContracts/d7Temporal.js';"
         ], 'sharedTemporalDisplay.js imports only read-only domain-contract inspectors, constants, D-7 locks and plainSnapshot');
-        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && !PRIVATE_SYNTHESIS_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3 && f !== V3_INPUTS && f !== V3_RUNTIME && f !== SHARED_TEMPORAL_DISPLAY), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
+        assert.deepEqual(semanticsLines(STRUCTURAL_SYNTHESIS_ROUTE), [
+            "import { evaluateD5MenhStructuralGeometry } from '../knowledge/semantics/domainContracts/d5VoChinhDieu.js';",
+            "import { getCachedPublishedDomainAuthority } from '../knowledge/semantics/domainContracts/publishedAuthority.js';"
+        ], 'structuralSynthesisRoutes.js imports only the D5 Mệnh structural evaluator and the published authority loader');
+        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && !PRIVATE_SYNTHESIS_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3 && f !== V3_INPUTS && f !== V3_RUNTIME && f !== SHARED_TEMPORAL_DISPLAY && f !== STRUCTURAL_SYNTHESIS_ROUTE), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
         const rel = f => path.relative(srcRoot, f).replaceAll('\\', '/');
         const envReaders = files.filter(f => /process\.env/.test(readFileSync(f, 'utf8'))).map(rel).sort();
         assert.deepEqual(envReaders, ['db/sqlite.js', 'http/numerologyRateLimit.js', 'http/publicRateConfig.js', 'knowledge/projection/buildProjection.js'],

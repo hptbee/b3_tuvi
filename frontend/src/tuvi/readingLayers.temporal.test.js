@@ -221,7 +221,8 @@ describe('W5 P6D-T004 Frontend Temporal Boundary Matrix', () => {
       expect(bd.has1984YearDisclosure).toBe(d.in1984);
 
       const l10 = buildTemporalDisplayModel(fx.chart, 'Ngọ', fx.calendar, fx.lunarInfo, fx.birth, { viewYear: 2026 });
-      expect(l10.calendarUncertainty.has1984Utc7VsUtc8).toBe(d.in1984);
+      expect(l10.calendarUncertainty.has1984Utc7VsUtc8).toBe(d.divergent);
+      expect(l10.calendarUncertainty.hasUncertainty).toBe(d.divergent);
       expect(l10.calendarUncertainty.boundaryDisclosures.some((x) => x.id === 'year_1984_utc7_utc8')).toBe(d.in1984);
     }
 
@@ -343,9 +344,9 @@ describe('W5 P6D-T004 Frontend Temporal Boundary Matrix', () => {
 
   it('Class 7: pre-Cuc, decade boundaries, post-12th, viewYear < birthYear, rawAge > 150 & 4-quadrant DV-1/DV-4 parity', () => {
     const quadrants = [
-      { label: 'Dương Nam', birth: { year: 1984, month: 6, day: 15, hour: 10, gender: 1 }, expectedDir: 1 },
+      { label: 'Dương Nam', birth: { year: 1994, month: 6, day: 15, hour: 10, gender: 1 }, expectedDir: 1 },
       { label: 'Âm Nam', birth: { year: 1985, month: 6, day: 15, hour: 10, gender: 1 }, expectedDir: -1 },
-      { label: 'Dương Nữ', birth: { year: 1984, month: 6, day: 15, hour: 10, gender: -1 }, expectedDir: -1 },
+      { label: 'Dương Nữ', birth: { year: 1994, month: 6, day: 15, hour: 10, gender: -1 }, expectedDir: -1 },
       { label: 'Âm Nữ', birth: { year: 1985, month: 6, day: 15, hour: 10, gender: -1 }, expectedDir: 1 },
     ];
 

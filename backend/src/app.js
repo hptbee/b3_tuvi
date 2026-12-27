@@ -9,6 +9,7 @@ import { createStarRoutes, createSupportingStarRoutes } from './routes/starRoute
 import { createContextualRoutes } from './routes/contextualRoutes.js';
 import { createV3ReleaseRoutes } from './routes/v3ReleaseRoutes.js';
 import { createV3ChartReadingRoutes } from './routes/v3ChartReadingRoutes.js';
+import { createStructuralSynthesisRoutes } from './routes/structuralSynthesisRoutes.js';
 import { defaultV3Release } from './knowledge/v3Release/v3Runtime.js';
 import { requestLogLine } from './http/requestLog.js';
 import { createNumerologyRateLimit } from './http/numerologyRateLimit.js';
@@ -16,9 +17,9 @@ import { publicRateConfig } from './http/publicRateConfig.js';
 import { apiErrorHandler } from './http/apiErrors.js';
 import { securityHeaders, notFoundHandler } from './http/hardening.js';
 
-// starRelease / supportingStarRelease / contextualRelease: test seams for isolated release runtimes (server.js never
+// starRelease / supportingStarRelease / contextualRelease / structuralSynthesis: test seams for isolated release runtimes (server.js never
 // passes them; the defaults serve the committed artifacts).
-export function createApp({ publicRateLimit = {}, starRelease, supportingStarRelease, contextualRelease, v3Release } = {}) {
+export function createApp({ publicRateLimit = {}, starRelease, supportingStarRelease, contextualRelease, v3Release, structuralSynthesis } = {}) {
     const app = express();
     app.disable('x-powered-by');
     // First: every response (rate-limit 429, parser errors, 404s) carries the same headers.
@@ -35,6 +36,8 @@ export function createApp({ publicRateLimit = {}, starRelease, supportingStarRel
         if (/^\/numerology(?:\/|$)/i.test(req.path)) return next();
         return publicLimiter(req, res, next);
     });
+    // Route-local 8 KiB wire-byte body limit for structural synthesis before the global 256 KiB parser.
+    app.use('/api/v3/structural-synthesis', express.json({ limit: '8kb' }));
     // Only the API parses bodies; any other path never reaches a parser.
     app.use('/api', express.json({ limit: '256kb' }));
     app.use((req, res, next) => {
@@ -61,6 +64,10 @@ export function createApp({ publicRateLimit = {}, starRelease, supportingStarRel
     app.use('/api/contextual-interpretations', createContextualRoutes(contextualRelease));
     app.use('/api/released-interpretations/v3/chart', createV3ChartReadingRoutes(v3Release));
     app.use('/api/released-interpretations/v3', createV3ReleaseRoutes(v3Release));
+    app.use('/api/v3/structural-synthesis', createStructuralSynthesisRoutes({
+        v3Release,
+        ...(structuralSynthesis ?? {}),
+    }));
     app.use('/api/interpretations', interpretationRoutes);
     app.use('/api/numerology', numerologyRoutes);
     app.get('/api/health', (req, res) => {

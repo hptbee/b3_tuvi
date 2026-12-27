@@ -3378,7 +3378,7 @@ export const SYNTH_AXIS_IDS = Object.freeze([
     'SYNTH-AX-07',
 ]);
 
-const SEVEN_THEME_STATIC_SUMMARY_TEMPLATES_VI = Object.freeze({
+export const SEVEN_THEME_STATIC_SUMMARY_TEMPLATES_VI = Object.freeze({
     INCOMPLETE_TRACE: Object.freeze({
         personality_behavior: 'Tính cách & khuynh hướng hành xử: tạm giữ do dấu vết lựa chọn trên lá số chưa hoàn tất.',
         career_development: 'Sự nghiệp & phát triển công việc: tạm giữ do dấu vết lựa chọn trên lá số chưa hoàn tất.',
