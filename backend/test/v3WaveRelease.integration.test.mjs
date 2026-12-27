@@ -9,6 +9,8 @@ import {createV3Interpreter, defaultV3Release} from '../src/knowledge/v3Release/
 import {readV3Inputs} from '../scripts/buildV3Release.mjs';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {tokenOf, WAVE_UNIT_IDS, V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {V3_P3_FORMATION_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {publicFormationLifecycleFor} from '../src/knowledge/semantics/formationsV3/formationLifecycleMetadata.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {loadP2Wave1} from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
 import {loadWave2Sources} from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
@@ -36,7 +38,7 @@ const cuUnit = n => `M3:menh:cu_mon:${n}`;
 const ttUnit = n => `M3:menh:thien_tuong:${n}`;
 const LT_SELECTION = Object.freeze({starId: 'liem_trinh', palaceId: 'menh'});
 const TA_SELECTION = Object.freeze({starId: 'thai_am', palaceId: 'menh'});
-const ltUnit = n => `M3:menh:liem_trinh:${n}`;
+const ltUnit = n => n.startsWith('P3:') ? n : `M3:menh:liem_trinh:${n}`;
 const taUnit = n => `M3:menh:thai_am:${n}`;
 const input = (day, month, year, hour, gender) => ({day, month, year, hour, gender});
 // [input, availability, undetermined, served unit suffixes in artifact order]
@@ -45,10 +47,10 @@ const CASES = Object.freeze([
     // where only they would apply is undetermined (never a settled negative).
     ['04a only (withheld, OD-PP-1) + Phụ Bật Giáp Mệnh (P3)', input(17, 11, 1995, 18, -1), 'released', true, ['P3:formation:phu_bat_giap_menh:1']],
     ['04a then 07 (both withheld, OD-PP-1) + Xương Khúc Giáp Mệnh (P3)', input(22, 11, 1996, 20, -1), 'released', true, ['P3:formation:xuong_khuc_giap_menh:1']],
-    ['05 (withheld, OD-PP-1) then 10a', input(6, 1, 1974, 14, 1), 'released', false, ['10a', '02', '03']],
-    ['10a then 12 (withheld, OD-PP-1)', input(27, 3, 1996, 6, 1), 'released', false, ['10a', '02', '03']],
-    ['14 (withheld, OD-PP-1) with convention-dependent 04a', input(26, 8, 1964, 21, 1), 'not_evaluable', false, []],
-    ['10a with 05 withheld (OD-PP-1)', input(12, 9, 1974, 16, 1), 'released', false, ['10a', '02', '03']],
+    ['05 (withheld, OD-PP-1) then 10a', input(6, 1, 1974, 14, 1), 'released', true, ['10a', '02', '03']],
+    ['10a then 12 (withheld, OD-PP-1; :28 contested)', input(27, 3, 1996, 6, 1), 'released', true, ['10a', '02', '03']],
+    ['14 (withheld, OD-PP-1) with convention-dependent 04a + Nhất Sinh Cô Bần (P3)', input(26, 8, 1964, 21, 1), 'released', true, ['P3:formation:nhat_sinh_co_ban:1']],
+    ['10a with 05 withheld (OD-PP-1)', input(12, 9, 1974, 16, 1), 'released', true, ['10a', '02', '03']],
     ['only convention-dependent 04a', input(21, 8, 1993, 17, 1), 'not_evaluable', false, []],
     ['Pha Quan not in Menh', input(10, 3, 1993, 12, 1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
@@ -83,9 +85,9 @@ const TT_CASES = Object.freeze([
 ]);
 // Liem Trinh / Menh and Thai Am / Menh (Wave 2 families): verified real-chart outcomes.
 const LT_CASES = Object.freeze([
-    ['08a', input(12, 9, 1964, 14, 1), 'released', false, ['08a']],
+    ['08a + Sinh Bất Phùng Thời (P3)', input(12, 9, 1964, 14, 1), 'released', false, ['08a', 'P3:formation:sinh_bat_phung_thoi:1']],
     ['09 mixed, served at Mão/Dậu (Bính, 1966-09-08 h21 male)', input(8, 9, 1966, 21, 1), 'released', false, ['09']],
-    ['09 contested at Tý/Ngọ (live peer 15b), 08a does not apply', input(12, 2, 1966, 3, 1), 'not_evaluable', false, []],
+    ['09 contested at Tý/Ngọ (live peer 15b), 08a does not apply + Tài Dữ Tù Cừu (P3)', input(12, 2, 1966, 3, 1), 'released', true, ['P3:formation:tai_du_tu_cuu:1']],
     ['Liem Trinh in Menh, conditions not met', input(4, 12, 1986, 8, 1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
@@ -104,10 +106,10 @@ const tvUnit = n => n.startsWith('P3:') ? n : `M3:menh:tu_vi:${n}`;
 const tpUnit = n => n.startsWith('P3:') ? n : `M3:menh:thien_phu:${n}`;
 // Tu Vi / Menh and Thien Phu / Menh (Wave 2f): engine-verified real-chart outcomes. gender: 1 male, -1 female.
 const TV_CASES = Object.freeze([
-    ['09 only', input(5, 2, 2013, 2, -1), 'released', false, ['09']],
+    ['09 only + Hỏa Linh Giáp Mệnh (P3)', input(5, 2, 2013, 2, -1), 'released', false, ['09', 'P3:formation:hoa_linh_giap_menh:1']],
     ['09 contested (Quy stem), 19b does not apply', input(16, 1, 1994, 2, -1), 'not_evaluable', false, []],
     ['male chart: 09 contested by the 17a/17b peers', input(3, 8, 2002, 14, 1), 'not_evaluable', false, []],
-    ['Tu Vi in Menh, conditions not met', input(24, 3, 2000, 6, -1), 'no_applicable', false, []],
+    ['Tu Vi in Menh, conditions not met + Hỏa Linh Giáp Mệnh (P3)', input(24, 3, 2000, 6, -1), 'released', false, ['P3:formation:hoa_linh_giap_menh:1']],
     ['19b (male)', input(3, 3, 1973, 22, 1), 'released', false, ['19b']],
     ['19b (male), second witness + Phụ Bật Củng Chủ (P3)', input(14, 12, 1998, 4, 1), 'released', false, ['19b', 'P3:formation:phu_bat_cung_chu:1']],
     ['19b is male-only: female chart serves only Phụ Bật Củng Chủ (P3)', input(16, 5, 1990, 4, -1), 'released', false, ['P3:formation:phu_bat_cung_chu:1']],
@@ -135,19 +137,23 @@ const TP_CASES = Object.freeze([
     ['Thien Phu in Menh, conditions not met (1989)', input(7, 6, 1989, 0, -1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
+const P3_DEF_BY_UNIT = new Map(V3_P3_FORMATION_REGISTRATIONS.map(p => [p.unitId, p.definitionId]));
 const servedItem = (id, selection) => {
     const c = candidate(id);
     if (id.startsWith('P3:')) {
         const peerCohosts = [...new Set([c.publicContent.starId, ...(c.publicContent.cohostStarIds || [])])].filter(s => s && s !== selection.starId);
+        const derivedFormationId = c.publicContent.formationId ?? id.slice('P3:formation:'.length).replace(/:[0-9]+$/, '').replaceAll('_', '-');
+        const lifecycle = publicFormationLifecycleFor(P3_DEF_BY_UNIT.get(id));
         return {
             ...c.publicContent,
+            formationId: derivedFormationId,
             starId: selection.starId,
             cohostStarIds: peerCohosts,
             applicability: 'APPLIES',
             provenance: c.provenance,
             regime: 'formation_peer',
             peerPolicy: {precedence: 'NONE', netting: false, suppression: false, polarityRead: false},
-            lifecycle: {thanhCach: 'SOURCE_BACKED', phaCach: 'UNRESOLVED', bienCach: 'UNRESOLVED', cuuGiai: 'UNRESOLVED'},
+            ...(lifecycle ? {lifecycle} : {}),
         };
     }
     return {...c.publicContent, applicability: 'APPLIES', provenance: c.provenance};
@@ -188,7 +194,7 @@ test('committed artifact: every earlier release preserved except the six OD-PP-1
     // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
     // 42 with the seven D-8a Menh cohort-2 records served under decision; 36 once the six commissioned post-publication
     // rejections (OD-PP-1: Pha Quan 04a, 05, 07, 12, 14 and That Sat 19) withhold their records (AI_REJECTED).
-    assert.equal(V3_COMMITTED_RELEASED.length, 299 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A/B/C, Wave 5-7.2, isolated M3:menh:that_sat:19, P2:cu_mon:tu_tuc:2 replacing :1, Phase B1-B3, Phase 4 P3/EXP-1/EXP-23, W10-C/W11-3 promotions, and all committed supporting contextual units');
+    assert.equal(V3_COMMITTED_RELEASED.length, 311 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A/B/C, Wave 5-7.2, isolated M3:menh:that_sat:19, P2:cu_mon:tu_tuc:2 replacing :1, Phase B1-B3, Phase 4 P3/EXP-1/EXP-23, W10-C/W11-3/W12-1 promotions, and all committed supporting contextual units');
     const PP1_WITHHELD = ['P2M3:pha_quan:menh:04a', 'P2M3:pha_quan:menh:05', 'P2M3:pha_quan:menh:07', 'P2M3:pha_quan:menh:12', 'P2M3:pha_quan:menh:14'];
     for (const id of PP1_WITHHELD) assert.equal(candidate(id).publication, 'withheld', id);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, PP1_WITHHELD.includes(id) ? 'withheld' : 'released', id);
@@ -235,7 +241,7 @@ test('real HTTP: Cu Mon and Thien Tuong / Menh serve each applicable released un
             assert.equal(body.undetermined, undetermined, label);
             assert.deepEqual(body.selection, selection, label);
             assert.equal(body.interpretations.length, served.length, label);
-            body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(unitOf(served[i])), `${label}: item ${i}`));
+            body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(unitOf(served[i]), selection), `${label}: item ${i}`));
             privacy(text, label);
         }
     }
@@ -256,7 +262,7 @@ test('real HTTP: Liem Trinh and Thai Am / Menh serve each applicable released un
             assert.equal(body.undetermined, undetermined, label);
             assert.deepEqual(body.selection, selection, label);
             assert.equal(body.interpretations.length, served.length, label);
-            body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(unitOf(served[i])), `${label}: item ${i}`));
+            body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(unitOf(served[i]), selection), `${label}: item ${i}`));
             privacy(text, label);
         }
     }
@@ -347,8 +353,8 @@ test('real HTTP rejects unit/chart injection; an uncertain calendar never reache
     assert.equal(uncertain.availability, 'not_evaluable'); assert.equal(uncertain.undetermined, false); assert.deepEqual(uncertain.interpretations, []);
     assert.deepEqual([prepared, executed], [0, 0]);
     // Parity: the same committed records served through the spy equal the default runtime on a certain chart.
-    // (CASES[4]: no D-8a or P3 servedUnder record applies there, so the spy without the owner capability is comparable.)
-    const certain = CASES[4][1];
+    // (CASES[6]: Pha Quan in Menh, no D-8a or P3 servedUnder record applies there, so the spy without the owner capability is comparable.)
+    const certain = CASES[6][1];
     assert.deepEqual(spy.interpret({...certain, name: ''}, SELECTION), defaultV3Release.interpret({...certain, name: ''}, SELECTION));
     assert.ok(executed >= 1);
 });

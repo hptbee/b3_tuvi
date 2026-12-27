@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOmRlX25nb19odW5nX2RvOjE",
+  "reviewedDigest": "4390a013a4f60d3775e954bd0223dc49c06167255dc0cb0edce8f75516d2357f",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T10:40:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Kết hợp chuẩn xác hai đoạn nguồn W1-TONGYUAN-D-40 (Tử Vi Quyền Lộc ngộ Dương Đà tuy hoạch cát nhi vô đạo, tiểu chú vi nhân tâm thuật bất chính) và W1-TAIWEI-G-217-218 (Đế ngộ hung đồ tuy hoạch cát nhi vô đạo) mà không thêm thắt ngoài văn bản."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mô tả khớp biểu thức cấu trúc: Tử Vi tọa Mệnh tự mang Hóa Quyền/Hóa Lộc theo can năm sinh và hội đủ cả Kình Dương lẫn Đà La trong tam phương tứ chính (thực tế đồng thuận 5 bảng Tứ Hóa ở tuổi Nhâm khi Mệnh tại Ngọ hoặc Thìn), mọi bất đồng bảng Tứ Hóa giữ chưa xác định."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn trọn vẹn cả hai vế của cổ văn (vẫn thu được lợi cát tường nhưng thiếu đạo nghĩa, tâm thuật bất chính) và cực tính bất lợi mà không làm dịu lời phê đạo đức hay cộng trừ điểm số."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Diễn đạt tiếng Việt chuẩn mực, giữ đúng thuật ngữ cổ văn phiên âm Hán-Việt cần thiết, không còn chữ Hán thô và không lộ mã nội bộ."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Công khai minh bạch giới hạn biểu thức gắn Tứ Hóa trực tiếp trên Tử Vi, ghi nhận cách đọc mở rộng sang hội Hóa Quyền/Hóa Lộc của sao khác chưa gộp vào đơn vị này, cũng như việc nguồn không nêu điều kiện cứu giải."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Khẳng định rõ đây là nhận định khí chất theo phú cổ, không phán xét cố định nhân phẩm hay hành vi cá nhân và không có dự báo y khoa/thọ yểu."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Quy nguồn chính xác về quyển 1 Thái Vi Phú và quyển 5 Luận chư tinh đồng vị viên, không chứa cụm từ quyền sử dụng/bản quyền, và giữ sourceAuthentication cùng rights ở mức UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đơn vị P3:formation:de_ngo_hung_do:1 đối chiếu chặt chẽ hai nguồn W1-TAIWEI-G-217-218 và W1-TONGYUAN-D-40, kiểm chứng đúng hình học Kình Đà tuổi Nhâm tại Ngọ/Thìn và bảo toàn nguyên vẹn lời phê đạo đức cổ văn.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://43b414d6-59eb-48bc-b244-2c88a9aca312 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=45f02dd43445b39dacc128c9bb506d07f279da72c9299997bf43955d91fdfa35; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

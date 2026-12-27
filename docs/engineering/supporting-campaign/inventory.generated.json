@@ -23,8 +23,8 @@
     },
     "contextualAuthoredPrivateProposals": 9,
     "contextualCompiledSourceUnits": 13,
-    "contextualCanonicalUnits": 1015,
-    "contextualReleasedUnits": 1010,
+    "contextualCanonicalUnits": 1019,
+    "contextualReleasedUnits": 1017,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
   },
@@ -5460,11 +5460,13 @@
       },
       "canonicalUnitIds": [
         "P2:hoa_tinh:menh:1",
+        "P3:formation:hoa_linh_giap_menh:1",
         "P2:hoa_tinh:menh:2",
         "P2:hoa_tinh:menh:3"
       ],
       "releasedUnitIds": [
         "P2:hoa_tinh:menh:1",
+        "P3:formation:hoa_linh_giap_menh:1",
         "P2:hoa_tinh:menh:2",
         "P2:hoa_tinh:menh:3"
       ],
@@ -10102,10 +10104,12 @@
       },
       "canonicalUnitIds": [
         "P2:loc_ton:menh:1",
+        "P3:formation:luong_trung_hoa_cai:1",
         "P2:loc_ton:menh:3"
       ],
       "releasedUnitIds": [
         "P2:loc_ton:menh:1",
+        "P3:formation:luong_trung_hoa_cai:1",
         "P2:loc_ton:menh:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
@@ -12797,10 +12801,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:thien_khoi:menh:1"
+        "P2:thien_khoi:menh:1",
+        "P3:formation:khoi_viet_giap_menh:1"
       ],
       "releasedUnitIds": [
-        "P2:thien_khoi:menh:1"
+        "P2:thien_khoi:menh:1",
+        "P3:formation:khoi_viet_giap_menh:1"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13933,7 +13939,8 @@
         "P2:ta_phu:no_boc:2"
       ],
       "releasedUnitIds": [
-        "P2:ta_phu:no_boc:1"
+        "P2:ta_phu:no_boc:1",
+        "P2:ta_phu:no_boc:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14081,7 +14088,9 @@
         "P2:huu_bat:menh:3"
       ],
       "releasedUnitIds": [
-        "P2:huu_bat:menh:1"
+        "P2:huu_bat:menh:1",
+        "P2:huu_bat:menh:2",
+        "P2:huu_bat:menh:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -16267,10 +16276,12 @@
       },
       "canonicalUnitIds": [
         "P2:thien_ma:menh:1",
-        "P3:formation:tai_loc_giap_ma:1"
+        "P3:formation:tai_loc_giap_ma:1",
+        "P3:formation:loc_ma_boi_an:1"
       ],
       "releasedUnitIds": [
-        "P2:thien_ma:menh:1"
+        "P2:thien_ma:menh:1",
+        "P3:formation:loc_ma_boi_an:1"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -24177,7 +24188,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "07684f1b4316856817796608a7f265abc2bf0abe22f2dc246abe0e8d49b0e64a",
-    "effectiveV3PacketSha256": "c9c59fe3bc18ea777862e1ffd6d3f5657ba5ce50003fb2dac1d0bbfb4aa77d5f",
+    "effectiveV3PacketSha256": "3f723dcd983eb0fb7dc7a2976909881db3c78a573106f6a57cbe1cef555cba47",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -24209,7 +24220,7 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "032365bb089237fc4491f47c039ff1002b1d0c6ccf1ba27c8f25f5b5089f6741"
+        "sha256": "1b14fba7dc0239415b257cc3c80e23f1048242c97a7481185ea8c6ab4a9fec8a"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
@@ -24261,7 +24272,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90"
+        "sha256": "73a1d94f6649baea3f11636f99e17bba79382bc5e13dba28d3b8fad2c9260989"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",

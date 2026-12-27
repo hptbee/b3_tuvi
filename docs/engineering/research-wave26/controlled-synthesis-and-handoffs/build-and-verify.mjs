@@ -203,7 +203,7 @@ const PHASE6A_DEFAULT_SYNTHESIS_DIGEST = '24ab3e65f7df29a70e4e902d23961e763cb0b9
 export function checkLiveL6CatalogInventory(level6, releaseCandidates) {
     const inventory = inspectPhase4V3Inventory(releaseCandidates);
     return inventory.exactReleasedP3Inventory
-        && inventory.releasedP3Count === 10
+        && inventory.releasedP3Count === 21
         && level6?.catalog63Summary?.totalCatalogEntries === 63
         && level6.catalog63Summary.releasedCount === inventory.releasedP3Count
         && level6.declarativeSpecCount === 27;

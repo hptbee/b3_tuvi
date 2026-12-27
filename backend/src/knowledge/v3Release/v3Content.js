@@ -51,9 +51,8 @@ export const PREPARED_PALACE_UNIT_IDS=Object.freeze(['P2:that_sat:thien_di:5']);
 export const TAI_BACH_BATCH1_UNIT_IDS=Object.freeze(['P2:tu_vi:tai_bach:1','P2:thien_phu:tai_bach:1']);
 // Quan Lộc batch-1 registration (quan-loc-batch1-cohort). Publication is governed per record, not by cohort membership.
 export const QUAN_LOC_BATCH1_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
-// Liêm Trinh :1 remains source/domain-blocked. Phase 5D registers the Thất Sát :1 and Thái Âm :1
-// same-ID r2 successors as WITHHELD until genuine registered editorial review. Eligibility is not release.
-export const QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS=Object.freeze(['P2:liem_trinh:quan_loc:1']);
+// All 7 Quan Lộc batch-1 units now have clean executable encodings (including the CO1-REPORT-BOTH r2 successor for P2:liem_trinh:quan_loc:1).
+export const QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS=Object.freeze([]);
 // The only Quan Lộc batch-1 units that can ever be executed by the published runtime (still need a registered review to be released).
 export const QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS=Object.freeze(QUAN_LOC_BATCH1_UNIT_IDS.filter(id=>!QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS.includes(id)));
 // A release of either unit of a pair is refused unless its definition carries the reviewed SHOWN_TOGETHER relation for that pair
@@ -325,7 +324,18 @@ export const P3_FORMATION_UNIT_IDS=Object.freeze([
  'P3:formation:phu_bat_cung_chu:1',
  'P3:formation:vu_khuc_thu_vien:1',
  'P3:formation:tai_loc_giap_ma:1',
- 'P3:formation:nhat_nguyet_chieu_bich:1'
+ 'P3:formation:nhat_nguyet_chieu_bich:1',
+ 'P3:formation:luong_trung_hoa_cai:1',
+ 'P3:formation:de_ngo_hung_do:1',
+ 'P3:formation:nhat_nguyet_tat_ach:1',
+ 'P3:formation:khoi_viet_giap_menh:1',
+ 'P3:formation:hoa_linh_giap_menh:1',
+ 'P3:formation:quyen_loc_sinh_phung:1',
+ 'P3:formation:sinh_bat_phung_thoi:1',
+ 'P3:formation:tai_du_tu_cuu:1',
+ 'P3:formation:nhat_sinh_co_ban:1',
+ 'P3:formation:khong_kiep_giap_menh:1',
+ 'P3:formation:loc_ma_boi_an:1'
 ]);
 export const P3_FORMATION_PEER_STARS=Object.freeze({
  'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze(['tham_lang','liem_trinh']),
@@ -338,7 +348,18 @@ export const P3_FORMATION_PEER_STARS=Object.freeze({
  'P3:formation:phu_bat_cung_chu:1':Object.freeze(['tu_vi','ta_phu','huu_bat']),
  'P3:formation:vu_khuc_thu_vien:1':Object.freeze(['vu_khuc','that_sat']),
  'P3:formation:tai_loc_giap_ma:1':Object.freeze(['thien_ma','loc_ton',...P3_MAJOR_STAR_PEERS]),
- 'P3:formation:nhat_nguyet_chieu_bich:1':Object.freeze(['thai_duong','thai_am'])
+ 'P3:formation:nhat_nguyet_chieu_bich:1':Object.freeze(['thai_duong','thai_am']),
+ 'P3:formation:luong_trung_hoa_cai:1':Object.freeze(['loc_ton','hoa_loc','dia_khong','dia_kiep']),
+ 'P3:formation:de_ngo_hung_do:1':Object.freeze(['tu_vi','kinh_duong','da_la']),
+ 'P3:formation:nhat_nguyet_tat_ach:1':Object.freeze(['thai_duong','thai_am']),
+ 'P3:formation:khoi_viet_giap_menh:1':Object.freeze(['thien_khoi','thien_viet',...P3_MAJOR_STAR_PEERS]),
+ 'P3:formation:hoa_linh_giap_menh:1':Object.freeze(['hoa_tinh','linh_tinh',...P3_MAJOR_STAR_PEERS]),
+ 'P3:formation:quyen_loc_sinh_phung:1':Object.freeze(['hoa_quyen','hoa_loc']),
+ 'P3:formation:sinh_bat_phung_thoi:1':Object.freeze(['liem_trinh']),
+ 'P3:formation:tai_du_tu_cuu:1':Object.freeze(['vu_khuc','liem_trinh']),
+ 'P3:formation:nhat_sinh_co_ban:1':Object.freeze(['pha_quan']),
+ 'P3:formation:khong_kiep_giap_menh:1':Object.freeze(['hoa_ky','dia_khong','dia_kiep']),
+ 'P3:formation:loc_ma_boi_an:1':Object.freeze(['thien_ma','loc_ton','thien_tuong'])
 });
 // Clean-slate additive r2 Phá Quân × Mệnh successor units (P2M3:pha_quan:menh:25..29), keeping historical :04a/:05/:07/:12/:14 untouched and WITHHELD.
 export const PHA_QUAN_MENH_R2_UNIT_IDS=Object.freeze(['25','26','27','28','29'].map(n=>`P2M3:pha_quan:menh:${n}`));
@@ -565,7 +586,18 @@ const PUBLIC_FORMATION_IDENTITIES=Object.freeze({
  'P3:formation:phu_bat_cung_chu:1':['tu_vi','menh',['ta_phu','huu_bat'],'favourable','Phụ Bật Củng Chủ'],
  'P3:formation:vu_khuc_thu_vien:1':['vu_khuc','menh',[],'favourable','Vũ Khúc Thủ Viên'],
  'P3:formation:tai_loc_giap_ma:1':['thien_ma','menh',['vu_khuc','loc_ton'],'favourable','Tài Lộc Giáp Mã'],
- 'P3:formation:nhat_nguyet_chieu_bich:1':['thai_duong','dien_trach',['thai_am'],'favourable','Nhật Nguyệt Chiếu Bích']
+ 'P3:formation:nhat_nguyet_chieu_bich:1':['thai_duong','dien_trach',['thai_am'],'favourable','Nhật Nguyệt Chiếu Bích'],
+ 'P3:formation:luong_trung_hoa_cai:1':['loc_ton','menh',['hoa_loc','dia_khong','dia_kiep'],'unfavourable','Lưỡng Trùng Hoa Cái'],
+ 'P3:formation:de_ngo_hung_do:1':['tu_vi','menh',['kinh_duong','da_la'],'unfavourable','Đế Ngộ Hung Đồ'],
+ 'P3:formation:nhat_nguyet_tat_ach:1':['thai_duong','tat_ach',['thai_am'],'unfavourable','Nhật Nguyệt Tật Ách'],
+ 'P3:formation:khoi_viet_giap_menh:1':['thien_khoi','menh',['thien_viet'],'favourable','Khôi Việt Giáp Mệnh'],
+ 'P3:formation:hoa_linh_giap_menh:1':['hoa_tinh','menh',['linh_tinh'],'unfavourable','Hỏa Linh Giáp Mệnh'],
+ 'P3:formation:quyen_loc_sinh_phung:1':['hoa_quyen','menh',['hoa_loc'],'favourable','Quyền Lộc Sinh Phùng'],
+ 'P3:formation:sinh_bat_phung_thoi:1':['liem_trinh','menh',[],'unfavourable','Sinh Bất Phùng Thời'],
+ 'P3:formation:tai_du_tu_cuu:1':['vu_khuc','menh',['liem_trinh'],'unfavourable','Tài Dữ Tù Cừu'],
+ 'P3:formation:nhat_sinh_co_ban:1':['pha_quan','menh',[],'unfavourable','Nhất Sinh Cô Bần'],
+ 'P3:formation:khong_kiep_giap_menh:1':['hoa_ky','menh',['dia_khong','dia_kiep'],'unfavourable','Không Kiếp Giáp Mệnh'],
+ 'P3:formation:loc_ma_boi_an:1':['thien_ma','menh',['loc_ton','thien_tuong'],'favourable','Lộc Mã Bội Ấn']
 });
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);

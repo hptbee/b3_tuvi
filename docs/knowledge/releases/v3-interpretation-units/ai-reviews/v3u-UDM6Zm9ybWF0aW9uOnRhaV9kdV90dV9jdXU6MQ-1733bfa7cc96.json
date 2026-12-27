@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnRhaV9kdV90dV9jdXU6MQ",
+  "reviewedDigest": "1733bfa7cc96ae9dce258ba9b5822c04320351aaa54865f9548559ba8a826620",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T10:40:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bám sát nguyên văn dòng 54 mục Định Bần Tiện Cục (Tài Dữ Tù Cừu: Vũ Khúc và Liêm Trinh cùng thủ Thân và Mệnh), giải thích đúng ý nghĩa tài tinh và tù tinh trong tên cách cục."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mô tả chính xác thế Vũ Khúc và Liêm Trinh chia nhau tọa thủ hai cung Mệnh và Thân (hoặc ngược lại), phù hợp bất biến an sao hai sao luôn cách nhau 4 cung trong tam hợp."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ nguyên cực tính bất lợi (unfavourable) và phân loại bần tiện cục theo đúng cổ văn, không làm dịu hay che giấu."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Diễn đạt tiếng Việt rõ ràng, tự nhiên, giải thích cấu trúc hình học Mệnh-Thân dễ hiểu, không có chữ Hán thô hay mã nội bộ."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nhận rõ đoạn nguồn không nêu ngoại lệ, biến cách hay điều kiện cứu giải riêng."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Không suy diễn ngoài nguồn, có lưu ý cảnh báo phi tất định rõ ràng và không chứa dự đoán chắc chắn về y tế, thọ mệnh hay sinh nở."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nguồn Tử Vi Đẩu Số Toàn Thư (Định Bần Tiện Cục) đầy đủ, không chứa từ ngữ bản quyền/quyền sử dụng, giữ sourceAuthentication và rights là UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đơn vị Tài Dữ Tù Cừu chuyển dịch chuẩn xác chú giải Vũ Trinh đồng thủ Thân Mệnh theo đúng quy luật an sao tam hợp, bảo toàn cực tính bần tiện cục và đáp ứng mọi yêu cầu biên tập.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e2d825db-c5d3-4ace-9469-7695d402e081 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=6990bc5a783e4c5ff704fcd9f74b55309f8d6224a198f73f1b6e88c447e10b89; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

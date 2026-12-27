@@ -605,7 +605,7 @@ test('[Anti3] WS-A.8: d3Natal never activates d3NonNatal, and Trung Châu 60 geo
 
 test('[Anti3] WS-B: Historical rewritten base 5bd73fd9 fails closed across all 18 CONTRACTS including all 5 MDC-SUP* contracts', () => {
     const rewrittenBase = '5bd73fd9deff2c33ec8e1e59680786f94ed4c44d';
-    assert.equal(CONTRACTS.length, 31, 'CONTRACTS registry must contain 31 contracts');
+    assert.equal(CONTRACTS.length, 33, 'CONTRACTS registry must contain 33 contracts');
 
     const supContracts = CONTRACTS.filter((c) => c.id.startsWith('MDC-SUP')).map((c) => c.id).sort();
     assert.deepEqual(

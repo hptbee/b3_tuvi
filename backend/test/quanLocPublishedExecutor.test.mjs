@@ -1,6 +1,6 @@
-// Quan Lộc batch 1 in the published runtime: the executor runs the three non-blocked candidates through the real cross-wave
-// evaluator exactly like other P2 records, never runs the four blocked units, and refuses the Thất Sát + Liêm Trinh pair without
-// its reviewed SHOWN_TOGETHER relation. Nothing here reviews, approves or releases a record: "released" records below are
+// Quan Lộc batch 1 in the published runtime: the executor runs all seven non-blocked candidates (three plain, four
+// decision-keyed r2 including Liêm Trinh:1) through the real cross-wave evaluator exactly like other P2 records, and refuses
+// the Thất Sát + Liêm Trinh pair without its reviewed SHOWN_TOGETHER relation. Nothing here reviews, approves or releases a record: "released" records below are
 // synthetic fixtures handed to createV3Interpreter, the same device the gateway tests use for sets the governance cannot yet produce.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,9 +24,10 @@ const r2Td=JSON.parse(lf('docs/engineering/release-preparation/quan-loc-thai-duo
 const r2Tv=JSON.parse(lf('docs/engineering/release-preparation/quan-loc-tu-vi-r2-units/quan-loc-tu-vi-units-r2.json'));
 const r2Ts1=JSON.parse(lf('docs/engineering/release-preparation/quan-loc-that-sat-1-r2-units/quan-loc-that-sat-1-units-r2.json'));
 const r2Ta1=JSON.parse(lf('docs/engineering/release-preparation/quan-loc-thai-am-1-r2-units/quan-loc-thai-am-1-units-r2.json'));
-const DECISION_CANDIDATES=['P2:tu_vi:quan_loc:1','P2:that_sat:quan_loc:1','P2:thai_am:quan_loc:1'];
+const r2Lt1=JSON.parse(lf('docs/engineering/release-preparation/quan-loc-liem-trinh-1-r2-units/quan-loc-liem-trinh-1-units-r2.json'));
+const DECISION_CANDIDATES=['P2:tu_vi:quan_loc:1','P2:that_sat:quan_loc:1','P2:thai_am:quan_loc:1','P2:liem_trinh:quan_loc:1'];
 const PLAIN_CANDIDATES=QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.filter(id=>!DECISION_CANDIDATES.includes(id));
-const unit=id=>r2.units.find(u=>u.unitId===id)??r2Td.units.find(u=>u.unitId===id)??r2Tv.units.find(u=>u.unitId===id)??r2Ts1.units.find(u=>u.unitId===id)??r2Ta1.units.find(u=>u.unitId===id)??packet.units.find(u=>u.unitId===id);
+const unit=id=>r2.units.find(u=>u.unitId===id)??r2Td.units.find(u=>u.unitId===id)??r2Tv.units.find(u=>u.unitId===id)??r2Ts1.units.find(u=>u.unitId===id)??r2Ta1.units.find(u=>u.unitId===id)??r2Lt1.units.find(u=>u.unitId===id)??packet.units.find(u=>u.unitId===id);
 const witness=(id,role)=>unit(id).witnesses.find(w=>w.role===role);
 const chartOf=cast=>normalizedChartOf({...cast,name:''});
 const records=deriveQuanLocBatch1Records(p=>lf(p));
@@ -41,9 +42,9 @@ const synthetic=id=>{const r=records.find(x=>x.definition.unitId===id);
  return {candidateId:tokenOf(id),publication:'released',contentDigest:r.contentDigest,publicContent:r.publicContent,provenance:publicProvenance('UNRESOLVED'),
   ...(r.editorialDefinition.servedUnder?{servedUnder:structuredClone(r.editorialDefinition.servedUnder)}:{})};};
 
-test('scope: six candidates (three plain, three decision-keyed r2) and one blocked unit partition the seven registered Quan Lộc units', () => {
- assert.deepEqual(QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,['P2:liem_trinh:quan_loc:1']);
- assert.deepEqual(QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,['P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
+test('scope: all seven registered Quan Lộc units are candidates (zero blocked once liem_trinh:1 r2 is wired)', () => {
+ assert.deepEqual(QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,[]);
+ assert.deepEqual(QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,['P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
  assert.deepEqual([...QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,...QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS].sort(),[...QUAN_LOC_BATCH1_UNIT_IDS].sort());
 });
 
@@ -60,7 +61,7 @@ test('the published executor runs each candidate through the real evaluator: pla
   assert.equal(execute(chartOf(witness(id,'positive_a').cast),id,'BOUNDARY_UNCERTAIN'),null,id);
   assert.equal(execute(chartOf(witness(id,'positive_a').cast),id,undefined),null,id);
  }
- for(const [id,posRoles] of [['P2:tu_vi:quan_loc:1',['positive_dan','positive_than']],['P2:that_sat:quan_loc:1',['positive_a','positive_b']],['P2:thai_am:quan_loc:1',['positive_a','positive_b']]]){
+ for(const [id,posRoles] of [['P2:tu_vi:quan_loc:1',['positive_dan','positive_than']],['P2:that_sat:quan_loc:1',['positive_a','positive_b']],['P2:thai_am:quan_loc:1',['positive_a','positive_b']],['P2:liem_trinh:quan_loc:1',['positive_a','positive_b']]]){
   assert.ok(capability,'live Scope-004 authority capability available');
   for(const role of posRoles){
    const chart=chartOf(witness(id,role).cast);

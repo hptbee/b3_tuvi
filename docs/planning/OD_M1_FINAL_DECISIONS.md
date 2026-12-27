@@ -207,6 +207,7 @@ scripts/qa/supporting-150-owner-path.mjs
 scripts/qa/liveReleaseInvariants.mjs
 backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js
 backend/src/routes/starRoutes.js
+backend/src/routes/structuralSynthesisRoutes.js
 backend/src/routes/contextualRoutes.js
 backend/src/routes/v3ReleaseRoutes.js
 backend/src/app.js

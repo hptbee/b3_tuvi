@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOmtob25nX2tpZXBfZ2lhcF9tZW5oOjE",
+  "reviewedDigest": "03e7ebbf72fbed69ab2d28632679ca54d3510b933f1d83c97c7fbd1580d04170",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T11:11:36Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All statements in publicContent are grounded in primary span W1-SHISI-A-30-34 (Tử Vi Đẩu Số Toàn Thư bản Minh, Thập Tứ Đẳng Quyết — Luận Giáp Bại Cách) and comparative span COMP-W1-TONGYUAN-H-17-19 (quyển 5, mục Luận chư tinh đồng vị viên — phần Kiếp Không), with zero uncited external texts."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and exclusionVi match FLANK_SPLIT_DIA_KHONG_DIA_KIEP_WITH_NATAL_HOA_KY_AT_MENH exactly: split flanking of Mệnh by Địa Không and Địa Kiếp across the two immediately adjacent palaces plus co-located natal Hóa Kỵ at Mệnh under 5-table natal Tứ Hóa unanimity (keeping inter-table disagreement undetermined), while accurately noting that the Lộc Tồn miếu vượng + cát tinh exception in Luận Giáp Bại Cách applies specifically to Kình Đà giáp Mệnh."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity and full classical adverse scope ('Giáp Bại', 'bại cục', 'cô đơn, hình khắc và tai ương', and comparative 'càng hung hiểm hơn, chủ về cô bần, hình khắc') are preserved without euphemising, softening, or amplifying."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, accurate, and properly toned with zero raw Han characters and zero leaked internal filenames, line numbers, or governance/engineering codes; minor loose diction 'ý phú ví trường hợp' in paragraphs[0] for direct verse description does not alter classical meaning or polarity."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutrally explains the intra-Toàn Thư Hóa Kỵ condition difference between Thập Tứ Đẳng Quyết (requiring both Không Kiếp flanking Mệnh and Hóa Kỵ at Mệnh) and quyển 5 (treating Kiếp Không giáp Mệnh as a bại cục worsened by Hóa Kỵ), transparently notes the Ming print Hợi commentary anomaly without silent emendation, and states the 5-table Tứ Hóa unanimity gap rule."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Zero deterministic fate or calamity predictions for any individual; cautionVi explicitly bounds the passage as traditional classical warning rather than personal certainty, and no claims exceed the cited spans."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately credits both the primary Thập Tứ Đẳng Quyết — Luận Giáp Bại Cách passage and the comparative quyển 5 Kiếp Không section (note: COMP-W1-TONGYUAN-H-17-19 is registered in citations, lineage.sourceRefs, comparativeWitnessRefs, and detailVi/relationNoticeVi sentenceMap, though omitted from attributionVi's sentenceMap sourceIds); sourceDisclosureVi properly discloses uncollated transcription status with zero rights or authentication claims."
+        }
+      ]
+    }
+  },
+  "summary": "Approved on independent default-tier editorial review: contentDigest and bundleSha256 match, publicContent is free of raw Han characters, internal filenames/line numbers/governance codes, and uncited texts, adverse polarity ('cô đơn, hình khắc và tai ương' / 'cô bần, hình khắc') is faithfully preserved without deterministic fate claims, and split-flanking Không Kiếp + 5-table natal Hóa Kỵ conditions and intra-Toàn Thư textual comparisons are accurately stated.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://06958f9c-c242-4947-a698-b81293091b79 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=70d421333e3aa5fad85c73c9aa6b82a628d8ecdc815bcefd9bfacdba80e2bd4b; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

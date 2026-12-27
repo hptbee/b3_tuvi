@@ -10,7 +10,7 @@ import { getStarById } from '../../../engine/starCatalog.js';
 import {calculationDependencies} from './calculationDependencies.js';
 import { quanLocR2Family } from './quanLocSuccessors.js';
 import { palaceSuccessorFamily } from './palaceSuccessors.js';
-import { P2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
+import { P2_REACHABLE_DECISION_KEYS, QUAN_LOC_R2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
 // private Wave1 filesystem loader or research packets, even without calling it.
@@ -361,7 +361,8 @@ export function palacePendingDecisions(raw){
     const b=raw?.blockers;
     if(!Array.isArray(b))fail('PALACE_BLOCKERS_INVALID');
     if(raw.encodeStatus!=='READY_PENDING_DECISION'){if(b.length)fail('PALACE_BLOCKERS_NOT_EXECUTABLE');return [];}
-    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!P2_REACHABLE_DECISION_KEYS.includes(k)))fail('PALACE_DECISION_BLOCKER_INVALID');
+    const allow=raw?.unitId==='P2:liem_trinh:quan_loc:1'?QUAN_LOC_R2_REACHABLE_DECISION_KEYS:P2_REACHABLE_DECISION_KEYS;
+    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!allow.includes(k)))fail('PALACE_DECISION_BLOCKER_INVALID');
     return [...b].sort();
 }
 export function supportingPendingDecisions(raw){

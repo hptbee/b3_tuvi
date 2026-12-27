@@ -80,7 +80,9 @@ const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>DERIVED_DECIS
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
 const P3_FLANKING_MENH_ANCHOR_STARS=Object.freeze({
  'P3:formation:phu_bat_giap_menh:1':'ta_phu',
- 'P3:formation:xuong_khuc_giap_menh:1':'van_xuong'
+ 'P3:formation:xuong_khuc_giap_menh:1':'van_xuong',
+ 'P3:formation:khoi_viet_giap_menh:1':'thien_khoi',
+ 'P3:formation:hoa_linh_giap_menh:1':'hoa_tinh'
 });
 const P3_FLANKING_MENH_UNIT_SET=new Set(Object.keys(P3_FLANKING_MENH_ANCHOR_STARS));
 const publicFormationIdOf=unitId=>{
@@ -334,7 +336,7 @@ export function createV3Interpreter(records,options={}){
      const lifecycle=actual.formationAttachment?.lifecycle;
      const formationId=publicFormationIdOf(unitId);
      servedEntries.push({idx,item:{...released.publicContent,starId:selection.starId,cohostStarIds:peerCohosts,applicability:'APPLIES',provenance:released.provenance,regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},...(formationId?{formationId}:{}),...(lifecycle?{lifecycle}:{})},identity:identityOf(released,unitId)});
-    }else if(!isConventionFreeNeg(actual,unitId)){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
+    }else if(!isConventionFreeNeg(actual,unitId,released)){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
    };
    const evalStandardRecord=(released,idx,runFn,prepared,derivedRegime='derived_rule')=>{
     const {unitId,actual}=evalRecord(runFn,prepared,released);

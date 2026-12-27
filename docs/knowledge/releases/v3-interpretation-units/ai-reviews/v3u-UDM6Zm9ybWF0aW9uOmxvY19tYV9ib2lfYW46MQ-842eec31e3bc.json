@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOmxvY19tYV9ib2lfYW46MQ",
+  "reviewedDigest": "842eec31e3bc1b60a76e5f44f9e2b9090925ccfdab3d4b392beddc6a682ce867",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T12:13:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Verified against w1_dingju_C.txt line 38 ('5 財印夾祿〔祿守命梁相來夾是也入財官亦然〕祿馬佩印〔馬前有祿印星同宮是也〕' under '○定貴局', passageDigest f54b2f35f4e9b150ef8d5941fd01c557e51fe22026d2cd227269d87dca975e20). All 8 editorial fields are hash-bound in sentenceMap to declared sourceRefs/citations."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Exact conditional alignment with W3-DISP-22-DINGGUI_08_V2 (definitionDigestV1 45192723512a6604dd2379675f52b2f93aa998543423058de4ec6bf3dba3a0a6) under all 7 required Scope-007/Scope-006/D-2 keys: natal chart only, Thiên Mã and Thiên Tướng co-located at Mệnh, pure Lộc Tồn at +1 clockwise branch (CW-62), Hóa Lộc explicitly excluded as substitute."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Preserves classical Định Quý Cục auspicious classification ('quý cách', favourable polarity) faithfully without softening or inflating; relationNoticeVi preserves independent non-netting display alongside single-star readings."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All public Vietnamese fields use natural, accurate Vietnamese and canonical Tử Vi terminology with zero raw Han characters and zero leaked internal AST/rule/contract IDs."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses historical interpretive branches (+1 vs -1 direction, Thiên Tướng co-located at Mệnh vs adjacent with Lộc, pure Lộc Tồn vs Hóa Lộc) and notes uncollated transcription status."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Strictly bounded to Định Quý Cục; no scientific, medical, mortality, or fertility claim; cautionVi frames the unit as a traditional classification rather than a certain prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurate Toàn Thư Định Quý Cục attribution; sourceAuthentication and rights remain UNRESOLVED; SCOPE006 and SCOPE007 v2 records carry exact SHA-256 pins with zero fabricated human approvals or authentication/rights claims."
+        }
+      ]
+    }
+  },
+  "summary": "Independent b3-release-policy/3 editorial review (carbon-high-editorial / gemini-4-carbon-high) of v3u-UDM6Zm9ybWF0aW9uOmxvY19tYV9ib2lfYW46MQ (P3:formation:loc_ma_boi_an:1, digest 842eec31e3bc1b60a76e5f44f9e2b9090925ccfdab3d4b392beddc6a682ce867): APPROVED. All 7 rubric dimensions and Q1-Q8 pass against w1_dingju_C.txt line 38, INTERPRETATION_EDITORIAL_POLICY.md, SCOPE006-FORM.ai-delegated.v2.json, and SCOPE007-FORM.ai-delegated.v2.json.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://9c3f2a8f-f739-4843-bc46-a26f7b77276d (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=a75cc8f5984215e28e8fe9a0eac1759cedf37c1c00e14412d91e42b0ab66cea9; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

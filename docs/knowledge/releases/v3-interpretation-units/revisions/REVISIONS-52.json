@@ -1,0 +1,179 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X3RhdF9hY2g6MQ",
+      "baseDigest": "c1b5f45926cd3470e6752604a4eab2cb89452adcd9788034d95aedefc17198b7",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X3RhdF9hY2g6MQ-c1b5f45926cd.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo quyển năm mục Luận chư tinh đồng vị viên trong Tử Vi Đẩu Số Toàn Thư, khi Thái Dương hoặc Thái Âm tọa thủ tại cung Tật Ách hoặc cung Mệnh (theo tiểu chú cổ văn ghi cung Mệnh cũng tương tự) mà gặp Không Vong đồng cung ngay tại cung đó thì phạm hung cách Nhật Nguyệt Tật Ách; nguyên văn câu phú và lời chú cổ thư ghi chủ về tật gù lưng, mù mắt (yêu đà mục cổ)."
+        ],
+        "conditionVi": "Đơn vị diễn giải này áp dụng cho biểu thức hai nhánh theo nguyên văn quyển năm: khi Thái Dương hoặc Thái Âm tọa thủ tại cung Tật Ách (nhánh chính) hoặc tại cung Mệnh (nhánh cung Mệnh cũng tương tự), đồng thời ngay tại cung đó gặp Tuần Không, Triệt Không hoặc Địa Không (khi trạng thái Tuần Triệt đã xác định đầy đủ; sao Thiên Không được tách riêng không gộp vào nhóm Không Vong này). Khi một cung chưa có Địa Không mà trạng thái Tuần Triệt chưa xác định, nhánh tương ứng giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đoạn nguồn quyển năm mục Luận chư tinh đồng vị viên không nêu điều kiện cứu giải hay ngoại lệ miễn trừ. Cách cục không áp dụng khi cả hai cung Tật Ách và Mệnh đều không có Thái Dương hoặc Thái Âm gặp Không Vong đồng cung. Nếu một trong hai cung đã có Thái Dương hoặc Thái Âm đồng cung với Địa Không thì điều kiện cách cục đã thỏa mà không phụ thuộc trạng thái Tuần Không, Triệt Không; ngược lại, khi chưa có nhánh nào khớp qua Địa Không mà cung đang có Thái Dương hoặc Thái Âm thiếu dữ kiện xác định Tuần Không hay Triệt Không, kết quả giữ trạng thái chưa xác định thay vì kết luận không phạm cách.",
+        "cautionVi": "Đây là hình ảnh cảnh báo tật bệnh trong phú cổ Tử Vi được bảo toàn nguyên nghĩa văn bản theo quy tắc biên tập, tuyệt đối không phải lời chẩn đoán y khoa, kết luận bệnh lý hay nhận định sức khỏe, thị lực cho bất kỳ cá nhân nào.",
+        "detailVi": "Nguyên văn câu phú Nhật Nguyệt Tật Ách Mệnh cung không, yêu đà mục cổ và tiểu chú Như Nhật Nguyệt tại Tật Ách cung phùng Không Vong tất chủ yêu đà mục cổ, Mệnh cung diệc nhiên gắn hình tượng hai vầng Nhật Nguyệt bị Không Vong che lấp với chứng gù lưng và mù mắt. Bản diễn giải khôi phục đúng chữ yêu đà mục cổ không nói giảm nói tránh, đồng thời đồng bộ cả hai neo cung Tật Ách và cung Mệnh đúng theo tiểu chú cổ văn và biểu thức cấu trúc hiện hành.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Tật Ách và đứng độc lập song song với các lời luận đơn tinh của Thái Dương và Thái Âm tại cung Tật Ách khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 5, mục Luận chư tinh đồng vị viên, cách Nhật Nguyệt Tật Ách).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "c23d5220313253d8e3858956a7c3a6c8f40e417bb22316b45998fd6dad9eef08",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "e08bc22ca84b1583e81826e85995e4d4447070a7e45b5b2d466125c956fbead7",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "3dde55719a8b422bd20bc17cd25e0eec1faf60809e3a21cc6e1398b54a3ba139",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "eea8fa45d15a1ca5cfcc2d691adbfe6c1bc737f12ade9262cf73966a1fa07ddc",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "486bff4fdd33abe40fad92e7f30973c0c781eab49aa00d04e19080dffef994ea",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "baa6433a1451895ba79be32eb654e1dc0c9c3fd68a063f8fb42e3180bd76d5f5",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d53de9d7d7cc3591839250daaa575d13848d5539c60d214efcc544be66d90645",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ],
+      "rationale": "Remediate Round-1 carbon-high-editorial rejection (conversation://43b414d6-59eb-48bc-b244-2c88a9aca312): align paragraphs[0] and exclusionVi with the two-branch Tật Ách OR Mệnh disjunction (Địa Không short-circuit, Thiên Không separation, and 3-valued undetermined handling)."
+    },
+    {
+      "starId": "v3u-UDM6Zm9ybWF0aW9uOmtob25nX2tpZXBfZ2lhcF9tZW5oOjE",
+      "baseDigest": "97569b7a40bbb639282cef3634c3eb6213c375d7252f719f6db69466d901d05a",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDM6Zm9ybWF0aW9uOmtob25nX2tpZXBfZ2lhcF9tZW5oOjE-97569b7a40bb.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo cổ văn Tử Vi Đẩu Số Toàn Thư bản Minh trong mục Luận Giáp Bại Cách, Giáp Bại có ba thế gồm Không Kiếp giáp Mệnh, Hỏa Linh giáp Mệnh và Kình Đà giáp Mệnh. Sách chép rằng khi cung Mệnh ngại gặp Hóa Kỵ lại kiêm ba thế giáp này thì thành Giáp Bại, ý phú ví trường hợp có hung sát hội cùng Hóa Kỵ thuộc nhóm cách bất lợi về cô đơn, hình khắc và tai ương."
+        ],
+        "conditionVi": "Đơn vị này áp dụng khi Địa Không và Địa Kiếp chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, đồng thời cung Mệnh có Hóa Kỵ bản mệnh đồng cung. Điều kiện Hóa Kỵ tại cung Mệnh được kiểm tra theo sự đồng thuận giữa năm bảng an Tứ Hóa bản mệnh; trường hợp phát sinh bất đồng giữa các bảng sẽ giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đoạn mục Luận Giáp Bại Cách trong Thập Tứ Đẳng Quyết không nêu điều kiện cứu giải riêng cho thế Không Kiếp giáp Mệnh (câu ngoại lệ Lộc Tồn miếu vượng và cát tinh được đặt riêng cho thế Kình Đà giáp Mệnh). Cách cục không áp dụng khi thiếu Địa Không hoặc Địa Kiếp ở hai cung giáp Mệnh, hoặc khi cung Mệnh không có Hóa Kỵ bản mệnh đồng cung.",
+        "cautionVi": "Đây là lời mô tả một thế cách bất lợi truyền thống theo bản Minh Tử Vi Đẩu Số Toàn Thư, giữ nguyên sắc thái cảnh báo của cổ thư nhưng hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tai họa, hình khắc hay vận hạn của một cá nhân cụ thể.",
+        "detailVi": "Trong cùng bộ Tử Vi Đẩu Số Toàn Thư bản Minh có hai cách ghi khác nhau về điều kiện Hóa Kỵ: mục Thập Tứ Đẳng Quyết (quyển 2, Luận Giáp Bại Cách) gắn thế Địa Không và Địa Kiếp giáp cung Mệnh với điều kiện cung Mệnh kiêm gặp Hóa Kỵ — đây là điều kiện hội đủ cả hai vế được đơn vị này áp dụng. Trong khi đó, quyển 5 (mục Luận chư tinh đồng vị viên, phần Kiếp Không) chép rằng Kiếp Không giáp Mệnh tự thân đã là bại cục và nếu giáp hoặc gặp thêm Hóa Kỵ thì càng hung hiểm hơn, chủ về cô bần, hình khắc; riêng tiểu chú ví dụ tại quyển 5 có điểm khác thường khi bản in cổ ghi Không ở cung Hợi lúc Mệnh ở cung Hợi thay vì cung Tuất kề bên, được nêu minh bạch như sai khác bản in cổ mà không tự ý sửa đổi.",
+        "relationNoticeVi": "Lời luận cách cục này chỉ bám các đoạn nguồn Tử Vi Đẩu Số Toàn Thư bản Minh đã nêu và đứng song song với các lời luận đơn tinh của Địa Không, Địa Kiếp hoặc chính tinh tại cung Mệnh khi có diễn giải đã phát hành, không cộng trừ điểm số và không triệt tiêu lẫn nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc Minh, mục Thập Tứ Đẳng Quyết — Luận Giáp Bại Cách; đối chiếu quyển 5, mục Luận chư tinh đồng vị viên — phần Kiếp Không).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "fd7de143d5c7f55015804b5039ac2e2c5696300ab20d960ffdf315a6721626d9",
+          "sourceIds": [
+            "W1-SHISI-A-30-34"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1bacdefb1afb923f81e35b7506924c29df7f6428c06d8d68f182ddeb0e90c847",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "M3-D3-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "f184b4e1d77143869ea65f487f38ddcc169364a07356ef978db8982cdc87e40d",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "SCOPE006-ADOPTION-V2",
+            "M3-D3-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "95e57675b7b88766a78eba3834783d15da41096a1d9936870a9fde1ca4126413",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "341b160a70701bbe2646373c5a7e7b287c4a54793ead812a472a06da2776ff48",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "COMP-W1-TONGYUAN-H-17-19"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "40e31531bf5d0792038a5b4cb018feedb5eda939470992eb36c31eb262d5b200",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "COMP-W1-TONGYUAN-H-17-19",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "ccf62424c9b2cf14b2ce58f2e26dc6f916262747dbee109629ee46c1e2d28e4c",
+          "sourceIds": [
+            "W1-SHISI-A-30-34"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-SHISI-A-30-34",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ],
+      "rationale": "Remediate Round-1 carbon-high-editorial rejection (conversation://e2d825db-c5d3-4ace-9469-7695d402e081): remove internal filenames/line numbers/governance phrases and uncited Cốt Tủy Phú/w1_shisi_B references, and explicitly explain the intra-Toàn Thư Hóa Kỵ condition difference between Thập Tứ Đẳng Quyết and quyển 5."
+    }
+  ]
+}

@@ -294,10 +294,10 @@ test('Phase 5D reconciliation rejects cross-release substitution of the reported
         rel === phase5aPath ? JSON.stringify(wrongBaseline) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
 });
 
-test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legitimately RELEASED while 9 historical units stay WITHHELD', () => {
-    assert.equal(artifact.candidates.length, 1255);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1246);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, 9);
+test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legitimately RELEASED while 8 historical units stay WITHHELD', () => {
+    assert.equal(artifact.candidates.length, 1266);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1258);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, 8);
 
     const expectedReleased = [
         ...PHA_QUAN_MENH_R2_UNIT_IDS,
@@ -322,7 +322,6 @@ test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legit
         'P2M3:pha_quan:menh:14',
         'P2:cu_mon:tu_tuc:1',
         'P2:loc_ton:dien_trach:1',
-        'P2:liem_trinh:quan_loc:1',
         'P3:formation:tai_loc_giap_ma:1',
     ];
     for (const unitId of expectedWithheld) {
@@ -485,7 +484,7 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
         };
     };
 
-    // Positive: +1 frontendTestFiles (109), +1 backendSerialTests (14), live Stage-1B release counts (1246/9).
+    // Positive: +1 frontendTestFiles (109), +1 backendSerialTests (14), live W12-1 release counts (1266/1258/8).
     const baseReg = validateRegistry();
     const promotedRead = makePromotedFixture();
     const posRes = verifyReconciliation(reconciliation, promotedRead, {
@@ -493,9 +492,9 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
         registry: { ...baseReg, serialCount: 14 },
     });
     assert.equal(posRes.ok, true);
-    assert.equal(posRes.v3Total, 1255);
-    assert.equal(posRes.v3Released, 1246);
-    assert.equal(posRes.v3Withheld, 9);
+    assert.equal(posRes.v3Total, 1266);
+    assert.equal(posRes.v3Released, 1258);
+    assert.equal(posRes.v3Withheld, 8);
 
     // Negative control: unmotivated editorial revision (no motivating rejection on historical digest) must be rejected.
     const huuBat3Bundle = reconciliation.actionableEditorialBundles.find((b) => b.unitId === 'P2:huu_bat:menh:3');

@@ -1,0 +1,211 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "quan-loc-liem-trinh-1-r2-cohort",
+  "about": "Editorial preparation for the Quan Lộc r2 same-ID source successor of P2:liem_trinh:quan_loc:1 under active MDC-CT13/1#CO1-REPORT-BOTH side-by-side non-netting disclosure of the Tham Lang adverse clause. Engineering preparation by Anti 1; no editorial approval or release decision.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/engineering/release-preparation/quan-loc-liem-trinh-1-r2-units/quan-loc-liem-trinh-1-units-r2.json",
+    "sha256": "44fed34ad74edbd156bb5c18403efcabc4bbeb21f7104ba062d67d5ebf0607a3"
+  },
+  "sources": [
+    {
+      "id": "J2-744",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 744,
+      "endLine": 744,
+      "sha256": "55fa70a25dd0d6c7878e411434fb125f1f9526dd6d4bcdd79b431ab39b546a6c",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "廉貞入廟武職權貴不耐久，貪狼同鬧中權貴，紫微會三方文職諭，七殺同軍旅出身，天相天府同衣錦富貴。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-747",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 747,
+      "endLine": 747,
+      "sha256": "3bd9d451129375f6f17f9503b042a78c1301ac8e8e30fbd47be4b73fa8f1aecf",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "貪狼入廟遇火鈴武職掌大權，紫微同文武之職權貴非小，陷宮貪汙之官，加羊陀空劫平常。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P2-PACKET",
+      "path": "docs/engineering/release-preparation/quan-loc-liem-trinh-1-r2-units/quan-loc-liem-trinh-1-units-r2.json",
+      "sha256": "44fed34ad74edbd156bb5c18403efcabc4bbeb21f7104ba062d67d5ebf0607a3",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen quan loc liem trinh r2 source units"
+    },
+    {
+      "id": "P1-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source convention registry"
+    },
+    {
+      "id": "P2-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+      "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "p2 conventions registry"
+    },
+    {
+      "id": "P1-RELATIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "runtime relations registry"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "editorial qualifications"
+    },
+    {
+      "id": "P6-PRESENTATION",
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+      "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "presentation contract"
+    },
+    {
+      "id": "DECISION-RECORD:CT13",
+      "path": "docs/planning/adoption/v2/CT13.ai-delegated.v2.json",
+      "sha256": "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-005 AI-delegated adoption record for MDC-CT13/1#CO1-REPORT-BOTH"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:liem_trinh:quan_loc:1",
+      "editorialVersion": "quan-loc-liem-trinh-1-r2-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần luận cung Quan Lộc, mục sao Liêm Trinh chép về trường hợp Liêm Trinh đồng cung với Tham Lang rằng chủ về quyền thế và sự sang quý giữa chốn ồn ào, nhiều việc. Tuy nhiên, ở mục sao Tham Lang cùng phần Quan Lộc, sách lại ghi một lời luận bất lợi đặt song song cho thế hãm địa: rơi vào cung hãm thì bị xem là làm quan tham ô, còn nếu gặp thêm Kình Dương, Đà La, Không, Kiếp thì ở mức bình thường."
+        ],
+        "conditionVi": "Đơn vị áp dụng khi cả Liêm Trinh và Tham Lang cùng tọa thủ tại cung Quan Lộc trên lá số gốc. Sắc thái “giữa chốn náo nhiệt, nhiều việc” là mô tả bối cảnh trong lời văn cổ, không được mã hóa thành một điều kiện kiểm tra bổ sung trên lá số.",
+        "exclusionVi": "Đơn vị này không tự loại trừ khi xuất hiện lời luận đối ứng ở mục Tham Lang mà trình bày cả hai vế song song, không cộng trừ điểm số và không tự chọn một bên thắng. Cụ thể, với thế đồng cung Liêm Trinh và Tham Lang tại hai vị trí Tỵ hoặc Hợi, sách ở mục Tham Lang có nêu cảnh báo bất lợi về cung hãm địa và khi gặp Kình Dương, Đà La, Không, Kiếp; bản đọc đặt rõ vế bất lợi này cạnh lời luận thuận lợi của mục Liêm Trinh để người xem nắm trọn cả hai chiều nghĩa. Phạm vi không mở rộng sang cung đối diện hay tam hợp.",
+        "cautionVi": "Đây là diễn giải theo sách cổ Tử Vi với cả sắc thái thuận lợi lẫn cảnh báo bất lợi được giữ nguyên, không phải lời khẳng định hay dự báo chắc chắn về đạo đức, chức vụ hay sự nghiệp của bất kỳ cá nhân nào. Cụm mô tả “giữa chốn náo nhiệt” không nêu rõ ngành nghề, môi trường hay mốc thời gian.",
+        "detailVi": "Mục sao Liêm Trinh nhấn mạnh quyền thế và danh quý giữa cảnh nhiều việc, bận rộn; còn mục sao Tham Lang cùng phần cung Quan Lộc ghi rõ mặt trái bất lợi khi ở vị trí hãm địa là làm quan tham ô, và nếu hội thêm Kình Dương, Đà La, Không, Kiếp thì chuyển về mức bình thường. Hai lời luận được giữ tách bạch nguyên ý, trong đó danh tính sao Không và Kiếp theo lối gọi tắt của bản chép cổ chưa được tự ý thay thế bằng bộ sao khác.",
+        "relationNoticeVi": "Cùng lá số có Liêm Trinh và Tham Lang tại cung Quan Lộc có thể xuất hiện hai góc đọc khác nhau từ mục Liêm Trinh và mục Tham Lang trong cùng quyển 2; hệ thống trình bày song song hai vế này mà không quy đổi thành điểm số hay gộp thành một kết luận duy nhất. Đơn vị giữ độc lập với cặp Liêm Trinh đồng cung Thất Sát tại cung Quan Lộc.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2, phần luận cung Quan Lộc, mục sao Liêm Trinh đối chiếu song song với mục sao Tham Lang.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "tham_lang"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#CO1-REPORT-BOTH"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2"
+        ]
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "9356a073b2e2ef9bda9fc7f458d2c27ad57782a30d8dc338b7f5ef1fbd24972c",
+          "sourceIds": [
+            "J2-744",
+            "J2-747",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "235378767cafd7519adc778a30872876e06f73a1678f090b1ca048cdd5333054",
+          "sourceIds": [
+            "J2-744",
+            "P1-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "072adf4aae2335cb1bdb20148f255e413e17a19a21f7de08b4dcbb7cb09856d9",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "J2-744",
+            "J2-747",
+            "P1-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "c3b8ee9fef1210343b12acdbe93706ed6137a2082bc75d57ab7ddde618ecb079",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "J2-747",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "53e51b50bfd541f4655a2ec06f2a88f4338cad654c47c24585911cf3d08a93fd",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "J2-744",
+            "J2-747",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "520e9fe9ce6174f4a019a6748ffe6b1bf43c79a5ed2d31c48ea671233c5bf5d7",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "J2-747",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "40da00013e5bdd907b357c2ca97e1817ef08130d81e835561b3943bf4c30dda3",
+          "sourceIds": [
+            "J2-744",
+            "J2-747",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    }
+  ]
+}

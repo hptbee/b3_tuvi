@@ -775,7 +775,7 @@ test('formation-master-inventory.v1.json reconciles 92 formations, 10 RELEASED, 
     const v3P3 = rel.candidates
         .map((c) => ({ unitId: Buffer.from(c.candidateId.replace(/^v3u-/, ''), 'base64').toString('utf8'), publication: c.publication }))
         .filter((x) => x.unitId.startsWith('P3:'));
-    assert.equal(v3P3.filter((x) => x.publication === 'released').length, 10);
+    assert.equal(v3P3.filter((x) => x.publication === 'released').length, 21);
     assert.deepEqual(v3P3.filter((x) => x.publication === 'withheld').map((x) => x.unitId), ['P3:formation:tai_loc_giap_ma:1']);
 
     const c55 = inv.formations.find((e) => e.canonicalId === 'combo_55');

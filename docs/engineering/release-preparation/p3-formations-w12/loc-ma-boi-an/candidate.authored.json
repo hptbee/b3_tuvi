@@ -1,0 +1,182 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-w12-loc-ma-boi-an",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Wave 12.1 pure Ming W1 formation release-preparation package for W3-DISP-22-DINGGUI_08_V2 (Lộc Mã Bội Ấn). Source drafts under formation-completion-2026-12/ remain byte-identical.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-DISP-22-DINGGUI_08_V2",
+    "formationId": "dinggui-08",
+    "formationName": "Lộc Mã Bội Ấn",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+    "definitionDigestV1": "45192723512a6604dd2379675f52b2f93aa998543423058de4ec6bf3dba3a0a6",
+    "tier": "TIER_3_SCOPE007_W1EXT"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-38",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 38,
+      "endLine": 38,
+      "sha256": "f54b2f35f4e9b150ef8d5941fd01c557e51fe22026d2cd227269d87dca975e20",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "5 財印夾祿〔祿守命梁相來夾是也入財官亦然〕祿馬佩印〔馬前有祿印星同宮是也〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Quý Cục, Lộc Mã Bội Ấn)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "SCOPE007-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE007-FORM.ai-delegated.v2.json",
+      "sha256": "e0bcd48fe0e0bf6a9d957846e5e3eb5a8e5d718d271c5cefd2151794e5f3b26c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-007 AI-delegated adoption record for MDC-SCOPE007-FORM/1"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-W1-dinggui-08-v2",
+      "unitId": "P3:formation:loc_ma_boi_an:1",
+      "definitionId": "W3-DISP-22-DINGGUI_08_V2",
+      "formationId": "dinggui-08",
+      "formationName": "Lộc Mã Bội Ấn",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thien_ma",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "loc_ton",
+          "thien_tuong"
+        ],
+        "cohostMode": "HOST_AND_NEXT_BRANCH_LOC_TUONG"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "45192723512a6604dd2379675f52b2f93aa998543423058de4ec6bf3dba3a0a6",
+      "passageDigest": "f54b2f35f4e9b150ef8d5941fd01c557e51fe22026d2cd227269d87dca975e20",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-dinggui-08-loc-ma-boi-an-vi/2-w12",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, mục Định Quý Cục, ghi cách Lộc Mã Bội Ấn là thế Thiên Mã và ấn tinh (Thiên Tướng) cùng Lộc đi liền phía trước Thiên Mã. Trong đơn vị một điều kiện được áp dụng tại đây, cách cục chỉ kích hoạt khi Thiên Mã và Thiên Tướng đồng thủ tại cung Mệnh, còn Lộc Tồn an tại cung kế tiếp theo chiều thuận kim đồng hồ (+1 địa chi tính từ cung Mệnh)."
+        ],
+        "conditionVi": "Đơn vị áp dụng duy nhất khi thỏa đồng thời cả hai điều kiện trên lá số gốc: Thiên Mã và Thiên Tướng cùng tọa thủ tại cung Mệnh, và Lộc Tồn đóng tại cung liền kề phía trước theo chiều thuận kim đồng hồ (tăng thêm 1 địa chi từ cung Mệnh). Hóa Lộc không được thay thế cho Lộc Tồn trong đơn vị này.",
+        "exclusionVi": "Không áp dụng khi thiếu Thiên Mã hoặc Thiên Tướng tại cung Mệnh, khi Lộc Tồn không nằm đúng cung kế tiếp thuận chiều kim đồng hồ (kể cả khi nằm ở cung đối diện, cung kế nghịch chiều trừ 1 địa chi hoặc đồng cung tại Mệnh). Các nhánh đọc lịch sử khác (như Lộc Tồn ở cung kế nghịch, hoặc Thiên Tướng cùng Lộc đứng riêng ở cung kế bên) được giữ làm đối chiếu nguồn và không kích hoạt bởi đơn vị này.",
+        "cautionVi": "Đây là lời phân loại quý cách theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về chức vị hay tài lộc của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Quý Cục ghi vắn tắt Lộc Mã Bội Ấn là thế phía trước Thiên Mã có Lộc và ấn tinh đồng cung. Do cổ văn còn có thể đọc theo chiều thuận (+1) hoặc nghịch (-1) cũng như khác biệt về việc Thiên Tướng đồng thủ hay tách cung và dùng Lộc Tồn thuần hay Hóa Lộc, đơn vị này chỉ mã hóa một cách đọc cụ thể thuận chiều (+1) với Lộc Tồn thuần và công bố minh bạch sự tồn tại của các cách đọc khác.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Thiên Mã cũng như chính tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Quý Cục, mục Lộc Mã Bội Ấn).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "aceb82dd2b38d46181a8d402773ec35ea5d245cd02a3f9e8185c76c91971629b",
+          "sourceIds": [
+            "W1-DINGJU-C-38"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3b59a527536cf83e8c8bdc9a475e97e6541cde447b16181940fe2690212df2b1",
+          "sourceIds": [
+            "W1-DINGJU-C-38",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE007-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "29d35ea50fe538e4dd8b85ba4310683b18cd98c23311c345f76d4d2d6f97604e",
+          "sourceIds": [
+            "W1-DINGJU-C-38",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE007-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "94cc55ad9b8f9219a726434ad6a953e6105f629af729b29b1042202ea8f2676e",
+          "sourceIds": [
+            "W1-DINGJU-C-38",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3141dc431e6429253b9ec8e8f85782fa76d00ff52c91f4d9b0fa8987eb69e83d",
+          "sourceIds": [
+            "W1-DINGJU-C-38"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "d085268bd8cc426eb6ed8384238434063d209e4727903cedddff89d58c8fb8df",
+          "sourceIds": [
+            "W1-DINGJU-C-38",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "2ca87a01b5f409c2a73094b4d3cce60665c1c55db78c1b838789277bf1af9496",
+          "sourceIds": [
+            "W1-DINGJU-C-38"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-DINGJU-C-38",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}
