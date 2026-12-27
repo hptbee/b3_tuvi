@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import axe from 'axe-core';
@@ -45,7 +46,11 @@ import { contextualStarId } from '../tuvi/contextualInterpretations.js';
 import { PRIVATE_PUBLIC_TEXT, isSafePublicText } from '../tuvi/publicTextGuard.js';
 import { item } from '../test/v3PublicFixtures.js';
 import { mapChart } from '../tuvi/chartModel.js';
-import { solarToLunar } from '../../../backend/src/engine/lunar.js';
+// Load b3Calendar.js via native Node ESM require (Node 22) so its internal readFileSync(new URL(..., import.meta.url))
+// receives a real file:// URL instead of Vitest's transformed module URL.
+const { convertB3, publicCalendarBlock } = createRequire(fileURLToPath(import.meta.url))(
+  '../../../backend/src/calendar/b3Calendar.js',
+);
 import { calculateTuVi } from '../../../backend/src/engine/tuviRules.mjs';
 import { normalizeChart } from '../../../backend/src/engine/normalizeChart.js';
 import { hourBranchIndex } from '../../../backend/src/engine/hourBranch.js';
@@ -63,7 +68,9 @@ const AXE_OPTIONS = {
 };
 
 function realChartFixture(birth = { day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' }) {
-  const lunarInfo = solarToLunar(birth.day, birth.month, birth.year);
+  const conversion = convertB3({ day: birth.day, month: birth.month, year: birth.year });
+  if (!conversion.ok) throw new Error(`convertB3 failed in test fixture: ${conversion.code}`);
+  const lunarInfo = { ...conversion.lunar };
   const tuviInfo = calculateTuVi(
     lunarInfo.canIndex,
     lunarInfo.chiIndex,
@@ -80,7 +87,7 @@ function realChartFixture(birth = { day: 15, month: 6, year: 1990, hour: 8, gend
       lunarInfo,
       tuviInfo,
       normalizedChart,
-      calendar: { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null },
+      calendar: publicCalendarBlock(conversion),
     },
   };
 }
@@ -2170,7 +2177,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     });
     let secondaryMatchCount = 0;
     let secondaryUnmatchCount = 0;
-    for (const [palaceId, filterArr] of Object.entries(SECONDARY_CONTRACT_BOUNDED_FILTERS)) {
+    for (const filterArr of Object.values(SECONDARY_CONTRACT_BOUNDED_FILTERS)) {
       const filterSet = new Set(filterArr);
       const matches = sharedTinhHeData.systems.filter((s) => s.definingStars.some((st) => filterSet.has(st))).length;
       secondaryMatchCount += matches;
@@ -3281,6 +3288,86 @@ describe('W6 P6E-T003 — Enrich Layers 2–5 (Mệnh–Thân–Cục, Nhị h�
       delete HTMLElement.prototype.scrollIntoView;
       await expect(user.click(layerTabs[4])).resolves.not.toThrow();
       expect(layerTabs[4]).toHaveAttribute('aria-selected', 'true');
+    } finally {
+      Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, writable: true, value: originalScroll });
+    }
+  });
+
+  it('Wave 8 (A-21 / P7B-T003C): converts fixtures via convertB3 and keeps 11-layer / 3-school parity after split', async () => {
+    const user = userEvent.setup();
+    // A-21 witness: 1961-05-14 is lunar 1/4/1961 under UTC+7 convertB3 (not legacy 30/3)
+    const a21 = realChartFixture({ day: 14, month: 5, year: 1961, hour: 8, gender: 1, name: '' });
+    expect(a21.chartData.lunarInfo.lunarDay).toBe(1);
+    expect(a21.chartData.lunarInfo.lunarMonth).toBe(4);
+    expect(a21.chartData.calendar.certainty).toBe('COMPUTED');
+
+    // Boundary witness: 1967-07-07 natively returns BOUNDARY_UNCERTAIN from convertB3
+    const boundary = realChartFixture({ day: 7, month: 7, year: 1967, hour: 8, gender: 1, name: '' });
+    expect(boundary.chartData.calendar.certainty).toBe('BOUNDARY_UNCERTAIN');
+    expect(isCalendarBoundaryUncertain(boundary.chartData)).toBe(true);
+
+    // Split parity across all 3 school tabs and all 11 layer tabs with ARIA, focus, scroll dedupe, OD-UX-01, and axe-core
+    const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const chartReadings = makeReleasedResource(chartData);
+    const originalScroll = HTMLElement.prototype.scrollIntoView;
+    const scrollSpy = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, writable: true, value: scrollSpy });
+    try {
+      const { container } = render(
+        <ElevenLayerReadingHub chartData={chartData} userInfo={birth} chartReadings={chartReadings} />,
+      );
+      const schoolTabs = within(screen.getByRole('tablist', { name: 'Trường phái đang xem:' })).getAllByRole('tab');
+      const layerTabs = within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getAllByRole('tab');
+      expect(schoolTabs).toHaveLength(SCHOOL_VIEWS.length);
+      expect(layerTabs).toHaveLength(READING_LAYERS.length);
+
+      // Keyboard navigation on layer tablist moves focus and triggers scrollIntoView exactly once (not doubled)
+      layerTabs[0].focus();
+      await user.keyboard('{ArrowRight}');
+      expect(layerTabs[1]).toHaveAttribute('aria-selected', 'true');
+      expect(layerTabs[1]).toHaveFocus();
+      expect(scrollSpy).toHaveBeenCalledTimes(1);
+      expect(scrollSpy).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
+
+      // All 11 layers render their expected heading, linked aria-controls/aria-labelledby, clean text, and zero axe violations
+      for (let i = 0; i < layerTabs.length; i += 1) {
+        await user.click(layerTabs[i]);
+        const tab = layerTabs[i];
+        const panelId = tab.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        expect(panel).not.toBeNull();
+        expect(panel).toHaveAttribute('aria-labelledby', tab.id);
+        expect(within(panel).getByRole('heading', { level: 3 }).textContent).toContain(`Tầng ${i + 1}:`);
+        if (i === 2) {
+          const generalDetails = panel.querySelector('details.hub-general-knowledge');
+          expect(generalDetails).not.toBeNull();
+          expect(generalDetails).not.toHaveAttribute('open');
+        }
+        expect(panel.textContent).not.toMatch(RAW_INTERNAL_ID_RX);
+        expect(panel.textContent).not.toMatch(PRIVATE_PUBLIC_TEXT);
+        const result = await axe.run(container, AXE_OPTIONS);
+        expect(result.violations, `Layer ${i + 1} axe violations`).toEqual([]);
+      }
+
+      // School tabs switch aria-controls/aria-labelledby and project Lai Nhân Cung coordinates ONLY in Bắc Phái
+      await user.click(layerTabs[8]);
+      for (const sTab of schoolTabs) {
+        await user.click(sTab);
+        const sPanelId = sTab.getAttribute('aria-controls');
+        const sPanel = sPanelId ? document.getElementById(sPanelId) : null;
+        expect(sPanel).not.toBeNull();
+        expect(sPanel).toHaveAttribute('aria-labelledby', sTab.id);
+        const text = container.querySelector('.hub-layer-panel').textContent;
+        if (sTab.textContent.includes('Bắc Phái')) {
+          expect(text).toContain('Cung Lai Nhân');
+          expect(text).toContain('Nhất Lục cộng tông');
+          expect(text).toContain('Khí số vị');
+        } else {
+          expect(text).not.toContain('Cung Lai Nhân');
+          expect(text).not.toContain('Nhất Lục cộng tông');
+          expect(text).not.toContain('Khí số vị');
+        }
+      }
     } finally {
       Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, writable: true, value: originalScroll });
     }
