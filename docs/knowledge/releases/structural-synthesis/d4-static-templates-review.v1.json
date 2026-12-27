@@ -1,0 +1,124 @@
+{
+  "schema": "b3.d4-static-templates-editorial-review/1",
+  "policy": "b3-release-policy/3",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "contractId": "MDC-D4-SUMMARY/1",
+  "decisionKey": "MDC-D4-SUMMARY/1#D4-SUMMARY-V1",
+  "targetFile": "backend/src/interpretation/releasedSynthesisSections.js",
+  "originMainCommit": "5678e7e866f1ee66812329009307216cabdc2bd1",
+  "targetFileLfSha256": "bf8d412087da97dab44f59063f6a356633e8b122e709c0ab8255a0acc175c612",
+  "templateSha256": "e0dae7bc126a3535744efb68e532733bbf7b7bb6f42779547777fdd847a5e878",
+  "profileId": "carbon-high-editorial",
+  "provider": "google",
+  "model": "gemini-4-carbon-high",
+  "tier": "default",
+  "reviewedAt": "2026-12-27T07:03:00Z",
+  "decision": "approved",
+  "blockingFindingsCount": 0,
+  "exactObjectNamesVerified": [
+    "SEVEN_THEME_STATIC_SUMMARY_TEMPLATES_VI",
+    "SUMMARY_SECTION_LABELS_VI",
+    "GROUP_LABELS_VI",
+    "SECTION_LABELS_VI",
+    "POLARITY_LABELS_VI",
+    "PALACE_LABELS_VI",
+    "SEVEN_THEME_LABELS_VI"
+  ],
+  "emissionAudit": {
+    "emittedByAuthorizePublicD4Summary": [
+      "SEVEN_THEME_STATIC_SUMMARY_TEMPLATES_VI.STRUCTURAL",
+      "SUMMARY_SECTION_LABELS_VI",
+      "SEVEN_THEME_LABELS_VI",
+      "PALACE_LABELS_VI",
+      "POLARITY_LABELS_VI"
+    ],
+    "withheldOnlyBranchesNotEmittedWhenReleased": [
+      "SEVEN_THEME_STATIC_SUMMARY_TEMPLATES_VI.INCOMPLETE_TRACE",
+      "SEVEN_THEME_STATIC_SUMMARY_TEMPLATES_VI.UNCERTAIN"
+    ],
+    "privateDossierOnlyNotEmittedByAuthorizePublicD4Summary": [
+      "GROUP_LABELS_VI",
+      "SECTION_LABELS_VI"
+    ]
+  },
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "releasedSynthesisSections.js:126-131,1123-1130,3381-3429",
+          "text": "All 7 static label/template objects act strictly as non-interpretive structural index headings over already-released, digest-verified V3 units (D4-R1, D4-R5, D4-R6), inventing zero classical claims and concatenating zero unsourced prose."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "releasedSynthesisSections.js:100-101,2373,2378,2392,3400-3428",
+          "text": "Every theme's STRUCTURAL palace list matches its exact themeSpecs[].palaceScope (treating 'Thân cư' accurately as an overlay rather than a 13th palace), uses 'tọa thủ' (occupies, never 'chủ'/governs), explicitly labels convention-gated units ('đơn vị có điều kiện áp dụng theo quy ước đã thông qua'), and fails closed on calendarUncertain, hourUncertain, or SELECTION_TRACE_INCOMPLETE."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "releasedSynthesisSections.js:126-131,3350,3402-3427",
+          "text": "POLARITY_LABELS_VI preserves all four distinct source valences ('Sách ghi theo chiều thuận lợi', 'Sách ghi theo chiều bất lợi', 'Sách ghi có cả hai chiều', 'Sách ghi không nêu chiều thuận hay bất lợi'). Neutral/mixed units are separated cleanly from supporting/countervailing arrays, every STRUCTURAL template explicitly states 'giữ nguyên đồng thời các chiều thuận, trung tính/hỗn hợp và trái chiều (không bù trừ, không chấm điểm)', and 'Điểm mạnh & điểm cần lưu ý' functions solely as a structural bucket heading without softening any underlying adverse reading."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "releasedSynthesisSections.js:4440,4464,4533,4556",
+          "text": "All 7 target constants use natural, diacritically accurate Vietnamese and retain canonical Sino-Vietnamese palace terms (including 'Nô Bộc' and 'Tật Ách') with 0 raw Han characters and 0 internal code tokens. Inline Phase-4 gap/dispute descriptions merged into d4TraceableSummary ('khóa 0/60', '86 đặc tả vòng đời') are clean of raw IDs/Han and non-evaluative, though slightly technical in register for end-user UI."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "releasedSynthesisSections.js:2061-2070,4046-4053",
+          "text": "School disagreements, declared contradictions, countervailing pairs, unreleased palace gaps ('Chưa có luận giải được phát hành.'), VCD 4-school holds, and abstained cross-palace rules are all surfaced neutrally with winner: null and bothSidesKept: true. Non-blocking structural note: raw buildControlledSevenThemesSynthesis embeds a redundant publicSummary.sevenThemes mirror (~250.6 KiB combined in authorizePublicD4Summary on 1990-06-15), which P6E-T007 route projection appropriately compacts so the public HTTP payload stays well within the 256 KiB cap."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "q1ToQ8": {
+    "Q1": "PASS — Source fidelity: templates introduce zero new astrological claims; every entry is a structural pointer bound to an already-released V3 unit's verbatim attributionVi, unitId, and contentDigest.",
+    "Q2": "PASS — Conditional applicability & scope geometry: all 7 STRUCTURAL theme templates match exact themeSpecs[].palaceScope across 6+1 canonical axes (SYNTH-AX-01..07, preserving tat_ach), respect 'tọa thủ' (occupies != governs) and Thân overlay, and fail closed on incomplete traces or calendar/hour uncertainty.",
+    "Q3": "PASS — Polarity preservation (OD-INTERP-01/02): favourable, unfavourable, mixed, and neutral valences are kept distinct without netting, numeric scoring, winner selection, or euphemistic hiding of adverse readings.",
+    "Q4": "PASS — Vietnamese accuracy & prose hygiene: 0 raw Han characters (/[\\u4e00-\\u9fff]/u), 0 internal code tokens (MDC-*, SCOPE-*, EX-*, CO-*, J1:/J2:) in authored *Vi templates, 0 markup/control/RAW_ID hits, and canonical Sino-Vietnamese palace terminology preserved.",
+    "Q5": "PASS — Disputes, countervailing pairs, and gaps: school differences (Mệnh–Thân, Tài–Quan, 4-school VCD, 60 Tinh Hệ, Tứ Hóa/Lai Nhân Cung, 86 formations) and unreleased/undetermined gaps are disclosed side-by-side without choosing a winner.",
+    "Q6": "PASS — Rule G / zero unsupported or dated predictions: 0 releasePredictionFindings hits and 0 findDatedEventProblems hits across all 76 static strings and 105 live emitted *Vi strings; life_period_tendencies explicitly disclaims event prediction ('không dự đoán sự kiện').",
+    "Q7": "PASS — Provenance & rights constraints (OD-REL-03/04): zero claims of sourceAuthentication ('AUTHENTICATED'), rights clearance ('CLEARED'), or human expert verification ('expertVerified'); Trung Châu uncollated print status is truthfully disclosed.",
+    "Q8": "PASS — Digest & authority lock (D4-R7): authorizePublicD4Summary requires live V2 authority for D4-A + D4-ENTAILMENT-V1 + D4-SUMMARY-V1, verifies (unitId, contentDigest, claimDigest) across all 6 summary sections and 7 themes, and binds static templates to canonical SHA-256 e0dae7bc126a3535744efb68e532733bbf7b7bb6f42779547777fdd847a5e878."
+  },
+  "summary": "Đạt chuẩn biên tập theo b3-release-policy/3 và b3-ai-editorial-rubric/1 (Q1–Q8): toàn bộ 7 hằng số nhãn/mẫu câu tĩnh D4 trong backend/src/interpretation/releasedSynthesisSections.js (templateSha256: e0dae7bc126a3535744efb68e532733bbf7b7bb6f42779547777fdd847a5e878) chỉ đóng vai trò chỉ mục cấu trúc truy vết trên các đơn vị V3 đã phát hành, bảo toàn đầy đủ chiều thuận/bất lợi/trung tính/hỗn hợp (không bù trừ, không chấm điểm, không chọn phe thắng giữa các trường phái), không chứa chữ Hán thô hay mã nội bộ, không đưa ra dự đoán định mệnh/y khoa/sự kiện định ngày, và giữ nguyên trạng thái UNRESOLVED cho xác thực văn bản gốc cùng bản quyền. / Approved under b3-release-policy/3 and b3-ai-editorial-rubric/1 (Q1–Q8): all 7 D4 static Vietnamese template and label constants pass every fidelity, conditionality, polarity, language-hygiene, dispute/gap, Rule-G non-prediction, and provenance/rights gate with zero blocking findings.",
+  "provenanceEvidence": {
+    "reviewSessionKind": "antigravity-subagent-independent-read-only-review",
+    "conversationId": "2cb9e87e-0f2d-48de-9449-654e04ef1ce6",
+    "apiRequestId": "NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME"
+  },
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

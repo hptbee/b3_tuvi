@@ -1359,7 +1359,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     expect(temporalHeld.daiVanParallel.decades).toEqual([]);
     expect(temporalHeld.daiVanParallel.classicalLabel).toContain('cung kế cận');
     expect(temporalHeld.daiVanParallel.classicalLabel).not.toContain('khởi từ số Cục tại cung Mệnh');
-    expect(temporalHeld.calendarUncertainty.has1984Utc7VsUtc8).toBe(true);
+    expect(temporalHeld.calendarUncertainty.has1984Utc7VsUtc8).toBe(false);
     expect(temporalHeld.calendarUncertainty.hasLeapDay15).toBe(true);
     expect(temporalHeld.calendarUncertainty.hasE4bBoundary).toBe(true);
     expect(temporalHeld.calendarUncertainty.boundaryDisclosures).toHaveLength(3);
@@ -1680,12 +1680,64 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1984, hour: 8, gender: 1, name: '' });
     const chart = mapChart(chartData);
 
-    // 1. Temporal boundary notice on COMPUTED 1984 chart must not contradict the 1984 disclosure below it
+    // 1. W11-1 TEMP-PARITY-03 (F1): 1984 divergent span (1984-06-15) fails closed, while non-divergent 1984 (1984-03-15) keeps disclosure without holding
     const temp1984 = buildTemporalDisplayModel(chart, 'Tí', chartData.calendar, chartData.lunarInfo, birth);
-    expect(temp1984.calendarUncertainty.hasUncertainty).toBe(false);
+    expect(temp1984.calendarUncertainty.has1984Utc7VsUtc8).toBe(true);
+    expect(temp1984.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(temp1984.calendarUncertainty.held).toBe(true);
+    expect(temp1984.luuThaiTue).toBeNull();
+    expect(temp1984.daiVanParallel.held).toBe(true);
     expect(temp1984.calendarUncertainty.boundaryDisclosures.length).toBeGreaterThanOrEqual(1);
     expect(temp1984.calendarUncertainty.noticeVi).not.toContain('nằm ngoài vùng ranh giới bất định');
-    expect(temp1984.calendarUncertainty.noticeVi).toContain('có lưu ý ranh giới lịch cần đối chiếu bên dưới');
+    expect(temp1984.calendarUncertainty.noticeVi).toContain('1984');
+
+    const nonDiv1984 = realChartFixture({ day: 15, month: 3, year: 1984, hour: 8, gender: 1, name: '' });
+    const tempNonDiv1984 = buildTemporalDisplayModel(mapChart(nonDiv1984.chartData), 'Tí', nonDiv1984.chartData.calendar, nonDiv1984.chartData.lunarInfo, nonDiv1984.birth);
+    expect(tempNonDiv1984.calendarUncertainty.has1984Utc7VsUtc8).toBe(false);
+    expect(tempNonDiv1984.calendarUncertainty.hasUncertainty).toBe(false);
+    expect(tempNonDiv1984.calendarUncertainty.held).toBe(false);
+    expect(tempNonDiv1984.luuThaiTue).not.toBeNull();
+    expect(tempNonDiv1984.calendarUncertainty.boundaryDisclosures.some((x) => x.id === 'year_1984_utc7_utc8')).toBe(true);
+
+    // W11-1 TEMP-PARITY-01: viewConv leapDay15 fails closed
+    const clean1990 = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const clean1990Chart = mapChart(clean1990.chartData);
+    const tempViewLeap15 = buildTemporalDisplayModel(
+      clean1990Chart,
+      'Mão',
+      clean1990.chartData.calendar,
+      clean1990.chartData.lunarInfo,
+      clean1990.birth,
+      { viewYear: 2023, viewConv: { lunar: { isLeapMonth: true, lunarDay: 15 } } },
+    );
+    expect(tempViewLeap15.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(tempViewLeap15.calendarUncertainty.held).toBe(true);
+    expect(tempViewLeap15.calendarUncertainty.hasViewLeapDay15).toBe(true);
+    expect(tempViewLeap15.luuThaiTue).toBeNull();
+    expect(tempViewLeap15.daiVanParallel.held).toBe(true);
+    expect(tempViewLeap15.calendarUncertainty.boundaryDisclosures.some((d) => d.id === 'view_leap_day_15')).toBe(true);
+
+    // W11-1 TEMP-PARITY-01 (calendar.leapMonthStatus shape from sharedTemporalDisplay.js)
+    const tempViewLeapStatus = buildTemporalDisplayModel(
+      clean1990Chart,
+      'Mão',
+      { ...clean1990.chartData.calendar, leapMonthStatus: { viewIsLeapMonth: true, viewLunarDay: 15 } },
+      clean1990.chartData.lunarInfo,
+      clean1990.birth,
+      { viewYear: 2023 },
+    );
+    expect(tempViewLeapStatus.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(tempViewLeapStatus.calendarUncertainty.hasViewLeapDay15).toBe(true);
+    expect(tempViewLeapStatus.luuThaiTue).toBeNull();
+
+    // W11-1 TEMP-PARITY-02: e4bTetVsLapXuan fails closed
+    const e4bFx = realChartFixture({ day: 8, month: 2, year: 2024, hour: 8, gender: 1, name: '' });
+    const tempE4b = buildTemporalDisplayModel(mapChart(e4bFx.chartData), 'Thìn', e4bFx.chartData.calendar, e4bFx.chartData.lunarInfo, e4bFx.birth);
+    expect(tempE4b.calendarUncertainty.hasE4bBoundary).toBe(true);
+    expect(tempE4b.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(tempE4b.calendarUncertainty.held).toBe(true);
+    expect(tempE4b.luuThaiTue).toBeNull();
+    expect(tempE4b.daiVanParallel.held).toBe(true);
 
     // 2. Phi Tinh topology excludes the 6 DISPUTED_STEM_SLOTS and reports unresolvedEdges
     const tuHoa = buildTuHoaAndFlyingSummary(chart, chartData.lunarInfo, chartData.calendar);

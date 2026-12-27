@@ -7,6 +7,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createApp } from '../src/app.js';
+import {
+    FORBIDDEN_PUBLIC_LEAK_KEYS,
+    FORBIDDEN_PUBLIC_LEAK_SCHEMA_PATTERNS,
+    MAX_REQUEST_BYTES,
+    MAX_RESPONSE_BYTES,
+    MAX_TEMPORAL_SURFACE_BYTES,
+    PUBLIC_STRUCTURAL_SYNTHESIS_SCHEMA,
+    computeD4StaticTemplatesDigest,
+    validatePublicStructuralResponse,
+} from '../src/routes/structuralSynthesisRoutes.js';
+import { loadPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 
 const claimCatalog = JSON.parse(readFileSync(new URL('../../docs/knowledge/interpretation-claims.json', import.meta.url), 'utf8'));
 const CLAIM_IDS = claimCatalog.claims.map((claim) => claim.claimId);
@@ -972,4 +983,228 @@ test('Numerology routes keep their own envelope and share no-store', async () =>
     assert.equal(invalid.status, 400);
     assert.equal(invalid.json.ok, false);
     sameKeys(invalid.json.error, ['code', 'message', 'fields'], 'numerology error');
+});
+
+// ---------------------------------------------------------------- POST /api/v3/structural-synthesis (W11-1 / P6E-T007)
+
+test('POST /api/v3/structural-synthesis: happy path, fail-closed D4 review gate, D5 zero-borrowing, D7 surface, byte caps, and zero leaks', async () => {
+    const digest = computeD4StaticTemplatesDigest();
+    assert.match(digest, /^[a-f0-9]{64}$/);
+    const res = await post('/api/v3/structural-synthesis', {
+        birth: { day: 15, month: 6, year: 1990, hour: 8, gender: 1 },
+        view: { year: 2026, month: 6, day: 15, nominalAge: 37 },
+    });
+    assert.equal(res.status, 200);
+    assertNoStoreJson(res, 'structural-synthesis happy path');
+    const body = res.json;
+    assert.equal(body.schema, PUBLIC_STRUCTURAL_SYNTHESIS_SCHEMA);
+    assert.equal(body.ok, true);
+    assert.equal(body.held, false);
+    assert.equal(body.availability, 'evaluated');
+    assert.deepEqual(body.holdReasons, []);
+    assert.equal(body.scoring, 'NONE');
+    assert.equal(body.netting, false);
+    assert.equal(body.winner, null);
+    assert.equal(body.publication, 'WITHHELD');
+
+    // Committed d4-static-templates-review.v1.json matches computeD4StaticTemplatesDigest() and passes b3-release-policy/3
+    assert.equal(body.d4Summary.availability, 'released');
+    assert.equal(body.d4Summary.templateSha256, digest);
+    assert.equal(body.d4Summary.templateReviewPassed, true);
+    assert.equal(body.d4Summary.method, 'NONE');
+    assert.equal(body.d4Summary.scoring, 'NONE');
+    assert.equal(body.d4Summary.netting, false);
+    assert.equal(body.d4Summary.winner, null);
+    assert.equal(body.d4Summary.freeFormProseAllowed, false);
+    assert.equal(body.d4Summary.publication, 'WITHHELD');
+    assert.ok(body.d4Summary.summary && typeof body.d4Summary.summary === 'object');
+    assert.ok(body.d4Summary.sevenThemes && typeof body.d4Summary.sevenThemes === 'object');
+    assert.equal(body.d4Summary.summary.publicSummary, undefined);
+    assert.equal(body.d4Summary.sevenThemes.publicSummary, undefined);
+
+    // D5 zero-borrowing invariant
+    assert.equal(body.d5Menh.publication, 'WITHHELD');
+    assert.equal(body.d5Menh.borrowedStarsMutateOccupancy, false);
+    assert.equal(body.d5Menh.oppositeStemBorrowed, false);
+    assert.equal(body.d5Menh.brightnessAtEmptyBranch, 'NOT_EVALUATED');
+    assert.equal(body.d5Menh.proseAllowed, false);
+    assert.deepEqual(body.d5Menh.borrowedStarIds, []);
+    assert.deepEqual(body.d5Menh.borrowedUnitIds, []);
+
+    // D7 public temporal surface invariants & byte caps
+    assert.equal(body.d7Temporal.schema, 'b3.public.temporal-surface/1');
+    if (body.d7Temporal.dv5Parallel) {
+        assert.equal(body.d7Temporal.dv5Parallel.dv1Candidate.decadeStem, null);
+        assert.equal(body.d7Temporal.dv5Parallel.dv4Candidate.decadeStem, null);
+    }
+    assert.ok(!res.text.includes('generalTuHoaLibrary'));
+    assert.ok(Buffer.byteLength(res.text, 'utf8') <= MAX_RESPONSE_BYTES);
+    assert.ok(Buffer.byteLength(JSON.stringify(body.d7Temporal), 'utf8') <= MAX_TEMPORAL_SURFACE_BYTES);
+
+    const guard = validatePublicStructuralResponse(body);
+    assert.equal(guard.ok, true, JSON.stringify(guard.violations));
+    // D5 & D7 subtrees have zero claim/locator/approval metadata; D4 carries D4-R7 claim-ID traceability only.
+    assertNoPrivateMetadata(body.d5Menh, 'structural-synthesis d5Menh');
+    assertNoPrivateMetadata(body.d7Temporal, 'structural-synthesis d7Temporal');
+});
+
+test('POST /api/v3/structural-synthesis: D4 review gate fails closed on missing, rejected, digest mismatch, or tampered reviewer metadata', async () => {
+    const digest = computeD4StaticTemplatesDigest();
+    const realAuth = loadPublishedDomainAuthority();
+    const validReview = {
+        schema: 'b3.d4-static-templates-editorial-review/1',
+        policy: 'b3-release-policy/3',
+        contractId: 'MDC-D4-SUMMARY/1',
+        decisionKey: 'MDC-D4-SUMMARY/1#D4-SUMMARY-V1',
+        decision: 'approved',
+        blockingFindingsCount: 0,
+        provider: 'google',
+        model: 'gemini-4-carbon-high',
+        tier: 'default',
+        templateSha256: digest,
+        unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
+    };
+    for (const [label, review, expectPassed] of [
+        ['missing', null, false],
+        ['rejected decision', { ...validReview, decision: 'rejected' }, false],
+        ['digest mismatch', { ...validReview, templateSha256: '0'.repeat(64) }, false],
+        ['wrong schema', { ...validReview, schema: 'wrong/1' }, false],
+        ['wrong policy', { ...validReview, policy: 'b3-release-policy/2' }, false],
+        ['blocking findings', { ...validReview, blockingFindingsCount: 1 }, false],
+        ['unauthorized provider', { ...validReview, provider: 'other' }, false],
+        ['unauthorized model', { ...validReview, model: 'other-model' }, false],
+        ['wrong tier', { ...validReview, tier: 'escalation' }, false],
+        ['claimed rights cleared', { ...validReview, unresolved: { sourceAuthentication: 'UNRESOLVED', rights: 'CLEARED' } }, false],
+        ['approved matching digest', validReview, true],
+    ]) {
+        const srv = await listen(createApp({
+            publicRateLimit: { limit: 100, windowMs: 60000 },
+            structuralSynthesis: { authority: realAuth, d4TemplateReview: review },
+        }));
+        try {
+            const origin = `http://127.0.0.1:${srv.address().port}`;
+            const res = await call('/api/v3/structural-synthesis', {
+                origin,
+                body: { birth: { day: 15, month: 6, year: 1990, hour: 8, gender: 1 }, view: { year: 2026 } },
+            });
+            assert.equal(res.status, 200, label);
+            assert.equal(res.json.d4Summary.templateReviewPassed, expectPassed, label);
+            assert.equal(res.json.d4Summary.availability, expectPassed ? 'released' : 'withheld', label);
+            const guard = validatePublicStructuralResponse(res.json);
+            assert.equal(guard.ok, true, `${label}: ${JSON.stringify(guard.violations)}`);
+        } finally {
+            await closeServer(srv);
+        }
+    }
+});
+
+test('POST /api/v3/structural-synthesis: rejects spoof keys, prototype keys, unknown keys, bad methods, and > 8 KiB body', async () => {
+    const badBodies = [
+        { birth: { ...BIRTH, name: 'Nguyen Van A' } },
+        { birth: { ...BIRTH, notes: 'private note' } },
+        { birth: BIRTH, chart: { palaces: [] } },
+        { birth: BIRTH, boxes: [] },
+        { birth: BIRTH, authority: { adopted: true } },
+        { birth: BIRTH, unknownKey: true },
+        { birth: BIRTH, view: { year: 2026, extra: 1 } },
+        { birth: BIRTH, view: { year: 2026, month: 6 } },
+        { birth: { ...BIRTH, day: '15' } },
+    ];
+    for (const bad of badBodies) {
+        const res = await post('/api/v3/structural-synthesis', bad);
+        assert.equal(res.status, 400, JSON.stringify(bad));
+        assertNoStoreJson(res, 'bad structural-synthesis body');
+        assertCoded(res.json, 'INVALID_STRUCTURAL_SYNTHESIS_REQUEST');
+    }
+    for (const protoKey of ['__proto__', 'constructor', 'prototype']) {
+        const raw = `{"birth":{"day":15,"month":6,"year":1990,"hour":8,"gender":1},"${protoKey}":{"polluted":true}}`;
+        const res = await call('/api/v3/structural-synthesis', { raw });
+        assert.equal(res.status, 400, protoKey);
+        assertCoded(res.json, 'INVALID_STRUCTURAL_SYNTHESIS_REQUEST');
+    }
+    const bigRaw = JSON.stringify({ birth: BIRTH, pad: 'x'.repeat(MAX_REQUEST_BYTES + 100) });
+    const bigRes = await call('/api/v3/structural-synthesis', { raw: bigRaw });
+    assert.equal(bigRes.status, 413);
+    // Route-local express.json({ limit: '8kb' }) rejects whitespace-padded & \uXXXX-escaped wire payloads > 8 KiB
+    const wsPadded = JSON.stringify({ birth: BIRTH }) + ' '.repeat(MAX_REQUEST_BYTES + 64);
+    const wsRes = await call('/api/v3/structural-synthesis', { raw: wsPadded });
+    assert.equal(wsRes.status, 413);
+    const escapedKey = '\\u0062\\u0069\\u0072\\u0074\\u0068';
+    const escapedRaw = `{"${escapedKey}":{"day":15,"month":6,"year":1990,"hour":8,"gender":1}}${' '.repeat(MAX_REQUEST_BYTES)}`;
+    const escRes = await call('/api/v3/structural-synthesis', { raw: escapedRaw });
+    assert.equal(escRes.status, 413);
+
+    assert.equal((await get('/api/v3/structural-synthesis')).status, 404);
+    assert.equal((await post('/api/v3/structural-synthesis/extra', { birth: BIRTH })).status, 404);
+});
+
+test('POST /api/v3/structural-synthesis: fail-closed holds on 1967-07-07, 2117-02-01, hour===23, natal/view leapDay15, e4bTetVsLapXuan, 1984 divergent span, and birth.year 2050 (omitted view)', async () => {
+    const holdCases = [
+        ['1967-07-07 month boundary', { birth: { day: 7, month: 7, year: 1967, hour: 8, gender: 1 }, view: { year: 2026 } }, 'CALENDAR_CERTAINTY_NOT_COMPUTED'],
+        ['2117-02-01 lunar year boundary', { birth: { day: 1, month: 2, year: 2117, hour: 8, gender: 1 }, view: { year: 2120 } }, 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN'],
+        ['hour === 23 late Ty', { birth: { day: 15, month: 6, year: 1990, hour: 23, gender: 1 }, view: { year: 2026 } }, 'DUAL_CANDIDATE_LATE_TY_BOUNDARY'],
+        ['natal leapDay15 2023-04-05', { birth: { day: 5, month: 4, year: 2023, hour: 8, gender: 1 }, view: { year: 2026 } }, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'],
+        ['view leapDay15 2023-04-05', { birth: { day: 15, month: 6, year: 1990, hour: 8, gender: 1 }, view: { year: 2023, month: 4, day: 5 } }, 'VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT'],
+        ['e4bTetVsLapXuan 2024-02-08', { birth: { day: 8, month: 2, year: 2024, hour: 8, gender: 1 }, view: { year: 2026 } }, 'E4B_TET_VS_LAP_XUAN_HOLD'],
+        ['1984 divergent span 1984-06-15', { birth: { day: 15, month: 6, year: 1984, hour: 8, gender: 1 }, view: { year: 2026 } }, 'CALENDAR_1984_UTC7_VS_UTC8_HOLD'],
+        ['birth.year 2050 omitted view (VIEW_PRECEDES_BIRTH_DATE)', { birth: { day: 15, month: 6, year: 2050, hour: 8, gender: 1 } }, 'VIEW_PRECEDES_BIRTH_DATE'],
+    ];
+    for (const [label, body, expectedReason] of holdCases) {
+        const res = await post('/api/v3/structural-synthesis', body);
+        assert.equal(res.status, 200, label);
+        assert.equal(res.json.held, true, label);
+        assert.equal(res.json.availability, 'not_evaluable', label);
+        assert.ok(res.json.holdReasons.includes(expectedReason), `${label}: expected ${expectedReason} in ${JSON.stringify(res.json.holdReasons)}`);
+        assert.equal(res.json.d4Summary.availability, 'withheld', label);
+        assert.equal(res.json.d5Menh.held, true, label);
+        assert.equal(res.json.d5Menh.borrowedStarsMutateOccupancy, false, label);
+        assert.equal(res.json.d7Temporal.held, true, label);
+        assert.equal(res.json.d7Temporal.luuThaiTue, null, label);
+        assert.equal(res.json.d7Temporal.dv5Parallel, null, label);
+        assert.equal(validatePublicStructuralResponse(res.json).ok, true, label);
+    }
+});
+
+test('validatePublicStructuralResponse catches all 29 forbidden keys, 7 schema regexes, raw Han, scoring/netting/winner, and byte caps', () => {
+    const base = {
+        scoring: 'NONE',
+        netting: false,
+        winner: null,
+        d7Temporal: { schema: 'b3.public.temporal-surface/1' },
+    };
+    assert.equal(validatePublicStructuralResponse(base).ok, true);
+    for (const key of FORBIDDEN_PUBLIC_LEAK_KEYS) {
+        const hit = validatePublicStructuralResponse({ ...base, nested: { [key]: 'x' } });
+        assert.equal(hit.ok, false, `must reject key ${key}`);
+    }
+    const schemaSamples = [
+        'b3.private-x',
+        'b3.temporal-assessment/1',
+        'b3.m6-test',
+        'b3.m7-test',
+        'b3.chart-evidence/1',
+        'b3.formations-ast/3-ext',
+        'm6m7ConsistencyAuditor',
+    ];
+    assert.equal(schemaSamples.length, FORBIDDEN_PUBLIC_LEAK_SCHEMA_PATTERNS.length);
+    for (const sample of schemaSamples) {
+        assert.equal(validatePublicStructuralResponse({ ...base, note: sample }).ok, false, `must reject schema ${sample}`);
+    }
+    assert.equal(validatePublicStructuralResponse({ ...base, note: '紫微' }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, '紫微': 'x' }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, 'b3.private-key': 'x' }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, scoring: 'NUMERIC' }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, netting: true }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, winner: 'vn_tam_hop' }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, winnerProfileId: 'vn_tam_hop' }).ok, false);
+    for (const extraScoreKey of ['score', 'scores', 'weightedScore', 'fortuneScore', 'luckScore', 'overallVerdict', 'overallScore']) {
+        assert.equal(validatePublicStructuralResponse({ ...base, [extraScoreKey]: 1 }).ok, false, `must reject ${extraScoreKey}`);
+    }
+    assert.equal(validatePublicStructuralResponse({ ...base, d5Menh: { publication: 'WITHHELD', borrowedStarsMutateOccupancy: true, brightnessAtEmptyBranch: 'NOT_EVALUATED' } }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, d7Temporal: { schema: 'b3.public.temporal-surface/1', dv5Parallel: { dv1Candidate: { decadeStem: 'Giáp' }, dv4Candidate: { decadeStem: null } } } }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, big: BigInt(1) }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, note: 'ngày 15' }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, generalTuHoaLibrary: {} }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, d7Temporal: { schema: 'b3.public.temporal-surface/1', pad: 'a'.repeat(MAX_TEMPORAL_SURFACE_BYTES + 10) } }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, pad: 'a'.repeat(MAX_RESPONSE_BYTES + 10) }).ok, false);
 });

@@ -48,6 +48,30 @@ try {
     }
     for (const method of ['GET', 'POST', 'HEAD']) assert.equal((await fetch(base + '/api/test-direct?NODE_ENV=development', { method })).status, 404);
     assert.equal((await post('/api/charts/generate')).status, 200);
+    // W11-1 structural-synthesis security checks: strict exact-key input, no spoofed authority/chart/PII, no private metadata.
+    const synthOk = await fetch(base + '/api/v3/structural-synthesis', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ birth: { day: 15, month: 6, year: 1990, hour: 8, gender: 1 }, view: { year: 2026 } }),
+    });
+    assert.equal(synthOk.status, 200);
+    const synthBody = await synthOk.json();
+    assert.equal(synthBody.d4Summary.availability, 'released');
+    assert.equal(synthBody.d4Summary.templateReviewPassed, true);
+    assert.equal(synthBody.d5Menh.borrowedStarsMutateOccupancy, false);
+    assert.equal(synthBody.scoring, 'NONE');
+    assert.equal(synthBody.netting, false);
+    assert.equal(synthBody.winner, null);
+    for (const spoof of [
+        { birth: { ...birth, name: 'forged' } },
+        { birth, authority: { adopted: true } },
+        { birth, chart: { ok: true } },
+        { birth, view: { year: 2026, allowLateTySingleChartOverride: true } },
+    ]) {
+        const res = await fetch(base + '/api/v3/structural-synthesis', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(spoof),
+        });
+        assert.equal(res.status, 400);
+    }
     for (const claim of catalog.claims) assert(!logs.join(' ').includes(claim.claimId));
     assert(!logs.join(' ').includes('forged'));
 } finally { console.log = previousLog; console.error = previousError; await close(server); }

@@ -1670,11 +1670,25 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
   );
   const calendarBoundaryUncertain = boundary.isCalendarBoundaryUncertain;
   const hourUncertain = boundary.isHourUncertain;
-  const is1984Utc7VsUtc8 = boundary.has1984YearDisclosure;
+  const has1984Disclosure = boundary.has1984YearDisclosure;
+  const is1984Utc7VsUtc8 = boundary.is1984Divergent;
   const isLeapDay15 = boundary.leapZone === 'day_15';
   const isLeapFirstHalf = boundary.leapZone === 'days_1_14' || boundary.leapZone === 'day_15';
+  const viewLeapLunar = viewOptions?.viewConv?.lunar ?? effectiveCalendar?.viewConv?.lunar ?? null;
+  const viewLeapStatus = effectiveCalendar?.leapMonthStatus ?? viewOptions?.calendarGuard?.leapMonthStatus ?? null;
+  const isViewLeapDay15 = Boolean(
+    viewOptions?.viewLeapDay15 === true
+    || effectiveCalendar?.viewLeapDay15 === true
+    || (viewLeapLunar?.isLeapMonth === true && viewLeapLunar?.lunarDay === 15)
+    || (viewLeapStatus?.viewIsLeapMonth === true && viewLeapStatus?.viewLunarDay === 15),
+  );
+  const isViewLeapFirstHalf = Boolean(
+    isViewLeapDay15
+    || (viewLeapLunar?.isLeapMonth === true && Number.isInteger(viewLeapLunar?.lunarDay) && viewLeapLunar.lunarDay >= 1 && viewLeapLunar.lunarDay <= 15)
+    || (viewLeapStatus?.viewIsLeapMonth === true && Number.isInteger(viewLeapStatus?.viewLunarDay) && viewLeapStatus.viewLunarDay >= 1 && viewLeapStatus.viewLunarDay <= 15),
+  );
   const isE4bBoundary = boundary.e4bWindow;
-  const hasUncertainty = calendarBoundaryUncertain || hourUncertain || isLeapFirstHalf;
+  const hasUncertainty = calendarBoundaryUncertain || hourUncertain || isLeapFirstHalf || isViewLeapFirstHalf || isE4bBoundary || is1984Utc7VsUtc8;
 
   const viewYearParsed = parseStrictIntInRange(viewOptions?.viewYear, 1960, 2199);
   const viewYear = viewYearParsed.value;
@@ -1934,7 +1948,7 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
       ? 'Mốc ngày nằm sau giao thừa Tết Âm lịch nhưng trước tiết Lập Xuân (khác biệt cách xác định năm giữa lịch Tết và lịch tiết khí); hiện chỉ ghi nhận quy ước năm Tết và giữ cảnh báo ranh giới chuyển năm.'
       : 'Mốc ngày nằm trong vùng giao thoa xấp xỉ tiết Lập Xuân (3–5/2) và ranh giới Tết Âm lịch; hiện chỉ ghi nhận quy ước năm Tết và giữ cảnh báo ranh giới chuyển năm.';
   const boundaryDisclosures = Object.freeze([
-    ...(is1984Utc7VsUtc8
+    ...(has1984Disclosure
       ? [Object.freeze({
         id: 'year_1984_utc7_utc8',
         titleVi: 'Lưu ý lịch năm 1984 (UTC+7 so với UTC+8)',
@@ -1946,6 +1960,13 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
         id: 'leap_day_15',
         titleVi: 'Lưu ý ngày 15 tháng nhuận âm lịch',
         noticeVi: 'Ngày 15 tháng nhuận có bất đồng quy ước tách nửa tháng đầu/cuối giữa các phái; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ không hiển thị.',
+      })]
+      : []),
+    ...(isViewLeapDay15
+      ? [Object.freeze({
+        id: 'view_leap_day_15',
+        titleVi: 'Lưu ý ngày 15 tháng nhuận ở ngày xem',
+        noticeVi: 'Ngày xem rơi vào ngày 15 tháng nhuận có bất đồng quy ước tách nửa tháng đầu/cuối giữa các phái; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ không hiển thị.',
       })]
       : []),
     ...(isE4bBoundary
@@ -1960,32 +1981,49 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
   const calendarUncertainty = Object.freeze({
     hasUncertainty,
     held: hasUncertainty,
-    calendarUncertain: calendarBoundaryUncertain || isLeapFirstHalf,
+    calendarUncertain: calendarBoundaryUncertain || isLeapFirstHalf || isViewLeapFirstHalf,
     hourUncertain,
     has1984Utc7VsUtc8: is1984Utc7VsUtc8,
     hasLeapDay15: isLeapDay15,
+    hasViewLeapDay15: isViewLeapDay15,
     hasE4bBoundary: isE4bBoundary,
     e4bWindowStatus: boundary.e4bWindowStatus,
     boundaryDisclosures,
     reasonCode: effectiveCalendar?.reason
       || (isLeapDay15
         ? 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'
-        : (isLeapFirstHalf
-          ? 'LEAP_MONTH_FIRST_HALF_HOLD'
-          : (hourUncertain ? (hourMissingOrUnknown ? 'HOUR_UNKNOWN' : 'HOUR_BOUNDARY_UNCERTAIN') : null))),
+        : (isViewLeapDay15
+          ? 'VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT'
+          : (isLeapFirstHalf
+            ? 'LEAP_MONTH_FIRST_HALF_HOLD'
+            : (isViewLeapFirstHalf
+              ? 'VIEW_LEAP_MONTH_FIRST_HALF_HOLD'
+              : (hourUncertain
+                ? (hourMissingOrUnknown ? 'HOUR_UNKNOWN' : 'HOUR_BOUNDARY_UNCERTAIN')
+                : (isE4bBoundary
+                  ? 'E4B_TET_VS_LAP_XUAN_HOLD'
+                  : (is1984Utc7VsUtc8 ? 'CALENDAR_1984_UTC7_VS_UTC8_HOLD' : null))))))),
     noticeVi: isLeapDay15
       ? 'Ngày 15 tháng nhuận nằm tại ranh giới tranh chấp giữa các phái; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ ở trạng thái chờ.'
-      : isLeapFirstHalf
-        ? 'Ngày nằm trong nửa đầu tháng nhuận âm lịch; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ ở trạng thái chờ.'
-        : calendarBoundaryUncertain && hourUncertain
-        ? 'Ngày âm lịch và giờ sinh đều nằm gần ranh giới chuyển đổi; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ, không suy đoán sự kiện.'
-        : calendarBoundaryUncertain
-          ? 'Ngày sinh gần ranh giới chuyển tháng âm lịch hoặc tiết khí (quanh nửa đêm UTC+7); tọa độ Lưu Thái Tuế và Đại Vận tạm giữ.'
-          : hourUncertain
-            ? 'Giờ sinh nằm gần ranh giới canh giờ hoặc chưa xác định rõ; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ cho tới khi xác nhận giờ sinh.'
-            : boundaryDisclosures.length > 0
-              ? 'Lịch âm và giờ sinh đủ điều kiện tính theo quy ước UTC+7, nhưng có lưu ý ranh giới lịch cần đối chiếu bên dưới.'
-              : 'Lịch âm và giờ sinh nằm ngoài vùng ranh giới bất định theo quy ước UTC+7.',
+      : isViewLeapDay15
+        ? 'Ngày xem rơi vào ngày 15 tháng nhuận tại ranh giới tranh chấp giữa các phái; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ ở trạng thái chờ.'
+        : isLeapFirstHalf
+          ? 'Ngày nằm trong nửa đầu tháng nhuận âm lịch; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ ở trạng thái chờ.'
+          : isViewLeapFirstHalf
+            ? 'Ngày xem nằm trong nửa đầu tháng nhuận âm lịch; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ ở trạng thái chờ.'
+            : calendarBoundaryUncertain && hourUncertain
+              ? 'Ngày âm lịch và giờ sinh đều nằm gần ranh giới chuyển đổi; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ, không suy đoán sự kiện.'
+              : calendarBoundaryUncertain
+                ? 'Ngày sinh gần ranh giới chuyển tháng âm lịch hoặc tiết khí (quanh nửa đêm UTC+7); tọa độ Lưu Thái Tuế và Đại Vận tạm giữ.'
+                : hourUncertain
+                  ? 'Giờ sinh nằm gần ranh giới canh giờ hoặc chưa xác định rõ; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ cho tới khi xác nhận giờ sinh.'
+                  : isE4bBoundary
+                    ? 'Ngày nằm trong vùng giao thoa Tết Âm lịch và tiết Lập Xuân; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ ở trạng thái chờ đối chiếu.'
+                    : is1984Utc7VsUtc8
+                      ? 'Năm 1984 có sai khác múi giờ UTC+7 so với UTC+8; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ ở trạng thái chờ đối chiếu.'
+                      : boundaryDisclosures.length > 0
+                        ? 'Lịch âm và giờ sinh đủ điều kiện tính theo quy ước UTC+7, nhưng có lưu ý ranh giới lịch cần đối chiếu bên dưới.'
+                        : 'Lịch âm và giờ sinh nằm ngoài vùng ranh giới bất định theo quy ước UTC+7.',
   });
 
   const periodStatusLabels = Object.freeze([
