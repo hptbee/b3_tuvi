@@ -1,0 +1,38 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_duong:quan_loc:1",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+  "reviewedDigest": "7e4064d79e0020d534ed2fad081991aa2e5c08e17aae0b8b4b0b4fd737673223",
+  "allegedDefect": "Released prose of P2:thai_duong:quan_loc:1 violates V3 prose-hygiene rules INTERNAL_CODE, RAW_HAN, and SOURCE_LINE_CITATION across publicContent.exclusionVi ('CO-1', 'J2:756-758', 'J2:760-763'), publicContent.sourceExplanationVi ('太陰', '同', '貴顯', '更君科祿權', '更加科權祿', 'J2:740'), publicContent.relationNoticeVi ('J2:746'), and publicContent.attributionVi ('J2:756-758', 'J2:760-763', 'J2:746').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi exposes internal convention code 'CO-1' to public readers, violating V3 prose-hygiene rule INTERNAL_CODE (P7A-T004B).",
+      "evidence": "publicContent.exclusionVi begins with 'Theo quy ước CO-1 của dự án đối với nhóm phụ tinh cùng phần Quan Lộc...'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.sourceExplanationVi exposes raw Han characters to public readers, violating V3 prose-hygiene rule RAW_HAN (P7A-T004B).",
+      "evidence": "publicContent.sourceExplanationVi contains 'Thái Âm (太陰), đồng (同, cùng một cung), quý hiển (貴顯, sang quý, hiển đạt)' and '(更君科祿權)' / '(更加科權祿)' (Han tokens: '太', '陰', '同', '貴', '顯', '更', '君', '科', '祿', '權', '加').",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi expose internal source-line citations, violating V3 prose-hygiene rule SOURCE_LINE_CITATION (P7A-T004B).",
+      "evidence": "publicContent.exclusionVi cites 'J2:756-758' and 'J2:760-763'; publicContent.sourceExplanationVi cites 'J2:740'; publicContent.relationNoticeVi cites 'J2:746'; publicContent.attributionVi cites 'J2:756-758', 'J2:760-763', and 'J2:746'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing internal code 'CO-1', all raw Han characters, and all 'J2:NNN' line citations in editorial.exclusionVi, editorial.sourceExplanationVi, editorial.relationNoticeVi, and editorial.attributionVi with natural Vietnamese chapter/entry descriptions while preserving the Thái Dương + Thái Âm co-host precondition at Quan Lộc, opposite-palace (Phu Thê) and tam hợp disclosures, classical meaning ('Thái Âm đồng, quý hiển'), and favourable polarity, with zero raw Han, J2:NNN locators, internal codes, MDC-* tokens, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "3e0742ff-7bf3-4dca-9279-ae97e05e8a9f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

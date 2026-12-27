@@ -1,0 +1,38 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_tuong:tai_bach:3",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw",
+  "reviewedDigest": "1480a22b06d5bb96d001407ea08388b80186da40594badd19cc30c701c535758",
+  "allegedDefect": "Released prose of P2:thien_tuong:tai_bach:3 violates V3 prose-hygiene rules INTERNAL_MDC, INTERNAL_CODE, and STALE_REVISION_META in publicContent.cautionVi ('MDC-P2SETS/1', 'MDC-D3/1', 'P2-HAO', 'L-10', 'trước đó lời luận được giữ lại').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.cautionVi exposes internal domain-contract identifiers 'MDC-P2SETS/1' and 'MDC-D3/1', violating V3 prose-hygiene rule INTERNAL_MDC (P7A-T004B).",
+      "evidence": "publicContent.cautionVi contains 'cách hiểu chữ “Hao” (MDC-P2SETS/1, P2-HAO) và về Tứ Hóa (MDC-D3/1, L-10)'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.cautionVi exposes internal decision codes 'P2-HAO' and 'L-10', violating V3 prose-hygiene rule INTERNAL_CODE (P7A-T004B).",
+      "evidence": "publicContent.cautionVi contains '(MDC-P2SETS/1, P2-HAO)' and '(MDC-D3/1, L-10)'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.cautionVi exposes stale pre-release gating commentary 'trước đó lời luận được giữ lại', violating V3 prose-hygiene rule STALE_REVISION_META (P7A-T004B).",
+      "evidence": "publicContent.cautionVi ends with 'Lời luận này chỉ được hiển thị sau khi các quyết định về cách hiểu chữ “Hao” (MDC-P2SETS/1, P2-HAO) và về Tứ Hóa (MDC-D3/1, L-10) có hiệu lực; trước đó lời luận được giữ lại.'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction removing the internal contract/decision tokens ('MDC-P2SETS/1', 'MDC-D3/1', 'P2-HAO', 'L-10') and stale pre-publication meta clause ('trước đó lời luận được giữ lại') from editorial.cautionVi while preserving the Thiên Tướng + Tử Vi co-host precondition at Tài Bạch, Hao/Kỵ and opposite/tam hợp exclusion disclosures, classical meaning ('tài khí hoành tiến'), and favourable polarity, with zero raw Han, J2:NNN locators, internal codes, MDC-* tokens, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "3e0742ff-7bf3-4dca-9279-ae97e05e8a9f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

@@ -50,7 +50,7 @@ test('Frozen predecessors and M3:menh:liem_trinh:09 keep 0/237 released digest d
     assert.equal(inv.releasedDigestDriftCount, 0);
     assert.equal(inv.liemTrinh09StarId, tokenOf('M3:menh:liem_trinh:09'));
     assert.equal(inv.liemTrinh09Publication, 'released');
-    assert.equal(inv.liemTrinh09ContentDigest, '18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b');
+    assert.equal(inv.liemTrinh09ContentDigest, '4a3873704c67807dd0e6ffa0b0adf192bed38f8af3b1cde4f7dca55b07ccdc08');
     assert.equal(inv.thatSat19StarId, tokenOf('M3:menh:that_sat:19'));
     assert.equal(inv.thatSat19Publication, 'withheld');
     assert.equal(inv.revisions32Staged, false);

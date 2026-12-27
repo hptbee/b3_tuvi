@@ -43,7 +43,7 @@ const withheldNeedles = (() => {
 })();
 
 const PRIVATE_LEAK_RE = new RegExp(
-    `${SENTINEL}|unitId|contentDigest|sourceRevision|reviewedDigest|aiVerification|reviewer|P[1-7]:|P2M3:|\\bM3:|v3u-|CSI-(?:v\\d+|D)-|CLM-[A-Za-z0-9_.-]+|DE-P\\d+-\\d+|B3-[A-Z]+-v\\d+-\\d+|MDC-(?!(?:P2SETS|D3|P2BR)\\/1(?![A-Za-z0-9_/-]))[A-Z0-9-]+\\/\\d+|docs\\/|backend\\/`,
+    `${SENTINEL}|unitId|contentDigest|sourceRevision|reviewedDigest|aiVerification|reviewer|P[1-7]:|P2M3:|\\bM3:|v3u-|CSI-(?:v\\d+|D)-|CLM-[A-Za-z0-9_.-]+|DE-P\\d+-\\d+|B3-[A-Z]+-v\\d+-\\d+|MDC-[A-Z0-9-]+\\/\\d+|docs\\/|backend\\/`,
     'u',
 );
 

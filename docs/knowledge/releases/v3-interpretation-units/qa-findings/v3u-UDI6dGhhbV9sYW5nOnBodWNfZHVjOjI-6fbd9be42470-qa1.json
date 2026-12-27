@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:tham_lang:phuc_duc:2",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+  "reviewedDigest": "6fbd9be424704ea176ceb1ce7b16caa11bc18f9fddba860026ace95d9be89dcf",
+  "allegedDefect": "Released unit P2:tham_lang:phuc_duc:2 (digest 6fbd9be424704ea176ceb1ce7b16caa11bc18f9fddba860026ace95d9be89dcf) triggers prose-hygiene rule RAW_HAN in publicContent.sourceExplanationVi via raw Han token '福薄' ('福', '薄').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.sourceExplanationVi contains raw Han characters '福薄' ('福', '薄'), violating V3 reader-facing prose-hygiene rule RAW_HAN (P7A-T004A/B).",
+      "evidence": "publicContent.sourceExplanationVi reads: 'Chữ “đồng” ở câu này chỉ Liêm Trinh cùng cung với Tham Lang trong mục Phúc Đức; “phúc mỏng” giữ sắc thái bất lợi của 福薄.'; check-v3-prose-hygiene.mjs flags rule RAW_HAN on sourceExplanationVi.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision replacing raw Han '福薄' in editorial.sourceExplanationVi with clean Vietnamese/Sino-Vietnamese phrasing (e.g., chữ 'phúc bạc' trong nguyên văn) while preserving all preconditions, classical meaning, and unfavourable polarity, with zero raw Han, source-line citations, internal codes, MDC identifiers, or stale revision metadata.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "a90d70b7-65f4-4e8d-acab-bbc75c621ecd"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

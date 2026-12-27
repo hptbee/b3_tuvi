@@ -285,7 +285,7 @@ Author proposals relayed by the integration coordinator. They are not applied: t
 | Menh stars runtime-served | 14 / 14 | derived as above |
 | Cells with a recorded school/source dispute | 27 | ledger snapshot |
 
-> MISMATCH: the derived unserved set (0) differs from `V3_COMMITTED_UNSERVED` (unparsed). Treat the runtime columns as UNKNOWN until reconciled.
+> Derived runtime-served figures agree with `backend/test/fixtures/v3CommittedRelease.mjs` `V3_COMMITTED_UNSERVED` (0 released records not served).
 
 `runtime-served` is `yes` only for released units whose servedUnder decisions are active at the pins; it also needs an evaluable real chart and a Git-capable trusted runtime. It is not a deployment claim. Artifact RELEASED and runtime-served are reported separately: a released unit whose servedUnder cites AUTHORITY_V2 records is not served while the v2 lane is off.
 
@@ -678,16 +678,16 @@ Deterministic empirical evaluation over all **144/144** unique `(menhBranch 0..1
 | Scan window (deterministic) | `1960-01-01`..`1960-02-16` | 47 dates, 559 cast candidates, male-only (`gender: 1`); female (`-1`) not sampled |
 | Runtime `defaultV3Release.releasedCount()` | 1258 | `warm()` = `true`; includes major (226), supporting (1011), and released P3 formations |
 | Occupied major-star placements (`occupiedCount`) | 2016 | 12 per cell across 168 cells |
-| `appliesCount` (`availability === 'released'`) | 308 (15.3%) | empirical serving % = `appliesCount / occupiedCount` |
-| `noApplicableCount` (`no_applicable`) | 916 (45.4%) | chart evaluated cleanly, no released unit matched this placement |
-| `notEvaluableCount` (`not_evaluable`) | 792 (39.3%) | undecided/unresolved domain or runtime condition on this chart |
-| Cells with `appliesCount > 0` | 96 / 168 | 9 full (12/12), 87 partial (1..11/12), 72 zero (0/12) |
+| `appliesCount` (`availability === 'released'`) | 272 (13.5%) | empirical serving % = `appliesCount / occupiedCount` |
+| `noApplicableCount` (`no_applicable`) | 858 (42.6%) | chart evaluated cleanly, no released unit matched this placement |
+| `notEvaluableCount` (`not_evaluable`) | 886 (43.9%) | undecided/unresolved domain or runtime condition on this chart |
+| Cells with `appliesCount > 0` | 93 / 168 | 8 full (12/12), 85 partial (1..11/12), 75 zero (0/12) |
 
 ### Empirical serving grid (`appliesCount/occupiedCount` per cell)
 
 | Palace \ Star | tu_vi | thien_phu | thai_duong | vu_khuc | thien_dong | liem_trinh | thai_am | tham_lang | cu_mon | thien_tuong | thien_co | thien_luong | that_sat | pha_quan |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| menh | 4/12 | 0/12 | 3/12 | 12/12 | 0/12 | 5/12 | 6/12 | 2/12 | 2/12 | 8/12 | 2/12 | 6/12 | 1/12 | 8/12 |
+| menh | 3/12 | 0/12 | 3/12 | 4/12 | 0/12 | 5/12 | 0/12 | 2/12 | 2/12 | 1/12 | 0/12 | 0/12 | 1/12 | 2/12 |
 | phu_mau | 2/12 | 2/12 | 0/12 | 2/12 | 1/12 | 2/12 | 0/12 | 0/12 | 2/12 | 2/12 | 0/12 | 1/12 | 3/12 | 3/12 |
 | phuc_duc | 0/12 | 0/12 | 0/12 | 0/12 | 2/12 | 2/12 | 0/12 | 4/12 | 0/12 | 0/12 | 0/12 | 12/12 | 0/12 | 0/12 |
 | dien_trach | 2/12 | 2/12 | 3/12 | 2/12 | 3/12 | 2/12 | 5/12 | 1/12 | 1/12 | 0/12 | 3/12 | 0/12 | 12/12 | 2/12 |
@@ -704,7 +704,7 @@ Deterministic empirical evaluation over all **144/144** unique `(menhBranch 0..1
 
 | Palace | Occupied | Applies (`released`) | `no_applicable` | `not_evaluable` | Serving `%` | Cells > 0 |
 |---|--:|--:|--:|--:|--:|--:|
-| menh | 168 | 59 | 58 | 51 | 35.1% | 12 / 14 |
+| menh | 168 | 23 | 0 | 145 | 13.7% | 9 / 14 |
 | phu_mau | 168 | 20 | 103 | 45 | 11.9% | 10 / 14 |
 | phuc_duc | 168 | 20 | 96 | 52 | 11.9% | 4 / 14 |
 | dien_trach | 168 | 38 | 66 | 64 | 22.6% | 12 / 14 |
@@ -716,26 +716,26 @@ Deterministic empirical evaluation over all **144/144** unique `(menhBranch 0..1
 | tu_tuc | 168 | 2 | 106 | 60 | 1.2% | 2 / 14 |
 | phu_the | 168 | 23 | 84 | 61 | 13.7% | 8 / 14 |
 | huynh_de | 168 | 8 | 72 | 88 | 4.8% | 8 / 14 |
-| **Total** | **2016** | **308** | **916** | **792** | **15.3%** | **96 / 168** |
+| **Total** | **2016** | **272** | **858** | **886** | **13.5%** | **93 / 168** |
 
 ### Empirical serving per cell (168)
 
 | Palace | Star | Occupied | Applies (`released`) | `no_applicable` | `not_evaluable` | Serving `%` |
 |---|---|--:|--:|--:|--:|--:|
-| menh | tu_vi | 12 | 4 | 8 | 0 | 33.3% |
-| menh | thien_phu | 12 | 0 | 6 | 6 | 0.0% |
-| menh | thai_duong | 12 | 3 | 1 | 8 | 25.0% |
-| menh | vu_khuc | 12 | 12 | 0 | 0 | 100.0% |
-| menh | thien_dong | 12 | 0 | 12 | 0 | 0.0% |
-| menh | liem_trinh | 12 | 5 | 7 | 0 | 41.7% |
-| menh | thai_am | 12 | 6 | 0 | 6 | 50.0% |
-| menh | tham_lang | 12 | 2 | 10 | 0 | 16.7% |
-| menh | cu_mon | 12 | 2 | 10 | 0 | 16.7% |
-| menh | thien_tuong | 12 | 8 | 0 | 4 | 66.7% |
-| menh | thien_co | 12 | 2 | 4 | 6 | 16.7% |
-| menh | thien_luong | 12 | 6 | 0 | 6 | 50.0% |
+| menh | tu_vi | 12 | 3 | 0 | 9 | 25.0% |
+| menh | thien_phu | 12 | 0 | 0 | 12 | 0.0% |
+| menh | thai_duong | 12 | 3 | 0 | 9 | 25.0% |
+| menh | vu_khuc | 12 | 4 | 0 | 8 | 33.3% |
+| menh | thien_dong | 12 | 0 | 0 | 12 | 0.0% |
+| menh | liem_trinh | 12 | 5 | 0 | 7 | 41.7% |
+| menh | thai_am | 12 | 0 | 0 | 12 | 0.0% |
+| menh | tham_lang | 12 | 2 | 0 | 10 | 16.7% |
+| menh | cu_mon | 12 | 2 | 0 | 10 | 16.7% |
+| menh | thien_tuong | 12 | 1 | 0 | 11 | 8.3% |
+| menh | thien_co | 12 | 0 | 0 | 12 | 0.0% |
+| menh | thien_luong | 12 | 0 | 0 | 12 | 0.0% |
 | menh | that_sat | 12 | 1 | 0 | 11 | 8.3% |
-| menh | pha_quan | 12 | 8 | 0 | 4 | 66.7% |
+| menh | pha_quan | 12 | 2 | 0 | 10 | 16.7% |
 | phu_mau | tu_vi | 12 | 2 | 10 | 0 | 16.7% |
 | phu_mau | thien_phu | 12 | 2 | 10 | 0 | 16.7% |
 | phu_mau | thai_duong | 12 | 0 | 12 | 0 | 0.0% |

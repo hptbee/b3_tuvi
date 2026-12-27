@@ -1,0 +1,1512 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoy",
+      "baseDigest": "6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-399"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Liêm Trinh có câu “Thất Sát đồng, quân lữ xuất thân”. Theo nghĩa chữ: Liêm Trinh đồng cung với Thất Sát tại Quan Lộc thì sách nói đến việc xuất thân hay khởi đầu từ quân ngũ, binh nghiệp."
+        ],
+        "conditionVi": "Liêm Trinh và Thất Sát cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
+        "exclusionVi": "Câu không nêu điều kiện loại trừ nào, nên B3 không đặt điều kiện loại trừ. Phần mở đầu mục (“Liêm Trinh nhập miếu”) và các câu khác trong cùng dòng được xét riêng; B3 không coi phần mở đầu đó là điều kiện cổng của câu này. Lý do: theo các bảng độ sáng thông dụng, Liêm Trinh không ở miếu tại hai cung Sửu và Mùi, mà cặp Liêm Trinh và Thất Sát đồng cung chỉ xuất hiện ở hai cung ấy; nếu đặt điều kiện nhập miếu thì câu này gần như không bao giờ áp dụng được. Có nên coi phần mở đầu là điều kiện hay không vẫn là câu hỏi chưa được quyết định, vì quy ước độ sáng chưa được thông qua; B3 cũng chưa quyết định việc gắn các câu khác trong dòng vào câu này.",
+        "cautionVi": "Câu này chỉ nêu nguồn gốc, xuất thân (quân lữ), không nêu tốt hay xấu, thành hay bại; vì vậy B3 đọc nó ở sắc thái trung tính. Đây không phải lời khuyên theo nghề quân, cũng không phải dự đoán chắc chắn về nghề của người xem.",
+        "detailVi": "Câu gốc nói: Thất Sát, “đồng” (cùng cung), “quân lữ” (quân ngũ), “xuất thân” (xuất thân hoặc buổi đầu bước vào sự nghiệp). Cách đọc dừng ở nghĩa chữ, không gắn thêm đánh giá cát hay hung.",
+        "relationNoticeVi": "Cùng một cặp Liêm Trinh và Thất Sát ở Quan Lộc còn được nhắc ở một mục khác của cùng cung Quan Lộc trong sách. Những lời luận từ các mục riêng biệt không được B3 cộng trừ thành điểm số hay một kết luận chung, và B3 không kết luận chúng mâu thuẫn hay bổ sung cho nhau.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "443d7f80247b636bf0a81d9f8ae894a0882bd20057b8771573e458d5d6417417",
+          "sourceIds": [
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "88f7eccb6a031e6ccf37a6e2222fdcc9b3afa478b2812c3132ad856bbd82e609",
+          "sourceIds": [
+            "J2-744",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "fbf0e7e9a826952954cab7eafc05d6419f70d6f3eee91800fc3a73cf3199f156",
+          "sourceIds": [
+            "J2-744",
+            "J2-753",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "4827771ffbda9e84edef25b830592992197ad20f4016ff955e12ac6dccf27d78",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "9ca488ae0f1be07905a8babb7a441ed88add6985b30f7af70052b03cb67706ce",
+          "sourceIds": [
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a4777fe5ec3b4d94f390d12f1a5b47c08767f95cb2d9b007c0ceab2f92816fbf",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "J2-753",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION",
+            "QUAN-LOC-RELATIONS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6279fd4f7239fa027b42a4403997f1bdd432e4270f1ca55ee28de61fc67484fe",
+          "sourceIds": [
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        }
+      ],
+      "rationale": "W12-2 P7A-T004B: remove reader-facing prose-hygiene tokens (RAW_HAN) from P2:liem_trinh:quan_loc:2 while preserving all preconditions, polarity, classical meaning, and palace disclosures."
+    },
+    {
+      "starId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+      "baseDigest": "7e4064d79e0020d534ed2fad081991aa2e5c08e17aae0b8b4b0b4fd737673223",
+      "revision": 3,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-400"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, mục sao Thái Dương ghi câu “Thái Âm đồng, quý hiển”. Theo nghĩa chữ của câu này, khi Thái Dương và Thái Âm đồng cung tại Quan Lộc thì sách luận chủ về đường công danh hiển vinh, sang quý."
+        ],
+        "conditionVi": "Thái Dương cùng đồng cung với Thái Âm tại cung Quan Lộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Đây là điều kiện duy nhất được mã hóa ở vế áp dụng; độ sáng hai sao, cung đối chiếu hay câu mở đầu nhập miếu không được gộp làm điều kiện của vế này.",
+        "exclusionVi": "Theo quy ước xét nhóm phụ tinh cùng phần cung Quan Lộc trong quyển 2, lời luận bị loại trừ khi Hỏa Tinh có mặt tại Quan Lộc hoặc khi Văn Khúc, Tả Phù, Hữu Bật đi cùng Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp ngay tại Quan Lộc. Các nhánh có Hữu Bật, Kình Dương, Linh Tinh gắn với điều kiện hãm cung và nhánh có Đà La gắn với tập cát tinh chưa định nghĩa hiện được xếp trạng thái chưa phân giải do bảng độ sáng và tập sao tương ứng chưa được quyết định. Nếu Văn Khúc, Tả Phù hoặc Hữu Bật ở Quan Lộc mà sát tinh đi kèm chỉ nằm ở cung đối diện (Phu Thê), việc có loại trừ hay không phụ thuộc quy ước mở rộng cung đối diện của dự án nên bản đọc giữ trạng thái chưa hiển thị công khai khi quy ước chưa có hiệu lực. Khi các phụ tinh hoặc sát tinh nói trên chỉ nằm ở hai cung tam hợp với cung Quan Lộc (ngoài bản cung và cung đối diện), ứng dụng không xét đến và không tự động đánh giá hay loại trừ vế nền theo quy ước hiện hành; theo cách hiểu mở rộng xét cả tam phương tứ chính, các câu phụ tinh và sát tinh liên quan trong phần cung Quan Lộc cần được đối chiếu thêm và được nêu rõ ở đây, không bị bỏ qua.",
+        "cautionVi": "Đây là nhận định truyền thống về khuynh hướng thuận lợi cho danh vị khi hai sao này đồng cung, không phải kết luận chắc chắn cho từng cá nhân cụ thể. Bản đọc không nêu cấp bậc hay thời điểm ứng nghiệm cụ thể và không thay thế cho các lời luận bất lợi hoặc điều kiện ngoại lệ khác trên cùng lá số.",
+        "detailVi": "Câu chữ gốc gồm Thái Âm, “đồng” (cùng một cung), “quý hiển” (sang quý, hiển đạt). Về mặt văn bản nguồn, câu đứng sau trong bản chép đối chiếu chép là “Tả Hữu Xương Khúc Khôi Việt đồng canh quân Khoa Lộc Quyền”, trong khi một bản khắc khác chép “canh gia Khoa Quyền Lộc”, còn khi đối chiếu các bản chép khác nhau, có sự sai khác giữa Văn Xương và Văn Khúc ở một câu phụ tinh liên quan của Thái Dương tại Quan Lộc; các biến thể chữ này thuộc những vế khác của mục Thái Dương và không làm đổi nghĩa câu “Thái Âm đồng, quý hiển”.",
+        "relationNoticeVi": "Trên cùng lá số có Thái Dương và Thái Âm đồng cung tại Quan Lộc, mục sao Thái Âm có câu luận về thế hãm địa của Thái Âm với ý khí cao mà dễ bị ngang trái làm trở ngại khó hiển đạt, đồng thời có câu riêng về hội chiếu Thái Dương (khác với đồng cung). Ngoài ra, các bản chép có ghi nhận khác biệt về văn tinh (Văn Xương và Văn Khúc) ở mục Thái Dương tại Quan Lộc; hai góc nhìn từ mục Thái Dương và mục Thái Âm được trình bày song song thay vì cộng trừ hay triệt tiêu lẫn nhau.",
+        "attributionVi": "Trích từ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc, mục Thái Dương và các mục phụ tinh liên quan), tham chiếu đối chiếu với mục Thái Âm.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "132aa070ade2b234cf88110990df93891b4a5e892423e0bdaa986be874e0400a",
+          "sourceIds": [
+            "J2-740",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "00008af36ff6d6e2833011ecdfcf5f6dbcb20840c39e603715e9078d6514ca8f",
+          "sourceIds": [
+            "J2-740",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "4bc49f9212419ddb14ea652e082c9be70f04c8778505b79d76092b5f366b3373",
+          "sourceIds": [
+            "J2-740",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2647e0640fb23080dedfdbcc1809293368574e45592a60ec72bd83cf28ad3acc",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-740",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "a29db226beb87f8bcf95719de5a17afcdf2e23b66eb533121d94d3fedc6244b6",
+          "sourceIds": [
+            "J2-740",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "bf1b3a4e6cef74176c1117064d81fc8bad9711030cb9723d90222a5d49c644fd",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-740",
+            "J2-746",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "4eba1ffbf1c95a7bb849416e67717c51879ab10cd4fc427bff089cf8de05971f",
+          "sourceIds": [
+            "J2-740",
+            "J2-746",
+            "J2-756",
+            "J2-757",
+            "J2-758",
+            "J2-760",
+            "J2-761",
+            "J2-762",
+            "J2-763",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        }
+      ],
+      "rationale": "W12-2 P7A-T004B: remove reader-facing prose-hygiene tokens (INTERNAL_CODE, RAW_HAN, SOURCE_LINE_CITATION) from P2:thai_duong:quan_loc:1 while preserving all preconditions, polarity, classical meaning, and palace disclosures."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg",
+      "baseDigest": "ff0395bc83af66567eec51fd07bfd15cc19886451d2b9da2ff48b02762cd50ff",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-401"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư luận Thiên Tướng ở cung Tài Bạch: “phú túc”, tức tiền của đầy đủ, sung túc."
+        ],
+        "conditionVi": "Thiên Tướng ở cung Tài Bạch và là chính tinh duy nhất trong cung (theo cách an sao: ở Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi). Khi Thiên Tướng đồng cung Tử Vi, Vũ Khúc hoặc Liêm Trinh, mục Thiên Tướng có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Lời luận nói về tiền của, tài lộc (tài bạch); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Tướng, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp Hao Kỵ, thành bại vô tích tụ”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hao hoặc Kỵ thì có thành có bại, không tích tụ được; khi đó lời luận bất lợi này chi phối và lời luận trên không áp dụng. Chữ “Hao” trong câu này được hiểu là Đại Hao hoặc Tiểu Hao (gặp một trong hai sao là đủ); khi lời luận bị loại vì Hao, kết quả nêu rõ sao nào đã gặp. Có cách hiểu khác chỉ tính Đại Hao; theo cách hiểu ấy, Tiểu Hao một mình không loại lời luận. Phá Quân không được tính là Hao. Chữ “Kỵ” được hiểu là Hóa Kỵ (theo năm sinh) nằm ở cung Tài Bạch. Bảng an Tứ Hóa không có trong quyển 2 của sách; chỉ dùng những trường hợp mà các bảng của các trường phái đã đăng ký đều thống nhất. Với can Canh, các trường phái an Hóa Kỵ khác nhau, nên chưa xác định được và sự khác biệt giữa các trường phái được nêu rõ; lời luận bất lợi không bị ẩn đi vì lý do ấy. Cũng có cách hiểu thiểu số cho rằng “Kỵ” ở đây chỉ Đà La; cách hiểu ấy được ghi nhận. Lời luận cũng không được hiển thị khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: các mục của những sao này trong cùng phần Tài Bạch có câu gắn với độ sáng của sao (chưa có bảng được chấp nhận) hoặc với “Hao Kỵ”, “gia Kỵ” mà gói nghiên cứu này chưa xét lại, nên chưa xác định được. Khi các sao bất lợi ấy chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nhưng bộ máy hiện hành chỉ xét tại cung Tài Bạch, không xét cung đối diện (xung chiếu) nên không tự động ẩn hay loại trừ lời luận khi các sao ấy chỉ ở cung đối diện (phạm vi mở rộng sang cung đối diện giữ ở trạng thái lưu ý tham khảo tùy quy ước). Khi các sao thuộc phạm vi kiểm tra của đơn vị (sáu sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), Hóa Kỵ, Đại Hao và Tiểu Hao) chỉ nằm ở hai cung tam hợp với cung Tài Bạch (ngoài bản cung và cung đối diện), ứng dụng không xét đến và không tự động đánh giá hay loại trừ lời luận; theo cách hiểu mở rộng xét cả tam phương tứ chính (khi phạm vi cổ văn còn bỏ ngỏ), các câu liên quan cần được đối chiếu thêm và được nêu rõ ở đây, không bị bỏ qua.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về tiền bạc, tài sản thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số. Các quy ước về cách hiểu chữ “Hao” và về Tứ Hóa của đơn vị này đã được áp dụng rõ ràng theo hồ sơ hiện hành.",
+        "detailVi": "Câu “Thiên Tướng phú túc” là câu mở đầu mục Thiên Tướng trong cung Tài Bạch. Câu gốc không nêu điều kiện về tuổi, giới tính hay độ sáng của sao.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Tướng đứng một mình ở cung Tài Bạch. Khi Thiên Tướng đồng cung chính tinh khác, mục Thiên Tướng có các câu riêng (với Tử Vi: “tài khí hoành tiến”; với Vũ Khúc: “gia tứ sát bách công sinh tài”; với Liêm Trinh: “thương cổ sinh tài”). Các câu ấy được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Tướng trong phần cung Tài Bạch.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), dựa trên bản chép iztro."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "2cd3cf96ebc8e4edcbe31c68fd2719d8124e55e9395d65fa82615063a1b2af82",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "64da787d5130fccc49a94ee984c5aed3ae3d9d196abd39bd531b716e8d99cfb7",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "3caa5ec8360f7e606ce14bed936f4150d4e876650260017c5a5242ad1e99f4f2",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "88883130d18f13d246be40e2100dda40bc04bbc841371e0245c4dae4e052a4a3",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f31684f0f8594c213f1aee01e9367687eaabeb67d11741be6588f9733c89daec",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "0abd44f8d40cf931e827ed31d484413d11ef55a1cdbab8e51bad4d7c80e7a5a0",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "9a1cb188e68d251cd468b6f2cd8520c6219fc5cbcaba289568b4bfe5958d22dc",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "311d44119e58b487dfc3c164cdc758f983e1111c81eabc08bb61ee98dbe82a20",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        }
+      ],
+      "rationale": "W12-2 P7A-T004B: remove reader-facing prose-hygiene tokens (INTERNAL_CODE, INTERNAL_MDC, STALE_REVISION_META) from P2:thien_tuong:tai_bach:2 while preserving all preconditions, polarity, classical meaning, and palace disclosures."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw",
+      "baseDigest": "1480a22b06d5bb96d001407ea08388b80186da40594badd19cc30c701c535758",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-402"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư luận Thiên Tướng ở cung Tài Bạch: đồng cung Tử Vi thì “tài khí hoành tiến”, tức tiền của đến nhiều và bất ngờ."
+        ],
+        "conditionVi": "Thiên Tướng và Tử Vi phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về tiền của, tài lộc (tài bạch); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Tướng, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp Hao Kỵ, thành bại vô tích tụ”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hao hoặc Kỵ thì có thành có bại, không tích tụ được; khi đó lời luận bất lợi này chi phối và lời luận trên không áp dụng. Câu cuối mục này được hiểu là áp dụng cho cả câu về cặp sao; có cách hiểu khác cho rằng nó không áp dụng cho câu này, cách hiểu ấy được ghi nhận. Chữ “Hao” trong câu này được hiểu là Đại Hao hoặc Tiểu Hao (gặp một trong hai sao là đủ); khi lời luận bị loại vì Hao, kết quả nêu rõ sao nào đã gặp. Có cách hiểu khác chỉ tính Đại Hao; theo cách hiểu ấy, Tiểu Hao một mình không loại lời luận. Phá Quân không được tính là Hao. Chữ “Kỵ” được hiểu là Hóa Kỵ (theo năm sinh) nằm ở cung Tài Bạch. Bảng an Tứ Hóa không có trong quyển 2 của sách; chỉ dùng những trường hợp mà các bảng của các trường phái đã đăng ký đều thống nhất. Với can Canh, các trường phái an Hóa Kỵ khác nhau, nên chưa xác định được và sự khác biệt giữa các trường phái được nêu rõ; lời luận bất lợi không bị ẩn đi vì lý do ấy. Cũng có cách hiểu thiểu số cho rằng “Kỵ” ở đây chỉ Đà La; cách hiểu ấy được ghi nhận. Lời luận cũng không được hiển thị khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: các mục của những sao này trong cùng phần Tài Bạch có câu gắn với độ sáng của sao (chưa có bảng được chấp nhận) hoặc với “Hao Kỵ”, “gia Kỵ” mà gói nghiên cứu này chưa xét lại, nên chưa xác định được. Khi các sao bất lợi ấy chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nhưng bộ máy hiện hành chỉ xét tại cung Tài Bạch, không xét cung đối diện (xung chiếu) nên không tự động ẩn hay loại trừ lời luận khi các sao ấy chỉ ở cung đối diện (phạm vi mở rộng sang cung đối diện giữ ở trạng thái lưu ý tham khảo tùy quy ước). Khi các sao thuộc phạm vi kiểm tra của đơn vị (sáu sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), Hóa Kỵ, Đại Hao và Tiểu Hao) chỉ nằm ở hai cung tam hợp với cung Tài Bạch (ngoài bản cung và cung đối diện), ứng dụng không xét đến và không tự động đánh giá hay loại trừ lời luận; theo cách hiểu mở rộng xét cả tam phương tứ chính (khi phạm vi cổ văn còn bỏ ngỏ), các câu liên quan cần được đối chiếu thêm và được nêu rõ ở đây, không bị bỏ qua.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về tiền bạc, tài sản thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số. Các quy ước về cách hiểu chữ “Hao” và về Tứ Hóa của đơn vị này đã được áp dụng rõ ràng theo hồ sơ hiện hành.",
+        "detailVi": "Câu “Tử Vi đồng tài khí hoành tiến” thuộc mục Thiên Tướng; “hoành tiến” là tiền của đến bất ngờ, ngoài dự tính, và được giữ nguyên nghĩa ấy. Câu gốc không nêu điều kiện về tuổi, giới tính hay độ sáng của sao.",
+        "relationNoticeVi": "Mục Tử Vi trong phần Tài Bạch luận cùng cặp sao này theo cách khác: “Thiên Tướng đồng tài bạch súc tích”, tức tiền của tích tụ được. Hai câu thuộc hai mục khác nhau, cùng là lời luận cát lợi nhưng nói khác nhau; chúng được nêu song song, không gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Tướng trong phần cung Tài Bạch.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), dựa trên bản chép iztro."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "81539b08913966ca371c2ccd83e8c4b4cc8f61753b7feecefbd83f70c7359ac6",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "f7d5f51504d549a7a476239b150c754e85a625a134c4302a36efd37854216cd0",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "3404934622a9d14f1f85a5c231d162ceae6231dcd94b20962b2992f253ccae02",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "88883130d18f13d246be40e2100dda40bc04bbc841371e0245c4dae4e052a4a3",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "31951081d568871890cafed65b82cb14ca8baca5242a8efeaf9f43c03c4fa30f",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "b11ef3e0e6a49125f05d900d18b8b15b76fdf82bace9e1caef964cf135837882",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "9a1cb188e68d251cd468b6f2cd8520c6219fc5cbcaba289568b4bfe5958d22dc",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "311d44119e58b487dfc3c164cdc758f983e1111c81eabc08bb61ee98dbe82a20",
+          "sourceIds": [
+            "J2-634",
+            "J2-648",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-SETS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        }
+      ],
+      "rationale": "W12-2 P7A-T004B: remove reader-facing prose-hygiene tokens (INTERNAL_CODE, INTERNAL_MDC, STALE_REVISION_META) from P2:thien_tuong:tai_bach:3 while preserving all preconditions, polarity, classical meaning, and palace disclosures."
+    },
+    {
+      "starId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
+      "baseDigest": "4fd33c4c4c2cff68f9b227f581abe559c19682645a832444249a03fd142bf05d",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-403"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, mục sao Liêm Trinh ghi câu “Tham Lang đồng khiếm lực”. Theo nghĩa chữ, Liêm Trinh đồng cung với Tham Lang tại cung Nô Bộc thì thuộc hạ, người cộng sự hoặc bạn bè kém đắc lực."
+        ],
+        "conditionVi": "Liêm Trinh và Tham Lang cùng đồng cung tại cung Nô Bộc. Chỉ điều kiện đồng cung hai sao này được mã hóa ở vế áp dụng; không gán thêm hạn chế chi cung hay độ sáng.",
+        "exclusionVi": "Bản đọc tách bạch nguồn câu gốc ở mục Liêm Trinh với các mục khác và nêu đủ các phương án quy ước còn mở: mục Liêm Trinh chỉ ghi bốn sát tinh ở vế cuối “gia Dương Đà Hỏa Linh bất vượng, hội tẩu” (gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh — tuyệt đối không ghi Không Kiếp), nên quy ước loại trừ sát tinh chỉ dùng bốn sát tinh này tại Nô Bộc (phương án thay thế cấp từng vế giữ vế cuối tách riêng khỏi câu đồng cung Tham Lang) và quy ước mở rộng cung đối diện cũng chỉ xét bốn sát tinh đó khi ở cung đối diện (phương án thay thế chỉ xét chính cung không xét đối cung). Riêng hai sao Địa Không, Địa Kiếp cùng Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn được giữ ở trạng thái chưa phân giải riêng theo quy ước xét nhóm phụ tinh xuất phát từ các mục phụ tinh trong phần cung Nô Bộc (và mục đồng cung Tham Lang có chép “Không Kiếp”), chứ không suy diễn vào vế của mục Liêm Trinh; phương án thay thế theo hướng trình bày song song các câu phụ tinh. Khi các sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (thuộc vế cuối) hoặc Địa Không, Địa Kiếp (thuộc mục Tham Lang và các mục phụ tinh) chỉ ở hai cung tam hợp với cung Nô Bộc, ứng dụng không xét đến và không loại trừ vế nền; theo cách hiểu xét cả tam phương tứ chính, vế bất lợi “gia Dương Đà Hỏa Linh bất vượng, hội tẩu” và các câu liên quan trong mục Tham Lang và các mục phụ tinh cùng cung có thể được xét áp dụng và được nêu rõ ở đây, không bị bỏ qua.",
+        "cautionVi": "Đây là lời luận bất lợi truyền thống về quan hệ với cấp dưới và bạn bè, không phải nhận định chắc chắn về đời sống thực tế.",
+        "detailVi": "Câu “Tham Lang đồng khiếm lực” thuộc mục Liêm Trinh mục Liêm Trinh phần Nô Bộc. Vế cuối mục Liêm Trinh chỉ nêu tứ sát Dương Đà Hỏa Linh, khác với mục Tham Lang của mục Tham Lang (“Liêm Trinh đồng diệc thiểu... gia Dương Đà Hỏa Linh Không Kiếp...”); bản kế nhiệm này phân định rõ xuất xứ từng nhóm sao.",
+        "relationNoticeVi": "Mục Tham Lang trong phần Nô Bộc đọc riêng câu “Liêm Trinh đồng diệc thiểu” cùng vế sáu sát tinh của mục ấy; hai mục được trình bày song song và không gộp chung hay cộng trừ.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc, mục Liêm Trinh, đối chiếu mục Tham Lang và các mục phụ tinh liên quan).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "ca1fa7502353ee597c4bb7fa8448a505459ab250d7152baa3eeb043cdfc25e3d",
+          "sourceIds": [
+            "J2-718",
+            "J2-721",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "42b20f0be4c69429772aeb1b6c7478563fd58a07823f86409fd2b3070dc1d883",
+          "sourceIds": [
+            "J2-718",
+            "J2-721",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "421d5cd39a4809af84a682ca7e03bb2c50d9ccc157c518240a30ac9d80d9acdf",
+          "sourceIds": [
+            "J2-718",
+            "J2-721",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "18329af1a617f8d775f3b281a43aa08b4341088b3a9b8536e75669a987683554",
+          "sourceIds": [
+            "J2-718",
+            "J2-721",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3fba90875945d97b059e74b04aa41d783b86d8f5c2ede44e004075ac9b1efc1c",
+          "sourceIds": [
+            "J2-718",
+            "J2-721",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "608973eb4654cf79712fd0a74cd585b777848f4c03666488626f63686b5f0058",
+          "sourceIds": [
+            "J2-718",
+            "J2-721",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "fdcfb15cddf44df471f9e0d90063260bfb7c3c8017b10ab9dac65cdf0986d363",
+          "sourceIds": [
+            "J2-718",
+            "J2-721",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-718",
+            "J2-721",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ],
+      "rationale": "W12-2 P7A-T004B: remove reader-facing prose-hygiene tokens (INTERNAL_CODE, SOURCE_LINE_CITATION) from P2:liem_trinh:no_boc:1 while preserving all preconditions, polarity, classical meaning, and palace disclosures."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ",
+      "baseDigest": "2a7f5ede5df2931c3c5606017178e5a403549cfbbc36d1701b886d147c3e05ed",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-404"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, mục sao Thiên Lương ghi câu “Thiên Lương phú túc nhập miếu thượng đẳng phú quý”. Theo đúng nguyên văn, Thiên Lương đứng một mình ở vị trí nhập miếu tại cung Tài Bạch thì tiền tài sung túc, thuộc bậc phú quý thượng đẳng (còn cùng mục nêu hãm cung thì vất vả cầu tài qua ngày)."
+        ],
+        "conditionVi": "Thiên Lương là chính tinh duy nhất tại cung Tài Bạch và ở đúng vị trí nhập miếu theo bảng độ sáng quyển 2 (không tự mở rộng sang vị trí vượng). Ngoài ra, theo quy ước phạm vi xét đồng cung đối với trường hợp đồng cung Thái Dương (vốn không có câu riêng trong mục Thiên Lương tại Tài Bạch), nhánh đồng cung Thái Dương được giữ trạng thái chưa phân giải với phương án thay thế thêm ngoại lệ cho phép bỏ cổng đơn tinh để xét câu bất kể đồng cung hay không.",
+        "exclusionVi": "Bản đọc loại trừ các vị trí không phải nhập miếu (Vượng, Đắc, Bình, Hãm theo bảng quyển 2) để khớp chặt chữ “nhập miếu” trong mục Thiên Lương (với các cung Nhàn hoặc thiếu dữ liệu ở trạng thái chưa phân giải), đồng thời áp dụng bốn lớp quy ước dự án: quy ước loại trừ sát tinh gắn vế cuối mục Thiên Lương “gia Dương Đà Hỏa Linh Không Kiếp, tiên nan hậu dị cận túc độ nhật” cho sáu sát tinh tại Tài Bạch cùng nhánh mở dự phòng cho Thiên Không (phương án thay thế cấp từng vế tách vế cuối mục Thiên Lương về câu Thiên Cơ đồng liền trước); quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải khi sáu sát tinh chỉ ở cung đối diện (phương án thay thế chỉ xét chính cung bỏ vế đối cung, và hai cung tam hợp không tự động đánh giá); quy ước xét nhóm phụ tinh giữ trạng thái chưa phân giải khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn có mặt tại Tài Bạch theo các mục phụ tinh cùng cung (phương án thay thế trình bày song song các câu phụ tinh).",
+        "cautionVi": "Đây là lời luận truyền thống phân biệt rất rõ giữa nhập miếu và hãm địa, không phải bảo đảm chắc chắn về thu nhập hay phú quý thực tế của người xem.",
+        "detailVi": "Nguyên văn mục Thiên Lương chỉ viết “nhập miếu thượng đẳng phú quý” (không viết vượng cung), ngay sau đó ghi “hãm cung tân cần cầu tài độ nhật”. Các mục riêng cho Thiên Đồng đồng và Thiên Cơ đồng có câu riêng nên tách biệt khỏi bản đọc đơn tinh này; trường hợp đồng cung Thái Dương chưa có câu trong mục nên giữ ở trạng thái chưa phân giải theo quy ước phạm vi xét đồng cung.",
+        "relationNoticeVi": "Các vế khác trong mục Thiên Lương tại Tài Bạch (hãm cung tân cần cầu tài, đồng cung Thiên Đồng hay Thiên Cơ) và các mục phụ tinh cùng cung được trình bày song song, không cộng trừ lẫn nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch, mục Thiên Lương và các mục phụ tinh liên quan; độ sáng theo bảng quyển 2).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "c055705c5b63e8401da6da48d3fe6e04a331656a9051109ccd532a73e46372c2",
+          "sourceIds": [
+            "J2-641",
+            "J2-642",
+            "J2-649",
+            "J2-650",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "J2-657",
+            "J2-658",
+            "J2-659",
+            "J2-660",
+            "J2-661",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ce4e1b29847779e578e8dc44146caa22a98162bc20e6bfd789065696586239e7",
+          "sourceIds": [
+            "J2-641",
+            "J2-642",
+            "J2-649",
+            "J2-650",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "J2-657",
+            "J2-658",
+            "J2-659",
+            "J2-660",
+            "J2-661",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "01cdf1abee59648e23916f45666cc0c7da6d5acd207c61918fbf55b4db661eab",
+          "sourceIds": [
+            "J2-641",
+            "J2-642",
+            "J2-649",
+            "J2-650",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "J2-657",
+            "J2-658",
+            "J2-659",
+            "J2-660",
+            "J2-661",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "02868ab2511ab53139ab66906cff53697d6544f9876b9aea587e5250f02ef41b",
+          "sourceIds": [
+            "J2-641",
+            "J2-642",
+            "J2-649",
+            "J2-650",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "J2-657",
+            "J2-658",
+            "J2-659",
+            "J2-660",
+            "J2-661",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8a9dceaab05b14f4ae9fc01bd38ed4332cf10e3d92811086d6feae91716ce0b2",
+          "sourceIds": [
+            "J2-641",
+            "J2-642",
+            "J2-649",
+            "J2-650",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "J2-657",
+            "J2-658",
+            "J2-659",
+            "J2-660",
+            "J2-661",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "2a23606203d41c9b6273c3688f4b7ddc2c63c8396e51fa9f8d18f93d24931254",
+          "sourceIds": [
+            "J2-641",
+            "J2-642",
+            "J2-649",
+            "J2-650",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "J2-657",
+            "J2-658",
+            "J2-659",
+            "J2-660",
+            "J2-661",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "edb574cb03da1f534a86cfc39d7d04e8f6d8ff3f8aec9d32f1b8fcd087617327",
+          "sourceIds": [
+            "J2-641",
+            "J2-642",
+            "J2-649",
+            "J2-650",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "J2-657",
+            "J2-658",
+            "J2-659",
+            "J2-660",
+            "J2-661",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-641",
+            "J2-642",
+            "J2-649",
+            "J2-650",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "J2-657",
+            "J2-658",
+            "J2-659",
+            "J2-660",
+            "J2-661",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-BR"
+          ]
+        }
+      ],
+      "rationale": "W12-2 P7A-T004B: remove reader-facing prose-hygiene tokens (INTERNAL_CODE, INTERNAL_MDC, SOURCE_LINE_CITATION) from P2:thien_luong:tai_bach:1 while preserving all preconditions, polarity, classical meaning, and palace disclosures."
+    },
+    {
+      "starId": "v3u-UDI6dGhhbV9sYW5nOm5vX2JvYzox",
+      "baseDigest": "7924c777d221aa0e1f16ed582ee7e163d6f019aa94fb8c6ae814c34414128c7f",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-405"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, mục sao Tham Lang ghi câu “Liêm Trinh đồng diệc thiểu”. Theo nghĩa chữ của sách, khi Tham Lang đồng cung với Liêm Trinh tại cung Nô Bộc thì người giúp việc, kẻ dưới hay thuộc hạ cũng ít ỏi."
+        ],
+        "conditionVi": "Tham Lang và Liêm Trinh phải cùng đồng cung tại cung Nô Bộc (hai sao này chỉ đồng cung ở Tỵ hoặc Hợi). Đây là điều kiện duy nhất được mã hóa ở vế áp dụng; độ sáng và các sao khác không được thêm vào vế điều kiện này.",
+        "exclusionVi": "Bản mã hóa áp dụng ba lớp quy ước dự án tách biệt khỏi chữ câu gốc mục Tham Lang: thứ nhất, quy ước loại trừ sát tinh đưa vế sáu sát tinh cuối mục Tham Lang (“Tử Vi đồng chi nô tỳ gia Dương Đà Hỏa Linh Không Kiếp tuy hữu nan dục”, gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) cùng vế bốn sát tinh cuối mục đồng cung Liêm Trinh (“gia Dương Đà Hỏa Linh bất vượng, hội tẩu”) làm điều kiện loại trừ khi một trong sáu sát tinh có mặt ngay tại cung Nô Bộc (phương án thay thế cấp từng vế giữ các vế cuối mục gắn riêng với mệnh đề đứng ngay trước — tức vế Tử Vi đồng cung ở mục Tham Lang và vế Thiên Đồng đồng cung ở mục Liêm Trinh — nên không chi phối câu “Liêm Trinh đồng diệc thiểu”); thứ hai, quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải khi một trong sáu sát tinh chỉ nằm ở cung đối diện mà không ở cung Nô Bộc (phương án thay thế chỉ xét chính cung Nô Bộc, bỏ vế đối cung; hai cung tam hợp không được xét ở đây); thứ ba, quy ước xét nhóm phụ tinh giữ trạng thái chưa phân giải khi có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn trong cung Nô Bộc theo các mục phụ tinh cùng phần cung Nô Bộc (phương án thay thế trình bày song song các câu phụ tinh thay vì chặn câu chính tinh).",
+        "cautionVi": "Đây là nhận định truyền thống bất lợi của sách cổ về số lượng người giúp việc, thuộc hạ hoặc cộng sự dưới quyền, không phải kết luận chắc chắn cho hoàn cảnh thực tế của người xem.",
+        "detailVi": "Câu “Liêm Trinh đồng diệc thiểu” trích từ mục Tham Lang trong phần cung Nô Bộc, quyển 2. Chữ “diệc thiểu” (cũng ít) nối tiếp mạch câu mở đầu mục Tham Lang “Tham Lang sơ nan chiêu bại chủ chi nô, hãm địa toàn vô” (vế mở đầu và vế “hãm địa toàn vô” gắn với độ sáng miếu hãm chưa được áp dụng cho cung này nên không đưa vào điều kiện và không bị bỏ qua). Ở cuối mục Tham Lang còn có mệnh đề “Tử Vi đồng chi nô tỳ gia Dương Đà Hỏa Linh Không Kiếp tuy hữu nan dục” có dấu hiệu khuyết chữ sau cụm “nô tỳ” trong bản chép; mệnh đề Tử Vi đồng cung đó được công bố rõ và không gộp vào điều kiện của câu Liêm Trinh đồng cung này.",
+        "relationNoticeVi": "Mục Liêm Trinh trong phần cung Nô Bộc cũng có lời luận riêng cho cặp sao này là “Tham Lang đồng khiếm lực” (cùng chiều bất lợi: kẻ dưới kém đắc lực, ít trợ giúp); hai câu thuộc hai mục chủ tinh khác nhau, được trình bày độc lập và không gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc, mục Tham Lang; đối chiếu mục Liêm Trinh và các mục phụ tinh liên quan).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "060f6911ea4e0b1d1a4704469daf2ceeefb1e93425c31efd319a83c6f9b54caf",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3e80aba6b82a776b10bc29d587d17580f268cf214b1cd75b5bdcd57859148bb3",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "937df421293ba4ec013b7d747a7e598b06569f2eacdc35dec2240163082b258f",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "cbbbadddefc86fa35a918a92c9f9db8734449be8c01cf126b609b8094d9ea685",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2902866df3e2ee9f94edfc5a10a55a18c82ca31f57cc2cd931515f4bff90ccc3",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "d0953d8e9ea7706c5eaf390f82adc87efc8ecbc5e1e44fbb513863270310026d",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "da98e184d2b3f940e3c5dc4079d9cfd9faaae5a4b505e5052c8e87d202088a1f",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ],
+      "rationale": "W12-2 P7A-T004B: remove reader-facing prose-hygiene tokens (INTERNAL_CODE, SOURCE_LINE_CITATION) from P2:tham_lang:no_boc:1 while preserving all preconditions, polarity, classical meaning, and palace disclosures."
+    },
+    {
+      "starId": "v3u-UDI6Y3VfbW9uOm5vX2JvYzox",
+      "baseDigest": "13daed33942d46f1650e4643e906f5677e691669b503b4ab2caf070fb815bc6f",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-406"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, mục sao Cự Môn ghi câu “Thiên Đồng đồng mạt niên chiêu đắc”. Theo nghĩa chữ của sách, khi Cự Môn đồng cung với Thiên Đồng tại cung Nô Bộc thì về cuối đời (mạt niên) mới chiêu mộ, giữ được người giúp việc hoặc thuộc hạ."
+        ],
+        "conditionVi": "Cự Môn và Thiên Đồng phải cùng đồng cung tại cung Nô Bộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Đây là điều kiện duy nhất được mã hóa ở vế áp dụng; độ sáng và các sao khác không được thêm vào vế điều kiện này.",
+        "exclusionVi": "Bản mã hóa áp dụng ba lớp quy ước dự án tách biệt khỏi chữ câu gốc mục Cự Môn: thứ nhất, mục Cự Môn không có vế sát tinh riêng ở cuối mục, nhưng theo quy ước loại trừ sát tinh, hai vế cuối của mục đồng cung Thiên Đồng (“gia Dương Đà Hỏa Linh hữu bối chủ chi nô, nhược kiến Không Kiếp oán chủ hội tẩu”) được dùng làm điều kiện loại trừ khi một trong sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp có mặt ngay tại cung Nô Bộc (phương án thay thế cấp từng vế giữ hai vế cuối mục Thiên Đồng gắn riêng với vế Thiên Lương đứng ngay trước nên không áp sang câu Cự Môn – Thiên Đồng); thứ hai, quy ước mở rộng cung đối diện giữ trạng thái chưa phân giải khi một trong sáu sát tinh chỉ nằm ở cung đối diện mà không ở cung Nô Bộc (phương án thay thế chỉ xét chính cung Nô Bộc, bỏ vế đối cung; hai cung tam hợp không được xét ở đây); thứ ba, quy ước xét nhóm phụ tinh giữ trạng thái chưa phân giải khi có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn trong cung Nô Bộc theo các mục phụ tinh cùng phần cung Nô Bộc (phương án thay thế trình bày song song các câu phụ tinh thay vì chặn câu chính tinh).",
+        "cautionVi": "Đây là nhận định truyền thống pha trộn (trước khó giữ người, về muộn mới chiêu được người giúp việc) của sách cổ, không phải lời dự đoán chắc chắn cho hoàn cảnh thực tế theo tuổi tác.",
+        "detailVi": "Câu “Thiên Đồng đồng mạt niên chiêu đắc” trích từ mục Cự Môn trong phần cung Nô Bộc, quyển 2. Ngay trước câu này trong mục Cự Môn có cụm chữ “Thiên Đồng thiên nhất tâm” bị chép lỗi văn bản, khó đọc (nghi vấn từ chữ “Thiên Đồng đồng bất nhất tâm” hoặc dị bản tương tự) nên cụm chữ lỗi đó được công bố rõ và không đưa vào điều kiện mã hóa. Câu mở đầu mục Cự Môn “Cự Môn nhập miếu tảo niên bất đắc lực, chiêu thị phi, bất năng cửu cư” gắn với độ sáng (nhập miếu) chưa có bảng được chấp nhận cho cung này nên cũng không được xét ở đây và không bị bỏ qua.",
+        "relationNoticeVi": "Mục Thiên Đồng trong phần cung Nô Bộc cũng có lời luận riêng cho cặp sao này là “Cự Môn tiên nan hậu dị” (cùng chiều ý nghĩa: lúc đầu khó, về sau mới dễ); mỗi câu là lời luận riêng của mục chủ tinh ấy, được trình bày độc lập và không gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc, mục Cự Môn; đối chiếu mục Thiên Đồng và các mục phụ tinh liên quan).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a5047d02d9cae8d819b9f51391b2a9c25f1fe1f10d0a368aef81ee2619f2f3f9",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "dfcd807ddbfc6f85359ccbe172b1baaff9c06229d27ae6eeb1a73e14f564ab4f",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "543d90d62280f5199c90208138ab7c1f7534f627d52f22fb199b14c8e87fa134",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "9a15e94dd5c61f91c5e27db55ab499241e6bee6d21e3341a4c38eeede63b86fc",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "76a22f5a684aa2695f8ca014c58dd5bd3390cdd1b5ef906fcf92b1ff87c0e73f",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "2545742b05ac68d54e0fa1e3d55de851a7fdaee841615d5cd1eaae7f45b0b366",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "b35554a096c22055c3bc939fc1eea41a10568309f6e678cbb125b944e9e1b83f",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-717",
+            "J2-718",
+            "J2-721",
+            "J2-722",
+            "J2-727",
+            "J2-728",
+            "J2-729",
+            "J2-730",
+            "J2-731",
+            "J2-732",
+            "J2-733",
+            "J2-734",
+            "J2-735",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ],
+      "rationale": "W12-2 P7A-T004B: remove reader-facing prose-hygiene tokens (INTERNAL_CODE, SOURCE_LINE_CITATION) from P2:cu_mon:no_boc:1 while preserving all preconditions, polarity, classical meaning, and palace disclosures."
+    }
+  ]
+}

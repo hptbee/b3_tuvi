@@ -84,6 +84,10 @@ export const THAT_SAT_19_ISOLATED_SUCCESSOR_PINS = freeze({
         revisions32CandidateEditorialVersion: 'e4553217d4b540908d23514945c5bca47ad489c63a50883b469cb8831ac9923f',
         liemTrinh09StarId: 'v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5',
         liemTrinh09BaseContentDigest: '18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b',
+        liemTrinh09AllowedContentDigests: [
+            '18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b',
+            '4a3873704c67807dd0e6ffa0b0adf192bed38f8af3b1cde4f7dca55b07ccdc08',
+        ],
         thatSat19BaseContentDigest: 'cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e',
         tamPhuongPalaces: ['menh', 'thien_di', 'tai_bach', 'quan_loc'],
     },
@@ -130,7 +134,7 @@ function validateV3ReleaseLineage(v3Release) {
     if (
         liemStatus !== 'released'
         || (liem09.status !== undefined && liem09.status !== 'released')
-        || liem09.contentDigest !== THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09BaseContentDigest
+        || !THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09AllowedContentDigests.includes(liem09.contentDigest)
     ) {
         failMismatch('v3Release', 'LINEAGE_INVARIANT');
     }

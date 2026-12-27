@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_tuong:quan_loc:5",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+  "reviewedDigest": "75d23744956f8d97735d914ff5da2a4cbc3f7038d643d66eb7889b5d52107db0",
+  "allegedDefect": "Released unit P2:thien_tuong:quan_loc:5 (digest 75d23744956f8d97735d914ff5da2a4cbc3f7038d643d66eb7889b5d52107db0) triggers prose-hygiene rule RAW_HAN in publicContent.sourceExplanationVi via raw Han token '空劫' ('空', '劫').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.sourceExplanationVi contains raw Han characters '空劫' ('空', '劫'), violating V3 reader-facing prose-hygiene rule RAW_HAN (P7A-T004A/B).",
+      "evidence": "publicContent.sourceExplanationVi reads: 'Giữ nguyên cách gọi Không/Kiếp của chữ 空劫; danh tính sao tương ứng còn chưa chốt, không tự đổi thành Địa Không/Địa Kiếp.'; check-v3-prose-hygiene.mjs flags rule RAW_HAN on sourceExplanationVi.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision replacing raw Han '空劫' in editorial.sourceExplanationVi with clean Vietnamese phrasing (e.g., cách gọi tắt 'Không/Kiếp' trong nguyên văn) while preserving all preconditions, classical meaning, open tail-scope disclosure, and mixed polarity, with zero raw Han, source-line citations, internal codes, MDC identifiers, or stale revision metadata.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "a90d70b7-65f4-4e8d-acab-bbc75c621ecd"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

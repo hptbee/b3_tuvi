@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdTox",
+  "reviewedDigest": "522708efa2da0d3ce0503a9734b96c7d7fd381ad5338323673cfac21237d77a0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_luong:phu_mau:1 (revision 2, V3-QA-415). All seven rubric dimensions pass: Vietnamese prose faithfully renders Tử Vi Đẩu Số Toàn Thư quyển 2 Phụ Mẫu Thiên Lương clause “Thiên Cơ đồng vô hình”, preserves exact co-location preconditions (Thiên Lương with Thiên Cơ in Phụ Mẫu) and all three exclusion/unresolved arms plus trine malefic disclosure and unsettled tail-scope disclosure, keeps favourable polarity and full mandatory Phụ Mẫu section opening notice, removes all raw internal rule codes and J2:NNN line citations without introducing raw Han, stale revision metadata, or rights claims, upholds Rule G non-prediction framing, and leaves sourceAuthentication and rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity B3 Tử Vi editorial review session Conversation ID c63759e3-cafe-4d01-98d2-6f82d0198002 (role: independent editorial reviewer, profileId: carbon-high-editorial, model: gemini-4-carbon-high, rubricVersion: b3-ai-editorial-rubric/1, apiRequestId: NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME); reviewed bundle .b3/ai-review/v3/v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdTox.json (reviewedDigest 522708efa2da0d3ce0503a9734b96c7d7fd381ad5338323673cfac21237d77a0) against definition, publicContent, citations, editorialDefinition.revision, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

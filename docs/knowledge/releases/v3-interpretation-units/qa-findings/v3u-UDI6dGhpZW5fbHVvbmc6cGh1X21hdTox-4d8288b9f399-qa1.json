@@ -1,0 +1,32 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_luong:phu_mau:1",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdTox",
+  "reviewedDigest": "4d8288b9f399cba0514a7fb0b9c841700c5abe48c7d1bbe3ba9b55c14694cdfa",
+  "allegedDefect": "Released prose of P2:thien_luong:phu_mau:1 violates V3 prose-hygiene rules INTERNAL_CODE ('EX-1', 'CO-1' in publicContent.exclusionVi, alongside internal convention labels 'P2-SISHA', 'P2-SHA', 'P2-KONG', 'KONG-B') and SOURCE_LINE_CITATION ('J2:833', 'J2:821', 'J2:832', 'J2:836-845', 'J2:818', 'J2:832-833', 'J2:820-821' across publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi leaks internal project convention codes to public readers (rule INTERNAL_CODE).",
+      "evidence": "publicContent.exclusionVi contains INTERNAL_CODE tokens 'EX-1' and 'CO-1' ('theo quy ước EX-1 và P2-SISHA / P2-SHA', 'phương án KONG-B', 'quy ước CO-1').",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi expose raw source line-locator tokens (rule SOURCE_LINE_CITATION).",
+      "evidence": "SOURCE_LINE_CITATION hits: publicContent.exclusionVi ['J2:833', 'J2:821', 'J2:832', 'J2:836-845']; publicContent.sourceExplanationVi ['J2:833', 'J2:832']; publicContent.relationNoticeVi ['J2:821', 'J2:833']; publicContent.attributionVi ['J2:818', 'J2:832-833', 'J2:820-821', 'J2:836-845'].",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing all J2:NNN line locators and internal convention labels ('EX-1', 'CO-1', 'P2-SISHA', 'P2-SHA', 'P2-KONG', 'KONG-B') across exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi with plain reader-facing Vietnamese book/section/entry references while preserving all cohost preconditions (Thiên Lương đồng cung Thiên Cơ tại Phụ Mẫu ở Thìn/Tuất), opposite/tam hợp/supporting-star disclosures, classical meaning, favourable polarity, and Phụ Mẫu opening notice; ensure zero raw Han, J2:NNN, internal codes, MDC-*, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "37a6fa58-eb20-4d15-8cde-903e28dbc32f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

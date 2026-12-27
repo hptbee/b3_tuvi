@@ -56,37 +56,38 @@ function withTempRelease(candidates, fn) {
     }
 }
 
-test('live v3-release.v1.json passes --check and fails --strict with exact baseline counts', () => {
+test('live v3-release.v1.json passes both --check and --strict with zero offenders and empty allowlist', () => {
     const checkRun = runCli(['--check', '--json']);
     assert.equal(checkRun.status, 0, checkRun.stderr || checkRun.stdout);
     const checkData = JSON.parse(checkRun.stdout);
     assert.equal(checkData.ok, true);
-    assert.equal(checkData.counts.released, 1246);
-    assert.equal(checkData.counts.withheld, 9);
-    assert.equal(checkData.counts.offendingUnits, Object.keys(BASELINE_OFFENDER_ALLOWLIST).length);
-    assert.equal(checkData.counts.offendingUnits, 30);
+    assert.equal(checkData.counts.released, 1258);
+    assert.equal(checkData.counts.withheld, 8);
+    assert.equal(Object.keys(BASELINE_OFFENDER_ALLOWLIST).length, 0);
+    assert.equal(checkData.counts.offendingUnits, 0);
+    assert.equal(checkData.counts.allowlistedUnits, 0);
     assert.equal(checkData.counts.regressions, 0);
     assert.equal(checkData.counts.cleanedAllowlistEntries, 0);
     assert.deepEqual(checkData.ruleBreakdown, {
-        RAW_HAN: 10,
-        INTERNAL_MDC: 3,
-        INTERNAL_CODE: 18,
-        SOURCE_LINE_CITATION: 19,
-        STALE_REVISION_META: 2,
+        RAW_HAN: 0,
+        INTERNAL_MDC: 0,
+        INTERNAL_CODE: 0,
+        SOURCE_LINE_CITATION: 0,
+        STALE_REVISION_META: 0,
         PRECONDITION_DROPPED: 0,
         RULE_G_CERTAINTY: 0
     });
     assert.equal(checkData.withheldSummary.withPublicContent, 0);
-    assert.equal(checkData.withheldSummary.withoutPublicContent, 9);
+    assert.equal(checkData.withheldSummary.withoutPublicContent, 8);
     // Level-C doctrinal overlap is reported, never fails --check
     assert.ok(checkData.metrics.crossPalaceSimilarity.strata.LEVEL_C.pairsAboveThreshold > 1000);
     assert.equal(checkData.metrics.disclosureToBodyRatio.disclosureFields.length, 3);
 
     const strictRun = runCli(['--strict', '--json']);
-    assert.equal(strictRun.status, 1);
+    assert.equal(strictRun.status, 0, strictRun.stderr || strictRun.stdout);
     const strictData = JSON.parse(strictRun.stdout);
-    assert.equal(strictData.ok, false);
-    assert.equal(strictData.counts.offendingUnits, 30);
+    assert.equal(strictData.ok, true);
+    assert.equal(strictData.counts.offendingUnits, 0);
 });
 
 test('scans all 9 publicContent fields including formationName', () => {
@@ -196,14 +197,16 @@ test('checkPreconditionDropped detects dropped quoted term or required token fro
 
 test('adding a new rule violation onto an allowlisted candidateId fails --check', () => {
     const allowlistedId = 'v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5';
-    assert.deepEqual(BASELINE_OFFENDER_ALLOWLIST[allowlistedId], ['RAW_HAN']);
+    const syntheticAllowlist = Object.freeze({
+        [allowlistedId]: Object.freeze(['RAW_HAN'])
+    });
 
     const regressed = makeCleanCandidate(allowlistedId, {
         paragraphs: ['Lời luận có chữ 廉 trong bản gốc.'],
         attributionVi: 'Toàn Thư quyển 2, J2:123.'
     });
 
-    const result = evaluateV3ProseHygiene({ candidates: [regressed] }, { mode: 'check' });
+    const result = evaluateV3ProseHygiene({ candidates: [regressed] }, { mode: 'check', allowlist: syntheticAllowlist });
     assert.equal(result.ok, false);
     assert.equal(result.exitCode, 1);
     assert.equal(result.regressions.length, 1);
@@ -213,22 +216,19 @@ test('adding a new rule violation onto an allowlisted candidateId fails --check'
     withTempRelease([regressed], (releasePath) => {
         const cliRun = runCli(['--check', '--release', releasePath]);
         assert.equal(cliRun.status, 1);
-        assert.match(cliRun.stdout, /NEW_RULE_ON_ALLOWLISTED/);
+        assert.match(cliRun.stdout, /NEW_OFFENDER/);
         assert.match(cliRun.stdout, /SOURCE_LINE_CITATION/);
     });
 });
 
 test('cleaned allowlisted unit triggers shrink prompt without failing --check', () => {
-    const releaseDoc = JSON.parse(fs.readFileSync(DEFAULT_RELEASE_PATH, 'utf8'));
-    const cloned = {
-        candidates: releaseDoc.candidates.map((c) => {
-            if (c.candidateId === 'v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5') {
-                return makeCleanCandidate(c.candidateId);
-            }
-            return c;
-        })
-    };
-    const result = evaluateV3ProseHygiene(cloned, { mode: 'check' });
+    const syntheticAllowlist = Object.freeze({
+        'v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5': Object.freeze(['RAW_HAN'])
+    });
+    const result = evaluateV3ProseHygiene(
+        { candidates: [makeCleanCandidate('v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5')] },
+        { mode: 'check', allowlist: syntheticAllowlist }
+    );
     assert.equal(result.ok, true);
     assert.equal(result.exitCode, 0);
     assert.equal(result.counts.cleanedAllowlistEntries, 1);

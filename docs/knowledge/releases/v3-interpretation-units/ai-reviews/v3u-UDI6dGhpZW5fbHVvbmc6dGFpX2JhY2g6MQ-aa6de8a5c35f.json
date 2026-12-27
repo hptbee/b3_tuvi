@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "aa6de8a5c35f9b902e76399bc6d6961028637c29e649d7ae4d0858cb53990dcb",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Dịch chuẩn xác câu mở đầu “Thiên Lương phú túc nhập miếu thượng đẳng phú quý”, nêu rõ sự đối lập ngay sau đó với “hãm cung tân cần cầu tài độ nhật” và vế cuối sáu sát tinh của mục Thiên Lương phần Tài Bạch.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Khớp chặt điều kiện Thiên Lương độc thủ và đúng bậc nhập miếu theo bảng độ sáng quyển 2 (loại trừ Vượng, Đắc, Bình, Hãm; giữ Nhàn/thiếu dữ liệu ở chưa phân giải), nhánh đồng cung Thái Dương chưa phân giải, sáu sát tinh cùng nhánh dự phòng Thiên Không, nhánh đối cung, hai cung tam hợp và nhóm năm phụ tinh.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn nguyên vẹn mức độ cát lợi (“thượng đẳng phú quý”) khi nhập miếu và không lược bỏ vế đối lập hãm cung vất vả cầu tài qua ngày.",
+          "locator": "paragraphs; cautionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Văn phong tiếng Việt tự nhiên, rõ nghĩa, thuật ngữ cổ chuẩn xác; sạch hoàn toàn chữ Hán thô, mã MDC, mã quy tắc nội bộ và trích dẫn dòng J1/J2.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Công bố đầy đủ các phương án quy ước thay thế cho trường hợp đồng cung Thái Dương, phạm vi vế cuối sáu sát tinh, nhánh Thiên Không, cung đối diện, hai cung tam hợp và các mục phụ tinh cùng cung.",
+          "locator": "conditionVi; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Khẳng định rõ đây là lời luận truyền thống, không bảo đảm chắc chắn về thu nhập hay phú quý thực tế của người xem.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi rõ nguồn Tử Vi Đẩu Số Toàn Thư quyển 2 (gồm cả bảng độ sáng quyển 2) và câu công bố chưa đối chiếu bản khắc gốc; không có từ ngữ bản quyền; giữ sourceAuthentication và rights là UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:thien_luong:tai_bach:1 diễn giải chính xác câu “Thiên Lương phú túc nhập miếu thượng đẳng phú quý” theo đúng bậc nhập miếu bảng quyển 2, giữ đủ mọi điều kiện, nhánh chưa phân giải và đối lập hãm cung, sạch hoàn toàn mã nội bộ và ký hiệu dòng nguồn.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://7d4ffa7c-473b-4856-9786-b2d35f3e825e (role=disjoint default-tier B3 editorial reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=a1e28f602c0d150e8d23d60f5bed36aaee67e6a35179c2a47db29eaa92d56bcf; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

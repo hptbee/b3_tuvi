@@ -1,0 +1,32 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_am:tu_tuc:1",
+  "starId": "v3u-UDI6dGhhaV9hbTp0dV90dWM6MQ",
+  "reviewedDigest": "1b13037c0b8bab59c8258244431c43a04083ed8bbca870e197c4fe60265905c3",
+  "allegedDefect": "Released prose of P2:thai_am:tu_tuc:1 fails V3 prose hygiene rules INTERNAL_CODE (tokens EX-1, CO-1 in publicContent.exclusionVi) and SOURCE_LINE_CITATION (tokens J2:601, J2:604, J2:607, J2:614, J2:615, J2:614-615, J2:623-630 across publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi exposes internal project rule codes (INTERNAL_CODE: EX-1, CO-1, alongside internal convention tags P2-KONG, KONG-B) to end-user readers.",
+      "evidence": "publicContent.exclusionVi contains exact tokens 'EX-1' and 'CO-1' ('theo quy ước EX-1', 'quy ước CO-1') plus internal tags 'P2-KONG' and 'KONG-B'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi expose internal source line citations (SOURCE_LINE_CITATION: J2:601, J2:604, J2:607, J2:614, J2:615, J2:614-615, J2:623-630) in served reader prose.",
+      "evidence": "publicContent.exclusionVi contains 'J2:615', 'J2:607', 'J2:623-630'; publicContent.sourceExplanationVi contains 'J2:615', 'J2:614'; publicContent.relationNoticeVi contains 'J2:607'; publicContent.attributionVi contains 'J2:601', 'J2:604', 'J2:614-615', 'J2:607', 'J2:623-630'.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing EX-1, CO-1 (and internal tags P2-KONG, KONG-B) and all J2:601, J2:604, J2:607, J2:614, J2:615, J2:614-615, J2:623-630 line-number tokens across exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi with natural Vietnamese chapter/star-entry phrasing while preserving all preconditions, neutral polarity, classical meaning, opposite-palace/tam hợp disclosures, and verbatim Tử Tức palace section notices, with zero raw Han, J2:NNN, internal codes, MDC-*, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "d645a83c-5bca-45b7-bfd3-10f840d4ddd4"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

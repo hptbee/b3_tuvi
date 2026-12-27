@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:liem_trinh:quan_loc:2",
+  "starId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoy",
+  "reviewedDigest": "6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d",
+  "allegedDefect": "Released prose of P2:liem_trinh:quan_loc:2 violates V3 prose-hygiene rule RAW_HAN by exposing raw Han characters in publicContent.exclusionVi ('廉貞入廟') and publicContent.sourceExplanationVi ('七殺', '同', '軍旅', '出身').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.sourceExplanationVi expose raw Han characters to public readers, violating V3 prose-hygiene rule RAW_HAN (P7A-T004B).",
+      "evidence": "publicContent.exclusionVi contains '(廉貞入廟, Liêm Trinh nhập miếu)' (Han tokens: '廉', '貞', '入', '廟'); publicContent.sourceExplanationVi contains 'Thất Sát (七殺), đồng (同, cùng cung), quân lữ (軍旅, quân ngũ), xuất thân (出身, xuất thân hoặc buổi đầu bước vào sự nghiệp)' (Han tokens: '七', '殺', '同', '軍', '旅', '出', '身').",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing all raw Han characters in editorial.exclusionVi and editorial.sourceExplanationVi with clean Sino-Vietnamese and Vietnamese prose while preserving the Liêm Trinh + Thất Sát co-host precondition at Quan Lộc, classical meaning ('Thất Sát đồng, quân lữ xuất thân'), neutral polarity, and non-gate disclosures, with zero raw Han, J2:NNN locators, internal codes, MDC-* tokens, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "3e0742ff-7bf3-4dca-9279-ae97e05e8a9f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

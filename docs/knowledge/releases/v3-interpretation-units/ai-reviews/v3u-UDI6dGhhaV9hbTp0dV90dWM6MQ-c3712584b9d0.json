@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTp0dV90dWM6MQ",
+  "reviewedDigest": "c3712584b9d0c8bc70876644a2a5b5580bcf3ac86918a477d097050a9209e97d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs dẫn và dịch sát nghĩa câu “Thiên Cơ đồng nhị nhân” ở mục Thái Âm phần cung Tử Tức (có hai người con). exclusionVi, sourceExplanationVi và relationNoticeVi phản ánh chính xác câu mở đầu và vế miếu/hãm của mục Thái Âm, hai vế cuối “gia Dương Đà Hỏa Linh Không Kiếp tử thiểu” và “gia Dương Đà Hỏa Linh Không Kiếp toàn vô tử”, câu đối ứng “Thái Âm đồng nhị tam nhân” ở mục Thiên Cơ, cùng nguyên văn hai lời tổng luận mở đầu cung Tử Tức.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi khớp hoàn toàn với definition.condition (Thái Âm và Thiên Cơ đồng cung tại Tử Tức, chỉ đồng cung ở Dần hoặc Thân, không thêm lá độ sáng hay chi cung). exclusionVi khớp đủ ba nhánh AST (sáu sát tinh tại Tử Tức, sáu sát tinh ở đối cung chưa phân giải, năm phụ tinh Văn Xương/Văn Khúc/Tả Phù/Hữu Bật/Lộc Tồn tại Tử Tức chưa phân giải) và thuyết minh phạm vi tam hợp không xét; relationNoticeVi bảo toàn nguyên văn từng chữ SECTION_SCOPE_NOTICES.tu_tuc và J2_604_NOTICE.required kèm phần mở rộng cho Thái Âm cư Tử Tức.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ đúng cực tính trung tính (neutral) của vế đếm số con, đồng thời giữ nguyên toàn bộ cường độ cổ văn ở các vế bất lợi (“tử thiểu”, “toàn vô tử”, “chiêu nhuyễn nhược chi tử, hoặc hư hoa bất thành khí”, “sinh con cái có hình khắc”, “tất yếu tuyệt tự, không có con nối dõi”, “e không có con”) và sự đối lập mức độ giữa “tất nhiên” (tất yếu) với “khủng” (e) theo OD-INTERP-02.",
+          "locator": "publicContent.polarity; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt chuẩn xác, tự nhiên, thuật ngữ Hán-Việt nhất quán; không có chữ Hán thô, mã MDC-*/N, mã quy ước nội bộ (EX-1, CO-1, P2-KONG, KONG-B, P2-J2-604), mã dòng J2:NNN hay ghi chú lịch sử bản sửa.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Công bố đầy đủ và trung lập các quy ước/phương án thay thế (cấp từng vế, Địa Không – Địa Kiếp so với Tuần Không / Triệt Lộ, đối cung, phụ tinh đồng cung, tam hợp so với tam phương tứ chính), các toán hạng chưa xác định trong hai lời tổng luận cung Tử Tức (“sát”, “kỵ”, “hình sát”, “chế hóa tương sinh”, ranh giới ngày đêm, phạm vi “chiếu”, quy chiếu của “thử tinh”) và câu đối ứng ở mục Thiên Cơ.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi và cả hai lưu ý cung Tử Tức đều đóng khung rõ lời luận theo sách cổ và khẳng định không phải dự đoán chắc chắn về đường con cái thực tế của người đọc, tuân thủ chặt chẽ Rule G.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi ghi nguồn chính xác Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tử Tức, lời tổng luận mở đầu, mục Thái Âm, mục Thiên Cơ và các mục phụ tinh liên quan); sourceDisclosureVi đúng nguyên văn câu chuẩn; không có từ ngữ bản quyền/quyền sử dụng; sourceAuthentication và rights giữ UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Chấp thuận (approved). Bản sửa hậu phát hành r3 (V3-QA-411) của P2:thai_am:tu_tuc:1 đã loại bỏ triệt để mọi mã nội bộ và mã dòng nguồn, diễn giải rõ phương án Tuần Không / Triệt Lộ, giữ nguyên văn SECTION_SCOPE_NOTICES.tu_tuc cùng J2_604_NOTICE.required và bảo toàn đầy đủ tiền đề, cực tính cổ văn.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://de20ab03-0921-4e6a-8f84-b53c28ea3c56 (role=independent-editorial-reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundlePath=.b3/ai-review/v3/v3u-UDI6dGhhaV9hbTp0dV90dWM6MQ.json; bundleLfSha256=87707082b02c28f97a97190fa17bde97982da1d472035bd40110c999d7d215df; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -81,7 +81,7 @@ export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
   // Same-ID source successors (no source successor for a released or once-approved record): the record's ledger history must equal the
   // declared baseDecisions, hold no approval except of a successor digest, and bind every later decision to a successor digest (the
   // registered successor and its verified text-revision chain). A readable ledger is required.
-  const chain=new Map(registrations.map(pin=>{const t=tokenOf(pin.unitId);return [t,new Set([...(chainSource.supersededByRecord.get(t)??[]),...chainSource.packet.records.filter(r=>r.starId===t).map(r=>r.contentDigest)])];}));
+  const chain=new Map(registrations.map(pin=>{const t=tokenOf(pin.unitId);return [t,new Set([...(chainSource.supersededByRecord.get(t)??[]),...(chainSource.postReleaseBases?.get(t)??[]),...chainSource.packet.records.filter(r=>r.starId===t).map(r=>r.contentDigest)])];}));
   const sourceSuccessorProblem=palaceSourceSuccessorProblem(ledger,registrations,chain);if(sourceSuccessorProblem)throw Error(sourceSuccessorProblem);}catch(e){revisionProblem=e.message;packet=null;}
  return {packet:packet?JSON.stringify(packet):'{}',derivation,revisionProblem,superseded,supersededByRecord,postReleaseBases,revisions,reports,
   aiLedger:read(library.paths.aiLedger),aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers)};

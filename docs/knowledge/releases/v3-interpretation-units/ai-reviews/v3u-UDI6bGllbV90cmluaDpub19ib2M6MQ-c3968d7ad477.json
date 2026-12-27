@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
+  "reviewedDigest": "c3968d7ad477c0263a823819dd360e01e5e0092a4de9821fe1fe1de1d455e4f4",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:23:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi; publicContent.exclusionVi",
+          "text": "Phản ánh trung thực mệnh đề “Tham Lang đồng khiếm lực” và vế cuối bốn sát tinh “gia Dương Đà Hỏa Linh bất vượng, hội tẩu” của mục Liêm Trinh phần cung Nô Bộc, tách bạch rõ với vế sáu sát tinh ở mục Tham Lang và các mục phụ tinh."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Điều kiện đồng cung Liêm Trinh – Tham Lang tại cung Nô Bộc, nhánh loại trừ bốn sát tinh tại bản cung, nhánh chưa phân giải cho bốn sát tinh ở đối cung, nhánh chưa phân giải cho bảy sao phụ tinh/Không Kiếp tại bản cung và công bố không xét hai cung tam hợp khớp hoàn toàn với biểu thức mã hóa."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.cautionVi",
+          "text": "Giữ nguyên cực tính bất lợi (unfavourable: thuộc hạ, người cộng sự hoặc bạn bè kém đắc lực), không làm nhẹ hay né tránh."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.sourceExplanationVi; publicContent",
+          "text": "Tiếng Việt tự nhiên, chuẩn xác; đã khắc phục triệt để lỗi lặp cụm từ mục nguồn và bỏ cụm siêu dữ liệu nội bộ “bản kế nhiệm này” ở sourceExplanationVi mà không phát sinh lỗi mới, không còn chữ Hán thô, mã MDC/J2 hay ký hiệu nội bộ."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi",
+          "text": "Công bố trung lập đầy đủ các phương án quy ước thay thế (cấp từng vế, chỉ xét chính cung, trình bày song song phụ tinh), cách đọc tam phương tứ chính và câu đối ứng ở mục Tham Lang mà không gộp chung hay cộng trừ."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi",
+          "text": "Giới hạn đúng ở lời luận biểu trưng truyền thống, không khẳng định tất định về đời sống thực tế của người đọc."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; unresolved",
+          "text": "Ghi nguồn Tử Vi Đẩu Số Toàn Thư quyển 2 chuẩn xác, giữ nguyên câu công bố bản chép chưa đối chiếu bản khắc gốc, không lộ từ ngữ bản quyền và giữ sourceAuthentication cùng rights ở trạng thái UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Approved P2:liem_trinh:no_boc:1 (revision 3, digest c3968d7ad477c0263a823819dd360e01e5e0092a4de9821fe1fe1de1d455e4f4). Các lỗi lặp cụm từ mục nguồn và từ ngữ nội bộ “bản kế nhiệm này” trong sourceExplanationVi đã được sửa sạch, câu văn tiếng Việt tự nhiên, không còn chữ Hán thô, mã MDC, mã nội bộ, ký hiệu J2:NNN hay từ ngữ bản quyền; bảo toàn đầy đủ nghĩa gốc, cực tính bất lợi, điều kiện đồng cung, ba nhánh loại trừ/chưa phân giải và công bố phạm vi tam hợp.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://dcacd3e8-42f6-4450-bc9f-e61d7082a38b (role=disjoint default-tier B3 editorial reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; profileId=carbon-high-editorial; hostVerifiedModel=gemini-4-carbon-high; rubricVersion=b3-ai-editorial-rubric/1; bundleSha256=2d2007ae1fef793185fcc021c9f4cac328fbe2f9444e07c6948f550a09d1cc76; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

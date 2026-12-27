@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "39a07362a8313f841ac2125783db474b2603db758c7ce34131d93c4b3f8e477a",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs trích dẫn và giải nghĩa chính xác câu “Thiên Cơ đồng tự sáng trí” ở mục Thái Âm phần cung Điền Trạch (tự mình gây dựng, tạo lập điền sản). exclusionVi, sourceExplanationVi và relationNoticeVi dẫn đúng vế bất lợi “hãm địa gia Kỵ cập Dương Đà Hỏa Linh Không Kiếp điền toàn vô”, câu mở đầu “Thái Âm nhập miếu điền đa”, vế hội Tả Hữu Quyền Lộc, Lộc Tồn và câu đối ứng “Thái Âm đồng tự trí vượng tướng” ở mục Thiên Cơ.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi khớp hoàn toàn với definition.condition (Thái Âm đồng cung Thiên Cơ tại Điền Trạch, chỉ đồng cung ở Dần hoặc Thân, không thêm lá độ sáng hay chi cung). exclusionVi khớp chính xác cả ba nhánh AST, đặc biệt nêu đúng tập bốn phụ tinh Văn Xương/Văn Khúc/Tả Phù/Lộc Tồn do phần Điền Trạch không có mục Hữu Bật riêng, đồng thời thuyết minh chữ “Kỵ” và “hãm địa” chưa mã hóa cùng lưu ý không xét tam hợp.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ đúng cực tính thuận lợi (favourable) của lời luận tự tạo lập điền sản và bảo toàn nguyên vẹn cường độ vế bất lợi “điền toàn vô” không làm nhẹ hay lược bỏ.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt sáng rõ, giải nghĩa chuẩn từ Hán-Việt “tự sáng trí” (tự tạo lập điền sản), diễn giải rõ phương án Tuần Không / Triệt Lộ; sạch hoàn toàn chữ Hán thô, mã MDC-*/N, mã quy ước nội bộ (EX-1, CO-1, P2-KONG, KONG-B), mã dòng J2:NNN và ghi chú bản sửa.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Trình bày khách quan các quy ước và phương án thay thế (tách riêng vế bất lợi, Địa Không – Địa Kiếp so với Tuần Không / Triệt Lộ, Tứ Hóa “Kỵ” và độ sáng chưa kích hoạt, đối cung, tập bốn phụ tinh có mục riêng ở Điền Trạch, tam hợp so với tam phương tứ chính) và câu riêng của mục Thiên Cơ.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi xác định rõ đây là nhận định truyền thống về khuynh hướng tự lập điền sản theo sách cổ, không phải lời bảo đảm chắc chắn về tài sản thực tế.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi dẫn chính xác Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch, mục Thái Âm, mục Thiên Cơ và các mục phụ tinh liên quan); sourceDisclosureVi đúng nguyên văn câu chuẩn; không có từ ngữ bản quyền/quyền sử dụng; sourceAuthentication và rights giữ UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Chấp thuận (approved). Bản sửa hậu phát hành r2 (V3-QA-412) của P2:thai_am:dien_trach:1 đã loại bỏ hoàn toàn các mã nội bộ và mã dòng nguồn khỏi lời văn phục vụ người đọc, bổ sung thuyết minh tiếng Việt cho phương án Tuần Không / Triệt Lộ và giữ nguyên mọi tiền đề, cực tính, ngữ nghĩa cổ văn.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://de20ab03-0921-4e6a-8f84-b53c28ea3c56 (role=independent-editorial-reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundlePath=.b3/ai-review/v3/v3u-UDI6dGhhaV9hbTpkaWVuX3RyYWNoOjE.json; bundleLfSha256=1a4fb33d30035328d4a8eac315eb861b51833b5ea0bfdea459779a636fdd85d1; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

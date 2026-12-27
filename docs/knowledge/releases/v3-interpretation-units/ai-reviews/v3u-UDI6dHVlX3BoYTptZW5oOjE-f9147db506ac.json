@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVlX3BoYTptZW5oOjE",
+  "reviewedDigest": "f9147db506ac7771713fcf69ad529e161d529bbaec601dfa4a3cba6fada977a9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:tue_pha:menh:1 (revision 1, V3-QA-421). All seven rubric dimensions pass: concise Level-C controlled-derivation prose (409 words < 600 words) faithfully reflects the released Tuế Phá general dossier (Tử Vi Đẩu Số Tân Biên mục 3.62) and absence of a direct Toàn Thư quyển 2 12-palace clause, preserves natal Mệnh occupancy precondition (Thái Tuế ring opposite Thái Tuế by birth year branch, distinct from Bác Sĩ ring Đại Hao and excluding lưu niên Tuế Phá or non-occupying chiếu/hội/giáp/governs), retains full unfavourable polarity ('ngang ngược, phá tán và hao sứt') and Mệnh/Thân scope caveat on the toothache clause, contains zero raw Han, internal rule codes, line citations, stale metadata, or rights claims, upholds Rule G non-prediction/non-diagnosis framing, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity B3 Tử Vi editorial review session Conversation ID c63759e3-cafe-4d01-98d2-6f82d0198002 (role: independent editorial reviewer, profileId: carbon-high-editorial, model: gemini-4-carbon-high, rubricVersion: b3-ai-editorial-rubric/1, apiRequestId: NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME); reviewed bundle .b3/ai-review/v3/v3u-UDI6dHVlX3BoYTptZW5oOjE.json (reviewedDigest f9147db506ac7771713fcf69ad529e161d529bbaec601dfa4a3cba6fada977a9) against definition, publicContent, citations, editorialDefinition.revision, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_luong:no_boc:2",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI",
+  "reviewedDigest": "d7773d3e9c2f7a50d73b0419aa94fff79f67bd5cb0290d5936fced99cd55e066",
+  "allegedDefect": "Released unit P2:thien_luong:no_boc:2 (digest d7773d3e9c2f7a50d73b0419aa94fff79f67bd5cb0290d5936fced99cd55e066) triggers prose-hygiene rule RAW_HAN in publicContent.sourceExplanationVi via raw Han token '不一心' ('不', '一', '心').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.sourceExplanationVi contains raw Han characters '不一心' ('不', '一', '心'), violating V3 reader-facing prose-hygiene rule RAW_HAN (P7A-T004A/B).",
+      "evidence": "publicContent.sourceExplanationVi reads: 'câu “Thiên Cơ đồng, không một lòng” giữ sắc thái bất lợi của 不一心.'; check-v3-prose-hygiene.mjs flags rule RAW_HAN on sourceExplanationVi.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision replacing raw Han '不一心' in editorial.sourceExplanationVi with clean Vietnamese/Sino-Vietnamese phrasing (e.g., cụm chữ 'bất nhất tâm' trong nguyên văn) while preserving all preconditions, classical meaning, and unfavourable polarity, with zero raw Han, source-line citations, internal codes, MDC identifiers, or stale revision metadata.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "a90d70b7-65f4-4e8d-acab-bbc75c621ecd"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

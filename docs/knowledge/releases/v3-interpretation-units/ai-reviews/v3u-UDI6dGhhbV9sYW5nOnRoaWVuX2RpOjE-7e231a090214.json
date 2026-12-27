@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnRoaWVuX2RpOjE",
+  "reviewedDigest": "7e231a09021481ed8f9a7f79c52fd66a511d10fe4d93dacb70eccfcb878ed47e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:tham_lang:thien_di:1 (revision 1, V3-QA-417). All seven rubric dimensions pass: Vietnamese prose faithfully renders Tử Vi Đẩu Số Toàn Thư quyển 2 Thiên Di Tham Lang clause “Liêm Trinh đồng gia Tứ Sát, tại ngoại gian nan”, keeps exact co-location and host-palace Tứ Sát preconditions plus the five auspicious supporting-star unresolved exclusions, discloses sibling clauses (including the temporal/Hao Sát tail) and reciprocal Liêm Trinh entry (“Tham Lang đồng náo trung lập cước”) without netting polarity, preserves unfavourable polarity and Rule G non-prediction framing, eliminates all internal rule codes and J2:NNN line citations with zero raw Han or rights claims, and keeps sourceAuthentication and rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity B3 Tử Vi editorial review session Conversation ID c63759e3-cafe-4d01-98d2-6f82d0198002 (role: independent editorial reviewer, profileId: carbon-high-editorial, model: gemini-4-carbon-high, rubricVersion: b3-ai-editorial-rubric/1, apiRequestId: NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME); reviewed bundle .b3/ai-review/v3/v3u-UDI6dGhhbV9sYW5nOnRoaWVuX2RpOjE.json (reviewedDigest 7e231a09021481ed8f9a7f79c52fd66a511d10fe4d93dacb70eccfcb878ed47e) against definition, publicContent, citations, editorialDefinition.revision, and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

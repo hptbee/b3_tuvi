@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjE",
+  "reviewedDigest": "8ee0560f93d6c357b61c9db546cb6eed5b93e8f916fc7ea481a6b62f6d56c03d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:23:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi; publicContent.relationNoticeVi",
+          "text": "Bám sát câu “Cự Môn đồng gia Tứ Sát Không Kiếp tảo khắc” ở mục Thái Dương phần cung Phụ Mẫu, đồng thời dẫn chứng trung thực các vế khác trong mục Thái Dương, mục Cự Môn, mục Thiên Lương, lời tổng luận mở đầu cung Phụ Mẫu và các mục phụ tinh."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Khớp chính xác điều kiện đồng cung Thái Dương – Cự Môn tại Phụ Mẫu (Dần/Thân) kèm ít nhất một trong sáu sát tinh (Tứ Sát, Không Kiếp) tại chính cung, nhánh chưa hiển thị khi đồng cung bảy cát tinh phụ và lưu ý không loại trừ các mục sát tinh phụ."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.cautionVi",
+          "text": "Giữ nguyên cực tính và cường độ bất lợi về thân tộc (“sớm có hình khắc với cha mẹ”) đúng chính sách OD-INTERP-02, không làm nhẹ hay né tránh."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi; publicContent",
+          "text": "Tiếng Việt mạch lạc, chuẩn thuật ngữ Tử Vi; lỗi lặp cụm từ “với mục Thiên Lương trong mục Thiên Lương” ở relationNoticeVi đã được khắc phục sạch sẽ, không phát sinh lỗi mới, không còn chữ Hán thô, mã MDC, mã nội bộ hay ký hiệu J2:NNN."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi",
+          "text": "Nêu rõ phương án đọc Không Vong (Tuần/Triệt), phương án trình bày song song phụ tinh, mâu thuẫn đối chiếu ở cặp Thái Dương – Thiên Lương và giữ đầy đủ lưu ý mở đầu cung Phụ Mẫu kèm trạng thái chưa xác định miếu hãm/ranh giới ngày đêm."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi",
+          "text": "Tuân thủ Rule G: đóng khung rõ là lời luận truyền thống của sách cổ, tuyệt đối không dự đoán tất định về sinh mệnh hay hoàn cảnh cha mẹ ngoài đời thực."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; unresolved",
+          "text": "Ghi nguồn Tử Vi Đẩu Số Toàn Thư quyển 2 đầy đủ, đúng câu công bố nguồn chưa đối chiếu bản khắc gốc, không chứa từ ngữ bản quyền và giữ sourceAuthentication cùng rights ở trạng thái UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Approved P2:thai_duong:phu_mau:1 (revision 2, digest 8ee0560f93d6c357b61c9db546cb6eed5b93e8f916fc7ea481a6b62f6d56c03d). Lỗi lặp cụm từ “với mục Thiên Lương trong mục Thiên Lương” trong relationNoticeVi đã được sửa gọn và chuẩn xác; văn bản không còn chữ Hán thô, mã MDC, mã nội bộ, ký hiệu J2:NNN hay từ ngữ bản quyền, đồng thời bảo toàn nguyên vẹn tiền đề đồng cung kèm lục sát tại bản cung, nhánh phụ tinh chưa phân giải, cực tính bất lợi và lưu ý mở đầu bắt buộc của cung Phụ Mẫu.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://dcacd3e8-42f6-4450-bc9f-e61d7082a38b (role=disjoint default-tier B3 editorial reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; profileId=carbon-high-editorial; hostVerifiedModel=gemini-4-carbon-high; rubricVersion=b3-ai-editorial-rubric/1; bundleSha256=46e5f79ec18eb9f589337c567974fda1495c8f94cb475154004417834e0abf1a; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjM",
+  "reviewedDigest": "8b78262d03ffb622bd18387615c3507f8813286a7c33bc94f6cf11b971b7af29",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; citations J2-800",
+          "text": "Chuyển dịch trung thực mệnh đề Tham Lang đồng cung Tử Vi tại Phúc Đức thì “vãn niên khoái lạc” (về già được vui vẻ, thư thái), tách biệt rõ với các vế khác trong cùng dòng Tham Lang."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi; definition.condition",
+          "text": "Bảo toàn điều kiện Tham Lang và Tử Vi cùng ở cung Phúc Đức và sắc thái giai đoạn “về già” (PERIOD_BOUND) của mệnh đề gốc mà không tự đặt thêm điều kiện tuổi cụ thể, độ sáng hay Tứ Hóa."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]",
+          "text": "Giữ đúng cực tính thuận lợi (favourable) và mức độ vừa phải (“vui vẻ, thư thái” lúc về già), không phóng đại quá lời sách."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent",
+          "text": "Câu văn tiếng Việt trong sáng, dùng âm Hán Việt “vãn niên khoái lạc” chuẩn xác thay cho chữ Hán thô; không có mã nội bộ, mã MDC, trích dẫn số dòng J2 hay dấu vết chỉnh sửa cũ."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Ghi nhận trung lập việc sách không nói rõ câu mở đầu dòng Tham Lang có còn đọc kèm khi đồng cung Tử Vi hay không, không tự gộp hai lời trái chiều thành một."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi",
+          "text": "Khẳng định rõ đây là nhận định truyền thống, không phải bảo đảm về tuổi già hay mốc tuổi/thời điểm cụ thể của người xem."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; unresolved",
+          "text": "Ghi nguồn Toàn Thư bản chép iztro quyển 2 (mục Phúc Đức, dòng Tham Lang) kèm câu lưu ý chưa đối chiếu bản khắc gốc; không có từ ngữ bản quyền và giữ UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đạt cả 7 chiều rubric. Bản sửa V3-QA-396 thay chữ Hán thô bằng cụm Hán Việt “vãn niên khoái lạc” tự nhiên, bảo toàn điều kiện Tham Lang – Tử Vi đồng cung Phúc Đức, sắc thái về già, cực tính thuận lợi và lưu ý phạm vi câu mở đầu.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://366107dc-f11f-4517-977e-1a904fd97054 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=5eccbd92cc6e7cc6975f0cc136cf91e768ef363a9a98f5045d3ecec7e1a35ec2; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

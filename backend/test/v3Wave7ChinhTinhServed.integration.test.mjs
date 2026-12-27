@@ -152,7 +152,8 @@ test('Wave 7 Anti 1 five Chính Tinh units are released with exact digest-bound 
         assert.equal(latest.decision, 'approved', spec.unitId);
         assert.equal(latest.reviewedDigest, cand.contentDigest, spec.unitId);
         assert.equal(latest.profileId, 'carbon-high-editorial', spec.unitId);
-        const expectedDecisions = 1 + (spec.hadPriorRejection ? 1 : 0) + (spec.hadPostReleaseCorrection ? 1 : 0);
+        // W12-2 P7A-T004B (V3-QA-413..417) appended one post-release hygiene-cleanup approval to each Wave 7 unit.
+        const expectedDecisions = 2 + (spec.hadPriorRejection ? 1 : 0) + (spec.hadPostReleaseCorrection ? 1 : 0);
         assert.equal(entry.aiVerification.length, expectedDecisions, spec.unitId);
         if (spec.hadPriorRejection) {
             assert.equal(entry.aiVerification[0].decision, 'rejected', spec.unitId);

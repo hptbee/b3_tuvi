@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpodXluaF9kZTox",
+  "reviewedDigest": "cd99729beb854967d1d4dab647ec0a7399327f3e10ea7eb31a3f0ac239a01b28",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs trích dẫn và dịch chuẩn xác câu “Thiên Cơ đồng nhị nhân” thuộc mục Thái Âm phần cung Huynh Đệ (có hai anh chị em). exclusionVi, sourceExplanationVi và relationNoticeVi dẫn đúng hai vế cuối “kiến Dương Đà Hỏa Linh Không Kiếp giảm bán, thả khắc nghi phân cư tương bối” và “kiến Dương Đà Hỏa Linh tuy hữu nhi khắc hại”, các vế bao quanh trong mục Thái Âm và câu đối ứng “Thái Âm đồng nhị tam nhân” ở mục Thiên Cơ.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi khớp chặt với definition.condition (Thái Âm đồng cung Thiên Cơ tại Huynh Đệ, chỉ đồng cung ở Dần hoặc Thân, không thêm độ sáng hay chi cung). exclusionVi khớp toàn bộ ba nhánh AST (sáu sát tinh tại chính cung theo chữ “kiến”, sáu sát tinh ở đối cung chưa phân giải, năm phụ tinh Văn Xương/Văn Khúc/Tả Phù/Hữu Bật/Lộc Tồn tại Huynh Đệ chưa phân giải) và lưu ý không xét tam hợp, không bỏ sót tiền đề nào.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn cực tính trung tính (neutral) của vế đếm số anh chị em và giữ nguyên đầy đủ mức độ các vế bất lợi (“giảm bán, thả khắc nghi phân cư tương bối”, “tuy hữu nhi khắc hại”) không làm dịu hay che giấu.",
+          "locator": "publicContent.polarity; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt mạch lạc, tự nhiên, phiên âm Hán-Việt chuẩn xác; sạch hoàn toàn chữ Hán thô, mã MDC-*/N, mã quy ước nội bộ (EX-1, CO-1, P2-KIAN, P2-KONG, KONG-B), mã dòng J2:NNN và ghi chú hậu trường.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Công bố trung lập mọi quy ước dự án và phương án thay thế (cách hiểu chữ “kiến” ở chính cung, tách biệt hai vế cuối mục, Địa Không – Địa Kiếp so với cách đọc Không Vong là Tuần Không / Triệt Lộ Không Vong, đối cung, phụ tinh đồng cung, tam hợp so với tam phương tứ chính), các vế độ sáng/Khoa Quyền không gộp và câu riêng ở mục Thiên Cơ.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi đóng khung đúng tính chất truyền thống của con số trong sách cổ, không khẳng định tất định về số anh chị em thực tế của người đọc.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi ghi nguồn chính xác Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ, mục Thái Âm, mục Thiên Cơ và các mục phụ tinh liên quan); sourceDisclosureVi đúng nguyên văn câu chuẩn; không có từ ngữ bản quyền/quyền sử dụng; sourceAuthentication và rights giữ UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Chấp thuận (approved). Bản sửa hậu phát hành r3 (V3-QA-413) của P2:thai_am:huynh_de:1 đã gỡ bỏ triệt để toàn bộ mã quy ước nội bộ và mã dòng nguồn, đồng thời giữ nguyên mọi điều kiện áp dụng, nhánh loại trừ, cực tính và nội dung cổ văn.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://de20ab03-0921-4e6a-8f84-b53c28ea3c56 (role=independent-editorial-reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundlePath=.b3/ai-review/v3/v3u-UDI6dGhhaV9hbTpodXluaF9kZTox.json; bundleLfSha256=705a0678b85d2c9bddac7959a6771003ed635ccdceeaf37736cd02a967dfd3cc; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOm5vX2JvYzox",
+  "reviewedDigest": "88981858d3fdfc1801cc85adc0f8e83e63c2432cec29001e8fcb96f119fbe0a2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Chuyển dịch trung thực câu “Thiên Đồng đồng mạt niên chiêu đắc” ở mục Cự Môn phần cung Nô Bộc, đối chiếu chuẩn xác hai vế sát tinh cuối mục Thiên Đồng và câu đối ứng “Cự Môn tiên nan hậu dị”.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn chính xác điều kiện Cự Môn đồng cung Thiên Đồng tại Nô Bộc (Sửu/Mùi), ba lớp quy ước loại trừ/chưa phân giải (sáu sát tinh tại bản cung, sáu sát tinh tại đối cung, năm phụ tinh tại bản cung) cùng các phương án thay thế và lưu ý hai cung tam hợp.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ đúng cực tính pha trộn (mixed: buổi đầu khó giữ người, về cuối đời mới chiêu mộ/giữ được thuộc hạ) và không làm nhẹ các vế bất lợi ở phần mở đầu hay vế sát tinh.",
+          "locator": "paragraphs; exclusionVi; cautionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt mạch lạc, tự nhiên, thuật ngữ Hán-Việt chuẩn xác; không còn chữ Hán thô, mã quy tắc nội bộ, mã MDC hay ký hiệu dòng J1/J2.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Công bố rõ cụm chữ chép lỗi “Thiên Đồng thiên nhất tâm” đứng liền trước, câu mở đầu gắn độ sáng nhập miếu chưa áp dụng, ba phương án quy ước thay thế và câu độc lập ở mục Thiên Đồng mà không gộp hay cộng trừ.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Lưu ý rõ đây là nhận định truyền thống pha trộn của sách cổ, không phải lời dự đoán chắc chắn theo tuổi tác thực tế.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nguồn Tử Vi Đẩu Số Toàn Thư quyển 2 chính xác, có câu công bố bản chép chưa đối chiếu bản khắc gốc, không chứa từ ngữ bản quyền và giữ sourceAuthentication cùng rights là UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:cu_mon:no_boc:1 diễn giải chuẩn xác câu “Thiên Đồng đồng mạt niên chiêu đắc” với cực tính pha trộn, giữ nguyên mọi điều kiện đồng cung, ba lớp quy ước loại trừ/chưa phân giải và công bố cụm chữ lỗi văn bản, sạch hoàn toàn mã nội bộ và ký hiệu dòng nguồn.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://7d4ffa7c-473b-4856-9786-b2d35f3e825e (role=disjoint default-tier B3 editorial reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=bc2c10d77602cf1cbb8bc9ee9e74f45e7be9a78ef966c54fc79357d1d87bec9b; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

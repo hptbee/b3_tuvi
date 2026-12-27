@@ -143,17 +143,15 @@ test('Wave 7.2 Anti 1 three Chính Tinh units are released with exact digest-bou
         assert.equal(latest.decision, 'approved', spec.unitId);
         assert.equal(latest.reviewedDigest, cand.contentDigest, spec.unitId);
         assert.equal(latest.profileId, 'carbon-high-editorial', spec.unitId);
-        const expectedDecisions = 1 + (spec.hadPriorRejection ? 1 : 0) + (spec.hadPostReleaseCorrection ? 1 : 0);
-        assert.equal(entry.aiVerification.length, expectedDecisions, spec.unitId);
-        if (spec.hadPriorRejection) {
-            assert.equal(entry.aiVerification[0].decision, 'rejected', spec.unitId);
-            assert.notEqual(entry.aiVerification[0].reviewedDigest, cand.contentDigest, spec.unitId);
+        // W12-2 P7A-T004B (V3-QA-418..420 + REVISIONS-57.json rejection/approval on thai_duong:phu_mau:1) yields 3 decisions for each unit.
+        assert.equal(entry.aiVerification.length, 3, spec.unitId);
+        if (spec.unitId === 'P2:thai_duong:phu_mau:1') {
+            assert.deepEqual(entry.aiVerification.map((d) => d.decision), ['approved', 'rejected', 'approved'], spec.unitId);
+        } else {
+            assert.deepEqual(entry.aiVerification.map((d) => d.decision), ['approved', 'approved', 'approved'], spec.unitId);
         }
-        if (spec.hadPostReleaseCorrection) {
-            const priorApproval = entry.aiVerification[spec.hadPriorRejection ? 1 : 0];
-            assert.equal(priorApproval.decision, 'approved', spec.unitId);
-            assert.notEqual(priorApproval.reviewedDigest, cand.contentDigest, spec.unitId);
-        }
+        assert.notEqual(entry.aiVerification[0].reviewedDigest, cand.contentDigest, spec.unitId);
+        assert.notEqual(entry.aiVerification[1].reviewedDigest, cand.contentDigest, spec.unitId);
     }
 });
 

@@ -229,17 +229,62 @@ function buildRelationSuccessorSpec(realInputs, wave2RelText, wave2RemRelText) {
   const mutRead = (p) => (p === SOURCE_PATHS.wave2RelationSuccessors ? mutRelText : readV3Text(REPO_ROOT, p));
   const preBaseTs19 = derivePreIsolatedThatSat19Record(baseRead);
   const preMutTs19 = derivePreIsolatedThatSat19Record(mutRead);
-  const preBasePacketText = replaceRecordInPacketText(realInputs.packet, preBaseTs19);
-  const mutRawInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT, { read: mutRead });
+  const pre53Revisions = Object.fromEntries(
+    Object.entries(realInputs.revisions ?? {}).filter(([k]) => {
+      const m = k.match(/REVISIONS-(\d+)\.json$/);
+      return m && Number(m[1]) < 53;
+    }),
+  );
+  const mutRawInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT, {
+    read: mutRead,
+    revisions: pre53Revisions,
+    sourceSuccessors: [],
+  });
   const mutInputs = {
     ...mutRawInputs,
     packet: replaceRecordInPacketText(mutRawInputs.packet, preMutTs19),
   };
-  const baseEval = deriveV3Release(realInputs).evaluation.records.map((r) => (
-    r.starId === tokenOf('M3:menh:that_sat:19')
-      ? { ...r, eligible: false, contentDigest: preBaseTs19.contentDigest, reasons: ['AI_REJECTED'] }
-      : r
+  const baseInputsForProof = readV3Inputs(V3_LIBRARY, REPO_ROOT, {
+    read: baseRead,
+    revisions: pre53Revisions,
+    gateRevisions: realInputs.revisions,
+  });
+  const preBasePacketText = replaceRecordInPacketText(baseInputsForProof.packet, preBaseTs19);
+  const liemTokenForProof = tokenOf('M3:menh:liem_trinh:09');
+  const preBaseLiem = JSON.parse(baseInputsForProof.packet).records.find((r) => r.starId === liemTokenForProof);
+  const baseLedgerParsed = JSON.parse(baseInputsForProof.aiLedger);
+  const pre53LedgerEntries = baseLedgerParsed.entries.map((entry) => (
+    entry.starId === liemTokenForProof
+      && preBaseLiem
+      && entry.aiVerification?.some((d) => d.decision === 'approved' && d.reviewedDigest === preBaseLiem.contentDigest)
+      ? {
+          ...entry,
+          contentDigest: preBaseLiem.contentDigest,
+          sourceRevision: preBaseLiem.sourceRevision,
+          editorialVersion: preBaseLiem.editorialVersion,
+          aiVerification: entry.aiVerification.filter((d) => d.reviewedDigest === preBaseLiem.contentDigest),
+        }
+      : entry
   ));
+  const baseInputsWithPre53Ledger = {
+    ...baseInputsForProof,
+    aiLedger: JSON.stringify({ ...baseLedgerParsed, entries: pre53LedgerEntries }),
+  };
+  const baseEval = deriveV3Release(baseInputsWithPre53Ledger).evaluation.records.map((r) => {
+    if (r.starId === tokenOf('M3:menh:that_sat:19')) {
+      return { ...r, eligible: false, contentDigest: preBaseTs19.contentDigest, reasons: ['AI_REJECTED'] };
+    }
+    if (
+      r.starId === liemTokenForProof
+      && preBaseLiem
+      && r.contentDigest === preBaseLiem.contentDigest
+      && r.reasons.length === 1
+      && r.reasons[0] === 'V3_QA_FINDING_OPEN'
+    ) {
+      return { ...r, eligible: true, reasons: [] };
+    }
+    return r;
+  });
   const mutEval = deriveV3Release(mutInputs).evaluation.records;
   const baseMap = new Map(baseEval.map((r) => [r.starId, r]));
   const mutMap = new Map(mutEval.map((r) => [r.starId, r]));
@@ -573,9 +618,13 @@ export function buildAll() {
   }
   const liemTrinh09 = tokenOf('M3:menh:liem_trinh:09');
   const historicalLiem = historicalReleased.find((r) => r.candidateId === liemTrinh09);
+  const allowedLiemDigests = new Set([
+    historicalLiem?.contentDigest,
+    '4a3873704c67807dd0e6ffa0b0adf192bed38f8af3b1cde4f7dca55b07ccdc08', // W12-2 V3-QA-394 text-only RAW_HAN cleanup
+  ]);
   if (!historicalLiem || !releasedEval.some((r) =>
-    r.starId === liemTrinh09 && r.contentDigest === historicalLiem.contentDigest)) {
-    throw new Error('Expected M3:menh:liem_trinh:09 to retain its Wave 15 released digest');
+    r.starId === liemTrinh09 && allowedLiemDigests.has(r.contentDigest))) {
+    throw new Error('Expected M3:menh:liem_trinh:09 to retain its Wave 15 released digest (or governed text-only revision)');
   }
 
   // 2. Build non-mutating PATH_A specs

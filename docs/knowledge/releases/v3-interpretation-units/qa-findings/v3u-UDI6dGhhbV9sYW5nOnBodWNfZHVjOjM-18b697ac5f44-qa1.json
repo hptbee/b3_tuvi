@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:tham_lang:phuc_duc:3",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjM",
+  "reviewedDigest": "18b697ac5f44d98229e4cbbaf332696e2a9e02e833065d6443953c4e51e4c49b",
+  "allegedDefect": "Released unit P2:tham_lang:phuc_duc:3 (digest 18b697ac5f44d98229e4cbbaf332696e2a9e02e833065d6443953c4e51e4c49b) triggers prose-hygiene rule RAW_HAN in publicContent.paragraphs[0] via raw Han token '晚年快樂' ('晚', '年', '快', '樂').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.paragraphs[0] contains raw Han parenthetical token '晚年快樂' ('晚', '年', '快', '樂'), violating V3 reader-facing prose-hygiene rule RAW_HAN (P7A-T004A/B).",
+      "evidence": "publicContent.paragraphs[0] reads: 'Toàn Thư ghi ở cung Phúc Đức: Tham Lang đồng cung Tử Vi thì “vãn niên khoái lạc” (晚年快樂), tức về già được vui vẻ, thư thái.'; check-v3-prose-hygiene.mjs flags rule RAW_HAN on paragraphs[0].",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision removing the raw Han parenthetical '(晚年快樂)' from editorial.paragraphs[0] while keeping the Sino-Vietnamese gloss 'vãn niên khoái lạc' and its Vietnamese explanation, preserving all preconditions, classical meaning, and favourable polarity, with zero raw Han, source-line citations, internal codes, MDC identifiers, or stale revision metadata.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "a90d70b7-65f4-4e8d-acab-bbc75c621ecd"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

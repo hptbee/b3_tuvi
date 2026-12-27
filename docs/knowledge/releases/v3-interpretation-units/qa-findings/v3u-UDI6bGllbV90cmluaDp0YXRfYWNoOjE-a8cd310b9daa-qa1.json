@@ -1,0 +1,32 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:liem_trinh:tat_ach:1",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE",
+  "reviewedDigest": "a8cd310b9daa2002b6993b1606ee50ec36914c08af2eb471368d8db6eebb8ea9",
+  "allegedDefect": "Released prose of P2:liem_trinh:tat_ach:1 violates V3 prose-hygiene rules INTERNAL_CODE ('CO-1' in publicContent.exclusionVi) and SOURCE_LINE_CITATION ('J2:670', 'J2:678-685', 'J2:683-685', 'J2:676' across publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi leaks internal project convention code 'CO-1' to public readers (rule INTERNAL_CODE).",
+      "evidence": "publicContent.exclusionVi contains two occurrences of INTERNAL_CODE token 'CO-1' ('quy ước CO-1 tách biệt với câu đồng cung J2:670', 'thì quy ước CO-1 chỉ xét tại chính cung Tật Ách').",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi, publicContent.sourceExplanationVi, publicContent.relationNoticeVi, and publicContent.attributionVi expose raw source line-locator tokens (rule SOURCE_LINE_CITATION).",
+      "evidence": "SOURCE_LINE_CITATION hits: publicContent.exclusionVi ['J2:670', 'J2:678-685', 'J2:683-685']; publicContent.sourceExplanationVi ['J2:670']; publicContent.relationNoticeVi ['J2:670', 'J2:676']; publicContent.attributionVi ['J2:670', 'J2:678-685'].",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction removing 'CO-1' and all J2:NNN line locators from exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi in favor of natural Vietnamese section/star-entry descriptions, preserving all preconditions (Liêm Trinh đồng cung Tham Lang tại Tật Ách ở Tị/Hợi, Liêm Trinh hãm địa theo bảng quyển 2), opposite/tam hợp disclosures, classical eye-ailment/calamity meaning, medical non-certainty caution, and unfavourable polarity; ensure zero raw Han, J2:NNN, internal codes, MDC-*, or stale revision meta.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "37a6fa58-eb20-4d15-8cde-903e28dbc32f"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

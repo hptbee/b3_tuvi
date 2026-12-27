@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+  "reviewedDigest": "d92719b87c6bf923a5ba97f0910557d4596dd4ed236db676c202ba75feaede48",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Dịch và giải thích trung thực vế “Thái Âm đồng, quý hiển” ở mục Thái Dương cung Quan Lộc cùng các dị bản văn bản liên quan và các mục phụ tinh đối chiếu trong quyển 2.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn trọn vẹn điều kiện Thái Dương đồng cung Thái Âm tại Quan Lộc (Sửu/Mùi), toàn bộ các nhánh loại trừ/chưa phân giải của nhóm phụ tinh và sát tinh tại Quan Lộc, phương án mở rộng cung đối diện (Phu Thê) cũng như lưu ý phạm vi hai cung tam hợp.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ nguyên cực tính cát lợi (favourable: công danh hiển vinh, sang quý) đồng thời không che giấu góc nhìn hãm địa khó hiển đạt ở mục Thái Âm đối ứng.",
+          "locator": "paragraphs; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Văn phong tiếng Việt mạch lạc, tự nhiên, phiên âm Hán-Việt chuẩn xác cho các dị bản; không còn chữ Hán thô, mã quy tắc nội bộ hay ký hiệu dòng J1/J2.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nêu trung lập dị bản văn tinh (Văn Xương / Văn Khúc), dị bản câu kế tiếp trong mục Thái Dương, các nhánh độ sáng/tập cát tinh chưa phân giải và trình bày song song mục Thái Âm mà không cộng trừ điểm số.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giới hạn rõ ở nhận định truyền thống về khuynh hướng danh vị, không hứa hẹn cấp bậc hay thời điểm ứng nghiệm chắc chắn cho người đọc.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nguồn Tử Vi Đẩu Số Toàn Thư quyển 2 đầy đủ, công bố rõ bản chép chưa đối chiếu bản khắc gốc, không có ngôn từ bản quyền và giữ sourceAuthentication cùng rights là UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:thai_duong:quan_loc:1 giữ nguyên nghĩa gốc “Thái Âm đồng, quý hiển”, cực tính thuận lợi, toàn bộ điều kiện đồng cung, nhánh loại trừ phụ tinh/sát tinh và lưu ý đối cung - tam hợp, đồng thời sạch chữ Hán thô và mã nội bộ.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://7d4ffa7c-473b-4856-9786-b2d35f3e825e (role=disjoint default-tier B3 editorial reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=74f108c3023d26a3f0259750b1b5b1bef4eba32817b56d88e7d5ef919a201750; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

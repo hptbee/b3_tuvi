@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "M3:menh:liem_trinh:09",
+  "starId": "v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5",
+  "reviewedDigest": "18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b",
+  "allegedDefect": "Released unit M3:menh:liem_trinh:09 (digest 18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b) triggers prose-hygiene rule RAW_HAN in publicContent.relationNoticeVi via raw Han tokens '腰足災殘難脫厄' and '身命' ('腰', '足', '災', '殘', '難', '脫', '厄', '身', '命').",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.relationNoticeVi contains raw Han parenthetical tokens '腰足災殘難脫厄' ('腰', '足', '災', '殘', '難', '脫', '厄') and '身命' ('身', '命'), violating V3 reader-facing prose-hygiene rule RAW_HAN (P7A-T004A/B).",
+      "evidence": "publicContent.relationNoticeVi contains 'eo và chân có tai họa, tàn tật, khó thoát khỏi nạn (腰足災殘難脫厄)' and 'ở thân cung hoặc mệnh cung (身命, không phải địa chi Thân)'; check-v3-prose-hygiene.mjs flags rule RAW_HAN on relationNoticeVi.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision removing the raw Han tokens '腰足災殘難脫厄' and '身命' from editorial.relationNoticeVi (replacing with clean Vietnamese/Sino-Vietnamese phrasing and clarifying 'thân mệnh, tức cung Thân hoặc cung Mệnh chứ không phải địa chi Thân') while preserving all preconditions, Tý/Ngọ dispute disclosure, classical meaning, and mixed polarity, with zero raw Han, source-line citations, internal codes, MDC identifiers, or stale revision metadata.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "a90d70b7-65f4-4e8d-acab-bbc75c621ecd"
+  },
+  "reviewedAt": "2026-12-27T10:05:00Z"
+}

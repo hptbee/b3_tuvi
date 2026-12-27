@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { canonicalJson, RELEASE_POLICY } from '../src/knowledge/stars/starContent.js';
 import { readV3Inputs, V3_LIBRARY } from '../scripts/buildV3Release.mjs';
 import {
+    V3_RECORD_IDS,
     digestOf,
     recordOf,
     rightsWordingIn,
@@ -40,6 +41,9 @@ import {
     isDerivedMajorUnitId,
     resolveMajorCellEffectiveBasis,
 } from '../src/interpretation/derivedMajorBasis.js';
+import {
+    V3_COMMITTED_RUNTIME_RELEASED_COUNT,
+} from './fixtures/v3CommittedRelease.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(__filename), '../..');
@@ -318,8 +322,8 @@ test('3: enforces Four-Layer isolation (zero backend/private imports in backend/
     }
 
     const artifact = JSON.parse(fs.readFileSync(V3_ARTIFACT_PATH, 'utf8'));
-    assert.equal(artifact.candidates.length, 1255);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1246);
+    assert.equal(artifact.candidates.length, V3_RECORD_IDS.length);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, V3_COMMITTED_RUNTIME_RELEASED_COUNT);
     assert.equal(
         fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-46.json')),
         true,

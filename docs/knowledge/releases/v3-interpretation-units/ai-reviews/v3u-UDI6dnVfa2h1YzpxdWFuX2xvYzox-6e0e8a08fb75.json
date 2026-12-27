@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzox",
+  "reviewedDigest": "6e0e8a08fb75115314eb5d89524b41f521ddb4f30659c1a0087427354c09e020",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T13:04:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs trích dẫn và dịch đúng nguyên văn câu “Phá Quân đồng quân lữ nội xuất thân” ở mục Vũ Khúc phần cung Quan Lộc (chủ về xuất thân, lập nghiệp từ trong hàng ngũ quân lữ). exclusionVi, sourceExplanationVi và relationNoticeVi dẫn chuẩn xác các vế “hãm cung cập Đà Linh Kiếp Kỵ công danh vô phận”, “gia Dương Đà Hỏa Linh bình thường”, câu mở đầu mục Vũ Khúc và câu đối ứng ở mục Phá Quân.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi khớp hoàn toàn với definition.condition (Vũ Khúc đồng cung Phá Quân tại Quan Lộc, chỉ đồng cung ở Tị hoặc Hợi, không thêm độ sáng hay chi cung). exclusionVi phản ánh đầy đủ ba nhánh loại trừ trong AST (sáu sát tinh tại Quan Lộc kết hợp từ hai vế cuối mục cùng thuyết minh chữ “Kỵ” và “hãm cung” chưa mã hóa; sáu sát tinh ở đối cung chưa phân giải; năm phụ tinh Văn Xương/Văn Khúc/Tả Phù/Hữu Bật/Lộc Tồn tại Quan Lộc chưa phân giải) và lưu ý tam hợp không xét, không rơi sót tiền đề.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn cực tính trung tính (neutral) của nhận định xuất thân trong quân ngũ, đồng thời giữ đúng mức độ bất lợi của vế “công danh vô phận” và “bình thường” cũng như sắc thái cát lợi của các vế điều kiện khác trong văn cảnh riêng.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt trôi chảy, chuẩn xác, âm Hán-Việt đúng (“võ chức tranh vinh”, “quân lữ nội xuất thân”); sạch hoàn toàn chữ Hán thô, mã MDC-*/N, mã quy ước nội bộ (EX-1, CO-1, P2-KONG, KONG-B), mã dòng J2:NNN và ghi chú hậu trường.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Trình bày trung lập các quy ước và phương án thay thế (tách riêng hai vế cuối mục, Địa Không – Địa Kiếp so với Tuần Không / Triệt Lộ, phạm vi Tứ Hóa “Kỵ” và độ sáng “hãm cung” chưa kích hoạt, đối cung, phụ tinh đồng cung, tam hợp so với tam phương tứ chính) và phân định rõ vế có thêm điều kiện Quyền Lộc, Xương Khúc ở mục Phá Quân.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi đóng khung rõ đây là nhận định truyền thống về khuynh hướng nghề nghiệp và đường quan lộc theo sách cổ, không phải khẳng định chắc chắn về nghề nghiệp thực tế.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi dẫn chính xác Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc, mục Vũ Khúc, mục Phá Quân và các mục phụ tinh liên quan); sourceDisclosureVi khớp câu công bố chuẩn; không chứa từ ngữ bản quyền/quyền sử dụng; sourceAuthentication và rights giữ UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Chấp thuận (approved). Bản sửa hậu phát hành r2 (V3-QA-410) của P2:vu_khuc:quan_loc:1 đã loại bỏ hoàn toàn mã nội bộ và mã dòng nguồn khỏi lời văn công khai, bổ sung diễn giải tiếng Việt cho phương án Tuần Không / Triệt Lộ và giữ nguyên toàn bộ tiền đề, cực tính cùng ý nghĩa cổ văn.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://de20ab03-0921-4e6a-8f84-b53c28ea3c56 (role=independent-editorial-reviewer; parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundlePath=.b3/ai-review/v3/v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzox.json; bundleLfSha256=5f114cee049f02b0a33c11c2137c5f04caea033207d4d5ffd4cc9c1b836145a4; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
