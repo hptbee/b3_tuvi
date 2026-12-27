@@ -151,11 +151,16 @@ export function runExp4Verification() {
     const derivedLive = v3RelJson.candidates.find((c) => c.candidateId === derivedToken);
     const derivedLedger = ledgerJson.entries.find((e) => e.starId === derivedToken);
     const derivedQaPath = path.join(REPO_ROOT, `docs/knowledge/releases/v3-interpretation-units/qa-findings/${derivedToken}-${sup.contentDigest.slice(0, 12)}-qa1.json`);
+    let derivedQaOk = false;
+    if (fs.existsSync(derivedQaPath)) {
+      const qa = JSON.parse(fs.readFileSync(derivedQaPath, 'utf8'));
+      derivedQaOk = qa?.starId === derivedToken && qa?.reviewedDigest === sup.contentDigest && qa?.verdict === 'defect_confirmed';
+    }
     assert(
       derivedLive && derivedLive.publication === 'released' && (
         derivedLive.contentDigest === sup.contentDigest
         || isLegitimatelyRevisedFromHistoricalDigest(derivedLedger, sup, derivedLive)
-        || (fs.existsSync(derivedQaPath) && isLegitimatelyPromotedLedgerEntry(derivedLedger, derivedLive))
+        || (derivedQaOk && isLegitimatelyPromotedLedgerEntry(derivedLedger, derivedLive))
       ),
       `live :1 record ${sup.unitId}`
     );

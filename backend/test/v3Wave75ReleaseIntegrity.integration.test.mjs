@@ -122,6 +122,7 @@ function collectSeedInputs() {
         { day: 15, month: 5, year: 1970, hour: 4, gender: -1 },
         { day: 15, month: 4, year: 1970, hour: 4, gender: -1 },
         { day: 15, month: 1, year: 1970, hour: 4, gender: -1 },
+        { day: 15, month: 1, year: 1971, hour: 4, gender: -1 },
         { day: 15, month: 1, year: 1970, hour: 0, gender: -1 },
         { day: 15, month: 1, year: 1970, hour: 12, gender: -1 },
         { day: 15, month: 1, year: 1970, hour: 14, gender: 1 },

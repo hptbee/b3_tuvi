@@ -226,12 +226,13 @@ export function classifyUnitRuleBasis(entry) {
     const hasSupDerivedKey = servedUnder.includes(OD_SUP_DERIVED_01_KEY);
     const hasSupFallbackKey = servedUnder.includes(OD_SUP_FALLBACK_01_KEY);
     if (hasSupDerivedKey || hasSupFallbackKey || explicitRegime === 'derived_rule' || explicitRegime === 'derived_fallback') {
-        const isFallback = explicitRegime === 'derived_fallback' || hasSupFallbackKey;
+        const derivedDecisionKey = hasSupFallbackKey ? OD_SUP_FALLBACK_01_KEY : (hasSupDerivedKey ? OD_SUP_DERIVED_01_KEY : null);
+        const ruleBasisSource = hasSupFallbackKey ? 'OD_SUP_FALLBACK_01' : (hasSupDerivedKey ? 'OD_SUP_DERIVED_01' : (explicitRegime === 'derived_fallback' ? 'MDC_LEVELC2_FALLBACK' : 'OD_SUP_DERIVED_01'));
         return {
             ruleBasis: 'derived_rule',
-            ruleBasisSource: isFallback ? 'OD_SUP_FALLBACK_01' : 'OD_SUP_DERIVED_01',
+            ruleBasisSource,
             isDerivedMajorRule: false,
-            derivedDecisionKey: hasSupFallbackKey ? OD_SUP_FALLBACK_01_KEY : (hasSupDerivedKey ? OD_SUP_DERIVED_01_KEY : null),
+            derivedDecisionKey,
         };
     }
     return {

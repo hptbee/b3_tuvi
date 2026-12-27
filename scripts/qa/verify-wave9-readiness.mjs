@@ -204,9 +204,14 @@ if (ws01) {
       } else {
         const ledgerEntry = ledgerByStarId.get(live.candidateId);
         const qaPath = path.join(BASELINE_ROOT, `docs/knowledge/releases/v3-interpretation-units/qa-findings/${live.candidateId}-${card.contentDigest.slice(0, 12)}-qa1.json`);
+        let hasMatchingQa = false;
+        if (fs.existsSync(qaPath)) {
+          const qa = JSON.parse(fs.readFileSync(qaPath, 'utf8'));
+          hasMatchingQa = qa?.starId === live.candidateId && qa?.reviewedDigest === card.contentDigest && qa?.verdict === 'defect_confirmed';
+        }
         assert(
           isLegitimatelyRevisedFromHistoricalDigest(ledgerEntry, card, live)
-            || (fs.existsSync(qaPath) && isLegitimatelyPromotedLedgerEntry(ledgerEntry, live)),
+            || (hasMatchingQa && isLegitimatelyPromotedLedgerEntry(ledgerEntry, live)),
           `WS01 contentDigest mismatch for ${card.unitId}`
         );
         assert(hasPhrase === false, `WS01 revised ${card.unitId} must not retain "không ghi câu luận trực tiếp"`);

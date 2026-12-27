@@ -314,7 +314,15 @@ export function createV3Interpreter(records,options={}){
     try{actual=runFn(chart,unitId,certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity,...(prepared?{preparedChart:prepared}:{})});}catch{actual=null;}
     return {unitId,actual};
    };
-   const isConventionFreeNeg=(actual,unitId)=>Boolean(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result));
+   const isConventionFreeNeg=(actual,unitId,released=null)=>{
+    if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result)))return false;
+    if(released?.servedUnder&&actual.domainContracts){
+     if(!capReport||actual.domainContracts.authorityMode!==capReport.mode||actual.domainContracts.adopted!==true||actual.domainContracts.simulated!==false)return false;
+    }
+    return true;
+   };
+   const isCleanFallbackNeg=(actual)=>Boolean(!(actual?.domainContracts?.flags?.length)&&!(actual?.domainContracts?.reasons?.length));
+   const isLevelC2Record=r=>Boolean(r.servedUnder?.decisions?.some(d=>LEVELC2_DECISION_KEYS.includes(d)));
    const items=[];let undetermined=false;
    const servedEntries=[];
    const evalFormationRecord=(released,idx,runFn,prepared)=>{
@@ -328,16 +336,22 @@ export function createV3Interpreter(records,options={}){
    };
    const evalStandardRecord=(released,idx,runFn,prepared,derivedRegime='derived_rule')=>{
     const {unitId,actual}=evalRecord(runFn,prepared,released);
+    // SEC-01: MDC-LEVELC/2 records require active levelC2Active in both explicit-present and explicit-absent branches.
+    if(isLevelC2Record(released)&&!levelC2Active){
+     if(isConventionFreeNeg(actual,unitId,released))return {conventionFree:true,result:actual.result,fallbackEligible:false};
+     undetermined=true;trace?.undetermined.push(identityOf(released,unitId));
+     return {conventionFree:false,result:'UNDETERMINED',fallbackEligible:false};
+    }
     // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
     // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
     if(released.servedUnder){
      if(servedUnderDecision(actual,unitId,released.servedUnder,capability)){
       servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...(isDerivedRecord(released)?{regime:derivedRegime}:{})},identity:identityOf(released,unitId)});
-      return {conventionFree:true,result:'APPLIES'};
+      return {conventionFree:true,result:'APPLIES',fallbackEligible:false};
      }
-     if(isConventionFreeNeg(actual,unitId))return {conventionFree:true,result:actual.result};
+     if(isConventionFreeNeg(actual,unitId,released))return {conventionFree:true,result:actual.result,fallbackEligible:actual.result==='DOES_NOT_APPLY'&&isCleanFallbackNeg(actual)};
      undetermined=true;trace?.undetermined.push(identityOf(released,unitId));
-     return {conventionFree:false,result:'UNDETERMINED'};
+     return {conventionFree:false,result:'UNDETERMINED',fallbackEligible:false};
     }
     // CONTESTED or convention-dependent results require an independently reviewed typed
     // disclosure contract; the current records authorize only unconditional APPLIES.
@@ -346,11 +360,11 @@ export function createV3Interpreter(records,options={}){
     const conventionFree=Boolean(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length);
     if(conventionFree&&actual.result==='APPLIES'){
      servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance},identity:identityOf(released,unitId)});
-     return {conventionFree:true,result:'APPLIES'};
+     return {conventionFree:true,result:'APPLIES',fallbackEligible:false};
     }
-    if(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))return {conventionFree:true,result:actual.result};
+    if(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))return {conventionFree:true,result:actual.result,fallbackEligible:actual.result==='DOES_NOT_APPLY'&&isCleanFallbackNeg(actual)};
     undetermined=true;trace?.undetermined.push(identityOf(released,unitId));
-    return {conventionFree:false,result:'UNDETERMINED'};
+    return {conventionFree:false,result:'UNDETERMINED',fallbackEligible:false};
    };
    if(starInPalace){
     const explicitIndexed=[],derivedIndexed=[],formationIndexed=[];
@@ -375,7 +389,7 @@ export function createV3Interpreter(records,options={}){
       &&derivedIndexed.length>0
       &&explicitResults.length===explicitIndexed.length
       &&explicitResults.length>0
-      &&explicitResults.every(res=>res.conventionFree===true&&res.result==='DOES_NOT_APPLY');
+      &&explicitResults.every(res=>res.conventionFree===true&&res.result==='DOES_NOT_APPLY'&&res.fallbackEligible===true);
      if(canTriggerDerivedFallback){
       for(const {r,idx} of derivedIndexed)evalStandardRecord(r,idx,run,prepared,'derived_fallback');
      }

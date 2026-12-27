@@ -357,7 +357,7 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
   </div>}
   {canFetchSupporting&&derivedEntries.length>0&&<section className="chart-readings-derived-group" aria-label="Phụ tinh suy dẫn có kiểm soát">
    <h3>Phụ tinh suy dẫn có kiểm soát</h3>
-   <p className="chart-readings-note">Các phụ tinh dưới đây chỉ có diễn giải suy dẫn có kiểm soát (chưa có diễn giải sách cổ riêng tại cung này). Chọn từng sao để tải khi cần.</p>
+   <p className="chart-readings-note">{derivedEntries.some(e=>e.dedupedItems.some(it=>it.regime==='derived_fallback'))?'Các phụ tinh dưới đây hiển thị diễn giải suy dẫn có kiểm soát (không có điều kiện sách cổ riêng khớp trên lá số này, hoặc chưa có diễn giải sách cổ riêng tại cung này). Chọn từng sao để tải khi cần.':'Các phụ tinh dưới đây chỉ có diễn giải suy dẫn có kiểm soát (chưa có diễn giải sách cổ riêng tại cung này). Chọn từng sao để tải khi cần.'}</p>
    <ul className="chart-readings-derived-list">
     {derivedEntries.map(({starId,requested,entry,dedupedItems})=>{
      const starName=CONTEXT_STAR_NAMES[starId]||starId;

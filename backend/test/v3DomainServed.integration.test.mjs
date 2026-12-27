@@ -431,12 +431,11 @@ test('v3Runtime canonical cell precedence & regime=derived_rule: explicit_rule s
         },
     };
 
-    // 1a. Historical MDC-LEVELC/1 negative control: APPLIES, DOES_NOT_APPLY, EXCLUDED, and UNRESOLVED all suppress derived_rule
-    const v1OnlyCap = {
-        ...capability,
-        hasDecision: (key) => (typeof key === 'string' && key.startsWith('MDC-LEVELC/2#') ? false : capability.hasDecision(key)),
-        activeDecisions: [...(capability.activeDecisions ?? [])].filter((key) => !String(key).startsWith('MDC-LEVELC/2#')),
-    };
+    // 1a. Historical MDC-LEVELC/1 negative control (genuine pre-Scope-006 v2 base fd6c5e1a):
+    // APPLIES, DOES_NOT_APPLY, EXCLUDED, and UNRESOLVED all suppress derived_rule.
+    const v1OnlyCap = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759');
+    assert.equal(activeDecisions(v1OnlyCap).has('MDC-LEVELC/1#OD-SUP-DERIVED-01'), true);
+    assert.equal(activeDecisions(v1OnlyCap).has('MDC-LEVELC/2#OD-SUP-FALLBACK-01'), false);
     for (const [explicitResult, expectedAvailability, expectedParagraphs] of [
         ['APPLIES', 'released', ['SYN_EXPLICIT_RULE_PARAGRAPH']],
         ['DOES_NOT_APPLY', 'no_applicable', []],

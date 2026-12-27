@@ -7,7 +7,8 @@ import { createApp } from '../src/app.js';
 import { convertB3 } from '../src/calendar/b3Calendar.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
-import { createV3Interpreter, defaultV3Release, loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
+import { createV3Interpreter, defaultV3Release, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE } from '../src/knowledge/v3Release/v3Runtime.js';
+import { activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
 import {
   SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,
   PRIVATE_PUBLIC_TEXT,
@@ -837,11 +838,10 @@ test('EXP-2/3 Level-C canonical suppression on both positive AND host-present ne
   // One shared combined interpreter, a v1-only (MDC-LEVELC/1 no-fallback) control, and a Level-C-only control across all 9 cells.
   const allLcRecords = LEVELC_SUPPRESSION_CASES.map((sc) => toSyntheticAuthorized(sc.levelCUnitId));
   const allExpRecords = LEVELC_SUPPRESSION_CASES.flatMap((sc) => sc.explicitUnitIds.map(toSyntheticAuthorized));
-  const v1OnlyCapability = {
-    ...capability,
-    hasDecision: (key) => (typeof key === 'string' && key.startsWith('MDC-LEVELC/2#') ? false : capability.hasDecision(key)),
-    activeDecisions: [...(capability.activeDecisions ?? [])].filter((key) => !String(key).startsWith('MDC-LEVELC/2#')),
-  };
+  // Genuine pre-Scope-006 v2 base (fd6c5e1a) carries MDC-LEVELC/1#OD-SUP-DERIVED-01 without MDC-LEVELC/2#OD-SUP-FALLBACK-01.
+  const v1OnlyCapability = loadPublishedDomainAuthority(REPO_ROOT, Date.now(), V3_DOMAIN_AUTHORITY_BASE, 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759');
+  assert.equal(activeDecisions(v1OnlyCapability).has('MDC-LEVELC/1#OD-SUP-DERIVED-01'), true);
+  assert.equal(activeDecisions(v1OnlyCapability).has('MDC-LEVELC/2#OD-SUP-FALLBACK-01'), false);
   const combined = createV3Interpreter([...allLcRecords, ...allExpRecords], { root: REPO_ROOT, capability, executorFactory });
   const combinedV1Only = createV3Interpreter([...allLcRecords, ...allExpRecords], { root: REPO_ROOT, capability: v1OnlyCapability, executorFactory });
   const levelCOnly = createV3Interpreter(allLcRecords, { root: REPO_ROOT, capability, executorFactory });
