@@ -13,7 +13,7 @@
 import { sha256Hex } from '../../stars/starContent.js';
 import { lf } from '../../stars/aiReleasePolicy.js';
 import { BOOTSTRAP_OWNER, isIsoTimestamp, parseStrictJson } from '../../stars/starReleaseGates.js';
-import { STATEMENT_IDS, D1_PROFILE_PIN, DK, decisionKey, closeDecisions, specOf, delegatedRecordPathFor } from './contracts.js';
+import { STATEMENT_IDS, D1_PROFILE_PIN, DK, decisionKey, specOf, delegatedRecordPathFor } from './contracts.js';
 import { loadSourceProfiles } from '../sourceBrightness/sourceBrightness.js';
 import { profileContentSha256 } from '../brightnessProfiles.js';
 
@@ -46,6 +46,12 @@ export const DELEGATION_INSTRUCTIONS = Object.freeze([Object.freeze({
     channel: 'chat with Antigravity session',
     ownerLogin: BOOTSTRAP_OWNER,
     verbatim: 'The Owner authorizes eligible technical, semantic, interpretive, editorial, and domain-contract decisions within this new campaign to be evaluated and selected by Gemini Carbon High (`gemini-4-carbon-high`), following the successful `OD-DEL-CARBON-ULTIMATE-01` precedent.\nWhen directly submitted by the Owner, this instruction provides bounded written delegation for this campaign.',
+}), Object.freeze({
+    id: 'OWNER-DELEGATION-2026-12-27',
+    date: '2026-12-27',
+    channel: 'chat with Antigravity session',
+    ownerLogin: BOOTSTRAP_OWNER,
+    verbatim: 'dùng Carbon high để quyết định thay owner nha',
 })]);
 
 export const DELEGATED_KEYS = Object.freeze(['id', 'schema', 'decisionKind', 'status', 'decisionRef', 'statementsSelected', 'scope', 'delegation',
@@ -129,7 +135,18 @@ export function delegatedRecordProblems(contract, text, ctx = {}) {
     }
     if (r.analyses.primary.agentId === r.analyses.adversarial.agentId || r.analyses.primary.path === r.analyses.adversarial.path) add('DELEGATED_REVIEW_NOT_INDEPENDENT', 'analyses');
     // (d) exact scope: the decision keys must be exactly those the selected statements activate (no more, no less).
-    const keys = [...closeDecisions(contract.decisions.filter((x) => x.statements.every((s) => r.statementsSelected.includes(s))).map((x) => decisionKey(contract.id, x.id)))].sort();
+    // Intra-contract prerequisites are closed here (fixed point); cross-contract prerequisites remain fail-closed via
+    // closeDecisions(active) in resolveDomainContractAuthority / resolveDomainContractAuthorityV2.
+    const ownIds = new Set(contract.decisions.map((x) => x.id));
+    const keysSet = new Set(contract.decisions.filter((x) => x.statements.every((s) => r.statementsSelected.includes(s))).map((x) => decisionKey(contract.id, x.id)));
+    for (let changed = true; changed;) {
+        changed = false;
+        for (const k of [...keysSet]) {
+            const d = contract.decisions.find((x) => decisionKey(contract.id, x.id) === k);
+            if (!d || d.requires.filter((req) => ownIds.has(req)).some((req) => !keysSet.has(decisionKey(contract.id, req)))) { keysSet.delete(k); changed = true; }
+        }
+    }
+    const keys = [...keysSet].sort();
     if (!keys.length) add('DELEGATED_SCOPE_INVALID', 'no decision has all of its statements');
     if (JSON.stringify([...r.scope.decisionKeys].sort()) !== JSON.stringify(keys)) add('DELEGATED_SCOPE_INVALID', 'scope.decisionKeys');
     // A D-1 delegation must carry the exact pinned W2 profile approval covering INF-W2-FOLD-01; every other record carries none.

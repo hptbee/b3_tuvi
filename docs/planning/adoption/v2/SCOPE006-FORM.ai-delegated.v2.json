@@ -1,0 +1,73 @@
+{
+  "id": "SCOPE006-FORM.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-16/scope006-formation-decisions.v2.json",
+    "specSha256": "cce01a6fd020122075f06984544d1a746deb62bef7ebe86d0d91eb394ccd5aba",
+    "decisionId": "SCOPE006-FORM-DFR/2",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md"
+  },
+  "statementsSelected": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-SCOPE006-FORM/2#S6-D1-MENH",
+      "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+      "MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP",
+      "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+      "MDC-SCOPE006-FORM/2#S6-D3-NATAL",
+      "MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET",
+      "MDC-SCOPE006-FORM/2#S6-SP01-KONG"
+    ],
+    "leftUnresolved": [
+      "scope006FormationReadiness.js FORMATION_READINESS_ROSTER 5-ID mismatch must be reconciled before Gate-2 wiring",
+      "dinggui-08 CW-62 AST and pin prerequisite remains gated prior to activation",
+      "combo_25 remains CONTESTED/UNRESOLVED keeping ceiling at most 38 formations",
+      "sourceAuthentication and rights stay UNRESOLVED; expertVerified stays false"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-27",
+    "date": "2026-12-27",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "dùng Carbon high để quyết định thay owner nha",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "aa1d4b9abfd461fb9",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-27/WAVE9-SCOPE006-LEVELC2-D4D5D7.primary-analysis.md",
+      "sha256": "5c74d88af6e16e1038605738a0b3e09ac898d05fb329c25728d70ec7d5225293"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a422dbb9fad995550",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-27/WAVE9-SCOPE006-LEVELC2-D4D5D7.adversarial-review.md",
+      "sha256": "3e71b787a249a92d2cee987eabf64a009c5759ef8b9b417f57afc4eb3aac76c2"
+    }
+  },
+  "leadSelection": {
+    "by": "Anti1 Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OD-DEL-CARBON-PHASE6C-7B-01 on 2026-12-27",
+    "option": "Adopt MDC-SCOPE006-FORM/2 contract scope preserving Category-B (15) vs Category-C (14) boundaries, combo_25 CONTESTED exclusion, and Gate-2 runtime prerequisites.",
+    "rationale": "Primary analysis aa1d4b9abfd461fb9 and independent adversarial review a422dbb9fad995550 verified 29/29 canonicalDefDigests against scope006-formation-decisions.v2.json (cce01a6f...). Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "c8e992ebefde8c96645659a7121bd4cb9b42e326",
+  "recordedAt": "2026-12-27T04:45:30.217Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

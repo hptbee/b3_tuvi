@@ -58,6 +58,16 @@ const SCOPE005_KEYS = [
 ];
 const WITH_SCOPE005 = [...WITH_SCOPE004, ...SCOPE005_KEYS].sort();
 const carriesSCOPE005 = (revision) => execFileSync('git', ['-C', root, 'ls-tree', '--name-only', revision, '--', 'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json'], { encoding: 'utf8' }).trim() !== '';
+// One-off Scope-006 Carbon High AI-delegated contracts (OD-DOM-PHASE6C-7B-SCOPE006-01 / OD-DEL-CARBON-PHASE6C-7B-01, #1149).
+const SCOPE006_CONTRACTS = ['MDC-LEVELC/2', 'MDC-SCOPE006-FORM/2', 'MDC-D4-SUMMARY/1', 'MDC-D5-MENH-STRUCT/1', 'MDC-D7-ASSESS/1'];
+const SCOPE006_KEYS = [
+    'MDC-LEVELC/2#OD-SUP-FALLBACK-01', 'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01', 'MDC-LEVELC/2#OD-SUP-FALLBACK-CLEANROOM-01', 'MDC-LEVELC/2#OD-SUP-FALLBACK-NEGCTRL-01',
+    'MDC-SCOPE006-FORM/2#S6-D2P3-EXT', 'MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE', 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+    'MDC-SCOPE006-FORM/2#S6-D1-MENH', 'MDC-SCOPE006-FORM/2#S6-D3-NATAL', 'MDC-SCOPE006-FORM/2#S6-SP01-KONG', 'MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET',
+    'MDC-D4-SUMMARY/1#D4-SUMMARY-V1', 'MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1', 'MDC-D7-ASSESS/1#D7-ASSESS-V1',
+];
+const WITH_SCOPE006 = [...WITH_SCOPE005, ...SCOPE006_KEYS].sort();
+const carriesSCOPE006 = (revision) => execFileSync('git', ['-C', root, 'ls-tree', '--name-only', revision, '--', 'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json'], { encoding: 'utf8' }).trim() !== '';
 
 function candidate(t) {
     const head = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
@@ -78,7 +88,7 @@ test('v2 records at this HEAD as a candidate accepted base activate exactly the 
     assert.equal([...activeDecisions(v1.capability)].some(k => SCOPED.some(id => k.startsWith(`${id}#`))), false);
     const r = loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: head }), v1Capability: v1.capability });
     for (const id of SCOPED) assert.deepEqual(r.report.contracts[id].problems, [], id);
-    const expectedHead = carriesSCOPE005(head) ? WITH_SCOPE005 : carriesSCOPE004(head) ? WITH_SCOPE004 : carriesSUPBR(head) ? WITH_TIER1 : carriesSUPCTX(head) ? WITH_SUPCTX : carriesP2BR(head) ? WITH_P2BR : EXPECTED;
+    const expectedHead = carriesSCOPE006(head) ? WITH_SCOPE006 : carriesSCOPE005(head) ? WITH_SCOPE005 : carriesSCOPE004(head) ? WITH_SCOPE004 : carriesSUPBR(head) ? WITH_TIER1 : carriesSUPCTX(head) ? WITH_SUPCTX : carriesP2BR(head) ? WITH_P2BR : EXPECTED;
     if (carriesP2BR(head)) assert.deepEqual(r.report.contracts['MDC-P2BR/1'].problems, []);
     if (carriesSUPCTX(head)) {
         assert.deepEqual(r.report.contracts['MDC-SUPCTX/1'].problems, []);
@@ -93,6 +103,9 @@ test('v2 records at this HEAD as a candidate accepted base activate exactly the 
     if (carriesSCOPE005(head)) {
         for (const id of SCOPE005_CONTRACTS) assert.deepEqual(r.report.contracts[id].problems, [], id);
     }
+    if (carriesSCOPE006(head)) {
+        for (const id of SCOPE006_CONTRACTS) assert.deepEqual(r.report.contracts[id].problems, [], id);
+    }
     assert.deepEqual([...activeDecisionsV2(r.capability)].sort(), expectedHead);
     assert.deepEqual(r.report.decisions, expectedHead);
     assert.equal(EXPECTED.includes('MDC-D1-D6/1#D6'), false, 'D6 (S3) was not selected in v1 and is not re-selected');
@@ -105,7 +118,7 @@ test('the real repository activates the v2 records on actual origin/main (main s
     const accepted = execFileSync('git', ['-C', root, 'rev-parse', 'refs/remotes/origin/main'], { encoding: 'utf8' }).trim();
     const merge = '8bb26890320da7fd7cf233428b1127339a704995';
     // Actual origin/main and the reviewed merge that first carried the records on the main line both activate exactly the v2 decisions.
-    assert.deepEqual(at(accepted), carriesSCOPE005(accepted) ? WITH_SCOPE005 : carriesSCOPE004(accepted) ? WITH_SCOPE004 : carriesSUPBR(accepted) ? WITH_TIER1 : carriesSUPCTX(accepted) ? WITH_SUPCTX : carriesP2BR(accepted) ? WITH_P2BR : EXPECTED);
+    assert.deepEqual(at(accepted), carriesSCOPE006(accepted) ? WITH_SCOPE006 : carriesSCOPE005(accepted) ? WITH_SCOPE005 : carriesSCOPE004(accepted) ? WITH_SCOPE004 : carriesSUPBR(accepted) ? WITH_TIER1 : carriesSUPCTX(accepted) ? WITH_SUPCTX : carriesP2BR(accepted) ? WITH_P2BR : EXPECTED);
     assert.deepEqual(at(merge), EXPECTED);
     // The #606 merge (previous v2 base) adds the three MDC-P2BR/1 decisions; #854 merge (current v2 base) adds the three MDC-SUPCTX/1 decisions.
     assert.deepEqual(at('d539bf6e1f1c0464b448273265ad5457e93b8864'), WITH_P2BR);
