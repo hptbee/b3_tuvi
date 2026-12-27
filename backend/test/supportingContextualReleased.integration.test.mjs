@@ -23,7 +23,8 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const json = p => JSON.parse(fs.readFileSync(root + p, 'utf8'));
 const artifact = json('backend/src/knowledge/v3Release/v3-release.v1.json');
 const ledger = json('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json');
-const records = JSON.parse(readV3Inputs().packet).records;
+const v3Inputs = readV3Inputs();
+const records = JSON.parse(v3Inputs.packet).records;
 const candidate = unitId => artifact.candidates.find(c => c.candidateId === tokenOf(unitId));
 const record = unitId => records.find(r => r.starId === tokenOf(unitId));
 const qaReports = Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e => [e.reportPath, fs.readFileSync(root + e.reportPath, 'utf8').replaceAll('\r\n', '\n')]));
@@ -31,12 +32,15 @@ const qaReports = Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(
 // by a listed QA finding of this record whose committed report verifies, and the finding binds exactly the revision's base digest.
 const correctedBases = r => {
     const rev = r.editorialDefinition.revision;
-    if (rev?.motivatedBy?.kind !== V3_POST_RELEASE_KIND) return new Set();
-    const finding = RECORDED_V3_QA_FINDINGS[rev.motivatedBy.findingId];
-    assert.ok(finding && finding.starId === r.starId && finding.reviewedDigest === rev.baseDigest, r.starId);
-    assert.equal(qaFindingProblem(rev.motivatedBy.findingId, qaReports), null, r.starId);
-    assert.notEqual(rev.baseDigest, r.contentDigest, r.starId);
-    return new Set([rev.baseDigest]);
+    const verified = new Set(v3Inputs.postReleaseBases?.get(r.starId) ?? []);
+    if (rev?.motivatedBy?.kind === V3_POST_RELEASE_KIND) {
+        const finding = RECORDED_V3_QA_FINDINGS[rev.motivatedBy.findingId];
+        assert.ok(finding && finding.starId === r.starId && finding.reviewedDigest === rev.baseDigest, r.starId);
+        assert.equal(qaFindingProblem(rev.motivatedBy.findingId, qaReports), null, r.starId);
+        assert.notEqual(rev.baseDigest, r.contentDigest, r.starId);
+        verified.add(rev.baseDigest);
+    }
+    return verified;
 };
 const SENTINEL = 'PRIVATE_BIRTH_SENTINEL';
 const forbidden = new RegExp(`${SENTINEL}|${INTERNALS.source}|reviewer|"year"|"month"|"day"|"hour"|"gender"`, 'u');

@@ -612,19 +612,20 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
     }
 
     // -----------------------------------------------------------------------
-    // 11 unique V3 WITHHELD check
+    // 11 unique V3 WITHHELD check (monotonic: live withheld count may decrease as units are promoted)
     // -----------------------------------------------------------------------
     const v3Rel = readJson('backend/src/knowledge/v3Release/v3-release.v1.json');
+    const allV3Cids = new Set(v3Rel.candidates.map((c) => c.candidateId));
     const withheldSet = new Set(v3Rel.candidates.filter((c) => c.publication === 'withheld').map((c) => c.candidateId));
     const w11 = readJson('docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/v3-withheld-11-reassessment.v1.json');
     const seenWithheldCids = new Set(w11.units.map((u) => u.candidateId));
     const seenWithheldUids = new Set(w11.units.map((u) => u.unitId));
-    if (withheldSet.size !== 19 || w11.units.length !== 11 || seenWithheldCids.size !== 11 || seenWithheldUids.size !== 11) {
-        throw new Error('Phase 5D live V3 WITHHELD (19) or Phase 5C 11-unit inventory count mismatch');
+    if (withheldSet.size > 19 || w11.units.length !== 11 || seenWithheldCids.size !== 11 || seenWithheldUids.size !== 11) {
+        throw new Error('Phase 5D live V3 WITHHELD (<=19) or Phase 5C 11-unit inventory count mismatch');
     }
     let r2Checked = 0;
     for (const u of w11.units) {
-        if (!withheldSet.has(u.candidateId)) throw new Error(`Unknown withheld candidateId ${u.candidateId}`);
+        if (!allV3Cids.has(u.candidateId)) throw new Error(`Unknown Phase 5C candidateId ${u.candidateId}`);
         if (u.r2EditorialDraft) {
             assertEditorialMapClean(u.unitId, u.r2EditorialDraft);
             if (digestOf(u.r2EditorialDraft) !== u.r2EditorialVerification.digestSha256) {

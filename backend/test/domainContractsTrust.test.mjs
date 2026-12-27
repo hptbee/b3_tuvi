@@ -308,9 +308,17 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     const AUTH_EXEC = 'backend/src/knowledge/semantics/autonomousAuthority/executor.js';
     const AUTH_POLICY = 'backend/src/knowledge/semantics/autonomousAuthority/policyEngine.js';
     const AUTH_SCHEMA = 'backend/src/knowledge/semantics/autonomousAuthority/schema.js';
+    // Public structural synthesis route (W11-1 / P6E-T007): reads only the D5 Mệnh structural evaluator and the published authority loader.
+    const STRUCT_ROUTE = 'backend/src/routes/structuralSynthesisRoutes.js';
     // catalogW1Ext.js reads only pure D3_PROFILE_ORDER and read-only D3_CONTRACT/tuHoa pins (no authority loader/minter).
     const CATALOG_W1_EXT = 'backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js';
-    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, CATALOG_W1_EXT, EXEC, INPUTS, P2ENC, P3PILOT, PSUCC, QSUCC, RUNTIME, SHARED_ADV_STRUCT, SHARED_TEMPORAL_DISPLAY, SHARED_TINH_HE, SHARED_TU_HOA, SYNTH, SYNTH_SEC, TEMPORAL, TEMPORAL_OVERLAY_PREVIEW, TEMPORAL_PREVIEW, TEMPORAL_READINESS].sort());
+    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, CATALOG_W1_EXT, EXEC, INPUTS, P2ENC, P3PILOT, PSUCC, QSUCC, RUNTIME, SHARED_ADV_STRUCT, SHARED_TEMPORAL_DISPLAY, SHARED_TINH_HE, SHARED_TU_HOA, STRUCT_ROUTE, SYNTH, SYNTH_SEC, TEMPORAL, TEMPORAL_OVERLAY_PREVIEW, TEMPORAL_PREVIEW, TEMPORAL_READINESS].sort());
+    assert.deepEqual([...readFileSync(join(root, STRUCT_ROUTE), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
+        ['../knowledge/semantics/domainContracts/d5VoChinhDieu.js', '../knowledge/semantics/domainContracts/publishedAuthority.js'], STRUCT_ROUTE);
+    assert.deepEqual([...readFileSync(join(root, STRUCT_ROUTE), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d5VoChinhDieu\.js['"]/g)].map((m) => m[1].trim()),
+        ['evaluateD5MenhStructuralGeometry'], STRUCT_ROUTE);
+    assert.deepEqual([...readFileSync(join(root, STRUCT_ROUTE), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/publishedAuthority\.js['"]/g)].map((m) => m[1].trim()),
+        ['getCachedPublishedDomainAuthority'], STRUCT_ROUTE);
     assert.deepEqual([...readFileSync(join(root, SHARED_TINH_HE), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
         ['../domainContracts/authority.js', '../domainContracts/contracts.js'], SHARED_TINH_HE);
     assert.deepEqual([...readFileSync(join(root, SHARED_TINH_HE), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
@@ -439,10 +447,10 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     assert.deepEqual([...code(join(root, `${DC}authorityV2.js`)).matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\/trustedBaseV2Registry\.js['"]/g)].map((m) => m[1].trim()), ['isMintedTrustedBaseV2']);
     // (That only scripts/trust/authority-v2-adapter.mjs claims the v2 trusted-base minter is the repo-wide static guard in
     // domainAuthorityV2.test.mjs; it is not restated here so this file does not name the claim.)
-    // The production lane is on only at the reviewed base: the pin is exactly the literal reviewed SHA (merge 53879db4, #1150; earlier fd6c5e1a, #1066; e66d483b, #1052; 84b94e33, #1027; 048371b3, #854; d539bf6e, #606; 8bb26890, #530), never a
+    // The production lane is on only at the reviewed base: the pin is exactly the literal reviewed SHA (merge cef7ab00, #1157; earlier 53879db4, #1150; fd6c5e1a, #1066; e66d483b, #1052; 84b94e33, #1027; 048371b3, #854; d539bf6e, #606; 8bb26890, #530), never a
     // computed value, another SHA or an expression.
     assert.deepEqual([...code(join(root, RUNTIME)).matchAll(/\bV3_DOMAIN_AUTHORITY_V2_BASE\s*=\s*([^;]*);/g)].map((m) => m[1].trim()),
-        ["'53879db4082ff49a0860aa35b3f38ff3624d7b61'"]);
+        ["'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17'"]);
     // applicability.js takes only the capability check from the runtime (its overlay hooks verify the capability)
     assert.deepEqual([...readFileSync(join(root, APP), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), ['../domainContracts/authority.js']);
     // Only the cross-wave evaluator imports the batch, and only its owner-only entry (never the simulation entry).

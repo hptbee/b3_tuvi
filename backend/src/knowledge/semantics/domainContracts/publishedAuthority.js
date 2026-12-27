@@ -22,7 +22,7 @@ try { ({ makeTrustedBaseV2 } = require('../../../../../scripts/trust/authority-v
 const REPO_ROOT = path.resolve(fileURLToPath(new URL('../../../../..', import.meta.url)));
 
 export const PUBLISHED_DOMAIN_AUTHORITY_BASE = '57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
-export const PUBLISHED_DOMAIN_AUTHORITY_V2_BASE = '53879db4082ff49a0860aa35b3f38ff3624d7b61';
+export const PUBLISHED_DOMAIN_AUTHORITY_V2_BASE = 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17';
 
 export const AUTHORITY_RETRY_COOLDOWN_MS = 30_000;
 
