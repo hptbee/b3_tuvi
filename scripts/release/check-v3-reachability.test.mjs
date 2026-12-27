@@ -12,6 +12,8 @@ import {
     EXPECTED_DUAL_MAJOR_PAIR_COUNT,
     EXPECTED_LAYOUT_COUNT,
     MAX_DEAD_MAJOR_ALLOWLIST,
+    MAX_RULE_E_CONTESTED_HELD_MAJOR_UNITS,
+    RULE_E_CONTESTED_HELD_MAJOR_UNITS,
     classifyCoHostSymmetry,
     evaluateDeadUnitGate,
     extractReleasedMajorUnits,
@@ -194,8 +196,80 @@ test('live runReachabilityCheck covers 144/144 layouts and 24/24 pairs in < 30s 
     assert.equal(result.palaceStats.length, 12);
     assert.deepEqual(result.deadUnitGate.deadNonAllowlisted, []);
     assert.deepEqual(result.deadUnitGate.deadAllowlisted, ['M3:menh:thai_duong:02a', 'M3:menh:that_sat:02']);
+    assert.deepEqual(result.deadUnitGate.contestedHeldVerified, [...RULE_E_CONTESTED_HELD_MAJOR_UNITS]);
     assert.deepEqual(result.deadUnitGate.staleAllowlist, []);
+    assert.deepEqual(result.deadUnitGate.staleContestedHeld, []);
     assert.ok(result.timing.elapsedMs < 30000, `Expected < 30000ms, got ${result.timing.elapsedMs}ms`);
+});
+
+test('evaluateDeadUnitGate verifies Rule-E CONTESTED-held units empirically and rejects 0-hit, overflow, and overlap', () => {
+    assert.equal(MAX_RULE_E_CONTESTED_HELD_MAJOR_UNITS, 4);
+    assert.equal(RULE_E_CONTESTED_HELD_MAJOR_UNITS.length, 4);
+
+    const hitCounts = new Map([
+        ['M3:menh:thai_duong:02a', 0],
+        ['M3:menh:that_sat:02', 0],
+        ['P2M3:pha_quan:menh:25', 0],
+        ['P2M3:pha_quan:menh:26', 0],
+        ['P2M3:pha_quan:menh:27', 0],
+        ['P2M3:pha_quan:menh:28', 0]
+    ]);
+    const okUndet = new Map([
+        ['P2M3:pha_quan:menh:25', 3],
+        ['P2M3:pha_quan:menh:26', 2],
+        ['P2M3:pha_quan:menh:27', 1],
+        ['P2M3:pha_quan:menh:28', 4]
+    ]);
+
+    const passed = evaluateDeadUnitGate({
+        hitCounts,
+        contestedHeldList: RULE_E_CONTESTED_HELD_MAJOR_UNITS,
+        undeterminedHitCounts: okUndet,
+        strict: true
+    });
+    assert.equal(passed.ok, true);
+    assert.deepEqual(passed.contestedHeldVerified, [...RULE_E_CONTESTED_HELD_MAJOR_UNITS]);
+    assert.deepEqual(passed.deadNonAllowlisted, []);
+
+    const zeroUndet = new Map([...okUndet, ['P2M3:pha_quan:menh:28', 0]]);
+    const failedZero = evaluateDeadUnitGate({
+        hitCounts,
+        contestedHeldList: RULE_E_CONTESTED_HELD_MAJOR_UNITS,
+        undeterminedHitCounts: zeroUndet,
+        strict: false
+    });
+    assert.equal(failedZero.ok, false);
+    assert.deepEqual(failedZero.deadNonAllowlisted, ['P2M3:pha_quan:menh:28']);
+
+    const expanded = evaluateDeadUnitGate({
+        hitCounts: new Map([...hitCounts, ['P2:tu_vi:menh:999', 0]]),
+        contestedHeldList: [...RULE_E_CONTESTED_HELD_MAJOR_UNITS, 'P2:tu_vi:menh:999'],
+        undeterminedHitCounts: new Map([...okUndet, ['P2:tu_vi:menh:999', 1]]),
+        strict: false
+    });
+    assert.equal(expanded.ok, false);
+    assert.equal(expanded.contestedHeldOverflow, true);
+    assert.ok(expanded.violations.some((v) => v.startsWith('CONTESTED_HELD_EXPANDED:')));
+
+    const overlap = evaluateDeadUnitGate({
+        hitCounts,
+        contestedHeldList: ['M3:menh:that_sat:02'],
+        undeterminedHitCounts: new Map([['M3:menh:that_sat:02', 1]]),
+        strict: false
+    });
+    assert.equal(overlap.ok, false);
+    assert.deepEqual(overlap.allowlistContestedOverlap, ['M3:menh:that_sat:02']);
+
+    const becameServed = new Map([...hitCounts, ['P2M3:pha_quan:menh:25', 2]]);
+    const staleStrict = evaluateDeadUnitGate({
+        hitCounts: becameServed,
+        contestedHeldList: RULE_E_CONTESTED_HELD_MAJOR_UNITS,
+        undeterminedHitCounts: okUndet,
+        strict: true
+    });
+    assert.equal(staleStrict.ok, false);
+    assert.deepEqual(staleStrict.staleContestedHeld, ['P2M3:pha_quan:menh:25']);
+    assert.ok(staleStrict.violations.some((v) => v.startsWith('STALE_CONTESTED_HELD_REACHABLE:')));
 });
 
 test('CLI exits 1 when a synthetic 0-hit non-allowlisted released major unit is added', () => {

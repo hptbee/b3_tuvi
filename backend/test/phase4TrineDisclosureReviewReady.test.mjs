@@ -319,7 +319,7 @@ test('3: enforces Four-Layer isolation (zero backend/private imports in backend/
 
     const artifact = JSON.parse(fs.readFileSync(V3_ARTIFACT_PATH, 'utf8'));
     assert.equal(artifact.candidates.length, 1255);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1236);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1243);
     assert.equal(
         fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-46.json')),
         true,
@@ -329,5 +329,10 @@ test('3: enforces Four-Layer isolation (zero backend/private imports in backend/
         fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-47.json')),
         true,
         'REVISIONS-47.json must be committed for P2:thai_am:phu_the:1 Round-2 remediation',
+    );
+    assert.equal(
+        fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-48.json')),
+        true,
+        'REVISIONS-48.json must be committed for Gate 1 Stage 1A (P2M3:pha_quan:menh:28 +r1 and P2:huu_bat:menh:3 +r1)',
     );
 });

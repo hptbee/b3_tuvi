@@ -24,6 +24,10 @@ import { convertB3 } from '../../../../backend/src/calendar/b3Calendar.js';
 import { DEFAULT_SCHOOL } from '../../../../backend/src/engine/schoolProfile.js';
 import { hourBranchIndex } from '../../../../backend/src/engine/hourBranch.js';
 import { calculationIdentityFromProducer } from '../../../../backend/src/engine/calculationIdentity.js';
+import {
+  isLegitimatelyRevisedFromHistoricalDigest,
+  verifyLiveV3ReleaseIntegrity
+} from '../../../../scripts/qa/liveReleaseInvariants.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const LOCAL_PATH_LEAK_RE = /(?:[A-Za-z]:\\|\/Users\/|\/home\/)/;
@@ -85,20 +89,31 @@ export function runExp4Verification() {
   const livePins = packet.provenancePins.immutableLiveReleasePins;
   assert(JSON.stringify(livePins) === JSON.stringify(EXPECTED_LIVE_PINS), 'packet immutableLiveReleasePins match hardcoded pins');
   const v3Rel = lfSha(EXPECTED_LIVE_PINS.v3ReleasePath);
-  assert(v3Rel.sha256 === EXPECTED_LIVE_PINS.v3ReleaseSha256, 'v3-release.v1.json must stay 0-delta');
   const ledger = lfSha(EXPECTED_LIVE_PINS.aiReleaseLedgerPath);
-  assert(ledger.sha256 === EXPECTED_LIVE_PINS.aiReleaseLedgerSha256, 'ai-release-ledger.json must stay 0-delta');
-
-  const v3RelJson = JSON.parse(v3Rel.text);
-  const ledgerJson = JSON.parse(ledger.text);
-  assert(v3RelJson.candidates.length === 1255, 'live v3-release.v1.json has 1255 registered records');
-  assert(v3RelJson.candidates.filter((c) => c.publication === 'released').length === 1236, 'live v3-release.v1.json has 1236 released records');
+  const integrity = verifyLiveV3ReleaseIntegrity({
+    root: REPO_ROOT,
+    v3Text: v3Rel.text,
+    ledText: ledger.text,
+    baselineMetrics: { v3TotalRegistered: 1255, v3Released: 1236, v3Withheld: 19 },
+    isDefaultLiveRead: true
+  });
+  const v3RelJson = integrity.v3;
+  const ledgerJson = integrity.led;
+  assert(v3RelJson.candidates.length >= 1255, 'live v3-release.v1.json has >= 1255 registered records');
+  assert(integrity.released.length >= 1236, 'live v3-release.v1.json has >= 1236 released records');
   for (const cand of packet.candidates) {
     const token = cand.recordId.split('.').at(-1);
     const liveCand = v3RelJson.candidates.find((c) => c.candidateId === token);
     const ledgerEntry = ledgerJson.entries.find((e) => e.starId === token);
     assert(liveCand && liveCand.publication === 'withheld', `EXP4 ${cand.unitId} must stay registered WITHHELD in v3-release.v1.json`);
-    assert(ledgerEntry && ledgerEntry.contentDigest === cand.contentDigest, `EXP4 ${cand.unitId} ledger contentDigest parity`);
+    assert(ledgerEntry && ledgerEntry.sourceAuthentication?.status === 'UNRESOLVED' && ledgerEntry.rights?.status === 'UNRESOLVED', `EXP4 ${cand.unitId} sourceAuthentication/rights must stay UNRESOLVED`);
+    assert(
+      ledgerEntry && (
+        ledgerEntry.contentDigest === cand.contentDigest
+        || isLegitimatelyRevisedFromHistoricalDigest(ledgerEntry, cand, liveCand)
+      ),
+      `EXP4 ${cand.unitId} ledger contentDigest parity or legitimate revision`
+    );
   }
 
   // 2. Clean-room & FORBIDDEN_BRIGHTNESS_5_STARS disclosure checks

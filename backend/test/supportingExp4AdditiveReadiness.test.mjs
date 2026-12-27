@@ -35,6 +35,7 @@ import { DEFAULT_SCHOOL } from '../src/engine/schoolProfile.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
 import { calculationIdentityFromProducer } from '../src/engine/calculationIdentity.js';
 import { runExp4Verification } from '../../docs/engineering/release-preparation/supporting-toan-thu-explicit-exp4-context-1/verify.mjs';
+import { verifyLiveV3ReleaseIntegrity } from '../../scripts/qa/liveReleaseInvariants.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const lfSha = (relPath) => {
@@ -73,12 +74,28 @@ test('EXP-4 preserves frozen EXP23 pins, live v3-release 0-delta, and INERT/WITH
   );
 
   const live = packet.provenancePins.immutableLiveReleasePins;
-  assert.equal(lfSha(live.v3ReleasePath), live.v3ReleaseSha256);
-  assert.equal(lfSha(live.aiReleaseLedgerPath), live.aiReleaseLedgerSha256);
-
-  const v3Rel = readJson(live.v3ReleasePath);
-  const exp4Ids = new Set(packet.candidates.map((c) => c.recordId));
-  assert.equal(v3Rel.candidates.some((c) => exp4Ids.has(c.candidateId)), false);
+  const v3Text = fs.readFileSync(path.join(REPO_ROOT, live.v3ReleasePath), 'utf8');
+  const ledText = fs.readFileSync(path.join(REPO_ROOT, live.aiReleaseLedgerPath), 'utf8');
+  assert.equal(v3Text.includes('\r'), false, `CRLF detected in ${live.v3ReleasePath}`);
+  assert.equal(ledText.includes('\r'), false, `CRLF detected in ${live.aiReleaseLedgerPath}`);
+  const integrity = verifyLiveV3ReleaseIntegrity({
+    root: REPO_ROOT,
+    v3Text,
+    ledText,
+    baselineMetrics: { v3TotalRegistered: 1255, v3Released: 1236, v3Withheld: 19 },
+    isDefaultLiveRead: true
+  });
+  const v3Rel = integrity.v3;
+  const exp4Tokens = new Set(packet.candidates.map((c) => c.recordId.split('.').at(-1)));
+  assert.equal(exp4Tokens.size, 3, 'EXP4 packet must contain 3 distinct unprefixed candidate tokens');
+  let matchedWithheld = 0;
+  for (const cand of v3Rel.candidates) {
+    if (exp4Tokens.has(cand.candidateId)) {
+      assert.equal(cand.publication, 'withheld', `EXP4 candidate ${cand.candidateId} must remain WITHHELD`);
+      matchedWithheld += 1;
+    }
+  }
+  assert.equal(matchedWithheld, 3, 'all 3 EXP4 candidates must be present and WITHHELD in v3-release.v1.json');
 });
 
 test('EXP-4 additive preparation compiles cleanly without colliding with EXP23 family lookup', () => {

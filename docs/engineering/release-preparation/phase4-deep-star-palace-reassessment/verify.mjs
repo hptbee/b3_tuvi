@@ -32,6 +32,7 @@ import {
     evaluateDeepStarPalaceInteractions,
 } from '../../../../backend/src/interpretation/deepStarPalaceInteractions.js';
 import { checkMarkdownFile } from '../../../../scripts/check-doc-links.mjs';
+import { verifyLiveV3ReleaseIntegrity } from '../../../../scripts/qa/liveReleaseInvariants.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -536,7 +537,44 @@ export function verifyReassessment() {
     assertCondition(readmeText.includes(recordedSha), 'README.md must pin exact packageSha256');
 
     const expected = buildReassessmentArtifact();
-    assertCondition(expected.packageSha256 === recordedSha, `Rebuilt artifact sha mismatch: expected=${expected.packageSha256}, recorded=${recordedSha}`);
+    const v3RelPath = 'backend/src/knowledge/v3Release/v3-release.v1.json';
+    const ledRelPath = 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json';
+    const v3Buf = fs.readFileSync(path.join(REPO_ROOT, v3RelPath));
+    const ledBuf = fs.readFileSync(path.join(REPO_ROOT, ledRelPath));
+    assertCondition(!v3Buf.includes(0x0d), `CRLF detected in ${v3RelPath}`);
+    assertCondition(!ledBuf.includes(0x0d), `CRLF detected in ${ledRelPath}`);
+    verifyLiveV3ReleaseIntegrity({
+        root: REPO_ROOT,
+        v3Text: v3Buf.toString('utf8'),
+        ledText: ledBuf.toString('utf8'),
+        baselineMetrics: {
+            v3TotalRegistered: recorded.liveBaselineCounts.v3TotalCandidates,
+            v3Released: recorded.liveBaselineCounts.v3ReleasedUnits,
+            v3Withheld: recorded.liveBaselineCounts.v3WithheldUnits,
+        },
+        isDefaultLiveRead: true,
+    });
+    const v3Changed = expected.inputArtifactPins.v3ReleaseSha256 !== recorded.inputArtifactPins.v3ReleaseSha256;
+    if (v3Changed) {
+        const normalizedExpected = {
+            ...expected,
+            inputArtifactPins: {
+                ...expected.inputArtifactPins,
+                v3ReleaseSha256: recorded.inputArtifactPins.v3ReleaseSha256,
+            },
+            liveBaselineCounts: {
+                ...expected.liveBaselineCounts,
+                v3TotalCandidates: recorded.liveBaselineCounts.v3TotalCandidates,
+                v3ReleasedUnits: recorded.liveBaselineCounts.v3ReleasedUnits,
+                v3WithheldUnits: recorded.liveBaselineCounts.v3WithheldUnits,
+            },
+        };
+        const { packageSha256: _ignored, ...normBody } = normalizedExpected;
+        const normSha = crypto.createHash('sha256').update(canonicalJson(normBody), 'utf8').digest('hex');
+        assertCondition(normSha === recordedSha, `Rebuilt artifact sha mismatch (after legitimate V3 advancement): expected=${normSha}, recorded=${recordedSha}`);
+    } else {
+        assertCondition(expected.packageSha256 === recordedSha, `Rebuilt artifact sha mismatch: expected=${expected.packageSha256}, recorded=${recordedSha}`);
+    }
 
     assertCondition(recorded.liveBaselineCounts.majorExplicitCells === 160, 'Expected 160 explicit major cells');
     assertCondition(recorded.liveBaselineCounts.majorDerivedCells === 8, 'Expected 8 derived major cells');

@@ -9,6 +9,7 @@ import { defaultV3Release } from '../../../../backend/src/knowledge/v3Release/v3
 import { validateRegistry } from '../../../../backend/scripts/runTests.mjs';
 import {
   isLegitimatelyPromotedLedgerEntry,
+  isLegitimatelyRevisedFromHistoricalDigest,
   verifyHistoricalJsonDigest,
   verifyLiveV3ReleaseIntegrity,
 } from '../../../../scripts/qa/liveReleaseInvariants.mjs';
@@ -147,11 +148,12 @@ export function verifyEditorialBundles(bundles, candidates, ledgerEntries) {
         throw new Error(`PHASE5D_PREDECESSOR_EVIDENCE:${unitId}`);
       }
     }
+    const isRevised = isLegitimatelyRevisedFromHistoricalDigest(entry, item, matches[0]);
     if (['contentDigest', 'sourceRevision', 'editorialVersion'].some((key) =>
-      typeof item[key] !== 'string' || !SHA256.test(item[key]) || entry[key] !== item[key])) {
+      typeof item[key] !== 'string' || !SHA256.test(item[key]) || (!isRevised && entry[key] !== item[key]))) {
       throw new Error(`PHASE5D_DIGEST_MISMATCH:${unitId}`);
     }
-    if (!isPromoted && (!Array.isArray(entry.aiVerification) || entry.aiVerification.length !== 0)) {
+    if (!isPromoted && !isRevised && (!Array.isArray(entry.aiVerification) || entry.aiVerification.length !== 0)) {
       throw new Error(`PHASE5D_UNEXPECTED_AI_VERIFICATION:${unitId}`);
     }
     if (entry.sourceAuthentication?.status !== 'UNRESOLVED' || entry.rights?.status !== 'UNRESOLVED') {
@@ -233,8 +235,8 @@ export function verifyReconciliation(recon, readText = lfRead, options = {}) {
     }
     const hasCandidateGrowth = integrity.v3.candidates.length > recon.liveMetrics.v3TotalRegistered;
     const hasReleaseGrowth = integrity.released.length > recon.liveMetrics.v3Released;
-    const hasNewValidDecision = integrity.allLedgerDecisionsValid && integrity.totalDecisions > BASELINE_LEDGER_DECISION_COUNT;
-    if (!hasCandidateGrowth && !hasReleaseGrowth && !hasNewValidDecision) {
+    const hasNewValidDecision = integrity.totalDecisions > BASELINE_LEDGER_DECISION_COUNT;
+    if (!integrity.allLedgerDecisionsValid || (!hasCandidateGrowth && !hasReleaseGrowth && !hasNewValidDecision)) {
       throw new Error(v3ShaChanged ? 'PHASE5D_V3_RELEASE_SHA' : 'PHASE5D_AI_LEDGER_SHA');
     }
     v3 = integrity.v3;

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI5",
+  "reviewedDigest": "fa6f3d2a4a68530cfc5e03ff7544d328407cc5a64dfaa1e6bcb45d56715e01b0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-20T12:09:25Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Primary clause J2-370 (Mao/Dau ham dia co-located with Liem Trinh; Giap, Canh, Binh birth stems bat nai cuu) and all eight supporting J2 citations in Phá Quân and Liêm Trinh sections match their LF_SPAN_NO_TERMINAL_LF SHA-256 digests and support every editorial statement without invention.",
+          "locator": "J2-370"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "AST condition encodes exact SOURCE_STATED predicates (pha_quan at menh, branchIds [4, 10] for Mao/Dau, same_palace with liem_trinh, birth_stem [Giáp, Canh, Bính]) with exclusion null, matching conditionVi, exclusionVi, and deterministic an-sao consequences (Giáp Phá Quân Hóa Quyền; Giáp-Mão and Canh-Dậu Kình Dương co-location).",
+          "locator": "definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable verdict (bat nai cuu / khong ben lau) and all referenced companion adverse clauses (J2-367, J2-368, J2-378, J2-379, J2-382, J2-219) preserve full classical severity without softening, euphemism, or polarity netting.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Served Vietnamese prose is natural, accurately toned, retains classical astrological terminology with clear glosses, and contains zero Han characters, snake_case tokens, internal IDs, or markup.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutrally discloses unspecified domain/degree/timing in J2-370, co-host Liêm Trinh Mão/Dậu divergence (J2-221 hoa binh vs J2-370 ham dia and undecided dual-host section priority), open tam-hop scope for Tử Vi at Hợi/Tị (J2-367), and opposing male Hóa Quyền clause (J2-378) without quoting unreleased peer prose.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All claims stay bounded to cited Toàn Thư lines under traditional framing, with explicit Rule G non-determinism caution and zero reader-addressed medical, mortality, fertility, or fate predictions.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurately attributes Tử Vi Đẩu Số Toàn Thư iztro Juan 2 Phá Quân and Liêm Trinh sections, carries the exact canonical OD-REL-04 unverified-source disclosure, and keeps sourceAuthentication and rights UNRESOLVED.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved P2M3:pha_quan:menh:29 (digest fa6f3d2a4a68) after independent verification against J2-370 and supporting Juan 2 Phá Quân and Liêm Trinh citations: AST conditions, adverse polarity, deterministic Giáp Tứ Hóa and Giáp-Mão/Canh-Dậu Kình Dương peer disclosures, dual-host and open-zone notices, Rule G framing, Vietnamese prose quality, sentenceMap integrity, and UNRESOLVED authentication/rights statuses all pass b3-ai-editorial-rubric/1.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://00e884b7-23f9-4fad-95b8-49ac1abce4cd (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c@invokeStep:1916->deliveryStep:1934; hostVerifiedModel=gemini-4-carbon-high; plannerSteps=[1,5,8,10,12,14,16,18]; tokensIn=443666/out=23496; window=2026-12-20T12:05:23Z..2026-12-20T12:09:25Z; readFiles=[v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI5.json,RELEASE_GOVERNANCE_V2.md,INTERPRETATION_EDITORIAL_POLICY.md]; bundleSha256=be25a33108c51d97f314a39217208a576f0238e828dbb09569474a4ee3a47355; transcriptJsonlSha256=6516137095729b9a8e1b45112c4acf10bca52dd032bb8d3a138d6a9e9475a780 (39142B); transcriptFullSha256=b8e80ddff68e23328272376f7cb9ad34b3a11368ef4911d71abbb0f8460c59f1 (168692B); apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

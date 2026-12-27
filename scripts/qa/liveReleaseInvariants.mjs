@@ -92,6 +92,42 @@ export function isLegitimatelyPromotedLedgerEntry(entry, candidate) {
   return DIMENSIONS.every((dim) => ['PASS', 'NOT_APPLICABLE'].includes(latest.dimensions[dim]));
 }
 
+export function isLegitimatelyRevisedFromHistoricalDigest(entry, historicalItem, candidate) {
+  if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) return false;
+  if (historicalItem === null || typeof historicalItem !== 'object' || Array.isArray(historicalItem)) return false;
+  if (candidate !== null && typeof candidate === 'object' && typeof candidate.candidateId === 'string' && entry.starId !== candidate.candidateId) {
+    return false;
+  }
+  if (typeof historicalItem.token === 'string' && entry.starId !== historicalItem.token) return false;
+  for (const key of ['contentDigest', 'sourceRevision', 'editorialVersion']) {
+    if (typeof historicalItem[key] !== 'string' || !SHA256.test(historicalItem[key])) return false;
+    if (typeof entry[key] !== 'string' || !SHA256.test(entry[key])) return false;
+  }
+  if (entry.sourceRevision !== historicalItem.sourceRevision) return false;
+  if (entry.contentDigest === historicalItem.contentDigest) return false;
+  if (entry.editorialVersion === historicalItem.editorialVersion) return false;
+  if (entry.sourceAuthentication?.status !== 'UNRESOLVED') return false;
+  if (entry.rights?.status !== 'UNRESOLVED') return false;
+  if (!Array.isArray(entry.aiVerification) || entry.aiVerification.length === 0) return false;
+  if (!entry.aiVerification.every(isValidLedgerDecision)) return false;
+  const motivatingRejection = entry.aiVerification.find(
+    (decision) => decision.decision === 'rejected' && decision.reviewedDigest === historicalItem.contentDigest,
+  );
+  if (!motivatingRejection) return false;
+  if (candidate?.publication === 'released') {
+    if (!isLegitimatelyPromotedLedgerEntry(entry, candidate)) return false;
+    const latest = entry.aiVerification.at(-1);
+    return Date.parse(latest.reviewedAt) >= Date.parse(motivatingRejection.reviewedAt);
+  }
+  if (candidate?.publication === 'withheld') {
+    if (candidate.contentDigest !== undefined && candidate.contentDigest !== entry.contentDigest) return false;
+    return !entry.aiVerification.some(
+      (decision) => decision.decision === 'approved' && decision.reviewedDigest === entry.contentDigest,
+    );
+  }
+  return false;
+}
+
 export function verifyLiveV3ReleaseIntegrity({
   root,
   v3Text,
@@ -148,6 +184,9 @@ export function verifyLiveV3ReleaseIntegrity({
   for (const entry of led.entries) {
     if (typeof entry?.starId !== 'string' || entry.starId.length === 0 || entryByStarId.has(entry.starId)) {
       throw new Error('LIVE_V3_LEDGER_DUPLICATE_OR_INVALID_ENTRY');
+    }
+    if (entry.sourceAuthentication?.status !== 'UNRESOLVED' || entry.rights?.status !== 'UNRESOLVED') {
+      throw new Error(`LIVE_V3_SOURCE_RIGHTS_DRIFT:${entry.starId}`);
     }
     entryByStarId.set(entry.starId, entry);
     if (!Array.isArray(entry.aiVerification)) {

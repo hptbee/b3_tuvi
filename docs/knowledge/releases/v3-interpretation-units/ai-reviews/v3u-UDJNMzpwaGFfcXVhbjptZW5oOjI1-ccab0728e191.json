@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI1",
+  "reviewedDigest": "ccab0728e19103adc2dd7922cc406a225f23a305ca5838da403e3a6a4bb66ac9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-20T12:07:31Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Independent default-tier editorial review of P2M3:pha_quan:menh:25 (v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI1, digest ccab0728e19103adc2dd7922cc406a225f23a305ca5838da403e3a6a4bb66ac9) APPROVED across all seven b3-ai-editorial-rubric/1 dimensions. Clause J2-367[49:55] ('喜紫微有威權') and peer citations J2-366, J2-367, J2-372, J2-378, J2-379, and J2-382 verify byte-for-byte against their LF SHA-256 digests and sentenceMap entries. conditionVi accurately states both the unanimous Sửu/Mùi co-location consensus domain and the open DSP-64 đối cung/tam hợp zone dispute without inventing stem, sex, brightness, or Tứ Hóa conditions. exclusionVi, sourceExplanationVi, and relationNoticeVi preserve full favourable and adverse polarity (poverty, disability, short-life symbolism, monastic life, repeated spousal harm) alongside open DSP-61 and Thân-palace scope disclosures under Rule G symbolic framing, with clean Vietnamese prose, canonical unverified-source disclosure, and unresolved authentication/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://52afb424-a93a-4a1f-b150-95a48c36941d (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c@invokeStep:1898->deliveryStep:1918; hostVerifiedModel=gemini-4-carbon-high; plannerSteps=[1,5,7,9,11,13,15,17]; tokensIn=460588/out=26901; window=2026-12-20T12:02:53Z..2026-12-20T12:07:31Z; readFiles=[v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI1.json,RELEASE_GOVERNANCE_V2.md,INTERPRETATION_EDITORIAL_POLICY.md]; bundleSha256=6113fa4427cde9381f7d816c29844e1f19bdb08a83f73508846359b48fcd48bf; transcriptJsonlSha256=1a46ca1aa1a6c682c927ea6d849f0887c3b926b04d135d180326169986e36f4a (41994B); transcriptFullSha256=1dfa42b0559dfe62bf329451e68372f0be4f4debec7c097a59858149c545a2e9 (162658B); apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

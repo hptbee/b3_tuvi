@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4",
+  "reviewedDigest": "d7f88a1f8df25892e4c655661c6cc8a5deb91f3e5bd34857d349ffc907e84435",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-25T16:28:06Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "J2-369",
+          "text": "Primary reading faithfully renders J2-369 (\"子午宮入廟，丁己癸生人福厚，丙戊生人主困。\") and J2-366 without invention or verbatim copying; J2-379 in exclusionVi and relationNoticeVi now accurately preserves nam mệnh, 身宮 (Thân cư Mệnh overlap), and all four co-stars 廉貞火羊陀 (Liêm Trinh, Hỏa Tinh, Kình Dương, Đà La) without the prior un-cited chart-geometry note; J2-378 and J2-382 general opening cautions are separated from their hãm-địa + malefic continuations; and sentenceMap covers every cited J2 line across exclusionVi, detailVi, relationNoticeVi, and attributionVi."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "J2-369",
+          "text": "AST condition (Phá Quân present at Mệnh, branches Tý/Ngọ [1, 7], birth stems Bính or Mậu, exclusion: null) matches conditionVi exactly without inventing sex, Tứ Hóa, or brightness predicates; peer disclosures in exclusionVi, sourceExplanationVi/detailVi, and relationNoticeVi preserve exact preconditions (including open three-way scope of 寅 in J2-367 丙戊寅生人, 水鄉 restriction on 殘疾 for Văn Khúc đồng độ in J2-367, and nam mệnh + 身宮 + 廉貞火羊陀 for J2-379)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "J2-369",
+          "text": "Adverse polarity (unfavourable / UNFAVOURABLE) and classical degree of 主困 (\"chủ khốn, tức chủ về khốn khó, vất vả\") are preserved accurately while keeping unsoftened severe peer verdicts (cô đơn, tàn tật, giàu sang không lâu, yểu thọ, thương tàn hoặc thọ yểu, chỉ hợp tăng đạo) and contrasting auspicious Tý/Ngọ verses intact under OD-INTERP-01 and OD-INTERP-02."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent",
+          "text": "All served Vietnamese fields are natural, properly toned, consistent with editorialDefinition.editorial, and free of Han characters, internal unit IDs, snake_case, or markup; prior awkward phrasing in sourceExplanationVi for J2-367 has been cleanly smoothed."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "J2-367",
+          "text": "Open syntactic ambiguity of J2-367 丙戊寅生人 is disclosed consistently across exclusionVi, sourceExplanationVi/detailVi, and relationNoticeVi with all three candidate readings (sexagenary pillars Bính Dần/Mậu Dần, birth stems Bính/Mậu, or coordinative stems Bính/Mậu or branch Dần); the open seat-vs-brightness status of 入廟 in J2-369 and intra-chapter Tý/Ngọ contradictions (J2-369 vs J2-376, J2-377, J2-381) are presented neutrally without picking a winner or quoting unreleased peers."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi",
+          "text": "All statements remain attributed to the classical text under Rule G with explicit non-deterministic framing in cautionVi, no personal medical, mortality, or fertility predictions, and no un-cited chart-geometry claims."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.sourceDisclosureVi",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư (iztro transcription, juan 2, Phá Quân section) is accurate, paraphrase-only constraints are respected, unverified source status is disclosed in one neutral sentence (OD-REL-04), and sourceAuthentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Approved under b3-ai-editorial-rubric/1. Candidate menh-pha-quan-r2-vi/2+r1 (digest d7f88a1f8df25892e4c655661c6cc8a5deb91f3e5bd34857d349ffc907e84435) for P2M3:pha_quan:menh:28 (J2-369 \"丙戊生人主困\") cleanly resolves all prior editorial findings: J2-367's open \"丙戊寅生人\" syntactic scope is consistently qualified across all three candidate readings in exclusionVi, sourceExplanationVi/detailVi, and relationNoticeVi; J2-379 restores mandatory nam mệnh, 身宮 (Thân cư Mệnh), and 廉貞火羊陀 (Liêm Trinh, Hỏa Tinh, Kình Dương, Đà La) preconditions while removing the un-cited chart-geometry insertion; J2-378 and J2-382 opening general cautions are separated from their hãm-địa + malefic clauses; sentenceMap provenance completely covers every cited J2 line across exclusionVi, detailVi, relationNoticeVi, and attributionVi; and adverse polarity preservation (OD-INTERP-01/02), Rule G non-deterministic framing, Vietnamese prose quality, and UNRESOLVED source/rights constraints all pass cleanly.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ee255171-87ce-44b6-b847-a2e70de32119 (parent=conversation://156231b0-87e4-433a-97d2-cdc681cdc3b3; hostVerifiedModel=gemini-4-carbon-high; dispatchTimestamp=2026-12-25T16:28:06Z; reviewedDigest=d7f88a1f8df25892e4c655661c6cc8a5deb91f3e5bd34857d349ffc907e84435; readScope=[v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-d7f88a1f8df2.bundle.json,derived-juan2.txt#L366-L382,INTERPRETATION_EDITORIAL_POLICY.md,v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4-55f913b6ff83.json]; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

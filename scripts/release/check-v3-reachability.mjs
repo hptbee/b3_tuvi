@@ -36,12 +36,24 @@ export const DEFAULT_WITNESS_CORPUS_PATH = path.join(
 export const EXPECTED_LAYOUT_COUNT = 144;
 export const EXPECTED_DUAL_MAJOR_PAIR_COUNT = 24;
 export const MAX_DEAD_MAJOR_ALLOWLIST = 2;
+export const MAX_RULE_E_CONTESTED_HELD_MAJOR_UNITS = 4;
 
 // Shrink-only allowlist of released major-star units with 0 APPLIES hits on the live corpus.
 // Never add new unitIds or exceed MAX_DEAD_MAJOR_ALLOWLIST (2 -> 0).
 export const DEAD_MAJOR_UNIT_ALLOWLIST = Object.freeze([
     'M3:menh:thai_duong:02a',
     'M3:menh:that_sat:02'
+]);
+
+// Shrink-only list of released OD-PP-1 r2 Phá Quân × Mệnh units whose positive conditions
+// always collide with an opposing same-chapter J2 LIVE_PEER contradicts verse (Rule E CONTESTED).
+// v3Runtime.js holds CONTESTED results in identified.undetermined pending a typed disclosure contract.
+// Each unit must empirically record > 0 live undetermined hits on COMPUTED charts or it fails closed as dead.
+export const RULE_E_CONTESTED_HELD_MAJOR_UNITS = Object.freeze([
+    'P2M3:pha_quan:menh:25',
+    'P2M3:pha_quan:menh:26',
+    'P2M3:pha_quan:menh:27',
+    'P2M3:pha_quan:menh:28'
 ]);
 
 const FORMATION_UNIT_SET = new Set(P3_FORMATION_UNIT_IDS);
@@ -185,11 +197,18 @@ export function evaluateDeadUnitGate({
     hitCounts,
     allowlist = DEAD_MAJOR_UNIT_ALLOWLIST,
     maxAllowlistSize = MAX_DEAD_MAJOR_ALLOWLIST,
+    contestedHeldList = [],
+    maxContestedHeldSize = MAX_RULE_E_CONTESTED_HELD_MAJOR_UNITS,
+    undeterminedHitCounts = null,
     strict = false
 } = {}) {
     const hits = toHitMap(hitCounts);
+    const undeterminedHits = undeterminedHitCounts ? toHitMap(undeterminedHitCounts) : new Map();
     if (!Array.isArray(allowlist)) {
         throw new Error('Invalid allowlist: expected array');
+    }
+    if (!Array.isArray(contestedHeldList)) {
+        throw new Error('Invalid contestedHeldList: expected array');
     }
 
     const allowlistList = [...allowlist];
@@ -200,15 +219,29 @@ export function evaluateDeadUnitGate({
         allowlistSet.add(unitId);
     }
 
+    const contestedList = [...contestedHeldList];
+    const contestedSet = new Set();
+    const duplicateContestedEntries = [];
+    const allowlistContestedOverlap = [];
+    for (const unitId of contestedList) {
+        if (contestedSet.has(unitId)) duplicateContestedEntries.push(unitId);
+        if (allowlistSet.has(unitId)) allowlistContestedOverlap.push(unitId);
+        contestedSet.add(unitId);
+    }
+
     const allowlistOverflow = allowlistList.length > maxAllowlistSize;
+    const contestedHeldOverflow = contestedList.length > maxContestedHeldSize;
     const deadNonAllowlisted = [];
     const deadAllowlisted = [];
+    const contestedHeldVerified = [];
 
     for (const [unitId, rawCount] of hits.entries()) {
         const count = Number(rawCount);
         if (count === 0) {
             if (allowlistSet.has(unitId)) {
                 deadAllowlisted.push(unitId);
+            } else if (contestedSet.has(unitId) && Number(undeterminedHits.get(unitId) ?? 0) > 0) {
+                contestedHeldVerified.push(unitId);
             } else {
                 deadNonAllowlisted.push(unitId);
             }
@@ -227,11 +260,28 @@ export function evaluateDeadUnitGate({
         }
     }
 
+    const staleContestedHeld = [];
+    const absentContestedHeld = [];
+    for (const unitId of contestedSet) {
+        if (!hits.has(unitId)) {
+            absentContestedHeld.push(unitId);
+            continue;
+        }
+        if (Number(hits.get(unitId)) > 0) {
+            staleContestedHeld.push(unitId);
+        }
+    }
+
     deadNonAllowlisted.sort();
     deadAllowlisted.sort();
+    contestedHeldVerified.sort();
     staleAllowlist.sort();
     absentAllowlist.sort();
     duplicateAllowlistEntries.sort();
+    staleContestedHeld.sort();
+    absentContestedHeld.sort();
+    duplicateContestedEntries.sort();
+    allowlistContestedOverlap.sort();
 
     const violations = [];
     if (allowlistOverflow) {
@@ -239,6 +289,15 @@ export function evaluateDeadUnitGate({
     }
     if (duplicateAllowlistEntries.length > 0) {
         violations.push(`ALLOWLIST_DUPLICATES:${duplicateAllowlistEntries.join(',')}`);
+    }
+    if (contestedHeldOverflow) {
+        violations.push(`CONTESTED_HELD_EXPANDED:${contestedList.length}>${maxContestedHeldSize}`);
+    }
+    if (duplicateContestedEntries.length > 0) {
+        violations.push(`CONTESTED_HELD_DUPLICATES:${duplicateContestedEntries.join(',')}`);
+    }
+    if (allowlistContestedOverlap.length > 0) {
+        violations.push(`ALLOWLIST_CONTESTED_OVERLAP:${allowlistContestedOverlap.join(',')}`);
     }
     if (deadNonAllowlisted.length > 0) {
         violations.push(`DEAD_NON_ALLOWLISTED:${deadNonAllowlisted.length}`);
@@ -248,6 +307,12 @@ export function evaluateDeadUnitGate({
     }
     if (strict && absentAllowlist.length > 0) {
         violations.push(`STALE_ALLOWLIST_ABSENT:${absentAllowlist.join(',')}`);
+    }
+    if (strict && staleContestedHeld.length > 0) {
+        violations.push(`STALE_CONTESTED_HELD_REACHABLE:${staleContestedHeld.join(',')}`);
+    }
+    if (strict && absentContestedHeld.length > 0) {
+        violations.push(`STALE_CONTESTED_HELD_ABSENT:${absentContestedHeld.join(',')}`);
     }
 
     const ok = violations.length === 0;
@@ -259,10 +324,18 @@ export function evaluateDeadUnitGate({
         allowlistSize: allowlistList.length,
         allowlistOverflow,
         duplicateAllowlistEntries,
+        maxContestedHeldSize,
+        contestedHeldSize: contestedList.length,
+        contestedHeldOverflow,
+        duplicateContestedEntries,
+        allowlistContestedOverlap,
         deadNonAllowlisted,
         deadAllowlisted,
+        contestedHeldVerified,
         staleAllowlist,
         absentAllowlist,
+        staleContestedHeld,
+        absentContestedHeld,
         violations
     };
 }
@@ -489,6 +562,8 @@ export async function runReachabilityCheck({
     runtime = null,
     allowlist = DEAD_MAJOR_UNIT_ALLOWLIST,
     maxAllowlistSize = MAX_DEAD_MAJOR_ALLOWLIST,
+    contestedHeldList = RULE_E_CONTESTED_HELD_MAJOR_UNITS,
+    maxContestedHeldSize = MAX_RULE_E_CONTESTED_HELD_MAJOR_UNITS,
     enableFallbackSweep = true
 } = {}) {
     const startedAt = performance.now();
@@ -517,6 +592,7 @@ export async function runReachabilityCheck({
     const collectMs = Math.round(performance.now() - collectStart);
 
     const hitCounts = new Map(allMajorUnits.map((u) => [u.unitId, 0]));
+    const allUndeterminedHits = new Map(allMajorUnits.map((u) => [u.unitId, 0]));
     const palaceStats = Object.fromEntries(PALACE_FUNCTION_ORDER.map((id) => [id, emptyPalaceBucket(id)]));
     const undeterminedUnitCounts = new Map();
 
@@ -557,6 +633,17 @@ export async function runReachabilityCheck({
             const prev = hitCounts.get(item.unitId);
             if (prev === 0) newlyHit = true;
             hitCounts.set(item.unitId, prev + 1);
+        }
+        return newlyHit;
+    };
+
+    const recordUndeterminedHits = (undeterminedList) => {
+        let newlyHit = false;
+        for (const item of undeterminedList) {
+            if (!allUndeterminedHits.has(item.unitId)) continue;
+            const prev = allUndeterminedHits.get(item.unitId);
+            if (prev === 0) newlyHit = true;
+            allUndeterminedHits.set(item.unitId, prev + 1);
         }
         return newlyHit;
     };
@@ -611,6 +698,7 @@ export async function runReachabilityCheck({
                 }
 
                 recordServedHits(identified.served);
+                recordUndeterminedHits(identified.undetermined);
             }
         }
     }
@@ -670,6 +758,7 @@ export async function runReachabilityCheck({
             extraSelectionsEvaluated += 1;
             const identified = activeRuntime.interpretCastIdentified(cast, 'COMPUTED', selection, prepared);
             if (recordServedHits(identified.served)) foundNew = true;
+            if (recordUndeterminedHits(identified.undetermined)) foundNew = true;
         }
         return foundNew;
     };
@@ -684,10 +773,22 @@ export async function runReachabilityCheck({
     // Pass 3 (safety fallback): Only executes if a non-allowlisted released major unit is STILL unhit
     // after Pass 1 + Pass 2 (e.g. when a future PR adds a new rare major unit).
     const allowlistSet = new Set(allowlist);
+    const contestedSet = new Set(contestedHeldList);
+    const rebuildNonAllowUnhit = () => {
+        const map = new Map();
+        for (const unit of allMajorUnits) {
+            if (hitCounts.get(unit.unitId) > 0) continue;
+            if (allowlistSet.has(unit.unitId)) continue;
+            if (contestedSet.has(unit.unitId) && (allUndeterminedHits.get(unit.unitId) ?? 0) > 0) continue;
+            const cellKey = `${unit.starId}|${unit.palace}`;
+            map.set(cellKey, (map.get(cellKey) ?? 0) + 1);
+        }
+        return map;
+    };
     let fallbackChartsEvaluated = 0;
     let fallbackSelectionsEvaluated = 0;
     if (enableFallbackSweep) {
-        let nonAllowUnhitCells = rebuildUnhitCellMap(allMajorUnits, hitCounts, allowlistSet);
+        let nonAllowUnhitCells = rebuildNonAllowUnhit();
         if (nonAllowUnhitCells.size > 0) {
             unhitCells = nonAllowUnhitCells;
             const beforeCharts = extraChartsEvaluated;
@@ -703,7 +804,7 @@ export async function runReachabilityCheck({
                             for (const gender of [-1, 1]) {
                                 if (nonAllowUnhitCells.size === 0) break;
                                 if (evalTargetedChart({ year, month, day, hour, gender })) {
-                                    nonAllowUnhitCells = rebuildUnhitCellMap(allMajorUnits, hitCounts, allowlistSet);
+                                    nonAllowUnhitCells = rebuildNonAllowUnhit();
                                     unhitCells = nonAllowUnhitCells;
                                 }
                             }
@@ -721,6 +822,9 @@ export async function runReachabilityCheck({
         hitCounts,
         allowlist,
         maxAllowlistSize,
+        contestedHeldList,
+        maxContestedHeldSize,
+        undeterminedHitCounts: allUndeterminedHits,
         strict
     });
     const dualMajorSymmetry = classifyCoHostSymmetry({
@@ -820,10 +924,17 @@ export function formatReport(result) {
     const gate = result.deadUnitGate;
     lines.push(
         `Dead major units: ${gate.deadAllowlisted.length} allowlisted (max=${gate.maxAllowlistSize}), ` +
+        `${gate.contestedHeldVerified.length} Rule-E CONTESTED-held (max=${gate.maxContestedHeldSize}), ` +
         `${gate.deadNonAllowlisted.length} non-allowlisted`
     );
     if (gate.deadAllowlisted.length > 0) {
         lines.push(`  Allowlisted dead: ${gate.deadAllowlisted.join(', ')}`);
+    }
+    if (gate.contestedHeldVerified.length > 0) {
+        lines.push(`  Rule-E CONTESTED-held verified: ${gate.contestedHeldVerified.join(', ')}`);
+    }
+    if (gate.staleContestedHeld.length > 0) {
+        lines.push(`  SHRINK PROMPT (reachable Rule-E CONTESTED-held): ${gate.staleContestedHeld.join(', ')}`);
     }
     if (gate.deadNonAllowlisted.length > 0) {
         lines.push(`  DEAD NON-ALLOWLISTED: ${gate.deadNonAllowlisted.join(', ')}`);
