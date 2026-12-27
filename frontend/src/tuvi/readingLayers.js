@@ -514,6 +514,58 @@ export function isCalendarBoundaryUncertain(calendarOrChart, lunarInfo = null) {
   return describeNatalBoundary(calendarOrChart, lunarInfo).isCalendarBoundaryUncertain;
 }
 
+/**
+ * Canonical per-function-palace released V3 coverage counts (major, supporting, deduplicated formation_peer).
+ * Returns an empty Map when calendarUncertain is true, readingsStatus !== 'available', or palaces is not an array.
+ * Aggregates raw normalized palace counts; callers (e.g. ChartPrintSummary) keep their own item whitelist / undetermined filter.
+ */
+export function computePalaceCoverageByFnId(chartReadings, {
+  calendarUncertain = false,
+  readingsStatus = chartReadings?.status ?? 'idle',
+} = {}) {
+  const map = new Map();
+  if (calendarUncertain || readingsStatus !== 'available' || !Array.isArray(chartReadings?.palaces)) {
+    return map;
+  }
+  for (const p of chartReadings.palaces) {
+    if (!p || typeof p.palaceId !== 'string') continue;
+    const sup = p.supportingSummary || null;
+    const supStarIds = new Set();
+    for (const s of sup?.stars || []) {
+      if (!s?.starId) continue;
+      supStarIds.add(s.starId);
+    }
+    const seenFormations = new Set();
+    let majorCount = 0;
+    let formationCount = 0;
+    let hasNotEvaluable = (sup?.notEvaluableCount ?? 0) > 0;
+    for (const r of Array.isArray(p.readings) ? p.readings : []) {
+      if (r?.availability === 'not_evaluable') hasNotEvaluable = true;
+      if (r?.availability !== 'released') continue;
+      for (const it of Array.isArray(r.interpretations) ? r.interpretations : []) {
+        if (!it) continue;
+        if (it.regime === 'formation_peer') {
+          const key = formationPeerDedupeKey(p.palaceId, it, `${it.starId}:${formationCount}`);
+          if (seenFormations.has(key)) continue;
+          seenFormations.add(key);
+          formationCount += 1;
+        } else if (!supStarIds.has(it.starId)) {
+          majorCount += 1;
+        }
+      }
+    }
+    const supportingCount = sup?.releasedCount ?? 0;
+    map.set(p.palaceId, {
+      majorCount,
+      supportingCount,
+      formationCount,
+      totalCount: majorCount + supportingCount + formationCount,
+      hasNotEvaluable,
+    });
+  }
+  return map;
+}
+
 export const isCalendarYearUncertain = isCalendarBoundaryUncertain;
 
 const CANONICAL_FORMATION_ID_RX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

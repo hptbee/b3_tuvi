@@ -1,6 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
 import ChartPrintSummary from './ChartPrintSummary';
+import { UNDETERMINED_NOTE } from './ReleasedV3Readings';
 import { mapChart } from '../tuvi/chartModel';
+import { computePalaceCoverageByFnId } from '../tuvi/readingLayers';
 
 const chart = mapChart({ tuviInfo: { menh: 1, than: 1, boxes: {
     1: { cungName: 'MỆNH', chiName: 'Tý', majorStars: ['Tử Vi (M)'], goodStars: ['Hóa Quyền (H)', 'Văn Xương'], badStars: ['Kình Dương'], isTuan: true, isTriet: true },
@@ -158,5 +160,59 @@ describe('PrintV3Readings', () => {
 
         first.rerender(<ChartPrintSummary chart={chart} releasedChartResource={{ status: 'available', availability: 'not_evaluable', palaces: [] }} />);
         expect(first.container.querySelector('.print-v3-readings')).toHaveTextContent('Chưa đủ dữ liệu chắc chắn về ranh giới lịch để in luận giải đã phát hành.');
+    });
+
+    it('matches canonical computePalaceCoverageByFnId aggregation for formation_peer dedupe, supportingSummary, and hasNotEvaluable', () => {
+        const peer = {
+            ...baseItem,
+            cohostStarIds: [],
+            polarity: 'mixed',
+            regime: 'formation_peer',
+            formationId: 'deduped-formation-id',
+            formationName: 'Cách cục đếm một lần',
+            paragraphs: ['Đoạn cách cục kiểm thử đếm.'],
+        };
+        const resource = {
+            status: 'available',
+            availability: 'released',
+            palaces: [{
+                palaceId: 'menh',
+                readings: [
+                    { selection: { starId: 'tu_vi', palaceId: 'menh' }, availability: 'released', undetermined: false, interpretations: [baseItem, peer] },
+                    { selection: { starId: 'thien_phu', palaceId: 'menh' }, availability: 'released', undetermined: false, interpretations: [{ ...peer, starId: 'thien_phu' }] },
+                    { selection: { starId: 'loc_ton', palaceId: 'menh' }, availability: 'released', undetermined: false, interpretations: [{ ...baseItem, starId: 'loc_ton', cohostStarIds: [], paragraphs: ['Phụ tinh đã in.'] }] },
+                    { selection: { starId: 'thien_co', palaceId: 'menh' }, availability: 'not_evaluable', undetermined: true, interpretations: [] },
+                ],
+                supportingSummary: {
+                    releasedCount: 3,
+                    explicitCount: 2,
+                    derivedCount: 1,
+                    favourableCount: 2,
+                    unfavourableCount: 0,
+                    mixedOrNeutralCount: 1,
+                    notEvaluableCount: 0,
+                    stars: [{ starId: 'loc_ton', releasedCount: 1, regimes: ['explicit_rule'] }],
+                },
+            }],
+        };
+
+        const cov = computePalaceCoverageByFnId(resource).get('menh');
+        expect(cov).toEqual({
+            majorCount: 1,
+            supportingCount: 3,
+            formationCount: 1,
+            totalCount: 5,
+            hasNotEvaluable: true,
+        });
+
+        const { container } = render(<ChartPrintSummary chart={chart} releasedChartResource={resource} />);
+        const v3 = container.querySelector('.print-v3-readings');
+        expect(v3.textContent.match(/Đoạn cách cục kiểm thử đếm\./g)).toHaveLength(1);
+        expect(v3).toHaveTextContent('Phụ tinh đã in.');
+        expect(v3).toHaveTextContent('còn ghi nhận 2 diễn giải phụ tinh đã phát hành');
+        expect(v3).toHaveTextContent(UNDETERMINED_NOTE);
+
+        expect(computePalaceCoverageByFnId(resource, { calendarUncertain: true }).size).toBe(0);
+        expect(computePalaceCoverageByFnId(resource, { readingsStatus: 'loading' }).size).toBe(0);
     });
 });

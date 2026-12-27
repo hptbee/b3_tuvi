@@ -2,7 +2,7 @@ import { POSITIONS, palaceTitle, listLabel } from '../tuvi/chartModel';
 import { PALACE_LABELS } from './structuredAnalysisContract.js';
 import { CONTEXT_STAR_NAMES } from '../tuvi/publicStarIdentities.js';
 import { CONTEXT_POLARITIES } from '../tuvi/contextualInterpretations.js';
-import { formationPeerDedupeKey, resolveFormationLifecycle } from '../tuvi/readingLayers.js';
+import { computePalaceCoverageByFnId, formationPeerDedupeKey, resolveFormationLifecycle } from '../tuvi/readingLayers.js';
 import PublicProvenanceNote from './PublicProvenanceNote';
 import { UNDETERMINED_NOTE, SCOPE_NOTE, FORMATION_PEER_SCOPE_NOTE } from './ReleasedV3Readings';
 
@@ -24,6 +24,7 @@ function placementText(placement, chart) {
 }
 
 function collectPrintPalaces(resource) {
+    const coverageByFnId = computePalaceCoverageByFnId(resource, { calendarUncertain: false });
     const byPalace = new Map(
         (Array.isArray(resource?.palaces) ? resource.palaces : [])
             .filter(p => p && typeof p.palaceId === 'string' && Object.hasOwn(PALACE_LABELS, p.palaceId))
@@ -33,16 +34,17 @@ function collectPrintPalaces(resource) {
     for (const palaceId of PALACE_ORDER) {
         const entry = byPalace.get(palaceId);
         if (!entry) continue;
+        const cov = coverageByFnId.get(palaceId);
         const sup = entry.supportingSummary || null;
         const supStarIds = new Set((sup?.stars || []).map(s => s.starId));
         const seenFormations = new Set();
         const items = [];
-        let undetermined = (sup?.notEvaluableCount ?? 0) > 0;
+        let undetermined = Boolean(cov?.hasNotEvaluable);
         let renderedSupportingUnits = 0;
 
         let idx = 0;
         for (const r of Array.isArray(entry.readings) ? entry.readings : []) {
-            if (r?.undetermined === true || r?.availability === 'not_evaluable') undetermined = true;
+            if (r?.undetermined === true) undetermined = true;
             if (r?.availability !== 'released') continue;
             for (const c of Array.isArray(r.interpretations) ? r.interpretations : []) {
                 if (!c || c.applicability !== 'APPLIES' || !Array.isArray(c.paragraphs) || !Object.hasOwn(CONTEXT_STAR_NAMES, c.starId) || c.palace !== palaceId) continue;
@@ -57,7 +59,7 @@ function collectPrintPalaces(resource) {
                 items.push(c);
             }
         }
-        const remainingSupporting = Math.max(0, (sup?.releasedCount ?? 0) - renderedSupportingUnits);
+        const remainingSupporting = Math.max(0, (cov?.supportingCount ?? 0) - renderedSupportingUnits);
         if (items.length > 0 || remainingSupporting > 0 || undetermined) {
             sections.push({ palaceId, palaceLabel: PALACE_LABELS[palaceId], items, remainingSupporting, undetermined });
         }
