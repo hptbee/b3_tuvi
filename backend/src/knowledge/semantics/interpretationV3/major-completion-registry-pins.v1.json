@@ -11,7 +11,8 @@
     "docs/knowledge/research/v3-p2-major-levelc-general-basis/major-general-basis-14.txt": "8d0d2887fb419f4321e07e4af5cc21a84705cfcddd08287494fd7abcee1ccb5e",
     "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
     "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
-    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+    "docs/knowledge/research/v3-p2-major-w12-taibach-quanloc/units.json": "959e272f27d517d200808e85b91dc999e3eac3d70dd34f85c761750f14d13a93"
   },
   "families": [
     {
@@ -109,6 +110,36 @@
         "P2:thien_dong:quan_loc:1": "28c4949e4b2cb7ecf78af59d11895e94b5b5f6755bf63bd39b0cb8f991c48ce0",
         "P2:thien_phu:thien_di:1": "d4b4e48c60c4c358510468eb95fb9ee4295518375d0d87a40aa1b64175076b7a",
         "P2:thien_phu:phu_the:1": "356d185476a937d9cd6ebb3fdcf5ebf70fa13703732b9373bad0226205d0fb45"
+      }
+    },
+    {
+      "id": "major-w12-taibach-quanloc-4",
+      "sourceKind": "MAJOR_CT13_EXPLICIT",
+      "packetRef": "docs/knowledge/research/v3-p2-major-w12-taibach-quanloc/units.json",
+      "stars": [
+        "thai_am",
+        "thai_duong",
+        "vu_khuc"
+      ],
+      "palaces": [
+        "quan_loc",
+        "tai_bach"
+      ],
+      "cells": [
+        "thai_am:quan_loc",
+        "thai_am:tai_bach",
+        "thai_duong:tai_bach",
+        "vu_khuc:tai_bach"
+      ],
+      "packet": "3b63f7cca4bd430c48aa95e7fe989addf25413aa23a6f4dfd959b1ef99ef72b9",
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:vu_khuc:tai_bach:3": "06fa7664a16eba1cbf2fecad68e6d8f7a9c04dcf61aa9751156b72edf5dfe68e",
+        "P2:thai_am:tai_bach:4": "a9ef1463f4297ab8c7363db7db83b3282194bf146f7b55d83e36f6c94d874015",
+        "P2:thai_duong:tai_bach:2": "46ad427b269446f91a23b9b00150fd792ba0898f9efd0bbdac99ee8a90e0458e",
+        "P2:thai_am:quan_loc:3": "1d74d046fb3bc0d18942c02828f6d04b44081b8c0fe9b1015a60e68c757fb92c"
       }
     }
   ]

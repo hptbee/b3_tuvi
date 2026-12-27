@@ -57,7 +57,7 @@ const ADVERSE = new Set(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_kh
 const HARD_DECISION = /^MDC-P2SETS\/1#P2-(KIAN|SISHA|SHA)$/;
 const OPPOSITE = /đối cung|xung chiếu|cung đối diện/iu;
 const TRINE = /tam hợp|tam phương/iu;
-const NOT_EVALUATED = /không (?:được |tự động )?(?:xét|đánh giá|tính)|chưa (?:được )?(?:xét|đánh giá|tính)|không loại trừ|không thuộc điều kiện|nằm ngoài phạm vi/iu;
+const NOT_EVALUATED = /không (?:được )?(?:tự động )?(?:xét|đánh giá|tính)|chưa (?:được )?(?:tự động )?(?:xét|đánh giá|tính)|không loại trừ|không thuộc điều kiện|nằm ngoài phạm vi/iu;
 const HAN_RE = /\p{Script=Han}/u;
 
 const nodes = (n) => (

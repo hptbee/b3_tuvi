@@ -257,6 +257,13 @@ function collectSeedInputs() {
         { year: 1971, month: 10, day: 19, hour: 10, gender: 1 }, // P3:formation:khong_kiep_giap_menh:1
         { year: 1993, month: 6, day: 5, hour: 12, gender: 1 },  // P3:formation:loc_ma_boi_an:1
     ]) addInput(input);
+    // W12-3 (P6C-T006B) pure-J2 Tài Bạch & Quan Lộc major units
+    for (const input of [
+        { year: 1970, month: 5, day: 11, hour: 22, gender: 1 }, // P2:vu_khuc:tai_bach:3
+        { year: 1970, month: 6, day: 9, hour: 0, gender: 1 },   // P2:thai_am:tai_bach:4
+        { year: 1971, month: 5, day: 13, hour: 12, gender: 1 }, // P2:thai_duong:tai_bach:2
+        { year: 1970, month: 2, day: 15, hour: 8, gender: 1 },  // P2:thai_am:quan_loc:3
+    ]) addInput(input);
     return [...unique.values()];
 }
 
@@ -413,11 +420,11 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1258/1258 released V3 units serve on real ENGINE_CAST charts (withheld 8/8 unserved; 0/8 WITHHELD served)', () => {
+test('full 1262/1262 released V3 units serve on real ENGINE_CAST charts (withheld 8/8 unserved; 0/8 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1258);
-    assert.equal(releasedCandidates.length, 1258);
+    assert.equal(defaultV3Release.releasedCount(), 1262);
+    assert.equal(releasedCandidates.length, 1262);
     assert.equal(withheldCandidates.length, 8);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
@@ -496,7 +503,7 @@ test('full 1258/1258 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1247, `expected 1247 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1251, `expected 1251 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses

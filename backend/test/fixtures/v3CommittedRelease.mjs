@@ -1203,6 +1203,10 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
   "v3u-UDI6dGhpZW5fZG9uZzpxdWFuX2xvYzox": "dc777f4910186638eba8ae44155627bcc02cd42176a2bb983d9c76b58bdb0e2d",
   "v3u-UDI6dGhpZW5fcGh1OnRoaWVuX2RpOjE": "dd8032a870d36e8708b7ff417eec86b1bdd03fa87eb414b063aaa08728a935e1",
   "v3u-UDI6dGhpZW5fcGh1OnBodV90aGU6MQ": "1fec34162f8dcd736843e34b35e3e046aa1557c20bfe68e4c1141f676d0eab4b",
+  "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoz": "36957d1ced72a0ed95a4d5759da908aff2e5cccd9f1961d3236824a539e0da4e",
+  "v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDo0": "0d79c534b42424b03ac4c246a1fde0dfcb2ef04a9310c90267b3abb1ba71ff00",
+  "v3u-UDI6dGhhaV9kdW9uZzp0YWlfYmFjaDoy": "8092a931c1bcadc688bbee97ddd5ec94bf8869140122564bba2386d27ed4356b",
+  "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzoz": "3bd779597b9d774480a0fc1b8f6e999aad49c43242dd5d126b9380a49264a2e6",
   "v3u-UDI6aG9hX3Rpbmg6bm9fYm9jOjI": "f314bfada465a4a6507cd6e33ee9c100abc9ff276e0e86a8d64f054b7a7dd4f0",
   "v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mg": "044450af1c8077ea1f79c18c32173befa1d94a0a47c829481af39bc7444b289c",
   "v3u-UDI6aG9hX3Rpbmg6dGFpX2JhY2g6Mw": "be3cdc6c9d5c8cd137170738993ecc219834a700779df91b369feee49261c359",
@@ -1262,7 +1266,7 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
   "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI2": "cc4ddb6d9d0a72ac4aa57c0cbba2ec1dd138f693e9905aa6726e2633b7de72e4",
   "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI3": "7d28d9565ce18e23e9c804c8c67b3898ef18b567c5d5ae49c38c2caa28974454",
   "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI4": "d7f88a1f8df25892e4c655661c6cc8a5deb91f3e5bd34857d349ffc907e84435",
-  "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI5": "fa6f3d2a4a68530cfc5e03ff7544d328407cc5a64dfaa1e6bcb45d56715e01b0",
+  "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI5": "fa6f3d2a4a68530cfc5e03ff7544d328407cc5a64dfaa1e6bcb45d56715e01b0"
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted bases do not carry. The v1

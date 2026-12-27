@@ -170,6 +170,66 @@ export const MAJOR_COMPLETION_COHORTS = freeze([
       "P2:thien_phu:thien_di:1": "dd8032a870d36e8708b7ff417eec86b1bdd03fa87eb414b063aaa08728a935e1",
       "P2:thien_phu:phu_the:1": "1fec34162f8dcd736843e34b35e3e046aa1557c20bfe68e4c1141f676d0eab4b"
     }
+  },
+  {
+    "cohortId": "major-w12-taibach-quanloc-4",
+    "cohort": "docs/engineering/release-preparation/major-w12-taibach-quanloc-4/candidates.authored.json",
+    "units": "docs/knowledge/research/v3-p2-major-w12-taibach-quanloc/units.json",
+    "sourceFamily": "MAJOR_CT13_EXPLICIT",
+    "unitIds": [
+      "P2:vu_khuc:tai_bach:3",
+      "P2:thai_am:tai_bach:4",
+      "P2:thai_duong:tai_bach:2",
+      "P2:thai_am:quan_loc:3"
+    ],
+    "cohortSha256": "e2958aeddf689770ea7ff246573c77e65b331ea694db0312669871258d79c007",
+    "unitsSha256": "959e272f27d517d200808e85b91dc999e3eac3d70dd34f85c761750f14d13a93",
+    "publicIdentities": {
+      "P2:vu_khuc:tai_bach:3": [
+        "vu_khuc",
+        "tai_bach",
+        [
+          "thien_tuong"
+        ],
+        "favourable"
+      ],
+      "P2:thai_am:tai_bach:4": [
+        "thai_am",
+        "tai_bach",
+        [
+          "thien_co"
+        ],
+        "favourable"
+      ],
+      "P2:thai_duong:tai_bach:2": [
+        "thai_duong",
+        "tai_bach",
+        [
+          "thai_am"
+        ],
+        "favourable"
+      ],
+      "P2:thai_am:quan_loc:3": [
+        "thai_am",
+        "quan_loc",
+        [
+          "thien_co"
+        ],
+        "neutral"
+      ]
+    },
+    "definitions": {
+      "P2:vu_khuc:tai_bach:3": "5ad1f97177608cef0add64d0de9208890fa6893c3d439330e1172508223a8c4a",
+      "P2:thai_am:tai_bach:4": "688163647185e38dc942ddce4e07aa7a59a8f3cc8f05dd1a132b0fda82b2bb3a",
+      "P2:thai_duong:tai_bach:2": "8c536350ab090f013a65c6a4e8595567240ebb27de18dcab013d35237963aefd",
+      "P2:thai_am:quan_loc:3": "b25dd0ed450794c4dba698a87812aa42c46e9ba908ca524c4da47ce941d2495e"
+    },
+    "contentDigests": {
+      "P2:vu_khuc:tai_bach:3": "c2d9f45f0adc85c9e6701356d2510e6ceba924271735030b354f21ff8d34acf9",
+      "P2:thai_am:tai_bach:4": "0d79c534b42424b03ac4c246a1fde0dfcb2ef04a9310c90267b3abb1ba71ff00",
+      "P2:thai_duong:tai_bach:2": "8092a931c1bcadc688bbee97ddd5ec94bf8869140122564bba2386d27ed4356b",
+      "P2:thai_am:quan_loc:3": "3bd779597b9d774480a0fc1b8f6e999aad49c43242dd5d126b9380a49264a2e6"
+    }
   }
 ]);
 export const MAJOR_CT13_EXPLICIT_UNIT_IDS = Object.freeze(MAJOR_COMPLETION_COHORTS.filter((c) => c.sourceFamily === 'MAJOR_CT13_EXPLICIT').flatMap((c) => c.unitIds));

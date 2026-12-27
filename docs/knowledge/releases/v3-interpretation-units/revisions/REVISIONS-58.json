@@ -1,0 +1,150 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoz",
+      "baseDigest": "c2d9f45f0adc85c9e6701356d2510e6ceba924271735030b354f21ff8d34acf9",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoz-c2d9f45f0adc.json",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tài Bạch, mục sao Vũ Khúc ghi khi Vũ Khúc đồng cung với Thiên Tướng thì “thiên tướng đồng tài bạch phong doanh”, nghĩa là tiền của dồi dào, sung túc."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Vũ Khúc và sao Thiên Tướng cùng tọa thủ tại cung Tài Bạch.",
+        "exclusionVi": "Nếu tại cung Tài Bạch xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận này không được áp dụng. Nếu một trong các sát tinh đó nằm ở cung đối diện (đối cung xung chiếu), hoặc tại cung Tài Bạch có thêm các phụ tinh thuộc nhóm câu phụ cùng cung (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt), hệ thống chưa tự động áp dụng mà giữ trạng thái chưa giải quyết do phạm vi cách cục. Các sao nằm ở cung tam hợp (tam phương) không được tự động xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Vế đi kèm phía sau về việc “gặp quý sinh tài thành gia” chưa được mã hóa thành điều kiện lọc quý nhân riêng vì nguồn không định danh rõ danh sách sao quý nhân. Lời luận phản ánh quan niệm truyền thống, không phải bảo đảm thu nhập cá nhân.",
+        "detailVi": "Câu gốc nằm ở mục sao Vũ Khúc cung Tài Bạch. Do điều kiện sát tinh và không vong được nêu chung ở phần cuối mục Vũ Khúc, quy tắc này giữ kiểm tra an toàn tại bản cung và đánh dấu chưa giải quyết khi có xung chiếu từ đối cung hoặc giao thoa với phụ tinh.",
+        "relationNoticeVi": "Lời này chỉ trích từ mục sao Vũ Khúc tại cung Tài Bạch (các câu khác trong cùng mục bàn về đồng cung Phá Quân, Thất Sát, Tham Lang và điều kiện gặp sát tinh, không vong được xét thành đơn vị riêng). Nếu đối chiếu sang mục sao Thiên Tướng tại cung Tài Bạch, cần đọc từ một mục độc lập nằm ngoài phạm vi trích dẫn của đơn vị này và không tự động cộng trừ hay triệt tiêu.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tài Bạch, mục sao Vũ Khúc.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "3ead0695440c5f6ae861aae5f63e2478da6d3e4b1d9e465118bbb96b41c795d0",
+          "sourceIds": [
+            "J2-633",
+            "J2-638",
+            "J2-639",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "105ad7dacc51cad67afbf4964f6ca0adc01b2d71efc65df344c4f6660290d9f1",
+          "sourceIds": [
+            "J2-633",
+            "J2-638",
+            "J2-639",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "22f8cb8778922568e24a2752576a5e5ff58536a203b05df46558bc271165d130",
+          "sourceIds": [
+            "J2-633",
+            "J2-638",
+            "J2-639",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2c483993f366b247e15439788a71227d7c08976695080bb3e35d772a1b16ea86",
+          "sourceIds": [
+            "J2-633",
+            "J2-638",
+            "J2-639",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "437b5ececef49b924c2238144606ea76a80a24a75b2b4b645f862c6994847a37",
+          "sourceIds": [
+            "J2-633",
+            "J2-638",
+            "J2-639",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e7a3215f49d1e55deda637d2b802a2d2f4660cfaafc9d4e35d8cae7225a00a3b",
+          "sourceIds": [
+            "J2-633",
+            "J2-638",
+            "J2-639",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "58eed14cc2be9520737c3446039c49237870194dca8d614f4a7375d80670c92d",
+          "sourceIds": [
+            "J2-633",
+            "J2-638",
+            "J2-639",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-633",
+            "J2-638",
+            "J2-639",
+            "J2-653",
+            "J2-654",
+            "J2-655",
+            "J2-656",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ],
+      "rationale": "Addresses rejection from fresh carbon-high-editorial session 5f468860-5286-4390-913f-8f55337affa2: (1) corrects transliteration typo 'thiên tương' -> 'thiên tướng' in paragraphs[0]; (2) removes the misattributed J2-647 reciprocal Thiên Tướng handicraft/four-malefics claim from relationNoticeVi and restricts sentenceMap citations strictly to Vũ Khúc Tài Bạch lines (J2-633, J2-638, J2-639) plus co-star lines."
+    }
+  ]
+}

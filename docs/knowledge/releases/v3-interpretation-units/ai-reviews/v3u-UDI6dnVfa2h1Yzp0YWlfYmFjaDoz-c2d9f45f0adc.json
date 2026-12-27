@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoz",
+  "reviewedDigest": "c2d9f45f0adc85c9e6701356d2510e6ceba924271735030b354f21ff8d34acf9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T14:33:46Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "publicContent.relationNoticeVi claims that the Thiên Tướng entry in cung Tài Bạch records a separate reading when co-located with Vũ Khúc and four malefics leaning toward handicraft livelihood, and sentenceMap binds this to J2-647. However, cited J2-647 is the Cự Môn co-host line ('太陽同入廟守見成家計...'), not Thiên Tướng (which is at J2-648)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.paragraphs[0]",
+          "text": "publicContent.paragraphs[0] transliterates '天相同財帛豐盈' as 'thiên tương đồng tài bạch phong doanh', dropping the acute tone mark on 'tướng'."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "The reciprocal claim regarding Thiên Tướng + Vũ Khúc + tứ sát favouring handicraft livelihood goes beyond the cited source lines in this bundle because J2-647 is Cự Môn."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "definition.lineage.sourceRefs",
+          "text": "Source-locator misattribution: J2-647 is cited as the reciprocal Thiên Tướng entry, whereas J2-647 is Cự Môn. sourceAuthentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected P2:vu_khuc:tai_bach:3 (J2-638 '天相同財帛豐盈'). Two genuine defects: (1) wrong J2 citation for the reciprocal Thiên Tướng notice (bundle cites Cự Môn line J2-647 instead of Thiên Tướng line J2-648), leaving relationNoticeVi's handicraft/four-malefics claim unsupported by cited lines; (2) paragraphs[0] mis-transliterates 天相 as 'thiên tương' instead of 'thiên tướng'.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://5f468860-5286-4390-913f-8f55337affa2 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; reviewedAt=2026-12-27T14:33:46Z; readFiles=[v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoz.json,INTERPRETATION_EDITORIAL_POLICY.md,RELEASE_GOVERNANCE_V2.md]; bundleSha256=9852658c77942b1535c88965414ddcfd64cee17d084e834e1170d0fd0e4b5c2e (47486B); transcriptJsonlSha256=3bc2f38a585c5140b6d475397ece123eaaad15bcf36c11c53333e74508ba66d1 (62612B); transcriptFullSha256=74cfffa51b99407c858034a2b3dcecceab1422cef8bb6b3bdc8f16fe0c59f81f (320901B); apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
