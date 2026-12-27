@@ -135,7 +135,10 @@ export function dnAgree({ hourBranch, inputMissing = false }) {
  * decided. Any other target is UNRESOLVED: a Thai Duong leaf with DN_GRADE_OPEN (DN-COMBINED is Menh-scoped too), any other star with
  * PALACE_BRIGHTNESS_NOT_DECIDED.
  */
-export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dnCombined = false, palace: palaceScope = null } = {}) {
+/** Exact 2-element ordered ['M', 'V'] (廟旺) pair check (MDC-BR-COMPLETE/1#BR-MV-PAIR). */
+export const isExactMvPair = (letters) => Array.isArray(letters) && letters.length === 2 && letters[0] === 'M' && letters[1] === 'V';
+
+export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dnCombined = false, palace: palaceScope = null, mvPair = false } = {}) {
     // palace = { dn } (MDC-P2BR/1, only when that key is active): the hook of P2 palace units. It decides only non-Menh targets, at the
     // branch of the function palace holding the star, with the Menh rules (BR-BIND/1, BR-CONTEST/1 agreement-only, R13 no-referent,
     // UNKNOWN_CELL, fold) and a STRICT 閑 rule (OD-D1D6-P2-01a: every leaf at a 閑 seat is OVERLAY_PENDING_QBR01A); a Menh target stays under MDC-D1-D6/1#D1 (MENH_NOT_IN_P2_SCOPE). Thai Duong is decided only
@@ -162,8 +165,14 @@ export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dn
         const attribution = (evaluated) => attributionOf(profile, node.star, branch, evaluated, star);
         const bound = resolveClauseBinding(D1_PROFILE_PIN.clauseSource, { bindings, profiles: profilesOf(profiles) });
         // MDC-P2BR/1 S2 only: a Thai Duong palace leaf under DN may list several grade letters, read as one grade-word set (J2 廟旺 =
-        // {廟, 旺}, the COMBINED set reading). Every other leaf keeps the Wave 1 letter encoding (a multi-letter leaf stays unsupported).
-        const decoded = p2 && node.star === 'thai_duong' && dnActive ? (letterSet(node.grades) ?? decodeWave1Letters(node.grades)) : decodeWave1Letters(node.grades);
+        // {廟, 旺}, the COMBINED set reading). Under MDC-BR-COMPLETE/1#BR-MV-PAIR (mvPair === true), exact ordered ['M', 'V'] is decoded
+        // as { form: 'WORDS', words: ['廟', '旺'], negated: false } on non-P2-DN leaves only. Every other multi-letter leaf stays unsupported.
+        const p2ThaiDuongDn = p2 && node.star === 'thai_duong' && dnActive;
+        const allowMvPairLeaf = mvPair === true && !p2ThaiDuongDn;
+        const mvPairDecoded = allowMvPairLeaf && isExactMvPair(node.grades);
+        const decoded = p2ThaiDuongDn
+            ? (letterSet(node.grades) ?? decodeWave1Letters(node.grades))
+            : decodeWave1Letters(node.grades, { allowMvPair: allowMvPairLeaf });
         const norm = normaliser(profile);
         const words = decoded.ok ? new Set(decoded.condition.words.map(norm)) : null;
         const negated = decoded.ok ? decoded.condition.negated : false;
@@ -198,7 +207,10 @@ export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dn
             return { status: combined.result, detail: { ...detailBase, state: combined.result, reasons: [], branch, originalReasons: [], attribution: attribution(evaluated) } };
         }
 
-        const answer = evaluateSourceBoundCondition({ clauseSource: D1_PROFILE_PIN.clauseSource, starId: node.star, branch, condition: { form: 'WAVE1_LETTERS', letters: [...node.grades] } }, { profiles: profilesOf(profiles), bindings });
+        const evalCondition = mvPairDecoded
+            ? { form: 'WORDS', words: ['廟', '旺'], negated: false }
+            : { form: 'WAVE1_LETTERS', letters: [...node.grades] };
+        const answer = evaluateSourceBoundCondition({ clauseSource: D1_PROFILE_PIN.clauseSource, starId: node.star, branch, condition: evalCondition }, { profiles: profilesOf(profiles), bindings });
         const cell = answer.cell;
         const reasons = contractReasons(answer.reasons);
 

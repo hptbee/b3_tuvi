@@ -4311,12 +4311,104 @@ export const FORMATION_DEFINITIONS_PHASE5B_MING_W1 = deepFreeze([
 ]);
 export const FORMATION_DEFINITIONS_MING_W1_ADDITIVE = FORMATION_DEFINITIONS_PHASE5B_MING_W1;
 
+/**
+ * Scope-007 additive Ming W1 formation definitions (MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62).
+ * Kept in a separate export so FORMATION_DEFINITIONS_W1_EXT_33 (33) and FORMATION_DEFINITIONS_PHASE5B_MING_W1 (2) stay unchanged.
+ */
+export const FORMATION_DEFINITIONS_SCOPE007_MING_W1 = deepFreeze([
+  {
+    "definitionId": "W3-DISP-22-DINGGUI_08_V2",
+    "formationId": "dinggui-08",
+    "candidateId": "W11-S7-dinggui-08-v2",
+    "researchSpecId": "RESEARCH-SPEC-dinggui-08",
+    "name": "Lộc Mã Bội Ấn (CW-62 Parse S1)",
+    "classicalTitleZh": "祿馬佩印",
+    "usage": "source_bound",
+    "cohort": "PHASE5B_MING_W1",
+    "anchors": [
+      "menh"
+    ],
+    "source": {
+      "researchId": "dinggui-08",
+      "sourceId": "W1-QUANSHU-DINGJU",
+      "editionId": "w1_dingju_C",
+      "locator": "w1_dingju_C.txt:L38",
+      "spanFile": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "passageDigest": "f54b2f35f4e9b150ef8d5941fd01c557e51fe22026d2cd227269d87dca975e20",
+      "decisionFile": "docs/planning/adoption/contracts-2026-12-27/DECISION_CONTRACT_SCOPE007_FORM_V1.md",
+      "literal": [
+        "祿馬佩印〔馬前有祿印星同宮是也〕"
+      ]
+    },
+    "requiredNewOps": [
+      "relative_offset_branch"
+    ],
+    "requiredNewExtensions": [
+      "EXT-07-relative_offset_branch"
+    ],
+    "contractPrerequisites": [
+      "MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62 (OD-S6-DINGGUI08-01 Option A / CW-62 Parse S1)",
+      "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+      "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+      "MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET",
+      "MDC-D2/1#D2-STRUCT + D2-DIGEST + D2-UNIT"
+    ],
+    "condition": {
+      "op": "and",
+      "items": [
+        {
+          "op": "stars_in_zone",
+          "target": "menh",
+          "starIds": [
+            "thien_ma",
+            "thien_tuong"
+          ],
+          "at": "target",
+          "quantifier": "all"
+        },
+        {
+          "op": "relative_offset_branch",
+          "target": "menh",
+          "starIds": [
+            "loc_ton"
+          ],
+          "offset": 1,
+          "quantifier": "all"
+        }
+      ]
+    },
+    "exclusion": null,
+    "disclosedNonActivatingReadings": [
+      "Parse S2 (thien_ma@menh + [loc_ton, thien_tuong]@(menh+1))",
+      "offset:-1 (馬後一宮 / MODERN_HEURISTIC_DO_NOT_ADOPT)",
+      "hoa_loc (excluded under W1 bare 祿 -> loc_ton lexical discipline)"
+    ],
+    "conflictHold": {
+      "decided": false,
+      "disputed": false,
+      "reason": null
+    },
+    "governance": {
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "editorialRelease": "WITHHELD",
+      "promotedToCatalog": false,
+      "expertVerified": false,
+      "interpretationAllowed": false
+    }
+  }
+]);
+
 const DEF_BY_KEY = new Map();
 for (const def of FORMATION_DEFINITIONS_W1_EXT_33) {
     DEF_BY_KEY.set(def.definitionId, def);
     DEF_BY_KEY.set(def.formationId, def);
 }
 for (const def of FORMATION_DEFINITIONS_PHASE5B_MING_W1) {
+    DEF_BY_KEY.set(def.definitionId, def);
+}
+// Index Scope-007 additive definitions by definitionId ONLY so DEF_BY_KEY.get('dinggui-08') stays W3-DISP-22-DINGGUI_08.
+for (const def of FORMATION_DEFINITIONS_SCOPE007_MING_W1) {
     DEF_BY_KEY.set(def.definitionId, def);
 }
 const TEMPORAL_BY_ID = new Map(TEMPORAL_D7_ISOLATED_FORMATIONS_9.map((t) => [t.formationId, t]));

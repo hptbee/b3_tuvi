@@ -305,6 +305,20 @@ export const SUP_LEVELC_V2_DECISION_SPEC = deepFreeze({
 });
 export const SUP_LEVELC_V2_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4']);
 
+export const BR_COMPLETE_DECISION_SPEC = deepFreeze({
+    id: 'BR-COMPLETE-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-27/br-complete-decisions.v1.json',
+    sha256: 'b1ea77b89ade7f1e130152ba8e058b6a57ada2ad47b85ca68b6232d5e85a8278',
+});
+export const BR_COMPLETE_STATEMENT_IDS = Object.freeze(['S1']);
+
+export const SCOPE007_FORM_DECISION_SPEC = deepFreeze({
+    id: 'SCOPE007-FORM-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-27/scope007-form-decisions.v1.json',
+    sha256: '0099e05da4cd08b4a693aa21aed74d461e87a9d1fb0fbf3e26a71c0910ee1519',
+});
+export const SCOPE007_FORM_STATEMENT_IDS = Object.freeze(['S1']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -459,6 +473,13 @@ export const CONTRACTS = deepFreeze([
         { id: 'OD-SUP-FALLBACK-CLEANROOM-01', statements: ['S3'], requires: ['OD-SUP-FALLBACK-01'], title: 'Concise clean-room template constraints on governed :1 cards (< 600 words, OD-SRC-TB-01 zero Tan Bien prose, OD-INTERP-01/02 polarity preservation, Rule G non-certainty, zero scoring, fresh b3-release-policy/3 reviews).' },
         { id: 'OD-SUP-FALLBACK-NEGCTRL-01', statements: ['S4'], requires: ['OD-SUP-FALLBACK-01'], title: 'Unconditionally block derived_fallback on EXCLUDED, undetermined, CONTESTED, UNRESOLVED, or not_evaluable; preserve truthful no_applicable / not_evaluable responses.' },
     ], { spec: SUP_LEVELC_V2_DECISION_SPEC, statementIds: SUP_LEVELC_V2_STATEMENT_IDS }),
+    // Wave 11 Scope-007 additive contracts (MDC-BR-COMPLETE/1 and separate-prefix MDC-SCOPE007-FORM/1).
+    contract('MDC-BR-COMPLETE', 1, 'BR-COMPLETE-DFR/1', 'BR-COMPLETE', 'docs/planning/adoption/contracts-2026-12-27/DECISION_CONTRACT_BR_COMPLETE_V1.md', 'ac0329962cdf1f9269cec884536547618ccbf3938ab14345be08bb7716861a19', [
+        { id: 'BR-MV-PAIR', statements: ['S1'], requires: ['D1'], title: 'Capability-gated exact 2-element ordered ["M","V"] -> { form: "WORDS", words: ["廟","旺"], negated: false } decoding across both d1Brightness.js call sites (non-P2-DN leaves only); preserves BR-CONTEST, QBR01A, DN-AGREE/1, LI_LIYI, and DEAD_MAJOR_UNIT_ALLOWLIST size 2.' },
+    ], { spec: BR_COMPLETE_DECISION_SPEC, statementIds: BR_COMPLETE_STATEMENT_IDS }),
+    contract('MDC-SCOPE007-FORM', 1, 'SCOPE007-FORM-DFR/1', 'SCOPE007-FORM', 'docs/planning/adoption/contracts-2026-12-27/DECISION_CONTRACT_SCOPE007_FORM_V1.md', '8744ad3b626d6386f4d88c6c3dbaf46704805626b4305380a3ba0e7fac683ba6', [
+        { id: 'S7-DINGGUI08-CW62', statements: ['S1'], requires: [], title: 'Additive single-condition W3-DISP-22-DINGGUI_08_V2 ([thien_ma, thien_tuong]@menh AND loc_ton@(menh+1), PHASE5B_MING_W1, quantifier all, offset 1, hoa_loc removed) under separate contract prefix MDC-SCOPE007-FORM/1.' },
+    ], { spec: SCOPE007_FORM_DECISION_SPEC, statementIds: SCOPE007_FORM_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -542,6 +563,8 @@ export const DK = Object.freeze({
     OD_SUP_FALLBACK_PEER_01: 'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01',
     OD_SUP_FALLBACK_CLEANROOM_01: 'MDC-LEVELC/2#OD-SUP-FALLBACK-CLEANROOM-01',
     OD_SUP_FALLBACK_NEGCTRL_01: 'MDC-LEVELC/2#OD-SUP-FALLBACK-NEGCTRL-01',
+    BR_MV_PAIR: 'MDC-BR-COMPLETE/1#BR-MV-PAIR',
+    S7_DINGGUI08_CW62: 'MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62',
 });
 
 export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([

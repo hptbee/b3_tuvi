@@ -66,6 +66,7 @@ const STAGED_KEYS = Object.freeze([
     DK.D5_MENH_STRUCT_V1,
     DK.D7_ASSESS_V1,
     ...SCOPE006_STAGED_KEYS,
+    DK.S7_DINGGUI08_CW62,
 ]);
 
 /**

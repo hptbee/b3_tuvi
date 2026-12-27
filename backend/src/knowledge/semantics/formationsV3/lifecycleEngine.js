@@ -18,6 +18,7 @@ import {
     resolveExtAstContext,
     FORMATION_DEFINITIONS_W1_EXT_33,
     FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+    FORMATION_DEFINITIONS_SCOPE007_MING_W1,
     TEMPORAL_D7_ISOLATED_FORMATIONS_9,
 } from './catalogW1Ext.js';
 import {
@@ -3149,6 +3150,39 @@ export const ADDITIVE_MING_W1_PHASE_SPECS = deepFreeze([
     },
 ]);
 
+const SCOPE007_MING_W1_BY_DEF_ID = new Map(FORMATION_DEFINITIONS_SCOPE007_MING_W1.map((d) => [d.definitionId, d]));
+
+/**
+ * Scope-007 additive lifecycle phase specs (separate from ADDITIVE_MING_W1_PHASE_SPECS length 2 and SHARED_DECLARATIVE_PHASE_SPECS length 86).
+ * Historical W3-DISP-22-DINGGUI_08 stays untouched; W3-DISP-22-DINGGUI_08_V2 carries zero MDC-D3 block.
+ */
+export const ADDITIVE_SCOPE007_PHASE_SPECS = deepFreeze([
+    {
+        formationId: 'dinggui-08',
+        definitionId: 'W3-DISP-22-DINGGUI_08_V2',
+        name: 'Lộc Mã Bội Ấn (CW-62 Parse S1)',
+        school: 'QUANSHU_MING_W1',
+        anchors: ['menh'],
+        phases: {
+            baseStructure: phaseSpec({
+                predicateId: 'W3-DISP-22-DINGGUI_08_V2:base',
+                ast: { op: 'stars_in_zone', target: 'menh', starIds: ['thien_ma', 'thien_tuong'], at: 'target', quantifier: 'all' },
+                evidenceRefs: ['w1_dingju_C.txt:L38', 'W3-DISP-22-DINGGUI_08_V2'],
+            }),
+            establishment: phaseSpec({
+                predicateId: 'W3-DISP-22-DINGGUI_08_V2:establishment',
+                ast: SCOPE007_MING_W1_BY_DEF_ID.get('W3-DISP-22-DINGGUI_08_V2').condition,
+                evidenceRefs: ['w1_dingju_C.txt:L38', 'W3-DISP-22-DINGGUI_08_V2'],
+                blockingContracts: ['MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62'],
+            }),
+            reinforcement: null,
+            breaker: null,
+            transformation: null,
+            rescue: null,
+        },
+    },
+]);
+
 const META23_BY_ID = new Map(FORMATION_LIFECYCLE_METADATA_23.map((m) => [m.combinationId, m]));
 
 function buildConflictVariantBSpec(definitionId, overrides = {}) {
@@ -3298,6 +3332,7 @@ function registerPhaseSpecKey(key, spec) {
 for (const spec of [
     ...SHARED_DECLARATIVE_PHASE_SPECS,
     ...ADDITIVE_MING_W1_PHASE_SPECS,
+    ...ADDITIVE_SCOPE007_PHASE_SPECS,
     ...CONFLICT_VARIANT_B_PHASE_SPECS,
 ]) {
     registerPhaseSpecKey(spec.definitionId, spec);
@@ -3430,7 +3465,8 @@ function evaluateSchoolAndVariantOutcomes(spec, chartOrHandle, safeOptions, extC
     extraUnresolvedReasons,
 }) {
     const schoolOutcomes = {};
-    const w1ExtDef = W1_EXT_BY_ID.get(spec.formationId);
+    const rawW1ExtDef = W1_EXT_BY_ID.get(spec.formationId);
+    const w1ExtDef = rawW1ExtDef?.definitionId === spec.definitionId ? rawW1ExtDef : null;
     if (w1ExtDef?.schoolProfiles && typeof w1ExtDef.schoolProfiles === 'object') {
         const sortedSchoolIds = Object.keys(w1ExtDef.schoolProfiles).sort(compareStrings);
         for (const schoolId of sortedSchoolIds) {
@@ -3663,7 +3699,8 @@ function evaluateSchoolAndVariantOutcomes(spec, chartOrHandle, safeOptions, extC
         || uniqueSchoolSignatures.size > 1
         || uniqueVariantSignatures.size > 1
     );
-    const hasDisputedProfiles = Boolean(DISPUTED_EXT_BY_ID.get(spec.formationId)) || Object.keys(variantOutcomes).length > 1;
+    const rawDisputedExt = DISPUTED_EXT_BY_ID.get(spec.formationId);
+    const hasDisputedProfiles = rawDisputedExt?.definitionId === spec.definitionId || Object.keys(variantOutcomes).length > 1;
     const disagreementReasons = [];
     if (uniqueSchoolStates.length > 1 || uniqueSchoolSignatures.size > 1) disagreementReasons.push('SCHOOL_LIFECYCLE_DIVERGENCE');
     if (uniqueVariantStates.length > 1 || uniqueVariantSignatures.size > 1) disagreementReasons.push('CONFLICT_VARIANT_DIVERGENCE');
@@ -3875,7 +3912,8 @@ function evaluateDynamicFormationLifecycleInternal(spec, chartOrHandle, safeOpti
     const mitigationConditions = (canonicalLifecycle.axes.rescue.matched === true && rscEval?.predicateId) ? [rscEval.predicateId] : [];
     const evidenceRefs = uniqueOrdered(allPhases.flatMap(([, ev]) => ev.evidenceRefs));
 
-    const disputedExt = DISPUTED_EXT_BY_ID.get(spec.formationId);
+    const rawDisputedExt = DISPUTED_EXT_BY_ID.get(spec.formationId);
+    const disputedExt = rawDisputedExt?.definitionId === spec.definitionId ? rawDisputedExt : null;
     const unresolvedDisagreements = uniqueOrdered([
         ...(disputedExt ? disputedExt.disputeAxes : []),
         ...multiSchool.schoolDisagreement.reasonCodes,

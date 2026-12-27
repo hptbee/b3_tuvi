@@ -326,10 +326,18 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
             throw new Error(`AUTHORITY_V2.scope-006.json SHA-256 mismatch: expected ${expectedScope006Sha}, got ${actualScope006Sha}`);
         }
     }
+    const activeScope007Path = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json';
+    if (fs.existsSync(path.join(REPO_ROOT, activeScope007Path))) {
+        const expectedScope007Sha = '453d81bcdaadcefd46782526f622a330464bb790ca52c8555401905b8878b50d';
+        const actualScope007Sha = shaLfFile(activeScope007Path);
+        if (actualScope007Sha !== expectedScope007Sha) {
+            throw new Error(`AUTHORITY_V2.scope-007.json SHA-256 mismatch: expected ${expectedScope007Sha}, got ${actualScope007Sha}`);
+        }
+    }
     const v2DirEntries = fs.readdirSync(path.join(REPO_ROOT, 'docs/planning/adoption/v2'));
     for (const name of v2DirEntries) {
         const m = /^AUTHORITY_V2\.scope-(\d{3})\.json$/.exec(name);
-        if (m && Number(m[1]) >= 7) {
+        if (m && Number(m[1]) >= 8) {
             throw new Error(`Unauthorized ${name} exists in v2/`);
         }
     }
