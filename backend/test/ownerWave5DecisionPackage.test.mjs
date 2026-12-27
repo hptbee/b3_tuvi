@@ -334,9 +334,20 @@ test('Wave 5 decision keys reflect Scope-005 live authority while legacy MDC-SUP
     DK.D2P_3,
     DK.D4_ENTAILMENT_V1,
     DK.D4_A,
+    DK.D4_SUMMARY_V1,
     DK.D5_1A,
+    DK.D5_MENH_STRUCT_V1,
+    DK.D7_ASSESS_V1,
     DK.D7_LN1,
-  ]);
+    'MDC-SCOPE006-FORM/2#S6-D1-MENH',
+    'MDC-SCOPE006-FORM/2#S6-D2P3-EXT',
+    'MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP',
+    'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE',
+    'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+    'MDC-SCOPE006-FORM/2#S6-D3-NATAL',
+    'MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET',
+    'MDC-SCOPE006-FORM/2#S6-SP01-KONG',
+  ].sort());
   const liveD245 = d245Authority(cap);
   assert.equal(liveD245.adopted, true);
   assert.deepEqual(liveD245.holds, []);

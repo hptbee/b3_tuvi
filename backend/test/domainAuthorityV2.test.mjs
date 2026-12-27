@@ -84,6 +84,8 @@ test('canonical v2 lane ships exactly the three genesis-scope delegated records 
     for (const id of scope004Delegated) shipped.push(hash(readFileSync(join(root, v2DelegatedPathFor(id)), 'utf8')));
     const scope005Delegated = ['MDC-D2P3/1', 'MDC-D5/1', 'MDC-SUPCTX-S4/1', 'MDC-CT13/1', 'MDC-LEVELC-MAJOR/1', 'MDC-D4-ENTAIL/1', 'MDC-D3-TUHOA/1', 'MDC-TINHHE-DERIVED/1'];
     for (const id of scope005Delegated) shipped.push(hash(readFileSync(join(root, v2DelegatedPathFor(id)), 'utf8')));
+    const scope006Delegated = ['MDC-LEVELC/2', 'MDC-SCOPE006-FORM/2', 'MDC-D4-SUMMARY/1', 'MDC-D5-MENH-STRUCT/1', 'MDC-D7-ASSESS/1'];
+    for (const id of scope006Delegated) shipped.push(hash(readFileSync(join(root, v2DelegatedPathFor(id)), 'utf8')));
     assert.deepEqual(adoptionPinsV2, shipped);
     assert.equal(hash(GENESIS), V2_GENESIS_SHA256);
     const g = parseV2Genesis(GENESIS);
@@ -93,7 +95,7 @@ test('canonical v2 lane ships exactly the three genesis-scope delegated records 
     assert.equal(parseV2Genesis(GENESIS.replace('"COment B"', '"Comment B"')), null);
     assert.equal(parseV2Genesis(GENESIS.replaceAll('\n', '\r\n')) !== null, true, 'LF-normalised digest');
     const ownerAdopted = new Set(['MDC-P2BR/1', 'MDC-SUPCTX/1', 'MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1']);
-    const delegatedAdopted = new Set(['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1', ...scope004Delegated, ...scope005Delegated]);
+    const delegatedAdopted = new Set(['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1', ...scope004Delegated, ...scope005Delegated, ...scope006Delegated]);
     for (const c of CONTRACTS) for (const p of [...(ownerAdopted.has(c.id) ? [] : [v2AdoptionPathFor(c.id)]), ...(delegatedAdopted.has(c.id) ? [] : [v2DelegatedPathFor(c.id)])]) assert.throws(() => readFileSync(join(root, p)), /ENOENT/);
 });
 
@@ -374,7 +376,7 @@ test('static guard: only authorityCombined.js claims the combined-authority mint
 
 test('v2 is wired on: v3Runtime pins V3_DOMAIN_AUTHORITY_V2_BASE to the reviewed main merge and loads v2 only through the reviewed loader/combiner', () => {
     const runtime = readFileSync(join(root, 'backend/src/knowledge/v3Release/v3Runtime.js'), 'utf8');
-    assert.match(runtime, /^export const V3_DOMAIN_AUTHORITY_V2_BASE='fd6c5e1ad851531c5b3273fdcfc70be535bb4759';$/m);
+    assert.match(runtime, /^export const V3_DOMAIN_AUTHORITY_V2_BASE='53879db4082ff49a0860aa35b3f38ff3624d7b61';$/m);
     assert.equal(runtime.match(/V3_DOMAIN_AUTHORITY_V2_BASE\s*=/g).length, 1);
     assert.deepEqual(runtime.match(/authorityV2[A-Za-z.]*|loadAuthorityV2[A-Za-z.]*|authority-v2-adapter[A-Za-z.]*/g).filter((x) => x.endsWith('.js') || x.endsWith('.mjs')).sort(),
         ['authority-v2-adapter.mjs', 'loadAuthorityV2.js']);

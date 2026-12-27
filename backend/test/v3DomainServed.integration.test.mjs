@@ -45,7 +45,7 @@ const capability = loadPublishedDomainAuthority(root);
 const v1Capability = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
 const V2_DECISIONS = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-10',
     ...['P2-HAO', 'P2-J2-604', 'P2-JI', 'P2-KIAN', 'P2-KONG', 'P2-RECIPROCAL', 'P2-SHA', 'P2-SISHA', 'P2-XIANGSHENG-ZHI'].map(d => `MDC-P2SETS/1#${d}`),
-    // one-off MDC-P2BR/1 (#606), MDC-SUPCTX/1 S1-S3 (#854), Tier-1 OD-SUP-TIER1-01 (#1027), Scope-004 (#1052), and Scope-005 (#1066, active at fd6c5e1a)
+    // one-off MDC-P2BR/1 (#606), MDC-SUPCTX/1 S1-S3 (#854), Tier-1 OD-SUP-TIER1-01 (#1027), Scope-004 (#1052), Scope-005 (#1066), and Scope-006 (#1150, active at 53879db4)
     ...['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'].map(d => `MDC-P2BR/1#${d}`),
     ...['SUP-EX1', 'SUP-SOLO', 'SUP-ZONE'].map(d => `MDC-SUPCTX/1#${d}`),
     'MDC-SUPBR/1#SUP-BR',
@@ -61,7 +61,11 @@ const V2_DECISIONS = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-1
     'MDC-SUPCTX-S4/1#SUP-XIANGSHENG', 'MDC-SUPCTX-S4/1#PRE553-MENH',
     'MDC-CT13/1#OD-CT13-01', 'MDC-CT13/1#OD-CT13-02', 'MDC-CT13/1#OD-CT13-04', 'MDC-CT13/1#CO1-REPORT-BOTH', 'MDC-CT13/1#OPENING-BEARING',
     'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01', 'MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1',
-    'MDC-D3-TUHOA/1#OD-D3-TUHOA-AB', 'MDC-TINHHE-DERIVED/1#OD-TINHHE-DERIVED-01'];
+    'MDC-D3-TUHOA/1#OD-D3-TUHOA-AB', 'MDC-TINHHE-DERIVED/1#OD-TINHHE-DERIVED-01',
+    'MDC-LEVELC/2#OD-SUP-FALLBACK-01', 'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01', 'MDC-LEVELC/2#OD-SUP-FALLBACK-CLEANROOM-01', 'MDC-LEVELC/2#OD-SUP-FALLBACK-NEGCTRL-01',
+    'MDC-SCOPE006-FORM/2#S6-D2P3-EXT', 'MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE', 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+    'MDC-SCOPE006-FORM/2#S6-D1-MENH', 'MDC-SCOPE006-FORM/2#S6-D3-NATAL', 'MDC-SCOPE006-FORM/2#S6-SP01-KONG', 'MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET',
+    'MDC-D4-SUMMARY/1#D4-SUMMARY-V1', 'MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1', 'MDC-D7-ASSESS/1#D7-ASSESS-V1'];
 const inputs = readV3Inputs();
 const packet = JSON.parse(inputs.packet);
 const synthetic = () => {
@@ -70,7 +74,7 @@ const synthetic = () => {
     return {texts, artifactText: JSON.stringify(artifact)};
 };
 
-test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 52 AUTHORITY_V2 ones; every failure is a null capability', () => {
+test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 67 AUTHORITY_V2 ones; every failure is a null capability', () => {
     const report = inspectAuthority(v1Capability);
     assert.equal(report.mode, 'OWNER_ADOPTION');
     assert.equal(report.adopted, true);

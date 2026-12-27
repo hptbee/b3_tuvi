@@ -556,6 +556,12 @@
       "why": "imports domainContracts/contracts.js to audit supporting-star owner decision path readiness"
     },
     {
+      "path": "scripts/qa/liveReleaseInvariants.mjs",
+      "kind": "file",
+      "category": "release",
+      "why": "imports aiReleasePolicy.js and starReleaseGates.js for read-only live V3 release and ledger invariant checks"
+    },
+    {
       "path": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
       "kind": "file",
       "category": "authority",

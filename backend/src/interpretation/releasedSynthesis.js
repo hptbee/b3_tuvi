@@ -785,12 +785,18 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
     const boundary = optData(canonicalWave, 'd4ContractBoundary');
     const d4Active = optData(boundary, 'd4Active');
     const entailmentActive = optData(boundary, 'entailmentActive');
+    const summaryActive = optData(boundary, 'summaryActive', false);
     const status = optData(boundary, 'status');
     if (!stageFlag(d4Active, DK.D4_A) || !stageFlag(entailmentActive, DK.D4_ENTAILMENT_V1)
+        || !stageFlag(summaryActive, D4_SUMMARY_V1_KEY)
+        || optData(boundary, 'publicSummaryAuthorized') !== Boolean(d4Active && entailmentActive && summaryActive)
         || (d4Active ? status !== 'ACTIVE' : !['UNKNOWN_NO_CAPABILITY', 'NOT_ADOPTED'].includes(status))) return false;
     const expectedBoundary = {
         ...D4_CLOSED_BOUNDARY, d4Active, status, entailmentActive,
         entailmentContractStatus: entailmentActive ? 'ACTIVE' : 'NOT_ADOPTED',
+        summaryActive,
+        summaryContractStatus: summaryActive ? 'ACTIVE' : 'NOT_ADOPTED',
+        publicSummaryAuthorized: Boolean(d4Active && entailmentActive && summaryActive),
     };
 
     const isPlainArray = (value) => !types.isProxy(value) && Array.isArray(value)
@@ -1211,9 +1217,9 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
     if (!stageFlag(phase4D7, DK.D7_LN1) || !stageFlag(vcdAuthorityActive, DK.D5_1A)
         || typeof phase4D2 !== 'boolean'
         || (phase4D2 && ![DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT].every((key) => staged.has(key)))) return false;
-    const hasStagedAuthority = d4AActive || d4EntailActive || phase4D7 || phase4D2 || vcdAuthorityActive;
+    const hasStagedAuthority = d4AActive || d4EntailActive || summaryActive || phase4D7 || phase4D2 || vcdAuthorityActive;
     const expectedStatus = d4Active ? 'ACTIVE' : keys === null && !hasStagedAuthority ? 'UNKNOWN_NO_CAPABILITY' : 'NOT_ADOPTED';
-    if (status !== expectedStatus || on(D4_SUMMARY_V1_KEY)
+    if (status !== expectedStatus || (on(D4_SUMMARY_V1_KEY) && !staged.has(D4_SUMMARY_V1_KEY))
         || d4Active !== (on(DK.D4_A) || d4AActive) || entailmentActive !== (on(DK.D4_ENTAILMENT_V1) || d4EntailActive)
         || isolatedD4Adopted !== on(DK.D4_A) || d7Adopted !== on(DK.D7_LN1)
         || d2Adopted !== [DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT].every(on)
@@ -1301,9 +1307,6 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
             const p = ownData(palaces, String(i));
             return p.found && p.data && m6HasFields(p.value, M6_PRESENTATION_HOLDS) && noExtraPublicClaims(p.value);
         })) return false;
-    const summaryFields = { d4SummaryActive: false, publicSummaryAuthorized: false };
-    const summaryRemainsWithheld = (node, fields) => m6HasFields(node, { ...fields, ...summaryFields })
-        && m6HasExactFields(optData(node, 'publicSummary'), D4_WITHHELD_SUMMARY);
     const nonTuTucPalaces = PALACE_FUNCTION_ORDER.filter((fn) => fn !== 'tu_tuc');
     const nonTuTucScopeKeys = new Set([
         'functionId', 'scopeId', 'status', 'reason', 'vcd', 'result',
@@ -1341,6 +1344,30 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
                 && exactStringList(optData(entry, 'borrowedMainStarIds'), []);
         });
     };
+    const validPublicSevenThemesRecord = (st) => m6HasFields(st, {
+        ...D4_NO_PUBLIC_OUTPUT,
+        schema: CONTROLLED_SEVEN_THEMES_SCHEMA,
+        d4SummaryActive: summaryActive,
+        ok: true,
+        status: 'EVALUATED_CONTROLLED_SEVEN_THEMES',
+        traceStatus: 'COMPLETE',
+        d4R7TraceabilityComplete: true,
+        all6Plus1AxesCovered: true,
+        tatAchAxisPreserved: true,
+    }) && !ownData(st, 'text').found && !ownData(st, 'publicSummary').found;
+    const validPhase4PublicSummary = (pub, authorized) => {
+        if (!authorized) return m6HasExactFields(pub, D4_WITHHELD_SUMMARY);
+        if (!m6HasFields(pub, { availability: 'released', interpretation: null, method: 'NONE', scoring: 'NONE', netting: false, winner: null, freeFormProseAllowed: false })
+            || Reflect.ownKeys(pub).length !== 8) return false;
+        const stDesc = Object.getOwnPropertyDescriptor(pub, 'sevenThemes');
+        return Boolean(stDesc && stDesc.enumerable && Object.hasOwn(stDesc, 'value') && validPublicSevenThemesRecord(stDesc.value));
+    };
+    const rootP4Auth = optData(rootPhase4, 'publicSummaryAuthorized');
+    const wcP4 = optData(wc, 'phase4WholeChartIntelligence');
+    const wcP4Auth = optData(wcP4, 'publicSummaryAuthorized');
+    const rootStAuth = optData(optData(rootPhase4, 'sevenThemes'), 'publicSummaryAuthorized');
+    const wcStAuth = optData(optData(wcP4, 'sevenThemes'), 'publicSummaryAuthorized');
+    if (rootP4Auth !== wcP4Auth || rootStAuth !== wcStAuth) return false;
     for (const node of [synthesis, wc]) {
         const phase4 = optData(node, 'phase4WholeChartIntelligence');
         const vcd = optData(node, 'vcdStructuralEvidence');
@@ -1362,18 +1389,35 @@ export function hasConsistentM6SynthesisGovernance(synthesis, authority = null, 
             })
             || !m6HasFields(optData(vcd, 'd5S1bChildCountScope'), { status: PUBLICATION, childCountPrediction: null })
             || !m6HasFields(optData(node, 'd4Entailment'), d4EntailmentFields)
-            || !summaryRemainsWithheld(optData(node, 'd4TraceableSummary'), {
+            || !m6HasFields(optData(node, 'd4TraceableSummary'), {
                 ...D4_NO_EVALUATIVE_OUTPUT, schema: D4_TRACEABLE_SUMMARY_SCHEMA, authorityActive,
+                d4SummaryActive: summaryActive, publicSummaryAuthorized: false,
             })
+            || !m6HasExactFields(optData(optData(node, 'd4TraceableSummary'), 'publicSummary'), D4_WITHHELD_SUMMARY)
             || !m6HasFields(phase4, { ...D4_NO_PUBLIC_OUTPUT, schema: PHASE4_WHOLE_CHART_INTELLIGENCE_SCHEMA })) return false;
         if (optData(phase4, 'ok') === true) {
             const coherence = phase4Coherence(phase4);
-            if (!summaryRemainsWithheld(phase4, {})
+            const sevenThemesNode = optData(phase4, 'sevenThemes');
+            const stAuth = optData(sevenThemesNode, 'publicSummaryAuthorized');
+            const p4Auth = optData(phase4, 'publicSummaryAuthorized');
+            if (typeof stAuth !== 'boolean' || typeof p4Auth !== 'boolean') return false;
+            if ((!authorityActive || !summaryActive) && (stAuth || p4Auth)) return false;
+            if (stAuth && !m6HasFields(sevenThemesNode, {
+                ok: true,
+                status: 'EVALUATED_CONTROLLED_SEVEN_THEMES',
+                traceStatus: 'COMPLETE',
+                d4R7TraceabilityComplete: true,
+                all6Plus1AxesCovered: true,
+                tatAchAxisPreserved: true,
+                datedEventProblemsCount: 0,
+            })) return false;
+            if (p4Auth !== Boolean(authorityActive && summaryActive && stAuth && optData(phase4, 'status') === 'EVALUATED_CONTROLLED_WITHHELD' && optData(phase4, 'traceStatus') === 'COMPLETE')) return false;
+            if (!m6HasFields(phase4, { d4SummaryActive: summaryActive, publicSummaryAuthorized: p4Auth })
+                || !validPhase4PublicSummary(optData(phase4, 'publicSummary'), p4Auth)
                 || !m6HasFields(optData(phase4, 'formationLifecycle86'), { d2StructuralKeysActive: phase4D2 })
-                || !m6HasFields(coherence, { ...summaryFields, d4AActive, d4EntailActive, d7Ln1Active: phase4D7, temporalProseAllowed: false })
-                || !summaryRemainsWithheld(optData(phase4, 'sevenThemes'), {
-                    ...D4_NO_PUBLIC_OUTPUT, schema: CONTROLLED_SEVEN_THEMES_SCHEMA,
-                })
+                || !m6HasFields(coherence, { d4SummaryActive: summaryActive, publicSummaryAuthorized: p4Auth, d4AActive, d4EntailActive, d7Ln1Active: phase4D7, temporalProseAllowed: false })
+                || !m6HasFields(sevenThemesNode, { ...D4_NO_PUBLIC_OUTPUT, schema: CONTROLLED_SEVEN_THEMES_SCHEMA, d4SummaryActive: summaryActive, publicSummaryAuthorized: stAuth })
+                || !validPhase4PublicSummary(optData(sevenThemesNode, 'publicSummary'), stAuth)
                 || !m6HasFields(optData(phase4, 'temporalBoundaryLocks'), {
                     d7Ln1Active: phase4D7, temporalProseAllowed: false, publication: PUBLICATION,
                 })) return false;

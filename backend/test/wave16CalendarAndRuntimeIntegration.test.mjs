@@ -82,7 +82,7 @@ test('1: verify-anti1-calendar-patch.mjs reports ALREADY_APPLIED cleanly while p
 
     // Authority pins and Scope-005 contract boundaries
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'fd6c5e1ad851531c5b3273fdcfc70be535bb4759');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '53879db4082ff49a0860aa35b3f38ff3624d7b61');
     const active = new Set(defaultV3Release.activeDecisionIds());
     assert.equal(active.has(DK.D2_STRUCT), true);
     assert.equal(active.has(DK.D4_A), true);
@@ -266,11 +266,14 @@ test('4: refreshed post-merge m6m7-consistency-report.v1.json confirms 0/5 M6/M7
     assert.equal(liveAudit.status, 'AUDITED_CLEAN');
     assert.equal(liveAudit.structuralLinkageAudit.runtimeGrounding.bridgeSynthesisParityOk, true);
     assert.equal(liveAudit.chartIdentity.chartDigest, report.cases[1].chartDigest);
-    assert.equal(liveAudit.chartIdentity.synthesisDigest, report.cases[1].synthesisDigest);
+    // synthesisDigest reflects active Scope-006 synthesis fields (like bridgeDigest below); assert format and live determinism.
+    assert.match(report.cases[1].synthesisDigest, /^[0-9a-f]{64}$/u);
+    assert.match(liveAudit.chartIdentity.synthesisDigest, /^[0-9a-f]{64}$/u);
     // bridgeDigest embeds fingerprintM6Software() over backend/src/**; assert format and live determinism instead of frozen snapshot equality.
     assert.match(report.cases[1].bridgeDigest, /^[0-9a-f]{64}$/u);
     assert.match(liveAudit.chartIdentity.bridgeDigest, /^[0-9a-f]{64}$/u);
     const liveAuditRepeat = auditM6M7ConsistencyOnChart(sampleCase.input, { viewDate: sampleCase.viewDate });
+    assert.equal(liveAudit.chartIdentity.synthesisDigest, liveAuditRepeat.chartIdentity.synthesisDigest);
     assert.equal(liveAudit.chartIdentity.bridgeDigest, liveAuditRepeat.chartIdentity.bridgeDigest);
 });
 

@@ -4,7 +4,7 @@
   "targetDecisionKey": "MDC-SUPCTX-S4/1#SUP-XIANGSHENG",
   "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
   "liveAuthoritySnapshot": {
-    "authorityV2Base": "fd6c5e1ad851531c5b3273fdcfc70be535bb4759",
+    "authorityV2Base": "53879db4082ff49a0860aa35b3f38ff3624d7b61",
     "genesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
     "supEx1Active": true,
     "supZoneActive": true,
@@ -67,25 +67,25 @@
     "enforcingCodeAnchors": {
       "authorityV2Js": {
         "path": "backend/src/knowledge/semantics/domainContracts/authorityV2.js",
-        "fileLfSha256": "f0ecf0e4888b182ba225675ded9ebd63534d55e91cdc01d3e62ac6a776146a6f",
+        "fileLfSha256": "af1c0987b84327b5a75c1cdd8ed24cc50a4825aace56995c3022f30608f91d9b",
         "parseV2ScopeExtensionDuplicateReject": {
-          "startLine": 95,
-          "endLine": 108,
+          "startLine": 96,
+          "endLine": 109,
           "snippetLfSha256": "52f4c1210e709798b43600f0b0db7a7cda99a4f24fbc5492891a4913779f51e7"
         },
         "resolveDomainContractAuthorityV2SingleRecord": {
-          "startLine": 171,
-          "endLine": 208,
+          "startLine": 172,
+          "endLine": 209,
           "snippetLfSha256": "500476bccb9091b22c7f3dec3bc005db366bd6f26b6ffca29889fa248503e5ce"
         }
       },
       "v3InputsJs": {
         "path": "backend/src/knowledge/v3Release/v3Inputs.js",
-        "fileLfSha256": "54b0c9d7be43282619aedc6a6816e3d78be264a5ef1a62ea5b0d510e4816d88b",
+        "fileLfSha256": "fa297d68896e3a93caafcfe39dfb4d81f82abb5dfe6cacb6bb31327b1934adbb",
         "v3V2ScopeExtensionsDuplicateCheck": {
-          "startLine": 1992,
-          "endLine": 2008,
-          "snippetLfSha256": "d110dcc25d431560e745efc59710e1b8eb096edb2dac91df8363e1e7a1c97eeb"
+          "startLine": 2374,
+          "endLine": 2391,
+          "snippetLfSha256": "769edcf3a2bd31cc5a4c51964938560f302b3a3677da93b4ddc1dce09a081135"
         }
       }
     }
@@ -210,5 +210,5 @@
       ]
     }
   ],
-  "packageSha256": "e443927e100ef55de705032e13d8e4a8757327fc96652d88678f85a89b1336da"
+  "packageSha256": "b3d30c498ef6a6539abefcd0bb2eac46956dc1abe6e0a37836e5e8b4061301f9"
 }

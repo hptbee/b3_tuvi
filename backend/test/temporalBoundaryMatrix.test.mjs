@@ -245,11 +245,11 @@ describe('W5 P6D-T004 Temporal Boundary Matrix (Backend + FE/BE Parity)', () => 
             assert.equal(asBirth.ok, true, `${label} as birth must stay computable`);
             const birthReasons = asBirth.temporalAssessment.publicSurfaceBoundary.reasonCodes;
             assert.equal(birthReasons.includes(EXPECTED_1984_HOLD_CODE), d.divergent, `${label} as birth hold flag`);
-            assert.equal(birthReasons.includes(D7_NOT_ADOPTED_CODE), true, `${label} as birth D7 hold tracked separately`);
+            assert.equal(birthReasons.includes(D7_NOT_ADOPTED_CODE), false, `${label} as birth D7 active on live Scope-006`);
             assert.equal(
-                birthReasons.filter((r) => r !== D7_NOT_ADOPTED_CODE).includes(EXPECTED_1984_HOLD_CODE),
-                d.divergent,
-                `${label} as birth 1984 hold independent of D7_ASSESS_V1_NOT_ADOPTED`,
+                asBirth.temporalAssessment.publicSurfaceBoundary.d7AssessActive,
+                true,
+                `${label} as birth d7AssessActive true`,
             );
             assert.equal(asBirth.calendarGuard.year1984Disclosure !== null, d.in1984, `${label} as birth year1984Disclosure`);
             if (d.in1984) {
@@ -261,11 +261,11 @@ describe('W5 P6D-T004 Temporal Boundary Matrix (Backend + FE/BE Parity)', () => 
             assert.equal(asView.ok, true, `${label} as view must stay computable`);
             const viewReasons = asView.temporalAssessment.publicSurfaceBoundary.reasonCodes;
             assert.equal(viewReasons.includes(EXPECTED_1984_HOLD_CODE), d.divergent, `${label} as view hold flag`);
-            assert.equal(viewReasons.includes(D7_NOT_ADOPTED_CODE), true, `${label} as view D7 hold tracked separately`);
+            assert.equal(viewReasons.includes(D7_NOT_ADOPTED_CODE), false, `${label} as view D7 active on live Scope-006`);
             assert.equal(
-                viewReasons.filter((r) => r !== D7_NOT_ADOPTED_CODE).includes(EXPECTED_1984_HOLD_CODE),
-                d.divergent,
-                `${label} as view 1984 hold independent of D7_ASSESS_V1_NOT_ADOPTED`,
+                asView.temporalAssessment.publicSurfaceBoundary.d7AssessActive,
+                true,
+                `${label} as view d7AssessActive true`,
             );
             assert.equal(asView.calendarGuard.year1984Disclosure !== null, d.in1984, `${label} as view year1984Disclosure`);
             if (d.in1984) {

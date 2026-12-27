@@ -318,8 +318,20 @@ export function verifyPhase5cPackage({ overrides = {} } = {}) {
     // -----------------------------------------------------------------------
     // F01: Staged Scope-006 semantic checks against authority.js & authorityV2.js
     // -----------------------------------------------------------------------
-    if (fs.existsSync(path.join(REPO_ROOT, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json'))) {
-        throw new Error('Unauthorized AUTHORITY_V2.scope-006.json exists in v2/');
+    const activeScope006Path = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json';
+    if (fs.existsSync(path.join(REPO_ROOT, activeScope006Path))) {
+        const expectedScope006Sha = 'a5f8362242c57d8e37bb97bda5eb5990d3111736db4565c5d0bcada427009bf9';
+        const actualScope006Sha = shaLfFile(activeScope006Path);
+        if (actualScope006Sha !== expectedScope006Sha) {
+            throw new Error(`AUTHORITY_V2.scope-006.json SHA-256 mismatch: expected ${expectedScope006Sha}, got ${actualScope006Sha}`);
+        }
+    }
+    const v2DirEntries = fs.readdirSync(path.join(REPO_ROOT, 'docs/planning/adoption/v2'));
+    for (const name of v2DirEntries) {
+        const m = /^AUTHORITY_V2\.scope-(\d{3})\.json$/.exec(name);
+        if (m && Number(m[1]) >= 7) {
+            throw new Error(`Unauthorized ${name} exists in v2/`);
+        }
     }
     const genesisSha = shaLfFile('docs/planning/adoption/v2/AUTHORITY_V2.genesis.json');
     if (genesisSha !== V2_GENESIS_SHA256) {
