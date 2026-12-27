@@ -1,0 +1,52 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoz",
+  "reviewedDigest": "36957d1ced72a0ed95a4d5759da908aff2e5cccd9f1961d3236824a539e0da4e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T14:37:27Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] accurately transliterates '天相同財帛豐盈' as 'thiên tướng đồng tài bạch phong doanh'; relationNoticeVi removes misattributed J2-647 claim and cites strictly J2-633, J2-638, J2-639, and MAJOR-CT13-UNITS."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Independent revision-1 editorial review of v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoz (P2:vu_khuc:tai_bach:3, digest 36957d1ced72a0ed95a4d5759da908aff2e5cccd9f1961d3236824a539e0da4e) under b3-release-policy/3: APPROVED. Both prior rejection defects resolved (acute mark on 'tướng'; misattributed J2-647 claim removed). Condition/exclusion match AST, favourable polarity preserved, unencoded noble-star qualifier disclosed, zero Han/ID/rights/Rule-G leaks, sourceAuthentication and rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://53d95291-1f60-4267-9415-aecc75ba3667 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; reviewedAt=2026-12-27T14:37:27Z; readFiles=[v3u-UDI6dnVfa2h1Yzp0YWlfYmFjaDoz.json,INTERPRETATION_EDITORIAL_POLICY.md,RELEASE_GOVERNANCE_V2.md]; bundleSha256=d95b48ebcc9cfa7b372c5a131953bb542480e4bf79d80d0ea85a477a09e57e39 (48312B); transcriptJsonlSha256=d97a6ac19e02e796e06136a9dc211ff75acf54f5ee1d15eeb2aedcf0b1d37c6c (33227B); transcriptFullSha256=4f1a1e2927ac0f069015cf55c49f95978315cc6daa0c55a03148da93364b6fc7 (147971B); apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

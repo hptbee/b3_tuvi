@@ -61,7 +61,7 @@ test('live v3-release.v1.json passes both --check and --strict with zero offende
     assert.equal(checkRun.status, 0, checkRun.stderr || checkRun.stdout);
     const checkData = JSON.parse(checkRun.stdout);
     assert.equal(checkData.ok, true);
-    assert.equal(checkData.counts.released, 1258);
+    assert.equal(checkData.counts.released, 1262);
     assert.equal(checkData.counts.withheld, 8);
     assert.equal(Object.keys(BASELINE_OFFENDER_ALLOWLIST).length, 0);
     assert.equal(checkData.counts.offendingUnits, 0);

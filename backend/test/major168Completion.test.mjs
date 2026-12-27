@@ -163,10 +163,10 @@ const DERIVED_WITNESSES = Object.freeze([
   },
 ]);
 
-test('all 13 Phase B1-B2 major units are RELEASED with digest-bound carbon-high-editorial receipts and zero host-path leaks', () => {
-  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 5);
+test('all Phase B1-B2 + W12-3 major-completion units are RELEASED with digest-bound carbon-high-editorial receipts and zero host-path leaks', () => {
+  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 9);
   assert.equal(MAJOR_LEVELC_DERIVED_UNIT_IDS.length, 8);
-  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 13);
+  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 17);
 
   const byId = new Map(RAW_RELEASE.candidates.map((c) => [c.candidateId, c]));
   const reviewsDir = path.join(root, 'docs/knowledge/releases/v3-interpretation-units/ai-reviews');
@@ -177,6 +177,7 @@ test('all 13 Phase B1-B2 major units are RELEASED with digest-bound carbon-high-
     'P2:thai_duong:tu_tuc:1': '331d3c23f9f22d43523135743fe3e55d40dd2880beb348ab9e41d3b2333829b8',
     'P2:thai_duong:tat_ach:2': '8f582f29439524e5f56a394287403088bc3379646cb5d41f65f830215b4557c0',
     'P2:thai_am:phu_the:1': 'b7f8598ec69d4c267f0d1af7e748d5398c3d2d1658ef184543a29457548e6381',
+    'P2:vu_khuc:tai_bach:3': '36957d1ced72a0ed95a4d5759da908aff2e5cccd9f1961d3236824a539e0da4e',
   };
 
   for (const unitId of MAJOR_COMPLETION_UNIT_IDS) {

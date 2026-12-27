@@ -1290,6 +1290,7 @@ export function verifyMajorCt13ExplicitCandidate(read,u,c,refs,cohortSources,pin
  if(!refs.some(r=>r.id===`J2-${u.locator.line}`&&r.startLine===u.locator.line&&r.endLine===u.locator.line&&r.sha256===u.locator.lfLineSha256))f('SOURCE_CLAUSE');
  if(u.palace==='tu_tuc'&&(!refs.some(r=>r.id==='J2-601')||!refs.some(r=>r.id==='J2-604')))f('TU_TUC_NOTICE');
  for(const r of refs){
+  if(r.id==='MAJOR-CT13-UNITS'){if(r.hashMethod!=='FULL_FILE_BYTES'||r.path!==pin.units||r.sha256!==pin.unitsSha256||r.role!=='source_units')f('SOURCE_SCOPE');continue;}
   if(Object.hasOwn(MAJOR_CT13_SHARED_REFS,r.id)){const x=MAJOR_CT13_SHARED_REFS[r.id];if(r.hashMethod!=='FULL_FILE_BYTES'||r.path!==x.path||r.role!==x.role)f('SOURCE_SCOPE');continue;}
   if(/^J2-[1-9][0-9]*$/.test(r.id)){
    const ln=Number(r.id.slice(3));

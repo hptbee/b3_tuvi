@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzp0YWlfYmFjaDoy",
+  "reviewedDigest": "8092a931c1bcadc688bbee97ddd5ec94bf8869140122564bba2386d27ed4356b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T14:33:46Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thai_duong:tai_bach:2 (J2-637 '太陰同加左右吉星發財不小' under J2-633 Tài Bạch). Prose faithfully renders favourable 'phát tài không nhỏ' for the 4-star co-location (Thái Dương, Thái Âm, Tả Phù, Hữu Bật) while transparently disclosing unquantified '吉星'. conditionVi/exclusionVi match the encoded AST, reciprocal J2-644 ('太陽同先少後多') disclosed without netting, zero Han/internal ID/rights leaks, sourceAuthentication and rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://5f468860-5286-4390-913f-8f55337affa2 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; reviewedAt=2026-12-27T14:33:46Z; readFiles=[v3u-UDI6dGhhaV9kdW9uZzp0YWlfYmFjaDoy.json,INTERPRETATION_EDITORIAL_POLICY.md,RELEASE_GOVERNANCE_V2.md]; bundleSha256=d52c0a4412b577586fc23c73eecb23f2597dc86c2fcdc64425b6eafeb2536dcb (45800B); transcriptJsonlSha256=3bc2f38a585c5140b6d475397ece123eaaad15bcf36c11c53333e74508ba66d1 (62612B); transcriptFullSha256=74cfffa51b99407c858034a2b3dcecceab1422cef8bb6b3bdc8f16fe0c59f81f (320901B); apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

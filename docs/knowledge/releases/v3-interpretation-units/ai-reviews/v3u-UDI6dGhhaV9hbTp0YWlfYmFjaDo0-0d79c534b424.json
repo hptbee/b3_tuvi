@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDo0",
+  "reviewedDigest": "0d79c534b42424b03ac4c246a1fde0dfcb2ef04a9310c90267b3abb1ba71ff00",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T14:33:46Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thai_am:tai_bach:4 (J2-644 '天機同白手生財成家' under J2-633 Tài Bạch). Vietnamese prose accurately preserves 'bạch thủ sinh tài thành gia' with favourable polarity and Rule G compliance. conditionVi and exclusionVi match the encoded AST, reciprocal J2-636 Thiên Cơ entry ('太陰同陷宮成敗') is cited and disclosed neutrally without netting, zero Han/internal ID/rights leaks, sourceAuthentication and rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://5f468860-5286-4390-913f-8f55337affa2 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; reviewedAt=2026-12-27T14:33:46Z; readFiles=[v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDo0.json,INTERPRETATION_EDITORIAL_POLICY.md,RELEASE_GOVERNANCE_V2.md]; bundleSha256=381fd65079b0088c7d011800ba3fb9171c43c80476dbec20df7c6770b7351304 (45693B); transcriptJsonlSha256=3bc2f38a585c5140b6d475397ece123eaaad15bcf36c11c53333e74508ba66d1 (62612B); transcriptFullSha256=74cfffa51b99407c858034a2b3dcecceab1422cef8bb6b3bdc8f16fe0c59f81f (320901B); apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

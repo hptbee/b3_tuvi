@@ -4,7 +4,7 @@
   "status": "PROPOSED_AWAITING_OWNER_DECISION",
   "baselineMainSha": "f988fd176ea9ef62231a219c33ef75b43c747f13",
   "liveBaselineVerifiedFromV3Release": {
-    "v3ReleaseFileLfSha256": "aa2497fb216bd7f18ada3c3f12177eee8e742a3cba126a5580004a95d81f9326",
+    "v3ReleaseFileLfSha256": "0a33d8bab78d4135f9e24a548c3c32ebefb853d0b4c4ca2726868d1f1edbcc8a",
     "totalCandidates": 248,
     "releasedUnits": 237,
     "withheldUnits": 11,
@@ -73,7 +73,7 @@
     {
       "id": "PIN-V3-RELEASE",
       "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
-      "fileLfSha256": "aa2497fb216bd7f18ada3c3f12177eee8e742a3cba126a5580004a95d81f9326",
+      "fileLfSha256": "0a33d8bab78d4135f9e24a548c3c32ebefb853d0b4c4ca2726868d1f1edbcc8a",
       "description": "Canonical V3 Release Artifact Baseline (237 RELEASED / 11 WITHHELD; 155 Major cells, 33 Supporting cells / 16 distinct stars)"
     }
   ],
