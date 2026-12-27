@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfc2luaF9jb19iYW46MQ",
+  "reviewedDigest": "5ad6044be6aa37d43940c2772075b4c830ef0d27e688a38ccaf74a3a3548c79e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T10:40:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bám sát nguyên văn dòng 54 mục Định Bần Tiện Cục (Nhất Sinh Cô Bần: Phá Quân thủ Mệnh cư hãm địa), không tách rời ngữ cảnh cổ văn."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Xác định đúng điều kiện duy nhất là Phá Quân tọa thủ cung Mệnh ở trạng thái hãm địa, không thêm bớt điều kiện phụ."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn trọn vẹn cực tính bất lợi (unfavourable), tên cách Nhất Sinh Cô Bần và nhóm bần tiện cục, không né tránh chủ đề cô độc hay nghèo túng."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt tự nhiên, chuẩn xác, phân biệt rõ tầng cách cục với lời luận đơn tinh theo cung; không có chữ Hán thô hay mã nội bộ."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nêu rõ đoạn nguồn không ghi nhận điều kiện miễn trừ, biến cách hay cứu giải riêng."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Không khẳng định tất định về tài chính hay gia đạo của người xem, không có dự báo chắc chắn về bệnh tật, tử vong hay sinh sản."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Quy chiếu đúng mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, không dùng từ ngữ bản quyền/quyền sử dụng, giữ sourceAuthentication và rights là UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đơn vị Nhất Sinh Cô Bần bám sát chú giải Phá Quân thủ Mệnh cư hãm địa trong mục Định Bần Tiện Cục, giữ đúng sắc thái bất lợi cổ văn kèm lưu ý phi tất định chuẩn mực.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e2d825db-c5d3-4ace-9469-7695d402e081 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=7d36342f49709a87e9d89cdc91e548b6214f384ec74ac2c107490b82eaf7fb67; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

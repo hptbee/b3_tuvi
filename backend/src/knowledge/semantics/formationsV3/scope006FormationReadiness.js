@@ -168,7 +168,7 @@ const ALLOWED_SIM_GATE_KEYS = new Set([
     'includeAllCandidates',
 ]);
 
-export const FORMATION_READINESS_ROSTER = deepFreeze([
+export const FORMATION_BASE_24_ROSTER = deepFreeze([
     // ---- Bucket A (3): Scope-005 eligible candidates awaiting Scope-005/006 wiring & carbon-high-editorial ----
     {
         bucket: 'BUCKET_A',
@@ -486,6 +486,9 @@ export const FORMATION_READINESS_ROSTER = deepFreeze([
     },
 
     // ---- Wave-4 Bucket C (5): Contested / multi-axis non-serving prototypes ----
+]);
+
+export const WAVE4_BUCKET_C_PROTOTYPE_ROSTER = deepFreeze([
     {
         bucket: 'BUCKET_C_WAVE4',
         formationId: 'combo_32',
@@ -552,19 +555,6 @@ export const FORMATION_READINESS_ROSTER = deepFreeze([
         witnessDivergenceNote: null,
     },
 ]);
-
-export const BUCKET_A_FORMATION_IDS = deepFreeze(
-    FORMATION_READINESS_ROSTER.filter((e) => e.bucket === 'BUCKET_A').map((e) => e.formationId),
-);
-export const BUCKET_B_FORMATION_IDS = deepFreeze(
-    FORMATION_READINESS_ROSTER.filter((e) => e.bucket === 'BUCKET_B').map((e) => e.formationId),
-);
-export const BUCKET_C_WAVE4_FORMATION_IDS = deepFreeze(
-    FORMATION_READINESS_ROSTER.filter((e) => e.bucket === 'BUCKET_C_WAVE4').map((e) => e.formationId),
-);
-export const ALL_SCOPE006_FORMATION_IDS = deepFreeze(
-    FORMATION_READINESS_ROSTER.map((e) => e.formationId),
-);
 
 export const SCOPE006_V2_ADDITIVE_ROSTER = deepFreeze([
     {
@@ -665,6 +655,24 @@ export const SCOPE006_V2_ADDITIVE_ROSTER = deepFreeze([
     },
 ]);
 
+export const FORMATION_READINESS_ROSTER = deepFreeze([
+    ...FORMATION_BASE_24_ROSTER,
+    ...SCOPE006_V2_ADDITIVE_ROSTER,
+]);
+
+export const BUCKET_A_FORMATION_IDS = deepFreeze(
+    FORMATION_READINESS_ROSTER.filter((e) => e.bucket === 'BUCKET_A').map((e) => e.formationId),
+);
+export const BUCKET_B_FORMATION_IDS = deepFreeze(
+    FORMATION_READINESS_ROSTER.filter((e) => e.bucket === 'BUCKET_B').map((e) => e.formationId),
+);
+export const BUCKET_C_WAVE4_FORMATION_IDS = deepFreeze(
+    WAVE4_BUCKET_C_PROTOTYPE_ROSTER.map((e) => e.formationId),
+);
+export const ALL_SCOPE006_FORMATION_IDS = deepFreeze(
+    FORMATION_READINESS_ROSTER.map((e) => e.formationId),
+);
+
 export const SCOPE006_V2_DEFINITION_ROSTER = deepFreeze([
     ...FORMATION_READINESS_ROSTER.filter((e) => e.bucket === 'BUCKET_A' || e.bucket === 'BUCKET_B'),
     ...SCOPE006_V2_ADDITIVE_ROSTER,
@@ -675,7 +683,7 @@ export const SCOPE006_V2_DEFINITION_IDS = deepFreeze(
 );
 
 const ROSTER_BY_KEY = new Map();
-for (const entry of [...FORMATION_READINESS_ROSTER, ...SCOPE006_V2_ADDITIVE_ROSTER]) {
+for (const entry of [...FORMATION_READINESS_ROSTER, ...WAVE4_BUCKET_C_PROTOTYPE_ROSTER]) {
     ROSTER_BY_KEY.set(entry.formationId, entry);
     ROSTER_BY_KEY.set(entry.definitionId, entry);
     ROSTER_BY_KEY.set(entry.unitId, entry);
@@ -1767,7 +1775,7 @@ export function evaluateScope006ReadinessBatch(chartOrHandle, options = {}) {
     const counts = {
         bucketA: results.filter((r) => r.bucket === 'BUCKET_A').length,
         bucketB: results.filter((r) => r.bucket === 'BUCKET_B').length,
-        bucketCWave4: results.filter((r) => r.bucket === 'BUCKET_C_WAVE4').length,
+        bucketCWave4: results.filter((r) => r.bucket === 'BUCKET_C_WAVE4' || r.bucket === 'SCOPE006_V2_ADDITIVE').length,
         total: results.length,
     };
 

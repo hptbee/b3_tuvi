@@ -1,0 +1,172 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-w12-nhat-nguyet-tat-ach",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Wave 12.1 pure Ming W1 formation release-preparation package for W3-GATED-03-COMBO_45 (Nhật Nguyệt Tật Ách). Source drafts under formation-completion-2026-12/ remain byte-identical.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-GATED-03-COMBO_45",
+    "formationId": "combo_45",
+    "formationName": "Nhật Nguyệt Tật Ách",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+    "definitionDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a",
+    "tier": "TIER_3_SCOPE006_W1EXT"
+  },
+  "sources": [
+    {
+      "id": "W1-TONGYUAN-D-152",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "startLine": 152,
+      "endLine": 152,
+      "sha256": "2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9",
+      "fullFileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "4 日月疾厄命宮空腰陀目瞽〔如日月在疾厄宮逢空亡必主腰陀目瞽命宮亦然〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, quyển 5, mục Luận chư tinh đồng vị viên: Nhật Nguyệt Tật Ách)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P1-combo_45",
+      "unitId": "P3:formation:nhat_nguyet_tat_ach:1",
+      "definitionId": "W3-GATED-03-COMBO_45",
+      "formationId": "combo_45",
+      "formationName": "Nhật Nguyệt Tật Ách",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "cohostMode": "ANY_LUMINARY_WITH_KHONG_VONG_AT_TAT_ACH_OR_MENH"
+      },
+      "valence": "UNFAVOURABLE",
+      "polarity": "UNFAVOURABLE",
+      "definitionDigestV1": "55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a",
+      "passageDigest": "2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-w1-combo-45-nhat-nguyet-tat-ach-vi/3-w12",
+      "editorial": {
+        "paragraphs": [
+          "Theo quyển năm mục Luận chư tinh đồng vị viên trong Tử Vi Đẩu Số Toàn Thư, khi Thái Dương hoặc Thái Âm đóng tại cung Tật Ách mà gặp Không Vong đồng cung thì phạm hung cách Nhật Nguyệt Tật Ách, nguyên văn câu phú và lời chú cổ thư ghi chủ về tật gù lưng, mù mắt (yêu đà mục cổ)."
+        ],
+        "conditionVi": "Đơn vị diễn giải này áp dụng cho biểu thức hai nhánh theo nguyên văn quyển năm: khi Thái Dương hoặc Thái Âm tọa thủ tại cung Tật Ách (nhánh chính) hoặc tại cung Mệnh (nhánh cung Mệnh cũng tương tự), đồng thời ngay tại cung đó gặp Tuần Không, Triệt Không hoặc Địa Không (khi trạng thái Tuần Triệt đã xác định đầy đủ; sao Thiên Không được tách riêng không gộp vào nhóm Không Vong này). Khi một cung chưa có Địa Không mà trạng thái Tuần Triệt chưa xác định, nhánh tương ứng giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đoạn nguồn quyển năm mục Luận chư tinh đồng vị viên không nêu điều kiện cứu giải hay ngoại lệ miễn trừ; khi lá số thiếu dữ kiện xác định Tuần Triệt và không có Địa Không tại Tật Ách, bộ kiểm phải trả về trạng thái chưa xác định thay vì kết luận không phạm cách.",
+        "cautionVi": "Đây là hình ảnh cảnh báo tật bệnh trong phú cổ Tử Vi được bảo toàn nguyên nghĩa văn bản theo quy tắc biên tập, tuyệt đối không phải lời chẩn đoán y khoa, kết luận bệnh lý hay nhận định sức khỏe, thị lực cho bất kỳ cá nhân nào.",
+        "detailVi": "Nguyên văn câu phú Nhật Nguyệt Tật Ách Mệnh cung không, yêu đà mục cổ và tiểu chú Như Nhật Nguyệt tại Tật Ách cung phùng Không Vong tất chủ yêu đà mục cổ, Mệnh cung diệc nhiên gắn hình tượng hai vầng Nhật Nguyệt bị Không Vong che lấp với chứng gù lưng và mù mắt. Bản diễn giải khôi phục đúng chữ yêu đà mục cổ không nói giảm nói tránh, đồng thời đồng bộ cả hai neo cung Tật Ách và cung Mệnh đúng theo tiểu chú cổ văn và biểu thức cấu trúc hiện hành.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Tật Ách và đứng độc lập song song với các lời luận đơn tinh của Thái Dương và Thái Âm tại cung Tật Ách khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 5, mục Luận chư tinh đồng vị viên, cách Nhật Nguyệt Tật Ách).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "f7d4d91d80b8331b574539e91293e9514be46a5020ff6da692266293014dcc9a",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "e08bc22ca84b1583e81826e85995e4d4447070a7e45b5b2d466125c956fbead7",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "a17ef884e70bf0608cd8d4773c65b36e1f5df7860527eb07a55f5294a9e6a459",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "eea8fa45d15a1ca5cfcc2d691adbfe6c1bc737f12ade9262cf73966a1fa07ddc",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "486bff4fdd33abe40fad92e7f30973c0c781eab49aa00d04e19080dffef994ea",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "baa6433a1451895ba79be32eb654e1dc0c9c3fd68a063f8fb42e3180bd76d5f5",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d53de9d7d7cc3591839250daaa575d13848d5539c60d214efcc544be66d90645",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "W1-TONGYUAN-D-152",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

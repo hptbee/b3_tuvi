@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOmtob2lfdmlldF9naWFwX21lbmg6MQ",
+  "reviewedDigest": "274d8b9efc7a14f9484c3ca7deaa4294b3a2f8f7b696c1271ddd362ca49edc89",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T11:35:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All claims in paragraphs and sourceExplanationVi map faithfully to W1-TONGYUAN-E-159 (Khôi Việt giáp Mệnh là kỳ cách, ví dụ Mệnh tại Thìn, Khôi tại Mão, Việt tại Tỵ) and W1-SHISI-A-21-27 (sáu cách giáp quý, không quý hiển thì cũng đại phú; Khôi Việt chủ quý kỳ), with sentenceMap and citation span SHA-256 digests verified."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and exclusionVi align strictly with FLANK_SPLIT anchoring on cung Mệnh (host thien_khoi, cohost thien_viet), keeping peerStarIds surfacing non-mutating with respect to star occupancy, separating tọa quý hướng quý (thế chiếu), and inventing no breaking conditions beyond the cited spans."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity and classical auspicious force (kỳ cách, giáp quý cách, không quý hiển thì cũng đại phú) are preserved faithfully without dilution or exaggeration."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose across all publicContent fields is natural, idiomatic, and properly accented, retaining accurate Sino-Vietnamese terminology with zero raw Han/CJK characters."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses the Bính/Đinh Thiên Khôi–Thiên Việt placement convention variance (Hợi–Dậu vs Hợi–Tuất), the absence of explicit phá cách/cứu giải conditions in the cited passages, and parallel non-netting display alongside single-star Mệnh readings."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Zero uncited claims and zero deterministic fate, medical, mortality, or fertility predictions; cautionVi properly frames the passage as classical description rather than guaranteed personal outcome."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution accurately cites Tử Vi Đẩu Số Toàn Thư quyển 5 (Luận chư tinh đồng vị viên) and quyển 2 (Nhất Thập Tứ Đẳng Quyết); sourceDisclosureVi notes uncollated transcription status with zero rights/copyright claims, zero leaked internal filenames/line numbers/governance codes, and UNRESOLVED authentication/rights preserved."
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier editorial review PASS across all 7 rubric dimensions for P3:formation:khoi_viet_giap_menh:1 (digest 274d8b9efc7a14f9484c3ca7deaa4294b3a2f8f7b696c1271ddd362ca49edc89, bundle a1ff1e80041ea70a21e6a4ed6bdd0ee6f6d1b66e42446842d5ce79f97ba87897): classical spans from Toàn Thư Q2 and Q5 are paraphrased accurately in clean Vietnamese with faithful favourable polarity, exact FLANK_SPLIT Mệnh applicability, transparent Bính/Đinh placement-table and gap disclosures, and strict provenance hygiene.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ad26991f-46b2-4d03-ae78-d4e870126f1c (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=a1ff1e80041ea70a21e6a4ed6bdd0ee6f6d1b66e42446842d5ce79f97ba87897; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

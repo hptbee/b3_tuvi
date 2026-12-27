@@ -51,9 +51,9 @@ const syntheticRecord = (id) => {
   };
 };
 
-test('governance & editorial guardrails: P2:tu_vi:quan_loc:1 is RELEASED on carbon-high-editorial receipt with zero Han chars, zero raw internal IDs, plain-Vietnamese SCOPE-1/HOST_ONLY/Hao/Không disclosures, and liem_trinh:1 remains blocked/WITHHELD', () => {
+test('governance & editorial guardrails: P2:tu_vi:quan_loc:1 is RELEASED on carbon-high-editorial receipt with zero Han chars, zero raw internal IDs, plain-Vietnamese SCOPE-1/HOST_ONLY/Hao/Không disclosures, and all 7 Quan Lộc batch-1 units are non-blocked', () => {
   assert.ok(capability, 'live Scope-004 combined authority capability is active');
-  assert.deepEqual(QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS, ['P2:liem_trinh:quan_loc:1']);
+  assert.deepEqual(QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS, []);
   const id = 'P2:tu_vi:quan_loc:1';
   assert.ok(QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.includes(id), `${id} is non-blocked`);
   const reg = V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.find((x) => x.unitId === id);
@@ -98,13 +98,12 @@ test('governance & editorial guardrails: P2:tu_vi:quan_loc:1 is RELEASED on carb
   assert.equal(tvEntry?.aiVerification?.at(-1)?.profileId, 'carbon-high-editorial');
   assert.equal(tvEntry?.aiVerification?.at(-1)?.reviewedDigest, reg.contentDigest);
 
-  // Blocked Quan Lộc batch-1 units stay strictly WITHHELD with zero fabricated AI editorial receipts
-  for (const withheldId of ['P2:that_sat:quan_loc:1', 'P2:liem_trinh:quan_loc:1', 'P2:thai_am:quan_loc:1']) {
-    const cand = artifact.candidates.find((c) => c.candidateId === tokenOf(withheldId));
-    assert.equal(cand?.publication, 'withheld', `${withheldId} stays withheld in v3-release.v1.json`);
-    assert.equal('publicContent' in cand, false, `${withheldId} withheld entry leaks no publicContent`);
-    const entry = ledger.entries.find((e) => e.starId === tokenOf(withheldId));
-    assert.deepEqual(entry?.aiVerification, [], `${withheldId} has no fabricated editorial verification`);
+  // All 7 Quan Lộc batch-1 units (including r2 successors for tu_vi:1, that_sat:1, thai_am:1, liem_trinh:1) are now RELEASED.
+  for (const releasedId of ['P2:that_sat:quan_loc:1', 'P2:thai_am:quan_loc:1', 'P2:liem_trinh:quan_loc:1']) {
+    const cand = artifact.candidates.find((c) => c.candidateId === tokenOf(releasedId));
+    assert.equal(cand?.publication, 'released', `${releasedId} is released in v3-release.v1.json`);
+    const entry = ledger.entries.find((e) => e.starId === tokenOf(releasedId));
+    assert.equal(entry?.aiVerification?.at(-1)?.decision, 'approved', `${releasedId} has approved editorial verification`);
   }
 });
 
@@ -141,9 +140,12 @@ test('P2:tu_vi:quan_loc:1 real ENGINE_CAST positive (Dần/Thân), excluded (J2:
       assert.equal(noCap.result, 'UNRESOLVED', `${w.role} stays UNRESOLVED without decision lift`);
     }
   }
-  // Blocked P2:liem_trinh:quan_loc:1 is never executed even with live capability
-  assert.equal(executeWithCap(chartOf({ year: 1963, month: 2, day: 5, hour: 6, gender: 1 }), 'P2:liem_trinh:quan_loc:1', 'COMPUTED', { underDecision: true }), null);
-  assert.equal(executeWithCap(chartOf({ year: 1963, month: 2, day: 5, hour: 6, gender: 1 }), 'P2:liem_trinh:quan_loc:1', 'COMPUTED'), null);
+  // Remediated P2:liem_trinh:quan_loc:1 r2 successor executes cleanly on its positive_a witness under live capability.
+  const lt1Packet = JSON.parse(readLf('docs/engineering/release-preparation/quan-loc-liem-trinh-1-r2-units/quan-loc-liem-trinh-1-units-r2.json'));
+  const lt1Pos = lt1Packet.units[0].witnesses.find((w) => w.role === 'positive_a');
+  const lt1Res = executeWithCap(chartOf(lt1Pos.cast), 'P2:liem_trinh:quan_loc:1', 'COMPUTED', { underDecision: true });
+  assert.equal(lt1Res?.result, 'APPLIES_UNDER_CONVENTION');
+  assert.equal(executeClosed(chartOf(lt1Pos.cast), 'P2:liem_trinh:quan_loc:1', 'COMPUTED', { underDecision: true }), null);
 });
 
 test('synthetic createV3Interpreter serves P2:tu_vi:quan_loc:1 ONLY on positive clean Dần/Thân charts with live Scope-004 capability, never without capability or on excluded/unresolved charts', () => {

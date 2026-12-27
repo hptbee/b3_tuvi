@@ -21,19 +21,23 @@ import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js
 import {loadPublishedP2MajorCompletion} from '../semantics/interpretationV3/p2MajorCompletion.js';
 import {TRUSTED_FORMATION_CONVENTIONS,TRUSTED_FORMATION_DEFINITIONS} from '../semantics/formationsV3/catalogV1.js';
 import {FORMATION_DEFINITIONS_W1_PURE_7,loadW1FormationSources,evaluateW1Formation} from '../semantics/formationsV3/catalogW1.js';
+import {FORMATION_DEFINITIONS_W1_EXT_33,FORMATION_DEFINITIONS_PHASE5B_MING_W1,FORMATION_DEFINITIONS_SCOPE007_MING_W1,evaluateW1ExtFormation,resolveD3FiveProfileUnanimousCarrier} from '../semantics/formationsV3/catalogW1Ext.js';
+import {evaluateScope006FormationReadiness} from '../semantics/formationsV3/scope006FormationReadiness.js';
 import {publicFormationLifecycleFor} from '../semantics/formationsV3/formationLifecycleMetadata.js';
 import {evaluateDynamicFormationLifecycle} from '../semantics/formationsV3/lifecycleEngine.js';
-import {prepareFormationChart} from '../semantics/formationsV3/chartFacts.js';
+import {prepareFormationChart,formationChartRecord} from '../semantics/formationsV3/chartFacts.js';
 import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';
 import {loadFormationSources} from '../semantics/formationsV3/sources.js';
-import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPalace,formationStarPeers} from '../semantics/domainContracts/d2FormationAuthority.js';
-import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
+import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPalace,formationStarPeers,isScope006CapabilityAuthorized,isScope007FormationAuthorized} from '../semantics/domainContracts/d2FormationAuthority.js';
+import {inspectAuthority,activeDecisions,decisionLanes,DECISION_LANES,simulationExtras,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
+import {DK} from '../semantics/domainContracts/contracts.js';
+import {createD1Hook} from '../semantics/domainContracts/d1Brightness.js';
 import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PHA_QUAN_MENH_R2_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS,SUPPORTING_LEVELC_UNIT_IDS,P3_FORMATION_UNIT_IDS,MAJOR_COMPLETION_UNIT_IDS} from './v3Content.js';
 // The withheld base of P2:pha_toai:menh:1 is superseded by its r2 encoding; only the Lưu Hà units execute from the base descriptor.
 const SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS=Object.freeze(['P2:pha_toai:menh:1']);
 const SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS=Object.freeze(SUPPORTING_LUU_PHA_UNIT_IDS.filter(id=>!SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(id)));
 // Quan Lộc r2 major-star successor that declares P2-reachable decision keys (MDC-P2SETS/1).
-const QUAN_LOC_DECISION_UNIT_IDS=Object.freeze(['P2:tu_vi:quan_loc:1','P2:that_sat:quan_loc:1','P2:thai_am:quan_loc:1']);
+const QUAN_LOC_DECISION_UNIT_IDS=Object.freeze(['P2:tu_vi:quan_loc:1','P2:that_sat:quan_loc:1','P2:thai_am:quan_loc:1','P2:liem_trinh:quan_loc:1']);
 const QUAN_LOC_DECISION_UNIT_SET=new Set(QUAN_LOC_DECISION_UNIT_IDS);
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
@@ -111,6 +115,72 @@ const P3_FORMATION_SPECS=Object.freeze({
   definitionDigestV1:'26efa3afeb29ed6149edafabd17dda7b37c6ca720e67bedc5a99f88f263a5389',
   anchorPalaceId:'dien_trach',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
   requiredDecisions:P3_D2_BASE
+ }),
+ 'P3:formation:luong_trung_hoa_cai:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-GATED-09-DINGPIN-08',formationId:'dingpin-08',
+  definitionDigestV1:'a7f2f96340842f05ad33f42e3271d88dcbb68f2f64a501377c28361c5294fad6',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-D3/1#L-10']),cohort:'docs/engineering/release-preparation/p3-formations-w12/luong-trung-hoa-cai/candidate.authored.json',primarySourceId:'W1-DINGJU-C-55',passageDigest:'b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69',requiredSuffixes:Object.freeze(['S6-D2P8-OPS','S6-D3-NATAL'])
+ }),
+ 'P3:formation:de_ngo_hung_do:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-GATED-02-COMBO_44',formationId:'combo_44',
+  definitionDigestV1:'6fd0861b1c04743166cb6265e48bca501464c9e1ece89eaf1bb285efd1ef10be',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-D3/1#L-10']),cohort:'docs/engineering/release-preparation/p3-formations-w12/de-ngo-hung-do/candidate.authored.json',primarySourceId:'W1-TONGYUAN-D-40',passageDigest:'cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b',requiredSuffixes:Object.freeze(['S6-D2P8-OPS','S6-D3-NATAL'])
+ }),
+ 'P3:formation:nhat_nguyet_tat_ach:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-GATED-03-COMBO_45',formationId:'combo_45',
+  definitionDigestV1:'55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a',
+  anchorPalaceId:'tat_ach',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),cohort:'docs/engineering/release-preparation/p3-formations-w12/nhat-nguyet-tat-ach/candidate.authored.json',primarySourceId:'W1-TONGYUAN-D-152',passageDigest:'2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9',requiredSuffixes:Object.freeze(['S6-D2P8-OPS','S6-SP01-KONG'])
+ }),
+ 'P3:formation:khoi_viet_giap_menh:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-DISP-20-PATTERNS_21',formationId:'patterns-21',
+  definitionDigestV1:'50568125cc75946dc7ca0e6dc1a9cb8e54ca3dd8d128f0119acad3ef01fff533',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS']),cohort:'docs/engineering/release-preparation/p3-formations-w12/khoi-viet-giap-menh/candidate.authored.json',primarySourceId:'W1-TONGYUAN-E-159',passageDigest:'8e0c966c37bc6314387875b724b7156b0f572cc8e66e209f4cd48ce3046cd9fc',requiredSuffixes:Object.freeze(['S6-D2P3-EXT','S6-D2P8-OPS'])
+ }),
+ 'P3:formation:hoa_linh_giap_menh:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-DISP-21-PATTERNS_27',formationId:'patterns-27',
+  definitionDigestV1:'a102942432fa022e5068b14f43dc8f4c7a6221774e18147b5b6a14faa779ad53',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS']),cohort:'docs/engineering/release-preparation/p3-formations-w12/hoa-linh-giap-menh/candidate.authored.json',primarySourceId:'W1-TONGYUAN-E-151',passageDigest:'fd854b7bebe94d9b2e281507e868d7d8bda0148b51e533585adb96ad7a85c155',requiredSuffixes:Object.freeze(['S6-D2P3-EXT','S6-D2P8-OPS'])
+ }),
+ 'P3:formation:quyen_loc_sinh_phung:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-GATED-05-DINGGUI-22',formationId:'dinggui-22',
+  definitionDigestV1:'cba82aac6c4faf416802c4be6b7417dcef3acd88e7b019f17224b71408df573b',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D1-MENH','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-D3/1#L-10']),cohort:'docs/engineering/release-preparation/p3-formations-w12/quyen-loc-sinh-phung/candidate.authored.json',primarySourceId:'W1-DINGJU-C-47',passageDigest:'f34d9f899eeee38261a68a840b7e645966d6df1a542dc88a27804b10face1f44',requiredSuffixes:Object.freeze(['S6-D2P8-OPS','S6-D1-MENH','S6-D3-NATAL'])
+ }),
+ 'P3:formation:sinh_bat_phung_thoi:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-GATED-06-DINGPIN-01',formationId:'dingpin-01',
+  definitionDigestV1:'4abe93d75d5792dca7014e48a30b2245f9fd078fc6f650770617e10354b709d5',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),cohort:'docs/engineering/release-preparation/p3-formations-w12/sinh-bat-phung-thoi/candidate.authored.json',primarySourceId:'W1-DINGJU-C-52',passageDigest:'479c80489176baf06f88d85f6dfb06e60eb772eeb541f0c299199a7d0005afc1',requiredSuffixes:Object.freeze(['S6-D2P8-OPS','S6-SP01-KONG'])
+ }),
+ 'P3:formation:tai_du_tu_cuu:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-GATED-07-DINGPIN-05',formationId:'dingpin-05',
+  definitionDigestV1:'337006f2a0baac340b65fd156f404c937a3b265fe6ce6fc3fe3513c472c4ba9c',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS']),cohort:'docs/engineering/release-preparation/p3-formations-w12/tai-du-tu-cuu/candidate.authored.json',primarySourceId:'W1-DINGJU-C-54',passageDigest:'169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d',requiredSuffixes:Object.freeze(['S6-D2P8-OPS'])
+ }),
+ 'P3:formation:nhat_sinh_co_ban:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-GATED-08-DINGPIN-06',formationId:'dingpin-06',
+  definitionDigestV1:'194b8c0df144001b639f7e6e105e1a48247d908190f1e2413ef436cbeb90f0b9',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D1-MENH']),cohort:'docs/engineering/release-preparation/p3-formations-w12/nhat-sinh-co-ban/candidate.authored.json',primarySourceId:'W1-DINGJU-C-54',passageDigest:'169cfa8ef12d35ade1e62fab8593f39e5b36e66e335fc48ed7523267528b553d',requiredSuffixes:Object.freeze(['S6-D2P8-OPS','S6-D1-MENH'])
+ }),
+ 'P3:formation:khong_kiep_giap_menh:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-W1-COMBO_57',formationId:'combo_57',
+  definitionDigestV1:'4739e1f3d6906238948d11a3368ad71cba51696c19774d9c8850b61d288f26f3',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-D3/1#L-10']),cohort:'docs/engineering/release-preparation/p3-formations-w12/khong-kiep-giap-menh/candidate.authored.json',primarySourceId:'W1-SHISI-A-30-34',passageDigest:'5b60ded0d2f869654cec537b6b12257e69a851c425efa407a01ceec878cbdee3',requiredSuffixes:Object.freeze(['S6-D2P8-OPS','S6-D3-NATAL'])
+ }),
+ 'P3:formation:loc_ma_boi_an:1':Object.freeze({
+  tier:'TIER_3_SCOPE007_W1EXT',definitionId:'W3-DISP-22-DINGGUI_08_V2',formationId:'dinggui-08',
+  definitionDigestV1:'45192723512a6604dd2379675f52b2f93aa998543423058de4ec6bf3dba3a0a6',
+  anchorPalaceId:'menh',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET','MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62']),cohort:'docs/engineering/release-preparation/p3-formations-w12/loc-ma-boi-an/candidate.authored.json',primarySourceId:'W1-DINGJU-C-38',passageDigest:'f54b2f35f4e9b150ef8d5941fd01c557e51fe22026d2cd227269d87dca975e20'
  })
 });
 const REF001_EXECUTED_SET=new Set(REF001_EXECUTED_IDS);
@@ -273,27 +343,210 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    try{
     const tbPool=new Map(TRUSTED_FORMATION_DEFINITIONS.map(d=>[d.definitionId,d]));
     const w1Pool=new Map(FORMATION_DEFINITIONS_W1_PURE_7.map(d=>[d.definitionId,d]));
-    const tbDefs=[],w1Defs=[],allDefs=new Map();
+    const w1ExtPool=new Map([...FORMATION_DEFINITIONS_W1_EXT_33,...FORMATION_DEFINITIONS_PHASE5B_MING_W1,...FORMATION_DEFINITIONS_SCOPE007_MING_W1].map(d=>[d.definitionId,d]));
+    const tbDefs=[],w1Defs=[],allDefs=new Map(),w1ExtSources=new Map();
     for(const spec of Object.values(P3_FORMATION_SPECS)){
-     const def=spec.tier==='TIER_2_W1'?w1Pool.get(spec.definitionId):tbPool.get(spec.definitionId);
+     const isW1Ext=spec.tier==='TIER_3_SCOPE006_W1EXT'||spec.tier==='TIER_3_SCOPE007_W1EXT';
+     const def=isW1Ext?w1ExtPool.get(spec.definitionId):spec.tier==='TIER_2_W1'?w1Pool.get(spec.definitionId):tbPool.get(spec.definitionId);
      if(!def||def.formationId!==spec.formationId||canonicalDefDigest(def)!==spec.definitionDigestV1)throw Error('V3_FORMATION_DEFINITION_DIGEST_MISMATCH');
      allDefs.set(def.definitionId,def);
-     if(spec.tier==='TIER_2_W1')w1Defs.push(def);else tbDefs.push(def);
+     if(isW1Ext){
+      const pkg=JSON.parse(fs.readFileSync(path.join(root,spec.cohort),'utf8').replaceAll('\r\n','\n'));
+      const span=pkg.sources?.find(s=>s.id===spec.primarySourceId&&s.hashMethod==='LF_SPAN_NO_TERMINAL_LF');
+      if(!span||span.sha256!==spec.passageDigest)throw Error('V3_FORMATION_EXT_SPAN_PIN');
+      const fullText=fs.readFileSync(path.join(root,span.path),'utf8').replaceAll('\r\n','\n');
+      if(createHash('sha256').update(fullText,'utf8').digest('hex')!==span.fullFileSha256)throw Error('V3_FORMATION_EXT_FILE_PIN');
+      const sliced=fullText.split('\n').slice(span.startLine-1,span.endLine).join('\n');
+      if(sliced!==span.original||createHash('sha256').update(sliced,'utf8').digest('hex')!==span.sha256)throw Error('V3_FORMATION_EXT_SLICE_PIN');
+      w1ExtSources.set(spec.definitionId,{digestVerified:true,literalFound:true,state:'COMPLETE'});
+     }else if(spec.tier==='TIER_2_W1')w1Defs.push(def);else tbDefs.push(def);
     }
     const tbSources=loadFormationSources(root,tbDefs);
     const w1Sources=loadW1FormationSources(root,w1Defs);
-    formationState={defs:allDefs,tbSources,w1Sources};
+    formationState={defs:allDefs,tbSources,w1Sources,w1ExtSources};
    }catch(e){formationState=null;console.error(`V3 formation registry unavailable: ${e?.message??e}`);}
   }
   return formationState;
  };
+ const V2_LANE_PREFIXES=['MDC-D2/1#','MDC-SCOPE006-FORM/2#','MDC-SCOPE007-FORM/1#','MDC-D3/1#','MDC-D1-D6/1#','MDC-BR-COMPLETE/1#'];
+ const collectBrightnessLeaves=(node,out=[])=>{
+  if(!node||typeof node!=='object')return out;
+  if(node.op==='brightness'||(node.op==='tu_hoa_on_star'&&Array.isArray(node.brightnessGrades)&&node.brightnessGrades.length>0))out.push(node);
+  if(Array.isArray(node.items))for(const it of node.items)collectBrightnessLeaves(it,out);
+  if(node.item)collectBrightnessLeaves(node.item,out);
+  return out;
+ };
+ const evalS6D1Node=(node,chart,d1Hook,d1Env,d3Opts,d3Active)=>{
+  if(!node||typeof node!=='object')return 'UNRESOLVED';
+  if(node.op==='not'){
+   const v=evalS6D1Node(node.item,chart,d1Hook,d1Env,d3Opts,d3Active);
+   return v==='APPLIES'?'DOES_NOT_APPLY':v==='DOES_NOT_APPLY'?'APPLIES':'UNRESOLVED';
+  }
+  if(node.op==='and'){
+   const vals=(node.items??[]).map(it=>evalS6D1Node(it,chart,d1Hook,d1Env,d3Opts,d3Active));
+   if(vals.includes('DOES_NOT_APPLY'))return 'DOES_NOT_APPLY';
+   if(vals.includes('UNRESOLVED'))return 'UNRESOLVED';
+   return vals.length?'APPLIES':'UNRESOLVED';
+  }
+  if(node.op==='or'){
+   const vals=(node.items??[]).map(it=>evalS6D1Node(it,chart,d1Hook,d1Env,d3Opts,d3Active));
+   if(vals.includes('APPLIES'))return 'APPLIES';
+   if(vals.includes('UNRESOLVED'))return 'UNRESOLVED';
+   return vals.length?'DOES_NOT_APPLY':'UNRESOLVED';
+  }
+  const menh=chart.palaces?.find(p=>p.functionId==='menh');
+  if(!menh)return 'UNRESOLVED';
+  if(node.op==='stars_in_zone'){
+   if(node.target!=='menh'||(node.at!=null&&node.at!=='target'))return 'UNRESOLVED';
+   const ids=Array.isArray(node.starIds)?node.starIds:[];
+   const hits=ids.map(id=>menh.stars.some(s=>s.starId===id));
+   return (node.quantifier==='any'?hits.some(Boolean):hits.every(Boolean))?'APPLIES':'DOES_NOT_APPLY';
+  }
+  if(node.op==='brightness'){
+   if(node.target!=='menh'||(node.at!=null&&node.at!=='target'))return 'UNRESOLVED';
+   if(!menh.stars.some(s=>s.starId===node.starId))return 'DOES_NOT_APPLY';
+   const grades=Array.isArray(node.grade)?node.grade:[node.grade];
+   const r=d1Hook({op:'brightness',star:node.starId,target:'menh',grades},'condition','$',d1Env);
+   return r?.status==='MATCH'?'APPLIES':r?.status==='NO_MATCH'?'DOES_NOT_APPLY':'UNRESOLVED';
+  }
+  if(node.op==='tu_hoa_on_star'){
+   if(!d3Active||node.target!=='menh'||(node.at!=null&&node.at!=='target'))return 'UNRESOLVED';
+   const resolved=resolveD3FiveProfileUnanimousCarrier(node.huaId,chart,d3Opts,'$');
+   if(!resolved.ok)return 'UNRESOLVED';
+   if(typeof node.sourceStarId==='string'&&node.sourceStarId.length>0&&resolved.carrierId!==node.sourceStarId)return 'DOES_NOT_APPLY';
+   if(!menh.stars.some(s=>s.starId===resolved.carrierId))return 'DOES_NOT_APPLY';
+   if(Array.isArray(node.brightnessGrades)&&node.brightnessGrades.length>0){
+    const r=d1Hook({op:'brightness',star:resolved.carrierId,target:'menh',grades:[...node.brightnessGrades]},'condition','$',d1Env);
+    return r?.status==='MATCH'?'APPLIES':r?.status==='NO_MATCH'?'DOES_NOT_APPLY':'UNRESOLVED';
+   }
+   return 'APPLIES';
+  }
+  return 'UNRESOLVED';
+ };
+ const capReport=capability?inspectAuthority(capability):null;
+ const capActive=capability?activeDecisions(capability):null;
+ const capLanes=capability?decisionLanes(capability):null;
+ let cachedD1Hook=null;
+ const getD1Hook=()=>(cachedD1Hook??=createD1Hook({
+  profiles:simulationExtras(capability)?.d1Profiles??null,
+  dnCombined:capActive.has(DK.DN_COMBINED)&&capLanes?.[DK.DN_COMBINED]===DECISION_LANES.V2,
+  mvPair:capActive.has(DK.BR_MV_PAIR)&&capLanes?.[DK.BR_MV_PAIR]===DECISION_LANES.V2
+ }));
  const runFormation=(chart,unitId,calendarCertainty,underDecision,includeDynamicLifecycle=false)=>{
   if(calendarCertainty!=='COMPUTED'||!underDecision||!capability)return null;
   const spec=Object.hasOwn(P3_FORMATION_SPECS,unitId)?P3_FORMATION_SPECS[unitId]:null;if(!spec)return null;
-  const report=inspectAuthority(capability),active=activeDecisions(capability);
-  if(!(report&&OWNER_MODES.has(report.mode)&&report.adopted===true&&report.simulated===false&&spec.requiredDecisions.every(d=>active.has(d))))return null;
+  const report=capReport,active=capActive,lanes=capLanes;
+  if(!(report&&OWNER_MODES.has(report.mode)&&report.adopted===true&&report.simulated===false&&lanes&&spec.requiredDecisions.every(d=>active.has(d)&&(!V2_LANE_PREFIXES.some(p=>d.startsWith(p))||(Object.hasOwn(lanes,d)&&lanes[d]===DECISION_LANES.V2)))))return null;
   const reg=ensureFormationRegistry();if(!reg)return null;
   const def=reg.defs.get(spec.definitionId);
+  if(spec.tier==='TIER_3_SCOPE006_W1EXT'||spec.tier==='TIER_3_SCOPE007_W1EXT'){
+   const evExt=reg.w1ExtSources.get(spec.definitionId);
+   if(!def||!evExt||evExt.digestVerified!==true||evExt.literalFound!==true||evExt.state!=='COMPLETE')return null;
+   const preparedF=prepareFormationChart({chart,provenance:{kind:'ENGINE_CAST'}});
+   if(!preparedF.valid)return null;
+   const recF=formationChartRecord(preparedF.handle);
+   const fChart=recF?.chart;
+   if(!fChart)return null;
+   let effectiveStatus='UNRESOLVED';
+   if(spec.tier==='TIER_3_SCOPE007_W1EXT'){
+    if(!isScope007FormationAuthorized(def,capability))return null;
+    const evalRes=evaluateW1ExtFormation(spec.definitionId,preparedF.handle);
+    if(!evalRes)return null;
+    effectiveStatus=evalRes.status;
+   }else{
+    const reqSuf=new Set(spec.requiredSuffixes);
+    const markersKnown=recF?.markersKnown===true;
+    const brLeaves=[...collectBrightnessLeaves(def.condition),...collectBrightnessLeaves(def.exclusion)];
+    if(brLeaves.length&&!reqSuf.has('S6-D1-MENH'))return null;
+    let nonMenhBrightness=false,brContest=false,d1Hook=null,d1Env=null;
+    const d3Active=reqSuf.has('S6-D3-NATAL')&&active.has('MDC-SCOPE006-FORM/2#S6-D3-NATAL')&&active.has('MDC-D3/1#L-10')&&lanes['MDC-D3/1#L-10']===DECISION_LANES.V2;
+    const d3Opts={d3TuHoaActive:d3Active,d3AllTuHoaUnanimousActive:d3Active};
+    if(reqSuf.has('S6-D1-MENH')){
+     if(!active.has(DK.D1)||lanes[DK.D1]!==DECISION_LANES.V2)return null;
+     d1Hook=getD1Hook();
+     const hBranch=Number.isInteger(fChart.hourBranch)?fChart.hourBranch:(Number.isInteger(fChart.input?.hour)?hourBranchIndex(fChart.input.hour):null);
+     d1Env={normalized:fChart,chartRef:{hourBranch:hBranch},inputMissing:!Number.isInteger(hBranch)};
+     const menh=fChart.palaces?.find(p=>p.functionId==='menh');
+     for(const leaf of brLeaves){
+      if(leaf.target!=='menh'||(leaf.at!=null&&leaf.at!=='target')){nonMenhBrightness=true;continue;}
+      let starId=null,grades=null;
+      if(leaf.op==='brightness'){starId=leaf.starId;grades=Array.isArray(leaf.grade)?leaf.grade:[leaf.grade];}
+      else if(d3Active){
+       const resolved=resolveD3FiveProfileUnanimousCarrier(leaf.huaId,fChart,d3Opts,'$');
+       if(resolved.ok&&(!leaf.sourceStarId||resolved.carrierId===leaf.sourceStarId)){starId=resolved.carrierId;grades=[...leaf.brightnessGrades];}
+      }
+      if(starId&&menh?.stars?.some(s=>s.starId===starId)){
+       const res=d1Hook({op:'brightness',star:starId,target:'menh',grades},'condition','$',d1Env);
+       if(res?.detail?.state==='CONTESTED')brContest=true;
+      }
+     }
+    }
+    const authCtx={
+     markersKnown,
+     brContest,
+     nonMenhBrightness,
+     hasBreakingOrBeneficUndefinedSet:false,
+     isD5TuTuc:false,
+     conventions:[],
+     usage:'source_bound'
+    };
+    if(!spec.requiredSuffixes.every(suf=>isScope006CapabilityAuthorized(`MDC-SCOPE006-FORM/2#${suf}`,def,capability,authCtx)))return null;
+    const authorizedGates={
+     d1Brightness:reqSuf.has('S6-D1-MENH')&&active.has('MDC-SCOPE006-FORM/2#S6-D1-MENH'),
+     d2p3AllowedReadings:reqSuf.has('S6-D2P3-EXT')&&active.has('MDC-SCOPE006-FORM/2#S6-D2P3-EXT'),
+     d2p7NonGatingPreface:reqSuf.has('S6-D2P7-PREFACE')&&active.has('MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'),
+     d2p8CompleteEvidence:reqSuf.has('S6-D2P8-OPS')&&active.has('MDC-SCOPE006-FORM/2#S6-D2P8-OPS'),
+     d2Struct:active.has('MDC-D2/1#D2-STRUCT'),
+     d3AllTuHoa:reqSuf.has('S6-D3-NATAL')&&active.has('MDC-SCOPE006-FORM/2#S6-D3-NATAL'),
+     d3CarrierByStem:reqSuf.has('S6-D3-NATAL')&&active.has('MDC-SCOPE006-FORM/2#S6-D3-NATAL'),
+     d3UnanimousLoc:reqSuf.has('S6-D3-NATAL')&&active.has('MDC-SCOPE006-FORM/2#S6-D3-NATAL'),
+     sp01Marker:reqSuf.has('S6-SP01-KONG')&&active.has('MDC-SCOPE006-FORM/2#S6-SP01-KONG')
+    };
+    const evalRes=evaluateScope006FormationReadiness(spec.definitionId,preparedF.handle,{simulatedScope006Gates:authorizedGates});
+    if(!evalRes||!evalRes.ok)return null;
+    if(reqSuf.has('S6-D1-MENH')){
+     const condStatus=evalS6D1Node(def.condition,fChart,d1Hook,d1Env,d3Opts,d3Active);
+     const exclStatus=def.exclusion?evalS6D1Node(def.exclusion,fChart,d1Hook,d1Env,d3Opts,d3Active):'DOES_NOT_APPLY';
+     effectiveStatus=condStatus==='DOES_NOT_APPLY'?'DOES_NOT_APPLY'
+      :exclStatus==='APPLIES'?'EXCLUDED'
+      :(condStatus==='UNRESOLVED'||exclStatus==='UNRESOLVED')?'UNRESOLVED'
+      :'APPLIES';
+    }else{
+     effectiveStatus=evalRes.structuralStatus;
+    }
+   }
+   const attachment=attachFormationToPalace({result:{status:effectiveStatus},functionId:spec.anchorPalaceId,anchors:def.anchors,via:'ANCHOR'});
+   if(!attachment.attached||attachment.matchedAnchor!==spec.anchorPalaceId)return null;
+   const peers=formationStarPeers({formations:[{definitionId:def.definitionId,unitId}],starUnits:[],relations:[]});
+   const lifecycle=publicFormationLifecycleFor(spec.definitionId);
+   if(effectiveStatus==='APPLIES'){
+    let dynamicLifecycle=null;
+    if(includeDynamicLifecycle===true){
+     const dynLc=evaluateDynamicFormationLifecycle(spec.definitionId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
+     dynamicLifecycle=dynLc.found?{
+      primaryLifecycleState:dynLc.canonicalLifecycle.primaryLifecycleState,
+      activeStates:dynLc.canonicalLifecycle.activeStates,
+      axes:dynLc.canonicalLifecycle.axes,
+      transitions:dynLc.canonicalLifecycle.transitions,
+      bothBreakAndRescuePreserved:dynLc.canonicalLifecycle.bothBreakAndRescuePreserved,
+      scoring:dynLc.scoring,
+      netting:dynLc.netting,
+      precedence:dynLc.precedence,
+      explainability:dynLc.explainability
+     }:null;
+    }
+    return {
+     unitId,
+     result:'APPLIES_UNDER_CONVENTION',
+     conventions:[],
+     domainContracts:{authorityMode:report.mode,adopted:true,simulated:false,lifted:true,flags:[],reasons:[],decisions:[...spec.requiredDecisions]},
+     formationAttachment:{matchedAnchor:attachment.matchedAnchor,peerPolicy:{precedence:peers.precedence,netting:peers.netting,suppression:peers.suppression,polarityRead:peers.polarityRead},...(lifecycle?{lifecycle}:{}),...(dynamicLifecycle?{dynamicLifecycle}:{})}
+    };
+   }
+   if(effectiveStatus==='DOES_NOT_APPLY')return {unitId,result:'DOES_NOT_APPLY',conventions:[]};
+   if(effectiveStatus==='EXCLUDED')return {unitId,result:'EXCLUDED',conventions:[]};
+   return {unitId,result:'UNRESOLVED',conventions:[]};
+  }
   const ev=spec.tier==='TIER_2_W1'?reg.w1Sources.get(spec.definitionId):reg.tbSources.get(spec.definitionId);
   const evOk=Boolean(def&&ev&&ev.digestVerified===true&&ev.literalFound===true
    &&(ev.state==='COMPLETE'||(spec.tier==='TIER_1_D2P3'&&ev.state==='CONFLICT')));

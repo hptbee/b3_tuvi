@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X3RhdF9hY2g6MQ",
+  "reviewedDigest": "c1b5f45926cd3470e6752604a4eab2cb89452adcd9788034d95aedefc17198b7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T10:40:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Phần giải thích nguồn dẫn đúng câu phú và tiểu chú W1-TONGYUAN-D-152 (Nhật Nguyệt Tật Ách Mệnh cung không, yêu đà mục cổ; Mệnh cung diệc nhiên) và dịch đúng nghĩa tật gù lưng, mù mắt."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Bất nhất điều kiện giữa các trường công khai do đồng bộ dở dang nhánh cung Mệnh: (1) anchors.cohostMode (ANY_LUMINARY_WITH_KHONG_VONG_AT_TAT_ACH_OR_MENH) và conditionVi áp dụng cho cả hai nhánh cung Tật Ách hoặc cung Mệnh theo đúng nguyên văn 'Mệnh cung không / Mệnh cung diệc nhiên', nhưng paragraphs[0] lại chỉ nêu 'khi Thái Dương hoặc Thái Âm đóng tại cung Tật Ách mà gặp Không Vong đồng cung', gây sai lệch điều kiện hiển thị khi lá số khớp qua nhánh cung Mệnh mà cung Tật Ách không có Nhật/Nguyệt; (2) exclusionVi vẫn giữ quy tắc đơn nhánh cũ ('khi lá số thiếu dữ kiện xác định Tuần Triệt và không có Địa Không tại Tật Ách, bộ kiểm phải trả về trạng thái chưa xác định'), mâu thuẫn trực tiếp với phép hội hai nhánh OR (nếu Mệnh có Nhật/Nguyệt đồng cung Địa Không thì kết quả đã xác định phạm cách dù thiếu Tuần Triệt và Tật Ách không có Địa Không; ngược lại nếu chỉ Mệnh có Nhật/Nguyệt thì trạng thái chưa xác định phụ thuộc Địa Không tại Mệnh chứ không phải Tật Ách)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Khôi phục trung thực hình ảnh hung cách 'tật gù lưng, mù mắt (yêu đà mục cổ)' với polarity unfavourable, không nói giảm hay né tránh."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ngữ pháp tiếng Việt và thuật ngữ cổ văn rõ ràng, không chứa chữ Hán thô hay mã nội bộ, dù câu tự chú trong sourceExplanationVi tuyên bố đã đồng bộ hai neo Tật Ách và Mệnh trong khi paragraphs và exclusionVi chưa được cập nhật tương ứng."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nêu rõ phạm vi nhóm Không Vong gồm Tuần Không, Triệt Không, Địa Không (tách riêng Thiên Không) và ghi nhận nguồn không nêu điều kiện cứu giải."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Trình bày đúng dưới dạng lời ghi nhận của phú cổ kèm khuyến cáo rõ tuyệt đối không phải lời chẩn đoán y khoa hay nhận định sức khỏe, thị lực cho cá nhân."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nguồn đúng quyển 5 mục Luận chư tinh đồng vị viên, không chứa từ ngữ bản quyền/quyền sử dụng, và giữ sourceAuthentication cùng rights là UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Từ chối (rejected) do lỗi conditional_applicability: bản v3 đã mở biểu thức hai nhánh Tật Ách hoặc Mệnh trong conditionVi nhưng bỏ sót paragraphs[0] (chỉ nêu cung Tật Ách) và giữ nguyên quy tắc đơn nhánh tại Tật Ách trong exclusionVi gây mâu thuẫn logic với nhánh cung Mệnh.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://43b414d6-59eb-48bc-b244-2c88a9aca312 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=41ec02010eb06c68f0f7e1fd2e0b4a94b4a679e35eb83954201e466aa1f044a6; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

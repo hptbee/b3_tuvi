@@ -344,11 +344,15 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     assert.deepEqual([...readFileSync(join(root, SHARED_TEMPORAL_DISPLAY), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d7Temporal\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).filter(Boolean).sort()),
         [['D7_DAU_QUAN_BOUNDARY_LOCK', 'D7_WAVE2_BOUNDARY_LOCKS', 'd7ConventionAdoption']], SHARED_TEMPORAL_DISPLAY);
     assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
-        ['../semantics/domainContracts/d2FormationAuthority.js', '../semantics/domainContracts/authority.js'], EXEC);
+        ['../semantics/domainContracts/d2FormationAuthority.js', '../semantics/domainContracts/authority.js', '../semantics/domainContracts/contracts.js', '../semantics/domainContracts/d1Brightness.js'], EXEC);
     assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
-        [['applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers']], EXEC);
+        [['applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers', 'isScope006CapabilityAuthorized', 'isScope007FormationAuthorized']], EXEC);
     assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
-        [['COMBINED_AUTHORITY_MODE', 'activeDecisions', 'inspectAuthority']], EXEC);
+        [['COMBINED_AUTHORITY_MODE', 'DECISION_LANES', 'activeDecisions', 'decisionLanes', 'inspectAuthority', 'simulationExtras']], EXEC);
+    assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
+        [['DK']], EXEC);
+    assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d1Brightness\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
+        [['createD1Hook']], EXEC);
     for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [QSUCC, '../domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js'], [TEMPORAL_READINESS, '../domainContracts/d7Temporal.js'], [TEMPORAL_PREVIEW, '../../domainContracts/publishedAuthority.js'], [TEMPORAL_OVERLAY_PREVIEW, '../../domainContracts/publishedAuthority.js'], [AUTH_SCHEMA, '../domainContracts/contracts.js']])
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
     assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
@@ -366,7 +370,7 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     assert.deepEqual([...readFileSync(join(root, PSUCC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['P2_REACHABLE_DECISION_KEYS'], PSUCC);
     assert.deepEqual([...readFileSync(join(root, QSUCC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
-        ['P2_REACHABLE_DECISION_KEYS'], QSUCC);
+        ['QUAN_LOC_R2_REACHABLE_DECISION_KEYS'], QSUCC);
     assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['DK, P2BR_DN_PALACES'], SYNTH);
     assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d5VoChinhDieu\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),

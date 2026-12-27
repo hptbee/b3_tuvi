@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "fdc1c28e07142162c9474bc4f0e6dd96d23e70c5260058b2eb6f4f119ddc2c76",
-    "aiLedgerSha256": "426dc4e70002c3c95b48f55ea9d784f9d489acabfb7d091ebf82fcafb220677f",
+    "packetSha256": "3f723dcd983eb0fb7dc7a2976909881db3c78a573106f6a57cbe1cef555cba47",
+    "aiLedgerSha256": "ac1eb5370687173550b41b8db319b06c02df11b684b83509b33a8630401e088e",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "04128035c957bcc7a1fb11730b7a359197e79c22c557800a682e3c4685330b00"
+    "reportsSha256": "2dc3da79769ce1f39b3b83fac2b1789505d4ec8073ede8d214bda36d1662d251"
   },
   "candidates": [
     {
@@ -1144,7 +1144,30 @@
     },
     {
       "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzox",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "189282a25df561385051424b78402855e97052268e9cceff1b11836170d2acb1",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "tham_lang"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần luận cung Quan Lộc, mục sao Liêm Trinh chép về trường hợp Liêm Trinh đồng cung với Tham Lang rằng chủ về quyền thế và sự sang quý giữa chốn ồn ào, nhiều việc. Tuy nhiên, ở mục sao Tham Lang cùng phần Quan Lộc, sách lại ghi một lời luận bất lợi đặt song song cho thế hãm địa: rơi vào cung hãm thì bị xem là làm quan tham ô, còn nếu gặp thêm Kình Dương, Đà La, Không, Kiếp thì ở mức bình thường."
+        ],
+        "conditionVi": "Đơn vị áp dụng khi cả Liêm Trinh và Tham Lang cùng tọa thủ tại cung Quan Lộc trên lá số gốc. Sắc thái “giữa chốn náo nhiệt, nhiều việc” là mô tả bối cảnh trong lời văn cổ, không được mã hóa thành một điều kiện kiểm tra bổ sung trên lá số.",
+        "exclusionVi": "Đơn vị này không tự loại trừ khi xuất hiện lời luận đối ứng ở mục Tham Lang mà trình bày cả hai vế song song, không cộng trừ điểm số và không tự chọn một bên thắng. Cụ thể, với thế đồng cung Liêm Trinh và Tham Lang tại hai vị trí Tỵ hoặc Hợi, sách ở mục Tham Lang có nêu cảnh báo bất lợi về cung hãm địa và khi gặp Kình Dương, Đà La, Không, Kiếp; bản đọc đặt rõ vế bất lợi này cạnh lời luận thuận lợi của mục Liêm Trinh để người xem nắm trọn cả hai chiều nghĩa. Phạm vi không mở rộng sang cung đối diện hay tam hợp.",
+        "cautionVi": "Đây là diễn giải theo sách cổ Tử Vi với cả sắc thái thuận lợi lẫn cảnh báo bất lợi được giữ nguyên, không phải lời khẳng định hay dự báo chắc chắn về đạo đức, chức vụ hay sự nghiệp của bất kỳ cá nhân nào. Cụm mô tả “giữa chốn náo nhiệt” không nêu rõ ngành nghề, môi trường hay mốc thời gian.",
+        "sourceExplanationVi": "Mục sao Liêm Trinh nhấn mạnh quyền thế và danh quý giữa cảnh nhiều việc, bận rộn; còn mục sao Tham Lang cùng phần cung Quan Lộc ghi rõ mặt trái bất lợi khi ở vị trí hãm địa là làm quan tham ô, và nếu hội thêm Kình Dương, Đà La, Không, Kiếp thì chuyển về mức bình thường. Hai lời luận được giữ tách bạch nguyên ý, trong đó danh tính sao Không và Kiếp theo lối gọi tắt của bản chép cổ chưa được tự ý thay thế bằng bộ sao khác.",
+        "relationNoticeVi": "Cùng lá số có Liêm Trinh và Tham Lang tại cung Quan Lộc có thể xuất hiện hai góc đọc khác nhau từ mục Liêm Trinh và mục Tham Lang trong cùng quyển 2; hệ thống trình bày song song hai vế này mà không quy đổi thành điểm số hay gộp thành một kết luận duy nhất. Đơn vị giữ độc lập với cặp Liêm Trinh đồng cung Thất Sát tại cung Quan Lộc.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2, phần luận cung Quan Lộc, mục sao Liêm Trinh đối chiếu song song với mục sao Tham Lang.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoy",
@@ -31176,6 +31199,315 @@
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn quyển 2, mục Định Phú Cục, cách Nhật Nguyệt Chiếu Bích).",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
         "formationName": "Nhật Nguyệt Chiếu Bích"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOmx1b25nX3RydW5nX2hvYV9jYWk6MQ",
+      "publication": "released",
+      "contentDigest": "088a728487d8059e83e3d4826ac521db93cc38780f65c9035f8b65b2072be6f3",
+      "publicContent": {
+        "starId": "loc_ton",
+        "palace": "menh",
+        "cohostStarIds": [
+          "hoa_loc",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, khi cả Lộc Tồn và Hóa Lộc cùng tọa thủ tại cung Mệnh nhưng lại gặp Địa Không hoặc Địa Kiếp đồng cung thì thành cách Lưỡng Trùng Hoa Cái, được xếp vào nhóm bần tiện cục theo phân loại cổ văn."
+        ],
+        "conditionVi": "Cách này áp dụng khi cung Mệnh đồng thời có Lộc Tồn và Hóa Lộc năm sinh tọa thủ, kèm theo ít nhất một trong hai sao Địa Không hoặc Địa Kiếp tại cung Mệnh. Vị trí Hóa Lộc năm sinh thống nhất trên cả mười thiên can.",
+        "exclusionVi": "Đoạn nguồn mục Định Bần Tiện Cục không ghi ngoại lệ miễn trừ hay điều kiện cứu giải riêng; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại bần tiện cục theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về hoàn cảnh kinh tế hay số phận của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Nguyên văn mục Định Bần Tiện Cục ghi ngắn gọn rằng Lưỡng Trùng Hoa Cái là thế Lộc Tồn và Hóa Lộc cùng đóng tại cung Mệnh nhưng gặp Không Kiếp. Cổ thư xếp cấu trúc này vào nhóm bần tiện cục nhằm phản ánh tính bất lợi khi lộc bị Không Kiếp tác động ngay tại bản cung, và không kèm thêm bài phú diễn giải dài hơn tại vị trí trích dẫn này.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Lộc Tồn, Địa Không, Địa Kiếp cũng như chính tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Bần Tiện Cục, mục Lưỡng Trùng Hoa Cái).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Lưỡng Trùng Hoa Cái"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOmRlX25nb19odW5nX2RvOjE",
+      "publication": "released",
+      "contentDigest": "4390a013a4f60d3775e954bd0223dc49c06167255dc0cb0edce8f75516d2357f",
+      "publicContent": {
+        "starId": "tu_vi",
+        "palace": "menh",
+        "cohostStarIds": [
+          "kinh_duong",
+          "da_la"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo quyển năm mục Luận chư tinh đồng vị viên và quyển một Thái Vi Phú trong Tử Vi Đẩu Số Toàn Thư, khi Tử Vi tọa thủ tại cung Mệnh đi cùng Quyền hoặc Lộc nhưng lại gặp cả Kình Dương và Đà La hội chiếu thì thành cách Đế Ngộ Hung Đồ: dù vẫn thu được cái lợi cát tường bề ngoài nhưng thiếu đạo nghĩa, lời chú cổ văn phê là tâm thuật bất chính."
+        ],
+        "conditionVi": "Cách này áp dụng theo biểu thức cấu trúc hiện hành khi Tử Vi tọa thủ tại cung Mệnh, bản thân sao Tử Vi mang Hóa Quyền hoặc Hóa Lộc theo can năm sinh, đồng thời hội đủ cả Kình Dương và Đà La trong vùng tam phương tứ chính của cung Mệnh. Xét trên năm bảng Tứ Hóa bản mệnh trong hệ thống, Tử Vi Hóa Quyền ở tuổi Nhâm là đồng thuận tuyệt đối cả năm bảng (hội đủ Kình Đà khi Mệnh lập tại Ngọ hoặc Thìn), còn Tử Vi không tự mang Hóa Lộc ở can năm nào; mọi trường hợp phát sinh bất đồng bảng Tứ Hóa quyết định đều phải giữ trạng thái chưa xác định.",
+        "exclusionVi": "Hai đoạn nguồn quyển năm mục Luận chư tinh đồng vị viên và quyển một Thái Vi Phú không ghi điều kiện miễn trừ hay cứu giải riêng; cách đọc mở rộng chữ Quyền Lộc sang hội sao Hóa Quyền hoặc Hóa Lộc của chính tinh khác chưa được gộp vào biểu thức gắn trực tiếp trên Tử Vi này.",
+        "cautionVi": "Đây là lời nhận định đạo đức và khí chất theo phú cổ Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải phán xét nhân phẩm cố định hay kết luận về hành vi của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Câu phú Tử Vi Quyền Lộc ngộ Dương Đà, tuy hoạch cát nhi vô đạo kèm tiểu chú vi nhân tâm thuật bất chính nằm ở quyển năm mục Luận chư tinh đồng vị viên, còn tên gọi Đế ngộ hung đồ tuy hoạch cát nhi vô đạo xuất hiện trực tiếp tại Thái Vi Phú ở quyển một Tử Vi Đẩu Số Toàn Thư. Hai câu bổ trợ nhau để chỉ hiện tượng biến chất về mặt đạo lý: mặt lợi lộc hay quyền thế không bị xóa bỏ, song sự xâm nhập đồng thời của Kình Dương và Đà La khiến cách cục mang sắc thái bất chính, vì vậy hệ thống giữ nguyên cả hai chiều nghĩa mà không cộng trừ điểm số.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Tử Vi, Kình Dương, Đà La khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 1 Thái Vi Phú và quyển 5 mục Luận chư tinh đồng vị viên, câu Tử Vi Quyền Lộc ngộ Dương Đà / Đế ngộ hung đồ).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Đế Ngộ Hung Đồ"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X3RhdF9hY2g6MQ",
+      "publication": "released",
+      "contentDigest": "a21b2d6bdf5815634686b455abe228ce56a24b7e2bcbf9e91af937dd6a909946",
+      "publicContent": {
+        "starId": "thai_duong",
+        "palace": "tat_ach",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo quyển năm mục Luận chư tinh đồng vị viên trong Tử Vi Đẩu Số Toàn Thư, khi Thái Dương hoặc Thái Âm tọa thủ tại cung Tật Ách hoặc cung Mệnh (theo tiểu chú cổ văn ghi cung Mệnh cũng tương tự) mà gặp Không Vong đồng cung ngay tại cung đó thì phạm hung cách Nhật Nguyệt Tật Ách; nguyên văn câu phú và lời chú cổ thư ghi chủ về tật gù lưng, mù mắt (yêu đà mục cổ)."
+        ],
+        "conditionVi": "Đơn vị diễn giải này áp dụng cho biểu thức hai nhánh theo nguyên văn quyển năm: khi Thái Dương hoặc Thái Âm tọa thủ tại cung Tật Ách (nhánh chính) hoặc tại cung Mệnh (nhánh cung Mệnh cũng tương tự), đồng thời ngay tại cung đó gặp Tuần Không, Triệt Không hoặc Địa Không (khi trạng thái Tuần Triệt đã xác định đầy đủ; sao Thiên Không được tách riêng không gộp vào nhóm Không Vong này). Khi một cung chưa có Địa Không mà trạng thái Tuần Triệt chưa xác định, nhánh tương ứng giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đoạn nguồn quyển năm mục Luận chư tinh đồng vị viên không nêu điều kiện cứu giải hay ngoại lệ miễn trừ. Cách cục không áp dụng khi cả hai cung Tật Ách và Mệnh đều không có Thái Dương hoặc Thái Âm gặp Không Vong đồng cung. Nếu một trong hai cung đã có Thái Dương hoặc Thái Âm đồng cung với Địa Không thì điều kiện cách cục đã thỏa mà không phụ thuộc trạng thái Tuần Không, Triệt Không; ngược lại, khi chưa có nhánh nào khớp qua Địa Không mà cung đang có Thái Dương hoặc Thái Âm thiếu dữ kiện xác định Tuần Không hay Triệt Không, kết quả giữ trạng thái chưa xác định thay vì kết luận không phạm cách.",
+        "cautionVi": "Đây là hình ảnh cảnh báo tật bệnh trong phú cổ Tử Vi được bảo toàn nguyên nghĩa văn bản theo quy tắc biên tập, tuyệt đối không phải lời chẩn đoán y khoa, kết luận bệnh lý hay nhận định sức khỏe, thị lực cho bất kỳ cá nhân nào.",
+        "sourceExplanationVi": "Nguyên văn câu phú Nhật Nguyệt Tật Ách Mệnh cung không, yêu đà mục cổ và tiểu chú Như Nhật Nguyệt tại Tật Ách cung phùng Không Vong tất chủ yêu đà mục cổ, Mệnh cung diệc nhiên gắn hình tượng hai vầng Nhật Nguyệt bị Không Vong che lấp với chứng gù lưng và mù mắt. Bản diễn giải khôi phục đúng chữ yêu đà mục cổ không nói giảm nói tránh, đồng thời đồng bộ cả hai neo cung Tật Ách và cung Mệnh đúng theo tiểu chú cổ văn và biểu thức cấu trúc hiện hành.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Tật Ách và đứng độc lập song song với các lời luận đơn tinh của Thái Dương và Thái Âm tại cung Tật Ách khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 5, mục Luận chư tinh đồng vị viên, cách Nhật Nguyệt Tật Ách).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Nhật Nguyệt Tật Ách"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOmtob2lfdmlldF9naWFwX21lbmg6MQ",
+      "publication": "released",
+      "contentDigest": "274d8b9efc7a14f9484c3ca7deaa4294b3a2f8f7b696c1271ddd362ca49edc89",
+      "publicContent": {
+        "starId": "thien_khoi",
+        "palace": "menh",
+        "cohostStarIds": [
+          "thien_viet"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo cổ văn Tử Vi Đẩu Số Toàn Thư, khi Thiên Khôi và Thiên Việt chia nhau giáp hai bên cung Mệnh thì thành cách Khôi Việt Giáp Mệnh; cổ thư gọi đây là kỳ cách thuộc nhóm giáp quý cách, chủ về không quý hiển thì cũng đại phú."
+        ],
+        "conditionVi": "Cách này áp dụng khi Thiên Khôi và Thiên Việt chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, mỗi bên một sao (như ví dụ cổ văn nêu cung Mệnh ở Thìn, Khôi ở Mão và Việt ở Tỵ). Lưu ý rằng bảng an Khôi Việt ở hai năm Bính, Đinh có sự khác biệt giữa quy ước Hợi Dậu và Hợi Tuất ở một số truyền bản, nên kết quả gắn chặt với bảng an sao hiện hành của lá số.",
+        "exclusionVi": "Đoạn nguồn cổ văn không nêu điều kiện phá cách riêng hay ngoại lệ miễn trừ nào; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời cổ thư mô tả một giáp quý cách truyền thống trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về địa vị hay tài sản của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Quyển năm mục Luận chư tinh đồng vị viên gọi Khôi Việt Giáp Mệnh là kỳ cách và đưa ví dụ cụ thể cung Mệnh tại Thìn có Khôi ở Mão, Việt ở Tỵ; mục Nhất Thập Tứ Đẳng Quyết ở quyển hai xếp Khôi Việt Giáp Mệnh vào sáu cách giáp quý chủ quý hiển hoặc giàu lớn. Cách cục này được giữ tách biệt hoàn toàn với cách tọa quý hướng quý ở thế chiếu.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 5 mục Luận chư tinh đồng vị viên và quyển 2 mục Nhất Thập Tứ Đẳng Quyết, cách Khôi Việt Giáp Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Khôi Việt Giáp Mệnh"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOmhvYV9saW5oX2dpYXBfbWVuaDox",
+      "publication": "released",
+      "contentDigest": "e9cce06243ccbd5eb7f5f96d3040d8f280d221b00ab6d606f59b07018041875f",
+      "publicContent": {
+        "starId": "hoa_tinh",
+        "palace": "menh",
+        "cohostStarIds": [
+          "linh_tinh"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo cổ văn Tử Vi Đẩu Số Toàn Thư, khi Hỏa Tinh và Linh Tinh chia nhau giáp hai bên cung Mệnh thì thành cách Hỏa Linh Giáp Mệnh, được xếp vào nhóm bại cục (giáp bại cách). Cổ văn ghi rằng nếu gặp nhiều cát tinh còn tạm đỡ, nhưng nếu cung Mệnh kiêm Hóa Kỵ bị giáp thì càng thêm hung hiểm, chủ về cô hàn, hình khắc và dễ gặp tai ương."
+        ],
+        "conditionVi": "Cách này áp dụng cho bản mệnh khi Hỏa Tinh và Linh Tinh chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, mỗi bên một sao (như ví dụ cổ văn nêu cung Mệnh ở Dần, Hỏa Tinh ở Sửu và Linh Tinh ở Mão) theo quy ước an Hỏa Tinh và Linh Tinh hai chiều Âm Dương nhất quán. Các lưu ý về nhiều cát tinh còn tạm đỡ hoặc Hóa Kỵ làm nặng thêm được giữ làm thông tin mức độ, không đóng thành danh sách sao cứng; ngoài ra vế vận hạn du đáo thử diệc cát thuộc phạm vi vận hạn nên không đánh giá trên lá số bản mệnh.",
+        "exclusionVi": "Cổ văn có nêu ý gặp nhiều cát tinh thì còn tạm khả quan nhưng không liệt kê bộ cát tinh cụ thể; do đó điều kiện giảm nhẹ hoặc cứu giải hiện chưa được xác định thành quy tắc cố định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời cổ thư mô tả một giáp bại cách bất lợi theo Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tai ương hay hoàn cảnh sống của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Quyển năm mục Luận chư tinh đồng vị viên định nghĩa Hỏa Linh Giáp Mệnh là bại cục và nhấn mạnh riêng trường hợp giáp Hóa Kỵ là đặc biệt hung (đồng thời có câu nối về tuế hạn nằm ngoài phạm vi bản mệnh); mục Nhất Thập Tứ Đẳng Quyết ở quyển hai xếp Hỏa Linh Giáp Mệnh vào ba cách giáp bại cùng Không Kiếp và Kình Đà, kèm bài thơ diễn tả sự cô hàn, hình khắc và tai họa khi kiêm thêm Hóa Kỵ. Kết quả phụ thuộc trực tiếp vào bảng an Hỏa Tinh và Linh Tinh hai chiều Âm Dương của lá số.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 5 mục Luận chư tinh đồng vị viên và quyển 2 mục Nhất Thập Tứ Đẳng Quyết, cách Hỏa Linh Giáp Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Hỏa Linh Giáp Mệnh"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOnF1eWVuX2xvY19zaW5oX3BodW5nOjE",
+      "publication": "released",
+      "contentDigest": "fedc249558258de49e6e5a3bf70fe898f64c3d813b1b1452a66288afefbeebe4",
+      "publicContent": {
+        "starId": "hoa_quyen",
+        "palace": "menh",
+        "cohostStarIds": [
+          "hoa_loc"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, khi cả hai sao Hóa Quyền và Hóa Lộc cùng tọa thủ tại cung Mệnh ở thế miếu vượng thì thành cách Quyền Lộc Sinh Phùng, được xếp vào nhóm quý cách; cổ văn nhấn mạnh rõ rằng nếu rơi vào đất hãm thì không thành cách này."
+        ],
+        "conditionVi": "Cách này áp dụng khi cả Hóa Quyền và Hóa Lộc năm sinh cùng tọa thủ tại cung Mệnh và sao mang Hóa ở vị trí miếu hoặc vượng. Lưu ý rằng bảng an Hóa Quyền có sự khác biệt ở thiên can Tân giữa một số trường phái, cần đối chiếu theo đúng trường phái đang chọn.",
+        "exclusionVi": "Nguyên văn mục Định Quý Cục nêu rõ điều kiện loại trừ: nếu rơi vào đất hãm địa thì không phải cách Quyền Lộc Sinh Phùng. Các trạng thái biến cách và cứu giải chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại quý cách theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về quyền vị hay tài lộc của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Nguyên văn mục Định Quý Cục định nghĩa Quyền Lộc Sinh Phùng là hai sao Hóa Quyền và Hóa Lộc cùng thủ cung Mệnh ở đất miếu vượng, đồng thời gạch rõ ranh giới loại trừ khi gặp hãm địa. Cấu trúc này phụ thuộc đồng thời vào quy ước miếu vượng tại cung Mệnh và bảng an Tứ Hóa theo thiên can năm sinh.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của chính tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Quý Cục, mục Quyền Lộc Sinh Phùng).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Quyền Lộc Sinh Phùng"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOnNpbmhfYmF0X3BodW5nX3Rob2k6MQ",
+      "publication": "released",
+      "contentDigest": "0e586a3c2f8daa9d57ef598e411965421d1c8455a386ad78b1910da391845875",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, khi cung Mệnh đóng tại đất Không Vong và gặp Liêm Trinh tọa thủ thì thành cách Sinh Bất Phùng Thời, được xếp vào nhóm bần tiện cục theo phân loại cổ văn."
+        ],
+        "conditionVi": "Cách này áp dụng khi Liêm Trinh tọa thủ tại cung Mệnh và cung Mệnh đồng thời gặp Không Vong (Tuần, Triệt hoặc Địa Không tại cung Mệnh theo quy ước cấu trúc).",
+        "exclusionVi": "Đoạn nguồn mục Định Bần Tiện Cục không ghi điều kiện miễn trừ hay cứu giải riêng; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại bần tiện cục theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về thời vận hay hoàn cảnh sống của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Nguyên văn mục Định Bần Tiện Cục định nghĩa ngắn gọn cách Sinh Bất Phùng Thời là cung Mệnh ngồi Không Vong gặp Liêm Trinh, mang hàm ý gặp nhiều trắc trở và kém thuận thời theo quan niệm cổ thư. Đoạn nguồn không kèm thêm ngoại lệ hay điều kiện phụ trợ nào khác.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Liêm Trinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Bần Tiện Cục, mục Sinh Bất Phùng Thời).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Sinh Bất Phùng Thời"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOnRhaV9kdV90dV9jdXU6MQ",
+      "publication": "released",
+      "contentDigest": "1733bfa7cc96ae9dce258ba9b5822c04320351aaa54865f9548559ba8a826620",
+      "publicContent": {
+        "starId": "vu_khuc",
+        "palace": "menh",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, khi Vũ Khúc và Liêm Trinh chia nhau tọa thủ tại cung Mệnh và cung Thân thì thành cách Tài Dữ Tù Cừu, được xếp vào nhóm bần tiện cục theo phân loại cổ văn."
+        ],
+        "conditionVi": "Cách này áp dụng khi Vũ Khúc tọa thủ tại cung Mệnh và Liêm Trinh tọa thủ tại cung Thân, hoặc ngược lại Liêm Trinh tọa thủ tại cung Mệnh và Vũ Khúc tọa thủ tại cung Thân. Theo phép an sao trên lá số, Vũ Khúc và Liêm Trinh luôn cách nhau đúng bốn cung (nằm trong tam hợp) nên không bao giờ đồng cung trong một cung đơn lẻ, mà chỉ cùng thủ hai cung Thân và Mệnh.",
+        "exclusionVi": "Đoạn nguồn mục Định Bần Tiện Cục không ghi điều kiện miễn trừ hay cứu giải riêng; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại bần tiện cục theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tài chính hay biến cố của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Nguyên văn mục Định Bần Tiện Cục định nghĩa Tài Dữ Tù Cừu là thế Vũ Khúc (tài tinh) và Liêm Trinh (tù tinh) cùng thủ Thân và Mệnh. Vì khoảng cách hình học cố định giữa Vũ Khúc và Liêm Trinh là bốn cung, hai sao chỉ có thể tọa thủ tách biệt một sao ở Mệnh và một sao ở Thân, tạo nên sự tương khắc theo tên gọi cổ văn.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cặp cung Mệnh và Thân, đứng độc lập song song với các lời luận đơn tinh của Vũ Khúc và Liêm Trinh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Bần Tiện Cục, mục Tài Dữ Tù Cừu).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Tài Dữ Tù Cừu"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfc2luaF9jb19iYW46MQ",
+      "publication": "released",
+      "contentDigest": "5ad6044be6aa37d43940c2772075b4c830ef0d27e688a38ccaf74a3a3548c79e",
+      "publicContent": {
+        "starId": "pha_quan",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, khi Phá Quân tọa thủ tại cung Mệnh và rơi vào đất hãm địa thì thành cách Nhất Sinh Cô Bần, được xếp vào nhóm bần tiện cục theo phân loại cổ văn."
+        ],
+        "conditionVi": "Cách này áp dụng khi Phá Quân tọa thủ tại cung Mệnh ở trạng thái hãm địa theo bảng miếu vượng đắc hãm của cung Mệnh.",
+        "exclusionVi": "Đoạn nguồn mục Định Bần Tiện Cục không ghi điều kiện miễn trừ hay cứu giải riêng; các trạng thái biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại bần tiện cục theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tài chính, gia đạo hay cuộc đời của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Nguyên văn mục Định Bần Tiện Cục định nghĩa trực tiếp cách Nhất Sinh Cô Bần là Phá Quân thủ cung Mệnh ở vị trí hãm địa, phản ánh quan niệm cổ thư về tính hao tán và cô độc khi sao Phá Quân mất thế tại bản mệnh. Lời luận cách cục này đứng riêng ở tầng cách cục và không thay thế cho các lời luận chi tiết theo từng cung của Phá Quân.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Phá Quân tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Bần Tiện Cục, mục Nhất Sinh Cô Bần).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Nhất Sinh Cô Bần"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOmtob25nX2tpZXBfZ2lhcF9tZW5oOjE",
+      "publication": "released",
+      "contentDigest": "03e7ebbf72fbed69ab2d28632679ca54d3510b933f1d83c97c7fbd1580d04170",
+      "publicContent": {
+        "starId": "hoa_ky",
+        "palace": "menh",
+        "cohostStarIds": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo cổ văn Tử Vi Đẩu Số Toàn Thư bản Minh trong mục Luận Giáp Bại Cách, Giáp Bại có ba thế gồm Không Kiếp giáp Mệnh, Hỏa Linh giáp Mệnh và Kình Đà giáp Mệnh. Sách chép rằng khi cung Mệnh ngại gặp Hóa Kỵ lại kiêm ba thế giáp này thì thành Giáp Bại, ý phú ví trường hợp có hung sát hội cùng Hóa Kỵ thuộc nhóm cách bất lợi về cô đơn, hình khắc và tai ương."
+        ],
+        "conditionVi": "Đơn vị này áp dụng khi Địa Không và Địa Kiếp chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, đồng thời cung Mệnh có Hóa Kỵ bản mệnh đồng cung. Điều kiện Hóa Kỵ tại cung Mệnh được kiểm tra theo sự đồng thuận giữa năm bảng an Tứ Hóa bản mệnh; trường hợp phát sinh bất đồng giữa các bảng sẽ giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đoạn mục Luận Giáp Bại Cách trong Thập Tứ Đẳng Quyết không nêu điều kiện cứu giải riêng cho thế Không Kiếp giáp Mệnh (câu ngoại lệ Lộc Tồn miếu vượng và cát tinh được đặt riêng cho thế Kình Đà giáp Mệnh). Cách cục không áp dụng khi thiếu Địa Không hoặc Địa Kiếp ở hai cung giáp Mệnh, hoặc khi cung Mệnh không có Hóa Kỵ bản mệnh đồng cung.",
+        "cautionVi": "Đây là lời mô tả một thế cách bất lợi truyền thống theo bản Minh Tử Vi Đẩu Số Toàn Thư, giữ nguyên sắc thái cảnh báo của cổ thư nhưng hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về tai họa, hình khắc hay vận hạn của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Trong cùng bộ Tử Vi Đẩu Số Toàn Thư bản Minh có hai cách ghi khác nhau về điều kiện Hóa Kỵ: mục Thập Tứ Đẳng Quyết (quyển 2, Luận Giáp Bại Cách) gắn thế Địa Không và Địa Kiếp giáp cung Mệnh với điều kiện cung Mệnh kiêm gặp Hóa Kỵ — đây là điều kiện hội đủ cả hai vế được đơn vị này áp dụng. Trong khi đó, quyển 5 (mục Luận chư tinh đồng vị viên, phần Kiếp Không) chép rằng Kiếp Không giáp Mệnh tự thân đã là bại cục và nếu giáp hoặc gặp thêm Hóa Kỵ thì càng hung hiểm hơn, chủ về cô bần, hình khắc; riêng tiểu chú ví dụ tại quyển 5 có điểm khác thường khi bản in cổ ghi Không ở cung Hợi lúc Mệnh ở cung Hợi thay vì cung Tuất kề bên, được nêu minh bạch như sai khác bản in cổ mà không tự ý sửa đổi.",
+        "relationNoticeVi": "Lời luận cách cục này chỉ bám các đoạn nguồn Tử Vi Đẩu Số Toàn Thư bản Minh đã nêu và đứng song song với các lời luận đơn tinh của Địa Không, Địa Kiếp hoặc chính tinh tại cung Mệnh khi có diễn giải đã phát hành, không cộng trừ điểm số và không triệt tiêu lẫn nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc Minh, mục Thập Tứ Đẳng Quyết — Luận Giáp Bại Cách; đối chiếu quyển 5, mục Luận chư tinh đồng vị viên — phần Kiếp Không).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Không Kiếp Giáp Mệnh"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOmxvY19tYV9ib2lfYW46MQ",
+      "publication": "released",
+      "contentDigest": "842eec31e3bc1b60a76e5f44f9e2b9090925ccfdab3d4b392beddc6a682ce867",
+      "publicContent": {
+        "starId": "thien_ma",
+        "palace": "menh",
+        "cohostStarIds": [
+          "loc_ton",
+          "thien_tuong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, mục Định Quý Cục, ghi cách Lộc Mã Bội Ấn là thế Thiên Mã và ấn tinh (Thiên Tướng) cùng Lộc đi liền phía trước Thiên Mã. Trong đơn vị một điều kiện được áp dụng tại đây, cách cục chỉ kích hoạt khi Thiên Mã và Thiên Tướng đồng thủ tại cung Mệnh, còn Lộc Tồn an tại cung kế tiếp theo chiều thuận kim đồng hồ (+1 địa chi tính từ cung Mệnh)."
+        ],
+        "conditionVi": "Đơn vị áp dụng duy nhất khi thỏa đồng thời cả hai điều kiện trên lá số gốc: Thiên Mã và Thiên Tướng cùng tọa thủ tại cung Mệnh, và Lộc Tồn đóng tại cung liền kề phía trước theo chiều thuận kim đồng hồ (tăng thêm 1 địa chi từ cung Mệnh). Hóa Lộc không được thay thế cho Lộc Tồn trong đơn vị này.",
+        "exclusionVi": "Không áp dụng khi thiếu Thiên Mã hoặc Thiên Tướng tại cung Mệnh, khi Lộc Tồn không nằm đúng cung kế tiếp thuận chiều kim đồng hồ (kể cả khi nằm ở cung đối diện, cung kế nghịch chiều trừ 1 địa chi hoặc đồng cung tại Mệnh). Các nhánh đọc lịch sử khác (như Lộc Tồn ở cung kế nghịch, hoặc Thiên Tướng cùng Lộc đứng riêng ở cung kế bên) được giữ làm đối chiếu nguồn và không kích hoạt bởi đơn vị này.",
+        "cautionVi": "Đây là lời phân loại quý cách theo mục Định Quý Cục trong Tử Vi Đẩu Số Toàn Thư, hoàn toàn không phải lời khẳng định hay dự báo chắc chắn về chức vị hay tài lộc của một cá nhân cụ thể.",
+        "sourceExplanationVi": "Nguyên văn mục Định Quý Cục ghi vắn tắt Lộc Mã Bội Ấn là thế phía trước Thiên Mã có Lộc và ấn tinh đồng cung. Do cổ văn còn có thể đọc theo chiều thuận (+1) hoặc nghịch (-1) cũng như khác biệt về việc Thiên Tướng đồng thủ hay tách cung và dùng Lộc Tồn thuần hay Hóa Lộc, đơn vị này chỉ mã hóa một cách đọc cụ thể thuận chiều (+1) với Lộc Tồn thuần và công bố minh bạch sự tồn tại của các cách đọc khác.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Thiên Mã cũng như chính tinh tại cung Mệnh khi có diễn giải đã phát hành; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Quý Cục, mục Lộc Mã Bội Ấn).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Lộc Mã Bội Ấn"
       },
       "provenance": {
         "sourceAuthentication": "unverified",

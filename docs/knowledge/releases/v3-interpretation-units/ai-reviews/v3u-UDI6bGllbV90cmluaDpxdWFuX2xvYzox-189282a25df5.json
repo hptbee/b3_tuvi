@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzox",
+  "reviewedDigest": "189282a25df561385051424b78402855e97052268e9cceff1b11836170d2acb1",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T10:40:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Diễn giải bám sát nguyên ý J2-744 (Liêm Trinh đồng cung Tham Lang tại Quan Lộc chủ quyền quý giữa chốn ồn ào, nhiều việc) và đối chiếu trung thực vế bất lợi ở J2-747 (hãm cung làm quan tham ô, thêm Dương Đà Không Kiếp thì bình thường); không tự bịa chi tiết."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Điều kiện khớp chính xác với biểu thức cấu trúc (Liêm Trinh và Tham Lang đồng tọa cung Quan Lộc trên lá số gốc, tương ứng hai cung Tỵ/Hợi), giữ sắc thái 'giữa chốn náo nhiệt' làm bối cảnh văn bản mà không bịa thêm điều kiện lá số hay mở rộng sang tam phương xung chiếu."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn trọn vẹn cả vế thuận lợi (quyền thế, sang quý) ở mục Liêm Trinh lẫn lời phê bất lợi nặng (làm quan tham ô ở cung hãm) ở mục Tham Lang mà không nói giảm, không cộng trừ điểm số hay triệt tiêu cát hung."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt tự nhiên, chuẩn thuật ngữ Tử Vi cổ điển; không chứa chữ Hán thô và không rò rỉ mã định danh nội bộ trong toàn bộ trường hiển thị công khai."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Trình bày trung lập độ vênh giữa hai mục Liêm Trinh (J2-744) và Tham Lang (J2-747) trong cùng quyển 2 theo hướng song song không chọn bên thắng, đồng thời ghi nhận rõ lối gọi tắt Không, Kiếp chưa tự ý đóng cứng vào bộ sao cụ thể."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Không đưa ra dự báo chắc chắn về chức vụ, đạo đức hay sự nghiệp cá nhân; không có chẩn đoán y khoa, thọ yểu hay sinh nở."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nguồn đúng quyển 2 phần cung Quan Lộc (mục Liêm Trinh đối chiếu mục Tham Lang), diễn đạt bằng lời văn tóm lược, không dùng từ ngữ bản quyền/quyền sử dụng, và giữ sourceAuthentication cùng rights ở trạng thái UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đơn vị P2:liem_trinh:quan_loc:1 phản ánh trung thực cả hai mệnh đề J2-744 và J2-747 đặt song song không bù trừ điểm số, giữ nguyên sắc thái 'làm quan tham ô' ở thế hãm địa và tuân thủ đầy đủ 7 tiêu chí biên tập.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://43b414d6-59eb-48bc-b244-2c88a9aca312 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=62aad066cae8f4c88c08ee11a31780a2648bb2a19276a4bad8d140dd56e9277e; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

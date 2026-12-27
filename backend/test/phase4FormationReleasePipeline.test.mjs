@@ -25,6 +25,7 @@ import {
     BUCKET_B_FORMATION_IDS,
     BUCKET_C_WAVE4_FORMATION_IDS,
     FORMATION_READINESS_ROSTER,
+    WAVE4_BUCKET_C_PROTOTYPE_ROSTER,
     SCOPE005_BLOCKING_HOLD_CODES,
     SCOPE006_GOVERNANCE_LOCKS,
     SCOPE006_READINESS_SCHEMA,
@@ -549,7 +550,7 @@ test('Batch & Security: evaluateScope006ReadinessBatch covers all 29 formations,
 
     // Public V3 runtime must NEVER expose any of the 24 Bucket A/B or 5 Wave-4 Bucket C candidates
     const leaked = [...BUCKET_A_FORMATION_IDS, ...BUCKET_B_FORMATION_IDS, ...BUCKET_C_WAVE4_FORMATION_IDS]
-        .map((fid) => FORMATION_READINESS_ROSTER.find((r) => r.formationId === fid).unitId)
+        .map((fid) => [...FORMATION_READINESS_ROSTER, ...WAVE4_BUCKET_C_PROTOTYPE_ROSTER].find((r) => r.formationId === fid).unitId)
         .filter((uid) => {
             const slug = uid.split(':')[2];
             const out = defaultV3Release.interpret({ day: 15, month: 1, year: 1970, hour: 8, gender: 1 }, { starId: slug, palaceId: 'menh' });

@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X3RhdF9hY2g6MQ",
+  "reviewedDigest": "a21b2d6bdf5815634686b455abe228ce56a24b7e2bcbf9e91af937dd6a909946",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T11:11:36Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every public statement in paragraphs, conditionVi, exclusionVi, sourceExplanationVi, and attributionVi is directly supported by W1-TONGYUAN-D-152 (Tử Vi Đẩu Số Toàn Thư, quyển 5, mục Luận chư tinh đồng vị viên) and adopted contracts; Sino-Vietnamese transcriptions of both the verse and commentary match the classical span syllable-for-syllable without verbatim Chinese reproduction."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0], conditionVi, and exclusionVi align accurately with the two-branch Tật Ách OR Mệnh disjunction (ANY_LUMINARY_WITH_KHONG_VONG_AT_TAT_ACH_OR_MENH), explicitly binding Không Vong ({Tuần Không, Triệt Không, Địa Không}, excluding Thiên Không) to the same palace holding Thái Dương or Thái Âm, short-circuiting satisfaction on Địa Không co-location, and preserving undetermined state when no branch matches via Địa Không and a luminary-bearing palace lacks Tuần/Triệt determination."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (hung cách) and specific classical bodily-affliction meanings ('gù lưng, mù mắt (yêu đà mục cổ)') are preserved faithfully without euphemism, omission, softening, or amplification."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is accurate, natural, and properly toned with zero raw Han characters and zero leaked internal filenames, line numbers, or governance/engineering codes; minor meta-editorial phrasing in sourceExplanationVi ('khôi phục đúng chữ... đồng bộ cả hai neo cung... theo tiểu chú cổ văn và biểu thức cấu trúc hiện hành') remains clear and free of internal identifiers."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Explicitly discloses the absence of mitigation clauses in the cited quyển 5 passage, the Thiên Không boundary, three-valued handling when Tuần/Triệt is undetermined, and non-netting coexistence with parallel single-star readings."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Zero medical diagnosis or deterministic prediction about any individual; cautionVi frames the reading strictly as preserved classical textual imagery rather than clinical or personal health certainty."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution accurately identifies Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 5, mục Luận chư tinh đồng vị viên, cách Nhật Nguyệt Tật Ách); sourceDisclosureVi states that the source transcription has not been collated against the original woodblock, with zero rights-clearance or authentication claims."
+        }
+      ]
+    }
+  },
+  "summary": "Approved on independent default-tier editorial review: contentDigest and bundleSha256 match, publicContent contains zero raw Han characters or internal code leaks, classical meaning 'yêu đà mục cổ' and adverse polarity are preserved without euphemism or medical diagnosis, and the two-branch Tật Ách OR Mệnh condition/exclusion logic (including Địa Không short-circuit, Thiên Không separation, and undetermined Tuần/Triệt handling) is consistently aligned.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://06958f9c-c242-4947-a698-b81293091b79 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=164dedfa53f5c1ac13a77a3f4eb30b6f60c4f3dfa8312670b6969c7231c5465a; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

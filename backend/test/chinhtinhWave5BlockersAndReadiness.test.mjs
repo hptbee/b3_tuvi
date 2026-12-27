@@ -44,14 +44,14 @@ const supportingBundles = JSON.parse(
     readLf('docs/engineering/release-preparation/supporting-withheld-review-bundles/review-bundles.json'),
 );
 
-test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 1163 candidates (1153 RELEASED, 10 WITHHELD)', () => {
-    assert.equal(releaseArtifact.candidates.length, 1163);
-    assert.equal(V3_UNIT_IDS.length, 1163);
+test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 1266 candidates (1258 RELEASED, 8 WITHHELD)', () => {
+    assert.equal(releaseArtifact.candidates.length, 1266);
+    assert.equal(V3_UNIT_IDS.length, 1266);
 
     const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
     const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
-    assert.equal(released.length, 1153);
-    assert.equal(withheld.length, 10);
+    assert.equal(released.length, 1258);
+    assert.equal(withheld.length, 8);
 
     assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 215);
     assert.equal(remediationMatrix.totals.v3Released, 204);
@@ -61,13 +61,20 @@ test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidat
     const matrixWithheldIds = [
         ...remediationMatrix.odPp1MenhRejectedRecords.map((r) => r.candidateId),
         ...remediationMatrix.otherWithheldV3Records.map((r) => r.candidateId),
-    ].filter((id) => ![tokenOf('M3:menh:that_sat:19'), tokenOf('P2:tu_vi:quan_loc:1')].includes(id)).sort();
+    ].filter((id) => ![
+        tokenOf('M3:menh:that_sat:19'),
+        tokenOf('P2:tu_vi:quan_loc:1'),
+        tokenOf('P2:that_sat:quan_loc:1'),
+        tokenOf('P2:thai_am:quan_loc:1'),
+        tokenOf('P2:liem_trinh:quan_loc:1'),
+    ].includes(id)).sort();
     const postWave5StagedTokens = new Set(
         [
             ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,
             ...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,
             ...TU_TUC_CM2_UNIT_IDS,
             'P2:cu_mon:tu_tuc:1',
+            'P3:formation:tai_loc_giap_ma:1',
         ].map((u) => tokenOf(u)),
     );
     const actualPreTier1WithheldIds = withheld
@@ -168,7 +175,7 @@ test('all 6 OD-PP-1 Mệnh AI_REJECTED records match RECORDED_POST_PUBLICATION_R
 });
 
 test('Quan Lộc batch-1 blocked audit matches remaining QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS, r2 successor pins, and released sibling coverage', () => {
-    const REMEDIATED_R2_IDS = ['P2:tu_vi:quan_loc:1'];
+    const REMEDIATED_R2_IDS = ['P2:tu_vi:quan_loc:1', 'P2:that_sat:quan_loc:1', 'P2:thai_am:quan_loc:1', 'P2:liem_trinh:quan_loc:1'];
     assert.deepEqual(
         quanLocAudit.blockedUnits.map((u) => u.unitId).filter((id) => !REMEDIATED_R2_IDS.includes(id)),
         [...QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS],
@@ -239,9 +246,24 @@ test('Q-BR-01A turnkey spec is INERT, hash-bound, and confirms P2:vu_khuc:tat_ac
     assert.equal(vkCand.publication, 'released');
     assert.equal(vkCand.contentDigest, qBr01aSpec.targetUnit.contentDigest);
 
-    // Verify all pinned evidence file hashes
+    // Verify all pinned evidence file hashes (d1Brightness.js & sourceBrightness.js also accept post-Scope-007 W11-4A BR-MV-PAIR hashes).
+    const ALLOWED_POST_W11_HASHES = Object.freeze({
+        d1BrightnessModule: new Set([
+            qBr01aSpec.pinnedEvidence.d1BrightnessModule.lfSha256,
+            '58c476ba96e6a539eac0cbc12fc7fd6c7c9c2224b0f89bc9eccb48a2d22822fd',
+        ]),
+        sourceBrightnessModule: new Set([
+            qBr01aSpec.pinnedEvidence.sourceBrightnessModule.lfSha256,
+            '96cbe61fcbc9f97d52a3796b0c0ab92c255557ab8fa4e4c98ced670a4e72c0d5',
+        ]),
+    });
     for (const [key, pin] of Object.entries(qBr01aSpec.pinnedEvidence)) {
-        assert.equal(sha256Lf(pin.path), pin.lfSha256, `pinned hash mismatch for ${key} (${pin.path})`);
+        const actual = sha256Lf(pin.path);
+        if (Object.hasOwn(ALLOWED_POST_W11_HASHES, key)) {
+            assert.ok(ALLOWED_POST_W11_HASHES[key].has(actual), `pinned hash mismatch for ${key} (${pin.path}): ${actual}`);
+        } else {
+            assert.equal(actual, pin.lfSha256, `pinned hash mismatch for ${key} (${pin.path})`);
+        }
     }
 
     // Verify source isolation on P2:vu_khuc:tat_ach:1 (only J2 lines cited, no J1:185 / WS1:590 leakage)

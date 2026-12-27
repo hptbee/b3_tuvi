@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOmtob25nX2tpZXBfZ2lhcF9tZW5oOjE",
+  "reviewedDigest": "97569b7a40bbb639282cef3634c3eb6213c375d7252f719f6db69466d901d05a",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T10:40:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "publicContent.exclusionVi viện dẫn nội dung cứu giải cụ thể trong Cốt Tủy Phú ('như hội Quyền Lộc ở tam phương trong Cốt Tủy Phú') nhưng Cốt Tủy Phú không hề có trong citations/sourceRefs; đồng thời sourceExplanationVi khẳng định 'đã đối chiếu cùng bản đọc độc lập w1_shisi_B' trong khi w1_shisi_B không được trích dẫn trong gói nguồn."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Điều kiện kích hoạt Địa Không và Địa Kiếp giáp cung Mệnh kèm Hóa Kỵ bản mệnh tọa thủ tại Mệnh khớp đúng cấu trúc Giáp Bại trong Thập Tứ Đẳng Quyết (W1-SHISI-A-30-34)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ nguyên cực tính bất lợi (unfavourable) và các hệ quả cổ văn về cô đơn, hình khắc, tai ương mà không làm nhẹ hay né tránh."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Nội dung công khai cho người đọc (publicContent) để lọt mã tệp phiên âm nội bộ và số dòng thô ('w1_shisi_A dòng 30 đến 34', 'w1_shisi_B', 'w1_tongyuan_H dòng 17 đến 19') cùng ngôn ngữ kỹ thuật/quản trị nội bộ ('để tương thích ngược', 'bản sao AI đơn lượt', 'chưa được mã hóa tự động', 'danh mục Tân Biên hiện đang khóa nguồn')."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Dù có dẫn nhân chứng đối chiếu COMP-W1-TONGYUAN-H-17-19 và nêu dị bản in chữ Hợi, văn bản chưa làm rõ sự khác biệt điều kiện ngay giữa hai đoạn nguồn Minh bản: Luận chư tinh đồng vị viên chép 'Kiếp Không giáp Mệnh vi bại cục... giáp Kỵ vưu hung' (chưa có Hóa Kỵ đã là bại cục, thêm Hóa Kỵ càng hung), khác với điều kiện bắt buộc phải có Hóa Kỵ tại Mệnh đang mã hóa theo Thập Tứ Đẳng Quyết."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Khẳng định việc đối chiếu với bản đọc độc lập w1_shisi_B và nêu mệnh đề cứu giải 'hội Quyền Lộc ở tam phương trong Cốt Tủy Phú' mà không có chứng cứ nguồn được trích dẫn trong bundle."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Dù sourceAuthentication và rights vẫn là UNRESOLVED và không dùng từ 'bản quyền'/'quyền sử dụng', publicContent làm lộ mã hồ sơ nghiên cứu nội bộ (w1_shisi_A, w1_shisi_B, w1_tongyuan_H) và trạng thái khóa nguồn nội bộ ('danh mục Tân Biên hiện đang khóa nguồn'), trái quy tắc giữ hồ sơ nghiên cứu và provenance nội bộ tách khỏi nội dung công khai."
+        }
+      ]
+    }
+  },
+  "summary": "Từ chối xuất bản do publicContent để lọt mã tệp phiên âm và thuật ngữ kỹ thuật/khóa nguồn nội bộ (w1_shisi_A, w1_shisi_B, w1_tongyuan_H, 'tương thích ngược', 'khóa nguồn'), viện dẫn Cốt Tủy Phú và w1_shisi_B ngoài danh mục trích dẫn, đồng thời chưa thuyết minh rõ khác biệt điều kiện có/không có Hóa Kỵ giữa hai đoạn nguồn Minh bản.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e2d825db-c5d3-4ace-9469-7695d402e081 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=50f048e786898548de39a8786f1e1e7bf314e60616fe8d4359aa4c36b9bf54c6; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

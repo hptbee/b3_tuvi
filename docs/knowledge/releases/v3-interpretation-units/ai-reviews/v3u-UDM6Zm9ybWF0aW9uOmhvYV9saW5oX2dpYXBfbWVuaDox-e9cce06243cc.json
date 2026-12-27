@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOmhvYV9saW5oX2dpYXBfbWVuaDox",
+  "reviewedDigest": "e9cce06243ccbd5eb7f5f96d3040d8f280d221b00ab6d606f59b07018041875f",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T11:35:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All statements in paragraphs and sourceExplanationVi trace accurately to W1-TONGYUAN-E-151 (Hỏa Linh giáp Mệnh là bại cục, ví dụ Mệnh tại Dần, Hỏa ở Sửu, Linh ở Mão; cát đa thượng khả; duy giáp Kỵ vưu hung; câu nối tuế hạn) and W1-SHISI-A-30-34 (ba cách giáp bại, kiêm Hóa Kỵ chủ cô hàn, hình khắc, chịu tai ương), without misapplying the Lộc Tồn/Dương Đà exception."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and exclusionVi match FLANK_SPLIT anchoring on cung Mệnh (host hoa_tinh, cohost linh_tinh) with non-mutating peerStarIds surfacing, keeping cát tinh mitigation and Hóa Kỵ intensification as unhardcoded qualitative modifiers per the source and cleanly bounding out the trailing temporal tuế hạn clause from natal evaluation."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity and adverse classical severity (bại cục, giáp bại cách, hung hiểm, cô hàn, hình khắc, tai ương/tai họa khi kiêm Hóa Kỵ, cùng ý gặp nhiều cát tinh còn tạm đỡ) are preserved intact without euphemism or omission."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese phrasing across all publicContent fields is accurate, natural, and properly toned, preserving classical terms with zero raw Han/CJK characters or transcription bracket artifacts."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Clearly discloses that the source does not enumerate a fixed set of rescuing cát tinh, notes dependence on the chart's bidirectional Yin-Yang Hỏa/Linh placement table, acknowledges the out-of-scope temporal clause, and states independent non-netting relation with single-star Mệnh readings."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No assertions go beyond the cited passages and editorial contracts; cautionVi explicitly prevents reading the adverse classical formation as a certain prediction of calamity or life circumstances for an individual."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution accurately identifies Tử Vi Đẩu Số Toàn Thư quyển 5 (Luận chư tinh đồng vị viên) and quyển 2 (Nhất Thập Tứ Đẳng Quyết); sourceDisclosureVi states uncollated transcription status with zero rights/copyright wording, zero leaked filenames/line numbers/engineering codes, and UNRESOLVED authentication/rights intact."
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier editorial review PASS across all 7 rubric dimensions for P3:formation:hoa_linh_giap_menh:1 (digest e9cce06243ccbd5eb7f5f96d3040d8f280d221b00ab6d606f59b07018041875f, bundle b8265eafb834147f53a7df69e44f213069a68afa162786758ae8f0c5be460544): Toàn Thư Q2 and Q5 spans are faithfully paraphrased with full unfavourable polarity (bại cục, cô hàn, hình khắc, tai ương), exact natal FLANK_SPLIT applicability, explicit temporal/mitigation boundary disclosures, and clean provenance.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ad26991f-46b2-4d03-ae78-d4e870126f1c (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=b8265eafb834147f53a7df69e44f213069a68afa162786758ae8f0c5be460544; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -8,13 +8,14 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {reviewedDigest} from '../src/knowledge/semantics/interpretationV3/reviewedPacket.js';
-import {P2_REACHABLE_DECISION_KEYS} from '../src/knowledge/semantics/domainContracts/contracts.js';
+import {P2_REACHABLE_DECISION_KEYS,QUAN_LOC_R2_REACHABLE_DECISION_KEYS} from '../src/knowledge/semantics/domainContracts/contracts.js';
 // Same paths as quanLocSuccessors.js (not imported: that module reads the file this script writes).
 const QUAN_LOC_BASE_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-registry-pins.v1.json';
 const QUAN_LOC_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-r2-registry-pins.v1.json';
 const QUAN_LOC_TD_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-thai-duong-r2-registry-pins.v1.json';
 const QUAN_LOC_MAJOR_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-major-r2-registry-pins.v1.json';
 const QUAN_LOC_MAJOR_BATCH2_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-major-batch2-r2-registry-pins.v1.json';
+const QUAN_LOC_LIEM_TRINH_1_R2_PINS_PATH='backend/src/knowledge/semantics/interpretationV3/quan-loc-liem-trinh-1-r2-registry-pins.v1.json';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(resolve(root,p),'utf8').replaceAll('\r\n','\n');
 const json=p=>JSON.parse(read(p));
@@ -32,6 +33,9 @@ export const QUAN_LOC_R2_REFS={
         {id:'quanloc2_ts1',packetRef:`${E}quan-loc-that-sat-1-r2-units/quan-loc-that-sat-1-units-r2.json`},
         {id:'quanloc2_ta1',packetRef:`${E}quan-loc-thai-am-1-r2-units/quan-loc-thai-am-1-units-r2.json`},
     ],
+    liemTrinh1Families:[
+        {id:'quanloc2_lt1',packetRef:`${E}quan-loc-liem-trinh-1-r2-units/quan-loc-liem-trinh-1-units-r2.json`},
+    ],
 };
 const base=json(QUAN_LOC_BASE_PINS_PATH),source=json(QUAN_LOC_R2_REFS.specsRef).sources.J2;
 const baseUnits=Object.assign({},...base.families.map(f=>f.units));
@@ -40,7 +44,7 @@ const statusOk=u=>{
     if(!Array.isArray(b))return false;
     if(u.encodeStatus==='READY')return b.length===0;
     if(u.encodeStatus!=='READY_PENDING_DECISION')return false;
-    return b.length>0&&new Set(b).size===b.length&&b.every(k=>typeof k==='string'&&P2_REACHABLE_DECISION_KEYS.includes(k));
+    return b.length>0&&new Set(b).size===b.length&&b.every(k=>typeof k==='string'&&QUAN_LOC_R2_REACHABLE_DECISION_KEYS.includes(k));
 };
 const buildPins=familyDefs=>{
     const families=familyDefs.map(f=>{
@@ -67,11 +71,13 @@ const primary=buildPins(QUAN_LOC_R2_REFS.families);
 const companion=buildPins(QUAN_LOC_R2_REFS.thaiDuongFamilies);
 const major=buildPins(QUAN_LOC_R2_REFS.majorFamilies);
 const majorBatch2=buildPins(QUAN_LOC_R2_REFS.majorBatch2Families);
-const allFamilies=[...primary.families,...companion.families,...major.families,...majorBatch2.families];
+const liemTrinh1=buildPins(QUAN_LOC_R2_REFS.liemTrinh1Families);
+const allFamilies=[...primary.families,...companion.families,...major.families,...majorBatch2.families,...liemTrinh1.families];
 const targets=[[resolve(root,QUAN_LOC_R2_PINS_PATH),JSON.stringify(primary.pins,null,2)+'\n'],
     [resolve(root,QUAN_LOC_TD_R2_PINS_PATH),JSON.stringify(companion.pins,null,2)+'\n'],
     [resolve(root,QUAN_LOC_MAJOR_R2_PINS_PATH),JSON.stringify(major.pins,null,2)+'\n'],
-    [resolve(root,QUAN_LOC_MAJOR_BATCH2_R2_PINS_PATH),JSON.stringify(majorBatch2.pins,null,2)+'\n']];
+    [resolve(root,QUAN_LOC_MAJOR_BATCH2_R2_PINS_PATH),JSON.stringify(majorBatch2.pins,null,2)+'\n'],
+    [resolve(root,QUAN_LOC_LIEM_TRINH_1_R2_PINS_PATH),JSON.stringify(liemTrinh1.pins,null,2)+'\n']];
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
     if(process.argv.slice(2).length!==1||!['--write','--check'].includes(process.argv[2]))throw Error('Use --check or --write');
     for(const [out,text] of targets){

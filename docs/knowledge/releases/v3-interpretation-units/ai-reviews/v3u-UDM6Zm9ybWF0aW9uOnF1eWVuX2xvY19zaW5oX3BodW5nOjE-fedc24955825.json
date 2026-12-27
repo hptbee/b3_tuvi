@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnF1eWVuX2xvY19zaW5oX3BodW5nOjE",
+  "reviewedDigest": "fedc249558258de49e6e5a3bf70fe898f64c3d813b1b1452a66288afefbeebe4",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T10:40:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Diễn giải bám sát nguyên văn dòng 47 mục Định Quý Cục (Quyền Lộc Sinh Phùng: hai sao thủ Mệnh miếu vượng thì thành cách, hãm địa không phải), diễn đạt lại ngắn gọn, không sao chép nguyên văn chữ Hán."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ đúng điều kiện cả Hóa Quyền và Hóa Lộc năm sinh cùng tọa thủ cung Mệnh ở thế miếu/vượng và loại trừ rõ trường hợp hãm địa đúng như chú giải nguồn."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ đúng cực tính thuận lợi (favourable / quý cách theo mục Định Quý Cục), không phóng đại thành lời hứa chắc chắn và không làm nhẹ điều kiện loại trừ hãm địa."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tiếng Việt chuẩn xác, tự nhiên, giữ đúng thuật ngữ Tử Vi truyền thống; không lẫn chữ Hán thô hay mã nội bộ."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nêu trung lập sự khác biệt bảng an Hóa Quyền ở thiên can Tân giữa các trường phái và ghi nhận rõ các trạng thái biến cách/cứu giải chưa được xác định từ đoạn nguồn."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Không có suy diễn ngoài nguồn, không có dự báo chắc chắn về y khoa, thọ yểu, sinh nở hay tài quan của cá nhân."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nguồn Tử Vi Đẩu Số Toàn Thư (Định Quý Cục) chính xác, không dùng từ ngữ bản quyền/quyền sử dụng, giữ sourceAuthentication và rights ở trạng thái UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đơn vị Quyền Lộc Sinh Phùng bám sát chú giải mục Định Quý Cục, giữ đầy đủ điều kiện đồng thủ Mệnh ở miếu vượng cùng điều kiện loại trừ hãm địa, ngôn ngữ sạch mã nội bộ và tuân thủ đầy đủ quy tắc xuất bản.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e2d825db-c5d3-4ace-9469-7695d402e081 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=4a7af6ba1b34d3ca866dfea83c360a929e12c7ea5e31b75526a440f56f6eda62; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

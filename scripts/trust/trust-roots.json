@@ -574,6 +574,12 @@
       "why": "star release route"
     },
     {
+      "path": "backend/src/routes/structuralSynthesisRoutes.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "public structural synthesis route (W11-1 / P6E-T007) importing D5 Mệnh geometry evaluator and published authority loader"
+    },
+    {
       "path": "backend/src/routes/contextualRoutes.js",
       "kind": "file",
       "category": "release",

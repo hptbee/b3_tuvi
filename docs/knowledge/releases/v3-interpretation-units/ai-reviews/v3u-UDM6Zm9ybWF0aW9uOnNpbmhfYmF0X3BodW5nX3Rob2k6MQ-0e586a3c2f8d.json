@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnNpbmhfYmF0X3BodW5nX3Rob2k6MQ",
+  "reviewedDigest": "0e586a3c2f8daa9d57ef598e411965421d1c8455a386ad78b1910da391845875",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T10:40:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Phản ánh trung thực chú giải dòng 52 mục Định Bần Tiện Cục (Sinh Bất Phùng Thời: cung Mệnh tọa Không Vong gặp Liêm Trinh), không lấn sang mục kế bên và không thêm thắt chi tiết ngoài nguồn."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nêu rõ điều kiện Liêm Trinh tọa thủ cung Mệnh đồng thời cung Mệnh gặp Không Vong theo quy ước cấu trúc đã chuẩn hóa, không mở rộng sang cung khác."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Bảo toàn trung thực cực tính bất lợi (unfavourable) và phân loại bần tiện cục của cổ văn, không né tránh hay làm nhẹ sắc thái hung."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Văn phong tiếng Việt mạch lạc, chuẩn thuật ngữ cổ học, không chứa chữ Hán thô hay mã định danh nội bộ."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ghi nhận trung thực đoạn nguồn ngắn gọn không kèm điều kiện miễn trừ hay cứu giải riêng và công khai rõ quy ước Không Vong áp dụng."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Không khẳng định định mệnh chắc chắn và không đưa ra dự đoán y khoa, sinh tử hay sinh sản."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Quy chiếu nguồn Tử Vi Đẩu Số Toàn Thư (Định Bần Tiện Cục) chính xác, không xuất hiện từ ngữ bản quyền/quyền sử dụng, giữ sourceAuthentication và rights là UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đơn vị Sinh Bất Phùng Thời phản ánh chính xác chú giải mục Định Bần Tiện Cục, giữ nguyên cực tính bần tiện cục, minh bạch quy ước Không Vong tại Mệnh và đạt trọn vẹn 7 tiêu chí biên tập.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e2d825db-c5d3-4ace-9469-7695d402e081 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=a07433c5880bc69c75d3de26d268e74005d2f722f5d823923a238863efd4f175; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

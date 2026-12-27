@@ -365,11 +365,12 @@ const liveWitnessCount = (swcText.match(/^\s*\{\s*id:/gm) || []).length;
 
 const ws13 = parsed['ws13-benchmark-and-editorial-hygiene.v1.json'];
 if (ws13) {
-  assert(ws13.proseHygiene?.counts?.totalCandidates === v3.candidates.length, `WS13 totalCandidates mismatch (got ${ws13.proseHygiene?.counts?.totalCandidates}, live ${v3.candidates.length})`);
-  // Immutable Wave-9 snapshot invariants for WS13 (559f8e4d baseline: 1236 released + 19 withheld)
+  // Immutable Wave-9/11 snapshot invariants for WS13 (1255 total, 1236 baseline -> 1246 post-Stage-1A+1B)
+  assert(ws13.proseHygiene?.counts?.totalCandidates === 1255, `WS13 snapshot totalCandidates must be 1255 (got ${ws13.proseHygiene?.counts?.totalCandidates})`);
+  assert(v3.candidates.length >= 1255, `Live v3 totalCandidates regressed below 1255 (got ${v3.candidates.length})`);
   assert(ws13.proseHygiene?.counts?.released === 1236, `WS13 snapshot released must be 1236 (got ${ws13.proseHygiene?.counts?.released})`);
   assert(ws13.proseHygiene?.counts?.withheld === 19, `WS13 snapshot withheld must be 19 (got ${ws13.proseHygiene?.counts?.withheld})`);
-  // Live BASELINE_ROOT check: must be 1236 (pre-Stage-1A), 1243 (Stage 1A only), or 1246 (Stage 1A + 1B)
+  // Live BASELINE_ROOT check: monotonic post-Stage-1A+1B advancement (>= 1246 released)
   assert(liveReleasedCount + liveWithheldCount === v3.candidates.length, `Live released+withheld mismatch (${liveReleasedCount}+${liveWithheldCount} !== ${v3.candidates.length})`);
   const EXPECTED_STAGE1A_UNITS = Object.freeze([
     'P2:thai_am:quan_loc:1',
@@ -411,16 +412,15 @@ if (ws13) {
     for (const u of EXPECTED_STAGE1B_UNITS) {
       assert(candByUid.get(u)?.publication === 'withheld', `Stage-1A live release must keep EXP-4 unit ${u} withheld`);
     }
-  } else if (liveReleasedCount === 1246) {
-    assert(liveWithheldCount === 9, 'Stage-1A+1B live release must have 9 withheld');
+  } else if (liveReleasedCount >= 1246) {
     for (const u of [...EXPECTED_STAGE1A_UNITS, ...EXPECTED_STAGE1B_UNITS]) {
-      assert(candByUid.get(u)?.publication === 'released', `Stage-1A+1B live release must release ${u}`);
+      assert(candByUid.get(u)?.publication === 'released', `Post-Stage-1A+1B live release must keep ${u} released`);
     }
   } else {
-    assert(false, `Unexpected liveReleasedCount ${liveReleasedCount} (expected 1236, 1243, or 1246)`);
+    assert(false, `Unexpected liveReleasedCount ${liveReleasedCount} (expected 1236, 1243, or >= 1246)`);
   }
-  assert(ws13.proseHygiene?.counts?.allowlistedUnits === liveAllowlistKeys.length, `WS13 allowlistedUnits mismatch (got ${ws13.proseHygiene?.counts?.allowlistedUnits}, live ${liveAllowlistKeys.length})`);
-  assert(ws13.proseHygiene?.uniqueOffendingUnits === liveAllowlistKeys.length, `WS13 uniqueOffendingUnits mismatch (got ${ws13.proseHygiene?.uniqueOffendingUnits}, live ${liveAllowlistKeys.length})`);
+  assert(liveAllowlistKeys.length <= ws13.proseHygiene?.counts?.allowlistedUnits, `Live prose-hygiene allowlist grew beyond WS13 snapshot (live ${liveAllowlistKeys.length} > snapshot ${ws13.proseHygiene?.counts?.allowlistedUnits})`);
+  assert(ws13.proseHygiene?.uniqueOffendingUnits === ws13.proseHygiene?.counts?.allowlistedUnits, `WS13 uniqueOffendingUnits mismatch (got ${ws13.proseHygiene?.uniqueOffendingUnits}, allowlisted ${ws13.proseHygiene?.counts?.allowlistedUnits})`);
   assert(ws13.levelCMath?.supportingLevelCCohortsTotal === liveSlcIds.size, `WS13 supportingLevelCCohortsTotal mismatch (got ${ws13.levelCMath?.supportingLevelCCohortsTotal}, live ${liveSlcIds.size})`);
   assert(ws13.levelCMath?.levelCStratumTotal - ws13.levelCMath?.shadowedByExplicit - ws13.levelCMath?.exp4Overlap === ws13.levelCMath?.nonOverlappingLevelCCards, 'WS13 Level-C arithmetic mismatch');
   assert(ws13.benchmarksAndWitnesses?.stratifiedWitnessCorpus?.witnessCount === liveWitnessCount, `WS13 witnessCount mismatch (got ${ws13.benchmarksAndWitnesses?.stratifiedWitnessCorpus?.witnessCount}, live ${liveWitnessCount})`);

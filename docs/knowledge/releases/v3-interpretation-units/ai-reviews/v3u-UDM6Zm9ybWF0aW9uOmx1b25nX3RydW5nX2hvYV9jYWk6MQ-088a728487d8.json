@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOmx1b25nX3RydW5nX2hvYV9jYWk6MQ",
+  "reviewedDigest": "088a728487d8059e83e3d4826ac521db93cc38780f65c9035f8b65b2072be6f3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-27T10:40:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nội dung bám sát dòng nguồn W1-DINGJU-C-55 tại mục Định Bần Tiện Cục (Lưỡng Trùng Hoa Cái: Lộc Tồn và Hóa Lộc tọa Mệnh gặp Không Kiếp) và ghi nhận đúng việc cổ thư không kèm bài phú diễn giải dài hơn tại vị trí này."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Điều kiện áp dụng chuẩn xác: Lộc Tồn và Hóa Lộc năm sinh cùng tọa thủ cung Mệnh kèm ít nhất một trong hai sao Địa Không hoặc Địa Kiếp đồng cung tại Mệnh; ghi nhận đúng sự đồng thuận Hóa Lộc năm sinh trên cả 10 thiên can."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Giữ nguyên phân loại hung/bất lợi ('bần tiện cục', polarity unfavourable) đúng theo mục Định Bần Tiện Cục mà không làm nhẹ hay né tránh chủ đề bần tiện."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Văn phong tiếng Việt mạch lạc, chuẩn xác thuật ngữ Tử Vi; không có chữ Hán thô và không lộ mã quy tắc nội bộ trong nội dung công khai."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nêu rõ đoạn nguồn không ghi ngoại lệ miễn trừ hay điều kiện cứu giải/biến cách và giữ độc lập không cộng trừ điểm số với các lời luận đơn tinh tại cung Mệnh."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Có lưu ý giới hạn rõ đây là phân loại cổ văn, không khẳng định hay dự báo chắc chắn về kinh tế hoặc số phận cá nhân; không có khẳng định y khoa hay tuổi thọ."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Dẫn nguồn đúng Tử Vi Đẩu Số Toàn Thư mục Định Bần Tiện Cục, không sao chép nguyên văn chữ Hán, không chứa từ ngữ bản quyền/quyền sử dụng, và giữ sourceAuthentication cùng rights là UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Đơn vị P3:formation:luong_trung_hoa_cai:1 truyền đạt chính xác định nghĩa Lưỡng Trùng Hoa Cái tại W1-DINGJU-C-55, bảo toàn phân loại bần tiện cục và đạt toàn bộ 7 chiều đánh giá.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://43b414d6-59eb-48bc-b244-2c88a9aca312 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; bundleSha256=7e0cf7f5733ccc088a6b5d5a441800bf23e30654c506f4f46efa3fecef90a5a1; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
