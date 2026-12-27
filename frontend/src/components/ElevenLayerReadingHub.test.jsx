@@ -3257,4 +3257,32 @@ describe('W6 P6E-T003 — Enrich Layers 2–5 (Mệnh–Thân–Cục, Nhị h�
       expect(result.violations, `Layer ${idx + 1} axe violations`).toEqual([]);
     }
   });
+
+  it('scrolls the active layer tab into view on layer changes (not on mount) and survives missing scrollIntoView', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const originalScroll = HTMLElement.prototype.scrollIntoView;
+    const scrollSpy = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, writable: true, value: scrollSpy });
+    try {
+      render(<ElevenLayerReadingHub chartData={chartData} userInfo={birth} />);
+      expect(scrollSpy).not.toHaveBeenCalled();
+
+      const layerTabs = within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getAllByRole('tab');
+      await user.click(layerTabs[2]);
+      expect(scrollSpy).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
+
+      scrollSpy.mockClear();
+      layerTabs[2].focus();
+      await user.keyboard('{ArrowRight}');
+      expect(scrollSpy).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
+
+      // Missing scrollIntoView (jsdom default) must never throw
+      delete HTMLElement.prototype.scrollIntoView;
+      await expect(user.click(layerTabs[4])).resolves.not.toThrow();
+      expect(layerTabs[4]).toHaveAttribute('aria-selected', 'true');
+    } finally {
+      Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, writable: true, value: originalScroll });
+    }
+  });
 });

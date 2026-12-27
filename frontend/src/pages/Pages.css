@@ -19,8 +19,26 @@
 .guide-feedback li + li { margin-top: 10px; }
 .guide-followup { margin-top: 26px; }
 .product-guide a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.star-glossary { margin-top: 34px; }
+.star-glossary-header h2 { font: 500 1.5rem/1.35 var(--font-serif); margin: 0 0 10px; color: var(--ink); }
+.star-glossary-header p { font-size: 14px; line-height: 1.75; color: var(--muted); max-width: 720px; }
+.star-glossary-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin: 18px 0 10px; }
+.star-glossary-search { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink); min-width: 240px; flex: 1 1 260px; }
+.star-glossary-search input { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; }
+.star-glossary-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.star-glossary-filters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.star-glossary-count, .star-glossary-empty { font-size: 13px; color: var(--muted); margin: 10px 0 14px; }
+.star-glossary-detail { margin: 16px 0 22px; }
+.star-glossary-detail-header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.star-glossary-detail-header h3 { font: 500 1.25rem/1.35 var(--font-serif); margin: 0; color: var(--ink); }
+.star-glossary-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.star-glossary-item { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; font-size: 14px; }
+.star-glossary-item small { color: var(--muted); font-size: 12px; }
+.star-glossary-item[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.star-glossary button:focus-visible, .star-glossary input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 700px) {
   .guide-grid { grid-template-columns: 1fr; gap: 18px; }
   .guide-card, .guide-note { padding: 22px; }
   .product-guide .page-intro h1 { font-size: 38px; line-height: 1.15; }
+  .star-glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

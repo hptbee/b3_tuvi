@@ -12,6 +12,7 @@ import ChartPrintSummary from './ChartPrintSummary';
 import { chartInteractionReducer, INITIAL_INTERACTION } from '../tuvi/chartInteraction';
 import { formationMatchesSelection } from '../tuvi/formationModel';
 import { POSITIONS, mapChart, palaceTitle } from '../tuvi/chartModel';
+import { isCalendarBoundaryUncertain } from '../tuvi/readingLayers';
 import './Chart.css';
 import './UxSimplification.css';
 import './ChartReading.css';
@@ -275,7 +276,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                         formationStars={formationStarsByPalace[position] || null}
                         tuHoaBySource={tuHoaByPalace[position] || null} />)}
             </div>
-            <ChartPrintSummary chart={chart} formations={formations} formationsStatus={formationsStatus} calendarConvention={calendar?.convention || null} />
+            <ChartPrintSummary chart={chart} formations={formations} formationsStatus={formationsStatus} calendarConvention={calendar?.convention || null} releasedChartResource={releasedChartResource} calendarUncertain={isCalendarBoundaryUncertain(committedChart)} />
         </div>
     );
 }

@@ -1,9 +1,6 @@
-import { useEffect, useId, useRef } from 'react';
-import { CATEGORY_LABELS, palaceTitle } from '../tuvi/chartModel';
-import { brightnessText } from '../tuvi/brightnessProvenance';
-import { formationMatchesSelection } from '../tuvi/formationModel';
+import { useId } from 'react';
 import { KNOWLEDGE_FLAG_TEXT, THEME_POLARITY_TEXT } from '../tuvi/vocabulary';
-import { STATUS_TEXT, POLARITY_ORDER, MAJOR_THEME_POLARITY_ORDER, starKnowledgePresentation } from './starKnowledgePresentation';
+import { POLARITY_ORDER, MAJOR_THEME_POLARITY_ORDER, starKnowledgePresentation } from './starKnowledgePresentation';
 import './StarMeaningPanel.css';
 import PublicProvenanceNote from './PublicProvenanceNote';
 
@@ -64,7 +61,7 @@ function SupportingKnowledge({ id, record, star, progressive = false }) {
 }
 
 
-/** Complete released prose only, shared by the legacy panel and the compact inspector's optional reading. */
+/** Complete released prose only, shared by the compact inspector and the chart-free glossary. */
 export function ReleasedStarKnowledge({ star, knowledge, progressive = false, showProvenance = true }) {
   const id = useId();
   const { available, supporting } = starKnowledgePresentation(star, knowledge);
@@ -85,71 +82,4 @@ export function ReleasedStarKnowledge({ star, knowledge, progressive = false, sh
     </dl>}
     <StarThemeList id={id} themes={knowledge.record.themes} polarities={MAJOR_THEME_POLARITY_ORDER} progressive={progressive} />
   </div>;
-}
-
-/** Public structural context plus a normalized, explicitly released knowledge result. */
-export default function StarMeaningPanel({ star, palace, formations = [], knowledge, onRetry, onClose }) {
-  const id = useId();
-  const heading = useRef(null);
-  useEffect(() => { heading.current?.focus(); }, [star?.key, palace?.id]);
-  if (!star || !palace) return null;
-
-  const { available, status } = starKnowledgePresentation(star, knowledge);
-  const retryable = ['network_failure', 'server_error', 'rate_limited'].includes(status);
-  const related = formations.filter(formation => formationMatchesSelection(formation, { palaceId: palace.id, star }));
-  const classification = CATEGORY_LABELS[star.category] || (star.list === 'major' ? 'Chính tinh' : 'Chưa có phân loại');
-  const carriedHoa = (palace.stars || []).filter(item => item.tuHoa?.samePalace && (star.starId && item.tuHoa.sourceStarId
-    ? star.starId === item.tuHoa.sourceStarId : star.name === item.tuHoa.sourceName)).map(item => item.name);
-  const hoaFacts = [
-    star.tuHoa?.sourceName ? `Gắn với ${star.tuHoa.sourceName}${star.tuHoa.samePalace ? ' (cùng cung)' : ''}` : null,
-    carriedHoa.length ? `Mang ${carriedHoa.join(', ')} (cùng cung)` : null
-  ].filter(Boolean).join(' · ');
-
-  return <section className="star-meaning-panel" aria-labelledby={`${id}-heading`} data-status={status}>
-    <header className="star-meaning-header">
-      <h3 id={`${id}-heading`} ref={heading} tabIndex={-1}>Ý nghĩa sao {star.name}</h3>
-      <button type="button" onClick={onClose}>Đóng ý nghĩa sao</button>
-    </header>
-    <p className="star-meaning-context">Sao {star.name} tại cung <strong>{palaceTitle(palace)}</strong>{palace.branchName ? ` (${palace.branchName})` : ''}.</p>
-
-    <section aria-labelledby={`${id}-properties`}>
-      <h4 id={`${id}-properties`}>Thuộc tính cấu trúc</h4>
-      <dl className="star-meaning-facts">
-        <div><dt>Phân loại</dt><dd>{classification}</dd></div>
-        <div><dt>Ngũ hành</dt><dd>{star.element || 'Chưa có dữ liệu'}</dd></div>
-        <div><dt>Độ sáng trên lá số</dt><dd>{brightnessText(star) ?? 'Chưa có dữ liệu'}</dd></div>
-        <div><dt>Liên kết Tứ Hóa</dt><dd>{hoaFacts || 'Chưa có dữ liệu liên kết'}</dd></div>
-      </dl>
-      <p className="star-meaning-note">Thuộc tính giữ nguyên theo dữ liệu lá số; không dùng để suy ra lời luận cá nhân.</p>
-    </section>
-
-    <section aria-labelledby={`${id}-general`} aria-busy={status === 'loading'}>
-      <h4 id={`${id}-general`}>Ý nghĩa tổng quan</h4>
-      {available ? <ReleasedStarKnowledge star={star} knowledge={knowledge} /> : <p role={retryable ? 'alert' : 'status'}>{STATUS_TEXT[status]}</p>}
-      {retryable && onRetry && <button type="button" onClick={() => {
-        // The retry button disappears during loading. Keep focus on a stable
-        // point in this panel instead of allowing it to fall back to the body.
-        heading.current?.focus();
-        onRetry();
-      }}>Thử lại thông tin sao</button>}
-    </section>
-
-    <section aria-labelledby={`${id}-chart`}>
-      <h4 id={`${id}-chart`}>Trong lá số hiện tại</h4>
-      <p>Vị trí: cung {palaceTitle(palace)}{palace.branchName ? ` · ${palace.branchName}` : ''}.</p>
-      {(palace.isMenh || palace.isThan) && <p>{[palace.isMenh && 'Cung Mệnh', palace.isThan && 'Thân cư tại đây'].filter(Boolean).join(' · ')}.</p>}
-      {related.length > 0 && <><p>Cách cục cấu trúc có sao này tại cung đang xem:</p>
-        <ul>{related.map(formation => <li key={formation.id}>{formation.name}</li>)}</ul>
-        <p className="star-meaning-note">Khớp cấu trúc không phải kết luận về cuộc đời.</p></>}
-    </section>
-
-    <section aria-labelledby={`${id}-personal`}>
-      <h4 id={`${id}-personal`}>Luận giải cá nhân</h4>
-      <p>Luận giải cá nhân chưa được phát hành.</p>
-    </section>
-    {available && <nav className="star-meaning-return" aria-label="Điều hướng thông tin sao">
-      <button type="button" onClick={() => heading.current?.focus()}>Về đầu thông tin sao</button>
-      <button type="button" onClick={onClose}>Trở lại cung đang xem</button>
-    </nav>}
-  </section>;
 }

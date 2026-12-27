@@ -1,48 +1,7 @@
-.star-meaning-panel {
-  min-width: 0;
-  max-width: 100%;
-  margin: var(--space-4, 1rem) 0;
-  padding: var(--space-3, .75rem);
-  border: 1px solid var(--line-strong, #9a8570);
-  border-radius: var(--radius-sm, .5rem);
-  background: var(--surface, #fffaf2);
-  color: var(--ink, #352519);
-  font-size: 1rem;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
-.star-meaning-header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .75rem; }
-.star-meaning-header h3 { margin: .25rem 0 .75rem; min-width: 0; flex: 1 1 12rem; }
-.star-meaning-panel h4 { margin: 1.25rem 0 .5rem; font-size: 1.05rem; }
-.star-meaning-panel p { margin: .5rem 0 .75rem; }
-.star-meaning-panel button {
-  min-height: 44px;
-  max-width: 100%;
-  padding: .5rem .75rem;
-  border: 1px solid var(--line-strong, #9a8570);
-  border-radius: var(--radius-sm, .5rem);
-  color: var(--accent-strong, #654020);
-  background: var(--surface, #fffaf2);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  overflow-wrap: anywhere;
-}
-.star-meaning-panel :is(button, h3):focus-visible,
-.star-meaning-panel h3:focus { outline: 3px solid var(--focus, #805226); outline-offset: 3px; }
 .star-meaning-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; margin: .5rem 0; }
 .star-meaning-facts div { min-width: 0; }
 .star-meaning-facts dt, .star-meaning-note { color: var(--ink-soft, #555346); }
 .star-meaning-facts dt { font-size: .875rem; }
 .star-meaning-facts dd { margin: 0; }
 .star-meaning-prose { max-width: 65ch; white-space: pre-line; }
-@media (max-width: 600px) {
-  .star-meaning-header button { width: 100%; }
-}
-@media print { .star-meaning-panel { display: none !important; } }
-
-.star-meaning-return { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
-.star-meaning-return button { flex: 1 1 12rem; }
-.star-meaning-panel h5 { margin: 1rem 0 .25rem; font-size: 1rem; }
-.star-meaning-panel h6 { margin: .75rem 0 .25rem; font-size: .95rem; }
 .star-meaning-themes ul { margin: .25rem 0 .5rem; padding-left: 1.25rem; white-space: normal; }

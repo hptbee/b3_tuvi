@@ -78,3 +78,85 @@ it('does not replace a mismatched stable star identity with a matching name', ()
     }]} />);
     expect(container.querySelector('.print-formations')).toHaveTextContent('Chưa có vị trí sao đối chiếu được trên lá số.');
 });
+
+describe('PrintV3Readings', () => {
+    const baseItem = {
+        starId: 'tu_vi',
+        palace: 'menh',
+        cohostStarIds: ['thien_phu'],
+        polarity: 'favourable',
+        paragraphs: ['Đoạn luận giải mẫu phục vụ bản in.'],
+        conditionVi: 'Điều kiện mẫu hiển thị trực tiếp.',
+        exclusionVi: 'Loại trừ mẫu hiển thị trực tiếp.',
+        cautionVi: 'Lưu ý mẫu hiển thị trực tiếp.',
+        sourceExplanationVi: 'Giải thích phạm vi nguồn mẫu.',
+        relationNoticeVi: 'Điểm chưa thống nhất mẫu giữa các nguồn.',
+        attributionVi: 'Tài liệu mẫu',
+        sourceDisclosureVi: 'Công bố nguồn riêng của mục mẫu.',
+        applicability: 'APPLIES',
+        provenance: { sourceAuthentication: 'unverified', noteVi: 'Ghi chú chưa xác minh nguồn gốc.' }
+    };
+
+    it('prints uncollapsed released V3 readings with zero interactive controls, zero details caveats, and zero raw IDs', () => {
+        const peer = {
+            ...baseItem,
+            cohostStarIds: [],
+            polarity: 'mixed',
+            regime: 'formation_peer',
+            formationId: 'sample-formation-id',
+            formationName: 'Cách cục mẫu in',
+            paragraphs: ['Đoạn cách cục mẫu duy nhất.'],
+            lifecycle: { thanhCach: 'SOURCE_BACKED', phaCach: 'UNRESOLVED', bienCach: 'UNRESOLVED', cuuGiai: 'UNRESOLVED' }
+        };
+        const resource = {
+            status: 'available',
+            availability: 'released',
+            palaces: [{
+                palaceId: 'menh',
+                readings: [
+                    { selection: { starId: 'tu_vi', palaceId: 'menh' }, availability: 'released', undetermined: true, interpretations: [baseItem, peer] },
+                    { selection: { starId: 'thien_phu', palaceId: 'menh' }, availability: 'released', undetermined: false, interpretations: [{ ...peer, starId: 'thien_phu' }] }
+                ],
+                supportingSummary: { releasedCount: 2, explicitCount: 1, derivedCount: 1, favourableCount: 1, unfavourableCount: 0, mixedOrNeutralCount: 1, notEvaluableCount: 0, stars: [{ starId: 'loc_ton', releasedCount: 2, regimes: ['explicit_rule', 'derived_rule'] }] }
+            }]
+        };
+        const { container } = render(<ChartPrintSummary chart={chart} releasedChartResource={resource} />);
+        const v3 = container.querySelector('.print-v3-readings');
+        expect(v3).not.toBeNull();
+        expect(v3).toHaveTextContent('Tử Vi tại cung Mệnh — Cát');
+        expect(v3).toHaveTextContent('Sao nêu trong điều kiện: Thiên Phủ.');
+        expect(v3).toHaveTextContent('Đoạn luận giải mẫu phục vụ bản in.');
+        expect(v3).toHaveTextContent('Điều kiện mẫu hiển thị trực tiếp.');
+        expect(v3).toHaveTextContent('Loại trừ mẫu hiển thị trực tiếp.');
+        expect(v3).toHaveTextContent('Lưu ý mẫu hiển thị trực tiếp.');
+        expect(v3).toHaveTextContent('Nguồn: Tài liệu mẫu');
+        expect(v3).toHaveTextContent('Công bố nguồn riêng của mục mẫu.');
+        expect(v3).toHaveTextContent('Điểm chưa thống nhất mẫu giữa các nguồn.');
+        expect(v3).toHaveTextContent('Giải thích phạm vi nguồn mẫu.');
+        expect(v3).toHaveTextContent('Cách cục mẫu in');
+        expect(v3).toHaveTextContent('Trạng thái: Thành Cách');
+        expect(v3).toHaveTextContent('còn ghi nhận 2 diễn giải phụ tinh đã phát hành');
+        expect(v3.textContent.match(/Đoạn cách cục mẫu duy nhất\./g)).toHaveLength(1);
+        expect(container.querySelector('button, input, select, dialog, a, details, summary')).toBeNull();
+        for (const forbidden of ['tu_vi', 'thien_phu', 'menh', 'loc_ton', 'sample-formation-id', 'formation_peer', 'explicit_rule', 'derived_rule']) {
+            expect(v3.innerHTML).not.toContain(forbidden);
+        }
+    });
+
+    it('renders neutral boundary notice when calendarUncertain or not_evaluable without leaking readings', () => {
+        const resource = {
+            status: 'available',
+            availability: 'released',
+            palaces: [{
+                palaceId: 'menh',
+                readings: [{ selection: { starId: 'tu_vi', palaceId: 'menh' }, availability: 'released', undetermined: false, interpretations: [baseItem] }]
+            }]
+        };
+        const first = render(<ChartPrintSummary chart={chart} releasedChartResource={resource} calendarUncertain />);
+        expect(first.container.querySelector('.print-v3-readings')).toHaveTextContent('Chưa đủ dữ liệu chắc chắn về ranh giới lịch để in luận giải đã phát hành.');
+        expect(first.container).not.toHaveTextContent('Đoạn luận giải mẫu phục vụ bản in.');
+
+        first.rerender(<ChartPrintSummary chart={chart} releasedChartResource={{ status: 'available', availability: 'not_evaluable', palaces: [] }} />);
+        expect(first.container.querySelector('.print-v3-readings')).toHaveTextContent('Chưa đủ dữ liệu chắc chắn về ranh giới lịch để in luận giải đã phát hành.');
+    });
+});

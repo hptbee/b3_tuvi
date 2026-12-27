@@ -453,6 +453,12 @@ function SupportingStarContextualPanel({ star, palace, committedChart, committed
   );
 }
 
+function scrollTabIntoView(node) {
+  if (typeof node?.scrollIntoView === 'function') {
+    node.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+}
+
 function handleTabListKeyDown(event, items, currentIndex, onSelect, refs) {
   let next = null;
   if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
@@ -468,6 +474,7 @@ function handleTabListKeyDown(event, items, currentIndex, onSelect, refs) {
   event.preventDefault();
   onSelect(items[next].id);
   refs.current[next]?.focus();
+  scrollTabIntoView(refs.current[next]);
 }
 
 function ElevenLayerReadingHub({
@@ -530,6 +537,7 @@ function ElevenLayerReadingHub({
   const layerTabRefs = useRef([]);
   const layerHeadingRef = useRef(null);
   const pendingFocusHeadingRef = useRef(false);
+  const previousLayerIdRef = useRef(activeLayerId);
 
   const activePalacePos = useMemo(() => {
     if (!chart?.palaces) return null;
@@ -622,6 +630,11 @@ function ElevenLayerReadingHub({
   );
 
   useEffect(() => {
+    if (previousLayerIdRef.current !== activeLayerId) {
+      previousLayerIdRef.current = activeLayerId;
+      const idx = READING_LAYERS.findIndex((l) => l.id === activeLayerId);
+      if (idx >= 0) scrollTabIntoView(layerTabRefs.current[idx]);
+    }
     if (!pendingFocusHeadingRef.current) return;
     pendingFocusHeadingRef.current = false;
     layerHeadingRef.current?.focus();
