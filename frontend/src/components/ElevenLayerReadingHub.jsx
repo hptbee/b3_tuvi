@@ -43,6 +43,7 @@ function computeLayerBadgeState({
   activeLayer,
   activeLayerId,
   calendarUncertain,
+  chartWideUncertain,
   menhThanCucModel,
   activeMajorBadgeIds,
   activeMajorPartition,
@@ -55,6 +56,7 @@ function computeLayerBadgeState({
   tuHoaSummary,
   laiNhan,
   temporalModel,
+  controlledSummary,
 }) {
   let layerBadgeIds = [activeLayer.defaultBadge];
   let layerHasFormationPeer = false;
@@ -91,6 +93,16 @@ function computeLayerBadgeState({
     layerBadgeIds = [laiNhan.uncertainCalendar ? 'unresolved' : 'school_specific'];
   } else if (activeLayerId === 'dai_van_luu_nien') {
     layerBadgeIds = [temporalModel.calendarUncertainty.hasUncertainty ? 'unresolved' : 'structural_analysis'];
+  } else if (activeLayerId === 'tong_hop_kiem_soat') {
+    layerBadgeIds = calendarUncertain
+      || chartWideUncertain
+      || readingsStatus === 'error'
+      || readingsStatus === 'unavailable'
+      || readingsStatus === 'invalid_response'
+      ? ['unresolved']
+      : controlledSummary?.readingsReady && (controlledSummary?.traceableSummary?.releasedUnitCount ?? 0) > 0
+        ? ['source_conditional']
+        : ['structural_analysis'];
   }
   return { layerBadgeIds, layerHasFormationPeer };
 }
@@ -318,6 +330,21 @@ function ElevenLayerReadingHub({
   const activeSupSummaryEntry = activeSupportingStar ? supportingSummaryByStarId.get(contextualStarId(activeSupportingStar)) || null : null;
 
   const palaceOptions = Object.values(chart.palaces).sort((a, b) => a.id - b.id);
+  const birthSource = userInfo || chartData?.normalizedChart?.input || null;
+  const chartIdentityKey = [
+    birthSource?.year ?? '',
+    birthSource?.month ?? '',
+    birthSource?.day ?? '',
+    birthSource?.hour ?? '',
+    birthSource?.gender ?? '',
+    chartData?.lunarInfo?.lunarYear ?? '',
+    chartData?.lunarInfo?.lunarMonth ?? '',
+    chartData?.lunarInfo?.lunarDay ?? '',
+    chartData?.lunarInfo?.isLeapMonth ? 1 : 0,
+    chart.menhId ?? '',
+    chart.thanId ?? '',
+    chartData?.calendar?.certainty ?? '',
+  ].join(':');
 
   const navigateToLayer = (layerId, palacePos = null) => {
     pendingFocusHeadingRef.current = true;
@@ -384,6 +411,7 @@ function ElevenLayerReadingHub({
     activeLayer,
     activeLayerId,
     calendarUncertain,
+    chartWideUncertain,
     menhThanCucModel,
     activeMajorBadgeIds,
     activeMajorPartition,
@@ -396,6 +424,7 @@ function ElevenLayerReadingHub({
     tuHoaSummary,
     laiNhan,
     temporalModel,
+    controlledSummary,
   });
 
   return (
@@ -485,6 +514,7 @@ function ElevenLayerReadingHub({
               activeMajorPartition={activeMajorPartition}
               activeMajorReading={activeMajorReading}
               chartReadings={chartReadings}
+              chartKey={chartIdentityKey}
               onSelectMajorKey={selectMajorKey}
               onNavigateLayer={(layerId) => navigateToLayer(layerId)}
             />
@@ -504,6 +534,7 @@ function ElevenLayerReadingHub({
               userInfo={userInfo}
               chartReadings={chartReadings}
               lunarInfo={chartData?.lunarInfo}
+              chartKey={chartIdentityKey}
               onSelectSupportingKey={selectSupportingKey}
               onSupportingResolved={handleSupportingResolved}
               onNavigateLayer={(layerId) => navigateToLayer(layerId)}
@@ -569,6 +600,7 @@ function ElevenLayerReadingHub({
             <Layer11TongHopPanel
               controlledSummary={controlledSummary}
               calendarUncertain={calendarUncertain}
+              chartWideUncertain={chartWideUncertain}
               readingsStatus={readingsStatus}
               formationsStatus={formationsStatus}
               chartReadings={chartReadings}

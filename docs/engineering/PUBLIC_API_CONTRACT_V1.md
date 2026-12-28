@@ -358,39 +358,98 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 ## 15. Released V3 interpretations (`POST /api/released-interpretations/v3`)
 
 The additive `b3.v3-public-interpretations/2` contract accepts validated natal
-`input` plus canonical selected `{starId, palaceId}`. The server casts the chart,
-checks current policy/3 release permission for the exact V3 family/digest and
-executes existing source-pinned V3 applicability/Rule E independently. Only
-records whose AI editorial verification is recorded for their exact digest are
-served; every other record stays WITHHELD. A selection may carry several released
-items plus a boolean `undetermined` ([INTERPRETATION_F_PUBLIC_GATEWAY](INTERPRETATION_F_PUBLIC_GATEWAY.md),
+`input` (keys subset of `name`, `day`, `month`, `year`, `hour`, `gender`) plus
+canonical selected `{starId, palaceId}`. The server casts the chart, checks
+current policy/3 release permission for the exact V3 family/digest and executes
+existing source-pinned V3 applicability/Rule E independently. Only records whose
+AI editorial verification is recorded for their exact digest are served; every
+other record stays WITHHELD. A selection may carry several released items plus a
+boolean `undetermined` ([INTERPRETATION_F_PUBLIC_GATEWAY](INTERPRETATION_F_PUBLIC_GATEWAY.md),
 version 2). A general-star release grants no placement permission.
+
+Served items may carry an additive `regime` (`derived_rule`, `derived_fallback`,
+or `formation_peer`). Each `formation_peer` item carries non-netting `peerPolicy`
+(`{precedence: "NONE", netting: false, suppression: false, polarityRead: false}`),
+optional canonical `formationId` and optional four-axis `lifecycle`
+(`{thanhCach, phaCach, bienCach, cuuGiai}`). On a Vô Chính Diệu (chính-tinh-less)
+`menh` palace, only canonical anchor stars of authorized flanking Mệnh
+formations (`ta_phu`, `van_xuong`, `thien_khoi`, `hoa_tinh`) may evaluate their
+authorized `formation_peer` reading without occupying `menh`; all other
+selections require star occupancy.
 
 Public payloads carry only approved Vietnamese presentation and public identities;
 no private unit/digest/path/reviewer, research batch or unpublished peer is exposed.
-Unknown fields, client chart boxes and unsupported selections fail closed. Existing
-API rate limits, no-store, safe logging and error handling apply. Request/response
-caps are 8/64 KiB. Full shapes, permitted statuses, disclosure limitations and
-release/deployment behavior: [V3 public gateway](INTERPRETATION_F_PUBLIC_GATEWAY.md).
-The authenticated local research preview remains separate and unavailable here.
+Unknown fields, client chart boxes and unsupported selections fail closed with
+400 `INVALID_V3_REQUEST` (or birth validation E3). Existing API rate limits,
+no-store, safe logging and error handling apply. Request/response caps are
+8/64 KiB; response overflow degrades to `not_evaluable`. Full shapes, permitted
+statuses, disclosure limitations and release/deployment behavior:
+[V3 public gateway](INTERPRETATION_F_PUBLIC_GATEWAY.md). The authenticated local
+research preview remains separate and unavailable here.
 
 ### 15.1. Chart readings (`POST /api/released-interpretations/v3/chart`)
 
-Send only `{input: {day, month, year, hour, gender}}`. The handler rejects extra keys or a serialized body over 8 KiB with 400 `INVALID_V3_REQUEST`. The server computes the chart. The `b3.v3-public-chart-readings/2` response groups `readings` and `supportingSummary` by palace. Its `formations` and `synthesis` fields stay withheld on this route.
+Send only `{input: {day, month, year, hour, gender}}`. The handler rejects extra
+keys (including `name`) or a serialized body over 8 KiB with 400
+`INVALID_V3_REQUEST`. The server computes the chart. The
+`b3.v3-public-chart-readings/2` response groups `readings` and
+`supportingSummary` (`{releasedCount, explicitCount, derivedCount, favourableCount, unfavourableCount, mixedOrNeutralCount, notEvaluableCount, stars}`)
+across all 12 palaces. `readings` evaluates occupied chính tinh, occupied
+authorized formation-peer stars, and (on Vô Chính Diệu `menh`) authorized
+flanking Mệnh anchor stars (`formation_peer` only when absent from `menh`).
+`supportingSummary` summarizes individual supporting-star readings without
+duplicating `formation_peer` items. Its top-level `formations` and `synthesis`
+fields stay `{availability: "withheld", interpretation: null, method: "NONE"}`
+on this route.
 
-Check `availability` for `released`, `none_released`, `no_applicable` or `not_evaluable`. An uncertain calendar or a result exceeding 256 KiB yields `not_evaluable`. The server never truncates paragraphs to fit.
+Check `availability` for `released`, `none_released`, `no_applicable` or
+`not_evaluable`. An uncertain calendar, cardinality cap overflow (> 64 readings
+per palace/total, > 16 items per reading, > 64 supporting stars per palace or
+> 128 total, > 16 items per supporting star), or a serialized result exceeding
+256 KiB yields `not_evaluable`. The server never truncates paragraphs to fit.
 
 ## 16. Structural synthesis (`POST /api/v3/structural-synthesis`)
 
-Send `birth` with exactly `day`, `month`, `year`, `hour` and `gender`. Optional `view` requires an integer `year` (1960–2199) and accepts `nominalAge` and a paired `month` and `day`. The route enforces an 8 KiB JSON limit (413) and rejects malformed input (400).
+Send `birth` with exact integer keys `day`, `month`, `year`, `hour` and `gender`
+(no `name` or extra/prototype keys). Optional `view` requires an integer `year`
+(1960–2199) and accepts integer `nominalAge` (1–160) and a paired `month` and
+`day`. The route enforces a route-local 8 KiB wire-body limit (413) and rejects
+malformed or unknown fields with 400 `INVALID_STRUCTURAL_SYNTHESIS_REQUEST` (or
+birth validation E3).
 
-A 200 response uses `b3.public.structural-synthesis/1`. Check `held`, `holdReasons` and `availability` before displaying results. A held result can return `not_evaluable` over HTTP 200. The top-level `publication` stays `WITHHELD`. Each projection has its own limits.
+A 200 response uses `b3.public.structural-synthesis/1` with top-level
+`{schema, ok, held, availability, holdReasons, scoring: "NONE", netting: false, winner: null, publication: "WITHHELD", d4Summary, d5Menh, d7Temporal}`
+(total serialized response ≤ 256 KiB). Check `held`, `holdReasons` and
+`availability` (`"evaluated"` or `"not_evaluable"`) before displaying results.
+Uncertain natal or view calendars, `hour === 23`, leap-month day ≤ 15 / day 15,
+Tết vs Lập Xuân windows, 1984 UTC+7/UTC+8 divergence spans, or temporal holds
+(such as `VIEW_PRECEDES_BIRTH_DATE`) return `held: true` and
+`availability: "not_evaluable"` over HTTP 200. The top-level `publication` stays
+`WITHHELD`. Each projection has its own limits:
 
-- `d4Summary` uses reviewed static templates subject to authority checks.
-- `d5Menh` describes geometry only, without borrowing stars.
-- `d7Temporal` exposes the bounded time projection with `decadeStem: null`.
+- `d4Summary` uses reviewed static Vietnamese templates verified by exact digest
+  (`templateSha256`, `templateReviewPassed`) under `b3-release-policy/3` and
+  subject to active `MDC-D4-SUMMARY/1#D4-SUMMARY-V1` authority. When
+  `availability: "released"`, it returns compact `summary` and `sevenThemes`
+  (omitting redundant `publicSummary`, keeping `method: "NONE"`,
+  `scoring: "NONE"`, `netting: false`, `winner: null`,
+  `freeFormProseAllowed: false`, `interpretation: null`,
+  `publication: "WITHHELD"`), and maintains Vô Chính Diệu `menh` flanking
+  formation parity with §15 and §15.1 without mutating palace occupancy.
+- `d5Menh` (`b3.d5-menh-structural-geometry/1`) describes geometry only, without
+  borrowing stars (`borrowedStarsMutateOccupancy: false`,
+  `oppositeStemBorrowed: false`, `brightnessAtEmptyBranch: "NOT_EVALUATED"`,
+  `borrowedStarIds: []`, `borrowedUnitIds: []`, `proseAllowed: false`,
+  `publication: "WITHHELD"`).
+- `d7Temporal` (`b3.public.temporal-surface/1`, ≤ 128 KiB) exposes the bounded
+  time projection with `generalTuHoaLibrary` stripped and `decadeStem: null` on
+  parallel Đại hạn candidates.
 
-The response guard rejects unsafe output with 500 `PUBLIC_RESPONSE_GUARD_FAILED`.
+The recursive public-response guard rejects forbidden private/scoring/dated-event
+keys, private schema strings, raw Han characters or byte-cap overflows with 500
+`PUBLIC_RESPONSE_GUARD_FAILED`. Cross-route HTTP parity across §15, §15.1 and
+§16 is covered by `publicApiContract.test.mjs` and
+`phase8dPublicApiParity.test.mjs`.
 
 ## M4 — Natal calendar safety and time overlay /2
 

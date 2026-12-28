@@ -2,7 +2,11 @@ import { useEffect, useMemo } from 'react';
 import { palaceTitle } from '../../tuvi/chartModel.js';
 import { contextualStarId, functionPalaceId } from '../../tuvi/contextualInterpretations.js';
 import { badgeIdsForV3Readings, partitionV3Readings } from '../../tuvi/epistemicBadges.js';
-import { isCalendarBoundaryUncertain, supportingToneBucket } from '../../tuvi/readingLayers.js';
+import {
+  formationPeerDedupeKey,
+  isCalendarBoundaryUncertain,
+  supportingToneBucket,
+} from '../../tuvi/readingLayers.js';
 import useV3PublicInterpretations from '../../tuvi/useV3PublicInterpretations.js';
 import ReleasedV3Readings from '../ReleasedV3Readings';
 import {
@@ -18,6 +22,33 @@ import {
   TuanTrietMarkerPills,
 } from './hubPrimitives.jsx';
 
+function deriveChartKey(chart, birth, lunarInfo = null) {
+  const b = birth || chart?.input || chart?.normalizedChart?.input || null;
+  const l = lunarInfo || chart?.lunarInfo || chart?.normalizedChart?.lunar || null;
+  const menhId = chart?.menhId ?? chart?.normalizedChart?.menhPalaceId ?? '';
+  const thanId = chart?.thanId ?? chart?.normalizedChart?.thanPalaceId ?? '';
+  const cal = chart?.calendar?.certainty ?? '';
+  return [
+    b?.year ?? '', b?.month ?? '', b?.day ?? '', b?.hour ?? '', b?.gender ?? '',
+    l?.lunarYear ?? '', l?.lunarMonth ?? '', l?.lunarDay ?? '', l?.isLeapMonth ? 1 : 0,
+    menhId, thanId, cal,
+  ].join(':');
+}
+
+function readingMergeDedupeKey(palaceId, item, idx) {
+  if (item?.regime === 'formation_peer') {
+    return `fp:${formationPeerDedupeKey(palaceId, item, `${item?.starId ?? ''}:${idx}`)}`;
+  }
+  return `std:${JSON.stringify([
+    palaceId ?? '',
+    item?.starId ?? '',
+    item?.regime ?? '',
+    item?.polarity ?? '',
+    item?.conditionVi ?? '',
+    Array.isArray(item?.paragraphs) ? item.paragraphs : [],
+  ])}`;
+}
+
 export function SupportingStarContextualPanel({
   star,
   palace,
@@ -25,6 +56,7 @@ export function SupportingStarContextualPanel({
   committedBirth,
   chartReadings,
   lunarInfo = null,
+  chartKey = null,
   onResolvedState = null,
 }) {
   const starId = contextualStarId(star);
@@ -56,17 +88,19 @@ export function SupportingStarContextualPanel({
     if (natalUncertain) return [];
     if (batchEntry && !batchOnlyFormationPeers) return batchEntry.interpretations ?? [];
     if (!batchOnlyFormationPeers) return single.interpretations ?? [];
-    const merged = [...(single.interpretations ?? [])];
-    const seen = new Set(merged.map((it) => JSON.stringify(it)));
-    for (const peer of batchEntry?.interpretations ?? []) {
-      const k = JSON.stringify(peer);
-      if (!seen.has(k)) {
-        seen.add(k);
-        merged.push(peer);
-      }
-    }
+    const merged = [];
+    const seen = new Set();
+    const pushItem = (it, idx) => {
+      if (!it) return;
+      const k = readingMergeDedupeKey(palaceId, it, idx);
+      if (seen.has(k)) return;
+      seen.add(k);
+      merged.push(it);
+    };
+    (single.interpretations ?? []).forEach((it, idx) => pushItem(it, `s${idx}`));
+    (batchEntry?.interpretations ?? []).forEach((peer, idx) => pushItem(peer, `b${idx}`));
     return merged;
-  }, [natalUncertain, batchEntry, batchOnlyFormationPeers, single.interpretations]);
+  }, [natalUncertain, batchEntry, batchOnlyFormationPeers, single.interpretations, palaceId]);
 
   const undetermined = batchEntry && !batchOnlyFormationPeers
     ? batchEntry.undetermined === true
@@ -169,7 +203,10 @@ export function SupportingStarContextualPanel({
               : 'Chưa có diễn giải đã phát hành cho lựa chọn này. Hệ thống không tự thay thế bằng kiến thức chung.'}
         </p>
       )}
-      <GeneralStarDisclosure key={`sup:${palace.id}:${star.key}`} star={star} />
+      <GeneralStarDisclosure
+        key={`sup:${chartKey ?? deriveChartKey(committedChart, committedBirth, lunarInfo)}:${palace.id}:${star.key}`}
+        star={star}
+      />
     </div>
   );
 }
@@ -190,6 +227,7 @@ export function Layer3ChinhTinhPanel({
   activeMajorPartition,
   activeMajorReading,
   chartReadings,
+  chartKey = '',
   onSelectMajorKey,
   onNavigateLayer,
 }) {
@@ -315,7 +353,10 @@ export function Layer3ChinhTinhPanel({
                   : 'Chưa có diễn giải đã phát hành cho lựa chọn này. Hệ thống không tự thay thế bằng kiến thức chung.'}
             </p>
           )}
-          <GeneralStarDisclosure key={`maj:${activePalace.id}:${activeMajorStar.key}`} star={activeMajorStar} />
+          <GeneralStarDisclosure
+            key={`maj:${chartKey}:${activePalace.id}:${activeMajorStar.key}`}
+            star={activeMajorStar}
+          />
         </div>
       )}
       <PalaceInteractionCard
@@ -341,6 +382,7 @@ export function Layer4PhuTinhPanel({
   userInfo,
   chartReadings,
   lunarInfo,
+  chartKey = '',
   onSelectSupportingKey,
   onSupportingResolved,
   onNavigateLayer,
@@ -415,6 +457,7 @@ export function Layer4PhuTinhPanel({
         committedBirth={userInfo}
         chartReadings={chartReadings}
         lunarInfo={lunarInfo}
+        chartKey={chartKey}
         onResolvedState={onSupportingResolved}
       />
       <PalaceInteractionCard
