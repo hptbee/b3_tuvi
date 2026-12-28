@@ -1,7 +1,7 @@
 # Thần Số Học — trạng thái triển khai
 
 > **Rebaseline:** 2026-10-14 · baseline `main 2d08b2e` (merge [PR #31](https://github.com/hptbee/b3_tuvi/pull/31) — năm chỉ số nâng cao, công thức-only).
-> **Current:** `V1_FEATURE_COMPLETE` cho calculator + báo cáo nhiều chương; `FORMULA_PROFILE_CONSISTENT` với `pythagorean-vn-v1` `1.2.0`; catalog `1.2.0` (154 bài). **Không** `FORMULA_SOURCE_VERIFIED`, **không** `PRODUCTION_READY`.
+> **Current:** `V1_FEATURE_COMPLETE` cho calculator + báo cáo nhiều chương; `FORMULA_PROFILE_CONSISTENT` với `pythagorean-vn-v1` `1.2.0`; catalog `1.2.1` (154 bài). **Không** `FORMULA_SOURCE_VERIFIED`, **không** `PRODUCTION_READY`.
 > **Merged:** PR #18, #20–#24, **#31**. **CI:** xác nhận trên main sau merge #31 (backend/frontend/e2e). Không triển khai staging/production trong các PR này.
 
 Tài liệu này ghi **runtime hiện hành**, còn các commit ban đầu và phép đo ở SHA cũ là *historical evidence*. Roadmap cập nhật tại [ROADMAP_NUMEROLOGY_A_TO_Z](../planning/ROADMAP_NUMEROLOGY_A_TO_Z.md) §12.9, §15–18.
@@ -36,7 +36,7 @@ Các kiểm tra bàn phím, PDF và accessibility tự động được thực h
 - Đường đời cộng tất cả chữ số ngày sinh, khác phương pháp rút gọn từng thành phần.
 - Giữ 11/22/33 cho Đường đời, Ngày sinh, Biểu đạt, Linh hồn, Nhân cách, Trưởng thành; Thái độ về 1–9. Master vẫn có `rootValue`.
 - Tên: NFC/NFD tương đương, accent whitelist Latin/tiếng Việt, Đ → D, A–Z → 1–9, nguyên âm AEIOU, Y là phụ âm. Cho phép khoảng trắng/gạch nối/apostrophe như spec; từ chối ký tự ẩn, unsupported script/mark/ligature thay vì bỏ âm thầm. Tên rỗng/whitespace thường là không có tên.
-- `status=experimental`, `sourceStatus=product_specification_only`. Catalog `1.2.0` giữ 102 bài cốt lõi và chu kỳ của `1.1.0`, rồi thêm 44 bài đỉnh theo giai đoạn và 8 bài thử thách. Thử thách 0 và số 33 không có bài. Review: [CONTENT_1_1_REVIEW.md](reviews/CONTENT_1_1_REVIEW.md), [CONTENT_1_2_REVIEW.md](reviews/CONTENT_1_2_REVIEW.md). Hai lượt review không phải xác minh chuyên gia.
+- `status=experimental`, `sourceStatus=product_specification_only`. Catalog `1.2.0` giữ 102 bài cốt lõi và chu kỳ của `1.1.0`, rồi thêm 44 bài đỉnh theo giai đoạn và 8 bài thử thách. Thử thách 0 và số 33 không có bài. Review: [CONTENT_1_1_REVIEW.md](reviews/CONTENT_1_1_REVIEW.md), [CONTENT_1_2_REVIEW.md](reviews/CONTENT_1_2_REVIEW.md). Bản [1.2.1](reviews/CONTENT_1_2_1_REVIEW.md) sửa một số đoạn diễn giải, giữ nguyên công thức `1.2.0` và số bài. Các lượt rà soát biên tập này chưa xác minh nguồn sách hay chuyên môn.
 
 [Formula spec](FORMULA_SPEC.md), [decision register](DECISIONS.md), [source registry](SOURCE_REGISTRY.md), [fixture handbook](FIXTURES.md) và [API contract](API_CONTRACT.md) ghi quy ước thực tế. Fixture số học được tính độc lập với mã engine. Chúng kiểm chứng đúng theo quy ước sản phẩm, không chứng minh một ấn bản sách đã được đối chiếu. Kiểm toán 2026-10-13 đọc được các trang công thức trên worldnumerology.com; bậc là `source_read`, không phải `edition_verified`. Xem [báo cáo kiểm toán](audits/DEEP_AUDIT_REPORT.md).
 
