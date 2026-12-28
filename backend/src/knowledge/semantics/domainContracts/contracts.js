@@ -588,7 +588,7 @@ export const CT13_DN_PALACES = Object.freeze(['huynh_de', 'tu_tuc', 'tat_ach']);
  * Kept distinct from P2_REACHABLE_DECISION_KEYS so existing wave-5 palace pins stay untouched.
  */
 export const MAJOR_COMPLETION_REACHABLE_DECISION_KEYS = Object.freeze([
-    DK.L10, DK.P2_BR, DK.P2_HAO, DK.P2_J2_604, DK.P2_KONG, DK.P2_SISHA,
+    DK.L10, DK.P2_BR, DK.P2_HAO, DK.P2_J2_604, DK.P2_JI, DK.P2_KIAN, DK.P2_KONG, DK.P2_SISHA,
     DK.OD_CT13_01, DK.OD_CT13_02, DK.OD_CT13_04, DK.OD_MAJ_DERIVED_01,
 ].sort());
 
