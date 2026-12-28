@@ -210,7 +210,12 @@ test('import boundary: only the star route imports the runtime; the runtime read
         'knowledge/semantics/autonomousAuthority/executor.js',
         'knowledge/v3Release/v3Inputs.js',
         'routes/starRoutes.js',
+        'routes/structuralSynthesisRoutes.js',
     ]);
+    // Verify structuralSynthesisRoutes.js imports ONLY starReleaseGates.js (never starReleaseV2.js).
+    const synthSrc = fs.readFileSync(path.join(src, 'routes/structuralSynthesisRoutes.js'), 'utf8');
+    const synthStarImports = [...synthSrc.matchAll(/^\s*import\s+[^;]*?from\s+['"]([^'"]*stars\/[^'"]+)['"]/gm)].map((m) => m[1]).sort();
+    assert.deepEqual(synthStarImports, ['../knowledge/stars/starReleaseGates.js']);
     // Verify v3Inputs.js imports ONLY starContent.js and starReleaseGates.js (never starReleaseV2.js).
     const v3InputsSource = fs.readFileSync(path.join(src, 'knowledge/v3Release/v3Inputs.js'), 'utf8');
     const v3InputsStarImports = [...v3InputsSource.matchAll(/^\s*import\s+[^;]*?from\s+['"]([^'"]*stars\/[^'"]+)['"]/gm)].map((m) => m[1]).sort();

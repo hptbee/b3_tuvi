@@ -328,8 +328,8 @@ const COHORT_FIXTURES = Object.freeze([
         chartDigest: '1c7d17618c6e3690f0dfda9db7c4c6c6b7096879198eb82707fe78d4cfb5a8b3',
         calcDigest: '1c38312231ac42905f9f86f0d022d09fe8f432dbb67235e0f02605a7ef2a5bbc',
         selections: Object.freeze([
-            { starId: 'that_sat', palaceId: 'quan_loc', availability: 'released', served: ['P2:that_sat:quan_loc:2'], undetermined: [], responseDigest: 'c1952c76f51bebcb653ca413127001cf75b67b8c0622405c5747e8d3815ed725' },
-            { starId: 'liem_trinh', palaceId: 'quan_loc', availability: 'released', served: ['P2:liem_trinh:quan_loc:2'], undetermined: [], responseDigest: 'f7dabc06c18831128dd37b4332f1334155bfc85b36b6fb436b8ecdcdd9c49bf0' },
+            { starId: 'that_sat', palaceId: 'quan_loc', availability: 'released', served: ['P2:that_sat:quan_loc:2'], undetermined: [], responseDigest: '936142d70f375cf4f03b5e8d4660fa93a2062b51841fbaf2493eb4edda340f26' },
+            { starId: 'liem_trinh', palaceId: 'quan_loc', availability: 'released', served: ['P2:liem_trinh:quan_loc:2'], undetermined: [], responseDigest: '5ae86ef1689f30b893a9c4a0a0b5f5502f18e7581cf422cd42b434ca0335c476' },
             { starId: 'da_la', palaceId: 'tat_ach', availability: 'released', served: ['P2:da_la:tat_ach:1'], undetermined: [], responseDigest: '759326f8684ebed213ef0a8e6e28de91bfde7cea96e3dabaf31eab828cdaa5b0' },
         ]),
     },
@@ -377,14 +377,14 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
     const v3Artifact = JSON.parse(readFileSync(join(BACKEND_DIR, 'src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
     const v3Released = v3Artifact.candidates.filter((c) => c.publication === 'released');
     const v3Withheld = v3Artifact.candidates.filter((c) => c.publication === 'withheld');
-    assert.equal(v3Artifact.candidates.length, 1255);
-    assert.equal(v3Released.length, 1246);
-    assert.equal(v3Withheld.length, 9);
+    assert.equal(v3Artifact.candidates.length, 1274);
+    assert.equal(v3Released.length, 1266);
+    assert.equal(v3Withheld.length, 8);
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
     assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17');
-    // Full non-shallow repo authorizes all 1246 released records; shallow/Git-less repo fails closed to the 123 undeclared records.
+    // Full non-shallow repo authorizes all 1266 released records; shallow/Git-less repo fails closed to the 123 undeclared records.
     const activeIds = defaultV3Release.activeDecisionIds();
-    assert.equal(defaultV3Release.releasedCount(), activeIds === null ? 123 : 1246);
+    assert.equal(defaultV3Release.releasedCount(), activeIds === null ? 123 : 1266);
 
     const starArtifact = JSON.parse(readFileSync(join(BACKEND_DIR, 'src/knowledge/stars/star-release.v2.json'), 'utf8'));
     assert.equal(starArtifact.stars.length, 14);

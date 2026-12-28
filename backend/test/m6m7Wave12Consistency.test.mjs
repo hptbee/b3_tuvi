@@ -225,14 +225,14 @@ test('4: positive vs countervailing evidence preservation with zero numeric nett
     const r2 = auditM6M7ConsistencyOnChart(crossPalaceCase.input, { viewDate: crossPalaceCase.viewDate });
     assert.equal(r2.ok, true);
     assert.equal(r2.countervailingAudit.polarityCounts.favourable, 27);
-    assert.equal(r2.countervailingAudit.polarityCounts.unfavourable, 22);
-    assert.equal(r2.countervailingAudit.polarityCounts.mixed, 25);
-    assert.equal(r2.countervailingAudit.adversePreservation.totalAdverseUnits, 47);
+    assert.equal(r2.countervailingAudit.polarityCounts.unfavourable, 23);
+    assert.equal(r2.countervailingAudit.polarityCounts.mixed, 27);
+    assert.equal(r2.countervailingAudit.adversePreservation.totalAdverseUnits, 50);
     assert.equal(r2.countervailingAudit.adversePreservation.allAdverseUnitsPreserved, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.privateCountervailingRemediated, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.sharedRuntimeCountervailingSynced, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.palaceLevelGroupCount, 11);
-    assert.equal(r2.countervailingAudit.countervailingCoverage.chartWideCountervailing.countervailingPairs.length, 1269);
+    assert.equal(r2.countervailingAudit.countervailingCoverage.chartWideCountervailing.countervailingPairs.length, 1350);
     assert.ok(r2.countervailingAudit.countervailingCoverage.nonMenhTptcCountervailingPalaces.length > 0);
     assert.equal(r2.privateGapCodes.length, 0);
     assert.equal(r2.anti1SharedRuntimeGapCodes.length, 0);
@@ -454,13 +454,13 @@ test('8: strict live HTTP public-route isolation leak-guard across /api/released
         path.join(BACKEND_DIR, 'server.js'),
         path.join(REPO_ROOT, 'deploy', 'backend.Dockerfile'),
     ];
+    const synthRouteAbs = path.join(BACKEND_DIR, 'src', 'routes', 'structuralSynthesisRoutes.js');
     for (const filePath of staticTargets) {
         if (!fs.existsSync(filePath)) continue;
-        const text = fs.readFileSync(filePath, 'utf8');
-        assert.equal(
-            /\bm6m7ConsistencyAuditor\b/.test(text),
-            false,
-            `Public/frontend/server/Docker file must not reference m6m7ConsistencyAuditor: ${filePath}`
-        );
+        const lines = fs.readFileSync(filePath, 'utf8').split('\n').filter((line) => /\bm6m7ConsistencyAuditor\b/.test(line));
+        if (!lines.length) continue;
+        // Exempt only the defensive leak-guard regex literal in structuralSynthesisRoutes.js FORBIDDEN_PUBLIC_LEAK_SCHEMA_PATTERNS.
+        if (filePath === synthRouteAbs && lines.every((line) => /^\s*\/m6m7ConsistencyAuditor\/i,?\s*$/.test(line))) continue;
+        assert.fail(`Public/frontend/server/Docker file must not reference m6m7ConsistencyAuditor: ${filePath}`);
     }
 });

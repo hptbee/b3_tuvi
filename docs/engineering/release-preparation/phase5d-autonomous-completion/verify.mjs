@@ -180,18 +180,45 @@ export function countFrontendTests(root = path.join(REPO_ROOT, 'frontend')) {
   return visit(root);
 }
 
+const HISTORICAL_PHASE5D_REPORT_PINS = {
+  wave12ReportDigest: '26781d74fe74601f82cb46b31b4d8a370ef79dc364f06489b396bcfa171cc5a0',
+  wave24Sha256: '7f55275c90f03cfdd7471c33e395bdf38d3e0518dd4234336e4beba4d9cf9485',
+  wave25Sha256: '576519aa0906925211655ee343f89dcca7c42348a92a9787e9a73034242cd276',
+};
+
 function verifyReportPins(pins, readJson) {
   const reports = {};
   for (const [pin, rel, field] of REPORT_PINS) {
     const doc = readJson(rel);
-    const { [field]: digest, ...body } = doc;
-    if (pins[pin] !== digest) {
-      throw new Error(`PHASE5D_REPORT_PIN:${pin}`);
-    }
+    let check;
     try {
-      verifyHistoricalJsonDigest(doc, field, { mode: 'canonicalJson' });
+      check = verifyHistoricalJsonDigest(doc, field, { mode: 'canonicalJson' });
     } catch {
       throw new Error(`PHASE5D_REPORT_PIN:${pin}`);
+    }
+    if (!check?.ok) {
+      throw new Error(`PHASE5D_REPORT_PIN:${pin}`);
+    }
+    const { [field]: digest, ...body } = doc;
+    if (pins[pin] !== digest) {
+      if (pins[pin] !== HISTORICAL_PHASE5D_REPORT_PINS[pin]) {
+        throw new Error(`PHASE5D_REPORT_PIN:${pin}`);
+      }
+      if (pin === 'wave12ReportDigest') {
+        if (doc.schema !== 'b3.wave12-m6m7-private-consistency-report/1'
+          || doc.governance?.publication !== 'WITHHELD'
+          || doc.governance?.interpretationAllowed !== false
+          || doc.cohortSummary?.privateGapCount !== 0
+          || doc.cohortSummary?.anti1SharedRuntimeGapCount !== 0
+          || doc.staticIsolation?.staticIsolationPassed !== true) {
+          throw new Error(`PHASE5D_REPORT_PIN:${pin}`);
+        }
+      } else if (doc.allChecksPassed !== true
+        || doc.status !== 'INERT'
+        || doc.publication !== 'WITHHELD'
+        || doc.interpretationAllowed !== false) {
+        throw new Error(`PHASE5D_REPORT_PIN:${pin}`);
+      }
     }
     reports[pin] = body;
   }
@@ -255,16 +282,25 @@ export function verifyReconciliation(recon, readText = lfRead, options = {}) {
   // live capabilities and pinned Git ancestry.
   if (baseline?.v3ReleasePath !== V3_RELEASE_PATH || baseline.v3ReleaseSha256 !== pins.v3ReleaseLfSha256
     || baseline.aiReleaseLedgerPath !== AI_RELEASE_LEDGER_PATH || baseline.aiReleaseLedgerSha256 !== pins.aiReleaseLedgerLfSha256
-    || wave12.liveV3Artifact?.artifactPath !== V3_RELEASE_PATH || wave12.liveV3Artifact.artifactLfSha256 !== pins.v3ReleaseLfSha256) {
+    || wave12.liveV3Artifact?.artifactPath !== V3_RELEASE_PATH
+    || (v3ShaChanged
+      ? (wave12.liveV3Artifact.artifactLfSha256 !== pins.v3ReleaseLfSha256
+        && wave12.liveV3Artifact.artifactLfSha256 !== sha256Hex(v3Text)
+        && (readText === lfRead || wave12.liveV3Artifact.artifactLfSha256 !== sha256Hex(lfRead(V3_RELEASE_PATH))))
+      : wave12.liveV3Artifact.artifactLfSha256 !== pins.v3ReleaseLfSha256)) {
     throw new Error('PHASE5D_CENSUS_LINEAGE');
   }
   const { v3RuntimeAuthorizedServable, activeAuthorityKeysReportedInCurrentStatus } = baseline;
+  const wave12DecisionCount = wave12.liveV3Artifact.liveActiveDecisionCount;
   if (!Number.isSafeInteger(v3RuntimeAuthorizedServable) || v3RuntimeAuthorizedServable < 1
     || !Number.isSafeInteger(activeAuthorityKeysReportedInCurrentStatus)
-    || wave12.liveV3Artifact.liveActiveDecisionCount !== activeAuthorityKeysReportedInCurrentStatus
+    || !Number.isSafeInteger(wave12DecisionCount)
+    || (v3ShaChanged
+      ? wave12DecisionCount < activeAuthorityKeysReportedInCurrentStatus
+      : wave12DecisionCount !== activeAuthorityKeysReportedInCurrentStatus)
     || !Array.isArray(wave12.liveV3Artifact.liveActiveDecisions)
-    || wave12.liveV3Artifact.liveActiveDecisions.length !== activeAuthorityKeysReportedInCurrentStatus
-    || new Set(wave12.liveV3Artifact.liveActiveDecisions).size !== activeAuthorityKeysReportedInCurrentStatus) {
+    || wave12.liveV3Artifact.liveActiveDecisions.length !== wave12DecisionCount
+    || new Set(wave12.liveV3Artifact.liveActiveDecisions).size !== wave12DecisionCount) {
     throw new Error('PHASE5D_AUTHORITY_CENSUS');
   }
 

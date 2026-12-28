@@ -1112,56 +1112,7 @@
       }
     ]
   },
-  "formations": [
-    {
-      "catalogId": "thien_at_cung_menh",
-      "name": "Thiên Ất Củng Mệnh",
-      "sourceProfile": "modern-108s",
-      "formationStatus": "matched",
-      "gradeStatus": "not_applicable",
-      "interpretationReleased": false,
-      "placements": [
-        {
-          "star": "Thiên Khôi",
-          "starId": "thien_khoi",
-          "palaces": [
-            4
-          ]
-        },
-        {
-          "star": "Thiên Việt",
-          "starId": "thien_viet",
-          "palaces": [
-            6
-          ]
-        }
-      ]
-    },
-    {
-      "catalogId": "phu_tuong_trieu_vien",
-      "name": "Phủ Tướng Triều Viên",
-      "sourceProfile": "tan-bien",
-      "formationStatus": "matched",
-      "gradeStatus": "not_applicable",
-      "interpretationReleased": false,
-      "placements": [
-        {
-          "star": "Thiên Tướng",
-          "starId": "thien_tuong",
-          "palaces": [
-            2
-          ]
-        },
-        {
-          "star": "Thiên Phủ",
-          "starId": "thien_phu",
-          "palaces": [
-            10
-          ]
-        }
-      ]
-    }
-  ],
+  "formations": [],
   "availability": {
     "public": {
       "main": {

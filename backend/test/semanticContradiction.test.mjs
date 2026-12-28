@@ -448,7 +448,9 @@ test('(d) section 7 tuples reproduce the documented co-fire through the real eli
         }
         if (record.formation) {
             const statement = analysis.statements.find((s) => !s.thanOverlay && s.functionId === row.palace);
-            assert.ok(statement.formulaEvaluations.some((f) => f.catalogId === record.formation), `${row.id}: formation co-fires`);
+            // hoa_cai_cu_phu_the (C17/C18) was quarantined from public formulaEvaluations in P6E-T001 (d8ef9163).
+            const quarantined = record.formation === 'hoa_cai_cu_phu_the';
+            assert.equal(statement.formulaEvaluations.some((f) => f.catalogId === record.formation), !quarantined, `${row.id}: formation co-fires`);
             const profiles = FORMULAS.find((f) => f.id === record.formation).variants.map((v) => v.profile);
             assert.ok(profiles.includes(record.formationSourceProfile), row.id);
             assert.equal(CLAIMS.find((c) => c.claimId === record.claim).sourceProfile, record.claimSourceProfile, row.id);
@@ -503,8 +505,8 @@ test('(e) 1152 cohort charts: activeEffect NONE everywhere; structural states an
     assert.equal(byState.UNRESOLVED, cofire.reduce((n, row) => n + row.charts, 0));
     assert.deepEqual(declared, { COMPLEMENTARY: 2 });
     assert.equal(records, byState.UNRESOLVED + byState.DISTINCT_CONTEXT);
-    // Formation co-fire: C2 2 charts (CONTRADICTION_FRAMEWORK section 2), C17 4 and C18 2 (contract measurement note).
-    assert.deepEqual(formation, { C2: 2, C17: 4, C18: 2 });
+    // Formation co-fire: C2 2 charts (C17/C18 hoa_cai_cu_phu_the quarantined in P6E-T001 d8ef9163).
+    assert.deepEqual(formation, { C2: 2 });
     assert.equal(syntheticActive, 2);
 });
 

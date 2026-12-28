@@ -343,8 +343,11 @@ test('Phase F 8 (F6.4-1..3): d5BorrowingEvidence enforces opposite-palace Tuan/T
     assert.equal(rNonOpp.reason, 'INVALID_OPPOSITE_PALACE_GEOMETRY');
 
     // Authority gate remains fail-closed without MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1
-    const closedMenh = evaluateD5MenhStructuralGeometry(nonOppDi, liveAuthority);
+    const closedMenh = evaluateD5MenhStructuralGeometry(nonOppDi, null);
     assert.equal(closedMenh.status, 'UNRESOLVED_AUTHORITY');
+    // Under live adopted Scope-006/007 authority, geometry validation returns NOT_EVALUABLE on malformed opposite-palace input.
+    const liveMenh = evaluateD5MenhStructuralGeometry(nonOppDi, liveAuthority);
+    assert.equal(liveMenh.status, 'NOT_EVALUABLE');
 });
 
 test('Phase F 9 (P6E-T004 AC3): A-30 dual Tam Khong definitions and 4-school VCD locators are pure, frozen, repo-grounded, and keep D5-S2 WITHHELD', () => {

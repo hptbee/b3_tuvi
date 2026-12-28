@@ -1,45 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CONTEXT_STAR_NAMES } from '../tuvi/publicStarIdentities';
-import { SUPPORTING_STARS, mapPublicStarIdentity } from '../tuvi/starKnowledge';
 import useStarKnowledge from '../tuvi/useStarKnowledge';
 import { ReleasedStarKnowledge } from '../components/StarMeaningPanel';
 import { STATUS_TEXT, starKnowledgePresentation } from '../components/starKnowledgePresentation';
+import { GLOSSARY_MAJOR_STARS, GLOSSARY_STARS, GLOSSARY_SUPPORTING_STARS, foldVi } from './starGlossaryData';
 import './Pages.css';
 
 const RETRYABLE_GLOSSARY_STATUSES = new Set(['network_failure', 'server_error', 'rate_limited']);
-
-const foldVi = (value) => String(value ?? '')
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '')
-  .replace(/đ/g, 'd')
-  .replace(/Đ/g, 'D')
-  .toLowerCase()
-  .trim();
-
-export const GLOSSARY_MAJOR_STARS = Object.freeze(
-  Object.entries(CONTEXT_STAR_NAMES)
-    .filter(([starId, name]) => Boolean(mapPublicStarIdentity({ starId, name })))
-    .map(([starId, name]) => Object.freeze({
-      starId,
-      name,
-      group: 'major',
-      groupLabel: 'Chính tinh',
-      searchKey: foldVi(name),
-    }))
-);
-
-export const GLOSSARY_SUPPORTING_STARS = Object.freeze(
-  Object.entries(SUPPORTING_STARS).map(([starId, name]) => Object.freeze({
-    starId,
-    name,
-    group: 'supporting',
-    groupLabel: 'Phụ tinh',
-    searchKey: foldVi(name),
-  }))
-);
-
-export const GLOSSARY_STARS = Object.freeze([...GLOSSARY_MAJOR_STARS, ...GLOSSARY_SUPPORTING_STARS]);
 
 function StarGlossary({ client = null }) {
   const [group, setGroup] = useState('all');

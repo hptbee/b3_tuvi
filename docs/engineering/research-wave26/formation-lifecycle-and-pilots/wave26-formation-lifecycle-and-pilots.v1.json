@@ -57,7 +57,7 @@
     "ok": true,
     "totalCatalogEntries": 63,
     "structuralDispositionFormula": "36 + 12 + 10 + 1 + 4 = 63 / 63",
-    "liveReleasedP3FormationsCount": 10,
+    "liveReleasedP3FormationsCount": 21,
     "conflates63DispositionWith63Released": false,
     "countsByClassification": {
       "STRUCTURALLY_IMPLEMENTED": 58,
@@ -65,7 +65,7 @@
       "CONDITIONS_COMPLETE": 1,
       "REVIEW_READY": 1,
       "RELEASE_ELIGIBLE": 1,
-      "RELEASED": 4,
+      "RELEASED": 6,
       "TEMPORAL_ONLY": 1,
       "REMAPPED": 1,
       "DEPRECATED": 3,
@@ -77,11 +77,11 @@
       "CONDITIONS_COMPLETE": 0,
       "REVIEW_READY": 0,
       "RELEASE_ELIGIBLE": 0,
-      "RELEASED": 4,
+      "RELEASED": 6,
       "TEMPORAL_ONLY": 1,
       "REMAPPED": 1,
       "DEPRECATED": 3,
-      "EXTERNALLY_BLOCKED": 54
+      "EXTERNALLY_BLOCKED": 52
     },
     "cohorts": {
       "p0PilotReviewReady": [
@@ -104,7 +104,7 @@
         "combo_51"
       ]
     },
-    "reconciliationDigestSha256": "c193a2261c7f9cc240a077920992f422668614c00f13dac35e114e2ecfda53e5"
+    "reconciliationDigestSha256": "8c02b20db826a779223d585d0f93c274a09ea886c1ba348dff6b81b6767ce636"
   },
   "phaseB2DeclarativeParityChecks": {
     "catalogSpecCountMatches27": true,
@@ -134,7 +134,7 @@
   },
   "phaseB4FdP328HandoffPin": {
     "artifactPath": "docs/engineering/research-wave26/formation-lifecycle-and-pilots/fd-p3-28-release-ready-handoff.v1.json",
-    "artifactSha256": "929950ad84f99d3637742b90c8cdc9ffe0296d5d45a1ea3bf5d1098ef0a4fe7d",
+    "artifactSha256": "fa750d6856f76719289534df9186cda6577a7ee0839598afa4bb0f8ce540f300",
     "ok": true
   },
   "phaseB5CohortsHandoffPin": {
@@ -155,5 +155,5 @@
   "winnerProfileId": null,
   "sourceAuthentication": "UNRESOLVED",
   "rights": "UNRESOLVED",
-  "artifactSha256": "cb4d29abd5d191b0c901658984abdc2569535585a8a065c46b0349c4b9eedd6e"
+  "artifactSha256": "9944548a4b37b81cb5cc7c4a821117df7ed38f756e90eae586da7eb358a93b30"
 }

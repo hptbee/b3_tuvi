@@ -171,9 +171,14 @@ test('isolation & purity: operatorsGatedExt.js has LF-only endings, zero banned 
 
     const appFiles = [...walkFiles(join(backendDir, 'src')), ...walkFiles(join(repoRoot, 'frontend', 'src'))];
     assert.ok(appFiles.length > 100);
+    // Defensive blocklist entry `'formationsV3Ext',` in structuralSynthesisRoutes.js FORBIDDEN_PUBLIC_LEAK_KEYS is permitted; operatorsGatedExt stays strictly 0 hits.
+    const synthRoute = join(backendDir, 'src', 'routes', 'structuralSynthesisRoutes.js');
     const leaks = appFiles.filter((f) => {
-        const txt = readFileSync(f, 'utf8');
-        return txt.includes('formationsV3Ext') || txt.includes('operatorsGatedExt');
+        const lines = readFileSync(f, 'utf8').split('\n');
+        if (lines.some((l) => l.includes('operatorsGatedExt'))) return true;
+        const hits = lines.filter((l) => l.includes('formationsV3Ext'));
+        if (!hits.length) return false;
+        return f !== synthRoute || !hits.every((l) => /^\s*'formationsV3Ext',?\s*$/.test(l));
     });
     assert.deepEqual(leaks, []);
 

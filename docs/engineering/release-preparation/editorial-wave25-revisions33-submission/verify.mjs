@@ -26,6 +26,7 @@ import {
   validPublicContent,
   validPublicEditorial,
 } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
+import { trineDisclosureOf } from '../../../../backend/test/v3TrineDisclosure.test.mjs';
 import { qaFindingReportPath, RECORDED_V3_QA_FINDINGS } from '../../../../backend/src/knowledge/v3Release/v3Revisions.js';
 import { checkMarkdownFile } from '../../../../scripts/check-doc-links.mjs';
 import {
@@ -234,7 +235,7 @@ export function verifyWave25Revisions33Submission() {
   assertCondition(!liveInputs.revisionProblem, `live readV3Inputs revisionProblem: ${liveInputs.revisionProblem}`);
   const liveByStar = new Map(JSON.parse(liveInputs.packet).records.map((r) => [r.starId, r]));
   const liveCandidates = liveArtifact.candidates.map((c) => liveByStar.get(c.candidateId));
-  const livePrF = trineFindingsWith(liveCandidates, liveBaseline.unitIds, pr968TrineDisclosureOf);
+  const livePrF = trineFindingsWith(liveCandidates, liveBaseline.unitIds, trineDisclosureOf);
   assertCondition(livePrF.hard.length === 0 && livePrF.newOffenders.length === 0, 'Live PR #968 trine lint must yield 0 hard + 0 new');
   const candidates = artifact.candidates.map((c) => byStar.get(c.candidateId));
   const baseline = JSON.parse(gitShow('backend/test/fixtures/v3TrineDisclosureBaseline.json'));

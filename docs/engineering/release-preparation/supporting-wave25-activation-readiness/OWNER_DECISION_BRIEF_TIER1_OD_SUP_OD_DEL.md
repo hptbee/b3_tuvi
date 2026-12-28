@@ -4,7 +4,7 @@
 > **STRICTLY `INERT` / `WITHHELD` — ZERO LIVE AUTHORITY MUTATION OR OWNER CONSENT IMPLIED:**
 > - `ownerAuthorized: false`, `releaseAuthorized: false`, `isPermissionToPublish: false`, `claimedReleasedDelta: 0`, `sourceAuthentication: "UNRESOLVED"`, `rights: "UNRESOLVED"`.
 > - This brief prepares exact reviewed commits, pinned digests, two-PR adoption instructions, and remaining gates for Owner inspection. It does **not** record Owner consent, adopt any contract, or publish any unit.
-> - Paired machine manifest: [`tier1-33-unit-submission-manifest.v1.json`](./tier1-33-unit-submission-manifest.v1.json) (`lfSha256`: `6a554c866399d52a349658dfe73ef61dc28184ecd95200baca294396f0190804`, `packageSha256`: `50a4cd3e90890a3c7840af52e41ef666274b1e5a14633082df713e7b06f4d18e`).
+> - Paired machine manifest: [`tier1-33-unit-submission-manifest.v1.json`](./tier1-33-unit-submission-manifest.v1.json) (`lfSha256`: `662f9fd035b2922928847fee09b9aa75bb4ad6d14cef499436693ba401c3b0ee`, `packageSha256`: `547078f2728c76131e9c57487689d7a7aad97390ef210301627380c3ecd4a8b9`).
 > - Paired census v2 reconciliation: [`successor.v2.json`](../supporting-wave19-canonical-948-census/successor.v2.json) (`lfSha256`: `cf0b21a577883ad369d174b4e12ebcf58e5cf0a5eb2520355c84ff917ec74076`, `packageSha256`: `1070ed03fed81582a8d7ebb33d76f17b9a261aada8e9f9d4ab46da07bf878d7e`).
 
 ---
@@ -34,7 +34,7 @@
 
 | Artifact | Path | LF SHA-256 | `packageSha256` |
 | --- | --- | --- | --- |
-| Wave 25 Manifest | [`tier1-33-unit-submission-manifest.v1.json`](./tier1-33-unit-submission-manifest.v1.json) | `6a554c866399d52a349658dfe73ef61dc28184ecd95200baca294396f0190804` | `50a4cd3e90890a3c7840af52e41ef666274b1e5a14633082df713e7b06f4d18e` |
+| Wave 25 Manifest | [`tier1-33-unit-submission-manifest.v1.json`](./tier1-33-unit-submission-manifest.v1.json) | `662f9fd035b2922928847fee09b9aa75bb4ad6d14cef499436693ba401c3b0ee` | `547078f2728c76131e9c57487689d7a7aad97390ef210301627380c3ecd4a8b9` |
 | Wave 24 Tier-1 (`#999`) | [`wave24-tier1-and-decisions.v1.json`](../supporting-wave24-tier1-and-decisions/wave24-tier1-and-decisions.v1.json) | `57cfbaa34c7f8b09148aa2a26e4128f8f5fddc9635455abd6459fc207094d7fd` | `13f276f9f8cd5bc10d5dbb87c4d1f879f36ccb7d61f81c97d4678ce49ce0e47b` |
 | Wave 24 Quality (`#997`) | [`wave24-supporting-quality-and-cohorts.v1.json`](../supporting-wave24-quality-and-cohorts/wave24-supporting-quality-and-cohorts.v1.json) | `e9e6eab07b059a8598bee9fe5a72ff6d399c68834d449e423c2e52aad6cabad7` | `0b50abb95717421488a0376f84a64bfe486e9ebe41b585f422dcd5a5537171e9` |
 | PR `#928` Pure-J2 v2 | [`tier1-pure-j2-editorial-remediated.v2.json`](../supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json) | `1986da184d32d0c3c17a2215d5dc5e677b60d2aa5a25081dea9e3cc506e35ef8` | `17d279b9e90c4e1ea0d51fa66acc2ddf0cee263247fc75144aa99962b5575fb5` |
@@ -85,7 +85,7 @@ Because [`adapters.js`](../../../../backend/src/knowledge/semantics/autonomousAu
 
 ### 5.1 `M3:menh:that_sat:19` Candidate (`#931`) & `M3:menh:liem_trinh:09` Invariance
 - Staged `#931` candidate ([`that-sat-19-revisions-32-candidate.v1.json`](../chinhtinh-wave15-that-sat-19/that-sat-19-revisions-32-candidate.v1.json), `lfSha256`: `20e3b2853f343b3864a979fcffd93c197a7603482b4f7c9cad8e73d5439f0e8e`; assignable to the next contiguous `REVISIONS-N.json` slot upon activation since `REVISIONS-32..33` landed `V3-QA-11..26`) has `candidateContentDigest = 2fff637ebaad0e170834cdc7e5b3f2f9d83a97766d3490ae8ee3b1e5900b6616` and addresses all 5 Low editorial findings; it remains **unmerged/not staged in live `revisions/`** awaiting Owner & Round-2 `gemini-4-carbon-high` activation.
-- Isolated opt-in channel [`wave2ThatSat19IsolatedSuccessor.js`](../../../../backend/src/knowledge/semantics/interpretationV3/wave2ThatSat19IsolatedSuccessor.js) (handoff [`wave16-that-sat-19-isolated-handoff.v1.json`](../chinhtinh-wave16-isolated-loader/wave16-that-sat-19-isolated-handoff.v1.json), `lfSha256`: `c32aaa4a54abdc2ed7885fcbdc0351e7580d2a5de04a21ba39f0ef9f71032b3d`) keeps frozen `wave2-*` untouched and preserves **`0/237` digest drift** on `M3:menh:liem_trinh:09` (`v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5`, `18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b`). Conditional activation yields `+0` distinct Major cells (`155/168` unchanged) and `+1` Mệnh unit (`203 -> 204`).
+- Isolated opt-in channel [`wave2ThatSat19IsolatedSuccessor.js`](../../../../backend/src/knowledge/semantics/interpretationV3/wave2ThatSat19IsolatedSuccessor.js) (handoff [`wave16-that-sat-19-isolated-handoff.v1.json`](../chinhtinh-wave16-isolated-loader/wave16-that-sat-19-isolated-handoff.v1.json), `lfSha256`: `c358bf861fd16124a2eb4c6973ece91b42c072372833e4b669d60bbf4bb48c89`) keeps frozen `wave2-*` untouched and preserves **`0/237` digest drift** on `M3:menh:liem_trinh:09` (`v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5`, `18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b`). Conditional activation yields `+0` distinct Major cells (`155/168` unchanged) and `+1` Mệnh unit (`203 -> 204`).
 
 ### 5.2 CT13 Owner/Human Decision Prioritization (`13` Missing Major Cells: `5` Contextual vs `8` No-New-Primary)
 - **Tier A — `5` Newly Contextualized Cells (Zero Overclaiming Policy):**

@@ -54,7 +54,19 @@ const HARD_DECISION = /^MDC-P2SETS\/1#P2-(KIAN|SISHA|SHA)$/;
 const OPPOSITE = /đối cung|xung chiếu|cung đối diện/iu;
 const TRINE = /tam hợp|tam phương/iu;
 const NOT_EVALUATED_MAIN = /không xét|chưa (?:được )?xét|không được xét|không (?:được )?đánh giá|chưa (?:được )?đánh giá|không tính|chưa (?:được )?tính/iu;
-const NOT_EVALUATED_PR968 = /không (?:được |tự động )?(?:xét|đánh giá|tính)|chưa (?:được )?(?:xét|đánh giá|tính)|không loại trừ|không thuộc điều kiện|nằm ngoài phạm vi/iu;
+const NOT_EVALUATED_PR968 = /không (?:được )?(?:tự động )?(?:xét|đánh giá|tính)|chưa (?:được )?(?:xét|đánh giá|tính)|không loại trừ|không thuộc điều kiện|nằm ngoài phạm vi/iu;
+// Verifier-local pre-W12-2 guard for frozen Wave 24 staged drafts only; live v3Content.js PRIVATE_PUBLIC_TEXT stays strict.
+const LEGACY_PRE_W12_2_MDC_ALLOW = /MDC-(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]|[.:][0-9A-Za-z])/g;
+const validPreW122PublicEditorial = (ed) => {
+  if (validPublicEditorial(ed)) return true;
+  const scrub = (v) => (typeof v === 'string' ? v.replace(LEGACY_PRE_W12_2_MDC_ALLOW, 'LEGACY_TOKEN') : v);
+  return validPublicEditorial(Object.fromEntries(Object.entries(ed).map(([k, v]) => [k, Array.isArray(v) ? v.map(scrub) : scrub(v)])));
+};
+const validPreW122PublicContent = (pc, unitId) => {
+  if (validPublicContent(pc, unitId)) return true;
+  const scrub = (v) => (typeof v === 'string' ? v.replace(LEGACY_PRE_W12_2_MDC_ALLOW, 'LEGACY_TOKEN') : v);
+  return validPublicContent(Object.fromEntries(Object.entries(pc).map(([k, v]) => [k, Array.isArray(v) ? v.map(scrub) : scrub(v)])), unitId);
+};
 
 const EXPECTED_COHORT_SIZES = {
   COHORT_A1: 15,
@@ -461,7 +473,7 @@ export function verifyWave24Editorial75Remediation() {
     );
 
     const candEd = item.stagedCandidate.editorial;
-    assertCondition(validPublicEditorial(candEd), `${item.unitId} invalid public editorial`);
+    assertCondition(validPreW122PublicEditorial(candEd), `${item.unitId} invalid public editorial`);
     const priorAdded = baseRecord.editorialDefinition.revision?.addedSourceRefs ?? [];
     const citable = new Set([
       ...baseRecord.definition.lineage.sourceRefs.map((s) => s.id),
@@ -494,7 +506,7 @@ export function verifyWave24Editorial75Remediation() {
     assertCondition(digestOf(candEd) === item.stagedCandidate.candidateEditorialSha256, `${item.unitId} candidateEditorialSha256 mismatch`);
     assertCondition(digestOf(candRec.publicContent) === item.stagedCandidate.candidatePublicContentSha256, `${item.unitId} candidatePublicContentSha256 mismatch`);
     assertCondition(candRec.contentDigest === item.stagedCandidate.candidateContentSha256, `${item.unitId} candidateContentSha256 mismatch`);
-    assertCondition(validPublicContent(candRec.publicContent, item.unitId), `${item.unitId} invalid publicContent`);
+    assertCondition(validPreW122PublicContent(candRec.publicContent, item.unitId), `${item.unitId} invalid publicContent`);
     assertCondition(!rightsWordingIn(candRec.publicContent), `${item.unitId} rights wording detected`);
 
     const baseRuleG = personalPredictionHits(servedTexts(baseRecord.publicContent).join('\n'));

@@ -7,7 +7,8 @@ import { hourBranchIndex } from '../../../../backend/src/engine/hourBranch.js';
 import { normalizeChart } from '../../../../backend/src/engine/normalizeChart.js';
 import { calculateTuVi } from '../../../../backend/src/engine/tuviRules.mjs';
 import { UNVERIFIED_SOURCE_NOTE } from '../../tuvi/publicProvenance';
-import BirthHourPage, { buildLaSoHref } from './BirthHourPage';
+import BirthHourPage from './BirthHourPage';
+import { buildLaSoHref } from './laSoHref';
 
 const tuViChartPropsLog = [];
 vi.mock('../../components/TuViChart', async (importOriginal) => {

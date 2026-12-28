@@ -15,7 +15,6 @@ const boxes = Object.fromEntries(Array.from({ length: 12 }, (_, index) => [index
 const info = { menh: 1, boxes };
 const star = { key: 'tu_vi', starId: 'tu_vi', name: 'Tử Vi', list: 'major', brightness: 'M', brightnessLabel: 'Miếu' };
 const palace = { id: 1, cungName: 'MỆNH', stars: [star] };
-const chart = { palaces: { 1: palace } };
 const released = {
   schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general',
   publication: { state: 'released', audience: 'public' }, provenance: { sourceAuthentication: 'authenticated' },

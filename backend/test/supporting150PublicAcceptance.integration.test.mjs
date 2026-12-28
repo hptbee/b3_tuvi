@@ -125,6 +125,7 @@ function checkPrivateBoundary(response, body) {
 }
 
 test('committed public routes serve every released supporting cell and isolate prepared cohorts', async t => {
+    defaultV3Release.warm();
     const server = createApp({ publicRateLimit: { limit: 2000 } }).listen(0, '127.0.0.1');
     await new Promise((resolve, reject) => {
         server.once('listening', resolve);
@@ -145,13 +146,15 @@ test('committed public routes serve every released supporting cell and isolate p
 
     const released = artifact.candidates.filter(record => record.publication === 'released');
     const releasedPhuTinh = released.filter(record => getStarById(record.publicContent.starId)?.category === 'phu_tinh');
-    assert.equal(releasedPhuTinh.length, 1010);
+    assert.equal(releasedPhuTinh.length, 1017);
     const supporting = releasedPhuTinh.filter(record => !unitIdOf(record.candidateId).startsWith('P3:'));
     const select = ({ publicContent: { starId, palace } }) => ({ starId, palaceId: palace });
     const dto = record => ({ ...record.publicContent, applicability: 'APPLIES', provenance: record.provenance });
     const matchesRecord = (item, record) => {
         const uid = unitIdOf(record.candidateId);
-        return isDeepStrictEqual(item, levelCSet.has(uid) ? { ...dto(record), regime: 'derived_rule' } : dto(record));
+        if (!levelCSet.has(uid)) return isDeepStrictEqual(item, dto(record));
+        const expectedRegime = explicitCells.has(key(select(record))) ? 'derived_fallback' : 'derived_rule';
+        return isDeepStrictEqual(item, { ...dto(record), regime: expectedRegime });
     };
     const key = ({ starId, palaceId }) => `${starId}:${palaceId}`;
     const releasedCells = new Set(supporting.map(row => key(select(row))));
@@ -160,7 +163,7 @@ test('committed public routes serve every released supporting cell and isolate p
             .filter(r => !levelCSet.has(unitIdOf(r.candidateId)))
             .map(r => key(select(r))),
     );
-    assert.equal(supporting.length, 1008);
+    assert.equal(supporting.length, 1011);
     assert.deepEqual(new Set(supporting.map(row => unitIdOf(row.candidateId))), new Set(positives.keys()));
 
     for (const record of supporting) {
@@ -174,6 +177,10 @@ test('committed public routes serve every released supporting cell and isolate p
         if (levelCSet.has(unit) && explicitCells.has(key(selection))) {
             assert.ok(data.interpretations.every(item => item.regime !== 'derived_rule'), `${unit}: explicit P2 suppresses derived_rule`);
             assert.ok(data.interpretations.every(item => cellRecords.some(r => matchesRecord(item, r))), unit);
+            if (data.interpretations.some(item => item.regime === 'derived_fallback')) {
+                assert.equal(data.interpretations.length, 1, unit);
+                assert.ok(matchesRecord(data.interpretations[0], record), unit);
+            }
             continue;
         }
         assert.equal(data.availability, 'released', unit);

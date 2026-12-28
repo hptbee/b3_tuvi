@@ -81,7 +81,7 @@ function dedupeSupportingItems(interpretations,palaceId,seenFormations,starId=''
  }
  return filtered;
 }
-function SupportingStarEntry({starId,palaceId,palaceName,entry,dedupedItems,onRetry,headingLevel=4}){
+function SupportingStarEntry({starId,palaceName,entry,dedupedItems,onRetry,headingLevel=4}){
  const starName=CONTEXT_STAR_NAMES[starId]||starId;
  if(!entry||entry.status==='loading'){
   return <p className="chart-readings-neutral" role="status" aria-live="polite">Đang tải diễn giải phụ tinh {starName}…</p>;

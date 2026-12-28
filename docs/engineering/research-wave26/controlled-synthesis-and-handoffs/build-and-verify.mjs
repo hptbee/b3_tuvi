@@ -197,8 +197,8 @@ const L6_LIVE_COUNT_CHECK = 'l6Catalog63Exact10PublicP3And27Specs';
 const L6_ARCHIVE_COUNT_CHECK = 'l6Catalog63ZeroReleasedAnd27Specs';
 // Integrated Phase 6A/6B formation, temporal & synthesis hardening updates L6_FORMATION_LIFECYCLE
 // and whole-chart ten-level synthesis digests while keeping historical checks intact.
-const PHASE6A_LIVE_SYNTHESIS_DIGEST = '1e411e667b92e87bfe5c71f70ac69839844d9c5fe45218ab7a4bc0019eece58d';
-const PHASE6A_DEFAULT_SYNTHESIS_DIGEST = '24ab3e65f7df29a70e4e902d23961e763cb0b908761d62eeef85a0090f220a1a';
+const PHASE6A_LIVE_SYNTHESIS_DIGEST = '75d2d4c42a97981442c762d7c4b0775c0245200a48175c3a1537d17308af0d2a';
+const PHASE6A_DEFAULT_SYNTHESIS_DIGEST = '32f9e57bb957ffbc67823082911159f5f8f70a3a01dc29de50d6cbe19ef105a8';
 
 export function checkLiveL6CatalogInventory(level6, releaseCandidates) {
     const inventory = inspectPhase4V3Inventory(releaseCandidates);

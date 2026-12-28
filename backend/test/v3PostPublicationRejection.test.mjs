@@ -19,7 +19,7 @@ import {compareAiLedgers,headRegistries} from '../../scripts/release/check-star-
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const DOSSIER='docs/engineering/release-preparation/menh-post-publication-audit/reports';
 const read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
-const NOW=Date.parse('2026-12-07T00:00:00Z');
+const NOW=Date.parse('2026-12-28T00:00:00Z');
 const UNITS=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19'];
 const LISTED=UNITS.map(tokenOf);
 const APPROVED_AUDIT=['M3:menh:cu_mon:05','M3:menh:liem_trinh:09'].map(tokenOf);

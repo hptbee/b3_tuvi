@@ -108,9 +108,14 @@ test('isolation & module hygiene: unwired from public src/server, read-only impo
         ...walkFiles(join(REPO_ROOT, 'frontend', 'src'))
     ];
     assert.ok(publicFiles.length > 100);
+    // Defensive blocklist entry `'formationsV3Ext',` in structuralSynthesisRoutes.js FORBIDDEN_PUBLIC_LEAK_KEYS is permitted; specCorpusAdapter stays strictly 0 hits.
+    const synthRoute = join(BACKEND_DIR, 'src', 'routes', 'structuralSynthesisRoutes.js');
     const hits = publicFiles.filter((f) => {
-        const txt = readFileSync(f, 'utf8');
-        return txt.includes('formationsV3Ext') || txt.includes('specCorpusAdapter');
+        const lines = readFileSync(f, 'utf8').split('\n');
+        if (lines.some((l) => l.includes('specCorpusAdapter'))) return true;
+        const extHits = lines.filter((l) => l.includes('formationsV3Ext'));
+        if (!extHits.length) return false;
+        return f !== synthRoute || !extHits.every((l) => /^\s*'formationsV3Ext',?\s*$/.test(l));
     });
     assert.deepEqual(hits, []);
 

@@ -518,10 +518,10 @@ describe('Anti 3 Wave 5 — Cross-Module Shared-Chart Integration (Anti 3 <-> An
         // 5. M6 Live Release Parity (WS-07)
         const m6Parity = hub.verifyM6BridgeLiveReleaseParity([SHARED_BIRTH_INPUT]);
         assert.equal(m6Parity.ok, true);
-        assert.equal(m6Parity.liveV3ReleaseArtifact.totalRegisteredUnits, 1255);
-        assert.equal(m6Parity.liveV3ReleaseArtifact.releasedUnitCount, 1246);
-        assert.equal(m6Parity.liveV3ReleaseArtifact.withheldUnitCount, 9);
-        assert.equal(m6Parity.liveV3ReleaseArtifact.distinctReleasedCellCount, 1094);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.totalRegisteredUnits, 1274);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.releasedUnitCount, 1266);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.withheldUnitCount, 8);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.distinctReleasedCellCount, 1096);
         assert.equal(m6Parity.publication, 'WITHHELD');
 
         // 6. 106-Entry Golden Corpus (WS-09)

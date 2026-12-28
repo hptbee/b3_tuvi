@@ -80,7 +80,7 @@ function assertLfOnly(relPath) {
 }
 
 describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-004 & Consolidated Decisions', () => {
-  it('enforces LF hygiene, static purity, and CONTRACTS (18) / ALL_DECISION_KEYS (48) registration', () => {
+  it('enforces LF hygiene, static purity, and CONTRACTS (33) / ALL_DECISION_KEYS (77) registration', () => {
     assertLfOnly('backend/test/cluster94Contracts.test.mjs');
     const modCode = assertLfOnly('backend/src/knowledge/domain/cluster94Contracts.js');
     const stripped = modCode.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
@@ -90,8 +90,8 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     assert.equal(/import\s*\(\s*[^'"\s)]/.test(stripped), false);
     assert.equal(/domainContracts|attestation/.test(stripped), false);
 
-    assert.equal(CONTRACTS.length, 31);
-    assert.equal(ALL_DECISION_KEYS.length, 75);
+    assert.equal(CONTRACTS.length, 33);
+    assert.equal(ALL_DECISION_KEYS.length, 77);
   });
 
   it('matches od-dom-clusters-94-and-gated-184.v1.json 1:1 across 94 cells, 96 units, 4 clusters, 11 Hao, and grounded non-192 cells', () => {

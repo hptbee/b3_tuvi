@@ -366,12 +366,18 @@ export function runStaticPrivateToPublicIsolationScan(repoRoot = REPO_ROOT) {
     const privateImportRx = /(?:(?:import|export)\b[^;'"]*?\bfrom\s*|import\s*\(\s*|require\s*\(\s*)['"][^'"]*private[\\/]/;
     const privateSymbolRx = /\b(?:formationsV3Ext|formationParity|trungChau60|supportingBridge|supportingWave6|unifiedEvidenceV2|integrationHub|wholeChartPipeline|wave12FormationsExt|crossSchoolTuHoaMatrixExt|m6EvidenceBridge|temporalPilot|m6m7ConsistencyAuditor|goldenChartCorpus)\b/;
 
+    const synthRouteRel = 'backend/src/routes/structuralSynthesisRoutes.js';
+    const synthRouteAllowedLineRx = /^\s*(?:'(?:trungChau60|formationsV3Ext|formationParity)'|\/m6m7ConsistencyAuditor\/i),?\s*$/;
     const backendViolations = [];
     for (const f of [...backendSrcFiles, ...(fs.existsSync(serverFile) ? [serverFile] : [])]) {
+        const rel = path.relative(repoRoot, f).replace(/\\/g, '/');
         const text = fs.readFileSync(f, 'utf8');
         const codeOnly = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-        if (privateImportRx.test(codeOnly) || privateSymbolRx.test(codeOnly)) {
-            backendViolations.push(path.relative(repoRoot, f).replace(/\\/g, '/'));
+        if (privateImportRx.test(codeOnly)) { backendViolations.push(rel); continue; }
+        const rawLines = text.split('\n').filter((line) => privateSymbolRx.test(line));
+        if (rel === synthRouteRel && rawLines.length && rawLines.every((line) => synthRouteAllowedLineRx.test(line))) continue;
+        if (privateSymbolRx.test(codeOnly)) {
+            backendViolations.push(rel);
         }
     }
 

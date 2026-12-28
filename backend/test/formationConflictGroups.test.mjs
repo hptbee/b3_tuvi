@@ -85,9 +85,14 @@ test('private module isolation, purity, LF line endings, and frozen exported con
         ...walkFiles(join(ROOT, 'frontend', 'src'))
     ];
     assert.ok(publicFiles.length > 100);
+    // Defensive blocklist entry `'formationParity',` in structuralSynthesisRoutes.js FORBIDDEN_PUBLIC_LEAK_KEYS is permitted; conflictGroupVerifier stays strictly 0 hits.
+    const synthRoute = join(BACKEND_DIR, 'src', 'routes', 'structuralSynthesisRoutes.js');
     const leaks = publicFiles.filter((f) => {
-        const src = readFileSync(f, 'utf8');
-        return src.includes('formationParity') || src.includes('conflictGroupVerifier');
+        const lines = readFileSync(f, 'utf8').split('\n');
+        if (lines.some((l) => l.includes('conflictGroupVerifier'))) return true;
+        const fpHits = lines.filter((l) => l.includes('formationParity'));
+        if (!fpHits.length) return false;
+        return f !== synthRoute || !fpHits.every((l) => /^\s*'formationParity',?\s*$/.test(l));
     });
     assert.deepEqual(leaks, []);
 

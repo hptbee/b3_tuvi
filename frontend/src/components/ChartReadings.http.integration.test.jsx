@@ -125,7 +125,8 @@ const phaCases=[
  ['uncertain calendar',birth(7,7,1967,18,1),[],false,'not_evaluable'],
  // Literal D-8a witnesses (units files, ENGINE_CAST): solo-host positives and a co-hosted UNRESOLVED.
  ['D-8a 02 and 03 solo (24a contested keeps the chart undetermined)',birth(3,6,1964,22,-1),['10a','02','03'],true,'released'],
- ['D-8a 02, 03 and 24a solo female',birth(17,2,2003,12,-1),['02','03','24a'],false,'released'],
+ // D-8a 02, 03 and 24a solo female: P2M3:pha_quan:menh:25..28 (Rule-E CONTESTED, released in Wave 10 #1152) set selection.undetermined = true.
+ ['D-8a 02, 03 and 24a solo female',birth(17,2,2003,12,-1),['02','03','24a'],true,'released'],
  ['D-8a 02 and 03 co-hosted: UNRESOLVED',birth(24,4,1986,22,1),[],false,'not_evaluable']
 ].map(row=>[...row,'pha_quan']);
 // Literal source-scoped outcomes independently checked by the backend wave regression.
@@ -423,10 +424,10 @@ it('covers every actually released record with a literal real-chart rendering wi
  for(const id of [...witnessed,...failClosedRuntimeCases.map(row=>row[0])]){
   expect(releasedIds.has('v3u-'+Buffer.from(id).toString('base64url')),id).toBe(true);
  }
- // 9 canonical withheld units: 5 P2M3 pha_quan menh historical, 1 unreleased quan_loc batch-1 unit (liem_trinh:quan_loc:1),
+ // 8 canonical withheld units: 5 P2M3 pha_quan menh historical,
  // retired P2:cu_mon:tu_tuc:1 (superseded by :2), supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION),
- // and P3:formation:tai_loc_giap_ma:1 (held on bare 祿 ambiguity).
- const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:liem_trinh:quan_loc:1','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1'];
+ // and P3:formation:tai_loc_giap_ma:1 (held on bare 祿 ambiguity). (P2:liem_trinh:quan_loc:1 was released in W12-1 #1159 via r2.)
+ const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1'];
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
  expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
 });
