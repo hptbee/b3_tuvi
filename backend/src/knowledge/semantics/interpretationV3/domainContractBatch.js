@@ -29,7 +29,7 @@ import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
 import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass } from '../domainContracts/d8Conventions.js';
 import { createD1Hook, createProfileNotBoundHook, evaluateSeatLabel, d1Disputes, D1_CONTRACT, P2BR_CONTRACT, p2BrightnessDisputes, isJ2BoundUnit } from '../domainContracts/d1Brightness.js';
 import { createD3Hook, hoaSlotsUsed, hoaGuardReasons, profileCells, profilePinsProblem, profileSetIdentity, lexicalGuardKinds, runtimeCastingProblem, D3_CONTRACT } from '../domainContracts/d3TuHoa.js';
-import { evaluateSupBrLeaf, loadSupportingBrightnessProfile, SUPBR_CONTRACT } from '../domainContracts/supBr.js';
+import { evaluateSupBrLeaf, loadSupportingBrightnessProfile, SUPBR_CONTRACT, SUPBR_CONTRACT_STARS } from '../domainContracts/supBr.js';
 import { checkSupSetGate, evalSupSetMatch, SUPSET_CONTRACT, SUPSET_DECISION_KEYS } from '../domainContracts/supSet.js';
 import { checkSupGrpGate, evalSupGrpCohost, SUPGRP_CONTRACT, SUPGRP_DECISION_KEY, VALID_FUNCTIONAL_PALACES } from '../domainContracts/supGrp.js';
 import { checkSupCtxGate, evalSupZoneTail, evalSupSolo, evalSupXiangSheng } from '../domainContracts/supCtx.js';
@@ -145,15 +145,22 @@ export function domainContractChartGuards(trees, facts, l10) {
     return out;
 }
 
-function hasExactMvPairLeaf(tree, { excludeThaiDuongPalaces = null } = {}) {
+const MAJOR_STAR_SET = Object.freeze(new Set([
+    'tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu',
+    'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'thien_luong', 'that_sat', 'pha_quan',
+]));
+const SUPBR_STAR_SET = Object.freeze(new Set(SUPBR_CONTRACT_STARS));
+
+function hasExactMvPairLeaf(tree, { excludeThaiDuongPalaces = null, majorOnly = false } = {}) {
     if (!tree || typeof tree !== 'object') return false;
     if (tree.op === 'brightness'
+        && (!majorOnly || MAJOR_STAR_SET.has(tree.star))
         && Array.isArray(tree.grades) && tree.grades.length === 2 && tree.grades[0] === 'M' && tree.grades[1] === 'V'
         && !(excludeThaiDuongPalaces && tree.star === 'thai_duong' && excludeThaiDuongPalaces.includes(tree.target))) {
         return true;
     }
-    return (Array.isArray(tree.items) && tree.items.some((n) => hasExactMvPairLeaf(n, { excludeThaiDuongPalaces })))
-        || hasExactMvPairLeaf(tree.item, { excludeThaiDuongPalaces });
+    return (Array.isArray(tree.items) && tree.items.some((n) => hasExactMvPairLeaf(n, { excludeThaiDuongPalaces, majorOnly })))
+        || hasExactMvPairLeaf(tree.item, { excludeThaiDuongPalaces, majorOnly });
 }
 
 function m3Intrinsic(handle, view, info, ctx) {
@@ -376,6 +383,21 @@ let cachedSupBrProfile = null;
 function defaultSupBrProfile() {
     if (!cachedSupBrProfile) cachedSupBrProfile = loadSupportingBrightnessProfile();
     return cachedSupBrProfile;
+}
+
+/**
+ * Disjoint star-class brightness dispatcher when BOTH MDC-P2BR/1 and MDC-SUPBR/1 are active and applicable:
+ *   - 14 major stars -> d1Hook (MDC-P2BR/1)
+ *   - SUPBR_CONTRACT_STARS (van_khuc, kinh_duong, da_la) -> supBrHook (MDC-SUPBR/1)
+ *   - All other supporting stars (van_xuong, hoa_tinh, linh_tinh, huu_bat, ...) -> undefined (fail-closed BRIGHTNESS_UNAPPROVED).
+ */
+export function createDisjointBrightnessHook({ d1Hook = null, supBrHook = null } = {}) {
+    return (node, side, path, env) => {
+        if (node?.op !== 'brightness') return undefined;
+        if (MAJOR_STAR_SET.has(node.star)) return d1Hook ? d1Hook(node, side, path, env) : undefined;
+        if (SUPBR_STAR_SET.has(node.star)) return supBrHook ? supBrHook(node, side, path, env) : undefined;
+        return undefined;
+    };
 }
 
 /**
@@ -793,14 +815,17 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     collect(unit.condition); collect(unit.exclusion);
     const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN), ct13Dn = pending.includes(DK.OD_CT13_01), supBr = pending.includes(DK.SUP_BR), brMvPair = pending.includes(DK.BR_MV_PAIR);
     const excludeTd = [...(brDn ? P2BR_DN_PALACES : []), ...(ct13Dn ? CT13_DN_PALACES : [])];
+    const majorBrLeaves = brLeaves.filter((l) => MAJOR_STAR_SET.has(l.star));
+    const supBrLeaves = brLeaves.filter((l) => SUPBR_STAR_SET.has(l.star));
+    const canCoDispatchBr = br && supBr && majorBrLeaves.length > 0 && supBrLeaves.length > 0;
     if (br && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR}`);
     if (brDn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && P2BR_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR_DN}`);
     if (ct13Dn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && CT13_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.OD_CT13_01}`);
-    if (brMvPair && (!br || !(hasExactMvPairLeaf(unit.condition, { excludeThaiDuongPalaces: excludeTd }) || hasExactMvPairLeaf(unit.exclusion, { excludeThaiDuongPalaces: excludeTd })))) {
+    if (brMvPair && (!br || !(hasExactMvPairLeaf(unit.condition, { excludeThaiDuongPalaces: excludeTd, majorOnly: canCoDispatchBr }) || hasExactMvPairLeaf(unit.exclusion, { excludeThaiDuongPalaces: excludeTd, majorOnly: canCoDispatchBr })))) {
         failures.push(`P2_DECISION_NOT_USED:${DK.BR_MV_PAIR}`);
     }
-    if (supBr && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.SUP_BR}`);
-    if (br && supBr) failures.push(`P2_DECISION_CONFLICT:${DK.P2_BR}+${DK.SUP_BR}`);
+    if (supBr && !supBrLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.SUP_BR}`);
+    if (br && supBr && !canCoDispatchBr) failures.push(`P2_DECISION_CONFLICT:${DK.P2_BR}+${DK.SUP_BR}`);
     const supSetLeafKeys = [...new Set(supSetLeaves.map((l) => SUPSET_LEAF_TO_KEY[l.op]))];
     const missingSupSetListed = supSetLeafKeys.filter((k) => !pending.includes(k));
     for (const k of missingSupSetListed) failures.push(`P2_DECISION_NOT_LISTED:${k}`);
@@ -808,13 +833,13 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const supCtxRequiredKeys = [...new Set(supCtxLeaves.flatMap(supCtxLeafKeys))];
     const missingSupCtxListed = supCtxRequiredKeys.filter((k) => !pending.includes(k));
     for (const k of missingSupCtxListed) failures.push(`P2_DECISION_NOT_LISTED:${k}`);
-    const d1 = br && brLeaves.length && !supBr
+    const d1 = br && brLeaves.length && (!supBr || canCoDispatchBr)
         ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn, ct13Dn }, mvPair: brMvPair && active.has(DK.BR_MV_PAIR) }) : createProfileNotBoundHook())
         : null;
-    const supBrHook = supBr && brLeaves.length && !br
+    const supBrHook = supBr && brLeaves.length && (!br || canCoDispatchBr)
         ? createSupBrHook({ unit, active, profile: ctx.extras?.supBrProfile ?? null })
         : null;
-    const brHook = d1 ?? supBrHook;
+    const brHook = canCoDispatchBr ? createDisjointBrightnessHook({ d1Hook: d1, supBrHook }) : (d1 ?? supBrHook);
     const supSetHook = supSetLeaves.length && missingSupSetListed.length === 0 ? createSupSetHook({ unit, active }) : null;
     const supGrpHook = supGrpLeaves.length && pending.includes(DK.SUP_GRP) ? createSupGrpHook({ unit, active }) : null;
     const supCtxHook = supCtxLeaves.length && missingSupCtxListed.length === 0 ? createSupCtxHook({ unit, active }) : null;

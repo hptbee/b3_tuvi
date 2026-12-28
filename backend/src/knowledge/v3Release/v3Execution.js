@@ -448,21 +448,23 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    const fChart=recF?.chart;
    if(!fChart)return null;
    let effectiveStatus='UNRESOLVED';
+   let dynamicLifecycleOpts={authorizationStatus:`RELEASED:${report.mode}`};
    if(spec.tier==='TIER_3_SCOPE007_W1EXT'){
     if(!isScope007FormationAuthorized(def,capability))return null;
     const evalRes=evaluateW1ExtFormation(spec.definitionId,preparedF.handle);
     if(!evalRes)return null;
     effectiveStatus=evalRes.status;
+    dynamicLifecycleOpts={authorizationStatus:`RELEASED:${report.mode}`,ext01ThanActive:true,ext07DirectionActive:true};
    }else{
     const reqSuf=new Set(spec.requiredSuffixes);
     const markersKnown=recF?.markersKnown===true;
     const brLeaves=[...collectBrightnessLeaves(def.condition),...collectBrightnessLeaves(def.exclusion)];
     if(brLeaves.length&&!reqSuf.has('S6-D1-MENH'))return null;
     let nonMenhBrightness=false,brContest=false,d1Hook=null,d1Env=null;
-    const d3Active=reqSuf.has('S6-D3-NATAL')&&active.has('MDC-SCOPE006-FORM/2#S6-D3-NATAL')&&active.has('MDC-D3/1#L-10')&&lanes['MDC-D3/1#L-10']===DECISION_LANES.V2;
+    const d3Active=reqSuf.has('S6-D3-NATAL')&&active.has('MDC-SCOPE006-FORM/2#S6-D3-NATAL')&&active.has('MDC-D3/1#L-10')&&Object.hasOwn(lanes,'MDC-D3/1#L-10')&&lanes['MDC-D3/1#L-10']===DECISION_LANES.V2;
     const d3Opts={d3TuHoaActive:d3Active,d3AllTuHoaUnanimousActive:d3Active};
     if(reqSuf.has('S6-D1-MENH')){
-     if(!active.has(DK.D1)||lanes[DK.D1]!==DECISION_LANES.V2)return null;
+     if(!active.has(DK.D1)||!Object.hasOwn(lanes,DK.D1)||lanes[DK.D1]!==DECISION_LANES.V2)return null;
      d1Hook=getD1Hook();
      const hBranch=Number.isInteger(fChart.hourBranch)?fChart.hourBranch:(Number.isInteger(fChart.input?.hour)?hourBranchIndex(fChart.input.hour):null);
      d1Env={normalized:fChart,chartRef:{hourBranch:hBranch},inputMissing:!Number.isInteger(hBranch)};
@@ -502,6 +504,15 @@ export function createPublishedP2Executor(root,{capability=null}={}){
      d3UnanimousLoc:reqSuf.has('S6-D3-NATAL')&&active.has('MDC-SCOPE006-FORM/2#S6-D3-NATAL'),
      sp01Marker:reqSuf.has('S6-SP01-KONG')&&active.has('MDC-SCOPE006-FORM/2#S6-SP01-KONG')
     };
+    dynamicLifecycleOpts={
+     authorizationStatus:`RELEASED:${report.mode}`,
+     d3TuHoaActive:Boolean(d3Active&&authorizedGates.d3AllTuHoa),
+     d3AllTuHoaUnanimousActive:Boolean(d3Active&&authorizedGates.d3AllTuHoa),
+     d1BrightnessActive:Boolean(authorizedGates.d1Brightness),
+     sp01MarkerActive:Boolean(authorizedGates.sp01Marker),
+     ext01ThanActive:Boolean(authorizedGates.d2p8CompleteEvidence),
+     ext07DirectionActive:reqSuf.has('S6-EXT07-OFFSET')&&active.has('MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET')
+    };
     const evalRes=evaluateScope006FormationReadiness(spec.definitionId,preparedF.handle,{simulatedScope006Gates:authorizedGates});
     if(!evalRes||!evalRes.ok)return null;
     if(reqSuf.has('S6-D1-MENH')){
@@ -522,8 +533,9 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    if(effectiveStatus==='APPLIES'){
     let dynamicLifecycle=null;
     if(includeDynamicLifecycle===true){
-     const dynLc=evaluateDynamicFormationLifecycle(spec.definitionId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
-     dynamicLifecycle=dynLc.found?{
+     const dynLc=evaluateDynamicFormationLifecycle(spec.definitionId,preparedF.handle,dynamicLifecycleOpts);
+     dynamicLifecycle=dynLc.found&&dynLc.ok===true?{
+      ok:true,
       primaryLifecycleState:dynLc.canonicalLifecycle.primaryLifecycleState,
       activeStates:dynLc.canonicalLifecycle.activeStates,
       axes:dynLc.canonicalLifecycle.axes,
@@ -584,7 +596,8 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    let dynamicLifecycle=null;
    if(includeDynamicLifecycle===true){
     const dynLc=evaluateDynamicFormationLifecycle(spec.definitionId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
-    dynamicLifecycle=dynLc.found?{
+    dynamicLifecycle=dynLc.found&&dynLc.ok===true?{
+     ok:true,
      primaryLifecycleState:dynLc.canonicalLifecycle.primaryLifecycleState,
      activeStates:dynLc.canonicalLifecycle.activeStates,
      axes:dynLc.canonicalLifecycle.axes,

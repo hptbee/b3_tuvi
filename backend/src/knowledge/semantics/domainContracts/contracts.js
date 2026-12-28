@@ -602,6 +602,11 @@ export const MAJOR_COMPLETION_REACHABLE_DECISION_KEYS = Object.freeze([
  */
 export const P2_REACHABLE_DECISION_KEYS = Object.freeze([DK.L10, ...CONTRACTS.find((c) => c.contractId === 'MDC-P2SETS').decisions.map((d) => decisionKey('MDC-P2SETS/1', d.id)),
     DK.P2_BR, DK.P2_BR_DN].sort());
+/**
+ * Additive P2 co-dispatch allowlist permitting disjoint star-class brightness co-dispatch
+ * (major stars via MDC-P2BR/1 + SUPBR_CONTRACT_STARS via MDC-SUPBR/1) without modifying frozen P2_REACHABLE_DECISION_KEYS.
+ */
+export const P2_CO_DISPATCH_REACHABLE_DECISION_KEYS = Object.freeze([...P2_REACHABLE_DECISION_KEYS, DK.SUP_BR].sort());
 /** Additive Quan Lộc r2 allowlist authorizing MDC-CT13/1#CO1-REPORT-BOTH strictly for side-by-side non-netting co-host disclosure (P2:liem_trinh:quan_loc:1 r2). */
 export const QUAN_LOC_R2_REACHABLE_DECISION_KEYS = Object.freeze([...P2_REACHABLE_DECISION_KEYS, DK.CO1_REPORT_BOTH].sort());
 /** Spec bound by a contract's records (M3 contracts: DECISION_SPEC). */
