@@ -2155,7 +2155,7 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
  * real knowledgeCounts, analyticalOverlay (+1 Lớp phủ Thân), and 7 traceable thematicBuckets
  * — ZERO polarity netting, ZERO score, ZERO free-form prose, ZERO deterministic predictions!
  */
-export function buildControlledSummaryModel(chart, chartReadings, schoolViewId = 'nam_phai', formations = [], calendar = null, lunarInfo = null, birthInfo = null) {
+export function buildControlledSummaryModel(chart, chartReadings, schoolViewId = 'nam_phai', formations = [], calendar = null, lunarInfo = null, birthInfo = null, options = null) {
   const activeSchool = SCHOOL_VIEWS.find((s) => s.id === schoolViewId) || SCHOOL_VIEWS[0];
   const tuTucPalace = palaceByFunctionId(chart, 'tu_tuc');
   const tuTucMajors = majorStarsOf(tuTucPalace);
@@ -2262,8 +2262,18 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   const attributionSet = new Set();
   const provenanceNotes = new Set();
 
+  const readingsStatus = chartReadings?.status ?? 'idle';
+  const chartWideUncertain = Boolean(
+    options?.chartWideUncertain
+    || (
+      readingsStatus === 'available'
+      && chartReadings?.availability === 'not_evaluable'
+      && !(chartReadings?.palaces ?? []).some((p) => (p.readings ?? []).length > 0)
+    ),
+  );
+  const readingsUncertain = calendarUncertain || chartWideUncertain;
   const byPalaceStats = new Map();
-  if (!calendarUncertain && chartReadings?.status === 'available' && Array.isArray(chartReadings.palaces)) {
+  if (!readingsUncertain && readingsStatus === 'available' && Array.isArray(chartReadings.palaces)) {
     for (const p of chartReadings.palaces) {
       let palaceHasReleased = false;
       const stats = {
@@ -2280,6 +2290,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
         favourableCount: 0,
         unfavourableCount: 0,
         mixedOrNeutralCount: 0,
+        notEvaluableCount: 0,
       };
       const sup = p.supportingSummary || null;
       const summarizedSupportingStarIds = new Set((sup?.stars || []).map((s) => s.starId));
@@ -2288,6 +2299,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       for (const r of p.readings || []) {
         if (r.availability === 'not_evaluable') {
           notEvaluableCount += 1;
+          stats.notEvaluableCount += 1;
           continue;
         }
         if (r.availability !== 'released') continue;
@@ -2365,6 +2377,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
         stats.favourableCount += sup.favourableCount;
         stats.unfavourableCount += sup.unfavourableCount;
         stats.mixedOrNeutralCount += sup.mixedOrNeutralCount;
+        stats.notEvaluableCount += sup.notEvaluableCount;
       }
 
       if (palaceHasReleased) releasedPalaceCount += 1;
@@ -2372,15 +2385,16 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     }
   }
 
-  const readingsStatus = chartReadings?.status ?? 'idle';
-  const readingsReady = readingsStatus === 'available' && !calendarUncertain;
+  const readingsReady = readingsStatus === 'available' && !readingsUncertain;
   const fetchPendingOrFailedNotice = calendarUncertain
     ? 'Ranh giới ngày âm lịch chưa chắc chắn — giữ trạng thái chưa xác định cho các diễn giải nguyên cục.'
-    : readingsStatus === 'loading'
-      ? 'Đang tải diễn giải đã phát hành — chưa kết luận cung nào thiếu nội dung.'
-      : readingsStatus === 'idle'
-        ? 'Chưa tải dữ liệu diễn giải đã phát hành.'
-        : 'Không tải được diễn giải đã phát hành — không coi lỗi tải là vắng mặt nội dung.';
+    : chartWideUncertain
+      ? 'Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải đã phát hành cho toàn lá số.'
+      : readingsStatus === 'loading'
+        ? 'Đang tải diễn giải đã phát hành — chưa kết luận cung nào thiếu nội dung.'
+        : readingsStatus === 'idle'
+          ? 'Chưa tải dữ liệu diễn giải đã phát hành.'
+          : 'Không tải được diễn giải đã phát hành — không coi lỗi tải là vắng mặt nội dung.';
 
   const safeFormations = Array.isArray(formations) ? formations : [];
   const knowledgeCounts = {
@@ -2425,7 +2439,8 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   };
 
   const layerTitleById = Object.fromEntries(READING_LAYERS.map((l) => [l.id, l]));
-  const summarizeScope = (fnIds) => fnIds.map((fnId) => {
+  const summarizeScope = (fnIds, overrides = null) => fnIds.map((fnId) => {
+    if (overrides && Object.hasOwn(overrides, fnId)) return overrides[fnId];
     const p = palaceByFunctionId(chart, fnId);
     const label = PALACE_LABELS[fnId] || fnId;
     if (!p) return `${label}: chưa xác định`;
@@ -2449,6 +2464,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       favourableCount: acc.favourableCount + s.favourableCount,
       unfavourableCount: acc.unfavourableCount + s.unfavourableCount,
       mixedOrNeutralCount: acc.mixedOrNeutralCount + s.mixedOrNeutralCount,
+      notEvaluableCount: acc.notEvaluableCount + s.notEvaluableCount,
     };
   }, {
     releasedCount: 0,
@@ -2464,6 +2480,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     favourableCount: 0,
     unfavourableCount: 0,
     mixedOrNeutralCount: 0,
+    notEvaluableCount: 0,
   });
   const targetPosForFn = (fnId) => palaceByFunctionId(chart, fnId)?.id ?? null;
   const thanFnId = thanPalace ? functionPalaceId(thanPalace) : null;
@@ -2525,13 +2542,10 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       targetLayerId: 'tam_phuong_tu_chinh',
       targetFunctionId: 'phu_the',
       scopeFnIds: ['phu_the', 'tu_tuc', 'phu_mau', 'huynh_de'],
-      extraFacts: [
-        tuTucPalace
-          ? (tuTucMajors.length === 0
-            ? 'Cung Tử tức hiện Vô Chính Diệu; sao đối cung chỉ tham chiếu hình học, không đổi sao tọa thủ.'
-            : `Cung Tử tức tọa thủ ${tuTucMajors.map((s) => s.name).join(', ')}.`)
-          : 'Chưa xác định cung Tử tức.',
-      ],
+      scopeFactOverrides: tuTucPalace && tuTucMajors.length === 0
+        ? { tu_tuc: 'Tử tức: Vô Chính Diệu (sao đối cung chỉ tham chiếu hình học, không đổi sao tọa thủ)' }
+        : null,
+      extraFacts: [],
       missingOrWithheldNoticeVi: 'Tuyệt đối không đưa ra dự đoán chắc chắn về hôn nhân hay sinh sản; các cung Phụ mẫu và Huynh đệ giữ nguyên trạng thái chưa tách biến thể tinh hệ.',
     },
     {
@@ -2565,11 +2579,13 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
         : [
           calendarUncertain
             ? 'Đơn vị đã phát hành: Tạm giữ chưa xác định do ranh giới ngày âm lịch chưa chắc chắn.'
-            : readingsStatus === 'loading'
-              ? 'Đơn vị đã phát hành: Đang tải diễn giải đã phát hành...'
-              : readingsStatus === 'idle'
-                ? 'Đơn vị đã phát hành: Chưa tải dữ liệu diễn giải theo cung và sao.'
-                : 'Đơn vị đã phát hành: Không tải được diễn giải đã phát hành (không coi lỗi tải là vắng mặt nội dung).',
+            : chartWideUncertain
+              ? 'Đơn vị đã phát hành: Tạm giữ chưa xác định do chưa đủ dữ liệu đánh giá toàn lá số.'
+              : readingsStatus === 'loading'
+                ? 'Đơn vị đã phát hành: Đang tải diễn giải đã phát hành...'
+                : readingsStatus === 'idle'
+                  ? 'Đơn vị đã phát hành: Chưa tải dữ liệu diễn giải theo cung và sao.'
+                  : 'Đơn vị đã phát hành: Không tải được diễn giải đã phát hành (không coi lỗi tải là vắng mặt nội dung).',
           `Cách cục cấu trúc: ${safeFormations.length} tổ hợp đối chiếu trên lá số bao gồm trục đơn độc Tật ách (phần luận giải song song chờ dữ liệu phát hành).`,
         ],
       missingOrWithheldNoticeVi: 'Không cộng trừ cát hung, không chấm điểm số và không làm nhẹ các cảnh báo bất lợi từ sách cổ.',
@@ -2611,6 +2627,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
         favourableCount,
         unfavourableCount,
         mixedOrNeutralCount,
+        notEvaluableCount,
       }
       : aggregateScopeStats(spec.scopeFnIds);
     const targetPalaceId = targetPosForFn(spec.targetFunctionId);
@@ -2621,9 +2638,62 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       ? [
         readingsReady
           ? `Toàn bàn 12 cung (${releasedPalaceCount}/12 cung có diễn giải đã phát hành)`
-          : `Toàn bàn 12 cung (${readingsStatus === 'loading' ? 'đang tải diễn giải đã phát hành' : readingsStatus === 'idle' ? 'chưa tải diễn giải' : 'chưa tải được diễn giải'})`,
+          : `Toàn bàn 12 cung (${readingsUncertain ? 'tạm giữ chưa xác định' : readingsStatus === 'loading' ? 'đang tải diễn giải đã phát hành' : readingsStatus === 'idle' ? 'chưa tải diễn giải' : 'chưa tải được diễn giải'})`,
       ]
-      : summarizeScope(spec.scopeFnIds);
+      : summarizeScope(spec.scopeFnIds, spec.scopeFactOverrides);
+
+    // Include every scoped palace fact cleanly without truncation or duplicate palace/fact entries.
+    const groundedFacts = [];
+    const seenFactKeys = new Set();
+    const pushUniqueFact = (factKey, text) => {
+      if (typeof text !== 'string') return;
+      const trimmed = text.trim();
+      if (!trimmed || seenFactKeys.has(factKey)) return;
+      seenFactKeys.add(factKey);
+      groundedFacts.push(trimmed);
+    };
+    if (spec.id === 'diem_manh_can_luu_y') {
+      scopeSummaryList.forEach((line, idx) => pushUniqueFact(`summary:${idx}`, line));
+    } else {
+      spec.scopeFnIds.forEach((fnId, idx) => pushUniqueFact(`palace:${fnId}`, scopeSummaryList[idx]));
+    }
+    for (const extra of spec.extraFacts || []) {
+      if (typeof extra !== 'string') continue;
+      const trimmed = extra.trim();
+      if (!trimmed) continue;
+      pushUniqueFact(`extra:${trimmed}`, trimmed);
+    }
+
+    const epistemicCounts = {
+      favourable: readingsReady ? scopeStats.favourableCount : 0,
+      unfavourable: readingsReady ? scopeStats.unfavourableCount : 0,
+      mixedOrNeutral: readingsReady ? scopeStats.mixedOrNeutralCount : 0,
+      notEvaluable: readingsReady ? scopeStats.notEvaluableCount : 0,
+    };
+    const isTemporalTheme = spec.timingScope === 'TEMPORAL_BOUNDARY_ONLY';
+    const isFetchFailure = !readingsReady && (
+      readingsStatus === 'error'
+      || readingsStatus === 'unavailable'
+      || readingsStatus === 'invalid_response'
+    );
+    const hasScopedNotEvaluableOnly = readingsReady
+      && scopeStats.releasedCount === 0
+      && scopeStats.notEvaluableCount > 0;
+    const epistemicBadgeId = (
+      readingsUncertain
+      || (isTemporalTheme && hasTemporalUncertainty)
+      || isFetchFailure
+      || hasScopedNotEvaluableOnly
+    )
+      ? 'unresolved'
+      : readingsReady && scopeStats.releasedCount > 0
+        ? 'source_conditional'
+        : 'structural_analysis';
+    const epistemicStatus = epistemicBadgeId === 'unresolved'
+      ? 'unresolved'
+      : epistemicBadgeId === 'source_conditional'
+        ? 'released_evidence'
+        : 'structural_analysis';
 
     const evidenceSources = readingsReady
       ? [
@@ -2641,11 +2711,13 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
         'Cấu trúc tọa thủ & hình học 12 cung từ máy chủ',
         calendarUncertain
           ? 'Diễn giải V3: tạm giữ do ranh giới lịch âm chưa chắc chắn'
-          : readingsStatus === 'loading'
-            ? 'Diễn giải V3: đang tải'
-            : readingsStatus === 'idle'
-              ? 'Diễn giải V3: chưa tải'
-              : 'Diễn giải V3: lỗi tải / tạm chưa khả dụng',
+          : chartWideUncertain
+            ? 'Diễn giải V3: tạm giữ ở trạng thái chưa xác định'
+            : readingsStatus === 'loading'
+              ? 'Diễn giải V3: đang tải'
+              : readingsStatus === 'idle'
+                ? 'Diễn giải V3: chưa tải'
+                : 'Diễn giải V3: lỗi tải / tạm chưa khả dụng',
         `Hệ quy chiếu: ${activeSchool.label}`,
       ];
 
@@ -2676,9 +2748,13 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       targetPalaceId,
       targetFunctionId: spec.targetFunctionId,
       targetPalaceTitle: targetIsChartWide ? null : (targetPalace ? palaceTitle(targetPalace) : (PALACE_LABELS[spec.targetFunctionId] || null)),
+      scopeFnIds: [...spec.scopeFnIds],
       scopePalacesSummary: scopeSummaryList,
-      groundedFacts: [...scopeSummaryList.slice(0, 3), ...spec.extraFacts],
+      groundedFacts,
       releasedStats: scopeStats,
+      epistemicCounts,
+      epistemicBadgeId,
+      epistemicStatus,
       evidenceSources,
       missingOrWithheldNoticeVi: missingDetail,
       readingsReady,
@@ -2694,6 +2770,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     schoolLabel: activeSchool.label,
     readingsReady,
     readingsStatus,
+    chartWideUncertain,
     vcdStatus: {
       menhIsVcd: Boolean(menhPalace) && menhMajors.length === 0,
       menhOppositeMajors: thienDiMajors.map((s) => s.name),

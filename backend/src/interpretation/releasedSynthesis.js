@@ -449,6 +449,63 @@ function evaluatePalace(chart, palace, input, v3Runtime, authorized, seen, alsoS
             servedUnitIds, undeterminedUnitIds: undetermined.map((u) => u.unitId),
         });
     }
+    // P8D-04: VCD Mệnh flanking formation parity with selection /2 and chart /2.
+    // Evaluates only authorized flanking Mệnh anchor stars when Mệnh has no chính tinh, accepting
+    // formation_peer items scoped to 'menh' only without mutating palace occupancy or leaking withheld records.
+    const hasChinhTinh = palace.stars.some((s) => s.category === 'chinh_tinh');
+    if (palace.functionId === 'menh' && !hasChinhTinh && typeof v3Runtime.authorizedVcdFlankingMenhStars === 'function') {
+        const occupiedStarIds = new Set(palace.stars.map((s) => s.starId));
+        const flankingStars = synthesisData(v3Runtime.authorizedVcdFlankingMenhStars());
+        let authorizedMenhFormationStars = null;
+        if (typeof v3Runtime.authorizedFormationSelections === 'function') {
+            const formSels = synthesisData(v3Runtime.authorizedFormationSelections());
+            if (Array.isArray(formSels)) {
+                authorizedMenhFormationStars = new Set(
+                    formSels.filter((sel) => sel?.palaceId === 'menh' && typeof sel?.starId === 'string').map((sel) => sel.starId),
+                );
+            }
+        }
+        if (Array.isArray(flankingStars)) {
+            const seenFlanking = new Set();
+            for (const starId of flankingStars) {
+                if (typeof starId !== 'string' || !starId || occupiedStarIds.has(starId) || seenFlanking.has(starId)) continue;
+                seenFlanking.add(starId);
+                if (!authorized.has(`${starId}|menh`)) continue;
+                if (authorizedMenhFormationStars && !authorizedMenhFormationStars.has(starId)) continue;
+                const selection = { starId, palaceId: 'menh' };
+                const result = synthesisData(useCastFastPath
+                    ? v3Runtime.interpretCastIdentified(cast, 'COMPUTED', selection, preparedChart)
+                    : v3Runtime.interpretIdentified(input, selection));
+                if (!result) throw Error('INVALID_RUNTIME_RESULT');
+                const { response, served, undetermined, traceStatus } = result;
+                if (traceStatus && traceStatus !== 'COMPLETE') {
+                    unresolved.push({ kind: 'SELECTION_TRACE_INCOMPLETE', starId, traceStatus });
+                }
+                if (response.availability === 'released') {
+                    response.interpretations.forEach((content, i) => {
+                        if (content?.regime !== 'formation_peer' || content?.palace !== 'menh') return;
+                        const id = served[i];
+                        if (!id) return;
+                        const outOfScope = (id.servedUnder ?? []).filter((k) => brightnessKeyOutOfScope('menh', k));
+                        if (outOfScope.length) {
+                            unresolved.push({ kind: 'BRIGHTNESS_AUTHORITY_SCOPE_MISMATCH', starId, unitId: id.unitId, decisions: outOfScope });
+                        }
+                        if (seen.has(id.unitId)) {
+                            alsoSurfaced.push({ evidenceId: `unit:${id.unitId}`, functionId: 'menh', starId });
+                            return;
+                        }
+                        seen.add(id.unitId);
+                        evidence.push(evidenceItem(id, content, 'phu_tinh', 'menh'));
+                    });
+                } else if (response.availability === 'not_evaluable') {
+                    unresolved.push({ kind: 'SELECTION_NOT_EVALUABLE', starId });
+                }
+                for (const u of undetermined) {
+                    unresolved.push({ kind: 'AUTHORIZED_RECORD_UNDETERMINED', starId, unitId: u.unitId, contentDigest: u.contentDigest });
+                }
+            }
+        }
+    }
     return { evidence, unresolved, gaps, readings };
 }
 
@@ -1448,7 +1505,7 @@ function runtimeMethods(raw, required, optional = []) {
 
 function selectRuntime(raw) {
     return runtimeMethods(raw, ['interpretIdentified', 'authorizedSelections'],
-        ['activeDecisionIds', 'interpretCastIdentified', 'prepareCast']);
+        ['activeDecisionIds', 'interpretCastIdentified', 'prepareCast', 'authorizedVcdFlankingMenhStars', 'authorizedFormationSelections']);
 }
 
 function resolveChartAndBirthInput(chartOrInput, options = {}) {

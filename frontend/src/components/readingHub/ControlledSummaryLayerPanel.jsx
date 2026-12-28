@@ -3,11 +3,17 @@ import { EpistemicBadge, ReadingsFetchState } from './hubPrimitives.jsx';
 export function Layer11TongHopPanel({
   controlledSummary,
   calendarUncertain,
+  chartWideUncertain = false,
   readingsStatus,
   formationsStatus,
   chartReadings,
   onNavigateLayer,
 }) {
+  const effectiveChartWideUncertain = Boolean(chartWideUncertain || controlledSummary.chartWideUncertain);
+  const canShowCounts = controlledSummary.readingsReady
+    && readingsStatus === 'available'
+    && !calendarUncertain
+    && !effectiveChartWideUncertain;
   return (
     <div className="hub-layer-content">
       <p className="hub-lead">
@@ -43,8 +49,16 @@ export function Layer11TongHopPanel({
             <p className="hub-neutral-box" role="status">
               Ranh giới ngày âm lịch chưa chắc chắn — tạm giữ thống kê diễn giải đã phát hành ở trạng thái chưa xác định.
             </p>
+          ) : effectiveChartWideUncertain ? (
+            <p className="hub-neutral-box" role="status">
+              Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải đã phát hành cho toàn lá số.
+            </p>
           ) : (readingsStatus === 'loading' || readingsStatus === 'invalid_response' || readingsStatus === 'unavailable' || readingsStatus === 'error') ? (
             <ReadingsFetchState status={readingsStatus} retry={chartReadings?.retry} />
+          ) : (readingsStatus === 'idle' || !canShowCounts) ? (
+            <p className="hub-neutral-box" role="status">
+              Chọn hoặc lập lá số để tải thống kê diễn giải đã phát hành.
+            </p>
           ) : (
             <>
               <p>
@@ -142,50 +156,65 @@ export function Layer11TongHopPanel({
 
       <h4>7 nhóm chủ đề đối chiếu toàn lá số</h4>
       <div className="hub-themes-grid">
-        {controlledSummary.thematicBuckets.map((bucket) => (
-          <article key={bucket.id} className="hub-card hub-theme-card">
-            <div className="hub-theme-head">
-              <h5>{bucket.title}</h5>
-              <EpistemicBadge
-                badgeId={
-                  bucket.hasReleasedEvidence
-                    ? 'source_conditional'
-                    : !bucket.readingsReady && (readingsStatus === 'error' || readingsStatus === 'unavailable' || readingsStatus === 'invalid_response')
-                      ? 'unresolved'
-                      : 'structural_analysis'
-                }
-              />
-            </div>
-            <p className="hub-muted">
-              <strong>Phạm vi:</strong>{' '}
-              {bucket.timingScope === 'TEMPORAL_BOUNDARY_ONLY'
-                ? 'Ranh giới vận hạn (tách biệt với nhận định nguyên cục)'
-                : 'Cấu trúc nguyên cục'}
-            </p>
-            <ul className="hub-theme-facts">
-              {bucket.groundedFacts.map((fact, idx) => (
-                <li key={idx}>{fact}</li>
-              ))}
-            </ul>
-            <p className="hub-muted">
-              <strong>Nguồn căn cứ:</strong> {bucket.evidenceSources.join(' · ')}
-            </p>
-            <p className="hub-muted">
-              <strong>Giới hạn &amp; phần chưa mở:</strong> {bucket.missingOrWithheldNoticeVi}
-            </p>
-            <div className="hub-theme-footer">
-              <span className="hub-theme-guard">Không cộng trừ cát hung · Không chấm điểm số</span>
-              <button
-                type="button"
-                className="secondary-button hub-theme-jump-btn"
-                disabled={!bucket.targetIsChartWide && !bucket.targetPalaceId}
-                onClick={() => (bucket.targetIsChartWide || bucket.targetPalaceId) && onNavigateLayer(bucket.targetLayerId, bucket.targetIsChartWide ? null : bucket.targetPalaceId)}
-              >
-                Mở {bucket.targetLayerShortLabel}{!bucket.targetIsChartWide && bucket.targetPalaceTitle ? ` · cung ${bucket.targetPalaceTitle}` : ''}
-              </button>
-            </div>
-          </article>
-        ))}
+        {controlledSummary.thematicBuckets.map((bucket) => {
+          const themeBadgeId = bucket.epistemicBadgeId || (
+            calendarUncertain || effectiveChartWideUncertain
+              ? 'unresolved'
+              : bucket.hasReleasedEvidence
+                ? 'source_conditional'
+                : !bucket.readingsReady && (readingsStatus === 'error' || readingsStatus === 'unavailable' || readingsStatus === 'invalid_response')
+                  ? 'unresolved'
+                  : 'structural_analysis'
+          );
+          const showThemeCounts = canShowCounts && bucket.readingsReady && Boolean(bucket.epistemicCounts);
+          return (
+            <article key={bucket.id} className="hub-card hub-theme-card">
+              <div className="hub-theme-head">
+                <h5>{bucket.title}</h5>
+                <EpistemicBadge badgeId={themeBadgeId} />
+              </div>
+              <p className="hub-muted">
+                <strong>Phạm vi:</strong>{' '}
+                {bucket.timingScope === 'TEMPORAL_BOUNDARY_ONLY'
+                  ? 'Ranh giới vận hạn (tách biệt với nhận định nguyên cục)'
+                  : 'Cấu trúc nguyên cục'}
+              </p>
+              {showThemeCounts && (
+                <p className="hub-theme-counts" aria-label={`Phân loại chứng cứ của ${bucket.title}`}>
+                  <span>Cát: <strong>{bucket.epistemicCounts.favourable}</strong></span>
+                  {' · '}
+                  <span>Hung: <strong>{bucket.epistemicCounts.unfavourable}</strong></span>
+                  {' · '}
+                  <span>Trung tính/Hỗn hợp: <strong>{bucket.epistemicCounts.mixedOrNeutral}</strong></span>
+                  {' · '}
+                  <span>Chưa xác định: <strong>{bucket.epistemicCounts.notEvaluable}</strong></span>
+                </p>
+              )}
+              <ul className="hub-theme-facts">
+                {bucket.groundedFacts.map((fact, idx) => (
+                  <li key={idx}>{fact}</li>
+                ))}
+              </ul>
+              <p className="hub-muted">
+                <strong>Nguồn căn cứ:</strong> {bucket.evidenceSources.join(' · ')}
+              </p>
+              <p className="hub-muted">
+                <strong>Giới hạn &amp; phần chưa mở:</strong> {bucket.missingOrWithheldNoticeVi}
+              </p>
+              <div className="hub-theme-footer">
+                <span className="hub-theme-guard">Không cộng trừ cát hung · Không chấm điểm số</span>
+                <button
+                  type="button"
+                  className="secondary-button hub-theme-jump-btn"
+                  disabled={!bucket.targetIsChartWide && !bucket.targetPalaceId}
+                  onClick={() => (bucket.targetIsChartWide || bucket.targetPalaceId) && onNavigateLayer(bucket.targetLayerId, bucket.targetIsChartWide ? null : bucket.targetPalaceId)}
+                >
+                  Mở {bucket.targetLayerShortLabel}{!bucket.targetIsChartWide && bucket.targetPalaceTitle ? ` · cung ${bucket.targetPalaceTitle}` : ''}
+                </button>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       <details className="hub-details">

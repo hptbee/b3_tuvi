@@ -814,6 +814,16 @@
   color: var(--ink, #243e43);
 }
 
+.hub-theme-counts {
+  margin: 0;
+  padding: .3rem .55rem;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface-sunken, #f3efe4);
+  border: 1px solid var(--line, #e0d8c7);
+  font-size: .82rem;
+  color: var(--ink, #243e43);
+}
+
 .hub-theme-facts {
   margin: 0;
   padding-left: 1.15rem;
