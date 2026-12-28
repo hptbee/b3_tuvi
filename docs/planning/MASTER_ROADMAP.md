@@ -1,5 +1,22 @@
 # Tử Vi master roadmap
 
+## Phase 9 — Knowledge expansion and interpretation depth (planned, 2026-12-28)
+
+Start [the Phase 9 work plan](PHASE_9_KNOWLEDGE_DEPTH.md) at P9A-01 and P9A-02 on current main. The reference is [#1172](https://github.com/hptbee/b3_tuvi/pull/1172). Prioritize source-backed Vietnamese readings and substantive revisions. [Current status](CURRENT_STATUS.md) retains ownership of live counts.
+
+| Wave | Tasks | Delivery |
+| --- | ---: | --- |
+| 9A | 4 | Diagnose gaps and reserve a new evaluation set |
+| 9B | 4 | Resolve supported conditions and unknown operands |
+| 9C | 8 | Deepen major-star readings across 12 palaces |
+| 9D | 5 | Supporting interactions and Level-C revisions |
+| 9E | 4 | Formation variants, disruption and mitigation |
+| 9F | 4 | Seven evidence-backed reader journeys |
+| 9G | 4 | Time-dependent claims within approved profiles |
+| 9H | 3 | Independent depth review, paired evaluation and reconciliation |
+
+Begin with Thiên Lương at Tài Bạch and Tham Lang at Quan Lộc. Run source research alongside diagnosis. Track the 36 tasks separately from coverage and depth outcomes. No change to release authority or deferred scope.
+
 ## Phase 8 — Deep interpretation and chart coverage (COMPLETE, `30/30` Tasks Done, 2026-12-28)
 
 Completed [the Phase 8 work plan](PHASE_8_DEEP_INTERPRETATION.md) (`P8A-01` through `P8E-06`) from starting checkpoint [#1165](https://github.com/hptbee/b3_tuvi/pull/1165) (`537806fc`) through integrated `origin/main` `38804069` + Wave 8E closure. Live V3 release advanced **`1,266 -> 1,280` `RELEASED`** (`1,288` registered, `8` withheld preserved, `1,274` servable, `0` new authority keys; `AUTHORITY_V2` unchanged at `71` active keys on `cef7ab00`), dual-major symmetry reached **`22/24` symmetric / `0` unreleased**, and the paired 10,000-chart evaluation passed on **All (`+270` overall / `+241` Priority-4)**, **Dev (`+224` / `+201`)**, and **Reserved Holdout (`+46` / `+40`, 95% CI strictly positive, `0` losses across all 12 palaces, `0` errors)**. See [CURRENT_STATUS](CURRENT_STATUS.md) and [`PHASE8E_FINAL_EVALUATION_REPORT.md`](../engineering/release-preparation/phase8e-temporal-closure/PHASE8E_FINAL_EVALUATION_REPORT.md).
