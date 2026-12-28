@@ -614,11 +614,18 @@ export function canonicalCatalogFormationIdOf(formation) {
  */
 export function formationPeerDedupeKey(palaceId, item, fallbackSuffix = '') {
   const fid = canonicalFormationIdOf(item?.formationId);
-  if (fid) return JSON.stringify([palaceId, 'id', fid]);
+  const polarity = typeof item?.polarity === 'string' && item.polarity.trim().length > 0
+    ? item.polarity.trim()
+    : null;
+  if (fid) return JSON.stringify(polarity ? [palaceId, 'id', fid, polarity] : [palaceId, 'id', fid]);
   if (typeof item?.formationName === 'string' && item.formationName.length > 0) {
-    return JSON.stringify([palaceId, 'legacyExact', item.formationName]);
+    return JSON.stringify(polarity
+      ? [palaceId, 'legacyExact', item.formationName, polarity]
+      : [palaceId, 'legacyExact', item.formationName]);
   }
-  return JSON.stringify([palaceId, 'item', String(fallbackSuffix)]);
+  return JSON.stringify(polarity
+    ? [palaceId, 'item', String(fallbackSuffix), polarity]
+    : [palaceId, 'item', String(fallbackSuffix)]);
 }
 
 export function resolveStemIndex(lunarInfo) {
@@ -1199,6 +1206,7 @@ export function buildPalaceInteractionSummary(chart, palaceId, analysis = null) 
  * Never hardcodes Thành Cách when item.lifecycle is absent from the backend DTO.
  */
 export function buildFormationLayerModel(chartReadings, formations = [], calendar = null, lunarInfo = null) {
+  const cmpStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
   const calendarUncertain = isCalendarYearUncertain(calendar, lunarInfo);
   const releasedPeers = [];
   const seenPeerByKey = new Map();
@@ -1211,14 +1219,18 @@ export function buildFormationLayerModel(chartReadings, formations = [], calenda
           if (item.regime !== 'formation_peer') continue;
           const peerFid = canonicalFormationIdOf(item.formationId);
           if (peerFid) releasedFormationIds.add(peerFid);
-          const dedupeKey = formationPeerDedupeKey(p.palaceId, item, `${item.starId}|${releasedPeers.length}`);
+          const dedupeKey = formationPeerDedupeKey(p.palaceId, item, `${item.starId || ''}|${releasedPeers.length}`);
           const starName = CONTEXT_STAR_NAMES[item.starId] || item.starId;
           const existing = seenPeerByKey.get(dedupeKey);
           if (existing) {
             if (item.starId && !existing.peerStarIds.includes(item.starId)) {
               existing.peerStarIds.push(item.starId);
-              existing.peerStarNames.push(starName);
-              existing.starName = existing.peerStarNames.join(', ');
+              if (starName) existing.peerStarNames.push(starName);
+            }
+            if (item.starId && (!existing.starId || cmpStr(item.starId, existing.starId) < 0)) {
+              existing.starId = item.starId;
+              existing.item = item;
+              existing.lifecycle = resolveFormationLifecycle(item);
             }
             continue;
           }
@@ -1239,6 +1251,19 @@ export function buildFormationLayerModel(chartReadings, formations = [], calenda
       }
     }
   }
+
+  for (const entry of releasedPeers) {
+    entry.peerStarIds.sort(cmpStr);
+    entry.peerStarNames.sort(cmpStr);
+    entry.starName = entry.peerStarNames.join(', ');
+  }
+  releasedPeers.sort((a, b) => (
+    cmpStr(a.palaceId || '', b.palaceId || '')
+    || cmpStr(a.formationId || '', b.formationId || '')
+    || cmpStr(a.item?.polarity || '', b.item?.polarity || '')
+    || cmpStr(a.starId || '', b.starId || '')
+    || cmpStr(a.item?.formationName || '', b.item?.formationName || '')
+  ));
 
   const structuralMatches = (Array.isArray(formations) ? formations : []).map((f) => {
     const structFid = canonicalCatalogFormationIdOf(f);

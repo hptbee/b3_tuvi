@@ -218,6 +218,28 @@ export function analyzeFormationSet(results, { exclusions = FORMATION_EXCLUSIONS
         }
     }
 
+    const cmpStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+    coexistingSupportAndDisruption.sort((a, b) => (
+        cmpStr(a.id, b.id)
+        || cmpStr(a.activeStates.join('|'), b.activeStates.join('|'))
+        || cmpStr(a.reason, b.reason)
+    ));
+    partialMitigations.sort((a, b) => (
+        cmpStr(a.id, b.id)
+        || (Number(a.breakerPreserved) - Number(b.breakerPreserved))
+        || (Number(a.rescuePreserved) - Number(b.rescuePreserved))
+    ));
+    competingTransformations.sort((a, b) => (
+        cmpStr(a.id, b.id)
+        || cmpStr(a.state, b.state)
+    ));
+    contestedLifecycles.sort((a, b) => (
+        cmpStr(a.id, b.id)
+        || (Number(a.contested) - Number(b.contested))
+        || (Number(a.schoolDivergence) - Number(b.schoolDivergence))
+        || (Number(a.contradictorySignalsCoexisting) - Number(b.contradictorySignalsCoexisting))
+    ));
+
     const interactions = {
         simultaneousQualifying,
         sharedAnchorOverlaps,
