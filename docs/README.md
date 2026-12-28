@@ -24,6 +24,7 @@ Do not execute dated work allocations or recompute status from the older 2026-10
 | [CURRENT_STATUS.md](planning/CURRENT_STATUS.md) | **Current Tử Vi status** (sole live owner): merged `origin/main` metrics, runtime/authority pins, release counts, and QA evidence. |
 | [COVERAGE_MATRIX.md](planning/chinhtinh-campaign/COVERAGE_MATRIX.md) | Major-star coverage by palace, applicability on sampled charts and sampling limits. Use the release grid for inventory and the empirical tables for observed matches. |
 | [MASTER_ROADMAP.md](planning/MASTER_ROADMAP.md) | **Canonical execution roadmap**: active backlog, dependencies, Supporting-150 progression, release gates, and pending Owner decisions. |
+| [Phase 9 work plan](planning/PHASE_9_KNOWLEDGE_DEPTH.md) | Source-backed Vietnamese readings, palace priorities, interaction evidence and fresh holdout evaluation. |
 | [Phase 8 work plan](planning/PHASE_8_DEEP_INTERPRETATION.md) | Chart coverage benchmark, palace depth, formations, whole-chart readings and time. Includes task IDs and acceptance evidence. |
 | [THREE_ANTI_KNOWLEDGE_ACTIVATION.md](planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md) | **Three-Anti orchestration protocol**: Anti 1/2/3 ownership, hard authority prohibitions, PR naming (`[Anti1]`/`[Anti2]`/`[Anti3]`), and 5-point handoffs. |
 | [supporting-150-expansion-anti3/README.md](engineering/release-preparation/supporting-150-expansion-anti3/README.md) | Supporting-150 expansion (`948`-cell partition, `110`-unit canonical witnesses, Batches `Q1–Q4` `INERT`, decision optimizer & handoff). |
