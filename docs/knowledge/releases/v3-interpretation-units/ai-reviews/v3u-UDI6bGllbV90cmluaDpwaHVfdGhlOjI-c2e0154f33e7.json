@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpwaHVfdGhlOjI",
+  "reviewedDigest": "c2e0154f33e71ab980049b2c66d9479a78d61dff0b1f462f8b46be773b1d90d1",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T05:08:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]",
+          "text": "Verified directly against derived-juan2.txt lines 576, 583 (即貪狼同愈克), and 586."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:liem_trinh:phu_the:2 (digest c2e0154f33e7...). Verified directly against derived-juan2.txt lines 576, 583 (即貪狼同愈克), and 586 across all 7 rubric dimensions: faithful intensified marital hình khắc rendering without euphemism (OD-INTERP-01/02), Tỵ/Hợi co-location and full AST parity, independent J2:586 cross-reference without netting, zero raw Han or Rule G predictions, and UNRESOLVED source/rights disclosures.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://9eca44f4-8bbd-479f-8103-7ac41404f991 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; transcriptSha256=b43ce96cb01ece97b2db5158a794fb5e271ba7fb220535e506e33f13aa792e8e; profileId=carbon-high-editorial; model=gemini-4-carbon-high; provider=google; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

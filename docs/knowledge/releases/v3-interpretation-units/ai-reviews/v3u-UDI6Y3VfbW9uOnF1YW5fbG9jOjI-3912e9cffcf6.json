@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnF1YW5fbG9jOjI",
+  "reviewedDigest": "3912e9cffcf6dad4e810d93b2a6f0c5bc200ead9c978beced7eab76a36972a36",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T05:10:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi",
+          "text": "Accurately paraphrases J2:748 在酉宮雖美無始終 and J2:749 six-malefic demotion clause."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:cu_mon:quan_loc:2 (digest 3912e9cffcf6) across all 7 b3-ai-editorial-rubric/1 dimensions. Verified directly against derived-juan2.txt J2:737, J2:748 (天機同...在酉宮雖美無始終), and J2:749 (加羊陀火鈴空劫更不美，退宮卸職): exact Dậu branch constraint (branchIds: [10]), mixed polarity preservation, full AST exclusion parity, clean Vietnamese with zero raw Han/IDs/guarantees, and UNRESOLVED source/rights statuses.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ad7e14d2-71f6-47d9-8c4f-e8039da482d5 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; transcriptSha256=217f6cee340c9706b2707551179be6ed935e922ae22ab2b8acd1ff79eb64983c; profileId=carbon-high-editorial; model=gemini-4-carbon-high; provider=google; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

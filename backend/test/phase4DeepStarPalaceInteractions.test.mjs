@@ -400,7 +400,7 @@ test('9. Phase 4 WS-D Derived-Cell Reassessment package parity, exact 8+802 coun
     assert.equal(parsed.packageSha256, res.packageSha256);
 });
 
-test('10. Cross-palace anti-repetition gate across 1,266 released readings and derived epistemic hygiene', () => {
+test('10. Cross-palace anti-repetition gate across 1,280 released readings and derived epistemic hygiene', () => {
     const v3Path = path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json');
     const v3 = JSON.parse(fs.readFileSync(v3Path, 'utf8'));
     const derivedUnitSet = new Set([...MAJOR_LEVELC_DERIVED_UNIT_IDS, ...SUPPORTING_LEVELC_UNIT_IDS]);
@@ -437,7 +437,7 @@ test('10. Cross-palace anti-repetition gate across 1,266 released readings and d
         }
     }
 
-    assert.equal(releasedCount, 1266);
+    assert.equal(releasedCount, 1280);
     assert.deepEqual(crossPalaceRepeats, []);
     assert.equal(derivedVerifiedCount, 8 + 839);
 });

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6Mw",
+  "reviewedDigest": "cab0c2e2858ebc9610305c0fa04664210b8586913b709dd2790fd3f97d9ec7fd",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T05:10:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi",
+          "text": "Verified against derived-juan2.txt J2:737 (官祿宮), J2:738 (天相加內外權貴清正), and reciprocal J2:750 (紫微同權貴)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "conditionVi and exclusionVi match definition.condition and definition.exclusion across all arms including Thìn/Tuất co-location and tam hợp non-evaluation."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:tu_vi:quan_loc:3 (digest cab0c2e2858e...). Verified directly against derived-juan2.txt lines 737, 738 (天相加內外權貴清正), and 750 (紫微同權貴). Exact J2 meaning and favourable polarity, Thìn/Tuất co-location, full AST condition and exclusion parity (6-sát host exclusion, opposite 6-sát and host 7-auspicious UNRESOLVED, tam hợp non-evaluation), clean Vietnamese with zero raw Han or absolute predictions, and UNRESOLVED source/rights disclosures all pass.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://92ad03b1-7da8-48c2-b32e-b95c37001bec (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; transcriptSha256=37827b51c3102d0bfcd49d0fab149726ff9ba3eca3034272e4dc3ad95af661f4; profileId=carbon-high-editorial; model=gemini-4-carbon-high; provider=google; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

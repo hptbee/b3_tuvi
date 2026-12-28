@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzoz",
+  "reviewedDigest": "0829173e3396684ff62ae72afb1e0e5aa12b6919f30aab2c5388fde46baa34b4",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T05:28:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "exclusionVi; sourceDisclosureVi",
+          "text": "Prior rejection findings completely resolved with plain-Vietnamese P2-HAO and MDC-D3/1#L-10 disclosures."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved revised candidate P2:thai_duong:phuc_duc:3 (digest 0829173e3396...) after prior rejection on digest 80af9e27161d. All cited lines (J2:789, 792, 793) and decision-record hashes verify. P2-HAO and MDC-D3/1#L-10 disclosures are complete and accurate in plain Vietnamese with zero false ten-stem consensus claim, unsoftened adverse caveat, verified absence of Thiên Lương Phúc Đức entry, and all 7 rubric dimensions passing.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://f02c4338-9aab-49c0-923a-d2bd55c7d190 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; transcriptSha256=15b830b11a6eb684c27898b7a8134cf74b1aa2edf0599ef8564b0d45a5cf62de; profileId=carbon-high-editorial; model=gemini-4-carbon-high; provider=google; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

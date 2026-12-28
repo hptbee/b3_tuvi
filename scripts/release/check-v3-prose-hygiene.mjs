@@ -11,11 +11,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { getStarById } from '../../backend/src/engine/starCatalog.js';
+import { unitIdOf } from '../../backend/src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_LEVELC_UNIT_IDS } from '../../backend/src/knowledge/v3Release/supportingLevelCCohorts.js';
+import { MAJOR_LEVELC_DERIVED_UNIT_IDS } from '../../backend/src/knowledge/v3Release/majorCompletionCohorts.js';
 import {
     normalizeForComparison,
     personalPredictionHits,
     textSimilarity
 } from '../../backend/src/knowledge/semantics/contextualQuality.js';
+
+const LEVEL_C_UNIT_ID_SET = new Set([
+    ...SUPPORTING_LEVELC_UNIT_IDS,
+    ...MAJOR_LEVELC_DERIVED_UNIT_IDS
+]);
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(SCRIPT_DIR, '..', '..');
@@ -103,6 +111,14 @@ function extractQuotedTerms(text) {
 export function classifyStratum(candidate) {
     const pc = candidate?.publicContent;
     const body = Array.isArray(pc?.paragraphs) ? pc.paragraphs.join(' ') : '';
+    if (typeof candidate?.candidateId === 'string') {
+        try {
+            const uid = unitIdOf(candidate.candidateId);
+            if (LEVEL_C_UNIT_ID_SET.has(uid)) return 'LEVEL_C';
+        } catch {
+            // Synthetic candidateIds fall back to body-text classification below.
+        }
+    }
     if (LEVEL_C_PATTERN.test(body)) return 'LEVEL_C';
     if (typeof pc?.formationName === 'string' && pc.formationName.trim().length > 0) return 'FORMATION';
     const star = typeof pc?.starId === 'string' ? getStarById(pc.starId) : null;
