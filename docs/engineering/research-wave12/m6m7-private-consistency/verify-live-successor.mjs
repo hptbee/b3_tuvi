@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildWave12ConsistencyReport, REPORT_PATH } from './build-and-verify.mjs';
 
 export const HISTORICAL_DIGEST = 'b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7';
-export const REFRESHED_DIGEST = '5ddcefdd839dbb7ddaec91c3d7b7d1640270f94692798db0672fd193542fc1a6';
+export const REFRESHED_DIGEST = 'c27a13e1abe5f49af4388ab4454962cd61cb06c1c3df7ee65044dee9b744fbf5';
 export const HISTORICAL_REPORT_PATH = fileURLToPath(new URL('./m6m7-consistency-report.pr986.snapshot.json', import.meta.url));
 const canonical = value => Array.isArray(value) ? value.map(canonical)
     : value !== null && typeof value === 'object'
@@ -25,6 +25,7 @@ const HEX64 = /^[0-9a-f]{64}$/u;
 export const W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST = 'ebe21022e0e117a6c0f478688fa609fe3338d6d814110a59960dff4e7d459d96';
 export const W12_C06_POST_P6E_T001_SYNTHESIS_DIGEST = 'f83880ac9260a004a674687cd0c26dd92e96f96b1a47d1555175df780dc30671';
 export const W12_C06_POST_W13_SYNTHESIS_DIGEST = '3e69b5465c9fd2a6af56251f57df36b9afad3679dfe23457c71a2e26c1a776a1';
+export const W12_C06_POST_P9C_K1_SYNTHESIS_DIGEST = 'f0cf8a35233d985d9f728085f2a3082b86ad29a4e2d8c76dddf3f255b6062b0f';
 const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
 
 // The original PR #986 snapshot and refreshed report are authenticated separately.
@@ -73,6 +74,7 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
                         caseRest.synthesisDigest === W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_P6E_T001_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_W13_SYNTHESIS_DIGEST
+                        || caseRest.synthesisDigest === W12_C06_POST_P9C_K1_SYNTHESIS_DIGEST
                     )
                 ) {
                     return { ...caseRest, synthesisDigest: W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST };
