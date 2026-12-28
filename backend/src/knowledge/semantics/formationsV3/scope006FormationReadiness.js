@@ -7,6 +7,7 @@ import { TRUSTED_FORMATION_CONVENTIONS, TRUSTED_FORMATION_DEFINITIONS } from './
 import { FORMATION_DEFINITIONS_W1_PURE_7 } from './catalogW1.js';
 import {
     FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+    FORMATION_DEFINITIONS_SCOPE007_MING_W1,
     FORMATION_DEFINITIONS_W1_EXT_33,
     evaluateExtAstTree,
     evaluateW1ExtFormation,
@@ -682,11 +683,37 @@ export const SCOPE006_V2_DEFINITION_IDS = deepFreeze(
     SCOPE006_V2_DEFINITION_ROSTER.map((e) => e.definitionId),
 );
 
+export const SCOPE007_ADDITIVE_ROSTER = deepFreeze([
+    {
+        bucket: 'SCOPE007_V1_ADDITIVE',
+        formationId: 'dinggui-08',
+        definitionId: 'W3-DISP-22-DINGGUI_08_V2',
+        historicalDefinitionId: 'W3-DISP-22-DINGGUI_08',
+        unitId: 'P3:formation:loc_ma_boi_an:1',
+        name: 'Lộc Mã Bội Ấn (CW-62 Parse S1)',
+        catalogSource: 'catalogW1Ext',
+        scope005BlockingHolds: ['D2P-3', 'D2P-8'],
+        blockingContracts: [
+            'MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62',
+            'MDC-SCOPE006-FORM/2#S6-D2P3-EXT',
+            'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+            'MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET',
+            'CARBON_HIGH_EDITORIAL',
+        ],
+        editorialReviewStatus: 'NOT_REVIEWED',
+        candidateSlug: 'loc-ma-boi-an',
+        witnessDivergenceNote: null,
+    },
+]);
+
 const ROSTER_BY_KEY = new Map();
 for (const entry of [...FORMATION_READINESS_ROSTER, ...WAVE4_BUCKET_C_PROTOTYPE_ROSTER]) {
     ROSTER_BY_KEY.set(entry.formationId, entry);
     ROSTER_BY_KEY.set(entry.definitionId, entry);
     ROSTER_BY_KEY.set(entry.unitId, entry);
+}
+for (const entry of SCOPE007_ADDITIVE_ROSTER) {
+    if (!ROSTER_BY_KEY.has(entry.definitionId)) ROSTER_BY_KEY.set(entry.definitionId, entry);
 }
 
 const DEF_BY_KEY = new Map();
@@ -695,9 +722,18 @@ for (const def of [
     ...FORMATION_DEFINITIONS_W1_PURE_7,
     ...FORMATION_DEFINITIONS_W1_EXT_33,
     ...FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+    ...FORMATION_DEFINITIONS_SCOPE007_MING_W1,
 ]) {
     if (!DEF_BY_KEY.has(def.definitionId)) DEF_BY_KEY.set(def.definitionId, def);
     if (!DEF_BY_KEY.has(def.formationId)) DEF_BY_KEY.set(def.formationId, def);
+}
+
+/**
+ * Non-breaking lookup resolving Scope-006 historical definitions (including `dinggui-08` -> `W3-DISP-22-DINGGUI_08`)
+ * and Scope-007 additive definitions (`W3-DISP-22-DINGGUI_08_V2`) by exact key without overwriting historical bindings.
+ */
+export function resolveScope006OrScope007Definition(idOrDefId) {
+    return typeof idOrDefId === 'string' ? (DEF_BY_KEY.get(idOrDefId) ?? null) : null;
 }
 
 const COMPLETE_EVIDENCE_POOL = new Map(
