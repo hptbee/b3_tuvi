@@ -1,5 +1,19 @@
 # Tử Vi master roadmap
 
+## Phase 8 — Deep interpretation and chart coverage (planned, 2026-12-28)
+
+Start with [the Phase 8 work plan](PHASE_8_DEEP_INTERPRETATION.md) at `P8A-01` on current main. The starting checkpoint is [#1165](https://github.com/hptbee/b3_tuvi/pull/1165) (`537806fc`). See [CURRENT_STATUS](CURRENT_STATUS.md) for verified counts. The Wave 13 closure below remains the previous campaign record.
+
+| Order | Scope | Tasks | Exit evidence |
+| --- | --- | --- | --- |
+| 8A | Chart-level measurement | 6 | Frozen corpus, holdout and per-palace baseline |
+| 8B | Star and palace depth | 7 | Evidence-backed changes and unresolved cases |
+| 8C | Formations and interactions | 5 | Reachable witnesses, counterexamples and public boundaries |
+| 8D | Whole-chart reading | 6 | Seven reviewed journeys with explicit limits |
+| 8E | Time and integrated verification | 6 | Paired evaluation and final reconciliation |
+
+Track the 30 tasks separately from measured gains. After 8A, run independent 8B, 8C and temporal fixture work where possible. Integrate accepted results in 8D and 8E. This plan leaves all domain, publication and deployment decisions unchanged.
+
 ## Waves 11–13 Complete — Phase 6C–7B Campaign Closure (`42/42` Non-Deferred Tasks Done, `1,266/1,274` `RELEASED`, `71` `AUTHORITY_V2` Keys) — 2026-12-28 (`origin/main` `22cf5cd6` + `W13-4` Census)
 
 > **Active Posture *(extends Wave 9 & Wave 10 below; Owner written delegations tracked in Issue [`#1149`](https://github.com/hptbee/b3_tuvi/issues/1149) / [`#issuecomment-8112154447`](https://github.com/hptbee/b3_tuvi/issues/1149#issuecomment-8112154447) [`Scope-006`] & [`#issuecomment-8116541614`](https://github.com/hptbee/b3_tuvi/issues/1149#issuecomment-8116541614) [`Scope-007`]; `AI_DELEGATED_DOMAIN_DECISION`; `AUTHORITY_V2` active at **`71` keys** [`2` V1 + `69` V2 = `52` `Scope-005` + `15` `Scope-006` + `2` `Scope-007`] on `V3_DOMAIN_AUTHORITY_V2_BASE = cef7ab004cc4688c225f8e1d76e8c8da6d89ff17`; [`v3-release.v1.json`](../../backend/src/knowledge/v3Release/v3-release.v1.json) LF SHA-256 `2af76b79e7bc19d9cba648cf08896d5609eaa2d0eedcbb7afdada0e48f4aa3e2` = `1,274` registered [`1,266` `RELEASED` + `8` `WITHHELD`, `1,260` `SERVED`]; [`ai-release-ledger.json`](../knowledge/releases/v3-interpretation-units/ai-release-ledger.json) LF SHA-256 `269851831c40b9e730b110567501318500d05f885ecc3613966d7e646589448a`; **`21` released `P3:formation:*` V3 units** / `22` registered; `847/847` Level-C cards `<= 599w`; `offenders=0` strict prose hygiene)*:**

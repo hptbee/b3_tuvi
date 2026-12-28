@@ -35,8 +35,10 @@ For current implementation and release availability, use [CURRENT_STATUS](../pla
 | Rule cách cục v2 (research snapshot) | `backend/src/engine/ruleEngine.js`, `backend/src/data/rulesV2.json`, `docs/archive/implementation/p0-p1/P1_2_RULE_ENGINE.md` |
 | Hồ sơ trường phái | `backend/src/engine/schoolProfile.js`, `docs/tuvi/TU_VI_SCHOOL_VARIANTS.md` |
 | Thần số học (Numerology) | `backend/src/numerology/`, `backend/src/routes/numerologyRoutes.js`, `frontend/src/numerology/` |
+| Tổng hợp cấu trúc V3 | `backend/src/routes/structuralSynthesisRoutes.js` xử lý `POST /api/v3/structural-synthesis` riêng với luồng đọc từng cung. Xem [hợp đồng API](PUBLIC_API_CONTRACT_V1.md) mục 15–16. |
+| Giao diện 11 tầng đọc | `frontend/src/components/TuViWorkspace.jsx` và `frontend/src/components/ElevenLayerReadingHub.jsx` |
 | UI lá số | `frontend/src/components/TuViChart.jsx` |
-| Form nhập liệu | `TuviFormBox` trong `frontend/src/App.jsx` |
+| Form nhập liệu | `frontend/src/components/BirthForm.jsx` được gọi từ `frontend/src/App.jsx` |
 | Gốc URL API | `frontend/src/apiBase.js` (`VITE_API_BASE_URL`) |
 
 ## Hướng dẫn thực hiện các tác vụ phổ biến
@@ -61,7 +63,7 @@ For current implementation and release availability, use [CURRENT_STATUS](../pla
 - **Tháng nhuận**: `solarToLunar` trả `isLeapMonth`. `calculateTuVi` nhận cờ đó và gọi `resolveAnSaoMonth`: trước ngày 15 giữ số tháng, từ ngày 15 tính tháng sau (tháng 12 nhuận sang tháng 1).
 - **Calendar V4**: public input range is 1960–2199 under `b3-vietnamese-utc7/v1`; see [calendar conventions](../tuvi/ENGINE_CALENDAR_CONVENTIONS.md). Public knowledge endpoints (`/api/stars*`, `/api/supporting-stars*`, `/api/released-interpretations/v3*`) serve only digest-bound, authority-verified `RELEASED` artifacts under [Release governance V2](../tuvi/RELEASE_GOVERNANCE_V2.md); withheld records, private research (`backend/private/`), and unverified diagnostics remain withheld (`/api/meanings/*` returns `403 INTERPRETATION_WITHHELD`). Live counts: [CURRENT_STATUS](../planning/CURRENT_STATUS.md).
 - **Múi giờ**: Giờ nhập là giờ đồng hồ, route đổi sang canh giờ 1–12 trước khi gọi engine. Mặc định giờ Việt Nam (GMT+7).
-- **Cách cục**: `POST /api/combinations/match` dùng `combinations.json`. Matcher mặc định Tọa thủ. Chi tiết P0: `docs/archive/implementation/p0-p1/P0_IMPLEMENTATION_REPORT.md`.
+- **Cách cục**: `POST /api/combinations/match` dùng `combinations.json`. Kết quả khớp chỉ mô tả cấu trúc. `backend/src/engine/combinationPublic.js` loại lời luận cũ khỏi phản hồi công khai. Chi tiết P0: `docs/archive/implementation/p0-p1/P0_IMPLEMENTATION_REPORT.md`.
 - **Lá số chuẩn hóa**: `POST /api/charts/generate` thêm `normalizedChart`. UI vẫn dùng `tuviInfo`. Xem `docs/archive/implementation/p0-p1/P1_1_CHART_MODEL_REPORT.md`.
 - **Formula V1 (runtime):** `POST /api/combinations/match` và interpretation pipeline dùng `evaluateNormalizedFormulas` / Formula V1. `rulesV2.json` không phải nguồn matcher hiện tại; giữ làm snapshot nghiên cứu.
 - **Rule v2 (lịch sử):** mô tả trong báo cáo P1.2; xem `docs/archive/implementation/p0-p1/P1_2_RULE_ENGINE.md` nếu cần ngữ cảnh triển khai cũ.

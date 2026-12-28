@@ -17,12 +17,14 @@
 | Landing page | Hero, CTA đến form, hai lĩnh vực, hướng dẫn và FAQ | Không có tài khoản hoặc dashboard cá nhân |
 | Tử Vi | Calendar V4 (1960–2199, quy ước UTC+7), an sao, 12 cung, explorer và reading mode | Độ đúng theo nguồn phải được đánh giá riêng với test kỹ thuật |
 | Vị trí theo nguồn | Thiên Đức / Nguyệt Đức theo năm xem; [Tiểu hạn iztro](docs/tuvi/MODERN_MINOR_PROFILE.md) tuổi mụ 1–120 và [Đại hạn iztro](docs/tuvi/MODERN_MAJOR_PROFILE.md) tuổi mụ 1–125, có lựa chọn chi cung, can–chi hoặc liên kết Tứ Hóa theo bảng mặc định iztro | Chỉ đối chiếu vị trí; Đại hạn chỉ 12 chặng Cục..Cục+119, không tự suy tuổi hoặc luận vận hạn; hồ sơ cổ điển giữ khóa riêng |
-| Ý nghĩa sao/cung | **14/14** chính tinh chung (`star-release.v2.json`), **79/79** phụ tinh chung (`supporting-star-release.v1.json`) `RELEASED`; V3 contextual **237/248 `RELEASED`** (**203/213** chính tinh trên **155/168** ô + **34/35** phụ tinh trên **33/948** ô) tại `origin/main` `a67bef34` ([CURRENT_STATUS](docs/planning/CURRENT_STATUS.md)) | **11** bản ghi V3 vẫn `WITHHELD` (`10` chính tinh + `1` phụ tinh `P2:loc_ton:dien_trach:1`); **105** ô Anti 2 + **40** ô Anti 3 `Q1–Q4` đang ở trạng thái `INERT`/`WITHHELD`; `/api/meanings/*` trả về `403 INTERPRETATION_WITHHELD`; P3/M6/M7 public vẫn `WITHHELD` |
-| Cách cục | Đối chiếu catalog JSON; hiển thị trạng thái và giới hạn | Khớp điều kiện runtime không tự chứng minh thành/phá cách theo nguồn |
-| Phân tích có cấu trúc | Cung, sao, quan hệ và nguồn; 14 claim nội bộ theo phạm vi riêng; V3 public đọc được theo từng sao × cung có release | Nội dung semantic legacy, lời tổng hợp cách cục/toàn lá số và lời vận hạn vẫn withheld |
+| Ý nghĩa sao/cung | Có bài chung cho 14 chính tinh và 79 phụ tinh. V3 xét thêm vị trí sao và điều kiện của từng lá số. | Một ô sao–cung có bài đã phát hành vẫn có thể không khớp lá số đang xem. Xem [ma trận chính tinh](docs/planning/chinhtinh-campaign/COVERAGE_MATRIX.md) để biết phạm vi lấy mẫu. |
+| Cách cục | Kho V3 có lời luận P3 cho các cách cục đủ điều kiện. | `/api/combinations` và `/api/combinations/match` chỉ công bố danh mục hoặc kết quả khớp cấu trúc, không trả lời luận cũ. |
+| Phân tích có cấu trúc | Giao diện 11 tầng đọc, hồ sơ từng cung và API tổng hợp theo 7 chủ đề | Vô Chính Diệu chỉ hiển thị cấu trúc ở D5. D7 cung cấp dữ liệu thời gian trong phạm vi được phép. |
 | In / xuất JSON | In lá số, tải `la-so.json` | Không đồng nhất file xuất với gói luận giải V3 được phát hành; release API/UI là luồng riêng |
 | Thần Số Học | Báo cáo nhiều chương: 7 chỉ số, lưới/tên/ghép, chu kỳ, đỉnh/thử thách, 154 bài đọc được, 5 chỉ số nâng cao (công thức), JSON import/export, in A4 | Catalog thử nghiệm; Master 33 / Challenge 0 / 5 chỉ số nâng cao: lời luận withheld; nguồn sách chưa xác minh; chưa staging/production |
 | Nội dung khác | Các route Kiến thức, Tài liệu, Luận giải, Liên hệ | Nội dung vẫn còn sơ khai/placeholder |
+
+**Mốc Wave 13** ([#1164](https://github.com/hptbee/b3_tuvi/pull/1164)) ghi nhận 1.266/1.274 mục V3 đã phát hành, gồm 234 mục chính tinh, 1.011 mục phụ tinh và 21 mục cách cục. Trong đó, 1.260 mục có thể áp dụng trên lá số. Xem [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md) để tra số liệu mới nhất, các điều kiện còn bị chặn và trạng thái triển khai.
 
 ### Luồng sử dụng
 
@@ -48,6 +50,7 @@ Quy ước `pythagorean-vn-v1` **`1.2.0`**: Đường đời cộng tất cả c
 | `/` | Landing page; `#hai-goc-nhin` và `#lap-la-so` là các vị trí cuộn trên trang |
 | `/la-so` | Form lập lá số; chưa có query thì chưa tính |
 | `/la-so?day=15&month=6&year=1990&hour=8&gender=1` | Tự lập lá số từ query |
+| `/so-sanh-gio-sinh` | So sánh lá số theo 12 giờ sinh khi chưa chắc giờ sinh |
 | `/than-so-hoc` | Landing và calculator Thần Số Học; không đưa dữ liệu sinh/tên vào query |
 | `/kien-thuc`, `/tai-lieu`, `/luan-giai`, `/lien-he` | Các trang nội dung hiện có |
 
@@ -160,14 +163,16 @@ Frontend mặc định cổng 5173, backend cổng 5000. Kiểm tra backend bằ
 
 | Method | Endpoint | Mô tả |
 |---|---|---|
-| `GET` | `/api/health` | Trạng thái ứng dụng và database |
+| `GET` | `/api/health` | Trạng thái máy chủ, kết nối SQLite (`database`) và khả năng phục vụ V3 (`v3Release`) |
 | `GET` | `/api/numerology/profiles` | Profile thử nghiệm và trạng thái capability |
+| `GET` | `/api/numerology/meanings/:metricId/:value` | Tra bài diễn giải theo chỉ số và giá trị |
 | `POST` | `/api/numerology/calculate` | Tính 7 chỉ số với trace; không lưu tên/ngày sinh; `no-store` |
-| `POST` | `/api/charts/generate` | Tính và trả `lunarInfo`, `tuviInfo`, `normalizedChart`; không lưu ngày giờ sinh |
+| `POST` | `/api/charts/generate` | Tính và trả `lunarInfo`, `tuviInfo`, `normalizedChart`, `calendar`; không lưu ngày giờ sinh |
 | `GET` | `/api/stars`, `/api/stars/:starId` | Danh mục & tri thức chung chính tinh đã phát hành (`star-release.v2.json`) |
 | `GET` | `/api/supporting-stars`, `/api/supporting-stars/:starId` | Danh mục & tri thức chung phụ tinh đã phát hành (`supporting-star-release.v1.json`) |
 | `POST` | `/api/released-interpretations/v3` | Tính lá số phía server và trả luận giải V3 contextual cho cặp `(starId, palaceId)` (`b3.v3-public-interpretations/2`) |
-| `POST` | `/api/released-interpretations/v3/chart` | Tính lá số phía server và trả các bản ghi V3 được cấp quyền phục vụ |
+| `POST` | `/api/released-interpretations/v3/chart` | Trả bài đọc theo cung và thống kê phụ tinh. Các trường `formations` và `synthesis` vẫn bị giữ lại trên route này. |
+| `POST` | `/api/v3/structural-synthesis` | Tổng hợp cấu trúc D4/D5/D7 từ `birth` và `view` tùy chọn. Xem [hợp đồng API](docs/engineering/PUBLIC_API_CONTRACT_V1.md) mục 16. |
 | `POST` | `/api/contextual-interpretations` | Luận giải theo ngữ cảnh cho lá số khớp trên server |
 | `ALL` | `/api/meanings/*` | Legacy route luôn chặn fail-closed (`403 INTERPRETATION_WITHHELD`) |
 | `POST` | `/api/combinations/match` | Khớp cách cục từ `boxes`, `menhIndex`, `menhChi` |
@@ -180,7 +185,7 @@ Input sinh dùng cho `/charts/generate` và `/interpretations/analyze`:
 | Field | Kiểu | Yêu cầu |
 |---|---|---|
 | `name` | string | Không bắt buộc, tối đa 100 ký tự sau trim |
-| `day`, `month`, `year` | integer | Ngày dương lịch tồn tại; năm `1200`–`2199` |
+| `day`, `month`, `year` | integer | Ngày dương lịch tồn tại; từ `1960-01-01` đến `2199-12-31` |
 | `hour` | integer | `0`–`23` |
 | `gender` | integer | `1` nam, `-1` nữ |
 

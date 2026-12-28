@@ -22,7 +22,9 @@ Do not execute dated work allocations or recompute status from the older 2026-10
 | Document | Role |
 | --- | --- |
 | [CURRENT_STATUS.md](planning/CURRENT_STATUS.md) | **Current Tử Vi status** (sole live owner): merged `origin/main` metrics, runtime/authority pins, release counts, and QA evidence. |
+| [COVERAGE_MATRIX.md](planning/chinhtinh-campaign/COVERAGE_MATRIX.md) | Major-star coverage by palace, applicability on sampled charts and sampling limits. Use the release grid for inventory and the empirical tables for observed matches. |
 | [MASTER_ROADMAP.md](planning/MASTER_ROADMAP.md) | **Canonical execution roadmap**: active backlog, dependencies, Supporting-150 progression, release gates, and pending Owner decisions. |
+| [Phase 8 work plan](planning/PHASE_8_DEEP_INTERPRETATION.md) | Chart coverage benchmark, palace depth, formations, whole-chart readings and time. Includes task IDs and acceptance evidence. |
 | [THREE_ANTI_KNOWLEDGE_ACTIVATION.md](planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md) | **Three-Anti orchestration protocol**: Anti 1/2/3 ownership, hard authority prohibitions, PR naming (`[Anti1]`/`[Anti2]`/`[Anti3]`), and 5-point handoffs. |
 | [supporting-150-expansion-anti3/README.md](engineering/release-preparation/supporting-150-expansion-anti3/README.md) | Supporting-150 expansion (`948`-cell partition, `110`-unit canonical witnesses, Batches `Q1–Q4` `INERT`, decision optimizer & handoff). |
 | [TUVI_INTERPRETATION_ROADMAP_V3.md](planning/TUVI_INTERPRETATION_ROADMAP_V3.md) | **Interpretation-first specification** (historical `OD-IR-01` provenance): phases V3-P0–P7, acceptance criteria, and owner decisions `D-1..D-8`. Companions: [domain audit](tuvi/INTERPRETATION_DOMAIN_AUDIT_V3.md), [domain contract](tuvi/INTERPRETATION_DOMAIN_CONTRACT.md), [Reference Chart 001](tuvi/REFERENCE_CHART_001.md), [historical Codex handoff](engineering/INTERPRETATION_V3_CODEX_HANDOFF.md). Phase status is in `CURRENT_STATUS.md`. |

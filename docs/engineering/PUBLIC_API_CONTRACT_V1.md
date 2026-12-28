@@ -1,6 +1,6 @@
 # Public API contract V1 (Tử Vi routes)
 
-**Status:** documentation of the behaviour on branch `claude/backend-domain-sprint` (backend hardening, security headers, terminal JSON 404, and the public `time.research` projection that omits repository paths), pinned by `backend/test/publicApiContract.test.mjs` (real HTTP, `createApp()`). The contract documents source behaviour but is itself documentation and tests only; it adds no route and releases no interpretation. It is a contract for consumers (frontend, integrators), not a domain claim: nothing here asserts that a computed value is astrologically correct.
+This contract covers the public Tử Vi routes mounted by `backend/src/app.js`. See [CURRENT_STATUS](../planning/CURRENT_STATUS.md) for release and deployment status. API behavior and software tests do not establish domain accuracy.
 
 Companions: [security boundary](PUBLIC_API_SECURITY.md) (why fields are withheld), [reader compatibility and quota configuration](PUBLIC_API_COMPATIBILITY.md), [frontend handoff](FRONTEND_API_HANDOFF.md) (UI mapping, gaps, proposals). The internal meaning schemas in [MEANING_API_V2_CONTRACT.md](MEANING_API_V2_CONTRACT.md) are **not** public: those routes return 403 (section 3).
 
@@ -9,7 +9,7 @@ Companions: [security boundary](PUBLIC_API_SECURITY.md) (why fields are withheld
 | Topic | Contract |
 | --- | --- |
 | Base path | `/api`. Anything else under `/api` that is not listed returns 404 `{error, code:"NOT_FOUND"}`. Paths **outside** `/api` (including `/`) also end in a terminal JSON 404 with the same constant body, never Express's HTML `Cannot GET /<path>`, and the path, method and query are never echoed. |
-| Transport | JSON only. Requests: `Content-Type: application/json`, body limit **256 KB** (413 above). Responses: `application/json; charset=utf-8`. |
+| Transport | JSON only. Requests: `Content-Type: application/json`, default body limit **256 KiB** (413 above). Structural synthesis uses an 8 KiB parser and V3 handlers also check serialized request size. Responses: `application/json; charset=utf-8`. |
 | Response headers | Every response, including errors, 429, CORS preflight and the non-`/api` 404, carries: `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, `Cross-Origin-Resource-Policy: same-site`, `Cache-Control: no-store`. CORP `same-site` blocks no-cors embedding from other sites; CORS-mode reads by the SPA are governed by the CORS row below. |
 | Caching | Every response, including errors, 429 and CORS preflight, carries `Cache-Control: no-store`. A weak `ETag` is also emitted by Express; consumers must not rely on it (a conditional request still returns 200 with a body in practice). |
 | CORS | `Access-Control-Allow-Origin: *`. No cookies, no credentials, no authentication. Preflight (`OPTIONS`) returns 204 and is exempt from the rate budget. |
@@ -45,10 +45,14 @@ Consumers should branch on **HTTP status first**, then on `code` where one exist
 | `POST /api/combinations/match` | Structural formation matches for a chart | 200 `{count, combinations}` | 7 |
 | `GET /api/stars` | Publication state of the 14 main stars (index) | 200 `{schema, stars[14]}` | 12 |
 | `GET /api/stars/:starId` | One star: withheld, or released general content | 200 envelope; 404 `STAR_NOT_FOUND` | 12 |
-| `GET /api/supporting-stars` | Publication state of the supporting-star cohort (index) | 200 `{schema, stars[12]}` | 13 |
+| `GET /api/supporting-stars` | Publication state of the supporting-star cohort (index) | 200 `{schema, stars[79]}` | 13 |
 | `GET /api/supporting-stars/:starId` | One supporting star: withheld, or released general content | 200 envelope; 404 `STAR_NOT_FOUND` | 13 |
+| `POST /api/contextual-interpretations` | Contextual V1 | 200 contextual envelope | 14 |
+| `POST /api/released-interpretations/v3` | Selected star and palace | 200 selection envelope | 15 |
+| `POST /api/released-interpretations/v3/chart` | Readings by palace | 200 chart readings | 15.1 |
+| `POST /api/v3/structural-synthesis` | Structural summary, geometry and time | 200 evaluated or held | 16 |
 | `ALL /api/meanings/*` | Withheld | 403 always | 3 |
-| `GET /api/health` | Liveness | 200 `{status, database}` | 8 |
+| `GET /api/health` | Liveness | 200 `{status, database, v3Release}` | 8 |
 | `/api/numerology/*` | Separate product; own contracts, limiter and E4 envelope | see numerology docs | 8 |
 | `/api/test-direct` | Removed | 404 | 3 |
 
@@ -72,7 +76,7 @@ Consumers should branch on **HTTP status first**, then on `code` where one exist
 
 | Field | Type | Bounds |
 | --- | --- | --- |
-| `day`, `month`, `year` | integer, or integer string (`^-?\d+$`, trimmed) | real Gregorian date; `year` 1200..2199; earliest date **1200-01-31** |
+| `day`, `month`, `year` | integer, or integer string (`^-?\d+$`, trimmed) | real Gregorian date from **1960-01-01** through **2199-12-31** |
 | `hour` | integer or integer string | 0..23 (clock hour; 23 and 0 both map to Tí) |
 | `gender` | integer | `1` male, `-1` female. No other value. |
 | `name` | optional string, `null` or `""` | trimmed length at most 100 |
@@ -81,14 +85,15 @@ Consumers should branch on **HTTP status first**, then on `code` where one exist
 
 Floats, booleans, arrays and objects are not integers. A non-object body (array, string, `null`) is E3 with `details: ["Thiếu dữ liệu lập lá số"]`.
 
-Validation messages (E3 `details`, Vietnamese, may contain several): `Ngày dương lịch không tồn tại`; `Năm phải từ 1200 đến 2199`; `Ngày dương lịch phải từ 31/01/1200 đến 31/12/2199`; `Giờ phải là số nguyên từ 0 đến 23`; `Giới tính phải là 1 (nam) hoặc -1 (nữ)`; `Họ tên phải là chuỗi`; `Họ tên tối đa 100 ký tự`.
+Validation messages (E3 `details`, Vietnamese, may contain several): `Ngày dương lịch không tồn tại`; `Ngày sinh dương lịch phải từ 01/01/1960 đến 31/12/2199` (section 11.2); `Giờ phải là số nguyên từ 0 đến 23`; `Giới tính phải là 1 (nam) hoặc -1 (nữ)`; `Họ tên phải là chuỗi`; `Họ tên tối đa 100 ký tự`.
 
-### Response 200 (top level, exactly three keys)
+### Response 200 (top level, exactly four keys)
 
 | Key | Type | Notes |
 | --- | --- | --- |
 | `lunarInfo` | object | `lunarDay` int 1..30, `lunarMonth` int 1..12, `lunarYear` int, `isLeapMonth` bool, `canName` string, `chiName` string, `canIndex` int 0..9, `chiIndex` int 1..12 (`chiName` = `BRANCHES[chiIndex-1]`, Tí first). Calendar convention, see below. |
 | `tuviInfo` | object | Raw engine output (legacy shape, kept for the chart UI and `/combinations/match`). |
+| `calendar` | object | Calendar convention, certainty and boundary information (section 11.3). |
 | `normalizedChart` | object or `null` | Domain model; `null` only if normalization fails (not observed). |
 
 `tuviInfo`: `menh` int 1..12 (branch index), `than` int 1..12, `cucInfo` string (`"... cục"`), `boxes` object keyed `"1".."12"`, `nguHanhBanMenh`, `textAmDuong`, `thuanLy`, `cucKhacMenh`, `chuMenh`, `chuThan` (strings), `anSaoMonth` int, `isLeapMonth` bool, `schoolId` string (`"vn-tam-hop-default"`), `luuHaTable` string (`"t1-tan-bien-8-31"`: the Lưu Hà birth-stem table that placed the star, [OD-CALC-LH-01](../planning/OD_CALC_LH_01_DECISION_RECORD.md); additive since 2026-10-29). Each box: `cungName` string (function label such as `MỆNH`, `PHU THÊ`, possibly `MỆNH / THÂN`), `chiName`, `fullCanChi`, `majorStars`/`goodStars`/`badStars` string arrays (**display strings that embed brightness, e.g. `"Thất Sát (M)"`**), `daiHan` int, `trangSinh` string, `isTuan` bool, `isTriet` bool, `thang` int (the normalizer also accepts an optional `minorStars` list, but the engine does not currently emit it).
@@ -108,7 +113,7 @@ Star instance (exact keys): `instanceId` string, `starId` string (stable snake_c
 | Star membership per palace, palace function order, `isTuan`, `isTriet`, `menh`, `than`, `cuc`, `daiHan` labels | Engine output (deterministic) | Computation under the default school `vn-tam-hop-default` (chủ Mệnh by year branch, Phá Toái, Đường Phù, leap month day-15 rule, late-Tí hour keeps solar date, etc.; see `backend/src/engine/schoolProfile.js`). Other schools would place some stars differently. |
 | `brightness`, `brightnessLabel`, `(M)` suffixes | **Engine convention** | Runtime table equal to the Vietnamese source table (Tân Biên), selected as `vn-tam-hop-default`. Source tables disagree on some cells; see [BRIGHTNESS_PROFILES.md](BRIGHTNESS_PROFILES.md). Not a source-neutral fact. UIs should present it as the engine's convention. |
 | `association` (Tứ Hóa), Hóa star placement | **Editorial convention P-VN-EDITORIAL** | Table in `tuHoaMap.json`; Canh Khoa/Kỵ, Tân Quyền, Nhâm Khoa are recorded as convention choices ([CALCULATION_AUDIT.md](quality/CALCULATION_AUDIT.md) H-1). |
-| `lunarInfo` and all lunar fields | **Calendar conventions** | Solar to lunar conversion fixed to UTC+7 (`Asia/Ho_Chi_Minh`); leap-month handling per school; valid only 1200-01-31 to 2199-12-31. |
+| `lunarInfo` and all lunar fields | **Calendar conventions** | Solar to lunar conversion fixed to UTC+7 (`Asia/Ho_Chi_Minh`); leap-month handling per school; valid only 1960-01-01 to 2199-12-31. |
 | `than`, `menh` indexes, branch relations (`tamHop`, `xungChieu`, `giap`, `tamPhuongTuChinh`) | Structural geometry | Fixed arithmetic on the 12 branch positions. |
 
 ## 5. `POST /api/interpretations/analyze`
@@ -186,7 +191,7 @@ Formation names and profiles are **source-scoped conventions** (`sourceProfile` 
 
 ## 8. Health and numerology
 
-`GET /api/health` returns `{status:"server is running", database:"sqlite"|"disconnected"}`; it shares the non-numerology budget, so it is not a robust probe under load ([PUBLIC_API_COMPATIBILITY.md](PUBLIC_API_COMPATIBILITY.md)). `HEAD` works.
+`GET /api/health` returns `{status:"server is running", database:"sqlite"|"disconnected", v3Release}`; `v3Release` reports runtime readiness independently of SQLite and falls back to `"unavailable"` when the runtime lacks a readiness method. Health shares the non-numerology budget, so it is not a robust probe under load ([PUBLIC_API_COMPATIBILITY.md](PUBLIC_API_COMPATIBILITY.md)). `HEAD` works.
 
 `/api/numerology/*` (`GET profiles`, `GET meanings/:metricId/:value`, `POST calculate`) is a separate product with its own limiter and E4 errors (`INVALID_JSON`, `PAYLOAD_TOO_LARGE`, `NOT_FOUND`, validation codes with `fields[]`). The contract test only smoke-checks its envelope and `no-store`; its profile status field is its own domain metadata and is outside this document's "no experimental metadata" guarantee for Tử Vi routes.
 
@@ -196,7 +201,7 @@ Formation names and profiles are **source-scoped conventions** (`sourceProfile` 
 2. **Never relaxed without owner decision:** any withheld field in section 3. Consumers may rely on them being constant; a future release of interpretation must arrive as a new, explicitly versioned field or route rather than by changing these meanings.
 3. **Convention labels are part of the value:** changing the brightness table, Tứ Hóa table, school defaults or calendar conventions is a behaviour change that must update the convention notes in section 4 even if keys are unchanged.
 4. **Error `code` values and statuses** in section 1 are stable; message text is not. New statuses must keep one of the five envelopes.
-5. **Bounds** (year 1200..2199, `nominalAge` ranges, 100-char name, 256 KB body, quota) may only widen after tests are updated; narrowing is breaking.
+5. **Bounds** (year 1960..2199, `nominalAge` ranges, 100-char name, 256 KB body, quota) may only widen after tests are updated; narrowing is breaking.
 6. **Deprecation:** keep the old field one release alongside its replacement and list both here.
 
 ## 10. Test coverage map
@@ -253,7 +258,7 @@ Both success responses gain one root key:
 | Exact key set | Exactly these three keys. |
 
 Where the block appears:
-- **`/charts/generate`.** The chart root goes from exactly three keys (section 4) to exactly four: `lunarInfo`, `tuviInfo`, `normalizedChart`, `calendar`. `lunarInfo`, `normalizedChart.lunar` and everything derived from the lunar date (`tuviInfo`, palaces, stars) follow the convention.
+- **`/charts/generate`.** The chart root goes from the original three keys to exactly four (section 4): `lunarInfo`, `tuviInfo`, `normalizedChart`, `calendar`. `lunarInfo`, `normalizedChart.lunar` and everything derived from the lunar date (`tuviInfo`, palaces, stars) follow the convention.
 - **`/analyze`.** The root gains the same `calendar` key next to the keys of section 5.
 - **`/ask`.** It has no `calendar` block, because its success DTO has no clean slot. An out-of-range date gives the E5 failure `{ ok: false, error: 'analysis_failed', prose: null, code: 'DATE_OUT_OF_SUPPORTED_RANGE' }`, so every public chart entry point refuses the range with the same code.
 
@@ -284,7 +289,7 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 
 | Change | Who is affected |
 | --- | --- |
-| Dates 1200-01-31..1959-12-31 are now refused with 400 `DATE_OUT_OF_SUPPORTED_RANGE` (previously 200) | Any client that sent pre-1960 dates. The frontend birth form still accepts 1200..2199 (gap G12) and must align (frontend handoff §7). |
+| Dates 1200-01-31..1959-12-31 are now refused with 400 `DATE_OUT_OF_SUPPORTED_RANGE` (previously 200) | Any client that sent pre-1960 dates. The frontend also enforces the Calendar V4 range in `frontend/src/tuvi/birthInput.js`. |
 | 120 dates (section 11.4) return different lunar dates and charts | Stored or cached charts for those dates. The API stores nothing. |
 | 1,139 dates carry `certainty: "BOUNDARY_UNCERTAIN"` | Values equal the previous converter's except 2054-05-07..06-05 (best estimate). The original unversioned overlay placed periods on flagged birth dates. **Superseded by `b3.time-overlay/2` below:** requested modern Đại/Tiểu hạn placements now close on these dates; the natal chart remains the convention's best estimate. |
 | Root key `calendar` on `/charts/generate` and `/analyze` | Consumers that assert exact root keys. The current frontend validators ignore unknown root keys (`validAnalysisBody` reads `statements` and `time.capabilities` only; the chart page reads `lunarInfo`/`tuviInfo`). |
@@ -292,7 +297,7 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 
 ## 12. Star knowledge (`/api/stars`)
 
-**Status:** mounted (Star Knowledge V2; owner route decision of 2026-10-23). Full contract: [STAR_KNOWLEDGE_V2.md](../tuvi/STAR_KNOWLEDGE_V2.md). Release follows [RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`): a star is `withheld` until its exact content digest passes AI editorial verification and regression validation; today none is verified, so every star is `withheld`.
+**Status:** mounted (Star Knowledge V2; owner route decision of 2026-10-23). Full contract: [STAR_KNOWLEDGE_V2.md](../tuvi/STAR_KNOWLEDGE_V2.md). Release follows [RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`): a star is `withheld` until its exact content digest passes AI editorial verification and regression validation. Check `publication.state` per star.
 
 | Request | Response |
 | --- | --- |
@@ -309,23 +314,23 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 
 ## 13. Supporting star knowledge (`/api/supporting-stars`)
 
-**Status:** mounted (Supporting Star Knowledge V1). Full contract: [SUPPORTING_STAR_KNOWLEDGE_V1.md](../tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md). Same release policy V2 and route rules as section 12; its own packet, AI release ledger (`docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json`) and artifact (`backend/src/knowledge/stars/supporting-star-release.v1.json`, schema `b3.star-release/2`). Every supporting star is `withheld`; today none is verified.
+**Status:** mounted (Supporting Star Knowledge V1). Full contract: [SUPPORTING_STAR_KNOWLEDGE_V1.md](../tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md). Same release policy V2 and route rules as section 12; its own packet, AI release ledger (`docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json`) and artifact (`backend/src/knowledge/stars/supporting-star-release.v1.json`, schema `b3.star-release/2`). Read `publication.state` for each supporting star.
 
 | Request | Response |
 | --- | --- |
-| `GET /api/supporting-stars` | 200 `{ schema: "b3.public-supporting-star-index/1", stars: [12 envelopes] }`, cohort order `loc_ton kinh_duong da_la hoa_tinh linh_tinh dia_khong dia_kiep van_xuong van_khuc thien_ma ta_phu huu_bat` |
+| `GET /api/supporting-stars` | 200 `{ schema: "b3.public-supporting-star-index/1", stars: [79 entries] }` in runtime cohort order |
 | `GET /api/supporting-stars/:starId` (a cohort id) | 200 envelope `b3.public-supporting-star-knowledge/1` |
 | Any other id (a main-star id, unknown, upper-case, percent-encoded, dot segment, over 32 characters, extra segment) | 404 E2 `{ error, code: "STAR_NOT_FOUND" }`, the same constant body as section 12. A supporting id on `/api/stars` is likewise 404 |
 | Other methods | 404 E2 `NOT_FOUND` |
 | Query string and headers | Ignored |
 
-**Envelope.** Exact keys `schema`, `starId`, `displayName` (engine catalog), `scope` (`general`), `publication { state, audience: "public" }`. A released envelope adds exactly `content { sections, facts }`, `contentVersion: "supporting-stars-v1"` and the additive `provenance` of section 12. The merged frontend adapter `normalizeSupportingStarKnowledge` still rejects unknown envelope keys, so it must accept `provenance` before the first supporting star is released ([RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md), Codex handoff); nothing is released today, so no response changes. `sections`: in the fixed order `overview`, `favourable`, `unfavourable`, `conditions`, `disputes` (only when the record has disputes), `limitations`, each `{ key, titleVi, paragraphs }` with 1–8 plain-text paragraphs (each ≤ 4000 characters, ≤ 24000 in total, no `<>` or control characters). `facts`: `classification { value: cat_tinh|sat_tinh|trung_tinh|unclassified, groupVi|null, disputed }`, `aliases [string]` (0–8), `attributes` with only the keys the source records (`element { valuesVi, disputed }`, `dipper { value, disputed }`, `transformation { termVi, disputed }`), `themes [{ key, labelVi, polarity: favourable|unfavourable|neutral, conditional, disputed }]` (1–16).
+**Envelope.** Exact keys `schema`, `starId`, `displayName` (engine catalog), `scope` (`general`), `publication { state, audience: "public" }`. A released envelope adds exactly `content { sections, facts }`, `contentVersion: "supporting-stars-v1"` and the additive `provenance` of section 12. `sections`: in the fixed order `overview`, `favourable`, `unfavourable`, `conditions`, `disputes` (only when the record has disputes), `limitations`, each `{ key, titleVi, paragraphs }` with 1–8 plain-text paragraphs (each ≤ 4000 characters, ≤ 24000 in total, no `<>` or control characters). `facts`: `classification { value: cat_tinh|sat_tinh|trung_tinh|unclassified, groupVi|null, disputed }`, `aliases [string]` (0–8), `attributes` with only the keys the source records (`element { valuesVi, disputed }`, `dipper { value, disputed }`, `transformation { termVi, disputed }`), `themes [{ key, labelVi, polarity: favourable|unfavourable|neutral, conditional, disputed }]` (1–16).
 
 **Withheld fields.** As in section 12: no locator, path, record id, digest, review data, reviewer id, confidence, Han source text, draft text of a withheld star, birth data or legacy-meanings fallback. Shared headers, `no-store`, CORS and rate budget of section 1.
 
 ## 14. Contextual interpretations (`POST /api/contextual-interpretations`)
 
-**Status:** mounted (Contextual publication V1). Full contract and policy: [CONTEXTUAL_PUBLICATION_V1.md](../tuvi/CONTEXTUAL_PUBLICATION_V1.md). Release follows [RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`), library `contextual-stars-v2`, artifact `backend/src/knowledge/contextualRelease/contextual-release.v1.json` (schema `b3.contextual-release/1`). A candidate is served only once its exact unit digest has passed AI editorial verification and regression validation. Today none has, so every response is `none_released`.
+**Status:** mounted (Contextual publication V1). Full contract and policy: [CONTEXTUAL_PUBLICATION_V1.md](../tuvi/CONTEXTUAL_PUBLICATION_V1.md). Release follows [RELEASE_GOVERNANCE_V2.md](../tuvi/RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`), library `contextual-stars-v2`, artifact `backend/src/knowledge/contextualRelease/contextual-release.v1.json` (schema `b3.contextual-release/1`). A candidate is served only once its exact unit digest has passed AI editorial verification and regression validation. This route uses a separate artifact from V3.
 
 | Request | Response |
 | --- | --- |
@@ -369,6 +374,24 @@ caps are 8/64 KiB. Full shapes, permitted statuses, disclosure limitations and
 release/deployment behavior: [V3 public gateway](INTERPRETATION_F_PUBLIC_GATEWAY.md).
 The authenticated local research preview remains separate and unavailable here.
 
+### 15.1. Chart readings (`POST /api/released-interpretations/v3/chart`)
+
+Send only `{input: {day, month, year, hour, gender}}`. The handler rejects extra keys or a serialized body over 8 KiB with 400 `INVALID_V3_REQUEST`. The server computes the chart. The `b3.v3-public-chart-readings/2` response groups `readings` and `supportingSummary` by palace. Its `formations` and `synthesis` fields stay withheld on this route.
+
+Check `availability` for `released`, `none_released`, `no_applicable` or `not_evaluable`. An uncertain calendar or a result exceeding 256 KiB yields `not_evaluable`. The server never truncates paragraphs to fit.
+
+## 16. Structural synthesis (`POST /api/v3/structural-synthesis`)
+
+Send `birth` with exactly `day`, `month`, `year`, `hour` and `gender`. Optional `view` requires an integer `year` (1960–2199) and accepts `nominalAge` and a paired `month` and `day`. The route enforces an 8 KiB JSON limit (413) and rejects malformed input (400).
+
+A 200 response uses `b3.public.structural-synthesis/1`. Check `held`, `holdReasons` and `availability` before displaying results. A held result can return `not_evaluable` over HTTP 200. The top-level `publication` stays `WITHHELD`. Each projection has its own limits.
+
+- `d4Summary` uses reviewed static templates subject to authority checks.
+- `d5Menh` describes geometry only, without borrowing stars.
+- `d7Temporal` exposes the bounded time projection with `decadeStem: null`.
+
+The response guard rejects unsafe output with 500 `PUBLIC_RESPONSE_GUARD_FAILED`.
+
 ## M4 — Natal calendar safety and time overlay /2
 
 `POST /api/interpretations/analyze` now returns `time.schemaVersion: "b3.time-overlay/2"` and `time.natalCalendar`, a copy of the existing server-derived three-field `calendar` block. This versions the behavioral change described in §11.5; the request format and calendar convention/formulas do not change.
@@ -383,7 +406,7 @@ For a `BOUNDARY_UNCERTAIN` birth date, a valid explicit `majorPeriod` or `minorP
 
 No profile or age is inferred. Omitted requests retain `not_applied`; certain dates retain their existing capability results. Raw natal decade labels remain annotations on the nominal chart, not evaluated periods. The UI shows an uncertainty notice and offers no period-focus action for blocked placements. Clients must validate both calendar blocks and the version before accepting the new closed reason; a placed modern period on an uncertain natal date is invalid.
 
-`POST /api/released-interpretations/v3` keeps schema `/1`. With no released records it remains `none_released`. A selection without any authorized record remains `no_applicable`. For an authorized matching selection, an uncertain natal conversion returns `not_evaluable` with an empty interpretation array before casting/evaluating its publication predicates. No source, candidate identity, AST, reviewer evidence or uncertain prose is returned. Multiple matching records still fail closed under the existing contract.
+`POST /api/released-interpretations/v3` uses `b3.v3-public-interpretations/2` (section 15). With no authorized records it returns `none_released`. Otherwise the server checks calendar certainty before looking up the selection. An uncertain conversion returns `not_evaluable` with an empty list. On a certain chart, a selection without authorized records returns `no_applicable`. Multiple applicable readings may be returned together. Check `undetermined` for unresolved evaluations alongside released readings.
 
 Private T01 readiness and canonical binding also require a certain natal calendar before exposing evaluable natal operands. An uncertain natal date gives blocked readiness, `NOT_EVALUABLE` binding, no operands, and reason `NATAL_CALENDAR_BOUNDARY_UNCERTAIN`. The independent viewing-year pointer capability is unchanged. T01 remains an unadopted proposal with execution denied and publication withheld; this safety check grants no domain, contract or release authorization.
 
