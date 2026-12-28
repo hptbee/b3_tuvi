@@ -231,35 +231,35 @@ function ElevenLayerReadingHub({
     [chart, activePalacePos],
   );
   const formationModel = useMemo(
-    () => buildFormationLayerModel(chartReadings, formations, chartData?.calendar, chartData?.lunarInfo),
-    [chartReadings, formations, chartData?.calendar, chartData?.lunarInfo],
+    () => buildFormationLayerModel(chartReadings, formations, committedChart ?? chartData?.calendar, chartData?.lunarInfo),
+    [chartReadings, formations, committedChart, chartData?.calendar, chartData?.lunarInfo],
   );
   const layer1TuHoaAttribution = useMemo(
-    () => buildLayer1TuHoaAttribution(chart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo),
-    [chart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo],
+    () => buildLayer1TuHoaAttribution(committedChart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo),
+    [committedChart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo],
   );
   const tuHoaSummary = useMemo(
-    () => buildTuHoaAndFlyingSummary(chart, chartData?.lunarInfo, chartData?.calendar, userInfo),
-    [chart, chartData?.lunarInfo, chartData?.calendar, userInfo],
+    () => buildTuHoaAndFlyingSummary(committedChart, chartData?.lunarInfo, chartData?.calendar, userInfo),
+    [committedChart, chartData?.lunarInfo, chartData?.calendar, userInfo],
   );
   const laiNhan = useMemo(
-    () => buildLaiNhanModel(chart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo),
-    [chart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo],
+    () => buildLaiNhanModel(committedChart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo),
+    [committedChart, chartData?.lunarInfo, schoolView, chartData?.calendar, userInfo],
   );
   const temporalModel = useMemo(
     () => buildTemporalDisplayModel(
-      chart,
+      committedChart,
       viewYearBranch,
       chartData?.calendar,
       chartData?.lunarInfo,
       userInfo,
       { viewYear: viewYearInput, nominalAge: nominalAgeInput },
     ),
-    [chart, viewYearBranch, chartData?.calendar, chartData?.lunarInfo, userInfo, viewYearInput, nominalAgeInput],
+    [committedChart, viewYearBranch, chartData?.calendar, chartData?.lunarInfo, userInfo, viewYearInput, nominalAgeInput],
   );
   const controlledSummary = useMemo(
-    () => buildControlledSummaryModel(chart, chartReadings, schoolView, formations, chartData?.calendar, chartData?.lunarInfo, userInfo),
-    [chart, chartReadings, schoolView, formations, chartData?.calendar, chartData?.lunarInfo, userInfo],
+    () => buildControlledSummaryModel(committedChart, chartReadings, schoolView, formations, chartData?.calendar, chartData?.lunarInfo, userInfo),
+    [committedChart, chartReadings, schoolView, formations, chartData?.calendar, chartData?.lunarInfo, userInfo],
   );
 
   useEffect(() => {

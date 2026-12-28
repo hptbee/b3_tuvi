@@ -1138,18 +1138,17 @@ test('POST /api/v3/structural-synthesis: rejects spoof keys, prototype keys, unk
     assert.equal((await post('/api/v3/structural-synthesis/extra', { birth: BIRTH })).status, 404);
 });
 
-test('POST /api/v3/structural-synthesis: fail-closed holds on 1967-07-07, 2117-02-01, hour===23, natal/view leapDay15, e4bTetVsLapXuan, 1984 divergent span, and birth.year 2050 (omitted view)', async () => {
-    const holdCases = [
+test('POST /api/v3/structural-synthesis: fail-closed natal holds vs view-only holds preserving natal d4Summary/d5Menh (including default-view 2050)', async () => {
+    const natalHoldCases = [
         ['1967-07-07 month boundary', { birth: { day: 7, month: 7, year: 1967, hour: 8, gender: 1 }, view: { year: 2026 } }, 'CALENDAR_CERTAINTY_NOT_COMPUTED'],
         ['2117-02-01 lunar year boundary', { birth: { day: 1, month: 2, year: 2117, hour: 8, gender: 1 }, view: { year: 2120 } }, 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN'],
         ['hour === 23 late Ty', { birth: { day: 15, month: 6, year: 1990, hour: 23, gender: 1 }, view: { year: 2026 } }, 'DUAL_CANDIDATE_LATE_TY_BOUNDARY'],
+        ['natal leapDay10 2023-03-31', { birth: { day: 31, month: 3, year: 2023, hour: 8, gender: 1 }, view: { year: 2026 } }, 'LEAP_MONTH_DAY_LE_15_HOLD'],
         ['natal leapDay15 2023-04-05', { birth: { day: 5, month: 4, year: 2023, hour: 8, gender: 1 }, view: { year: 2026 } }, 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'],
-        ['view leapDay15 2023-04-05', { birth: { day: 15, month: 6, year: 1990, hour: 8, gender: 1 }, view: { year: 2023, month: 4, day: 5 } }, 'VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT'],
         ['e4bTetVsLapXuan 2024-02-08', { birth: { day: 8, month: 2, year: 2024, hour: 8, gender: 1 }, view: { year: 2026 } }, 'E4B_TET_VS_LAP_XUAN_HOLD'],
         ['1984 divergent span 1984-06-15', { birth: { day: 15, month: 6, year: 1984, hour: 8, gender: 1 }, view: { year: 2026 } }, 'CALENDAR_1984_UTC7_VS_UTC8_HOLD'],
-        ['birth.year 2050 omitted view (VIEW_PRECEDES_BIRTH_DATE)', { birth: { day: 15, month: 6, year: 2050, hour: 8, gender: 1 } }, 'VIEW_PRECEDES_BIRTH_DATE'],
     ];
-    for (const [label, body, expectedReason] of holdCases) {
+    for (const [label, body, expectedReason] of natalHoldCases) {
         const res = await post('/api/v3/structural-synthesis', body);
         assert.equal(res.status, 200, label);
         assert.equal(res.json.held, true, label);
@@ -1159,6 +1158,52 @@ test('POST /api/v3/structural-synthesis: fail-closed holds on 1967-07-07, 2117-0
         assert.equal(res.json.d5Menh.held, true, label);
         assert.equal(res.json.d5Menh.borrowedStarsMutateOccupancy, false, label);
         assert.equal(res.json.d7Temporal.held, true, label);
+        assert.equal(res.json.d7Temporal.luuThaiTue, null, label);
+        assert.equal(res.json.d7Temporal.dv5Parallel, null, label);
+        assert.equal(validatePublicStructuralResponse(res.json).ok, true, label);
+    }
+
+    // P8E-03 & P8E-05: When birth is valid/certain (COMPUTED) and ONLY view is held,
+    // valid natal d4Summary and d5Menh must be preserved verbatim while d7Temporal fails closed.
+    const cleanBaselineByBirth = new Map();
+    const getCleanBaseline = async (birth, cleanView) => {
+        const key = JSON.stringify(birth);
+        if (!cleanBaselineByBirth.has(key)) {
+            const cleanRes = await post('/api/v3/structural-synthesis', { birth, view: cleanView });
+            assert.equal(cleanRes.status, 200);
+            assert.equal(cleanRes.json.held, false);
+            assert.equal(cleanRes.json.d4Summary.availability, 'released');
+            assert.equal(cleanRes.json.d5Menh.authorityActive, true);
+            cleanBaselineByBirth.set(key, cleanRes.json);
+        }
+        return cleanBaselineByBirth.get(key);
+    };
+
+    const viewOnlyHoldCases = [
+        ['view leapDay15 2023-04-05', { birth: { day: 15, month: 6, year: 1990, hour: 8, gender: 1 }, view: { year: 2023, month: 4, day: 5 } }, { year: 2026, month: 6, day: 15 }, 'VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT'],
+        ['view leapDay10 2023-03-31', { birth: { day: 15, month: 6, year: 1990, hour: 8, gender: 1 }, view: { year: 2023, month: 3, day: 31 } }, { year: 2026, month: 6, day: 15 }, 'VIEW_LEAP_MONTH_DAY_LE_15_HOLD'],
+        ['view e4bTetVsLapXuan 2024-02-08', { birth: { day: 15, month: 6, year: 1990, hour: 8, gender: 1 }, view: { year: 2024, month: 2, day: 8 } }, { year: 2026, month: 6, day: 15 }, 'E4B_TET_VS_LAP_XUAN_HOLD'],
+        ['view 1984 divergent 1984-06-15', { birth: { day: 15, month: 6, year: 1970, hour: 10, gender: 1 }, view: { year: 1984, month: 6, day: 15 } }, { year: 2026, month: 6, day: 15 }, 'CALENDAR_1984_UTC7_VS_UTC8_HOLD'],
+        ['view month boundary uncertain 1967-07-07', { birth: { day: 15, month: 6, year: 1965, hour: 8, gender: 1 }, view: { year: 1967, month: 7, day: 7 } }, { year: 2026, month: 6, day: 15 }, 'VIEW_CALENDAR_CERTAINTY_NOT_COMPUTED'],
+        ['view lunar year uncertain 2117-02-01', { birth: { day: 15, month: 6, year: 1990, hour: 8, gender: 1 }, view: { year: 2117, month: 2, day: 1 } }, { year: 2026, month: 6, day: 15 }, 'VIEW_CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN'],
+        ['birth.year 2050 omitted view (VIEW_PRECEDES_BIRTH_DATE)', { birth: { day: 15, month: 6, year: 2050, hour: 8, gender: 1 } }, { year: 2060, month: 6, day: 15 }, 'VIEW_PRECEDES_BIRTH_DATE'],
+    ];
+    for (const [label, body, cleanView, expectedReason] of viewOnlyHoldCases) {
+        const baseline = await getCleanBaseline(body.birth, cleanView);
+        const res = await post('/api/v3/structural-synthesis', body);
+        assert.equal(res.status, 200, label);
+        assert.equal(res.json.held, true, label);
+        assert.equal(res.json.availability, 'not_evaluable', label);
+        assert.ok(res.json.holdReasons.includes(expectedReason), `${label}: expected ${expectedReason} in ${JSON.stringify(res.json.holdReasons)}`);
+        // Valid natal projections are strictly preserved (byte-identical to clean view)
+        assert.equal(res.json.d4Summary.availability, 'released', `${label}: natal d4Summary must remain released`);
+        assert.deepEqual(res.json.d4Summary, baseline.d4Summary, `${label}: natal d4Summary invariant`);
+        assert.equal(res.json.d5Menh.authorityActive, true, `${label}: natal d5Menh must remain evaluated`);
+        assert.deepEqual(res.json.d5Menh, baseline.d5Menh, `${label}: natal d5Menh invariant`);
+        assert.equal(res.json.d5Menh.borrowedStarsMutateOccupancy, false, label);
+        // Temporal surface fails closed honestly with zero leaked pointers
+        assert.equal(res.json.d7Temporal.held, true, label);
+        assert.equal(res.json.d7Temporal.availability, 'withheld', label);
         assert.equal(res.json.d7Temporal.luuThaiTue, null, label);
         assert.equal(res.json.d7Temporal.dv5Parallel, null, label);
         assert.equal(validatePublicStructuralResponse(res.json).ok, true, label);
@@ -1207,4 +1252,10 @@ test('validatePublicStructuralResponse catches all 29 forbidden keys, 7 schema r
     assert.equal(validatePublicStructuralResponse({ ...base, generalTuHoaLibrary: {} }).ok, false);
     assert.equal(validatePublicStructuralResponse({ ...base, d7Temporal: { schema: 'b3.public.temporal-surface/1', pad: 'a'.repeat(MAX_TEMPORAL_SURFACE_BYTES + 10) } }).ok, false);
     assert.equal(validatePublicStructuralResponse({ ...base, pad: 'a'.repeat(MAX_RESPONSE_BYTES + 10) }).ok, false);
+    // SEC-02: held === true must require d7Temporal.held === true and null luuThaiTue / dv5Parallel
+    assert.equal(validatePublicStructuralResponse({ ...base, held: true, d7Temporal: { schema: 'b3.public.temporal-surface/1', held: true, luuThaiTue: null, dv5Parallel: null } }).ok, true);
+    assert.equal(validatePublicStructuralResponse({ ...base, held: true, d7Temporal: null }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, held: true, d7Temporal: { schema: 'b3.public.temporal-surface/1', held: false, luuThaiTue: null, dv5Parallel: null } }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, held: true, d7Temporal: { schema: 'b3.public.temporal-surface/1', held: true, luuThaiTue: { branchId: 1 }, dv5Parallel: null } }).ok, false);
+    assert.equal(validatePublicStructuralResponse({ ...base, held: true, d7Temporal: { schema: 'b3.public.temporal-surface/1', held: true, luuThaiTue: null, dv5Parallel: { dv1Candidate: { decadeStem: null }, dv4Candidate: { decadeStem: null } } } }).ok, false);
 });

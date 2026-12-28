@@ -1,18 +1,18 @@
 # Tử Vi master roadmap
 
-## Phase 8 — Deep interpretation and chart coverage (planned, 2026-12-28)
+## Phase 8 — Deep interpretation and chart coverage (COMPLETE, `30/30` Tasks Done, 2026-12-28)
 
-Start with [the Phase 8 work plan](PHASE_8_DEEP_INTERPRETATION.md) at `P8A-01` on current main. The starting checkpoint is [#1165](https://github.com/hptbee/b3_tuvi/pull/1165) (`537806fc`). See [CURRENT_STATUS](CURRENT_STATUS.md) for verified counts. The Wave 13 closure below remains the previous campaign record.
+Completed [the Phase 8 work plan](PHASE_8_DEEP_INTERPRETATION.md) (`P8A-01` through `P8E-06`) from starting checkpoint [#1165](https://github.com/hptbee/b3_tuvi/pull/1165) (`537806fc`) through integrated `origin/main` `38804069` + Wave 8E closure. Live V3 release advanced **`1,266 -> 1,280` `RELEASED`** (`1,288` registered, `8` withheld preserved, `1,274` servable, `0` new authority keys; `AUTHORITY_V2` unchanged at `71` active keys on `cef7ab00`), dual-major symmetry reached **`22/24` symmetric / `0` unreleased**, and the paired 10,000-chart evaluation passed on **All (`+270` overall / `+241` Priority-4)**, **Dev (`+224` / `+201`)**, and **Reserved Holdout (`+46` / `+40`, 95% CI strictly positive, `0` losses across all 12 palaces, `0` errors)**. See [CURRENT_STATUS](CURRENT_STATUS.md) and [`PHASE8E_FINAL_EVALUATION_REPORT.md`](../engineering/release-preparation/phase8e-temporal-closure/PHASE8E_FINAL_EVALUATION_REPORT.md).
 
-| Order | Scope | Tasks | Exit evidence |
-| --- | --- | --- | --- |
-| 8A | Chart-level measurement | 6 | Frozen corpus, holdout and per-palace baseline |
-| 8B | Star and palace depth | 7 | Evidence-backed changes and unresolved cases |
-| 8C | Formations and interactions | 5 | Reachable witnesses, counterexamples and public boundaries |
-| 8D | Whole-chart reading | 6 | Seven reviewed journeys with explicit limits |
-| 8E | Time and integrated verification | 6 | Paired evaluation and final reconciliation |
+| Order | Scope | Tasks | Status & Merged PR | Exit evidence |
+| --- | --- | --- | --- | --- |
+| 8A | Chart-level measurement | 6/6 | **DONE** — PR [`#1168`](https://github.com/hptbee/b3_tuvi/pull/1168) (`7601612d`) | Frozen 10,000-chart corpus, 80/20 grouped split & baseline ([`PHASE8A_BASELINE_REPORT.md`](../engineering/release-preparation/phase8-measurement/PHASE8A_BASELINE_REPORT.md)) |
+| 8B | Star and palace depth | 7/7 | **DONE** — PR [`#1171`](https://github.com/hptbee/b3_tuvi/pull/1171) (`38804069`) | `+14` pure-J2 co-host units (`1,280` released), `22/24` symmetry, prose-hygiene classifier fix ([`PHASE8B_STAR_PALACE_REPORT.md`](../engineering/release-preparation/phase8b-star-palace-depth/PHASE8B_STAR_PALACE_REPORT.md)) |
+| 8C | Formations and interactions | 5/5 | **DONE** — PR [`#1169`](https://github.com/hptbee/b3_tuvi/pull/1169) (`24fa94ed`) | `22/22` public formation lifecycle metadata, 11-formation Wave-12 witnesses & deterministic peer ordering ([`PHASE8C_FORMATIONS_REPORT.md`](../engineering/release-preparation/phase8c-formations/PHASE8C_FORMATIONS_REPORT.md)) |
+| 8D | Whole-chart reading | 6/6 | **DONE** — PR [`#1170`](https://github.com/hptbee/b3_tuvi/pull/1170) (`be310988`) | Seven-theme completeness, VCD Mệnh API parity, canonical dedupe & chart-switch reset UX ([`PHASE8D_WHOLE_CHART_REPORT.md`](../engineering/release-preparation/phase8d-whole-chart/PHASE8D_WHOLE_CHART_REPORT.md)) |
+| 8E | Time and integrated verification | 6/6 | **DONE** — Wave 8E PR | Strict view-only hold allowlist, Layer 1/7–11 lockstep, full 10k paired eval `PASS` & docs sync ([`PHASE8E_FINAL_EVALUATION_REPORT.md`](../engineering/release-preparation/phase8e-temporal-closure/PHASE8E_FINAL_EVALUATION_REPORT.md)) |
 
-Track the 30 tasks separately from measured gains. After 8A, run independent 8B, 8C and temporal fixture work where possible. Integrate accepted results in 8D and 8E. This plan leaves all domain, publication and deployment decisions unchanged.
+All non-delegable external holds (`GATE-PLATE-NAJ-03`, `GATE-HIST-AUTH-04`, `OD-RIGHTS-WIKISOURCE-02`, `OD-SRC-TB-01`, `sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED`, `expertVerified: false`, local J1 `問天梁` capture, `P3:formation:tai_loc_giap_ma:1` `WITHHELD`) and deferred infrastructure (`Docker`, `M0`, `M1`, `P6C-T001C`, `P7B-T005`) remain preserved.
 
 ## Waves 11–13 Complete — Phase 6C–7B Campaign Closure (`42/42` Non-Deferred Tasks Done, `1,266/1,274` `RELEASED`, `71` `AUTHORITY_V2` Keys) — 2026-12-28 (`origin/main` `22cf5cd6` + `W13-4` Census)
 

@@ -1324,6 +1324,7 @@ export function buildLayer1TuHoaAttribution(chart, lunarInfo, schoolView, calend
   const boundary = describeNatalBoundary({
     calendar: effectiveCalendar,
     lunarInfo: effectiveLunar,
+    normalizedChart: chart?.normalizedChart ?? null,
     input: effectiveBirth,
   });
 
@@ -1419,6 +1420,7 @@ export function buildTuHoaAndFlyingSummary(chart, lunarInfo, calendar = null, bi
   const boundary = describeNatalBoundary({
     calendar: effectiveCalendar,
     lunarInfo: effectiveLunar,
+    normalizedChart: chart?.normalizedChart ?? null,
     input: effectiveBirth,
   });
   if (boundary.isCalendarBoundaryUncertain || boundary.leapZone === 'day_15' || boundary.isHourUncertain) {
@@ -1590,6 +1592,7 @@ export function buildLaiNhanModel(chart, lunarInfo, schoolView, calendar = null,
   const boundary = describeNatalBoundary({
     calendar: effectiveCalendar,
     lunarInfo: effectiveLunar,
+    normalizedChart: chart?.normalizedChart ?? null,
     input: effectiveBirth,
   });
   if (boundary.isCalendarBoundaryUncertain || boundary.leapZone === 'day_15' || boundary.isHourUncertain) {
@@ -1691,7 +1694,12 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
   const effectiveBirth = birthInfo ?? chart?.input ?? null;
 
   const boundary = describeNatalBoundary(
-    { calendar: effectiveCalendar, lunarInfo: effectiveLunar, input: effectiveBirth },
+    {
+      calendar: effectiveCalendar,
+      lunarInfo: effectiveLunar,
+      normalizedChart: chart?.normalizedChart ?? viewOptions?.normalizedChart ?? null,
+      input: effectiveBirth,
+    },
   );
   const calendarBoundaryUncertain = boundary.isCalendarBoundaryUncertain;
   const hourUncertain = boundary.isHourUncertain;
@@ -2015,19 +2023,23 @@ export function buildTemporalDisplayModel(chart, viewYearBranch, calendar = null
     e4bWindowStatus: boundary.e4bWindowStatus,
     boundaryDisclosures,
     reasonCode: effectiveCalendar?.reason
-      || (isLeapDay15
-        ? 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'
-        : (isViewLeapDay15
-          ? 'VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT'
-          : (isLeapFirstHalf
-            ? 'LEAP_MONTH_FIRST_HALF_HOLD'
-            : (isViewLeapFirstHalf
-              ? 'VIEW_LEAP_MONTH_FIRST_HALF_HOLD'
-              : (hourUncertain
-                ? (hourMissingOrUnknown ? 'HOUR_UNKNOWN' : 'HOUR_BOUNDARY_UNCERTAIN')
-                : (isE4bBoundary
-                  ? 'E4B_TET_VS_LAP_XUAN_HOLD'
-                  : (is1984Utc7VsUtc8 ? 'CALENDAR_1984_UTC7_VS_UTC8_HOLD' : null))))))),
+      || (calendarBoundaryUncertain
+        ? (boundary.isLunarYearUncertain ? 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN' : 'CALENDAR_CERTAINTY_NOT_COMPUTED')
+        : (isLeapDay15
+          ? 'LEAP_MONTH_DAY15_SPLIT_CONFLICT'
+          : (isViewLeapDay15
+            ? 'VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT'
+            : (isLeapFirstHalf
+              ? 'LEAP_MONTH_DAY_LE_15_HOLD'
+              : (isViewLeapFirstHalf
+                ? 'VIEW_LEAP_MONTH_DAY_LE_15_HOLD'
+                : (hourUncertain
+                  ? (hourMissingOrUnknown
+                    ? 'HOUR_UNKNOWN'
+                    : (boundary.isLateTy23 ? 'DUAL_CANDIDATE_LATE_TY_BOUNDARY' : 'DUAL_CANDIDATE_CANH_GIO_BOUNDARY'))
+                  : (isE4bBoundary
+                    ? 'E4B_TET_VS_LAP_XUAN_HOLD'
+                    : (is1984Utc7VsUtc8 ? 'CALENDAR_1984_UTC7_VS_UTC8_HOLD' : null)))))))),
     noticeVi: isLeapDay15
       ? 'Ngày 15 tháng nhuận nằm tại ranh giới tranh chấp giữa các phái; tọa độ Lưu Thái Tuế và Đại Vận tạm giữ ở trạng thái chờ.'
       : isViewLeapDay15
@@ -2212,13 +2224,34 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   const effectiveLunar = lunarInfo ?? chart?.lunarInfo ?? null;
   const effectiveBirth = birthInfo ?? chart?.input ?? null;
   const boundary = describeNatalBoundary(
-    { calendar: effectiveCalendar, lunarInfo: effectiveLunar, input: effectiveBirth },
+    {
+      calendar: effectiveCalendar,
+      lunarInfo: effectiveLunar,
+      normalizedChart: chart?.normalizedChart ?? options?.normalizedChart ?? null,
+      input: effectiveBirth,
+    },
   );
   const calendarUncertain = boundary.isCalendarBoundaryUncertain;
+  const viewLeapLunar = options?.viewConv?.lunar ?? effectiveCalendar?.viewConv?.lunar ?? null;
+  const viewLeapStatus = effectiveCalendar?.leapMonthStatus ?? options?.calendarGuard?.leapMonthStatus ?? null;
+  const isViewLeapDay15 = Boolean(
+    options?.viewLeapDay15 === true
+    || effectiveCalendar?.viewLeapDay15 === true
+    || (viewLeapLunar?.isLeapMonth === true && viewLeapLunar?.lunarDay === 15)
+    || (viewLeapStatus?.viewIsLeapMonth === true && viewLeapStatus?.viewLunarDay === 15),
+  );
+  const isViewLeapFirstHalf = Boolean(
+    isViewLeapDay15
+    || (viewLeapLunar?.isLeapMonth === true && Number.isInteger(viewLeapLunar?.lunarDay) && viewLeapLunar.lunarDay >= 1 && viewLeapLunar.lunarDay <= 15)
+    || (viewLeapStatus?.viewIsLeapMonth === true && Number.isInteger(viewLeapStatus?.viewLunarDay) && viewLeapStatus.viewLunarDay >= 1 && viewLeapStatus.viewLunarDay <= 15),
+  );
   const hasTemporalUncertainty = calendarUncertain
     || boundary.isHourUncertain
     || boundary.leapZone === 'days_1_14'
-    || boundary.leapZone === 'day_15';
+    || boundary.leapZone === 'day_15'
+    || isViewLeapFirstHalf
+    || boundary.e4bWindow
+    || boundary.is1984Divergent;
   const axes = CANONICAL_SIX_AXES.map((axis) => {
     const pA = palaceByFunctionId(chart, axis.a);
     const pB = axis.b === 'than' ? thanPalace : palaceByFunctionId(chart, axis.b);
