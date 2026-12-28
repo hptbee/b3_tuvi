@@ -1,0 +1,171 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p9e4-am-loc",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 9E-04 Scope-006 Category-B formation release-preparation package for FD-P3-33 (combo_33, Ám Lộc / Minh Lộc Ám Lộc).",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-P3-33",
+    "formationId": "combo_33",
+    "formationName": "Minh Lộc Ám Lộc",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6",
+    "tier": "TIER_3_SCOPE006_TB"
+  },
+  "sources": [
+    {
+      "id": "TB-PHU-GIAI-108",
+      "path": "docs/knowledge/passages/am-loc/span.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "sha256": "36f820279d7749885fea12f70fea6c3db8d6b87da57e66756b2509112eee7917",
+      "fullFileSha256": "71dba6aa91fd7c85cf1c4e1262e89d2629e1da1b87aa7ecdb13c40138918dee9",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Minh Lộc, Ám Lộc, vị chí công khanh (Cẩm thượng thiêm hoa)\nCung Mệnh sáng sủa tốt đẹp, có Lộc Tồn tọa thủ, cung nhị hợp có Hóa Lộc tọa thủ, hay cung Mệnh sáng sủa tốt đẹp có Hóa Lộc tọa thủ, cung nhị hợp có Lộc Tồn tọa thủ, như vậy thật là rực rỡ. Có cách này như gấm thêu hoa, chắc chắn là được hưởng giàu sang, có quan chức lớn và uy quyền hiển hách. (Trường hợp Minh Lộc, Ám Lộc cồn gọi là Uyên Ương Lộc Hội).",
+      "role": "primary Tân Biên span (Phú giải mục 108: Minh Lộc, Ám Lộc, vị chí công khanh)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "M3-D3-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+      "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D3/1#L-10"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P9E4-combo_33",
+      "unitId": "P3:formation:am_loc:1",
+      "definitionId": "FD-P3-33",
+      "formationId": "combo_33",
+      "formationName": "Minh Lộc Ám Lộc",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "loc_ton",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "LOC_TON_AND_HOA_LOC_MENH_NHI_HOP_SWAP"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6",
+      "passageDigest": "36f820279d7749885fea12f70fea6c3db8d6b87da57e66756b2509112eee7917",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-tb-combo-33-am-loc-vi/1-p9e4",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Phú giải, câu Minh Lộc Ám Lộc, vị chí công khanh), khi cung Mệnh có Lộc Tồn tọa thủ và cung nhị hợp có Hóa Lộc tọa thủ, hoặc ngược lại cung Mệnh có Hóa Lộc tọa thủ và cung nhị hợp có Lộc Tồn tọa thủ thì nhập cách Minh Lộc Ám Lộc (còn gọi Uyên Ương Lộc Hội). Sách ví như gấm thêu hoa, luận chủ về giàu sang, chức vị lớn và uy quyền hiển hách."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng khi cung Mệnh và cung nhị hợp với Mệnh cùng hình thành cặp đối ứng Lộc Tồn và Hóa Lộc (Lộc Tồn ở Mệnh, Hóa Lộc ở nhị hợp hoặc ngược lại), với sao mang Hóa Lộc được xác định đồng thuận trên toàn bộ bảng Tứ Hóa của hệ thống.",
+        "exclusionVi": "Cụm cung Mệnh sáng sủa tốt đẹp trong đoạn nguồn mang tính mô tả nền thuận lợi chứ chưa định nghĩa thành danh mục sao loại trừ riêng; nếu Hóa Lộc bị bất đồng giữa các phái Tứ Hóa thì hệ thống dừng ở trạng thái chưa xác định thay vì kết luận đạt cách.",
+        "cautionVi": "Đây là cách cục tài lộc và chức vị trong phú Tử Vi được bảo toàn theo đúng văn bản nguồn, không phải lời khẳng định chắc chắn về tài sản, địa vị hay uy quyền của bất kỳ cá nhân nào.",
+        "detailVi": "Tân Biên nêu hai chiều bố trí đối xứng giữa cung Mệnh và cung nhị hợp: một cung có Lộc Tồn tọa thủ và cung kia có Hóa Lộc tọa thủ, ví như gấm thêu hoa và còn gọi là Uyên Ương Lộc Hội. Khi sao mang Hóa Lộc năm sinh được xác định đồng thuận giữa các bảng Tứ Hóa tại đúng cặp cung này, cấu trúc cát cách được ghi nhận độc lập.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Lộc Tồn, sao mang Hóa Lộc và chính tinh tại cung Mệnh; hệ thống không cộng trừ điểm số và không làm mờ các yếu tố bất lợi khác trên lá số.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Phú giải, cách Minh Lộc Ám Lộc).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "956fa7e243209b329b900adaff5f6b770d3ed9eac23bd190f94123e4cb5334b4",
+          "sourceIds": [
+            "TB-PHU-GIAI-108"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "21272f668e5060b5321639f1ed957804c0970988ed56b6e9b660ab35130721f9",
+          "sourceIds": [
+            "TB-PHU-GIAI-108",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "M3-D3-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "adee763527a9d8bb334e738e34d1af6e0cec0e1d193ee617c0d9526033cdaf4e",
+          "sourceIds": [
+            "TB-PHU-GIAI-108",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "5dd2851bb2a9fd34fb4e48bf915a3c7292b90d37c6ed1470e28501a30b39b8fb",
+          "sourceIds": [
+            "TB-PHU-GIAI-108",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "20a9f48adb5e7e3666d37cab233ff36bfff3d7a0a34f87c64d25fcf69e10dbf5",
+          "sourceIds": [
+            "TB-PHU-GIAI-108"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "bc4cd43cf13e418e344f4a51533d7b48c1cf54609b3bf5dda4dc90ee0ac3a123",
+          "sourceIds": [
+            "TB-PHU-GIAI-108",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "19a9a628851a94143cc1ae83a162ceb02383da5127a17b9cad42a610ea1b05fa",
+          "sourceIds": [
+            "TB-PHU-GIAI-108"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6547cbf00bcae5c7b7ddf7faadc1ded02e8dc289a9e5a094828823e33cc019ce",
+          "sourceIds": [
+            "TB-PHU-GIAI-108",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:van_xuong:phuc_duc:1",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnBodWNfZHVjOjE",
+  "reviewedDigest": "ed67df5b28dbedc24a7cd345bcf4d0802046c8bdee8bf3018975b7e7d236d3fa",
+  "allegedDefect": "paragraphs[0] and detailVi falsely assert no direct passage exists for Văn Xương at Phúc Đức, contradicting Toàn Thư quyển 2 line 806; paragraphs[1] duplicates Mệnh boilerplate.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[0] and detailVi falsely assert no direct passage exists for Văn Xương at Phúc Đức, contradicting Toàn Thư quyển 2 line 806; paragraphs[1] duplicates Mệnh boilerplate.",
+      "evidence": "Independent Gemini Carbon High QA audit (b824e6c7-d96c-4572-b0b3-af6531b95e93) verified v3-release.v1.json record v3u-UDI6dmFuX3h1b25nOnBodWNfZHVjOjE at digest ed67df5b28dbedc24a7cd345bcf4d0802046c8bdee8bf3018975b7e7d236d3fa against derived-juan2.txt.",
+      "severity": "HIGH",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing the false direct-passage absence claim with accurate classical status and palace-specific clean-room reflection within <= 599 total served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b824e6c7-d96c-4572-b0b3-af6531b95e93"
+  },
+  "reviewedAt": "2026-12-28T14:27:00Z"
+}

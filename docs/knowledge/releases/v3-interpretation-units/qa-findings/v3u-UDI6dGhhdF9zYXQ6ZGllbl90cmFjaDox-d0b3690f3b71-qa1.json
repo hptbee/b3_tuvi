@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:that_sat:dien_trach:1",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6ZGllbl90cmFjaDox",
+  "reviewedDigest": "d0b3690f3b71a1d2d902ae2d295fcda1f3c6e6291cc81c87bd5dd6149fc1722b",
+  "allegedDefect": "publicContent.paragraphs[1] is an ultra-shallow 1-sentence label-swapped boilerplate disclaimer providing zero palace-specific orientation for Điền Trạch despite 185 words of headroom under <= 599w.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.paragraphs[1] is an ultra-shallow 1-sentence label-swapped boilerplate disclaimer providing zero palace-specific orientation for Điền Trạch despite 185 words of headroom under <= 599w.",
+      "evidence": "Independent Gemini Carbon High QA audit (664e6470-ce46-42f8-b2a3-eb7b474eaa15) verified v3-release.v1.json record v3u-UDI6dGhhdF9zYXQ6ZGllbl90cmFjaDox at digest d0b3690f3b71a1d2d902ae2d295fcda1f3c6e6291cc81c87bd5dd6149fc1722b.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction deepening paragraphs[1] with palace-specific clean-room structural reflection within <= 599 total served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "664e6470-ce46-42f8-b2a3-eb7b474eaa15"
+  },
+  "reviewedAt": "2026-12-28T14:27:00Z"
+}

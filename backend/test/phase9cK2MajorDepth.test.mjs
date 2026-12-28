@@ -91,10 +91,10 @@ const K2_CASES = Object.freeze([
 
 test('1: all 46 major-p9c-k2-phuthe-secondary8-depth units are RELEASED with digest-bound carbon-high-editorial approvals and clean hygiene', () => {
   assert.equal(K2_COHORT.unitIds.length, 46);
-  assert.equal(RELEASE_DOC.candidates.length, 1355);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1347);
+  assert.equal(RELEASE_DOC.candidates.length, 1362);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1354);
   assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, 8);
-  assert.equal(LEDGER_DOC.entries.length, 1355);
+  assert.equal(LEDGER_DOC.entries.length, 1362);
 
   for (const sc of K2_CASES) {
     const token = tokenOf(sc.unitId);
@@ -139,7 +139,7 @@ test('1: all 46 major-p9c-k2-phuthe-secondary8-depth units are RELEASED with dig
 });
 
 test('2: real ENGINE_CAST witnesses fire all 46 K2 units cleanly (closing 24/24 global dual-major symmetry), with BR-ATTRIBUTION/1 & absent-star negative controls', () => {
-  assert.equal(defaultV3Release.releasedCount(), 1347);
+  assert.equal(defaultV3Release.releasedCount(), 1354);
 
   for (const sc of K2_CASES) {
     const res = defaultV3Release.interpretIdentified(sc.pos, { starId: sc.starId, palaceId: sc.palaceId });
@@ -172,7 +172,7 @@ test('2: real ENGINE_CAST witnesses fire all 46 K2 units cleanly (closing 24/24 
 test('3: live HTTP POST /api/released-interpretations/v3 serves key K2 units & fails closed on uncertain calendar; strict prose hygiene passes', async (t) => {
   const hygiene = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(hygiene.ok, true);
-  assert.equal(hygiene.counts.released, 1347);
+  assert.equal(hygiene.counts.released, 1354);
   assert.equal(hygiene.counts.withheld, 8);
   assert.equal(hygiene.counts.offendingUnits, 0);
   assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 307);

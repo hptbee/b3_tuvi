@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:hoa_tinh:phu_the:1",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6cGh1X3RoZTox",
+  "reviewedDigest": "8cb2262369c519bf4396118f1434bac82a83321957f67aa7fb433222b1d28b32",
+  "allegedDefect": "paragraphs[0] and detailVi falsely assert no direct passage exists for Hỏa Tinh at Phu Thê, contradicting Toàn Thư quyển 2 line 597 joint Hỏa-Linh Phu Thê clause; paragraphs[1] pastes general Tham Lang boilerplate.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[0] and detailVi falsely assert no direct passage exists for Hỏa Tinh at Phu Thê, contradicting Toàn Thư quyển 2 line 597 joint Hỏa-Linh Phu Thê clause; paragraphs[1] pastes general Tham Lang boilerplate.",
+      "evidence": "Independent Gemini Carbon High QA audit (b824e6c7-d96c-4572-b0b3-af6531b95e93) verified v3-release.v1.json record v3u-UDI6aG9hX3Rpbmg6cGh1X3RoZTox at digest 8cb2262369c519bf4396118f1434bac82a83321957f67aa7fb433222b1d28b32 against derived-juan2.txt.",
+      "severity": "HIGH",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing the false direct-passage absence claim with accurate classical status and palace-specific clean-room reflection within <= 599 total served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b824e6c7-d96c-4572-b0b3-af6531b95e93"
+  },
+  "reviewedAt": "2026-12-28T14:27:00Z"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_phu:thien_di:1",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnRoaWVuX2RpOjE",
+  "reviewedDigest": "335bf5a566f403d5e9eeee99b30e77d78b74dde59e6d5bd614ceee7718e6602f",
+  "allegedDefect": "publicContent.paragraphs[1] is an ultra-shallow 1-sentence label-swapped boilerplate disclaimer providing zero palace-specific orientation for Thiên Di despite 99 words of headroom under <= 599w.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.paragraphs[1] is an ultra-shallow 1-sentence label-swapped boilerplate disclaimer providing zero palace-specific orientation for Thiên Di despite 99 words of headroom under <= 599w.",
+      "evidence": "Independent Gemini Carbon High QA audit (664e6470-ce46-42f8-b2a3-eb7b474eaa15) verified v3-release.v1.json record v3u-UDI6dGhpZW5fcGh1OnRoaWVuX2RpOjE at digest 335bf5a566f403d5e9eeee99b30e77d78b74dde59e6d5bd614ceee7718e6602f.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction deepening paragraphs[1] with palace-specific clean-room structural reflection within <= 599 total served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "664e6470-ce46-42f8-b2a3-eb7b474eaa15"
+  },
+  "reviewedAt": "2026-12-28T14:27:00Z"
+}

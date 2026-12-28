@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_khoi:phu_the:1",
+  "starId": "v3u-UDI6dGhpZW5fa2hvaTpwaHVfdGhlOjE",
+  "reviewedDigest": "54e3ac58defa28aaad9511938985130b59270342e03ea7594b9be38453096325",
+  "allegedDefect": "paragraphs[0] and detailVi falsely assert no direct passage exists for Thiên Khôi at Phu Thê, contradicting Toàn Thư quyển 2 line 598 joint Khôi-Việt Phu Thê clause; paragraphs[1] pastes Mệnh exam/morality prose.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[0] and detailVi falsely assert no direct passage exists for Thiên Khôi at Phu Thê, contradicting Toàn Thư quyển 2 line 598 joint Khôi-Việt Phu Thê clause; paragraphs[1] pastes Mệnh exam/morality prose.",
+      "evidence": "Independent Gemini Carbon High QA audit (b824e6c7-d96c-4572-b0b3-af6531b95e93) verified v3-release.v1.json record v3u-UDI6dGhpZW5fa2hvaTpwaHVfdGhlOjE at digest 54e3ac58defa28aaad9511938985130b59270342e03ea7594b9be38453096325 against derived-juan2.txt.",
+      "severity": "HIGH",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing the false direct-passage absence claim with accurate classical status and palace-specific clean-room reflection within <= 599 total served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b824e6c7-d96c-4572-b0b3-af6531b95e93"
+  },
+  "reviewedAt": "2026-12-28T14:27:00Z"
+}

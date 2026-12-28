@@ -1,0 +1,372 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "supporting-p9d-j2-explicit",
+  "about": "Phase 9D pure-J2 supporting-star explicit cohort: 2 contract-clean atomic units (P2:dia_kiep:menh:3 on J2:502, P2:loc_ton:tai_bach:2 on J2:656).",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-p9d-j2-explicit/units.json",
+    "sha256": "a3dd1465c2a7d1533eb4b963c450f0b9a0164a5f58e55e10e56256d6a49d46ec"
+  },
+  "sources": [
+    {
+      "id": "DECISION-RECORD:M3-D3",
+      "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+      "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "DECISION-RECORD:P2-HAO",
+      "path": "docs/planning/adoption/v2/P2-HAO.ai-delegated.v2.json",
+      "sha256": "3efd7af1e193ec381f01a53957c5181a870a09709a3a4e8454ccb2408ff27e63",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "DECISION-RECORD:P2-SETS",
+      "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+      "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "DECISION-RECORD:SPEC-AUX-VAR",
+      "path": "docs/planning/adoption/v2/SPEC-AUX-VAR.ai-delegated.v2.json",
+      "sha256": "bf32fe0a096c3e003b59e293297192038642776921b2302fece1fa4615529db9",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "DECISION-RECORD:SUP-COSTAR",
+      "path": "docs/planning/adoption/v2/SUP-COSTAR.ai-delegated.v2.json",
+      "sha256": "2b2f14c948a3b69afccbcf0298a690c0afaffc1b5ebb1e32b431a4d22006f854",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "DECISION-RECORD:SUPCTX",
+      "path": "docs/planning/adoption/v2/SUPCTX.adoption.v2.json",
+      "sha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "owner_adoption_record"
+    },
+    {
+      "id": "DECISION-RECORD:SUPCTX-S4",
+      "path": "docs/planning/adoption/v2/SUPCTX-S4.ai-delegated.v2.json",
+      "sha256": "cfe660474fdc399cc780d4d5829b7647deff662015646a7c694380ae5d461805",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "AI-delegated decision record"
+    },
+    {
+      "id": "EXPLICIT-P9D-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-p9d-j2-explicit/units.json",
+      "sha256": "a3dd1465c2a7d1533eb4b963c450f0b9a0164a5f58e55e10e56256d6a49d46ec",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "TT3-DIA_KIEP-MENH-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 498,
+      "endLine": 504,
+      "sha256": "e3b9cd0ffa3d02266da4d953ef370d954c35568d8d9be22cef2a01f634b9c6a0",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "地劫\n地劫火，乃劫殺之神，性惡作事疏狂，動靜增惡，不行正道，為邪僻之事，有吉禍輕，三方四正加殺多者夭壽論。\n女命只可為偏房妓婢而已。\n地劫入命吉兇訣\n地劫從來生發疾，命中相遇多啾唧，若遇羊火在其中，辛苦持家防內室。\n地劫入限吉兇訣\n劫星二限若相逢，未免當年有禍危，太歲殺臨多疾厄，官符星遇有官符。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-DIA_KIEP-MENH-L502-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 502,
+      "endLine": 502,
+      "sha256": "178235444cc94a88555a5cb9affc9a5133548bf8792f66c50b2ffc3c843fd266",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "地劫從來生發疾，命中相遇多啾唧，若遇羊火在其中，辛苦持家防內室。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-LOC_TON-TAI_BACH-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 633,
+      "endLine": 662,
+      "sha256": "18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "財帛宮 ​\n紫微豐足倉箱，加羊陀火鈴空劫不旺，破軍同先難後易，天相同財帛蓄積，\n天府同富足終身保守，加左右為財富之官，七殺同加吉財帛橫發。\n天機勞心費力生財，巨門同鬧中求取，天梁同機關巧計生外財，太陰同陷宮成敗，加羊陀火鈴空劫一生有成有敗。\n太陽入廟豐足，陷宮勞碌不遂，太陰同加左右吉星發財不小，祿存同操心得財玫大富，巨門同早年成敗中未充盈。\n武曲豐足化吉有巨萬家資，無吉加鬧中進財，破軍同東來西去先無後有，天相同財帛豐盈，遇貴生財成家，\n七殺同白手生財成家，貪狼同三十年後方發財，加羊陀火鈴不聚極怕空亡。\n天同白手生財晚發，巨門同財氣進退，天梁同財大旺，加四殺空劫或九流人生財成家。\n廉貞在申寅宮鬧中生財，陷宮先難後易，貪狼生橫發橫破，見羊火極生橫進之財，\n七殺同鬧中取，天相同富足倉箱，如耗劫天空常在官府中破財。\n天府富足，見羊陀火鈴空劫有成敗，紫微同巨積，廉貞武曲同加權祿為富奢翁。\n太陰入廟富足倉箱，陷宮成敗不聚，太陽同先少後多，天機同白手生財成家，天同同財旺生身，祿存兼左右同主大富。\n貪狼廟旺橫發，陷地貧窮，紫微同守現成，家計自後更豐盈，見火星三十年前成敗，三十年後橫發。\n巨門白手生財成家，宜鬧中取，氣高之人橫破，\n太陽同入廟守見成家計，天機同財氣生身，所作不一，天同同白手成家，九流人吉，加羊陀火鈴空劫破財多端。\n天相富足，紫微同財氣橫進，武曲同加四殺百工生財，廉貞同商賈生財，加羊陀火鈴空劫耗忌，成敗無積聚。\n天梁富足入廟上等富貴，陷宮辛勤求財度日，天同同白手生財勝祖，\n天機同勞心用力發財不多，更改方見成家，加羊陀火鈴空劫，先難後易僅足度日。\n破軍在子午宮，多有金銀寶貝蓄積，辰戌旺宮亦財盛，陷宮破不祖聚，\n武曲同守巳亥宮，東來西去，紫微同先去後生，廉貞同勞碌生財，先難後遂，加空劫極貧。\n文昌富足倉箱，加吉星財氣旺，巨門同富，陷地將同陀火鈴空敗寒儒輩。\n文曲入廟富足，加吉星得貴人財，加羊陀火鈴空劫家忌，東來西去成敗不遂。\n左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。\n祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。\n擎羊辰戌丑未宮鬧中生財，陷地破祖不聚終不能發達，只魚鹽汙垢中生財。\n陀羅鬧中生財，陷宮辛勤求財度日，加空劫東來西去。\n火星獨守橫發橫破，陷宮辛勤，加吉星財多遂誌。\n鈴星入廟獨守橫發，陷地孤寒辛苦度日。\n魁鉞主清高中生財一生遂意。\n鬥君遇吉其月發財。遇兇惡空劫耗忌星其月損財，招口舌官非為財而逃。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-LOC_TON-TAI_BACH-L656-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 656,
+      "endLine": 656,
+      "sha256": "2159c437b482049978e105c5b64b60970861e386a76a6520338453062c55fea1",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:dia_kiep:menh:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "p9d-dia-kiep-menh-3-vi/2",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, bài ca Địa Kiếp nhập Mệnh cát hung quyết), Địa Kiếp vốn sinh bệnh tật, vào cung Mệnh gặp nhau thì lắm điều buồn phiền lo âu; nếu ngay trong cung Mệnh lại đồng cung gặp Kình Dương hoặc Hỏa Tinh thì vất vả gìn giữ gia đạo và phải đề phòng chuyện bất ổn trong nhà."
+        ],
+        "conditionVi": "Địa Kiếp tọa thủ tại cung Mệnh và đồng cung ngay tại Mệnh có Kình Dương hoặc Hỏa Tinh (đúng nghĩa cụm tại kỳ trung chỉ cùng ở một cung Mệnh).",
+        "exclusionVi": "Không có vế loại trừ riêng trong câu thơ này; bài ca Địa Kiếp nhập Mệnh cát hung quyết đứng độc lập với câu văn xuôi nữ mệnh ở dòng phía trên và không gộp vế tam phương hay đối cung.",
+        "cautionVi": "Đây là lời cảnh báo truyền thống về bệnh tật và nỗi vất vả gia đạo trong ca quyết cổ thư Tử Vi, không phải chẩn đoán y khoa hay kết luận cố định về thân thể và hôn nhân.",
+        "detailVi": "Câu ca quyết Địa Kiếp nhập Mệnh ghi thẳng sắc thái sinh bệnh tật và nhiều ưu phiền khi Địa Kiếp đóng Mệnh, nhấn mạnh thêm vế đồng cung Kình Dương hoặc Hỏa Tinh tại chính cung Mệnh thì nhọc nhằn giữ nhà và cần phòng chuyện nội thất.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Địa Kiếp cùng Kình Dương hoặc Hỏa Tinh đồng tọa ngay tại cung Mệnh; chiếu hay hội từ cung khác không tính là đồng cung. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, bài ca Địa Kiếp nhập Mệnh cát hung quyết.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "749adc309ec0f62b8a90f9a8a14b47d344fe76708d6e678cff43651d106f1c31",
+          "sourceIds": [
+            "TT3-DIA_KIEP-MENH-L502-CLAUSE"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "4ce1326620a89d8a7bc4cc4b77d65e7cc53e029b251d8239faf9fbb55814be42",
+          "sourceIds": [
+            "TT3-DIA_KIEP-MENH-L502-CLAUSE",
+            "TT3-DIA_KIEP-MENH-CONTEXT",
+            "EXPLICIT-P9D-UNITS",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:SUPCTX-S4"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1bb9631efeaa69e815019c3cd39a7777aa2611f7430c5830aeadeb7431bccc69",
+          "sourceIds": [
+            "TT3-DIA_KIEP-MENH-L502-CLAUSE",
+            "TT3-DIA_KIEP-MENH-CONTEXT",
+            "EXPLICIT-P9D-UNITS",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:SUPCTX-S4"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e0ead242e5c2dabe4f4d38675e0f7d84b927ac0189c9663830105c27ac37d950",
+          "sourceIds": [
+            "TT3-DIA_KIEP-MENH-L502-CLAUSE",
+            "TT3-DIA_KIEP-MENH-CONTEXT",
+            "EXPLICIT-P9D-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "b8a999162385c7535de4f898573d9361491158fd6846ddcd25b9b57bf2478dac",
+          "sourceIds": [
+            "TT3-DIA_KIEP-MENH-L502-CLAUSE",
+            "TT3-DIA_KIEP-MENH-CONTEXT",
+            "EXPLICIT-P9D-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "9def7a349223aa6371327ea18241d2e6f648bb9cc7dc9de535ef16b17ccd96da",
+          "sourceIds": [
+            "TT3-DIA_KIEP-MENH-L502-CLAUSE",
+            "TT3-DIA_KIEP-MENH-CONTEXT",
+            "EXPLICIT-P9D-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6ef07890145352aff52be3bdaaddcd0ec0441f67bb93a21fb863e98fc86aecc7",
+          "sourceIds": [
+            "TT3-DIA_KIEP-MENH-L502-CLAUSE",
+            "TT3-DIA_KIEP-MENH-CONTEXT",
+            "EXPLICIT-P9D-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "TT3-DIA_KIEP-MENH-L502-CLAUSE",
+            "TT3-DIA_KIEP-MENH-CONTEXT",
+            "EXPLICIT-P9D-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+          "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+          "MDC-SUPCTX-S4/1#PRE553-MENH"
+        ],
+        "adoptionRecordSha256s": [
+          "2b2f14c948a3b69afccbcf0298a690c0afaffc1b5ebb1e32b431a4d22006f854",
+          "cfe660474fdc399cc780d4d5829b7647deff662015646a7c694380ae5d461805"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:tai_bach:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "loc_ton",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "p9d-loc-ton-tai-bach-2-vi/3",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), vế sau của mục Lộc Tồn viết rằng khi gặp Dương, Đà, Hỏa, Linh, Không, Kiếp, Hao, Kỵ thì trước không có, về sau mới dần tạo dựng được của cải. Theo quy ước vùng kiểm tra tại bản cung của hệ thống, lời luận này được kích hoạt khi Lộc Tồn tọa thủ tại cung Tài Bạch có đồng cung ít nhất một trong các sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ ngay tại cung Tài Bạch và ngay tại bản cung có ít nhất một trong các sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ (riêng Hóa Kỵ chỉ xét tại bản cung Tài Bạch và yêu cầu đồng thuận giữa năm bảng Tứ Hóa). Theo hình học an sao chuẩn, Kình Dương và Đà La luôn giáp Lộc Tồn còn Đại Hao và Tiểu Hao vòng Bác Sĩ luôn vuông góc Lộc Tồn nên không đồng cung với Lộc Tồn (đồng thời ghi nhận thuyết trường phái coi Hao là Tuế Phá vòng Thái Tuế hoặc hóa khí hao của Phá Quân).",
+        "exclusionVi": "Đơn vị này chỉ kích hoạt vế trước không sau có khi bản cung Tài Bạch có ít nhất một trong các sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ đồng thuận. Theo quy ước vùng kiểm tra tại bản cung: nếu bốn sát tinh Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp vắng mặt ở Tài Bạch nhưng xuất hiện ở đối cung Phúc Đức thì hệ thống giữ trạng thái chưa xác định; riêng Hóa Kỵ chỉ kiểm tra tại bản cung Tài Bạch nên Hóa Kỵ xuất hiện ở đối cung Phúc Đức khi bảng Tứ Hóa đồng thuận không kích hoạt đơn vị này và không bị giữ chưa xác định. Khi bản cung Tài Bạch và đối cung Phúc Đức đều không có bốn sát tinh trên nhưng năm bảng Tứ Hóa bất đồng vị trí Hóa Kỵ và có sao tranh chấp Hóa Kỵ đóng tại chính cung Tài Bạch (chẳng hạn năm can Canh có Thiên Đồng hoặc Thiên Tướng tại Tài Bạch), hệ thống giữ trạng thái chưa xác định. Nếu các sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ chỉ nằm ở hai cung tam hợp (Mệnh, Quan Lộc) ngoài Tài Bạch và Phúc Đức thì đơn vị này không kích hoạt theo quy ước bản cung, dù cách luận cổ rộng theo tam phương tứ chính vẫn có thể xét đến chúng. Trường hợp Tài Bạch sạch sát kỵ được xét ở đơn vị Lộc Tồn tại Tài Bạch cùng dòng.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ phản ánh nhịp tụ tài gian nan ban đầu rồi mới có về sau, không phải cam kết hay dự đoán cố định về tài sản cá nhân. Việc thu hẹp vế gặp sát kỵ về bản cung Tài Bạch là quy ước kỹ thuật của hệ thống; các cách đọc cổ rộng theo tam phương tứ chính hoặc đối cung Phúc Đức có thể khác.",
+        "detailVi": "Vế sau của mục Lộc Tồn tại Tài Bạch dùng chuỗi liệt kê quen thuộc gồm tám tên hung tinh và Hao Kỵ mà nguyên văn không ghi rõ phạm vi bản cung hay hội chiếu; hệ thống áp dụng quy ước vùng kiểm tra tại bản cung cho từng sao, thuyết minh rõ các cặp bất khả thi hình học của Kình Đà và Song Hao vòng Bác Sĩ, đồng thời giữ ranh giới với đối cung Phúc Đức và hai cung tam hợp Mệnh, Quan Lộc.",
+        "relationNoticeVi": "Lời luận này áp dụng theo quy ước bản cung khi Lộc Tồn tọa thủ tại cung Tài Bạch cùng Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ; các sao này đóng riêng ở hai cung tam hợp (Mệnh, Quan Lộc) không kích hoạt đơn vị này theo quy ước hệ thống, còn trường hợp Tài Bạch sạch sát kỵ được xét song song ở đơn vị phú túc cùng dòng. Ý nghĩa chung của Lộc Tồn xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "2f29498cb76f730a335a523c27446cbde5449a1cecf91e70cd210792c30e656a",
+          "sourceIds": [
+            "TT3-LOC_TON-TAI_BACH-L656-CLAUSE"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "431511fa594a1dd52fc3e82a46f2dfaef1803821a4841a48433d46a43be9ed43",
+          "sourceIds": [
+            "TT3-LOC_TON-TAI_BACH-L656-CLAUSE",
+            "TT3-LOC_TON-TAI_BACH-CONTEXT",
+            "EXPLICIT-P9D-UNITS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-HAO",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:SPEC-AUX-VAR",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "afd8cab4dbc731fd752afccf73225f547d128e1e890fb8cd5db6099adfa69817",
+          "sourceIds": [
+            "TT3-LOC_TON-TAI_BACH-L656-CLAUSE",
+            "TT3-LOC_TON-TAI_BACH-CONTEXT",
+            "EXPLICIT-P9D-UNITS",
+            "DECISION-RECORD:M3-D3",
+            "DECISION-RECORD:P2-HAO",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:SPEC-AUX-VAR",
+            "DECISION-RECORD:SUP-COSTAR",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "928f45182ef0e297ea1526083e17ea25727dc31e01aac0cbabc15e5004ba45f5",
+          "sourceIds": [
+            "TT3-LOC_TON-TAI_BACH-L656-CLAUSE",
+            "TT3-LOC_TON-TAI_BACH-CONTEXT",
+            "EXPLICIT-P9D-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "01cfafc91971b69e1eeedab7d4d5ad122eeaced4512c23d4c527fdf4e95b4c1a",
+          "sourceIds": [
+            "TT3-LOC_TON-TAI_BACH-L656-CLAUSE",
+            "TT3-LOC_TON-TAI_BACH-CONTEXT",
+            "EXPLICIT-P9D-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "af504d41d778689922e9b36ab63fe7462a8d42edad75449c2335665c862bf80f",
+          "sourceIds": [
+            "TT3-LOC_TON-TAI_BACH-L656-CLAUSE",
+            "TT3-LOC_TON-TAI_BACH-CONTEXT",
+            "EXPLICIT-P9D-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "c972994edbd5b74548e31c27036efe140be4f2462d8ff541edde30af00e45836",
+          "sourceIds": [
+            "TT3-LOC_TON-TAI_BACH-L656-CLAUSE",
+            "TT3-LOC_TON-TAI_BACH-CONTEXT",
+            "EXPLICIT-P9D-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "TT3-LOC_TON-TAI_BACH-L656-CLAUSE",
+            "TT3-LOC_TON-TAI_BACH-CONTEXT",
+            "EXPLICIT-P9D-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+          "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+          "MDC-D3/1#L-10",
+          "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+          "MDC-P2-HAO/1#OD-P2-HAO-01",
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256s": [
+          "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+          "3efd7af1e193ec381f01a53957c5181a870a09709a3a4e8454ccb2408ff27e63",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+          "bf32fe0a096c3e003b59e293297192038642776921b2302fece1fa4615529db9",
+          "2b2f14c948a3b69afccbcf0298a690c0afaffc1b5ebb1e32b431a4d22006f854",
+          "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+        ]
+      }
+    }
+  ]
+}

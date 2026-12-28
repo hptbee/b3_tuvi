@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X3RhdF9hY2hfbWVuaDox",
+  "reviewedDigest": "00c5ff5aba61971d831ad70085eccb8fc212a6a7b94241003e4cd6f28bad26ce",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T15:52:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P3:formation:nhat_nguyet_tat_ach_menh:1",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Independent re-review of P3:formation:nhat_nguyet_tat_ach_menh:1 at canonical contentDigest 00c5ff5aba61971d831ad70085eccb8fc212a6a7b94241003e4cd6f28bad26ce: APPROVED. Prior runtime parity defect NNTAM-Q2-01 is fixed in v3Execution.js and verified across Tuần, Triệt, Địa Không, Thiên Không-only, and Tật Ách-only real server-cast charts; unsoftened yêu đà mục cổ fidelity and Rule G non-diagnostic framing pass Q1-Q8.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://afbb714b-b63b-4db7-beef-2b813ff83461 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c68154da852709ba93bc28c170551a2dada8a21bb82ce40f9b398c4038d75ea3; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOm5ndXlldF9sYW5nX3RoaWVuX21vbjox",
+  "reviewedDigest": "e1a4a578a1435d09ae87643bf7d3e5c8d8df5cb57abb1369dbb0a39e7b0662a9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T15:10:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P3:formation:nguyet_lang_thien_mon:1",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "APPROVED for P3:formation:nguyet_lang_thien_mon:1 at digest e1a4a578a1435d09ae87643bf7d3e5c8d8df5cb57abb1369dbb0a39e7b0662a9. Exact fidelity to docs/knowledge/reviews/nguyet-lang-thien-mon/span.txt, verified Mệnh-at-Hợi (THAI_AM_HOI) anchor scoping in v3Execution.js, Rule G caution, prose hygiene, Tân Biên attribution, parallel peer disclosure, and sentenceMap traceability all pass Q1-Q8.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://c5c9d270-389f-44b8-9004-a2f4aacf73e7 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c65e68d47365b5cfd3ae7d14ad0cd9838aa4d4fe414f5519c034ab7c449edaaa; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

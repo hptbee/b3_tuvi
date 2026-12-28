@@ -1,0 +1,40 @@
+{
+  "schema": "b3.supporting-p2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-p2-supporting-p9d-j2-explicit/units.json": "a3dd1465c2a7d1533eb4b963c450f0b9a0164a5f58e55e10e56256d6a49d46ec",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  "families": [
+    {
+      "id": "supporting-toan-thu-j2-explicit-p9d",
+      "sourceKind": "TOAN_THU_J2",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-p9d-j2-explicit/units.json",
+      "stars": [
+        "dia_kiep",
+        "loc_ton"
+      ],
+      "palaces": [
+        "menh",
+        "tai_bach"
+      ],
+      "cells": [
+        "dia_kiep:menh",
+        "loc_ton:tai_bach"
+      ],
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "packet": "2fef9085e684e61b38dfbb4f7b5897b52ccf542077d62b190455026b44972931",
+      "units": {
+        "P2:dia_kiep:menh:3": "0e5cbea5b12df8b9e3cbac1989edc0b6708224aa3a85034e9f6eea7819228c80",
+        "P2:loc_ton:tai_bach:2": "d4492953bd0c9b0401c8db66b395509a167774bcd67902636974cc25537f125a"
+      }
+    }
+  ]
+}

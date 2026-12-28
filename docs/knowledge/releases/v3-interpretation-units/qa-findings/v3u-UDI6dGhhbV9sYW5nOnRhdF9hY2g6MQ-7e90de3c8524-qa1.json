@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:tham_lang:tat_ach:1",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnRhdF9hY2g6MQ",
+  "reviewedDigest": "7e90de3c8524d227d8670fac98422043e890b499425b45bc350e73aeadff9b42",
+  "allegedDefect": "publicContent.paragraphs[1] is an ultra-shallow 1-sentence label-swapped boilerplate disclaimer byte-identical to P2:thien_luong:tat_ach:1 despite 130 words of headroom under <= 599w.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.paragraphs[1] is an ultra-shallow 1-sentence label-swapped boilerplate disclaimer byte-identical to P2:thien_luong:tat_ach:1 despite 130 words of headroom under <= 599w.",
+      "evidence": "Independent Gemini Carbon High QA audit (664e6470-ce46-42f8-b2a3-eb7b474eaa15) verified v3-release.v1.json record v3u-UDI6dGhhbV9sYW5nOnRhdF9hY2g6MQ at digest 7e90de3c8524d227d8670fac98422043e890b499425b45bc350e73aeadff9b42.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction deepening paragraphs[1] with palace-specific clean-room structural reflection within <= 599 total served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "664e6470-ce46-42f8-b2a3-eb7b474eaa15"
+  },
+  "reviewedAt": "2026-12-28T14:27:00Z"
+}

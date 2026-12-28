@@ -1,0 +1,165 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p9e4-ta-huu-dong-cung",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 9E-04 Scope-006 Category-B formation release-preparation package for FD-03 (combo_36, Tả Hữu Đồng Cung).",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-03",
+    "formationId": "combo_36",
+    "formationName": "Tả Hữu Đồng Cung",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "ddb6ef350f536b8304349d445d5b6655b750c76cfa32a1f35ab026b47b4f8b52",
+    "tier": "TIER_3_SCOPE006_TB"
+  },
+  "sources": [
+    {
+      "id": "TB-PHU-GIAI-109",
+      "path": "docs/knowledge/passages/ta-huu-dong-cung/span.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "sha256": "7a9bc916e869db67b39a963ffd8e1dc965b3bd4cadbbf3bbec1b6e35ce56ee2b",
+      "fullFileSha256": "5df86ebdbea5c4fe68f444972b4c7128bb15325da5608ffdae27c6c32bd40dff",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Tả, Hữu đồng cung, phi la y tử\nCung Mệnh an tại Sửu, Mùi, có Tả, Hữu tọa thủ đồng cung, lại gặp nhiều sao sáng sủa tốt đẹp hội hợp, nhất là Khoa, Quyền, Lộc tất được hưởng phú qúy song toàn, ví như người mặc áo gấm tía.",
+      "role": "primary Tân Biên span (Phú giải mục 109: Tả Hữu đồng cung, phi la y tử)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P9E4-combo_36",
+      "unitId": "P3:formation:ta_huu_dong_cung:1",
+      "definitionId": "FD-03",
+      "formationId": "combo_36",
+      "formationName": "Tả Hữu Đồng Cung",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "huu_bat"
+        ],
+        "cohostMode": "TA_PHU_HUU_BAT_AT_MENH_SUU_MUI"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "ddb6ef350f536b8304349d445d5b6655b750c76cfa32a1f35ab026b47b4f8b52",
+      "passageDigest": "7a9bc916e869db67b39a963ffd8e1dc965b3bd4cadbbf3bbec1b6e35ce56ee2b",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-tb-combo-36-ta-huu-dong-cung-vi/1-p9e4",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Phú giải, câu Tả Hữu đồng cung, phi la y tử), khi cung Mệnh an tại Sửu hoặc Mùi có cả Tả Phù và Hữu Bật tọa thủ đồng cung thì nhập cách Tả Hữu Đồng Cung. Sách ví hình tượng người mặc áo gấm tía, luận chủ về phú quý song toàn khi được cát tinh sáng sủa, nhất là Khoa Quyền Lộc hội hợp."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng khi cung Mệnh an tại địa chi Sửu hoặc Mùi và có đồng thời cả Tả Phù lẫn Hữu Bật tọa thủ ngay trong cung Mệnh.",
+        "exclusionVi": "Phần tăng cường gặp nhiều sao sáng sủa tốt đẹp và Khoa Quyền Lộc hội hợp trong đoạn nguồn mang tính bổ trợ mức độ hiển đạt, không đặt làm điều kiện loại trừ cấu trúc lõi; hệ thống chưa tự động chấm điểm hay gộp thêm các bộ cát tinh mở rộng chưa định nghĩa.",
+        "cautionVi": "Đây là cách cục phú quý trong cổ thư và Tân Biên được trình bày trung thực theo nguyên văn, không phải lời cam kết chắc chắn về giàu sang, địa vị hay thành công cho từng cá nhân.",
+        "detailVi": "Câu phú Tả Hữu đồng cung, phi la y tử gắn hình tượng hai sao phụ bật đồng tọa tại Mệnh ở hai cung thổ Sửu hoặc Mùi với khí tượng được nâng đỡ toàn diện. Đoạn chú nhấn mạnh giá trị cát cách rõ rệt hơn khi hội hợp thêm các sao sáng sủa và bộ Khoa Quyền Lộc, đồng thời giữ nguyên ranh giới rằng các yếu tố phụ họa đó chưa được quy đổi thành điểm số.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và hiển thị song song, độc lập với các lời luận đơn tinh của Tả Phù, Hữu Bật và chính tinh tại Mệnh nếu có; hệ thống không triệt tiêu cát hung giữa các nguồn.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Phú giải, cách Tả Hữu Đồng Cung).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "016b05f153b84dbb59f48215a1c18dd129a702bae39ff64e39002751b2051b0c",
+          "sourceIds": [
+            "TB-PHU-GIAI-109"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7c11edaec6ef35524ed34cd3476570a1408acc3640833be1072d5b3b527b8207",
+          "sourceIds": [
+            "TB-PHU-GIAI-109",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "bfbcfca25803ca7103f321b0c4177eb23230ef8e3c6b01d5f2236af426c5b417",
+          "sourceIds": [
+            "TB-PHU-GIAI-109",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "ec13a446f24cfdb54dd0d681527d48df66f220b7213f8251a94a2d814332e60a",
+          "sourceIds": [
+            "TB-PHU-GIAI-109",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3e8b49a8011c788064425eb774e1b34a83b874cb1633851c7e85f6ed37f3cf0c",
+          "sourceIds": [
+            "TB-PHU-GIAI-109"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ab095d0e17b775e2be89649c6787d3f1f4bb0d5c1f243453026ef99931a01d0a",
+          "sourceIds": [
+            "TB-PHU-GIAI-109",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "43ff74d2468b39a893be5cf3ac4ba3870860efad8947ea9f877d5764fce0710e",
+          "sourceIds": [
+            "TB-PHU-GIAI-109"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6547cbf00bcae5c7b7ddf7faadc1ded02e8dc289a9e5a094828823e33cc019ce",
+          "sourceIds": [
+            "TB-PHU-GIAI-109",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}
