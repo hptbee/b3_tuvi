@@ -1,0 +1,180 @@
+{
+  "schema": "b3.phase9a-holdout-manifest/1",
+  "sealedForPhase9H": true,
+  "individualChartsExposed": false,
+  "evaluatorUsePolicy": "SEALED_FOR_PHASE_9H_ONLY — Never inspect individual holdout charts during Phase 9B-9G development or tuning. Replace holdout immediately if exposed.",
+  "generator": {
+    "module": "scripts/evaluation/phase9Holdout.mjs",
+    "reusesCorpusHelpers": "scripts/evaluation/phase8Corpus.mjs",
+    "reusesEvalWorker": "scripts/evaluation/phase8EvalWorker.mjs",
+    "groupingKeyFunction": "phase8Corpus.mjs#natalFactGroupKeyOf (SHA-256 of normalized gender, can, chi, anSaoMonth, lunarDay, hourBranch, menh, than, cuc, all 12 palaces with Tuan/Triet and sorted stars+brightness+association)",
+    "prng": "SHA-256 seeded Mulberry32 over supported 1960-01-01..2199-12-31 COMPUTED dates x 12 canonical hours x 2 genders"
+  },
+  "seedCommitment": {
+    "seed": "b3-phase9-holdout-v1-20261228",
+    "seedSha256": "30254b3c6a7c13bacd066d7a4a87fd1fe848ae7272a4840e1f799dfa8a87352e",
+    "distinctFromPhase8Seeds": true
+  },
+  "size": 2400,
+  "personalBirthRecords": 0,
+  "supportedDateRange": {
+    "min": "1960-01-01",
+    "max": "2199-12-31",
+    "totalDays": 87659
+  },
+  "samplingDiagnostics": {
+    "sampledCandidates": 2484,
+    "skippedUncertainDates": 33,
+    "skippedDuplicateHoldoutInputs": 1,
+    "skippedPhase8InputOverlap": 9,
+    "skippedPhase8GroupOverlap": 40,
+    "skippedCuratedInputOverlap": 0,
+    "skippedCuratedGroupOverlap": 1,
+    "skippedInvalidCasts": 0
+  },
+  "zeroOverlapProof": {
+    "phase8ManifestSha256": "599ba73042678d5d593fa129ffe5023ffce2516d26ebd95f8019ea154e7abdbd",
+    "phase8ChartsChecked": 10000,
+    "phase8UniqueNatalGroupsChecked": 9934,
+    "curatedSourcesChecked": {
+      "phase8RareWitnesses": {
+        "rawInputs": 8,
+        "castableInputs": 8
+      },
+      "phase8CalendarUncertainControls": {
+        "rawInputs": 10,
+        "castableInputs": 10
+      },
+      "goldenChartCorpusV1": {
+        "rawInputs": 110,
+        "castableInputs": 110
+      },
+      "goldenChartCorpusPhase2": {
+        "rawInputs": 12,
+        "castableInputs": 12
+      },
+      "goldenChartCorpusPhase4": {
+        "rawInputs": 84,
+        "castableInputs": 84
+      }
+    },
+    "curatedUniqueNatalGroupsChecked": 186,
+    "curatedUniqueInputKeysChecked": 186,
+    "holdoutUniqueNatalGroups": 2396,
+    "holdoutMultiChartGroups": 4,
+    "overlapWithPhase8": 0,
+    "overlapWithCuratedWitnesses": 0,
+    "inputKeyOverlapWithPhase8": 0,
+    "inputKeyOverlapWithCuratedWitnesses": 0,
+    "strictZeroOverlapVerified": true
+  },
+  "coverage": {
+    "gendersCovered": 2,
+    "hoursCovered": 12,
+    "stemsCovered": 10,
+    "branchesCovered": 12,
+    "cucsCovered": 5,
+    "erasCovered": 4,
+    "layoutsCovered": 144,
+    "layoutGenderCovered": 288,
+    "validJiaziCovered": 60,
+    "jiaziCucCovered": 299,
+    "hourGenderCovered": 24
+  },
+  "residualGaps": {
+    "missingLayouts": [],
+    "missingLayoutGenderCount": 0,
+    "missingLayoutGenderSample": [],
+    "missingValidJiazi": [],
+    "missingJiaziCucCount": 1,
+    "missingJiaziCucSample": [
+      "4:1:6"
+    ]
+  },
+  "strata": {
+    "gender": {
+      "1": 1220,
+      "-1": 1180
+    },
+    "hour": {
+      "0": 209,
+      "2": 192,
+      "4": 205,
+      "6": 190,
+      "8": 208,
+      "10": 184,
+      "12": 199,
+      "14": 207,
+      "16": 202,
+      "18": 189,
+      "20": 220,
+      "22": 195
+    },
+    "stem": {
+      "0": 264,
+      "1": 233,
+      "2": 240,
+      "3": 246,
+      "4": 244,
+      "5": 234,
+      "6": 233,
+      "7": 234,
+      "8": 235,
+      "9": 237
+    },
+    "branch": {
+      "1": 203,
+      "2": 200,
+      "3": 191,
+      "4": 177,
+      "5": 225,
+      "6": 202,
+      "7": 203,
+      "8": 189,
+      "9": 214,
+      "10": 184,
+      "11": 180,
+      "12": 232
+    },
+    "cuc": {
+      "2": 463,
+      "3": 506,
+      "4": 494,
+      "5": 491,
+      "6": 446
+    },
+    "era": {
+      "1960-1989": 310,
+      "1990-2029": 396,
+      "2030-2099": 727,
+      "2100-2199": 967
+    }
+  },
+  "scoringRules": {
+    "unitOfObservation": "Each occupied major-star selection counted once (14 placements per chart)",
+    "cleanHitDefinition": "availability === \"released\" && interpretations.length > 0 && undetermined === false",
+    "preservedCategories": [
+      "clean_explicit (code 0)",
+      "clean_derived_rule (code 1)",
+      "clean_derived_fallback (code 2)",
+      "clean_formation_only (code 3)",
+      "released_with_undetermined_peers (code 4)",
+      "no_applicable (code 5)",
+      "not_evaluable (code 6)",
+      "none_released (code 7)",
+      "error (code 8)"
+    ],
+    "pairedIntervalMethod": "95% paired cluster-robust CI clustered by normalized natal group (natalFactGroupKeyOf)",
+    "separateControlsKeptOutsideHeadlineRates": {
+      "calendarUncertainCount": 10,
+      "invalidInputCount": 8,
+      "rareWitnessCount": 8
+    }
+  },
+  "digests": {
+    "holdoutRowsDigest": "8863be36ca9b9d254e432ae4203d2ebb4cc42aba060e0c39c90a573e7f2c7420",
+    "excludedReferenceDigest": "8a336e5cac0dbb576f9f6c7ac3f7a9e66319ef2cc325ac5a9c4b35c7573ebf51",
+    "controlsDigest": "fedf18534c961e7555a90db4dde56f4dc6d624786e30d28da13205589045abb2",
+    "manifestSha256": "bdabce4dad4a88f28c74b014bdd8ae25227533b0bde3e01fe4dde8cb64ccf751"
+  }
+}

@@ -1,0 +1,5698 @@
+{
+  "schema": "b3.phase9a-baseline-diagnosis/1",
+  "devCorpusOnly": true,
+  "sealedHoldoutTouchedDuringDiagnosis": false,
+  "p9a01BenchmarkReproduction": {
+    "currentMainSha": "6d97e1de82ee8153b22155b7504a73564cd927e2",
+    "frozenPhase8ESourceSha": "3880406974c22e1ade5d54f337aa1f93dd2cefed",
+    "frozenPhase8EMergeSha": "fa119fb2db53088d6243c03395e5a6a8e3d8628e",
+    "phase9RoadmapPr": "#1173 (6d97e1de82ee8153b22155b7504a73564cd927e2)",
+    "driftExplanation": "ZERO drift between 38804069 (Phase 8E eval), fa119fb2 (PR #1172 temporal/closure merge), and 6d97e1de (PR #1173 Phase 9 roadmap): #1172 hardened temporal routes/FE/docs without touching V3 interpretation release/execution, and #1173 was strictly docs-only (PHASE_9_KNOWLEDGE_DEPTH.md, MASTER_ROADMAP.md, docs/README.md).",
+    "zeroDriftVerified": true,
+    "manifestSha256": "599ba73042678d5d593fa129ffe5023ffce2516d26ebd95f8019ea154e7abdbd",
+    "outcomeVectorSha256": "2b37c00944f5dd4827f034e9eb99d1e20deb127be3e98d0c552f8f18afb55755",
+    "expectedPhase8EOutcomeVectorSha256": "2b37c00944f5dd4827f034e9eb99d1e20deb127be3e98d0c552f8f18afb55755",
+    "cellsReconciled": 168,
+    "cellMismatchesCount": 0,
+    "inventory": {
+      "registered": 1288,
+      "released": 1280,
+      "withheld": 8,
+      "servable": 1274,
+      "runtimeReleasedCount": 1280,
+      "activeAuthorityKeys": 71
+    },
+    "authorityPins": {
+      "V3_DOMAIN_AUTHORITY_BASE": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+      "V3_DOMAIN_AUTHORITY_V2_BASE": "cef7ab004cc4688c225f8e1d76e8c8da6d89ff17",
+      "activeDecisionKeyCount": 71
+    },
+    "artifactDigestsLfSha256": {
+      "v3Release": "4113810695ee1cf49f50af947024eda63ba5fa115aad5fcb0eea35f1924a8024",
+      "aiLedger": "b1da5d951bfce9c44cd2e1a4643d83417dd9c963bdaec3cba396e1a874c58887",
+      "scope007Authority": "453d81bcdaadcefd46782526f622a330464bb790ca52c8555401905b8878b50d",
+      "coverageMatrix": "6e379b01158222161eb02c889a747be1239b345340984e3b74bff587ea96a272"
+    },
+    "reproducedHeadlineMetrics": {
+      "overall": {
+        "attempted": 140000,
+        "clean_released": 20457,
+        "clean_explicit": 12342,
+        "clean_derived_rule": 6577,
+        "clean_derived_fallback": 0,
+        "clean_formation_only": 1538,
+        "released_with_undetermined_peers": 3005,
+        "no_applicable": 61505,
+        "not_evaluable": 55033,
+        "none_released": 0,
+        "error": 0,
+        "cleanRatePct": 14.61,
+        "explicitCleanRatePct": 8.82,
+        "derivedRuleCleanRatePct": 4.7,
+        "undeterminedPeerRatePct": 2.15,
+        "noApplicableRatePct": 43.93,
+        "notEvaluableRatePct": 39.31,
+        "errorRatePct": 0
+      },
+      "priority4Combined": {
+        "attempted": 46527,
+        "clean_released": 8475,
+        "clean_explicit": 5062,
+        "clean_derived_rule": 2477,
+        "clean_derived_fallback": 0,
+        "clean_formation_only": 936,
+        "released_with_undetermined_peers": 2551,
+        "no_applicable": 18116,
+        "not_evaluable": 17385,
+        "none_released": 0,
+        "error": 0,
+        "cleanRatePct": 18.22,
+        "explicitCleanRatePct": 10.88,
+        "derivedRuleCleanRatePct": 5.32,
+        "undeterminedPeerRatePct": 5.48,
+        "noApplicableRatePct": 38.94,
+        "notEvaluableRatePct": 37.37,
+        "errorRatePct": 0
+      },
+      "chartsWithAtLeastOneCleanHit": 8924,
+      "bySplit": {
+        "dev": {
+          "attempted": 111622,
+          "clean_released": 16366,
+          "clean_explicit": 9873,
+          "clean_derived_rule": 5268,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 1225,
+          "released_with_undetermined_peers": 2365,
+          "no_applicable": 48998,
+          "not_evaluable": 43893,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 14.66,
+          "explicitCleanRatePct": 8.85,
+          "derivedRuleCleanRatePct": 4.72,
+          "undeterminedPeerRatePct": 2.12,
+          "noApplicableRatePct": 43.9,
+          "notEvaluableRatePct": 39.32,
+          "errorRatePct": 0
+        },
+        "holdout": {
+          "attempted": 28378,
+          "clean_released": 4091,
+          "clean_explicit": 2469,
+          "clean_derived_rule": 1309,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 313,
+          "released_with_undetermined_peers": 640,
+          "no_applicable": 12507,
+          "not_evaluable": 11140,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 14.42,
+          "explicitCleanRatePct": 8.7,
+          "derivedRuleCleanRatePct": 4.61,
+          "undeterminedPeerRatePct": 2.26,
+          "noApplicableRatePct": 44.07,
+          "notEvaluableRatePct": 39.26,
+          "errorRatePct": 0
+        }
+      },
+      "byPalace": {
+        "menh": {
+          "attempted": 11606,
+          "clean_released": 3147,
+          "clean_explicit": 2211,
+          "clean_derived_rule": 0,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 936,
+          "released_with_undetermined_peers": 1967,
+          "no_applicable": 3205,
+          "not_evaluable": 3287,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 27.12,
+          "explicitCleanRatePct": 19.05,
+          "derivedRuleCleanRatePct": 0,
+          "undeterminedPeerRatePct": 16.95,
+          "noApplicableRatePct": 27.62,
+          "notEvaluableRatePct": 28.32,
+          "errorRatePct": 0
+        },
+        "phu_mau": {
+          "attempted": 11673,
+          "clean_released": 744,
+          "clean_explicit": 744,
+          "clean_derived_rule": 0,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 0,
+          "no_applicable": 7061,
+          "not_evaluable": 3868,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 6.37,
+          "explicitCleanRatePct": 6.37,
+          "derivedRuleCleanRatePct": 0,
+          "undeterminedPeerRatePct": 0,
+          "noApplicableRatePct": 60.49,
+          "notEvaluableRatePct": 33.14,
+          "errorRatePct": 0
+        },
+        "phuc_duc": {
+          "attempted": 11723,
+          "clean_released": 1835,
+          "clean_explicit": 1015,
+          "clean_derived_rule": 820,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 15,
+          "no_applicable": 7123,
+          "not_evaluable": 2750,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 15.65,
+          "explicitCleanRatePct": 8.66,
+          "derivedRuleCleanRatePct": 6.99,
+          "undeterminedPeerRatePct": 0.13,
+          "noApplicableRatePct": 60.76,
+          "notEvaluableRatePct": 23.46,
+          "errorRatePct": 0
+        },
+        "dien_trach": {
+          "attempted": 11584,
+          "clean_released": 2096,
+          "clean_explicit": 946,
+          "clean_derived_rule": 820,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 330,
+          "released_with_undetermined_peers": 89,
+          "no_applicable": 4638,
+          "not_evaluable": 4761,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 18.09,
+          "explicitCleanRatePct": 8.17,
+          "derivedRuleCleanRatePct": 7.08,
+          "undeterminedPeerRatePct": 0.77,
+          "noApplicableRatePct": 40.04,
+          "notEvaluableRatePct": 41.1,
+          "errorRatePct": 0
+        },
+        "quan_loc": {
+          "attempted": 11576,
+          "clean_released": 1993,
+          "clean_explicit": 1149,
+          "clean_derived_rule": 844,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 84,
+          "no_applicable": 7642,
+          "not_evaluable": 1857,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 17.22,
+          "explicitCleanRatePct": 9.93,
+          "derivedRuleCleanRatePct": 7.29,
+          "undeterminedPeerRatePct": 0.73,
+          "noApplicableRatePct": 66.02,
+          "notEvaluableRatePct": 16.04,
+          "errorRatePct": 0
+        },
+        "no_boc": {
+          "attempted": 11644,
+          "clean_released": 790,
+          "clean_explicit": 790,
+          "clean_derived_rule": 0,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 36,
+          "no_applicable": 5791,
+          "not_evaluable": 5027,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 6.78,
+          "explicitCleanRatePct": 6.78,
+          "derivedRuleCleanRatePct": 0,
+          "undeterminedPeerRatePct": 0.31,
+          "noApplicableRatePct": 49.73,
+          "notEvaluableRatePct": 43.17,
+          "errorRatePct": 0
+        },
+        "thien_di": {
+          "attempted": 11720,
+          "clean_released": 2390,
+          "clean_explicit": 1565,
+          "clean_derived_rule": 825,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 0,
+          "no_applicable": 4275,
+          "not_evaluable": 5055,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 20.39,
+          "explicitCleanRatePct": 13.35,
+          "derivedRuleCleanRatePct": 7.04,
+          "undeterminedPeerRatePct": 0,
+          "noApplicableRatePct": 36.48,
+          "notEvaluableRatePct": 43.13,
+          "errorRatePct": 0
+        },
+        "tat_ach": {
+          "attempted": 11656,
+          "clean_released": 2940,
+          "clean_explicit": 1033,
+          "clean_derived_rule": 1635,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 272,
+          "released_with_undetermined_peers": 307,
+          "no_applicable": 2093,
+          "not_evaluable": 6316,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 25.22,
+          "explicitCleanRatePct": 8.86,
+          "derivedRuleCleanRatePct": 14.03,
+          "undeterminedPeerRatePct": 2.63,
+          "noApplicableRatePct": 17.96,
+          "notEvaluableRatePct": 54.19,
+          "errorRatePct": 0
+        },
+        "tai_bach": {
+          "attempted": 11602,
+          "clean_released": 1545,
+          "clean_explicit": 749,
+          "clean_derived_rule": 796,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 448,
+          "no_applicable": 1986,
+          "not_evaluable": 7623,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 13.32,
+          "explicitCleanRatePct": 6.46,
+          "derivedRuleCleanRatePct": 6.86,
+          "undeterminedPeerRatePct": 3.86,
+          "noApplicableRatePct": 17.12,
+          "notEvaluableRatePct": 65.7,
+          "errorRatePct": 0
+        },
+        "tu_tuc": {
+          "attempted": 11771,
+          "clean_released": 567,
+          "clean_explicit": 567,
+          "clean_derived_rule": 0,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 7,
+          "no_applicable": 7457,
+          "not_evaluable": 3740,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 4.82,
+          "explicitCleanRatePct": 4.82,
+          "derivedRuleCleanRatePct": 0,
+          "undeterminedPeerRatePct": 0.06,
+          "noApplicableRatePct": 63.35,
+          "notEvaluableRatePct": 31.77,
+          "errorRatePct": 0
+        },
+        "phu_the": {
+          "attempted": 11743,
+          "clean_released": 1790,
+          "clean_explicit": 953,
+          "clean_derived_rule": 837,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 52,
+          "no_applicable": 5283,
+          "not_evaluable": 4618,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 15.24,
+          "explicitCleanRatePct": 8.12,
+          "derivedRuleCleanRatePct": 7.13,
+          "undeterminedPeerRatePct": 0.44,
+          "noApplicableRatePct": 44.99,
+          "notEvaluableRatePct": 39.33,
+          "errorRatePct": 0
+        },
+        "huynh_de": {
+          "attempted": 11702,
+          "clean_released": 620,
+          "clean_explicit": 620,
+          "clean_derived_rule": 0,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 0,
+          "no_applicable": 4951,
+          "not_evaluable": 6131,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 5.3,
+          "explicitCleanRatePct": 5.3,
+          "derivedRuleCleanRatePct": 0,
+          "undeterminedPeerRatePct": 0,
+          "noApplicableRatePct": 42.31,
+          "notEvaluableRatePct": 52.39,
+          "errorRatePct": 0
+        }
+      }
+    }
+  },
+  "p9a02SealedHoldoutRef": {
+    "manifestPath": "docs/engineering/release-preparation/phase9a-baseline-diagnosis/phase9a-holdout-manifest.v1.json",
+    "baselinePath": "docs/engineering/release-preparation/phase9a-baseline-diagnosis/phase9a-holdout-baseline.v1.json",
+    "sealedForPhase9H": true,
+    "size": 2400,
+    "manifestSha256": "bdabce4dad4a88f28c74b014bdd8ae25227533b0bde3e01fe4dde8cb64ccf751",
+    "outcomeVectorSha256": "fd93ffaf3117edd1ca3cd74bae9ae5fe7b66e47e932fd57346f7d3f6621714a7",
+    "deterministicDigest": "45568d16262c5d989957d43f0f7508b68a69fe5be7c9011c7145e4cc3739e1f9",
+    "overlapWithPhase8": 0,
+    "overlapWithCuratedWitnesses": 0,
+    "layoutsCovered": 144,
+    "layoutGenderCovered": 288,
+    "overallCleanRatePct": 14.77,
+    "overallExplicitCleanRatePct": 8.72,
+    "priority4CleanRatePct": 18.53,
+    "notEvaluableRatePct": 39.04,
+    "chartsWithAtLeastOneCleanHitPct": 89.71
+  },
+  "p9a03ExhaustiveAttribution": {
+    "reconciliation": {
+      "totalPlacements": 140000,
+      "cleanReleased": 20457,
+      "releasedWithUndeterminedPeers": 3005,
+      "noApplicable": 61505,
+      "notEvaluable": 55033,
+      "nonCleanTotal": 116538,
+      "nonCleanPlusUndeterminedPeersTotal": 119543,
+      "unexplainedTotal": 0,
+      "exactSumReconciled": true
+    },
+    "byPrimaryCause": {
+      "no_applicable": {
+        "VALID_NEGATIVE": 9991,
+        "MISSING_CLAUSE": 51514,
+        "UNLIFTED_CONVENTION": 0,
+        "DISPUTED_RULE": 0,
+        "LEFT_UNRESOLVED_OPERAND": 0,
+        "MISSING_FACT": 0,
+        "UNSUPPORTED_PROFILE": 0,
+        "CALENDAR_HOLD": 0,
+        "RESPONSE_LIMIT": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "UNEXPLAINED": 0
+      },
+      "not_evaluable": {
+        "VALID_NEGATIVE": 0,
+        "MISSING_CLAUSE": 0,
+        "UNLIFTED_CONVENTION": 35786,
+        "DISPUTED_RULE": 1633,
+        "LEFT_UNRESOLVED_OPERAND": 17614,
+        "MISSING_FACT": 0,
+        "UNSUPPORTED_PROFILE": 0,
+        "CALENDAR_HOLD": 0,
+        "RESPONSE_LIMIT": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "UNEXPLAINED": 0
+      },
+      "combined_non_clean_116538": {
+        "VALID_NEGATIVE": 9991,
+        "MISSING_CLAUSE": 51514,
+        "UNLIFTED_CONVENTION": 35786,
+        "DISPUTED_RULE": 1633,
+        "LEFT_UNRESOLVED_OPERAND": 17614,
+        "MISSING_FACT": 0,
+        "UNSUPPORTED_PROFILE": 0,
+        "CALENDAR_HOLD": 0,
+        "RESPONSE_LIMIT": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "UNEXPLAINED": 0
+      },
+      "released_with_undetermined_peers": {
+        "VALID_NEGATIVE": 0,
+        "MISSING_CLAUSE": 0,
+        "UNLIFTED_CONVENTION": 1903,
+        "DISPUTED_RULE": 753,
+        "LEFT_UNRESOLVED_OPERAND": 349,
+        "MISSING_FACT": 0,
+        "UNSUPPORTED_PROFILE": 0,
+        "CALENDAR_HOLD": 0,
+        "RESPONSE_LIMIT": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "UNEXPLAINED": 0
+      },
+      "all_119543": {
+        "VALID_NEGATIVE": 9991,
+        "MISSING_CLAUSE": 51514,
+        "UNLIFTED_CONVENTION": 37689,
+        "DISPUTED_RULE": 2386,
+        "LEFT_UNRESOLVED_OPERAND": 17963,
+        "MISSING_FACT": 0,
+        "UNSUPPORTED_PROFILE": 0,
+        "CALENDAR_HOLD": 0,
+        "RESPONSE_LIMIT": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "UNEXPLAINED": 0
+      }
+    },
+    "subCauseBreakdowns": {
+      "no_applicable": [
+        {
+          "primaryCause": "MISSING_CLAUSE",
+          "subCause": "MISSING_COHOST_CLAUSE",
+          "placements": 25301,
+          "pctOfGroup": 41.14
+        },
+        {
+          "primaryCause": "MISSING_CLAUSE",
+          "subCause": "MISSING_SOLO_CLAUSE",
+          "placements": 25160,
+          "pctOfGroup": 40.91
+        },
+        {
+          "primaryCause": "VALID_NEGATIVE",
+          "subCause": "LEGITIMATE_EXCLUSION:star_present",
+          "placements": 3433,
+          "pctOfGroup": 5.58
+        },
+        {
+          "primaryCause": "VALID_NEGATIVE",
+          "subCause": "LEGITIMATE_EXCLUSION:not",
+          "placements": 2655,
+          "pctOfGroup": 4.32
+        },
+        {
+          "primaryCause": "VALID_NEGATIVE",
+          "subCause": "LEGITIMATE_EXCLUSION:brightness",
+          "placements": 1148,
+          "pctOfGroup": 1.87
+        },
+        {
+          "primaryCause": "MISSING_CLAUSE",
+          "subCause": "MISSING_BRANCH_CLAUSE",
+          "placements": 1053,
+          "pctOfGroup": 1.71
+        },
+        {
+          "primaryCause": "VALID_NEGATIVE",
+          "subCause": "CONDITION_FALSE:birth_stem",
+          "placements": 911,
+          "pctOfGroup": 1.48
+        },
+        {
+          "primaryCause": "VALID_NEGATIVE",
+          "subCause": "CONDITION_FALSE:native_sex",
+          "placements": 531,
+          "pctOfGroup": 0.86
+        },
+        {
+          "primaryCause": "VALID_NEGATIVE",
+          "subCause": "CONDITION_FALSE:star_present",
+          "placements": 531,
+          "pctOfGroup": 0.86
+        },
+        {
+          "primaryCause": "VALID_NEGATIVE",
+          "subCause": "LEGITIMATE_EXCLUSION:branch",
+          "placements": 523,
+          "pctOfGroup": 0.85
+        },
+        {
+          "primaryCause": "VALID_NEGATIVE",
+          "subCause": "LEGITIMATE_EXCLUSION:tam_phuong_tu_chinh",
+          "placements": 152,
+          "pctOfGroup": 0.25
+        },
+        {
+          "primaryCause": "VALID_NEGATIVE",
+          "subCause": "CONDITION_FALSE:brightness",
+          "placements": 107,
+          "pctOfGroup": 0.17
+        }
+      ],
+      "not_evaluable": [
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION:SCOPE-1",
+          "placements": 20773,
+          "pctOfGroup": 37.75
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "FORMATION_UNDEFINED",
+          "placements": 12979,
+          "pctOfGroup": 23.58
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION:EX-1",
+          "placements": 8886,
+          "pctOfGroup": 16.15
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION:B3-ADJ-v1-016",
+          "placements": 2983,
+          "pctOfGroup": 5.42
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION_OPEN:SCOPE-1",
+          "placements": 1972,
+          "pctOfGroup": 3.58
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "READING_OPEN",
+          "placements": 1802,
+          "pctOfGroup": 3.27
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "DN_BOUNDARY_OPEN",
+          "placements": 1761,
+          "pctOfGroup": 3.2
+        },
+        {
+          "primaryCause": "DISPUTED_RULE",
+          "subCause": "CROSS_LINE_GRADE_CONTEST",
+          "placements": 739,
+          "pctOfGroup": 1.34
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "BRIGHTNESS_UNAPPROVED",
+          "placements": 656,
+          "pctOfGroup": 1.19
+        },
+        {
+          "primaryCause": "DISPUTED_RULE",
+          "subCause": "RULE_E_CONTESTED",
+          "placements": 593,
+          "pctOfGroup": 1.08
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION:CO-1",
+          "placements": 485,
+          "pctOfGroup": 0.88
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "OVERLAY_PENDING_QBR01A",
+          "placements": 357,
+          "pctOfGroup": 0.65
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION_OPEN:DSP-11+DSP-64",
+          "placements": 354,
+          "pctOfGroup": 0.64
+        },
+        {
+          "primaryCause": "DISPUTED_RULE",
+          "subCause": "DN_GRADE_DISAGREE",
+          "placements": 246,
+          "pctOfGroup": 0.45
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION:CO-1+EX-1",
+          "placements": 149,
+          "pctOfGroup": 0.27
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION_OPEN",
+          "placements": 135,
+          "pctOfGroup": 0.25
+        },
+        {
+          "primaryCause": "DISPUTED_RULE",
+          "subCause": "TU_HOA_PROFILE_DEPENDENT",
+          "placements": 55,
+          "pctOfGroup": 0.1
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "OVERLAY_ONLY",
+          "placements": 33,
+          "pctOfGroup": 0.06
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION_OPEN:EX-1",
+          "placements": 28,
+          "pctOfGroup": 0.05
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION:DSP-12+EX-1",
+          "placements": 21,
+          "pctOfGroup": 0.04
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "NOT_LISTED",
+          "placements": 16,
+          "pctOfGroup": 0.03
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "FORMATION_UNRESOLVED:P3:formation:de_ngo_hung_do:1",
+          "placements": 10,
+          "pctOfGroup": 0.02
+        }
+      ],
+      "released_with_undetermined_peers": [
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION_OPEN:SCOPE-1",
+          "placements": 960,
+          "pctOfGroup": 31.95
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION:SCOPE-1",
+          "placements": 835,
+          "pctOfGroup": 27.79
+        },
+        {
+          "primaryCause": "DISPUTED_RULE",
+          "subCause": "RULE_E_CONTESTED",
+          "placements": 702,
+          "pctOfGroup": 23.36
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "DN_BOUNDARY_OPEN",
+          "placements": 202,
+          "pctOfGroup": 6.72
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "FORMATION_UNRESOLVED:P3:formation:nhat_sinh_co_ban:1",
+          "placements": 85,
+          "pctOfGroup": 2.83
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION_OPEN:DSP-11+DSP-64",
+          "placements": 64,
+          "pctOfGroup": 2.13
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "FORMATION_UNDEFINED",
+          "placements": 60,
+          "pctOfGroup": 2
+        },
+        {
+          "primaryCause": "DISPUTED_RULE",
+          "subCause": "DN_GRADE_DISAGREE",
+          "placements": 51,
+          "pctOfGroup": 1.7
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION:DSP-64+EX-1",
+          "placements": 35,
+          "pctOfGroup": 1.16
+        },
+        {
+          "primaryCause": "UNLIFTED_CONVENTION",
+          "subCause": "CONVENTION:DSP-64",
+          "placements": 9,
+          "pctOfGroup": 0.3
+        },
+        {
+          "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+          "subCause": "FORMATION_UNRESOLVED:P3:formation:de_ngo_hung_do:1",
+          "placements": 2,
+          "pctOfGroup": 0.07
+        }
+      ]
+    },
+    "conventionBreakdown": {
+      "note": "Placement-level deduplicated counts per decisive/blocking convention ID (a single placement may reference multiple conventions).",
+      "not_evaluable": [
+        {
+          "conventionId": "SCOPE-1",
+          "placements": 25476,
+          "pctOfNotEvaluable": 46.29
+        },
+        {
+          "conventionId": "EX-1",
+          "placements": 9705,
+          "pctOfNotEvaluable": 17.63
+        },
+        {
+          "conventionId": "CO-1",
+          "placements": 6449,
+          "pctOfNotEvaluable": 11.72
+        },
+        {
+          "conventionId": "B3-ADJ-v1-016",
+          "placements": 4788,
+          "pctOfNotEvaluable": 8.7
+        },
+        {
+          "conventionId": "DSP-64",
+          "placements": 524,
+          "pctOfNotEvaluable": 0.95
+        },
+        {
+          "conventionId": "R-GRADE",
+          "placements": 371,
+          "pctOfNotEvaluable": 0.67
+        },
+        {
+          "conventionId": "DSP-11",
+          "placements": 354,
+          "pctOfNotEvaluable": 0.64
+        },
+        {
+          "conventionId": "EX-2",
+          "placements": 158,
+          "pctOfNotEvaluable": 0.29
+        },
+        {
+          "conventionId": "DSP-12",
+          "placements": 21,
+          "pctOfNotEvaluable": 0.04
+        }
+      ],
+      "released_with_undetermined_peers": [
+        {
+          "conventionId": "SCOPE-1",
+          "placements": 2011,
+          "pctOfUndetPeers": 66.92
+        },
+        {
+          "conventionId": "DSP-64",
+          "placements": 458,
+          "pctOfUndetPeers": 15.24
+        },
+        {
+          "conventionId": "EX-1",
+          "placements": 90,
+          "pctOfUndetPeers": 3
+        },
+        {
+          "conventionId": "DSP-11",
+          "placements": 64,
+          "pctOfUndetPeers": 2.13
+        },
+        {
+          "conventionId": "CO-1",
+          "placements": 17,
+          "pctOfUndetPeers": 0.57
+        }
+      ],
+      "combined": [
+        {
+          "conventionId": "SCOPE-1",
+          "placements": 27487
+        },
+        {
+          "conventionId": "EX-1",
+          "placements": 9795
+        },
+        {
+          "conventionId": "CO-1",
+          "placements": 6466
+        },
+        {
+          "conventionId": "B3-ADJ-v1-016",
+          "placements": 4788
+        },
+        {
+          "conventionId": "DSP-64",
+          "placements": 982
+        },
+        {
+          "conventionId": "DSP-11",
+          "placements": 418
+        },
+        {
+          "conventionId": "R-GRADE",
+          "placements": 371
+        },
+        {
+          "conventionId": "EX-2",
+          "placements": 158
+        },
+        {
+          "conventionId": "DSP-12",
+          "placements": 21
+        }
+      ]
+    },
+    "byPalaceCauseMatrix": {
+      "menh": {
+        "attempted": 11606,
+        "clean_released": 3147,
+        "cleanRatePct": 27.12,
+        "no_applicable_total": 3205,
+        "not_evaluable_total": 3287,
+        "released_with_undetermined_peers_total": 1967,
+        "no_applicable": {
+          "VALID_NEGATIVE": 1750,
+          "MISSING_CLAUSE": 1455,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 2326,
+          "DISPUTED_RULE": 658,
+          "LEFT_UNRESOLVED_OPERAND": 303,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 1068,
+          "DISPUTED_RULE": 740,
+          "LEFT_UNRESOLVED_OPERAND": 159,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "phu_mau": {
+        "attempted": 11673,
+        "clean_released": 744,
+        "cleanRatePct": 6.37,
+        "no_applicable_total": 7061,
+        "not_evaluable_total": 3868,
+        "released_with_undetermined_peers_total": 0,
+        "no_applicable": {
+          "VALID_NEGATIVE": 304,
+          "MISSING_CLAUSE": 6757,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 2767,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 1101,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "phuc_duc": {
+        "attempted": 11723,
+        "clean_released": 1835,
+        "cleanRatePct": 15.65,
+        "no_applicable_total": 7123,
+        "not_evaluable_total": 2750,
+        "released_with_undetermined_peers_total": 15,
+        "no_applicable": {
+          "VALID_NEGATIVE": 489,
+          "MISSING_CLAUSE": 6634,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 2369,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 381,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 15,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "dien_trach": {
+        "attempted": 11584,
+        "clean_released": 2096,
+        "cleanRatePct": 18.09,
+        "no_applicable_total": 4638,
+        "not_evaluable_total": 4761,
+        "released_with_undetermined_peers_total": 89,
+        "no_applicable": {
+          "VALID_NEGATIVE": 1159,
+          "MISSING_CLAUSE": 3479,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 3426,
+          "DISPUTED_RULE": 166,
+          "LEFT_UNRESOLVED_OPERAND": 1169,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 89,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "quan_loc": {
+        "attempted": 11576,
+        "clean_released": 1993,
+        "cleanRatePct": 17.22,
+        "no_applicable_total": 7642,
+        "not_evaluable_total": 1857,
+        "released_with_undetermined_peers_total": 84,
+        "no_applicable": {
+          "VALID_NEGATIVE": 963,
+          "MISSING_CLAUSE": 6679,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 595,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 1262,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 84,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "no_boc": {
+        "attempted": 11644,
+        "clean_released": 790,
+        "cleanRatePct": 6.78,
+        "no_applicable_total": 5791,
+        "not_evaluable_total": 5027,
+        "released_with_undetermined_peers_total": 36,
+        "no_applicable": {
+          "VALID_NEGATIVE": 413,
+          "MISSING_CLAUSE": 5378,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 3228,
+          "DISPUTED_RULE": 57,
+          "LEFT_UNRESOLVED_OPERAND": 1742,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 36,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "thien_di": {
+        "attempted": 11720,
+        "clean_released": 2390,
+        "cleanRatePct": 20.39,
+        "no_applicable_total": 4275,
+        "not_evaluable_total": 5055,
+        "released_with_undetermined_peers_total": 0,
+        "no_applicable": {
+          "VALID_NEGATIVE": 1089,
+          "MISSING_CLAUSE": 3186,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 3489,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 1566,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "tat_ach": {
+        "attempted": 11656,
+        "clean_released": 2940,
+        "cleanRatePct": 25.22,
+        "no_applicable_total": 2093,
+        "not_evaluable_total": 6316,
+        "released_with_undetermined_peers_total": 307,
+        "no_applicable": {
+          "VALID_NEGATIVE": 424,
+          "MISSING_CLAUSE": 1669,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 3547,
+          "DISPUTED_RULE": 36,
+          "LEFT_UNRESOLVED_OPERAND": 2733,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 104,
+          "DISPUTED_RULE": 13,
+          "LEFT_UNRESOLVED_OPERAND": 190,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "tai_bach": {
+        "attempted": 11602,
+        "clean_released": 1545,
+        "cleanRatePct": 13.32,
+        "no_applicable_total": 1986,
+        "not_evaluable_total": 7623,
+        "released_with_undetermined_peers_total": 448,
+        "no_applicable": {
+          "VALID_NEGATIVE": 1064,
+          "MISSING_CLAUSE": 922,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 4918,
+          "DISPUTED_RULE": 361,
+          "LEFT_UNRESOLVED_OPERAND": 2344,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 448,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "tu_tuc": {
+        "attempted": 11771,
+        "clean_released": 567,
+        "cleanRatePct": 4.82,
+        "no_applicable_total": 7457,
+        "not_evaluable_total": 3740,
+        "released_with_undetermined_peers_total": 7,
+        "no_applicable": {
+          "VALID_NEGATIVE": 798,
+          "MISSING_CLAUSE": 6659,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 2398,
+          "DISPUTED_RULE": 154,
+          "LEFT_UNRESOLVED_OPERAND": 1188,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 7,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "phu_the": {
+        "attempted": 11743,
+        "clean_released": 1790,
+        "cleanRatePct": 15.24,
+        "no_applicable_total": 5283,
+        "not_evaluable_total": 4618,
+        "released_with_undetermined_peers_total": 52,
+        "no_applicable": {
+          "VALID_NEGATIVE": 536,
+          "MISSING_CLAUSE": 4747,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 2736,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 1882,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 52,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      },
+      "huynh_de": {
+        "attempted": 11702,
+        "clean_released": 620,
+        "cleanRatePct": 5.3,
+        "no_applicable_total": 4951,
+        "not_evaluable_total": 6131,
+        "released_with_undetermined_peers_total": 0,
+        "no_applicable": {
+          "VALID_NEGATIVE": 1002,
+          "MISSING_CLAUSE": 3949,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "not_evaluable": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 3987,
+          "DISPUTED_RULE": 201,
+          "LEFT_UNRESOLVED_OPERAND": 1943,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        },
+        "released_with_undetermined_peers": {
+          "VALID_NEGATIVE": 0,
+          "MISSING_CLAUSE": 0,
+          "UNLIFTED_CONVENTION": 0,
+          "DISPUTED_RULE": 0,
+          "LEFT_UNRESOLVED_OPERAND": 0,
+          "MISSING_FACT": 0,
+          "UNSUPPORTED_PROFILE": 0,
+          "CALENDAR_HOLD": 0,
+          "RESPONSE_LIMIT": 0,
+          "IMPLEMENTATION_DEFECT": 0,
+          "UNEXPLAINED": 0
+        }
+      }
+    },
+    "top30VolumeContributors": [
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|thien_di",
+        "starId": "liem_trinh",
+        "palaceId": "thien_di",
+        "unitId": "P2:liem_trinh:thien_di:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 706,
+        "pctOf140k": 0.5
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "thien_dong|menh",
+        "starId": "thien_dong",
+        "palaceId": "menh",
+        "unitId": "M3:menh:thien_dong:04a",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_BRANCH_CLAUSE",
+        "placements": 662,
+        "pctOf140k": 0.47
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|tai_bach",
+        "starId": "liem_trinh",
+        "palaceId": "tai_bach",
+        "unitId": "P2:liem_trinh:tai_bach:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 631,
+        "pctOf140k": 0.45
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "tu_vi|phuc_duc",
+        "starId": "tu_vi",
+        "palaceId": "phuc_duc",
+        "unitId": "P2:tu_vi:phuc_duc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 608,
+        "pctOf140k": 0.43
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|phu_mau",
+        "starId": "liem_trinh",
+        "palaceId": "phu_mau",
+        "unitId": "P2:liem_trinh:phu_mau:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 589,
+        "pctOf140k": 0.42
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "vu_khuc|phu_the",
+        "starId": "vu_khuc",
+        "palaceId": "phu_the",
+        "unitId": "P2:vu_khuc:phu_the:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 587,
+        "pctOf140k": 0.42
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|phuc_duc",
+        "starId": "liem_trinh",
+        "palaceId": "phuc_duc",
+        "unitId": "P2:liem_trinh:phuc_duc:5",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 585,
+        "pctOf140k": 0.42
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "vu_khuc|huynh_de",
+        "starId": "vu_khuc",
+        "palaceId": "huynh_de",
+        "unitId": "P2:vu_khuc:huynh_de:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 573,
+        "pctOf140k": 0.41
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "tu_vi|tu_tuc",
+        "starId": "tu_vi",
+        "palaceId": "tu_tuc",
+        "unitId": "P2:tu_vi:tu_tuc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 571,
+        "pctOf140k": 0.41
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|tat_ach",
+        "starId": "liem_trinh",
+        "palaceId": "tat_ach",
+        "unitId": "P2:liem_trinh:tat_ach:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 565,
+        "pctOf140k": 0.4
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "vu_khuc|tu_tuc",
+        "starId": "vu_khuc",
+        "palaceId": "tu_tuc",
+        "unitId": "P2:vu_khuc:tu_tuc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 558,
+        "pctOf140k": 0.4
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|tu_tuc",
+        "starId": "liem_trinh",
+        "palaceId": "tu_tuc",
+        "unitId": "P2:liem_trinh:tu_tuc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 548,
+        "pctOf140k": 0.39
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "tu_vi|no_boc",
+        "starId": "tu_vi",
+        "palaceId": "no_boc",
+        "unitId": "P2:tu_vi:no_boc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 548,
+        "pctOf140k": 0.39
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "tu_vi|phu_mau",
+        "starId": "tu_vi",
+        "palaceId": "phu_mau",
+        "unitId": "P2:tu_vi:phu_mau:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 548,
+        "pctOf140k": 0.39
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|no_boc",
+        "starId": "liem_trinh",
+        "palaceId": "no_boc",
+        "unitId": "P2:liem_trinh:no_boc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 532,
+        "pctOf140k": 0.38
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "vu_khuc|quan_loc",
+        "starId": "vu_khuc",
+        "palaceId": "quan_loc",
+        "unitId": "P2:vu_khuc:quan_loc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 529,
+        "pctOf140k": 0.38
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "tu_vi|phu_the",
+        "starId": "tu_vi",
+        "palaceId": "phu_the",
+        "unitId": "P2:tu_vi:phu_the:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 507,
+        "pctOf140k": 0.36
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "that_sat|phuc_duc",
+        "starId": "that_sat",
+        "palaceId": "phuc_duc",
+        "unitId": "P2:that_sat:phuc_duc:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 475,
+        "pctOf140k": 0.34
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "pha_quan|thien_di",
+        "starId": "pha_quan",
+        "palaceId": "thien_di",
+        "unitId": "P2:pha_quan:thien_di:1",
+        "primaryCause": "VALID_NEGATIVE",
+        "subCause": "LEGITIMATE_EXCLUSION:brightness",
+        "placements": 471,
+        "pctOf140k": 0.34
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "thien_dong|phuc_duc",
+        "starId": "thien_dong",
+        "palaceId": "phuc_duc",
+        "unitId": "P2:thien_dong:phuc_duc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "placements": 463,
+        "pctOf140k": 0.33
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "thien_dong|no_boc",
+        "starId": "thien_dong",
+        "palaceId": "no_boc",
+        "unitId": "P2:thien_dong:no_boc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "placements": 461,
+        "pctOf140k": 0.33
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_co|phu_mau",
+        "starId": "thien_co",
+        "palaceId": "phu_mau",
+        "unitId": "P2:thien_co:phu_mau:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 458,
+        "pctOf140k": 0.33
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "thien_luong|dien_trach",
+        "starId": "thien_luong",
+        "palaceId": "dien_trach",
+        "unitId": "P2:thien_luong:dien_trach:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "placements": 450,
+        "pctOf140k": 0.32
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "thien_luong|phu_mau",
+        "starId": "thien_luong",
+        "palaceId": "phu_mau",
+        "unitId": "P2:thien_luong:phu_mau:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "placements": 450,
+        "pctOf140k": 0.32
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_co|thien_di",
+        "starId": "thien_co",
+        "palaceId": "thien_di",
+        "unitId": "P2:thien_co:thien_di:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 450,
+        "pctOf140k": 0.32
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thai_duong|tai_bach",
+        "starId": "thai_duong",
+        "palaceId": "tai_bach",
+        "unitId": "P2:thai_duong:tai_bach:1",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "subCause": "DN_BOUNDARY_OPEN",
+        "placements": 439,
+        "pctOf140k": 0.31
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "that_sat|huynh_de",
+        "starId": "that_sat",
+        "palaceId": "huynh_de",
+        "unitId": "P2:that_sat:huynh_de:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 438,
+        "pctOf140k": 0.31
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "pha_quan|dien_trach",
+        "starId": "pha_quan",
+        "palaceId": "dien_trach",
+        "unitId": "P2:pha_quan:dien_trach:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 438,
+        "pctOf140k": 0.31
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "thien_luong|tu_tuc",
+        "starId": "thien_luong",
+        "palaceId": "tu_tuc",
+        "unitId": "P2:thien_luong:tu_tuc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "placements": 436,
+        "pctOf140k": 0.31
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "that_sat|quan_loc",
+        "starId": "that_sat",
+        "palaceId": "quan_loc",
+        "unitId": "P2:that_sat:quan_loc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "placements": 435,
+        "pctOf140k": 0.31
+      }
+    ],
+    "top20NotEvaluableContributors": [
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "tu_vi|phu_the",
+        "starId": "tu_vi",
+        "palaceId": "phu_the",
+        "unitId": "P2:tu_vi:phu_the:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 507,
+        "pctOf140k": 0.36
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "that_sat|phuc_duc",
+        "starId": "that_sat",
+        "palaceId": "phuc_duc",
+        "unitId": "P2:that_sat:phuc_duc:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 475,
+        "pctOf140k": 0.34
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_co|phu_mau",
+        "starId": "thien_co",
+        "palaceId": "phu_mau",
+        "unitId": "P2:thien_co:phu_mau:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 458,
+        "pctOf140k": 0.33
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_co|thien_di",
+        "starId": "thien_co",
+        "palaceId": "thien_di",
+        "unitId": "P2:thien_co:thien_di:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 450,
+        "pctOf140k": 0.32
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thai_duong|tai_bach",
+        "starId": "thai_duong",
+        "palaceId": "tai_bach",
+        "unitId": "P2:thai_duong:tai_bach:1",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "subCause": "DN_BOUNDARY_OPEN",
+        "placements": 439,
+        "pctOf140k": 0.31
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "pha_quan|dien_trach",
+        "starId": "pha_quan",
+        "palaceId": "dien_trach",
+        "unitId": "P2:pha_quan:dien_trach:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 438,
+        "pctOf140k": 0.31
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_tuong|tat_ach",
+        "starId": "thien_tuong",
+        "palaceId": "tat_ach",
+        "unitId": "P2:thien_tuong:tat_ach:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 434,
+        "pctOf140k": 0.31
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_tuong|huynh_de",
+        "starId": "thien_tuong",
+        "palaceId": "huynh_de",
+        "unitId": "P2:thien_tuong:huynh_de:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 433,
+        "pctOf140k": 0.31
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "cu_mon|thien_di",
+        "starId": "cu_mon",
+        "palaceId": "thien_di",
+        "unitId": "P2:cu_mon:thien_di:1",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "subCause": "FORMATION_UNDEFINED",
+        "placements": 429,
+        "pctOf140k": 0.31
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_co|huynh_de",
+        "starId": "thien_co",
+        "palaceId": "huynh_de",
+        "unitId": "P2:thien_co:huynh_de:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 426,
+        "pctOf140k": 0.3
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "tu_vi|tat_ach",
+        "starId": "tu_vi",
+        "palaceId": "tat_ach",
+        "unitId": "P2:tu_vi:tat_ach:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 426,
+        "pctOf140k": 0.3
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "tu_vi|huynh_de",
+        "starId": "tu_vi",
+        "palaceId": "huynh_de",
+        "unitId": "P2:tu_vi:huynh_de:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 425,
+        "pctOf140k": 0.3
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_dong|phu_the",
+        "starId": "thien_dong",
+        "palaceId": "phu_the",
+        "unitId": "P2:thien_dong:phu_the:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 422,
+        "pctOf140k": 0.3
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_co|no_boc",
+        "starId": "thien_co",
+        "palaceId": "no_boc",
+        "unitId": "P2:thien_co:no_boc:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 419,
+        "pctOf140k": 0.3
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_co|tat_ach",
+        "starId": "thien_co",
+        "palaceId": "tat_ach",
+        "unitId": "P2:thien_co:tat_ach:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 417,
+        "pctOf140k": 0.3
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "thien_dong|tu_tuc",
+        "starId": "thien_dong",
+        "palaceId": "tu_tuc",
+        "unitId": "P2:thien_dong:tu_tuc:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 416,
+        "pctOf140k": 0.3
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "pha_quan|phu_mau",
+        "starId": "pha_quan",
+        "palaceId": "phu_mau",
+        "unitId": "P2:pha_quan:phu_mau:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 415,
+        "pctOf140k": 0.3
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "cu_mon|phu_the",
+        "starId": "cu_mon",
+        "palaceId": "phu_the",
+        "unitId": "P2:cu_mon:phu_the:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 412,
+        "pctOf140k": 0.29
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "pha_quan|no_boc",
+        "starId": "pha_quan",
+        "palaceId": "no_boc",
+        "unitId": "P2:pha_quan:no_boc:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 412,
+        "pctOf140k": 0.29
+      },
+      {
+        "outcomeGroup": "not_evaluable",
+        "cell": "tham_lang|tu_tuc",
+        "starId": "tham_lang",
+        "palaceId": "tu_tuc",
+        "unitId": "P2:tham_lang:tu_tuc:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 412,
+        "pctOf140k": 0.29
+      }
+    ],
+    "top20NoApplicableContributors": [
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|thien_di",
+        "starId": "liem_trinh",
+        "palaceId": "thien_di",
+        "unitId": "P2:liem_trinh:thien_di:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 706,
+        "pctOf140k": 0.5
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "thien_dong|menh",
+        "starId": "thien_dong",
+        "palaceId": "menh",
+        "unitId": "M3:menh:thien_dong:04a",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_BRANCH_CLAUSE",
+        "placements": 662,
+        "pctOf140k": 0.47
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|tai_bach",
+        "starId": "liem_trinh",
+        "palaceId": "tai_bach",
+        "unitId": "P2:liem_trinh:tai_bach:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 631,
+        "pctOf140k": 0.45
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "tu_vi|phuc_duc",
+        "starId": "tu_vi",
+        "palaceId": "phuc_duc",
+        "unitId": "P2:tu_vi:phuc_duc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 608,
+        "pctOf140k": 0.43
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|phu_mau",
+        "starId": "liem_trinh",
+        "palaceId": "phu_mau",
+        "unitId": "P2:liem_trinh:phu_mau:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 589,
+        "pctOf140k": 0.42
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "vu_khuc|phu_the",
+        "starId": "vu_khuc",
+        "palaceId": "phu_the",
+        "unitId": "P2:vu_khuc:phu_the:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 587,
+        "pctOf140k": 0.42
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|phuc_duc",
+        "starId": "liem_trinh",
+        "palaceId": "phuc_duc",
+        "unitId": "P2:liem_trinh:phuc_duc:5",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 585,
+        "pctOf140k": 0.42
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "vu_khuc|huynh_de",
+        "starId": "vu_khuc",
+        "palaceId": "huynh_de",
+        "unitId": "P2:vu_khuc:huynh_de:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 573,
+        "pctOf140k": 0.41
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "tu_vi|tu_tuc",
+        "starId": "tu_vi",
+        "palaceId": "tu_tuc",
+        "unitId": "P2:tu_vi:tu_tuc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 571,
+        "pctOf140k": 0.41
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|tat_ach",
+        "starId": "liem_trinh",
+        "palaceId": "tat_ach",
+        "unitId": "P2:liem_trinh:tat_ach:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 565,
+        "pctOf140k": 0.4
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "vu_khuc|tu_tuc",
+        "starId": "vu_khuc",
+        "palaceId": "tu_tuc",
+        "unitId": "P2:vu_khuc:tu_tuc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 558,
+        "pctOf140k": 0.4
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|tu_tuc",
+        "starId": "liem_trinh",
+        "palaceId": "tu_tuc",
+        "unitId": "P2:liem_trinh:tu_tuc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 548,
+        "pctOf140k": 0.39
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "tu_vi|no_boc",
+        "starId": "tu_vi",
+        "palaceId": "no_boc",
+        "unitId": "P2:tu_vi:no_boc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 548,
+        "pctOf140k": 0.39
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "tu_vi|phu_mau",
+        "starId": "tu_vi",
+        "palaceId": "phu_mau",
+        "unitId": "P2:tu_vi:phu_mau:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 548,
+        "pctOf140k": 0.39
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "liem_trinh|no_boc",
+        "starId": "liem_trinh",
+        "palaceId": "no_boc",
+        "unitId": "P2:liem_trinh:no_boc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 532,
+        "pctOf140k": 0.38
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "vu_khuc|quan_loc",
+        "starId": "vu_khuc",
+        "palaceId": "quan_loc",
+        "unitId": "P2:vu_khuc:quan_loc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_COHOST_CLAUSE",
+        "placements": 529,
+        "pctOf140k": 0.38
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "pha_quan|thien_di",
+        "starId": "pha_quan",
+        "palaceId": "thien_di",
+        "unitId": "P2:pha_quan:thien_di:1",
+        "primaryCause": "VALID_NEGATIVE",
+        "subCause": "LEGITIMATE_EXCLUSION:brightness",
+        "placements": 471,
+        "pctOf140k": 0.34
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "thien_dong|phuc_duc",
+        "starId": "thien_dong",
+        "palaceId": "phuc_duc",
+        "unitId": "P2:thien_dong:phuc_duc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "placements": 463,
+        "pctOf140k": 0.33
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "thien_dong|no_boc",
+        "starId": "thien_dong",
+        "palaceId": "no_boc",
+        "unitId": "P2:thien_dong:no_boc:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "placements": 461,
+        "pctOf140k": 0.33
+      },
+      {
+        "outcomeGroup": "no_applicable",
+        "cell": "thien_luong|dien_trach",
+        "starId": "thien_luong",
+        "palaceId": "dien_trach",
+        "unitId": "P2:thien_luong:dien_trach:1",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "placements": 450,
+        "pctOf140k": 0.32
+      }
+    ],
+    "top15UndetPeerContributors": [
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "pha_quan|menh",
+        "starId": "pha_quan",
+        "palaceId": "menh",
+        "unitId": "P2M3:pha_quan:menh:25",
+        "primaryCause": "DISPUTED_RULE",
+        "subCause": "RULE_E_CONTESTED",
+        "placements": 295,
+        "pctOf140k": 0.21
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "vu_khuc|menh",
+        "starId": "vu_khuc",
+        "palaceId": "menh",
+        "unitId": "P2M3:vu_khuc:menh:02",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION_OPEN:SCOPE-1",
+        "placements": 259,
+        "pctOf140k": 0.18
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "that_sat|menh",
+        "starId": "that_sat",
+        "palaceId": "menh",
+        "unitId": "M3:menh:that_sat:02",
+        "primaryCause": "DISPUTED_RULE",
+        "subCause": "RULE_E_CONTESTED",
+        "placements": 202,
+        "pctOf140k": 0.14
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "thien_tuong|menh",
+        "starId": "thien_tuong",
+        "palaceId": "menh",
+        "unitId": "M3:menh:thien_tuong:02",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION_OPEN:SCOPE-1",
+        "placements": 179,
+        "pctOf140k": 0.13
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "thai_duong|menh",
+        "starId": "thai_duong",
+        "palaceId": "menh",
+        "unitId": "M3:menh:thai_duong:02a",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION_OPEN:SCOPE-1",
+        "placements": 170,
+        "pctOf140k": 0.12
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "thien_phu|tai_bach",
+        "starId": "thien_phu",
+        "palaceId": "tai_bach",
+        "unitId": "P2:thien_phu:tai_bach:2",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 143,
+        "pctOf140k": 0.1
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "tu_vi|tai_bach",
+        "starId": "tu_vi",
+        "palaceId": "tai_bach",
+        "unitId": "P2:tu_vi:tai_bach:2",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 143,
+        "pctOf140k": 0.1
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "thai_duong|tat_ach",
+        "starId": "thai_duong",
+        "palaceId": "tat_ach",
+        "unitId": "P2:thai_duong:tat_ach:2",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "subCause": "DN_BOUNDARY_OPEN",
+        "placements": 130,
+        "pctOf140k": 0.09
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "that_sat|menh",
+        "starId": "that_sat",
+        "palaceId": "menh",
+        "unitId": "M3:menh:that_sat:02",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION_OPEN:SCOPE-1",
+        "placements": 107,
+        "pctOf140k": 0.08
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "thai_am|tat_ach",
+        "starId": "thai_am",
+        "palaceId": "tat_ach",
+        "unitId": "P2:thai_am:tat_ach:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 104,
+        "pctOf140k": 0.07
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "cu_mon|menh",
+        "starId": "cu_mon",
+        "palaceId": "menh",
+        "unitId": "M3:menh:cu_mon:08d",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION_OPEN:SCOPE-1",
+        "placements": 98,
+        "pctOf140k": 0.07
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "pha_quan|menh",
+        "starId": "pha_quan",
+        "palaceId": "menh",
+        "unitId": "P3:formation:nhat_sinh_co_ban:1",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "subCause": "FORMATION_UNRESOLVED:P3:formation:nhat_sinh_co_ban:1",
+        "placements": 85,
+        "pctOf140k": 0.06
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "thai_am|quan_loc",
+        "starId": "thai_am",
+        "palaceId": "quan_loc",
+        "unitId": "P2:thai_am:quan_loc:2",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 84,
+        "pctOf140k": 0.06
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "thai_duong|menh",
+        "starId": "thai_duong",
+        "palaceId": "menh",
+        "unitId": "M3:menh:thai_duong:02a",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "subCause": "DN_BOUNDARY_OPEN",
+        "placements": 72,
+        "pctOf140k": 0.05
+      },
+      {
+        "outcomeGroup": "released_with_undetermined_peers",
+        "cell": "thien_dong|dien_trach",
+        "starId": "thien_dong",
+        "palaceId": "dien_trach",
+        "unitId": "P2:thien_dong:dien_trach:1",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "placements": 72,
+        "pctOf140k": 0.05
+      }
+    ],
+    "deepDives": {
+      "thienLuongTaiBach": {
+        "cellMetrics": {
+          "attempted": 849,
+          "clean_released": 32,
+          "clean_explicit": 32,
+          "clean_derived_rule": 0,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 0,
+          "no_applicable": 0,
+          "not_evaluable": 817,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 3.77,
+          "explicitCleanRatePct": 3.77,
+          "derivedRuleCleanRatePct": 0,
+          "undeterminedPeerRatePct": 0,
+          "noApplicableRatePct": 0,
+          "notEvaluableRatePct": 96.23,
+          "errorRatePct": 0
+        },
+        "byOutcomeAndCause": [
+          {
+            "bucket": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:SCOPE-1",
+            "placements": 294
+          },
+          {
+            "bucket": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED",
+            "placements": 249
+          },
+          {
+            "bucket": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:EX-1",
+            "placements": 249
+          },
+          {
+            "bucket": "CLEAN:0",
+            "placements": 32
+          },
+          {
+            "bucket": "not_evaluable|LEFT_UNRESOLVED_OPERAND|OVERLAY_ONLY",
+            "placements": 18
+          },
+          {
+            "bucket": "not_evaluable|LEFT_UNRESOLVED_OPERAND|NOT_LISTED",
+            "placements": 7
+          }
+        ],
+        "byOutcomeAndHostConfig": [
+          {
+            "bucket": "not_evaluable|thien_luong",
+            "placements": 393
+          },
+          {
+            "bucket": "not_evaluable|thien_dong+thien_luong",
+            "placements": 150
+          },
+          {
+            "bucket": "not_evaluable|thien_co+thien_luong",
+            "placements": 144
+          },
+          {
+            "bucket": "not_evaluable|thai_duong+thien_luong",
+            "placements": 130
+          },
+          {
+            "bucket": "CLEAN:0|thien_luong",
+            "placements": 32
+          }
+        ],
+        "topDetailedBuckets": [
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:SCOPE-1|thien_co+thien_luong|B5",
+            "placements": 85
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:SCOPE-1|thien_dong+thien_luong|B3",
+            "placements": 82
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:SCOPE-1|thien_dong+thien_luong|B9",
+            "placements": 68
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:SCOPE-1|thien_co+thien_luong|B11",
+            "placements": 59
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:EX-1|thien_luong|B6",
+            "placements": 49
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED|thai_duong+thien_luong|B4",
+            "placements": 47
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:EX-1|thien_luong|B8",
+            "placements": 42
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:EX-1|thai_duong+thien_luong|B4",
+            "placements": 41
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED|thien_luong|B6",
+            "placements": 36
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED|thien_luong|B7",
+            "placements": 35
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED|thien_luong|B8",
+            "placements": 31
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED|thien_luong|B1",
+            "placements": 28
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED|thien_luong|B2",
+            "placements": 28
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:EX-1|thien_luong|B2",
+            "placements": 28
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:EX-1|thien_luong|B7",
+            "placements": 27
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED|thien_luong|B12",
+            "placements": 26
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:EX-1|thai_duong+thien_luong|B10",
+            "placements": 24
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:EX-1|thien_luong|B1",
+            "placements": 19
+          },
+          {
+            "key": "not_evaluable|UNLIFTED_CONVENTION|CONVENTION:EX-1|thien_luong|B12",
+            "placements": 19
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED|thai_duong+thien_luong|B10",
+            "placements": 18
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|OVERLAY_ONLY|thien_luong|B6",
+            "placements": 18
+          },
+          {
+            "key": "CLEAN:0|thien_luong|B2",
+            "placements": 11
+          },
+          {
+            "key": "CLEAN:0|thien_luong|B8",
+            "placements": 9
+          },
+          {
+            "key": "CLEAN:0|thien_luong|B1",
+            "placements": 7
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|NOT_LISTED|thien_luong|B12",
+            "placements": 7
+          }
+        ]
+      },
+      "thamLangQuanLoc": {
+        "cellMetrics": {
+          "attempted": 796,
+          "clean_released": 24,
+          "clean_explicit": 24,
+          "clean_derived_rule": 0,
+          "clean_derived_fallback": 0,
+          "clean_formation_only": 0,
+          "released_with_undetermined_peers": 0,
+          "no_applicable": 713,
+          "not_evaluable": 59,
+          "none_released": 0,
+          "error": 0,
+          "cleanRatePct": 3.02,
+          "explicitCleanRatePct": 3.02,
+          "derivedRuleCleanRatePct": 0,
+          "undeterminedPeerRatePct": 0,
+          "noApplicableRatePct": 89.57,
+          "notEvaluableRatePct": 7.41,
+          "errorRatePct": 0
+        },
+        "byOutcomeAndCause": [
+          {
+            "bucket": "NO_APP|MISSING_CLAUSE|MISSING_SOLO_CLAUSE",
+            "placements": 406
+          },
+          {
+            "bucket": "NO_APP|MISSING_CLAUSE|MISSING_COHOST_CLAUSE",
+            "placements": 261
+          },
+          {
+            "bucket": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED",
+            "placements": 59
+          },
+          {
+            "bucket": "NO_APP|VALID_NEGATIVE|LEGITIMATE_EXCLUSION:star_present",
+            "placements": 46
+          },
+          {
+            "bucket": "CLEAN:0",
+            "placements": 24
+          }
+        ],
+        "byOutcomeAndHostConfig": [
+          {
+            "bucket": "NO_APP|tham_lang",
+            "placements": 406
+          },
+          {
+            "bucket": "NO_APP|liem_trinh+tham_lang",
+            "placements": 140
+          },
+          {
+            "bucket": "NO_APP|tham_lang+vu_khuc",
+            "placements": 121
+          },
+          {
+            "bucket": "not_evaluable|tham_lang+tu_vi",
+            "placements": 59
+          },
+          {
+            "bucket": "NO_APP|tham_lang+tu_vi",
+            "placements": 46
+          },
+          {
+            "bucket": "CLEAN:0|tham_lang+tu_vi",
+            "placements": 24
+          }
+        ],
+        "topDetailedBuckets": [
+          {
+            "key": "NO_APP|MISSING_CLAUSE|MISSING_SOLO_CLAUSE|tham_lang|B5",
+            "placements": 91
+          },
+          {
+            "key": "NO_APP|MISSING_CLAUSE|MISSING_SOLO_CLAUSE|tham_lang|B3",
+            "placements": 86
+          },
+          {
+            "key": "NO_APP|MISSING_CLAUSE|MISSING_SOLO_CLAUSE|tham_lang|B1",
+            "placements": 85
+          },
+          {
+            "key": "NO_APP|MISSING_CLAUSE|MISSING_COHOST_CLAUSE|liem_trinh+tham_lang|B12",
+            "placements": 72
+          },
+          {
+            "key": "NO_APP|MISSING_CLAUSE|MISSING_COHOST_CLAUSE|tham_lang+vu_khuc|B2",
+            "placements": 72
+          },
+          {
+            "key": "NO_APP|MISSING_CLAUSE|MISSING_COHOST_CLAUSE|liem_trinh+tham_lang|B6",
+            "placements": 68
+          },
+          {
+            "key": "NO_APP|MISSING_CLAUSE|MISSING_SOLO_CLAUSE|tham_lang|B11",
+            "placements": 59
+          },
+          {
+            "key": "NO_APP|MISSING_CLAUSE|MISSING_COHOST_CLAUSE|tham_lang+vu_khuc|B8",
+            "placements": 49
+          },
+          {
+            "key": "NO_APP|MISSING_CLAUSE|MISSING_SOLO_CLAUSE|tham_lang|B9",
+            "placements": 43
+          },
+          {
+            "key": "NO_APP|MISSING_CLAUSE|MISSING_SOLO_CLAUSE|tham_lang|B7",
+            "placements": 42
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED|tham_lang+tu_vi|B4",
+            "placements": 34
+          },
+          {
+            "key": "not_evaluable|LEFT_UNRESOLVED_OPERAND|FORMATION_UNDEFINED|tham_lang+tu_vi|B10",
+            "placements": 25
+          },
+          {
+            "key": "NO_APP|VALID_NEGATIVE|LEGITIMATE_EXCLUSION:star_present|tham_lang+tu_vi|B10",
+            "placements": 23
+          },
+          {
+            "key": "NO_APP|VALID_NEGATIVE|LEGITIMATE_EXCLUSION:star_present|tham_lang+tu_vi|B4",
+            "placements": 23
+          },
+          {
+            "key": "CLEAN:0|tham_lang+tu_vi|B4",
+            "placements": 14
+          },
+          {
+            "key": "CLEAN:0|tham_lang+tu_vi|B10",
+            "placements": 10
+          }
+        ]
+      },
+      "menhUnresolvedPeers": {
+        "totalPlacements": 1967,
+        "byStar": [
+          {
+            "starId": "pha_quan",
+            "placements": 489,
+            "pctOfMenhUndet": 24.86
+          },
+          {
+            "starId": "vu_khuc",
+            "placements": 355,
+            "pctOfMenhUndet": 18.05
+          },
+          {
+            "starId": "that_sat",
+            "placements": 309,
+            "pctOfMenhUndet": 15.71
+          },
+          {
+            "starId": "thai_duong",
+            "placements": 280,
+            "pctOfMenhUndet": 14.23
+          },
+          {
+            "starId": "thien_tuong",
+            "placements": 179,
+            "pctOfMenhUndet": 9.1
+          },
+          {
+            "starId": "cu_mon",
+            "placements": 98,
+            "pctOfMenhUndet": 4.98
+          },
+          {
+            "starId": "thai_am",
+            "placements": 78,
+            "pctOfMenhUndet": 3.97
+          },
+          {
+            "starId": "thien_co",
+            "placements": 64,
+            "pctOfMenhUndet": 3.25
+          },
+          {
+            "starId": "tham_lang",
+            "placements": 56,
+            "pctOfMenhUndet": 2.85
+          },
+          {
+            "starId": "thien_luong",
+            "placements": 33,
+            "pctOfMenhUndet": 1.68
+          },
+          {
+            "starId": "thien_phu",
+            "placements": 16,
+            "pctOfMenhUndet": 0.81
+          },
+          {
+            "starId": "liem_trinh",
+            "placements": 8,
+            "pctOfMenhUndet": 0.41
+          },
+          {
+            "starId": "tu_vi",
+            "placements": 2,
+            "pctOfMenhUndet": 0.1
+          }
+        ],
+        "byCauseAndSubCause": [
+          {
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "placements": 960,
+            "pctOfMenhUndet": 48.81
+          },
+          {
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "placements": 702,
+            "pctOfMenhUndet": 35.69
+          },
+          {
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "FORMATION_UNRESOLVED:P3:formation:nhat_sinh_co_ban:1",
+            "placements": 85,
+            "pctOfMenhUndet": 4.32
+          },
+          {
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "DN_BOUNDARY_OPEN",
+            "placements": 72,
+            "pctOfMenhUndet": 3.66
+          },
+          {
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:DSP-11+DSP-64",
+            "placements": 64,
+            "pctOfMenhUndet": 3.25
+          },
+          {
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "DN_GRADE_DISAGREE",
+            "placements": 38,
+            "pctOfMenhUndet": 1.93
+          },
+          {
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:DSP-64+EX-1",
+            "placements": 35,
+            "pctOfMenhUndet": 1.78
+          },
+          {
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:DSP-64",
+            "placements": 9,
+            "pctOfMenhUndet": 0.46
+          },
+          {
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "FORMATION_UNRESOLVED:P3:formation:de_ngo_hung_do:1",
+            "placements": 2,
+            "pctOfMenhUndet": 0.1
+          }
+        ],
+        "topBreakdownRows": [
+          {
+            "starId": "that_sat",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "servedUnits": [
+              "M3:menh:that_sat:19"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:that_sat:02"
+            ],
+            "placements": 170,
+            "pctOfMenhUndet": 8.64
+          },
+          {
+            "starId": "thien_tuong",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "M3:menh:thien_tuong:04c"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:thien_tuong:02"
+            ],
+            "placements": 136,
+            "pctOfMenhUndet": 6.91
+          },
+          {
+            "starId": "thai_duong",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P3:formation:cu_nhat_dong_cung:1"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:thai_duong:02a",
+              "M3:menh:thai_duong:06a"
+            ],
+            "placements": 123,
+            "pctOfMenhUndet": 6.25
+          },
+          {
+            "starId": "cu_mon",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P3:formation:cu_nhat_dong_cung:1"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:cu_mon:08d"
+            ],
+            "placements": 72,
+            "pctOfMenhUndet": 3.66
+          },
+          {
+            "starId": "pha_quan",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "servedUnits": [
+              "P3:formation:nhat_sinh_co_ban:1"
+            ],
+            "undeterminedUnits": [
+              "P2M3:pha_quan:menh:02",
+              "P2M3:pha_quan:menh:03",
+              "P2M3:pha_quan:menh:25"
+            ],
+            "placements": 53,
+            "pctOfMenhUndet": 2.69
+          },
+          {
+            "starId": "pha_quan",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "servedUnits": [
+              "P2M3:pha_quan:menh:02",
+              "P2M3:pha_quan:menh:03"
+            ],
+            "undeterminedUnits": [
+              "P2M3:pha_quan:menh:25"
+            ],
+            "placements": 50,
+            "pctOfMenhUndet": 2.54
+          },
+          {
+            "starId": "pha_quan",
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "FORMATION_UNRESOLVED:P3:formation:nhat_sinh_co_ban:1",
+            "servedUnits": [
+              "P2M3:pha_quan:menh:02",
+              "P2M3:pha_quan:menh:03"
+            ],
+            "undeterminedUnits": [
+              "P3:formation:nhat_sinh_co_ban:1"
+            ],
+            "placements": 48,
+            "pctOfMenhUndet": 2.44
+          },
+          {
+            "starId": "vu_khuc",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P3:formation:tai_du_tu_cuu:1"
+            ],
+            "undeterminedUnits": [
+              "P2M3:vu_khuc:menh:02"
+            ],
+            "placements": 46,
+            "pctOfMenhUndet": 2.34
+          },
+          {
+            "starId": "thai_duong",
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "DN_BOUNDARY_OPEN",
+            "servedUnits": [
+              "P3:formation:nhat_le_trung_thien:1"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:thai_duong:02a",
+              "M3:menh:thai_duong:06a"
+            ],
+            "placements": 41,
+            "pctOfMenhUndet": 2.08
+          },
+          {
+            "starId": "pha_quan",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "servedUnits": [
+              "P2M3:pha_quan:menh:02",
+              "P2M3:pha_quan:menh:03",
+              "P2M3:pha_quan:menh:10a"
+            ],
+            "undeterminedUnits": [
+              "P2M3:pha_quan:menh:24a"
+            ],
+            "placements": 40,
+            "pctOfMenhUndet": 2.03
+          },
+          {
+            "starId": "pha_quan",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "servedUnits": [
+              "P2M3:pha_quan:menh:02",
+              "P2M3:pha_quan:menh:03",
+              "P2M3:pha_quan:menh:24a"
+            ],
+            "undeterminedUnits": [
+              "P2M3:pha_quan:menh:25"
+            ],
+            "placements": 40,
+            "pctOfMenhUndet": 2.03
+          },
+          {
+            "starId": "pha_quan",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "servedUnits": [
+              "P3:formation:nhat_sinh_co_ban:1"
+            ],
+            "undeterminedUnits": [
+              "P2M3:pha_quan:menh:02",
+              "P2M3:pha_quan:menh:03",
+              "P2M3:pha_quan:menh:24a",
+              "P2M3:pha_quan:menh:25"
+            ],
+            "placements": 37,
+            "pctOfMenhUndet": 1.88
+          },
+          {
+            "starId": "pha_quan",
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "FORMATION_UNRESOLVED:P3:formation:nhat_sinh_co_ban:1",
+            "servedUnits": [
+              "P2M3:pha_quan:menh:02",
+              "P2M3:pha_quan:menh:03",
+              "P2M3:pha_quan:menh:24a"
+            ],
+            "undeterminedUnits": [
+              "P3:formation:nhat_sinh_co_ban:1"
+            ],
+            "placements": 36,
+            "pctOfMenhUndet": 1.83
+          },
+          {
+            "starId": "tham_lang",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P3:formation:tham_vu_dong_hanh:1"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:tham_lang:05a"
+            ],
+            "placements": 35,
+            "pctOfMenhUndet": 1.78
+          },
+          {
+            "starId": "that_sat",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P3:formation:vu_khuc_thu_vien:1"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:that_sat:02",
+              "M3:menh:that_sat:19"
+            ],
+            "placements": 34,
+            "pctOfMenhUndet": 1.73
+          },
+          {
+            "starId": "vu_khuc",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P3:formation:tham_vu_dong_hanh:1"
+            ],
+            "undeterminedUnits": [
+              "P2M3:vu_khuc:menh:02"
+            ],
+            "placements": 33,
+            "pctOfMenhUndet": 1.68
+          },
+          {
+            "starId": "thien_tuong",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P3:formation:khoi_viet_giap_menh:1"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:thien_tuong:02"
+            ],
+            "placements": 29,
+            "pctOfMenhUndet": 1.47
+          },
+          {
+            "starId": "thien_co",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:DSP-11+DSP-64",
+            "servedUnits": [
+              "P3:formation:phu_bat_giap_menh:1"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:thien_co:03a"
+            ],
+            "placements": 28,
+            "pctOfMenhUndet": 1.42
+          },
+          {
+            "starId": "vu_khuc",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P2M3:vu_khuc:menh:03a"
+            ],
+            "undeterminedUnits": [
+              "P2M3:vu_khuc:menh:02"
+            ],
+            "placements": 28,
+            "pctOfMenhUndet": 1.42
+          },
+          {
+            "starId": "vu_khuc",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:DSP-64+EX-1",
+            "servedUnits": [
+              "P2M3:vu_khuc:menh:02"
+            ],
+            "undeterminedUnits": [
+              "P2M3:vu_khuc:menh:04a"
+            ],
+            "placements": 26,
+            "pctOfMenhUndet": 1.32
+          },
+          {
+            "starId": "thien_co",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:DSP-11+DSP-64",
+            "servedUnits": [
+              "P3:formation:xuong_khuc_giap_menh:1"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:thien_co:03a"
+            ],
+            "placements": 24,
+            "pctOfMenhUndet": 1.22
+          },
+          {
+            "starId": "vu_khuc",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P3:formation:vu_khuc_thu_vien:1"
+            ],
+            "undeterminedUnits": [
+              "P2M3:vu_khuc:menh:02"
+            ],
+            "placements": 24,
+            "pctOfMenhUndet": 1.22
+          },
+          {
+            "starId": "thai_duong",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P3:formation:xuong_khuc_giap_menh:1"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:thai_duong:02a",
+              "M3:menh:thai_duong:06a"
+            ],
+            "placements": 23,
+            "pctOfMenhUndet": 1.17
+          },
+          {
+            "starId": "that_sat",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "servedUnits": [
+              "P3:formation:vu_khuc_thu_vien:1"
+            ],
+            "undeterminedUnits": [
+              "M3:menh:that_sat:02"
+            ],
+            "placements": 23,
+            "pctOfMenhUndet": 1.17
+          },
+          {
+            "starId": "pha_quan",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "servedUnits": [
+              "P2M3:pha_quan:menh:02",
+              "P2M3:pha_quan:menh:03",
+              "P2M3:pha_quan:menh:10a"
+            ],
+            "undeterminedUnits": [
+              "P2M3:pha_quan:menh:26"
+            ],
+            "placements": 21,
+            "pctOfMenhUndet": 1.07
+          }
+        ]
+      }
+    },
+    "reproducibleWitnessesByObservedCause": {
+      "MISSING_CLAUSE": {
+        "corpusId": "P8C-00001",
+        "input": {
+          "year": 2062,
+          "month": 7,
+          "day": 19,
+          "hour": 22,
+          "gender": -1
+        },
+        "selection": {
+          "starId": "tham_lang",
+          "palaceId": "quan_loc"
+        },
+        "outcome": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "secondaryTags": [
+          "HOST_CONFIG:tham_lang",
+          "BRANCH:1",
+          "FAILED_OP:major_cohost"
+        ],
+        "driverUnitId": "P2:tham_lang:quan_loc:1",
+        "chartFacts": {
+          "majorsInPalace": [
+            "tham_lang"
+          ],
+          "branchId": 1,
+          "stem": 8,
+          "cuc": 5
+        }
+      },
+      "UNLIFTED_CONVENTION": {
+        "corpusId": "P8C-00001",
+        "input": {
+          "year": 2062,
+          "month": 7,
+          "day": 19,
+          "hour": 22,
+          "gender": -1
+        },
+        "selection": {
+          "starId": "thien_tuong",
+          "palaceId": "thien_di"
+        },
+        "outcome": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "secondaryTags": [
+          "INTRINSIC_RESULT:DOES_NOT_APPLY"
+        ],
+        "driverUnitId": "P2:thien_tuong:thien_di:1",
+        "servedUnitIds": [],
+        "undeterminedUnits": [
+          {
+            "unitId": "P2:thien_tuong:thien_di:1",
+            "result": "DOES_NOT_APPLY",
+            "intrinsicResult": "DOES_NOT_APPLY",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "conventionIds": [
+              "SCOPE-1"
+            ]
+          }
+        ],
+        "chartFacts": {
+          "majorsInPalace": [
+            "thien_tuong",
+            "vu_khuc"
+          ],
+          "branchId": 3,
+          "stem": 8,
+          "cuc": 5
+        }
+      },
+      "LEFT_UNRESOLVED_OPERAND": {
+        "corpusId": "P8C-00001",
+        "input": {
+          "year": 2062,
+          "month": 7,
+          "day": 19,
+          "hour": 22,
+          "gender": -1
+        },
+        "selection": {
+          "starId": "pha_quan",
+          "palaceId": "menh"
+        },
+        "outcome": "released_with_undetermined_peers",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "subCause": "FORMATION_UNRESOLVED:P3:formation:nhat_sinh_co_ban:1",
+        "secondaryTags": [],
+        "driverUnitId": "P3:formation:nhat_sinh_co_ban:1",
+        "servedUnitIds": [
+          "P2M3:pha_quan:menh:02",
+          "P2M3:pha_quan:menh:03",
+          "P2M3:pha_quan:menh:24a"
+        ],
+        "undeterminedUnits": [
+          {
+            "unitId": "P3:formation:nhat_sinh_co_ban:1",
+            "result": "UNRESOLVED",
+            "intrinsicResult": null,
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "FORMATION_UNRESOLVED:P3:formation:nhat_sinh_co_ban:1",
+            "conventionIds": []
+          }
+        ],
+        "chartFacts": {
+          "majorsInPalace": [
+            "pha_quan"
+          ],
+          "branchId": 9,
+          "stem": 8,
+          "cuc": 5
+        }
+      },
+      "VALID_NEGATIVE": {
+        "corpusId": "P8C-00003",
+        "input": {
+          "year": 2079,
+          "month": 4,
+          "day": 8,
+          "hour": 20,
+          "gender": -1
+        },
+        "selection": {
+          "starId": "pha_quan",
+          "palaceId": "tai_bach"
+        },
+        "outcome": "no_applicable",
+        "primaryCause": "VALID_NEGATIVE",
+        "subCause": "LEGITIMATE_EXCLUSION:branch",
+        "secondaryTags": [
+          "HOST_CONFIG:pha_quan",
+          "BRANCH:3",
+          "EXCL_OP:branch"
+        ],
+        "driverUnitId": "P2:pha_quan:tai_bach:1",
+        "chartFacts": {
+          "majorsInPalace": [
+            "pha_quan"
+          ],
+          "branchId": 3,
+          "stem": 5,
+          "cuc": 5
+        }
+      },
+      "DISPUTED_RULE": {
+        "corpusId": "P8C-00007",
+        "input": {
+          "year": 2194,
+          "month": 12,
+          "day": 17,
+          "hour": 6,
+          "gender": 1
+        },
+        "selection": {
+          "starId": "pha_quan",
+          "palaceId": "menh"
+        },
+        "outcome": "released_with_undetermined_peers",
+        "primaryCause": "DISPUTED_RULE",
+        "subCause": "RULE_E_CONTESTED",
+        "secondaryTags": [
+          "CONTESTED_PEER:P2M3:pha_quan:menh:21a",
+          "CONTESTED_PEER:P2M3:pha_quan:menh:22",
+          "PEER_CAUSE:UNLIFTED_CONVENTION",
+          "PEER_SUB:CONVENTION_OPEN:SCOPE-1"
+        ],
+        "driverUnitId": "P2M3:pha_quan:menh:25",
+        "servedUnitIds": [
+          "P3:formation:nhat_sinh_co_ban:1"
+        ],
+        "undeterminedUnits": [
+          {
+            "unitId": "P2M3:pha_quan:menh:25",
+            "result": "CONTESTED",
+            "intrinsicResult": "APPLIES_UNDER_CONVENTION",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "conventionIds": [
+              "DSP-64"
+            ]
+          },
+          {
+            "unitId": "P2M3:pha_quan:menh:29",
+            "result": "CONTESTED",
+            "intrinsicResult": "APPLIES",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "conventionIds": []
+          },
+          {
+            "unitId": "P2M3:pha_quan:menh:02",
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "conventionIds": [
+              "SCOPE-1"
+            ]
+          },
+          {
+            "unitId": "P2M3:pha_quan:menh:03",
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "conventionIds": [
+              "SCOPE-1"
+            ]
+          }
+        ],
+        "chartFacts": {
+          "majorsInPalace": [
+            "liem_trinh",
+            "pha_quan"
+          ],
+          "branchId": 10,
+          "stem": 0,
+          "cuc": 4
+        }
+      }
+    },
+    "reproducibleWitnessesByGroupCause": {
+      "no_applicable|MISSING_CLAUSE": {
+        "corpusId": "P8C-00001",
+        "input": {
+          "year": 2062,
+          "month": 7,
+          "day": 19,
+          "hour": 22,
+          "gender": -1
+        },
+        "selection": {
+          "starId": "tham_lang",
+          "palaceId": "quan_loc"
+        },
+        "outcome": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "subCause": "MISSING_SOLO_CLAUSE",
+        "secondaryTags": [
+          "HOST_CONFIG:tham_lang",
+          "BRANCH:1",
+          "FAILED_OP:major_cohost"
+        ],
+        "driverUnitId": "P2:tham_lang:quan_loc:1",
+        "chartFacts": {
+          "majorsInPalace": [
+            "tham_lang"
+          ],
+          "branchId": 1,
+          "stem": 8,
+          "cuc": 5
+        }
+      },
+      "not_evaluable|UNLIFTED_CONVENTION": {
+        "corpusId": "P8C-00001",
+        "input": {
+          "year": 2062,
+          "month": 7,
+          "day": 19,
+          "hour": 22,
+          "gender": -1
+        },
+        "selection": {
+          "starId": "thien_tuong",
+          "palaceId": "thien_di"
+        },
+        "outcome": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "secondaryTags": [
+          "INTRINSIC_RESULT:DOES_NOT_APPLY"
+        ],
+        "driverUnitId": "P2:thien_tuong:thien_di:1",
+        "servedUnitIds": [],
+        "undeterminedUnits": [
+          {
+            "unitId": "P2:thien_tuong:thien_di:1",
+            "result": "DOES_NOT_APPLY",
+            "intrinsicResult": "DOES_NOT_APPLY",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "conventionIds": [
+              "SCOPE-1"
+            ]
+          }
+        ],
+        "chartFacts": {
+          "majorsInPalace": [
+            "thien_tuong",
+            "vu_khuc"
+          ],
+          "branchId": 3,
+          "stem": 8,
+          "cuc": 5
+        }
+      },
+      "released_with_undetermined_peers|LEFT_UNRESOLVED_OPERAND": {
+        "corpusId": "P8C-00001",
+        "input": {
+          "year": 2062,
+          "month": 7,
+          "day": 19,
+          "hour": 22,
+          "gender": -1
+        },
+        "selection": {
+          "starId": "pha_quan",
+          "palaceId": "menh"
+        },
+        "outcome": "released_with_undetermined_peers",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "subCause": "FORMATION_UNRESOLVED:P3:formation:nhat_sinh_co_ban:1",
+        "secondaryTags": [],
+        "driverUnitId": "P3:formation:nhat_sinh_co_ban:1",
+        "servedUnitIds": [
+          "P2M3:pha_quan:menh:02",
+          "P2M3:pha_quan:menh:03",
+          "P2M3:pha_quan:menh:24a"
+        ],
+        "undeterminedUnits": [
+          {
+            "unitId": "P3:formation:nhat_sinh_co_ban:1",
+            "result": "UNRESOLVED",
+            "intrinsicResult": null,
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "FORMATION_UNRESOLVED:P3:formation:nhat_sinh_co_ban:1",
+            "conventionIds": []
+          }
+        ],
+        "chartFacts": {
+          "majorsInPalace": [
+            "pha_quan"
+          ],
+          "branchId": 9,
+          "stem": 8,
+          "cuc": 5
+        }
+      },
+      "not_evaluable|LEFT_UNRESOLVED_OPERAND": {
+        "corpusId": "P8C-00002",
+        "input": {
+          "year": 2043,
+          "month": 7,
+          "day": 30,
+          "hour": 16,
+          "gender": -1
+        },
+        "selection": {
+          "starId": "thien_co",
+          "palaceId": "phu_mau"
+        },
+        "outcome": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "subCause": "FORMATION_UNDEFINED",
+        "secondaryTags": [
+          "SECONDARY_CONV:CO-1"
+        ],
+        "driverUnitId": "P2:thien_co:phu_mau:1",
+        "servedUnitIds": [],
+        "undeterminedUnits": [
+          {
+            "unitId": "P2:thien_co:phu_mau:1",
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "FORMATION_UNDEFINED",
+            "conventionIds": [
+              "CO-1"
+            ]
+          }
+        ],
+        "chartFacts": {
+          "majorsInPalace": [
+            "thien_co"
+          ],
+          "branchId": 1,
+          "stem": 9,
+          "cuc": 2
+        }
+      },
+      "no_applicable|VALID_NEGATIVE": {
+        "corpusId": "P8C-00003",
+        "input": {
+          "year": 2079,
+          "month": 4,
+          "day": 8,
+          "hour": 20,
+          "gender": -1
+        },
+        "selection": {
+          "starId": "pha_quan",
+          "palaceId": "tai_bach"
+        },
+        "outcome": "no_applicable",
+        "primaryCause": "VALID_NEGATIVE",
+        "subCause": "LEGITIMATE_EXCLUSION:branch",
+        "secondaryTags": [
+          "HOST_CONFIG:pha_quan",
+          "BRANCH:3",
+          "EXCL_OP:branch"
+        ],
+        "driverUnitId": "P2:pha_quan:tai_bach:1",
+        "chartFacts": {
+          "majorsInPalace": [
+            "pha_quan"
+          ],
+          "branchId": 3,
+          "stem": 5,
+          "cuc": 5
+        }
+      },
+      "released_with_undetermined_peers|UNLIFTED_CONVENTION": {
+        "corpusId": "P8C-00007",
+        "input": {
+          "year": 2194,
+          "month": 12,
+          "day": 17,
+          "hour": 6,
+          "gender": 1
+        },
+        "selection": {
+          "starId": "thien_dong",
+          "palaceId": "dien_trach"
+        },
+        "outcome": "released_with_undetermined_peers",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "subCause": "CONVENTION:SCOPE-1",
+        "secondaryTags": [
+          "INTRINSIC_RESULT:DOES_NOT_APPLY"
+        ],
+        "driverUnitId": "P2:thien_dong:dien_trach:1",
+        "servedUnitIds": [
+          "P3:formation:nguyet_sinh_thuong_hai:1"
+        ],
+        "undeterminedUnits": [
+          {
+            "unitId": "P2:thien_dong:dien_trach:1",
+            "result": "DOES_NOT_APPLY",
+            "intrinsicResult": "DOES_NOT_APPLY",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "conventionIds": [
+              "SCOPE-1"
+            ]
+          }
+        ],
+        "chartFacts": {
+          "majorsInPalace": [
+            "thai_am",
+            "thien_dong"
+          ],
+          "branchId": 1,
+          "stem": 0,
+          "cuc": 4
+        }
+      },
+      "released_with_undetermined_peers|DISPUTED_RULE": {
+        "corpusId": "P8C-00007",
+        "input": {
+          "year": 2194,
+          "month": 12,
+          "day": 17,
+          "hour": 6,
+          "gender": 1
+        },
+        "selection": {
+          "starId": "pha_quan",
+          "palaceId": "menh"
+        },
+        "outcome": "released_with_undetermined_peers",
+        "primaryCause": "DISPUTED_RULE",
+        "subCause": "RULE_E_CONTESTED",
+        "secondaryTags": [
+          "CONTESTED_PEER:P2M3:pha_quan:menh:21a",
+          "CONTESTED_PEER:P2M3:pha_quan:menh:22",
+          "PEER_CAUSE:UNLIFTED_CONVENTION",
+          "PEER_SUB:CONVENTION_OPEN:SCOPE-1"
+        ],
+        "driverUnitId": "P2M3:pha_quan:menh:25",
+        "servedUnitIds": [
+          "P3:formation:nhat_sinh_co_ban:1"
+        ],
+        "undeterminedUnits": [
+          {
+            "unitId": "P2M3:pha_quan:menh:25",
+            "result": "CONTESTED",
+            "intrinsicResult": "APPLIES_UNDER_CONVENTION",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "conventionIds": [
+              "DSP-64"
+            ]
+          },
+          {
+            "unitId": "P2M3:pha_quan:menh:29",
+            "result": "CONTESTED",
+            "intrinsicResult": "APPLIES",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "conventionIds": []
+          },
+          {
+            "unitId": "P2M3:pha_quan:menh:02",
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "conventionIds": [
+              "SCOPE-1"
+            ]
+          },
+          {
+            "unitId": "P2M3:pha_quan:menh:03",
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "conventionIds": [
+              "SCOPE-1"
+            ]
+          }
+        ],
+        "chartFacts": {
+          "majorsInPalace": [
+            "liem_trinh",
+            "pha_quan"
+          ],
+          "branchId": 10,
+          "stem": 0,
+          "cuc": 4
+        }
+      },
+      "not_evaluable|DISPUTED_RULE": {
+        "corpusId": "P8C-00008",
+        "input": {
+          "year": 2158,
+          "month": 4,
+          "day": 13,
+          "hour": 4,
+          "gender": -1
+        },
+        "selection": {
+          "starId": "tham_lang",
+          "palaceId": "tai_bach"
+        },
+        "outcome": "not_evaluable",
+        "primaryCause": "DISPUTED_RULE",
+        "subCause": "CROSS_LINE_GRADE_CONTEST",
+        "secondaryTags": [],
+        "driverUnitId": "P2:tham_lang:tai_bach:2",
+        "servedUnitIds": [],
+        "undeterminedUnits": [
+          {
+            "unitId": "P2:tham_lang:tai_bach:2",
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "CROSS_LINE_GRADE_CONTEST",
+            "conventionIds": []
+          }
+        ],
+        "chartFacts": {
+          "majorsInPalace": [
+            "tham_lang"
+          ],
+          "branchId": 11,
+          "stem": 4,
+          "cuc": 2
+        }
+      }
+    },
+    "nonCorpusControlWitnesses": {
+      "CALENDAR_HOLD": {
+        "observedIn10kComputedCorpus": 0,
+        "controlId": "CAL-UNC-01",
+        "input": {
+          "year": 1967,
+          "month": 7,
+          "day": 7,
+          "hour": 10,
+          "gender": 1
+        },
+        "selection": {
+          "starId": "tu_vi",
+          "palaceId": "menh"
+        },
+        "calendarCertainty": "BOUNDARY_UNCERTAIN",
+        "calendarReason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+        "outcome": "not_evaluable",
+        "primaryCause": "CALENDAR_HOLD",
+        "explanation": "All 10,000 headline corpus charts are COMPUTED; real BOUNDARY_UNCERTAIN civil dates fail closed to not_evaluable."
+      },
+      "RESPONSE_LIMIT": {
+        "observedIn10kComputedCorpus": 0,
+        "selectionLimitBytes": 65536,
+        "chartLimitBytes": 262144,
+        "observedSampleChartBytes": 45233,
+        "primaryCause": "RESPONSE_LIMIT",
+        "explanation": "Zero selection responses exceeded the 64 KiB cap across all 140,000 placements; cap remains fail-closed to not_evaluable."
+      }
+    }
+  },
+  "p9a04RankingAndFeasibility": {
+    "deduplicationInvariant": "Each placement in the 119,543 non-clean/undetermined-peer pool belongs to at most one (palace, outcomeGroup, primaryCause) family; VALID_NEGATIVE and DISPUTED_RULE are excluded from actionable clean-gain families.",
+    "rankedCaseFamilies": [
+      {
+        "familyId": "FAM-QUAN_LOC-MISSING-CLAUSE",
+        "palaceId": "quan_loc",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 6679,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 1002,
+        "expectedIncrementalCleanUpper": 2338,
+        "leadingCells": [
+          {
+            "starId": "vu_khuc",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 529
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 435
+          },
+          {
+            "starId": "thien_tuong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 431
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 428
+          },
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 426
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 1
+      },
+      {
+        "familyId": "FAM-PHU_THE-MISSING-CLAUSE",
+        "palaceId": "phu_the",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 4747,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 712,
+        "expectedIncrementalCleanUpper": 1661,
+        "leadingCells": [
+          {
+            "starId": "vu_khuc",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 587
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 427
+          },
+          {
+            "starId": "thien_luong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 424
+          },
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 420
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 418
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 2
+      },
+      {
+        "familyId": "FAM-PHU_MAU-MISSING-CLAUSE",
+        "palaceId": "phu_mau",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 6757,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "MEDIUM_HIGH",
+        "expectedIncrementalCleanConservative": 1014,
+        "expectedIncrementalCleanUpper": 2365,
+        "leadingCells": [
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 589
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 548
+          },
+          {
+            "starId": "thien_luong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 450
+          },
+          {
+            "starId": "cu_mon",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 430
+          },
+          {
+            "starId": "tham_lang",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 428
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 3
+      },
+      {
+        "familyId": "FAM-TU_TUC-MISSING-CLAUSE",
+        "palaceId": "tu_tuc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 6659,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "MEDIUM_HIGH",
+        "expectedIncrementalCleanConservative": 999,
+        "expectedIncrementalCleanUpper": 2331,
+        "leadingCells": [
+          {
+            "starId": "tu_vi",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 571
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 558
+          },
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 548
+          },
+          {
+            "starId": "thien_luong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 436
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 433
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 4
+      },
+      {
+        "familyId": "FAM-PHUC_DUC-MISSING-CLAUSE",
+        "palaceId": "phuc_duc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 6634,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "MEDIUM_HIGH",
+        "expectedIncrementalCleanConservative": 995,
+        "expectedIncrementalCleanUpper": 2322,
+        "leadingCells": [
+          {
+            "starId": "tu_vi",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 608
+          },
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 585
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 463
+          },
+          {
+            "starId": "pha_quan",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 427
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 424
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 5
+      },
+      {
+        "familyId": "FAM-NO_BOC-MISSING-CLAUSE",
+        "palaceId": "no_boc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 5378,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "MEDIUM_HIGH",
+        "expectedIncrementalCleanConservative": 807,
+        "expectedIncrementalCleanUpper": 1882,
+        "leadingCells": [
+          {
+            "starId": "tu_vi",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 548
+          },
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 532
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 461
+          },
+          {
+            "starId": "tham_lang",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 434
+          },
+          {
+            "starId": "thien_luong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 424
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 6
+      },
+      {
+        "familyId": "FAM-HUYNH_DE-MISSING-CLAUSE",
+        "palaceId": "huynh_de",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 3949,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "MEDIUM_HIGH",
+        "expectedIncrementalCleanConservative": 592,
+        "expectedIncrementalCleanUpper": 1382,
+        "leadingCells": [
+          {
+            "starId": "vu_khuc",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 573
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 438
+          },
+          {
+            "starId": "thai_am",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 415
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 415
+          },
+          {
+            "starId": "pha_quan",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 412
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 7
+      },
+      {
+        "familyId": "FAM-DIEN_TRACH-MISSING-CLAUSE",
+        "palaceId": "dien_trach",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 3479,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "MEDIUM_HIGH",
+        "expectedIncrementalCleanConservative": 522,
+        "expectedIncrementalCleanUpper": 1218,
+        "leadingCells": [
+          {
+            "starId": "thien_luong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 450
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 422
+          },
+          {
+            "starId": "thien_tuong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 419
+          },
+          {
+            "starId": "thai_am",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 417
+          },
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 400
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 8
+      },
+      {
+        "familyId": "FAM-MENH-UNRESOLVED-PEERS",
+        "palaceId": "menh",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "released_with_undetermined_peers",
+        "primaryCause": "UNLIFTED_CONVENTION_OR_OPERAND_PEER",
+        "distinctAffectedPlacements": 1967,
+        "nonDisputedPlacements": 1227,
+        "disputedPlacements": 740,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_04",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 491,
+        "expectedIncrementalCleanUpper": 982,
+        "leadingCells": [
+          {
+            "starId": "pha_quan",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "placements": 404
+          },
+          {
+            "starId": "vu_khuc",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "placements": 259
+          },
+          {
+            "starId": "that_sat",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "RULE_E_CONTESTED",
+            "placements": 202
+          },
+          {
+            "starId": "thien_tuong",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "placements": 179
+          },
+          {
+            "starId": "thai_duong",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "placements": 170
+          }
+        ],
+        "actionPath": "9B-04 resolve non-disputed peer blockers while keeping genuine Rule-E CONTESTED/classical disputes transparently uncertain",
+        "rank": 9
+      },
+      {
+        "familyId": "FAM-THIEN_DI-MISSING-CLAUSE",
+        "palaceId": "thien_di",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 3186,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "MEDIUM_HIGH",
+        "expectedIncrementalCleanConservative": 478,
+        "expectedIncrementalCleanUpper": 1115,
+        "leadingCells": [
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 706
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 434
+          },
+          {
+            "starId": "tham_lang",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 427
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 404
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 396
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 10
+      },
+      {
+        "familyId": "FAM-TAI_BACH-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "tai_bach",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 2344,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 234,
+        "expectedIncrementalCleanUpper": 703,
+        "leadingCells": [
+          {
+            "starId": "thai_duong",
+            "subCause": "DN_BOUNDARY_OPEN",
+            "placements": 439
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 274
+          },
+          {
+            "starId": "thien_luong",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 249
+          },
+          {
+            "starId": "pha_quan",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 234
+          },
+          {
+            "starId": "thai_am",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 167
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 11
+      },
+      {
+        "familyId": "FAM-MENH-MISSING-CLAUSE",
+        "palaceId": "menh",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 1455,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 218,
+        "expectedIncrementalCleanUpper": 509,
+        "leadingCells": [
+          {
+            "starId": "thien_dong",
+            "subCause": "MISSING_BRANCH_CLAUSE",
+            "placements": 662
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 379
+          },
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_BRANCH_CLAUSE",
+            "placements": 196
+          },
+          {
+            "starId": "thien_phu",
+            "subCause": "MISSING_BRANCH_CLAUSE",
+            "placements": 147
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 71
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 12
+      },
+      {
+        "familyId": "FAM-PHU_THE-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "phu_the",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 1882,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 188,
+        "expectedIncrementalCleanUpper": 565,
+        "leadingCells": [
+          {
+            "starId": "tham_lang",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 400
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 221
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 183
+          },
+          {
+            "starId": "cu_mon",
+            "subCause": "BRIGHTNESS_UNAPPROVED",
+            "placements": 153
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 106
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 13
+      },
+      {
+        "familyId": "FAM-TAT_ACH-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "tat_ach",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 2733,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "MEDIUM",
+        "expectedIncrementalCleanConservative": 273,
+        "expectedIncrementalCleanUpper": 820,
+        "leadingCells": [
+          {
+            "starId": "vu_khuc",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 354
+          },
+          {
+            "starId": "pha_quan",
+            "subCause": "READING_OPEN",
+            "placements": 278
+          },
+          {
+            "starId": "cu_mon",
+            "subCause": "READING_OPEN",
+            "placements": 272
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "READING_OPEN",
+            "placements": 252
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "DN_BOUNDARY_OPEN",
+            "placements": 246
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 14
+      },
+      {
+        "familyId": "FAM-TAI_BACH-UNLIFTED-CONVENTION",
+        "palaceId": "tai_bach",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 4918,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 148,
+        "expectedIncrementalCleanUpper": 492,
+        "leadingCells": [
+          {
+            "starId": "tu_vi",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 409
+          },
+          {
+            "starId": "pha_quan",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 402
+          },
+          {
+            "starId": "thien_tuong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 370
+          },
+          {
+            "starId": "thien_co",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 359
+          },
+          {
+            "starId": "thai_am",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 340
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 15
+      },
+      {
+        "familyId": "FAM-TAT_ACH-MISSING-CLAUSE",
+        "palaceId": "tat_ach",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 1669,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "MEDIUM_HIGH",
+        "expectedIncrementalCleanConservative": 250,
+        "expectedIncrementalCleanUpper": 584,
+        "leadingCells": [
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 565
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 426
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 288
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 242
+          },
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 148
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 16
+      },
+      {
+        "familyId": "FAM-TAI_BACH-MISSING-CLAUSE",
+        "palaceId": "tai_bach",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "no_applicable",
+        "primaryCause": "MISSING_CLAUSE",
+        "distinctAffectedPlacements": 922,
+        "authorityTier": "PURE_J2_W1_ZERO_NEW_AUTHORITY",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 138,
+        "expectedIncrementalCleanUpper": 323,
+        "leadingCells": [
+          {
+            "starId": "liem_trinh",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 631
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "MISSING_SOLO_CLAUSE",
+            "placements": 148
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 133
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "MISSING_COHOST_CLAUSE",
+            "placements": 10
+          }
+        ],
+        "actionPath": "9C pure-J2/W1 new solo/co-host/branch clauses (0 new authority keys)",
+        "rank": 17
+      },
+      {
+        "familyId": "FAM-HUYNH_DE-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "huynh_de",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 1943,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "MEDIUM",
+        "expectedIncrementalCleanConservative": 194,
+        "expectedIncrementalCleanUpper": 583,
+        "leadingCells": [
+          {
+            "starId": "thai_duong",
+            "subCause": "DN_BOUNDARY_OPEN",
+            "placements": 277
+          },
+          {
+            "starId": "thien_luong",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 270
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 199
+          },
+          {
+            "starId": "thien_phu",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 177
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 154
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 18
+      },
+      {
+        "familyId": "FAM-QUAN_LOC-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "quan_loc",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 1262,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 126,
+        "expectedIncrementalCleanUpper": 379,
+        "leadingCells": [
+          {
+            "starId": "thien_co",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 285
+          },
+          {
+            "starId": "thai_am",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 181
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 111
+          },
+          {
+            "starId": "cu_mon",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 109
+          },
+          {
+            "starId": "thien_tuong",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 106
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 19
+      },
+      {
+        "familyId": "FAM-TAI_BACH-UNRESOLVED-PEERS",
+        "palaceId": "tai_bach",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "released_with_undetermined_peers",
+        "primaryCause": "UNLIFTED_CONVENTION_OR_OPERAND_PEER",
+        "distinctAffectedPlacements": 448,
+        "nonDisputedPlacements": 448,
+        "disputedPlacements": 0,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_04",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 179,
+        "expectedIncrementalCleanUpper": 358,
+        "leadingCells": [
+          {
+            "starId": "thien_phu",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 143
+          },
+          {
+            "starId": "tu_vi",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 143
+          },
+          {
+            "starId": "cu_mon",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 45
+          },
+          {
+            "starId": "thien_tuong",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 37
+          },
+          {
+            "starId": "thai_am",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 33
+          }
+        ],
+        "actionPath": "9B-04 resolve non-disputed peer blockers while keeping genuine Rule-E CONTESTED/classical disputes transparently uncertain",
+        "rank": 20
+      },
+      {
+        "familyId": "FAM-NO_BOC-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "no_boc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 1742,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "MEDIUM",
+        "expectedIncrementalCleanConservative": 174,
+        "expectedIncrementalCleanUpper": 523,
+        "leadingCells": [
+          {
+            "starId": "thai_duong",
+            "subCause": "DN_BOUNDARY_OPEN",
+            "placements": 449
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 269
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 143
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 139
+          },
+          {
+            "starId": "thien_phu",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 116
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 21
+      },
+      {
+        "familyId": "FAM-THIEN_DI-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "thien_di",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 1566,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "MEDIUM",
+        "expectedIncrementalCleanConservative": 157,
+        "expectedIncrementalCleanUpper": 470,
+        "leadingCells": [
+          {
+            "starId": "cu_mon",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 429
+          },
+          {
+            "starId": "pha_quan",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 228
+          },
+          {
+            "starId": "thien_luong",
+            "subCause": "READING_OPEN",
+            "placements": 210
+          },
+          {
+            "starId": "cu_mon",
+            "subCause": "READING_OPEN",
+            "placements": 191
+          },
+          {
+            "starId": "thien_luong",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 130
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 22
+      },
+      {
+        "familyId": "FAM-PHU_THE-UNLIFTED-CONVENTION",
+        "palaceId": "phu_the",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 2736,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 82,
+        "expectedIncrementalCleanUpper": 274,
+        "leadingCells": [
+          {
+            "starId": "tu_vi",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 507
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 422
+          },
+          {
+            "starId": "cu_mon",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 412
+          },
+          {
+            "starId": "thien_tuong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 411
+          },
+          {
+            "starId": "tham_lang",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 212
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 23
+      },
+      {
+        "familyId": "FAM-HUYNH_DE-UNLIFTED-CONVENTION",
+        "palaceId": "huynh_de",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 3987,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 120,
+        "expectedIncrementalCleanUpper": 399,
+        "leadingCells": [
+          {
+            "starId": "thien_tuong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 433
+          },
+          {
+            "starId": "thien_co",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 426
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 425
+          },
+          {
+            "starId": "cu_mon",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 409
+          },
+          {
+            "starId": "thien_phu",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 280
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 24
+      },
+      {
+        "familyId": "FAM-TU_TUC-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "tu_tuc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 1188,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "MEDIUM",
+        "expectedIncrementalCleanConservative": 119,
+        "expectedIncrementalCleanUpper": 356,
+        "leadingCells": [
+          {
+            "starId": "that_sat",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 394
+          },
+          {
+            "starId": "tham_lang",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 123
+          },
+          {
+            "starId": "pha_quan",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 115
+          },
+          {
+            "starId": "thien_co",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 95
+          },
+          {
+            "starId": "thien_tuong",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 86
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 25
+      },
+      {
+        "familyId": "FAM-TAT_ACH-UNLIFTED-CONVENTION",
+        "palaceId": "tat_ach",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 3547,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 106,
+        "expectedIncrementalCleanUpper": 355,
+        "leadingCells": [
+          {
+            "starId": "thien_tuong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 434
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 426
+          },
+          {
+            "starId": "thien_co",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 417
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 400
+          },
+          {
+            "starId": "pha_quan",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 390
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 26
+      },
+      {
+        "familyId": "FAM-DIEN_TRACH-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "dien_trach",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 1169,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "MEDIUM",
+        "expectedIncrementalCleanConservative": 117,
+        "expectedIncrementalCleanUpper": 351,
+        "leadingCells": [
+          {
+            "starId": "tu_vi",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 267
+          },
+          {
+            "starId": "cu_mon",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 200
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 181
+          },
+          {
+            "starId": "tham_lang",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 165
+          },
+          {
+            "starId": "thien_phu",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 154
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 27
+      },
+      {
+        "familyId": "FAM-MENH-UNLIFTED-CONVENTION",
+        "palaceId": "menh",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 2326,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 70,
+        "expectedIncrementalCleanUpper": 233,
+        "leadingCells": [
+          {
+            "starId": "thien_luong",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "placements": 367
+          },
+          {
+            "starId": "thai_am",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "placements": 366
+          },
+          {
+            "starId": "thien_co",
+            "subCause": "CONVENTION_OPEN:DSP-11+DSP-64",
+            "placements": 354
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "placements": 307
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "CONVENTION_OPEN:SCOPE-1",
+            "placements": 288
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 28
+      },
+      {
+        "familyId": "FAM-THIEN_DI-UNLIFTED-CONVENTION",
+        "palaceId": "thien_di",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 3489,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 105,
+        "expectedIncrementalCleanUpper": 349,
+        "leadingCells": [
+          {
+            "starId": "thien_co",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 450
+          },
+          {
+            "starId": "thien_tuong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 406
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 400
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 269
+          },
+          {
+            "starId": "thien_luong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 268
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 29
+      },
+      {
+        "familyId": "FAM-DIEN_TRACH-UNLIFTED-CONVENTION",
+        "palaceId": "dien_trach",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 3426,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 103,
+        "expectedIncrementalCleanUpper": 343,
+        "leadingCells": [
+          {
+            "starId": "pha_quan",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 438
+          },
+          {
+            "starId": "thien_co",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 381
+          },
+          {
+            "starId": "tham_lang",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 335
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 310
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 289
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 30
+      },
+      {
+        "familyId": "FAM-PHU_MAU-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "phu_mau",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 1101,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "MEDIUM",
+        "expectedIncrementalCleanConservative": 110,
+        "expectedIncrementalCleanUpper": 330,
+        "leadingCells": [
+          {
+            "starId": "pha_quan",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 197
+          },
+          {
+            "starId": "thien_co",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 186
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 161
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 140
+          },
+          {
+            "starId": "tham_lang",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 112
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 31
+      },
+      {
+        "familyId": "FAM-NO_BOC-UNLIFTED-CONVENTION",
+        "palaceId": "no_boc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 3228,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 97,
+        "expectedIncrementalCleanUpper": 323,
+        "leadingCells": [
+          {
+            "starId": "thien_co",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 419
+          },
+          {
+            "starId": "pha_quan",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 412
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "CONVENTION:EX-1",
+            "placements": 284
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 272
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 268
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 32
+      },
+      {
+        "familyId": "FAM-PHU_MAU-UNLIFTED-CONVENTION",
+        "palaceId": "phu_mau",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 2767,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 83,
+        "expectedIncrementalCleanUpper": 277,
+        "leadingCells": [
+          {
+            "starId": "thien_co",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 458
+          },
+          {
+            "starId": "pha_quan",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 415
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 412
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 412
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "CONVENTION:EX-1",
+            "placements": 189
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 33
+      },
+      {
+        "familyId": "FAM-TU_TUC-UNLIFTED-CONVENTION",
+        "palaceId": "tu_tuc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 2398,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 72,
+        "expectedIncrementalCleanUpper": 240,
+        "leadingCells": [
+          {
+            "starId": "thien_dong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 416
+          },
+          {
+            "starId": "tham_lang",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 412
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "CONVENTION:EX-1",
+            "placements": 276
+          },
+          {
+            "starId": "thien_tuong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 259
+          },
+          {
+            "starId": "thien_tuong",
+            "subCause": "CONVENTION_OPEN",
+            "placements": 135
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 34
+      },
+      {
+        "familyId": "FAM-PHUC_DUC-UNLIFTED-CONVENTION",
+        "palaceId": "phuc_duc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 2369,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 71,
+        "expectedIncrementalCleanUpper": 237,
+        "leadingCells": [
+          {
+            "starId": "that_sat",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 475
+          },
+          {
+            "starId": "thien_phu",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 406
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 370
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "CONVENTION:EX-1",
+            "placements": 139
+          },
+          {
+            "starId": "thien_phu",
+            "subCause": "CONVENTION:EX-1",
+            "placements": 113
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 35
+      },
+      {
+        "familyId": "FAM-TAT_ACH-UNRESOLVED-PEERS",
+        "palaceId": "tat_ach",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "released_with_undetermined_peers",
+        "primaryCause": "UNLIFTED_CONVENTION_OR_OPERAND_PEER",
+        "distinctAffectedPlacements": 307,
+        "nonDisputedPlacements": 294,
+        "disputedPlacements": 13,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_04",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 118,
+        "expectedIncrementalCleanUpper": 235,
+        "leadingCells": [
+          {
+            "starId": "thai_duong",
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "DN_BOUNDARY_OPEN",
+            "placements": 130
+          },
+          {
+            "starId": "thai_am",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 104
+          },
+          {
+            "starId": "thai_am",
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 57
+          },
+          {
+            "starId": "thai_duong",
+            "primaryCause": "DISPUTED_RULE",
+            "subCause": "DN_GRADE_DISAGREE",
+            "placements": 13
+          },
+          {
+            "starId": "thai_duong",
+            "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 3
+          }
+        ],
+        "actionPath": "9B-04 resolve non-disputed peer blockers while keeping genuine Rule-E CONTESTED/classical disputes transparently uncertain",
+        "rank": 36
+      },
+      {
+        "familyId": "FAM-MENH-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "menh",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 303,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 30,
+        "expectedIncrementalCleanUpper": 91,
+        "leadingCells": [
+          {
+            "starId": "thai_duong",
+            "subCause": "DN_BOUNDARY_OPEN",
+            "placements": 293
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "FORMATION_UNRESOLVED:P3:formation:de_ngo_hung_do:1",
+            "placements": 10
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 37
+      },
+      {
+        "familyId": "FAM-PHUC_DUC-LEFT-UNRESOLVED-OPERAND",
+        "palaceId": "phuc_duc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "LEFT_UNRESOLVED_OPERAND",
+        "distinctAffectedPlacements": 381,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_OR_EXISTING_AUTHORITY",
+        "evidenceStrength": "MEDIUM",
+        "expectedIncrementalCleanConservative": 38,
+        "expectedIncrementalCleanUpper": 114,
+        "leadingCells": [
+          {
+            "starId": "that_sat",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 224
+          },
+          {
+            "starId": "vu_khuc",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 109
+          },
+          {
+            "starId": "thai_duong",
+            "subCause": "FORMATION_UNDEFINED",
+            "placements": 32
+          },
+          {
+            "starId": "that_sat",
+            "subCause": "OVERLAY_PENDING_QBR01A",
+            "placements": 11
+          },
+          {
+            "starId": "thien_dong",
+            "subCause": "BRIGHTNESS_UNAPPROVED",
+            "placements": 5
+          }
+        ],
+        "actionPath": "9B-01/9B-02/9B-03 computable brightness/formation/relation operands + successor encodings",
+        "rank": 38
+      },
+      {
+        "familyId": "FAM-QUAN_LOC-UNRESOLVED-PEERS",
+        "palaceId": "quan_loc",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "released_with_undetermined_peers",
+        "primaryCause": "UNLIFTED_CONVENTION_OR_OPERAND_PEER",
+        "distinctAffectedPlacements": 84,
+        "nonDisputedPlacements": 84,
+        "disputedPlacements": 0,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_04",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 34,
+        "expectedIncrementalCleanUpper": 67,
+        "leadingCells": [
+          {
+            "starId": "thai_am",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 84
+          }
+        ],
+        "actionPath": "9B-04 resolve non-disputed peer blockers while keeping genuine Rule-E CONTESTED/classical disputes transparently uncertain",
+        "rank": 39
+      },
+      {
+        "familyId": "FAM-QUAN_LOC-UNLIFTED-CONVENTION",
+        "palaceId": "quan_loc",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "not_evaluable",
+        "primaryCause": "UNLIFTED_CONVENTION",
+        "distinctAffectedPlacements": 595,
+        "authorityTier": "COMPUTABLE_OR_DELEGATED_CONVENTION_REVIEW",
+        "evidenceStrength": "HIGH_FOR_NOT_EVALUABLE_REDUCTION_LOW_FOR_DIRECT_CLEAN",
+        "expectedIncrementalCleanConservative": 18,
+        "expectedIncrementalCleanUpper": 60,
+        "leadingCells": [
+          {
+            "starId": "that_sat",
+            "subCause": "CONVENTION:CO-1",
+            "placements": 82
+          },
+          {
+            "starId": "thai_am",
+            "subCause": "CONVENTION:CO-1",
+            "placements": 74
+          },
+          {
+            "starId": "thien_phu",
+            "subCause": "CONVENTION:EX-1",
+            "placements": 69
+          },
+          {
+            "starId": "tu_vi",
+            "subCause": "CONVENTION:EX-1",
+            "placements": 69
+          },
+          {
+            "starId": "thien_luong",
+            "subCause": "CONVENTION:EX-1",
+            "placements": 57
+          }
+        ],
+        "actionPath": "9B convention/scope audit (moves SCOPE-1/EX-1 negatives from not_evaluable -> no_applicable; unlocks clean only on positive convention lifts or paired new clauses)",
+        "rank": 40
+      },
+      {
+        "familyId": "FAM-DIEN_TRACH-UNRESOLVED-PEERS",
+        "palaceId": "dien_trach",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "released_with_undetermined_peers",
+        "primaryCause": "UNLIFTED_CONVENTION_OR_OPERAND_PEER",
+        "distinctAffectedPlacements": 89,
+        "nonDisputedPlacements": 89,
+        "disputedPlacements": 0,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_04",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 36,
+        "expectedIncrementalCleanUpper": 71,
+        "leadingCells": [
+          {
+            "starId": "thien_dong",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 72
+          },
+          {
+            "starId": "tham_lang",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 17
+          }
+        ],
+        "actionPath": "9B-04 resolve non-disputed peer blockers while keeping genuine Rule-E CONTESTED/classical disputes transparently uncertain",
+        "rank": 41
+      },
+      {
+        "familyId": "FAM-PHU_THE-UNRESOLVED-PEERS",
+        "palaceId": "phu_the",
+        "priorityTier": "P0_PRIORITY_4",
+        "outcomeGroup": "released_with_undetermined_peers",
+        "primaryCause": "UNLIFTED_CONVENTION_OR_OPERAND_PEER",
+        "distinctAffectedPlacements": 52,
+        "nonDisputedPlacements": 52,
+        "disputedPlacements": 0,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_04",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 21,
+        "expectedIncrementalCleanUpper": 42,
+        "leadingCells": [
+          {
+            "starId": "tu_vi",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 34
+          },
+          {
+            "starId": "tham_lang",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 18
+          }
+        ],
+        "actionPath": "9B-04 resolve non-disputed peer blockers while keeping genuine Rule-E CONTESTED/classical disputes transparently uncertain",
+        "rank": 42
+      },
+      {
+        "familyId": "FAM-NO_BOC-UNRESOLVED-PEERS",
+        "palaceId": "no_boc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "released_with_undetermined_peers",
+        "primaryCause": "UNLIFTED_CONVENTION_OR_OPERAND_PEER",
+        "distinctAffectedPlacements": 36,
+        "nonDisputedPlacements": 36,
+        "disputedPlacements": 0,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_04",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 14,
+        "expectedIncrementalCleanUpper": 29,
+        "leadingCells": [
+          {
+            "starId": "thien_phu",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 36
+          }
+        ],
+        "actionPath": "9B-04 resolve non-disputed peer blockers while keeping genuine Rule-E CONTESTED/classical disputes transparently uncertain",
+        "rank": 43
+      },
+      {
+        "familyId": "FAM-PHUC_DUC-UNRESOLVED-PEERS",
+        "palaceId": "phuc_duc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "released_with_undetermined_peers",
+        "primaryCause": "UNLIFTED_CONVENTION_OR_OPERAND_PEER",
+        "distinctAffectedPlacements": 15,
+        "nonDisputedPlacements": 15,
+        "disputedPlacements": 0,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_04",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 6,
+        "expectedIncrementalCleanUpper": 12,
+        "leadingCells": [
+          {
+            "starId": "thai_duong",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 15
+          }
+        ],
+        "actionPath": "9B-04 resolve non-disputed peer blockers while keeping genuine Rule-E CONTESTED/classical disputes transparently uncertain",
+        "rank": 44
+      },
+      {
+        "familyId": "FAM-TU_TUC-UNRESOLVED-PEERS",
+        "palaceId": "tu_tuc",
+        "priorityTier": "P1_SECONDARY_8",
+        "outcomeGroup": "released_with_undetermined_peers",
+        "primaryCause": "UNLIFTED_CONVENTION_OR_OPERAND_PEER",
+        "distinctAffectedPlacements": 7,
+        "nonDisputedPlacements": 7,
+        "disputedPlacements": 0,
+        "authorityTier": "COMPUTABLE_OPERAND_9B_04",
+        "evidenceStrength": "HIGH",
+        "expectedIncrementalCleanConservative": 3,
+        "expectedIncrementalCleanUpper": 6,
+        "leadingCells": [
+          {
+            "starId": "that_sat",
+            "primaryCause": "UNLIFTED_CONVENTION",
+            "subCause": "CONVENTION:SCOPE-1",
+            "placements": 7
+          }
+        ],
+        "actionPath": "9B-04 resolve non-disputed peer blockers while keeping genuine Rule-E CONTESTED/classical disputes transparently uncertain",
+        "rank": 45
+      }
+    ],
+    "feasibilityAnalysis": {
+      "baselineReference": {
+        "attempted": 140000,
+        "clean_released": 20457,
+        "cleanRatePct": 14.61,
+        "clean_explicit": 12342,
+        "explicitCleanRatePct": 8.82,
+        "priority4Attempted": 46527,
+        "priority4Clean": 8475,
+        "priority4CleanRatePct": 18.22,
+        "not_evaluable": 55033,
+        "notEvaluableRatePct": 39.31,
+        "chartsWithAtLeastOneCleanHit": 8924,
+        "chartsWithoutAnyCleanHit": 1076
+      },
+      "poolDecomposition119543": {
+        "totalNonCleanAndUndetPeers": 119543,
+        "tier1_pureJ2W1NewClausePool_zeroNewAuthority": {
+          "missingClausePlacementsOverall": 51514,
+          "missingClausePlacementsPriority4": 13803,
+          "realisticCleanGainRangeOverall": [
+            7727,
+            18030
+          ],
+          "realisticCleanGainRangePriority4": [
+            2761,
+            5521
+          ]
+        },
+        "tier2_computableOperandsAndConventionReview_9B": {
+          "leftUnresolvedOperandNotEvalOverall": 17614,
+          "leftUnresolvedOperandNotEvalPriority4": 5791,
+          "unliftedConventionNotEvalOverall": 35786,
+          "unliftedConventionNotEvalPriority4": 10575,
+          "nonDisputedUndeterminedPeersOverall": 2252,
+          "nonDisputedUndeterminedPeersPriority4": 1811,
+          "realisticCleanGainRangeOverall": [
+            3736,
+            10665
+          ],
+          "realisticCleanGainRangePriority4": [
+            1620,
+            4244
+          ],
+          "maxNotEvaluableReductionWithoutDisputeCollapse": 53400
+        },
+        "tier3_structurallyBlockedDoNotLoosen": {
+          "validNegativeNoApplicableOverall": 9991,
+          "validNegativeNoApplicablePriority4": 4313,
+          "disputedRuleNotEvalOverall": 1633,
+          "disputedRuleNotEvalPriority4": 1019,
+          "disputedRuleUndetPeersOverall": 753,
+          "disputedRuleUndetPeersPriority4": 740,
+          "otherNotEvalBlockedOverall": 0
+        }
+      },
+      "stretchGoalFeasibility": [
+        {
+          "metric": "Clean placements >= 25% (35,000 / 140,000)",
+          "baseline": "20457 (14.61%)",
+          "requiredDelta": "+14,543 placements",
+          "theoreticalNonLooseningCeilingDelta": 76852,
+          "realisticSourceBackedDeltaRange": [
+            11463,
+            28695
+          ],
+          "projectedFinalRatePctRange": [
+            22.8,
+            35.11
+          ],
+          "verdict": "ATTAINABLE_AT_HIGH_EFFORT",
+          "honestGapNote": "Theoretical non-loosening pool is large (51514 MISSING_CLAUSE + 17614 LEFT_UNRESOLVED_OPERAND + 2252 non-disputed peers), so >=25% is mathematically reachable ONLY with sustained multi-palace 9C J2/W1 authoring plus 9B operand/peer resolution; conservative source yield projects 22.8%–35.11%."
+        },
+        {
+          "metric": "Explicit clean placements >= 15% (21,000 / 140,000)",
+          "baseline": "12342 (8.82%)",
+          "requiredDelta": "+8,658 placements",
+          "realisticSourceBackedDeltaRange": [
+            10716,
+            26562
+          ],
+          "projectedFinalRatePctRange": [
+            16.47,
+            27.79
+          ],
+          "verdict": "ATTAINABLE_WITH_9C_PLUS_9B",
+          "honestGapNote": "Pure-J2/W1 new clauses (0 new authority keys) across 51514 MISSING_CLAUSE placements directly produce explicit clean hits without relying on derived_rule fallbacks."
+        },
+        {
+          "metric": "Priority-4 clean >= 30% (13,959 / 46,527)",
+          "baseline": "8475 (18.22%)",
+          "requiredDelta": "+5,484 placements (46,527 * 0.30 = 13,958.1)",
+          "theoreticalNonLooseningCeilingDelta": 31980,
+          "realisticSourceBackedDeltaRange": [
+            4381,
+            9765
+          ],
+          "projectedFinalRatePctRange": [
+            27.63,
+            39.2
+          ],
+          "verdict": "ATTAINABLE_AT_HIGH_EFFORT",
+          "honestGapNote": "Priority-4 has 13803 MISSING_CLAUSE + 5791 LEFT_UNRESOLVED_OPERAND + 1811 non-disputed peers (and 4313 VALID_NEGATIVE + 1759 DISPUTED_RULE that must remain untouched)."
+        },
+        {
+          "metric": "Not evaluable <= 25% (<= 35,000 / 140,000)",
+          "baseline": "55033 (39.31%)",
+          "requiredDelta": "-20,033 placements",
+          "maxNonDisputeReduction": 53400,
+          "structurallyDisputedFloor": 1633,
+          "verdict": "ATTAINABLE_IF_CONVENTIONS_AND_OPERANDS_ADDRESSED",
+          "honestGapNote": "35786 not_evaluable placements are UNLIFTED_CONVENTION (dominated by SCOPE-1 & EX-1 on negative evaluations!) and 17614 are LEFT_UNRESOLVED_OPERAND, while only 1633 are DISPUTED_RULE. Reducing not_evaluable by >=20,033 requires BOTH 9B operand resolution AND scoped convention handling (SCOPE-1/EX-1) — pure J2/W1 new clauses alone do NOT clear existing undetermined units in the same cell."
+        },
+        {
+          "metric": "Charts with >= 1 clean hit >= 95% (9,500 / 10,000)",
+          "baseline": "8924 / 10,000 (89.24%)",
+          "requiredDelta": "+576 charts (out of 1,076 currently zero-clean charts)",
+          "zeroCleanChartPlacementBreakdown": {
+            "no_applicable": 8203,
+            "not_evaluable": 6657,
+            "undet_peer": 204
+          },
+          "verdict": "ATTAINABLE_WITH_BROAD_9C_COVERAGE",
+          "honestGapNote": "Converting just 53.5% of the 1,076 zero-clean charts (each has 14 major placements across 12 palaces) achieves >=95%; adding broad solo/co-host clauses across the 4 lowest-coverage palaces (Tu Tuc, Huynh De, Phu Mau, No Boc) and Quan Loc / Tai Bach yields high marginal chart-level reach."
+        }
+      ],
+      "firstTwoSelectedSourcePackets": [
+        {
+          "slot": 1,
+          "cell": "tham_lang|quan_loc",
+          "palaceId": "quan_loc",
+          "starId": "tham_lang",
+          "baselineOutcome": {
+            "attempted": 796,
+            "clean_released": 24,
+            "clean_explicit": 24,
+            "clean_derived_rule": 0,
+            "clean_derived_fallback": 0,
+            "clean_formation_only": 0,
+            "released_with_undetermined_peers": 0,
+            "no_applicable": 713,
+            "not_evaluable": 59,
+            "none_released": 0,
+            "error": 0,
+            "cleanRatePct": 3.02,
+            "explicitCleanRatePct": 3.02,
+            "derivedRuleCleanRatePct": 0,
+            "undeterminedPeerRatePct": 0,
+            "noApplicableRatePct": 89.57,
+            "notEvaluableRatePct": 7.41,
+            "errorRatePct": 0
+          },
+          "qualified": true,
+          "rationale": "Leading Quan Loc no_applicable cell (713 no_applicable). Root cause is overwhelmingly MISSING_CLAUSE: only P2:tham_lang:quan_loc:1 (Tu Vi + Tham Lang co-host) is registered, leaving solo Tham Lang, Vu-Tham, and Liem-Tham at Quan Loc completely uncovered. Direct pure-J2/W1 source-packet candidate (0 new authority keys)."
+        },
+        {
+          "slot": 2,
+          "cell": "thien_luong|tai_bach",
+          "palaceId": "tai_bach",
+          "starId": "thien_luong",
+          "baselineOutcome": {
+            "attempted": 849,
+            "clean_released": 32,
+            "clean_explicit": 32,
+            "clean_derived_rule": 0,
+            "clean_derived_fallback": 0,
+            "clean_formation_only": 0,
+            "released_with_undetermined_peers": 0,
+            "no_applicable": 0,
+            "not_evaluable": 817,
+            "none_released": 0,
+            "error": 0,
+            "cleanRatePct": 3.77,
+            "explicitCleanRatePct": 3.77,
+            "derivedRuleCleanRatePct": 0,
+            "undeterminedPeerRatePct": 0,
+            "noApplicableRatePct": 0,
+            "notEvaluableRatePct": 96.23,
+            "errorRatePct": 0
+          },
+          "qualified": true,
+          "rationale": "Leading Tai Bach not_evaluable cell (817 not_evaluable, 32 clean / 3.77%). Root cause is a mix of UNLIFTED_CONVENTION (SCOPE-1: 294, EX-1: 249 on P2:thien_luong:tai_bach:1) and LEFT_UNRESOLVED_OPERAND (FORMATION_UNDEFINED: 249, OVERLAY_ONLY: 18, NOT_LISTED: 7). Requires paired 9B operand/convention resolution + J2 Tai Bach source verification (preserve negative evidence if classical source cannot resolve an operand)."
+        }
+      ]
+    }
+  },
+  "deterministicDigest": "a4d4e604e1b750ebd49495c346da18b7adc5bf2d76a75c09050b3519e8aaecf9"
+}
