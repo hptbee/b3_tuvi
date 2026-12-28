@@ -276,7 +276,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                         formationStars={formationStarsByPalace[position] || null}
                         tuHoaBySource={tuHoaByPalace[position] || null} />)}
             </div>
-            <ChartPrintSummary chart={chart} formations={formations} formationsStatus={formationsStatus} calendarConvention={calendar?.convention || null} releasedChartResource={releasedChartResource} calendarUncertain={isCalendarBoundaryUncertain(committedChart)} />
+            <ChartPrintSummary chart={chart} formations={formations} formationsStatus={formationsStatus} calendarConvention={calendar?.convention || null} releasedChartResource={releasedChartResource} calendarUncertain={isCalendarBoundaryUncertain(committedChart)} calendar={calendar} lunarInfo={lunarInfo} userInfo={userInfo} />
         </div>
     );
 }

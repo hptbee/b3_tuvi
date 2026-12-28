@@ -62,8 +62,13 @@ export function Layer11TongHopPanel({
           ) : (
             <>
               <p>
-                Hiện có <strong>{controlledSummary.traceableSummary.releasedUnitCount}</strong> mục diễn giải đơn lẻ trên <strong>{controlledSummary.traceableSummary.releasedPalaceCount}</strong> cung (Cát: {controlledSummary.traceableSummary.favourableCount} · Hung: {controlledSummary.traceableSummary.unfavourableCount} · Trung tính/Hỗn hợp: {controlledSummary.traceableSummary.mixedOrNeutralCount}). Không cộng trừ cát hung, không chấm điểm số, và chưa phát hành lời luận tổng hợp toàn lá số.
+                Hiện có <strong>{controlledSummary.traceableSummary.uniqueCitedUnitCount ?? controlledSummary.traceableSummary.releasedUnitCount}</strong> mục diễn giải duy nhất trên <strong>{controlledSummary.traceableSummary.releasedPalaceCount}</strong> cung (Cát: {controlledSummary.traceableSummary.favourableCount} · Hung: {controlledSummary.traceableSummary.unfavourableCount} · Trung tính/Hỗn hợp: {controlledSummary.traceableSummary.mixedOrNeutralCount}). Không cộng trừ cát hung, không chấm điểm số, và chưa phát hành lời luận tổng hợp toàn lá số.
               </p>
+              {controlledSummary.evidenceOverlapSummary?.sharedPalaceMap?.length > 0 && (
+                <p className="hub-muted">
+                  <strong>Đối chiếu chéo không đếm lặp:</strong> Một số cung ({controlledSummary.evidenceOverlapSummary.sharedPalaceMap.map((s) => s.palaceLabel).join(', ')}) xuất hiện ở nhiều nhóm chủ đề (tổng lượt tham chiếu qua các chủ đề nguyên cục: {controlledSummary.evidenceOverlapSummary.totalThemeUnitReferences}, tương ứng {controlledSummary.evidenceOverlapSummary.uniqueCitedUnitCount} mục duy nhất trên toàn lá số).
+                </p>
+              )}
               <dl className="hub-counts-grid">
                 <div>
                   <dt>Chính tinh</dt>
@@ -154,9 +159,61 @@ export function Layer11TongHopPanel({
         )}
       </ul>
 
+      {controlledSummary.journeys && (
+        <section className="hub-journeys-section" aria-label="Hành trình đối chiếu từng cung">
+          <h4>Hành trình đối chiếu trọng tâm theo từng cung (không kéo nhận định chéo cung)</h4>
+          {[controlledSummary.journeys.menhTaiQuan, controlledSummary.journeys.phuTheFamily].filter(Boolean).map((journey) => (
+            <div key={journey.id} className="hub-journey-block">
+              <h5>{journey.titleVi}</h5>
+              <p className="hub-muted">{journey.noteVi}</p>
+              <div className="hub-journey-grid">
+                {journey.palaces.map((card) => (
+                  <article key={card.functionId} className="hub-card hub-journey-card">
+                    <div className="hub-theme-head">
+                      <strong>
+                        Cung {card.title}
+                        {card.branchName ? ` (${card.branchName})` : ''}
+                      </strong>
+                      {card.roleLabelVi && <span className="hub-muted">{card.roleLabelVi}</span>}
+                    </div>
+                    <p>
+                      <strong>Chính tinh:</strong> {card.majors.length ? card.majors.join(', ') : 'Vô Chính Diệu'}
+                    </p>
+                    {card.catTinh.length > 0 && (
+                      <p className="hub-muted"><strong>Cát tinh bản cung:</strong> {card.catTinh.join(', ')}</p>
+                    )}
+                    {card.satTinh.length > 0 && (
+                      <p className="hub-muted"><strong>Sát tinh bản cung:</strong> {card.satTinh.join(', ')}</p>
+                    )}
+                    {card.tuanTriet.length > 0 && (
+                      <p className="hub-muted"><strong>Tuần / Triệt:</strong> {card.tuanTriet.join(' · ')}</p>
+                    )}
+                    {card.unanimousTuHoa.length > 0 && (
+                      <p className="hub-muted"><strong>Tứ Hóa đồng thuận:</strong> {card.unanimousTuHoa.join(', ')}</p>
+                    )}
+                    {canShowCounts && card.evidenceStateLabelVi && (
+                      <p className="hub-muted"><strong>Trạng thái chứng cứ:</strong> {card.evidenceStateLabelVi}</p>
+                    )}
+                    <button
+                      type="button"
+                      className="secondary-button hub-jump-btn"
+                      disabled={!card.palacePos}
+                      onClick={() => card.palacePos && onNavigateLayer(card.targetLayerId, card.palacePos)}
+                    >
+                      Xem cung {card.title}
+                    </button>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
       <h4>7 nhóm chủ đề đối chiếu toàn lá số</h4>
       <div className="hub-themes-grid">
         {controlledSummary.thematicBuckets.map((bucket) => {
+          const isTemporalTheme = bucket.timingScope === 'TEMPORAL_BOUNDARY_ONLY';
           const themeBadgeId = bucket.epistemicBadgeId || (
             calendarUncertain || effectiveChartWideUncertain
               ? 'unresolved'
@@ -166,7 +223,7 @@ export function Layer11TongHopPanel({
                   ? 'unresolved'
                   : 'structural_analysis'
           );
-          const showThemeCounts = canShowCounts && bucket.readingsReady && Boolean(bucket.epistemicCounts);
+          const showThemeCounts = !isTemporalTheme && canShowCounts && bucket.readingsReady && Boolean(bucket.epistemicCounts);
           return (
             <article key={bucket.id} className="hub-card hub-theme-card">
               <div className="hub-theme-head">
@@ -175,7 +232,7 @@ export function Layer11TongHopPanel({
               </div>
               <p className="hub-muted">
                 <strong>Phạm vi:</strong>{' '}
-                {bucket.timingScope === 'TEMPORAL_BOUNDARY_ONLY'
+                {isTemporalTheme
                   ? 'Ranh giới vận hạn (tách biệt với nhận định nguyên cục)'
                   : 'Cấu trúc nguyên cục'}
               </p>
@@ -190,11 +247,26 @@ export function Layer11TongHopPanel({
                   <span>Chưa xác định: <strong>{bucket.epistemicCounts.notEvaluable}</strong></span>
                 </p>
               )}
+              {isTemporalTheme && bucket.temporalBoundaryStatus && (
+                <p className="hub-theme-temporal-status" aria-label="Trạng thái ranh giới vận hạn">
+                  <strong>Lưu Thái Tuế:</strong> {bucket.temporalBoundaryStatus.luuThaiTueLabelVi}
+                  {' · '}
+                  <strong>Đại Vận:</strong> {bucket.temporalBoundaryStatus.daiVanLabelVi}
+                  {bucket.temporalBoundaryStatus.viewOnlyTemporalHold
+                    ? ' · Đang tạm giữ riêng theo thời điểm xem (Chủ đề 1–6 nguyên cục giữ nguyên).'
+                    : ''}
+                </p>
+              )}
               <ul className="hub-theme-facts">
                 {bucket.groundedFacts.map((fact, idx) => (
                   <li key={idx}>{fact}</li>
                 ))}
               </ul>
+              {bucket.overlapNoticeVi && (
+                <p className="hub-muted">
+                  <strong>Ghi chú trùng cung:</strong> {bucket.overlapNoticeVi}
+                </p>
+              )}
               <p className="hub-muted">
                 <strong>Nguồn căn cứ:</strong> {bucket.evidenceSources.join(' · ')}
               </p>

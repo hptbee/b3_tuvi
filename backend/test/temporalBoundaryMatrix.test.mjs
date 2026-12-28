@@ -830,8 +830,19 @@ describe('Phase 8E (P8E-01..P8E-04) Temporal Hardening & Parity Matrix', () => {
                 assert.equal(cleanRes.json.held, false, tc.label);
                 assert.equal(heldRes.json.held, true, tc.label);
                 assert.ok(heldRes.json.holdReasons.includes(tc.expectedReason), `${tc.label}: ${JSON.stringify(heldRes.json.holdReasons)}`);
+                assert.equal(cleanRes.json.holdScope, 'NONE', tc.label);
+                assert.equal(heldRes.json.holdScope, 'VIEW_ONLY', tc.label);
                 assert.equal(heldRes.json.d4Summary.availability, 'released', `${tc.label}: preserve natal d4Summary`);
-                assert.deepEqual(heldRes.json.d4Summary, cleanRes.json.d4Summary, `${tc.label}: byte-identical d4Summary`);
+                assert.deepEqual(heldRes.json.d4Summary.summary, cleanRes.json.d4Summary.summary, `${tc.label}: byte-identical d4Summary.summary`);
+                for (const natalThemeId of ['personality_behavior', 'career_development', 'financial_tendencies', 'relationships_family', 'social_interactions', 'strengths_vulnerabilities']) {
+                    assert.deepEqual(
+                        heldRes.json.d4Summary.sevenThemes.themesById[natalThemeId],
+                        cleanRes.json.d4Summary.sevenThemes.themesById[natalThemeId],
+                        `${tc.label}: byte-identical natal theme ${natalThemeId}`,
+                    );
+                }
+                assert.equal(heldRes.json.d4Summary.sevenThemes.themesById.life_period_tendencies.viewOnlyTemporalHold, true, tc.label);
+                assert.equal(heldRes.json.d4Summary.sevenThemes.themesById.life_period_tendencies.status, 'VIEW_ONLY_TEMPORAL_HOLD', tc.label);
                 assert.equal(heldRes.json.d5Menh.authorityActive, true, `${tc.label}: preserve natal d5Menh`);
                 assert.deepEqual(heldRes.json.d5Menh, cleanRes.json.d5Menh, `${tc.label}: byte-identical d5Menh`);
                 assert.equal(heldRes.json.d7Temporal.held, true, tc.label);

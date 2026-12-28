@@ -327,6 +327,9 @@ function sanitizeTemporalSurface(rawSurface) {
             cleaned.dv5Parallel.dv4Candidate.decadeStem = null;
         }
     }
+    if (cleaned?.changedVsInvariant && typeof cleaned.changedVsInvariant === 'object') {
+        cleaned.changedVsInvariant.decadeStem = null;
+    }
     return cleaned;
 }
 
@@ -431,8 +434,37 @@ export function validatePublicStructuralResponse(payload) {
             violations.push('INVALID_D7_DV4_DECADE_STEM');
         }
     }
+    if (payload.d7Temporal?.changedVsInvariant && typeof payload.d7Temporal.changedVsInvariant === 'object') {
+        const cvi = payload.d7Temporal.changedVsInvariant;
+        if (cvi.decadeStem !== null) {
+            violations.push('INVALID_D7_CHANGED_VS_INVARIANT_DECADE_STEM');
+        }
+        if (payload.held === true) {
+            for (const ptrKey of [
+                'activeLuuThaiTueBranch',
+                'activeLuuThaiTueBranchId',
+                'activeNominalAge',
+                'cucNumber',
+                'activeDv1PalaceId',
+                'activeDv4PalaceId',
+            ]) {
+                if (Object.hasOwn(cvi, ptrKey) && cvi[ptrKey] !== null) {
+                    violations.push(`HELD_D7_CHANGED_VS_INVARIANT_${ptrKey.toUpperCase()}_NOT_NULL`);
+                }
+            }
+        }
+    }
     // SEC-02: Whenever the top-level structural synthesis response is held, d7Temporal must
     // fail closed with held: true and null temporal pointers.
+    if (payload.holdScope !== undefined) {
+        if (!['NONE', 'VIEW_ONLY', 'NATAL'].includes(payload.holdScope)) {
+            violations.push('INVALID_HOLD_SCOPE');
+        } else if (payload.held === true && payload.holdScope === 'NONE') {
+            violations.push('HELD_WITH_NONE_HOLD_SCOPE');
+        } else if (payload.held === false && payload.holdScope !== 'NONE') {
+            violations.push('UNHELD_WITH_NON_NONE_HOLD_SCOPE');
+        }
+    }
     if (payload.held === true) {
         if (!payload.d7Temporal || typeof payload.d7Temporal !== 'object') {
             violations.push('HELD_MISSING_D7_TEMPORAL');
@@ -663,9 +695,13 @@ export function createStructuralSynthesisRoutes({
         }
 
         const uniqueNatalHoldReasons = [...new Set(natalHoldReasons)];
+        const uniqueViewHoldReasons = [...new Set(viewHoldReasons)];
         const uniqueHoldReasons = [...new Set([...natalHoldReasons, ...viewHoldReasons])];
         const natalHeld = uniqueNatalHoldReasons.length > 0;
         const held = uniqueHoldReasons.length > 0;
+        const holdScope = natalHeld
+            ? 'NATAL'
+            : (uniqueViewHoldReasons.length > 0 ? 'VIEW_ONLY' : 'NONE');
         const templateReview = loadD4TemplateReview(d4TemplateReviewPath, expectedTemplateSha256, d4TemplateReview);
 
         let d5Menh;
@@ -689,6 +725,7 @@ export function createStructuralSynthesisRoutes({
                     schema: PUBLIC_STRUCTURAL_SYNTHESIS_SCHEMA,
                     ok: false,
                     held: true,
+                    holdScope: 'NATAL',
                     availability: 'not_evaluable',
                     holdReasons: failReasons,
                     scoring: 'NONE',
@@ -709,6 +746,17 @@ export function createStructuralSynthesisRoutes({
                             availability: 'withheld',
                             luuThaiTue: null,
                             dv5Parallel: null,
+                            ...(d7Temporal?.changedVsInvariant && typeof d7Temporal.changedVsInvariant === 'object'
+                                ? {
+                                    changedVsInvariant: {
+                                        ...d7Temporal.changedVsInvariant,
+                                        activeLuuThaiTueBranch: null,
+                                        activeNominalAge: null,
+                                        cucNumber: null,
+                                        decadeStem: null,
+                                    },
+                                }
+                                : {}),
                         },
                 };
                 const guard = validatePublicStructuralResponse(failBody);
@@ -760,6 +808,37 @@ export function createStructuralSynthesisRoutes({
                     const compactSevenThemes = authorized.sevenThemes && typeof authorized.sevenThemes === 'object'
                         ? Object.fromEntries(Object.entries(authorized.sevenThemes).filter(([k]) => k !== 'publicSummary'))
                         : authorized.sevenThemes;
+                    let finalSevenThemes = compactSevenThemes;
+                    if (
+                        holdScope === 'VIEW_ONLY'
+                        && compactSevenThemes?.themesById?.life_period_tendencies
+                    ) {
+                        const origTheme7 = compactSevenThemes.themesById.life_period_tendencies;
+                        const nextUnresolvedIds = [...new Set([
+                            ...(Array.isArray(origTheme7.unresolvedAssumptionIds) ? origTheme7.unresolvedAssumptionIds : []),
+                            ...uniqueViewHoldReasons,
+                        ])];
+                        const annotatedTheme7 = {
+                            ...origTheme7,
+                            status: 'VIEW_ONLY_TEMPORAL_HOLD',
+                            viewOnlyTemporalHold: true,
+                            viewHoldReasons: [...uniqueViewHoldReasons],
+                            unresolvedAssumptionIds: nextUnresolvedIds,
+                            ...(origTheme7.counts && typeof origTheme7.counts === 'object'
+                                ? { counts: { ...origTheme7.counts, unresolvedAssumptions: nextUnresolvedIds.length } }
+                                : {}),
+                        };
+                        finalSevenThemes = {
+                            ...compactSevenThemes,
+                            themesById: {
+                                ...compactSevenThemes.themesById,
+                                life_period_tendencies: annotatedTheme7,
+                            },
+                            themes: Array.isArray(compactSevenThemes.themes)
+                                ? compactSevenThemes.themes.map((t) => (t?.themeId === 'life_period_tendencies' ? annotatedTheme7 : t))
+                                : compactSevenThemes.themes,
+                        };
+                    }
                     d4Summary = {
                         availability: 'released',
                         templateSha256: expectedTemplateSha256,
@@ -772,7 +851,7 @@ export function createStructuralSynthesisRoutes({
                         interpretation: null,
                         publication: 'WITHHELD',
                         summary: compactSummary,
-                        sevenThemes: compactSevenThemes,
+                        sevenThemes: finalSevenThemes,
                     };
                 } else {
                     d4Summary = buildWithheldD4Summary({
@@ -788,6 +867,7 @@ export function createStructuralSynthesisRoutes({
             schema: PUBLIC_STRUCTURAL_SYNTHESIS_SCHEMA,
             ok: true,
             held,
+            holdScope,
             availability: held ? 'not_evaluable' : 'evaluated',
             holdReasons: uniqueHoldReasons,
             scoring: 'NONE',

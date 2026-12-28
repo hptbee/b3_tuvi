@@ -127,7 +127,7 @@ function ElevenLayerReadingHub({
   const [activeLayerId, setActiveLayerId] = useState('la_so');
   const selectionSig = `${selection?.palaceId ?? ''}:${selection?.star?.key ?? ''}`;
   const [localPick, setLocalPick] = useState({ chart: null, sig: '', palacePos: null, majorKey: null, supportingKey: null });
-  const [temporalPick, setTemporalPick] = useState({ chart: null, branch: '', viewYear: '', nominalAge: '' });
+  const [temporalPick, setTemporalPick] = useState({ chart: null, branch: '', viewYear: '', viewMonth: '', viewDay: '', nominalAge: '' });
   const [resolvedSupState, setResolvedSupState] = useState({ chart: null, key: '', resolved: false, badgeIds: [], hasFormation: false });
   const handleSupportingResolved = useMemo(() => (next) => {
     setResolvedSupState((prev) => {
@@ -152,18 +152,20 @@ function ElevenLayerReadingHub({
   const temporalMatchesChart = temporalPick.chart === chartData;
   const viewYearBranch = temporalMatchesChart ? temporalPick.branch : '';
   const viewYearInput = temporalMatchesChart ? temporalPick.viewYear : '';
+  const viewMonthInput = temporalMatchesChart ? temporalPick.viewMonth : '';
+  const viewDayInput = temporalMatchesChart ? temporalPick.viewDay : '';
   const nominalAgeInput = temporalMatchesChart ? temporalPick.nominalAge : '';
-  const hasTemporalOverride = Boolean(viewYearBranch || viewYearInput || nominalAgeInput);
+  const hasTemporalOverride = Boolean(viewYearBranch || viewYearInput || viewMonthInput || viewDayInput || nominalAgeInput);
   const updateTemporalPick = (patch) => {
     setTemporalPick((prev) => {
       const base = prev.chart === chartData
         ? prev
-        : { chart: chartData, branch: '', viewYear: '', nominalAge: '' };
+        : { chart: chartData, branch: '', viewYear: '', viewMonth: '', viewDay: '', nominalAge: '' };
       return { ...base, chart: chartData, ...patch };
     });
   };
   const resetTemporalPick = () => {
-    setTemporalPick({ chart: chartData, branch: '', viewYear: '', nominalAge: '' });
+    setTemporalPick({ chart: chartData, branch: '', viewYear: '', viewMonth: '', viewDay: '', nominalAge: '' });
   };
 
   const schoolTabRefs = useRef([]);
@@ -253,13 +255,34 @@ function ElevenLayerReadingHub({
       chartData?.calendar,
       chartData?.lunarInfo,
       userInfo,
-      { viewYear: viewYearInput, nominalAge: nominalAgeInput },
+      {
+        viewYear: viewYearInput,
+        viewMonth: viewMonthInput,
+        viewDay: viewDayInput,
+        nominalAge: nominalAgeInput,
+        chartReadings,
+      },
     ),
-    [committedChart, viewYearBranch, chartData?.calendar, chartData?.lunarInfo, userInfo, viewYearInput, nominalAgeInput],
+    [committedChart, viewYearBranch, chartData?.calendar, chartData?.lunarInfo, userInfo, viewYearInput, viewMonthInput, viewDayInput, nominalAgeInput, chartReadings],
   );
   const controlledSummary = useMemo(
-    () => buildControlledSummaryModel(committedChart, chartReadings, schoolView, formations, chartData?.calendar, chartData?.lunarInfo, userInfo),
-    [committedChart, chartReadings, schoolView, formations, chartData?.calendar, chartData?.lunarInfo, userInfo],
+    () => buildControlledSummaryModel(
+      committedChart,
+      chartReadings,
+      schoolView,
+      formations,
+      chartData?.calendar,
+      chartData?.lunarInfo,
+      userInfo,
+      {
+        viewYear: viewYearInput,
+        viewMonth: viewMonthInput,
+        viewDay: viewDayInput,
+        nominalAge: nominalAgeInput,
+        temporalModel,
+      },
+    ),
+    [committedChart, chartReadings, schoolView, formations, chartData?.calendar, chartData?.lunarInfo, userInfo, viewYearInput, viewMonthInput, viewDayInput, nominalAgeInput, temporalModel],
   );
 
   useEffect(() => {
@@ -588,6 +611,8 @@ function ElevenLayerReadingHub({
               baseId={baseId}
               temporalModel={temporalModel}
               viewYearInput={viewYearInput}
+              viewMonthInput={viewMonthInput}
+              viewDayInput={viewDayInput}
               nominalAgeInput={nominalAgeInput}
               viewYearBranch={viewYearBranch}
               hasTemporalOverride={hasTemporalOverride}

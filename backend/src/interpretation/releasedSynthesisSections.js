@@ -3626,6 +3626,7 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
             uniqueCitedUnitCount: 0,
             totalThemeUnitReferences: 0,
             overlapDisclosed: true,
+            themeEvidenceMap: {},
             themesById: {},
             themes: [],
         };
@@ -3986,6 +3987,63 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
     const uniqueCitedUnitIds = uniqueStr(allThemeV3Refs);
     const uniqueCitedUnitCount = uniqueCitedUnitIds.length;
     const totalThemeUnitReferences = allThemeV3Refs.length;
+
+    // P9F-01: Per-theme unique-vs-shared evidence map + explicit missing-palace list
+    // so downstream UI and audits can disclose cross-theme reuse without double-counting.
+    const unitToThemeIds = new Map();
+    for (const t of themes) {
+        for (const uid of t.citedV3UnitIds) {
+            if (!unitToThemeIds.has(uid)) unitToThemeIds.set(uid, []);
+            unitToThemeIds.get(uid).push(t.themeId);
+        }
+    }
+    const palacesWithCitedUnits = new Set();
+    if (!incompleteTrace && !isUncertain) {
+        for (const item of safeEvidenceIndex) {
+            const fn = item.homeFunctionId ?? item.palace ?? item.palaceId ?? null;
+            if (fn && item.unitId) palacesWithCitedUnits.add(fn);
+        }
+        if (palacesWithCitedUnits.size === 0) {
+            for (const p of safePalaces) {
+                if ((p?.evidence ?? []).some((ev) => Boolean(ev?.unitId))) {
+                    palacesWithCitedUnits.add(p.functionId);
+                }
+            }
+        }
+    }
+    const themeEvidenceMap = {};
+    for (const t of themes) {
+        const uniqueToThemeUnitIds = [];
+        const sharedUnitIds = [];
+        const sharedThemeSet = [];
+        for (const uid of t.citedV3UnitIds) {
+            const owners = unitToThemeIds.get(uid) ?? [];
+            if (owners.length <= 1) {
+                uniqueToThemeUnitIds.push(uid);
+            } else {
+                sharedUnitIds.push(uid);
+                for (const otherId of owners) {
+                    if (otherId !== t.themeId) sharedThemeSet.push(otherId);
+                }
+            }
+        }
+        const sharedWithThemeIds = uniqueStr(sharedThemeSet);
+        const missingPalaceIds = (incompleteTrace || isUncertain)
+            ? [...t.palaceScope]
+            : t.palaceScope.filter((fn) => !palacesWithCitedUnits.has(fn));
+        t.uniqueToThemeUnitIds = uniqueToThemeUnitIds;
+        t.sharedUnitIds = sharedUnitIds;
+        t.sharedWithThemeIds = sharedWithThemeIds;
+        t.missingPalaceIds = missingPalaceIds;
+        themeEvidenceMap[t.themeId] = {
+            themeId: t.themeId,
+            uniqueToThemeUnitIds: [...uniqueToThemeUnitIds],
+            sharedUnitIds: [...sharedUnitIds],
+            sharedWithThemeIds: [...sharedWithThemeIds],
+            missingPalaceIds: [...missingPalaceIds],
+        };
+    }
+
     const publicEvidenceCleared = Boolean(incompleteTrace || isUncertain);
     const core = {
         schema: CONTROLLED_SEVEN_THEMES_SCHEMA,
@@ -4014,6 +4072,7 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
         uniqueCitedUnitCount,
         totalThemeUnitReferences,
         overlapDisclosed: true,
+        themeEvidenceMap,
         themesById,
         themes,
     };
@@ -4044,6 +4103,7 @@ function buildControlledSevenThemesSynthesisFromData(rawOpts) {
             uniqueCitedUnitCount: 0,
             totalThemeUnitReferences: 0,
             overlapDisclosed: true,
+            themeEvidenceMap: {},
             themesById: {},
             themes: [],
         };
