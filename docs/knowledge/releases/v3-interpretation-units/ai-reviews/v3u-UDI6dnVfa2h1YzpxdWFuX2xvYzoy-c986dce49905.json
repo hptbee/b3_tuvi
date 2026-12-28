@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzoy",
+  "reviewedDigest": "c986dce499055621ad8bf91307956e5995ad2323dbaaa9fae9832bcd94507d44",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T11:08:13Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:vu_khuc:quan_loc:2",
+          "text": "Verified directly against cited derived-juan2.txt lines and units.json AST."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:vu_khuc:quan_loc:2 (digest c986dce49905...). Verified directly against derived-juan2.txt J2:737, J2:741-742 (貪狼同為貪汙之官; 如陀鈴劫忌無分), J2:747, and units.json AST. Unsoftened unfavourable polarity under OD-INTERP-01/02, exact Sửu/Mùi co-location, complete 5-table D-3 Hóa Kỵ disclosure (incl. Canh dispute and minority Đà La note), clean Vietnamese, and UNRESOLVED source/rights statuses all pass.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://2c3dd2c7-e838-4049-a588-b3bdd801a48b (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=ba9d648bfe59e304bae81a58e7190fb36d1c9dfd78b5847a0e8fdc1ea9cc0853; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

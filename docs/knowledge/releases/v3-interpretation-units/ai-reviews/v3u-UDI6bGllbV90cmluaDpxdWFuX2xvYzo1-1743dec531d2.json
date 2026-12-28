@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzo1",
+  "reviewedDigest": "1743dec531d2601a44e0f1b92c7d7a8313b6df56adc60f4cbd8c8e1298bc1618",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T12:05:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:liem_trinh:quan_loc:5",
+          "text": "Verified directly against cited derived-juan2.txt lines and units.json AST."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. P2:liem_trinh:quan_loc:5 faithfully encodes and renders J2:744 廉貞入廟武職權貴不耐久 for solo Liêm Trinh at nhập miếu (uniquely Thân per J2:220-225, while solo Dần is bình hòa), preserves unsoftened mixed polarity (不耐久), and cleanly separates Juan 2 evaluated brightness from Tân Biên displayed chart label at Thân (vượng địa V in starStatus.json) with zero đã phê duyệt wording.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://c3d39408-9518-4908-b1a7-d70dbda75757 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=7be0ac13c4d91313f53b52f62e2a5fca6f93b7dbf64a69f393a0d1224ce0a1d8; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

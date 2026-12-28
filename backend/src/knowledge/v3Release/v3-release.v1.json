@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "ba5eacbc7b538a5094d3720c851467d757aab476ba1af7b260862707d26218c3",
-    "aiLedgerSha256": "b1da5d951bfce9c44cd2e1a4643d83417dd9c963bdaec3cba396e1a874c58887",
+    "packetSha256": "235aa8be7888b11a8ce12ac7e67465885f32254c5461df9572b2fe48bb643507",
+    "aiLedgerSha256": "99fdd57c7faabca6d71bad1242ab0733ee70b8b90b6c4e2a4a2ea7757a20eb84",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "0074d4217d934d116b0c089c25f66822db07990ba54e5c23dfb5741bb0973818"
+    "reportsSha256": "882a003459b34635517da767d54dc40abba883315bc697ed6508428629e26cc3"
   },
   "candidates": [
     {
@@ -32669,6 +32669,559 @@
         "relationNoticeVi": "Chương cung Phúc Đức trong bản chép này không có mục riêng cho chính tinh Thiên Lương; do đó đây là ghi chép một chiều từ phía Thái Dương và được giữ minh bạch.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phúc Đức, mục sao Thái Dương.",
         "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; năm bảng an Tứ Hóa dùng để đối chiếu Hóa Kỵ được lấy từ ngoài quyển 2 Tử Vi Đẩu Số Toàn Thư."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6Mg",
+      "publication": "released",
+      "contentDigest": "3a6ddd883c8d491d85faf5942fd1d03cb428cb87c5a1b71049f6ccc76857e378",
+      "publicContent": {
+        "starId": "thien_luong",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "thien_dong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tài Bạch, mục sao Thiên Lương ghi khi Thiên Lương đồng cung với Thiên Đồng thì có khả năng tự tay trắng làm nên tiền tài, vượt trội hơn nền tảng của tổ nghiệp."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Lương và sao Thiên Đồng cùng tọa thủ tại cung Tài Bạch (hai sao này chỉ đồng cung ở Dần hoặc Thân theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Tài Bạch xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ theo vế cuối mục Thiên Lương nói gặp lục sát tinh thì trước khó sau dễ, chỉ vừa đủ sống qua ngày. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Tài Bạch có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về năng lực tự lập tài chính, không phải lời cam kết hay bảo đảm chắc chắn về mức thu nhập hay tài sản thực tế.",
+        "sourceExplanationVi": "Câu gốc đặt vế đồng cung Thiên Đồng ngay sau phần đơn thủ miếu hãm của Thiên Lương tại cung Tài Bạch, không kèm điều kiện độ sáng hay năm sinh riêng.",
+        "relationNoticeVi": "Mục sao Thiên Đồng tại cung Tài Bạch cũng ghi vế đồng cung Thiên Lương theo chiều tài khí thịnh vượng; mỗi sao được trình bày tách biệt theo nguyên văn và không tự động cộng điểm hay gộp lại.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tài Bạch, mục sao Thiên Lương.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6dGFpX2JhY2g6Mw",
+      "publication": "released",
+      "contentDigest": "3dc024c21c6fd1bc31ddf7254b005ae6b24c9137c5faa9eb735d9053bb2b7f92",
+      "publicContent": {
+        "starId": "thien_luong",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "thien_co"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tài Bạch, mục sao Thiên Lương ghi khi Thiên Lương đồng cung với Thiên Cơ thì kiếm tiền vất vả, lao tâm khổ lực mà phát tài không lớn, phải qua sự thay đổi điều chỉnh mới dần gây dựng nên cơ nghiệp."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Lương và sao Thiên Cơ cùng tọa thủ tại cung Tài Bạch (hai sao này chỉ đồng cung ở Thìn hoặc Tuất theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Tài Bạch xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ theo vế nối tiếp ngay trong dòng gốc nói gặp lục sát tinh thì trước khó sau dễ, chỉ vừa đủ độ nhật. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Tài Bạch có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là mô tả mang sắc thái pha trộn theo sách cổ, ghi nhận cả sự vất vả hạn chế ban đầu lẫn khả năng lập nghiệp sau khi chuyển đổi, không phải kết luận định mệnh về tài chính cá nhân.",
+        "sourceExplanationVi": "Nguyên văn đặt vế đồng cung Thiên Cơ ngay trước câu cảnh báo lục sát tinh trong mục Thiên Lương cung Tài Bạch, giữ nguyên cả hai vế khó nhọc và chuyển hướng mới thành.",
+        "relationNoticeVi": "Mục sao Thiên Cơ tại cung Tài Bạch ghi khác về sắc thái khi đồng cung Thiên Lương (nêu ý khéo léo tính toán sinh tài bên ngoài); hai mục được giữ độc lập song song để đối chiếu, không tự động gộp hay triệt tiêu.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tài Bạch, mục sao Thiên Lương.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOnF1YW5fbG9jOjI",
+      "publication": "released",
+      "contentDigest": "450229a27007b07de408cf03cc49a2e0e9003569ee257da47ae3c0ab6cd36904",
+      "publicContent": {
+        "starId": "tham_lang",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Tham Lang ghi khi Tham Lang rơi vào cung hãm tại Quan Lộc thì sách cổ luận theo hướng quan chức tham ô, thiếu thanh liêm trong công vụ."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Tham Lang tọa thủ tại cung Quan Lộc ở vị trí hãm địa theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (theo bảng này, Tham Lang chỉ hãm tại Tỵ hoặc Hợi, và ở hai cung Tỵ, Hợi sao Tham Lang luôn đồng cung với sao Liêm Trinh theo cách an sao truyền thống; các vị trí tồn nghi dấu phụ như Dần, Thìn được giữ trạng thái chưa giải quyết). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (cả hai hệ đều ghi Tỵ và Hợi là hãm địa, trong khi Tân Biên còn ghi hãm ở Tý, Ngọ, Mão, Dậu nhưng quy tắc này không áp dụng tại các cung đó).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ (trong đó câu nối tiếp của mục Tham Lang nêu gặp Kình Dương, Đà La, Địa Không, Địa Kiếp thì chuyển sang mức bình thường, còn Hỏa Tinh và Linh Tinh được loại trừ theo hàng rào an toàn chung). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận bất lợi về đạo đức công vụ theo văn phong cổ điển được giữ nguyên sắc thái thẳng thắn của nguyên văn, không làm nhẹ ý, nhưng chỉ để tham khảo truyền thống và không phải sự quy chụp hay phán xét đạo đức cá nhân thực tế.",
+        "sourceExplanationVi": "Câu gốc đặt vế cung hãm giữa vế đồng cung Tử Vi và vế gặp sát tinh bình thường trong mục Tham Lang cung Quan Lộc; độ sáng hãm được đối chiếu trực tiếp theo bảng quyển 2.",
+        "relationNoticeVi": "Tại hai vị trí Tỵ và Hợi, Tham Lang luôn đồng cung với Liêm Trinh; mục sao Liêm Trinh tại cung Quan Lộc lại ghi vế đồng cung Tham Lang theo chiều quyền quý chốn náo nhiệt. Hai lời luận khác chiều này được trình bày song song theo từng chính tinh và không tự động cộng trừ hay thay thế nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Tham Lang (đối chiếu bảng độ sáng Tham Lang quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng hãm địa đánh giá riêng theo bảng quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdToy",
+      "publication": "released",
+      "contentDigest": "889f862a61946855c14b9681f903da9e5a07970b1f90ee7ea1d0070251adf061",
+      "publicContent": {
+        "starId": "thien_luong",
+        "palace": "phu_mau",
+        "cohostStarIds": [
+          "thai_duong"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phụ Mẫu, mục sao Thiên Lương ghi khi Thiên Lương đồng cung với Thái Dương thì có sự hình khắc đối với song thân nhưng ứng vào giai đoạn muộn."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Lương và sao Thái Dương cùng tọa thủ tại cung Phụ Mẫu (hai sao này chỉ đồng cung ở Mão hoặc Dậu theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Phụ Mẫu xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ theo vế nối tiếp ngay sau câu gốc nói gặp tứ sát không kiếp thì lại khắc sớm. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Phụ Mẫu có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận bất lợi về hình khắc song thân theo truyền thống được giữ nguyên sắc thái thẳng thắn của sách cổ, không phải lời khẳng định về cha mẹ hay hoàn cảnh gia đình thực tế. Cần đọc kèm lưu ý chung của chương Phụ Mẫu.",
+        "sourceExplanationVi": "Câu gốc đặt vế đồng cung Thái Dương ở cuối mục sao Thiên Lương tại cung Phụ Mẫu, phân biệt rõ vế khắc muộn với vế gặp tứ sát không kiếp thì khắc sớm.",
+        "relationNoticeVi": "Mục sao Thái Dương tại cung Phụ Mẫu ghi trái chiều khi đồng cung Thiên Lương là không hình khắc; hai vế đối lập giữa hai mục chính tinh được trình bày song song để đối chiếu, không tự động gộp hay bù trừ. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phụ Mẫu (lời tổng luận đầu chương và mục sao Thiên Lương).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjI",
+      "publication": "released",
+      "contentDigest": "7e3eecf2e3e1bf5a81358eaf4d8a76b377770793dff1860c0140056e163e8c21",
+      "publicContent": {
+        "starId": "thai_duong",
+        "palace": "phu_mau",
+        "cohostStarIds": [
+          "thien_luong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phụ Mẫu, mục sao Thái Dương ghi khi Thái Dương đồng cung với Thiên Lương thì không có sự hình khắc đối với cha mẹ."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thái Dương và sao Thiên Lương cùng tọa thủ tại cung Phụ Mẫu (hai sao này chỉ đồng cung ở Mão hoặc Dậu theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Phụ Mẫu xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ theo cảnh báo lục sát tinh gây khắc cha mẹ sớm trong mục Thái Dương. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Phụ Mẫu có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về sự bình yên của cung Phụ Mẫu, không phải lời khẳng định về cha mẹ hay hoàn cảnh gia đình thực tế. Cần đọc kèm lưu ý chung của chương Phụ Mẫu.",
+        "sourceExplanationVi": "Vế đồng cung Thiên Lương nằm ở cuối mục sao Thái Dương tại cung Phụ Mẫu, không kèm điều kiện độ sáng hay giờ sinh riêng.",
+        "relationNoticeVi": "Mục sao Thiên Lương tại cung Phụ Mẫu ghi khác chiều khi đồng cung Thái Dương là hình khắc muộn; hai vế khác biệt giữa hai chính tinh được giữ độc lập song song, không tự động gộp hay cộng trừ. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phụ Mẫu (lời tổng luận đầu chương và mục sao Thái Dương).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6Mw",
+      "publication": "released",
+      "contentDigest": "5d31c46771e83e999eca12cc0b432235384800ec87ee2d283c257274cabc83eb",
+      "publicContent": {
+        "starId": "that_sat",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thất Sát ghi khi Thất Sát đóng ở vị trí miếu hoặc vượng thì đường võ chức nổi bật hiển hách, quyền quý không nhỏ, tuy nhiên lại không thích hợp cho người theo đường văn chức."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thất Sát đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc ở vị trí miếu hoặc vượng theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (các vị trí đơn thủ đạt điều kiện là Tý, Ngọ vượng địa và Dần, Thân, Tuất nhập miếu; cung Thìn còn tồn nghi dấu phụ nên được giữ trạng thái chưa giải quyết). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (trong đó Tân Biên ghi Tý, Ngọ, Dần, Thân là miếu địa nhưng ghi Tuất là hãm địa).",
+        "exclusionVi": "Theo hàng rào an toàn chung (dù câu mục Thất Sát không nêu riêng vế sát tinh), nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) thì lời luận không được áp dụng. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là nhận định hai chiều theo phân loại văn chức và võ chức cổ điển, giữ nguyên cả mặt quyền quý nổi bật lẫn hạn chế không hợp đường văn, không phải sự giới hạn nghề nghiệp thực tế.",
+        "sourceExplanationVi": "Câu mở đầu mục Thất Sát tại cung Quan Lộc đặt song song với hai vế đồng cung Vũ Khúc và Liêm Trinh, nên chỉ áp dụng riêng cho thế đơn thủ khi đạt miếu hoặc vượng.",
+        "relationNoticeVi": "Quy tắc này đứng tách biệt với hai lời luận đồng cung Vũ Khúc và Liêm Trinh của sao Thất Sát tại cung Quan Lộc; sự khác biệt nhãn độ sáng giữa Toàn Thư quyển 2 và Tân Biên (đặc biệt tại cung Tuất) được nêu minh bạch.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thất Sát (đối chiếu bảng độ sáng Thất Sát quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng miếu vượng đánh giá riêng theo bảng quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6cGhhX3F1YW46cXVhbl9sb2M6Ng",
+      "publication": "released",
+      "contentDigest": "88dc48cfbf4aa0d0d739c6335e03d4f8f6a84c1ae541d3133834a6769c41f52f",
+      "publicContent": {
+        "starId": "pha_quan",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Phá Quân ghi khi Phá Quân đóng ở vị trí miếu hoặc vượng thì đường võ chức nổi trội, khí thế hiên ngang và dễ đạt thành tựu."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Phá Quân đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc ở vị trí miếu hoặc vượng theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (các vị trí đơn thủ đạt điều kiện là Tý, Ngọ nhập miếu và Thìn, Tuất vượng địa; cung Thân còn tồn nghi dấu phụ nên được giữ trạng thái chưa giải quyết). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (trong đó Tân Biên ghi Tý, Ngọ là miếu địa còn Thìn, Tuất là đắc địa).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ (trong đó mục Phá Quân nêu rõ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chuyển sang mức bình thường, còn Địa Không và Địa Kiếp được loại trừ theo hàng rào an toàn chung). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo bối cảnh võ chức cổ điển, không phải sự bảo đảm chắc chắn về chức vị hay lựa chọn nghề nghiệp thực tế.",
+        "sourceExplanationVi": "Câu mở đầu mục Phá Quân tại cung Quan Lộc áp dụng cho thế đơn thủ miếu vượng, tách riêng với các vế đồng cung Vũ Khúc, Tử Vi và Liêm Trinh trong cùng dòng.",
+        "relationNoticeVi": "Quy tắc này tách biệt với các lời luận đồng cung Tử Vi và Liêm Trinh của sao Phá Quân tại cung Quan Lộc; sự khác biệt nhãn độ sáng giữa Toàn Thư quyển 2 và Tân Biên tại Thìn, Tuất được nêu minh bạch.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Phá Quân (đối chiếu bảng độ sáng Phá Quân quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng miếu vượng đánh giá riêng theo bảng quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoz",
+      "publication": "released",
+      "contentDigest": "69772a795e13df6b75e2e8e577d7e9144e4243e8f648902fb1cfca8351b04dee",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "thien_tuong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Liêm Trinh ghi khi Liêm Trinh đồng cung với Thiên Tướng (cùng mẫu câu ghép với Thiên Phủ) thì chủ công danh phú quý, vinh hiển rực rỡ."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh và sao Thiên Tướng cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Tý hoặc Ngọ theo cách an sao truyền thống).",
+        "exclusionVi": "Theo hàng rào an toàn chung (dù câu mục Liêm Trinh không nêu riêng vế sát tinh), nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) thì lời luận không được áp dụng. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về danh vị và sự phú quý trên đường công danh, không phải sự bảo đảm tuyệt đối trong đời sống thực tế.",
+        "sourceExplanationVi": "Câu cuối mục Liêm Trinh tại cung Quan Lộc gộp chung hai trường hợp đồng cung Thiên Tướng hoặc Thiên Phủ (hai sao không thể cùng lúc đồng cung với Liêm Trinh); quy tắc này tách riêng trường hợp đồng cung Thiên Tướng.",
+        "relationNoticeVi": "Mục sao Thiên Tướng tại cung Quan Lộc cũng đã phát hành lời luận đồng cung Liêm Trinh theo chiều quyền quý nổi bật; hai mục được giữ tách biệt theo từng chính tinh và không tự động cộng điểm.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzo0",
+      "publication": "released",
+      "contentDigest": "3f5e35f747b7409a56904e14ec5e1e0377f61f13581159a1d72795acd362d9e3",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "thien_phu"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Liêm Trinh ghi khi Liêm Trinh đồng cung với Thiên Phủ (cùng mẫu câu ghép với Thiên Tướng) thì chủ công danh phú quý, vinh hiển rực rỡ."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh và sao Thiên Phủ cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Thìn hoặc Tuất theo cách an sao truyền thống).",
+        "exclusionVi": "Theo hàng rào an toàn chung (dù câu mục Liêm Trinh không nêu riêng vế sát tinh), nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) thì lời luận không được áp dụng. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về danh vị và phú quý trên đường sự nghiệp, không phải cam kết chắc chắn cho từng cá nhân.",
+        "sourceExplanationVi": "Câu cuối mục Liêm Trinh tại cung Quan Lộc nêu gộp hai trường hợp đồng cung Thiên Tướng hoặc Thiên Phủ; quy tắc này tách riêng trường hợp đồng cung Thiên Phủ tại Thìn hoặc Tuất.",
+        "relationNoticeVi": "Mục sao Thiên Phủ tại cung Quan Lộc cũng có vế đồng cung Liêm Trinh chủ quyền quý; mỗi sao giữ mục đọc riêng biệt và không tự động gộp.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzo1",
+      "publication": "released",
+      "contentDigest": "1743dec531d2601a44e0f1b92c7d7a8313b6df56adc60f4cbd8c8e1298bc1618",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Liêm Trinh ghi khi Liêm Trinh đóng ở vị trí nhập miếu tại Quan Lộc thì theo đường võ chức có quyền quý nhưng không giữ được lâu bền."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc và ở vị trí nhập miếu theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (thế đơn thủ nhập miếu chỉ rơi vào cung Thân; vị trí Dần đơn thủ ở mức bình hòa). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (trong đó Tân Biên ghi Thân là vượng địa).",
+        "exclusionVi": "Theo hàng rào an toàn chung (dù câu mục Liêm Trinh không nêu riêng vế sát tinh), nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) thì lời luận không được áp dụng. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận pha trộn theo sách cổ, ghi nhận song song cả quyền quý võ chức lẫn hạn chế khó bền lâu, không phải sự khẳng định chắc chắn về độ bền công danh thực tế.",
+        "sourceExplanationVi": "Câu mở đầu mục Liêm Trinh tại cung Quan Lộc tách riêng với các vế đồng cung Tham Lang, Thất Sát, Thiên Tướng và Thiên Phủ trong cùng dòng, nên chỉ áp dụng cho thế đơn thủ nhập miếu.",
+        "relationNoticeVi": "Quy tắc này chỉ áp cho Liêm Trinh đơn thủ nhập miếu tại cung Thân; sự khác biệt nhãn độ sáng giữa Toàn Thư quyển 2 và Tân Biên tại Thân được nêu minh bạch, còn khi Liêm Trinh đồng cung chính tinh khác thì dùng các mục đồng cung tương ứng.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Liêm Trinh (đối chiếu bảng độ sáng Liêm Trinh quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng nhập miếu đánh giá riêng theo bảng quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjI",
+      "publication": "released",
+      "contentDigest": "236b1bcb534a08049f34021d785aa9ca52b48dea9f58957ba7fe9b3c350d7303",
+      "publicContent": {
+        "starId": "thien_phu",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Phủ ghi khi Thiên Phủ đồng cung với Liêm Trinh (cùng mẫu câu ghép với Vũ Khúc) thì chủ quyền quý trên đường quan lộc."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Phủ và sao Liêm Trinh cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Thìn hoặc Tuất theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), hoặc Đại Hao, Tiểu Hao, lời luận bị loại trừ vì mục Thiên Phủ nêu không gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Không và Hao mới trọn vẹn tốt đẹp, còn gặp Địa Không, Địa Kiếp thì chuyển sang mức bình thường. Chữ “Hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (không tính Phá Quân là “Hao”), đồng thời ghi nhận cách đọc khác của trường phái chỉ tính Đại Hao. Chữ “Không” đứng riêng trong câu gốc được hiểu là Địa Không, đồng thời ghi nhận cách đọc khác của trường phái coi chữ “Không” là Tuần Không hoặc Triệt Lộ Không Vong (chưa được tính trong quy tắc này). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết; Đại Hao, Tiểu Hao và năm phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Quan Lộc. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về vị thế và quyền quý sự nghiệp, không phải bảo đảm tuyệt đối về chức vụ thực tế.",
+        "sourceExplanationVi": "Câu gốc mục Thiên Phủ tại cung Quan Lộc gộp chung hai cặp đồng cung Liêm Trinh hoặc Vũ Khúc; quy tắc này tách riêng cặp đồng cung Liêm Trinh tại Thìn hoặc Tuất.",
+        "relationNoticeVi": "Mục sao Liêm Trinh tại cung Quan Lộc cũng có vế đồng cung Thiên Phủ theo chiều phú quý vinh hiển; hai mục giữ tách biệt theo từng chính tinh và không cộng trừ.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Phủ.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjM",
+      "publication": "released",
+      "contentDigest": "2bcc88f6d925d3a5cac5efb064bb6270a25695f99b1aa054967a192fcc176169",
+      "publicContent": {
+        "starId": "thien_phu",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "vu_khuc"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Phủ ghi khi Thiên Phủ đồng cung với Vũ Khúc (cùng mẫu câu ghép với Liêm Trinh) thì chủ quyền quý trên đường quan lộc."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Phủ và sao Vũ Khúc cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Tý hoặc Ngọ theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), hoặc Đại Hao, Tiểu Hao, lời luận bị loại trừ vì mục Thiên Phủ nêu không gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Không và Hao mới trọn vẹn tốt đẹp, còn gặp Địa Không, Địa Kiếp thì chuyển sang mức bình thường. Chữ “Hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (không tính Phá Quân là “Hao”), đồng thời ghi nhận cách đọc khác của trường phái chỉ tính Đại Hao. Chữ “Không” đứng riêng trong câu gốc được hiểu là Địa Không, đồng thời ghi nhận cách đọc khác của trường phái coi chữ “Không” là Tuần Không hoặc Triệt Lộ Không Vong (chưa được tính trong quy tắc này). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết; Đại Hao, Tiểu Hao và năm phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Quan Lộc. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về vị thế sự nghiệp, không phải khẳng định chắc chắn về địa vị của một cá nhân.",
+        "sourceExplanationVi": "Câu gốc mục Thiên Phủ tại cung Quan Lộc gộp chung hai trường hợp đồng cung Liêm Trinh hoặc Vũ Khúc; quy tắc này tách riêng trường hợp đồng cung Vũ Khúc tại Tý hoặc Ngọ.",
+        "relationNoticeVi": "Mục sao Vũ Khúc tại cung Quan Lộc không nêu riêng vế đồng cung Thiên Phủ (và có câu cuối nhắc đến Hóa Kỵ vốn không xét trong quy tắc của Thiên Phủ); đây là ghi chép một chiều từ mục Thiên Phủ và được giữ độc lập.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Phủ.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnF1YW5fbG9jOjQ",
+      "publication": "released",
+      "contentDigest": "72b8817f1146c328b08e5cb3d2f1062424b662096ef6380e69cebb763f0e07cc",
+      "publicContent": {
+        "starId": "thien_phu",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Phủ ghi khi Thiên Phủ đứng đơn thủ ở vị trí nhập miếu thì dù theo đường văn chức hay võ chức đều thuận lợi tốt đẹp."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Phủ đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc và ở vị trí nhập miếu (quy về bậc miếu) theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (các vị trí đơn thủ nhập miếu là Sửu, Mão và Mùi). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn độ sáng hiển thị trên lá số theo Tân Biên (trong đó Tân Biên ghi Sửu và Mão là bình hòa, còn Mùi là đắc địa).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), hoặc Đại Hao, Tiểu Hao, lời luận bị loại trừ theo câu nối tiếp nói không gặp sát, không, hao mới trọn vẹn và gặp Không Kiếp thì bình thường. Chữ “Hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (không tính Phá Quân là “Hao”), đồng thời ghi nhận cách đọc khác của trường phái chỉ tính Đại Hao. Chữ “Không” đứng riêng trong câu gốc được hiểu là Địa Không, đồng thời ghi nhận cách đọc khác của trường phái coi chữ “Không” là Tuần Không hoặc Triệt Lộ Không Vong (chưa được tính trong quy tắc này). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết; Đại Hao, Tiểu Hao và năm phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Quan Lộc. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về sự hanh thông nghề nghiệp cả văn lẫn võ, không phải bảo đảm tuyệt đối cho mọi hoàn cảnh thực tế.",
+        "sourceExplanationVi": "Câu mở đầu mục Thiên Phủ tại cung Quan Lộc đi cùng các vế đồng cung Tử Vi, Liêm Trinh và Vũ Khúc nên chỉ áp dụng cho thế đơn thủ nhập miếu.",
+        "relationNoticeVi": "Quy tắc này đứng độc lập với các lời luận đồng cung Tử Vi, Liêm Trinh và Vũ Khúc của sao Thiên Phủ tại cung Quan Lộc; sự khác biệt nhãn độ sáng giữa Toàn Thư quyển 2 và Tân Biên tại Sửu, Mão, Mùi được nêu minh bạch.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Phủ (đối chiếu bảng độ sáng Thiên Phủ quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng nhập miếu đánh giá riêng theo bảng quyển 2, khác với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6Mw",
+      "publication": "released",
+      "contentDigest": "8a04dd54629d5a0471bc9ab7f360a1964f5f488020812a4a8ee559ca1f19bd8c",
+      "publicContent": {
+        "starId": "thien_co",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "thien_luong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Cơ ghi khi Thiên Cơ đồng cung với Thiên Lương thì có tài năng cả về văn lẫn võ trên đường công danh."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Cơ và sao Thiên Lương cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Thìn hoặc Tuất theo cách an sao truyền thống).",
+        "exclusionVi": "Bản chép điện tử mục Thiên Cơ tại cung Quan Lộc ghi vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì thích hợp, tuy nhiên có bản in cổ ghi ngược lại là không gặp bốn sát tinh này mới thích hợp nên nghĩa và sắc thái cát hung của vế ấy còn chưa thống nhất; đồng thời mục Thiên Lương đối ứng cũng ghi gặp lục sát tinh thì bình thường. Theo hàng rào an toàn chung, quy tắc đồng cung này không áp dụng khi tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về sự linh hoạt tài năng văn võ, không phải sự khẳng định chắc chắn về năng lực hay thành công thực tế.",
+        "sourceExplanationVi": "Vế đồng cung Thiên Lương nằm ở giữa dòng mục Thiên Cơ tại cung Quan Lộc, tách riêng với các vế đơn thủ nhập miếu và cung hãm.",
+        "relationNoticeVi": "Mục sao Thiên Lương tại cung Quan Lộc cũng đã phát hành lời luận đồng cung Thiên Cơ theo chiều quý hiển nổi bật; hai mục được tách riêng theo từng chính tinh và không tự động gộp.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Cơ.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6NA",
+      "publication": "released",
+      "contentDigest": "baf2f845460aab476ad9278fc9c96d784aead5a545d2341d5eed9989b34fc00f",
+      "publicContent": {
+        "starId": "thien_co",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Cơ ghi khi Thiên Cơ đồng cung với Thái Âm thì thanh danh vang dội ở nơi xa hoặc vùng biên địa."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Cơ và sao Thái Âm cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Dần hoặc Thân theo cách an sao truyền thống).",
+        "exclusionVi": "Bản chép điện tử mục Thiên Cơ tại cung Quan Lộc ghi vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì thích hợp, tuy nhiên có bản in cổ ghi ngược lại là không gặp bốn sát tinh này mới thích hợp nên nghĩa và sắc thái cát hung của vế ấy còn chưa thống nhất. Theo hàng rào an toàn chung, quy tắc đồng cung này không áp dụng khi tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo hình ảnh thanh danh nơi biên địa của sách cổ, không phải lời tiên đoán chắc chắn về vị trí công tác hay danh tiếng thực tế.",
+        "sourceExplanationVi": "Vế đồng cung Thái Âm đứng liền sau vế đồng cung Thiên Lương trong mục Thiên Cơ cung Quan Lộc, tách biệt với các vế đơn thủ miếu hãm.",
+        "relationNoticeVi": "Mục sao Thái Âm tại cung Quan Lộc lại ghi vế đồng cung Thiên Cơ theo hướng tiến thân trong chỗ ồn ã và lập thân ở ngạch thư lại hành chính; hai góc nhìn khác sắc thái này được giữ độc lập song song để đối chiếu.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Cơ.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6OA",
+      "publication": "released",
+      "contentDigest": "c6c2872c9ac22156625b614cc55f047b4e990949c296427d478039128b37575e",
+      "publicContent": {
+        "starId": "thien_tuong",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Tướng ghi khi Thiên Tướng đứng đơn thủ tại đất hãm ở cung Quan Lộc thì đường sự nghiệp dễ gặp cảnh thành bại, trồi sụt không ổn định."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Tướng đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc và ở vị trí hãm địa theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (hai vị trí hãm địa của Thiên Tướng là Mão và Dậu). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (cả hai hệ đều ghi Mão và Dậu là hãm địa).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ vì câu cuối mục Thiên Tướng nêu riêng mức nặng hơn là có sự biếm trích, giáng chức khi gặp lục sát tinh. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận bất lợi theo sách cổ về sự thăng trầm thành bại trong công việc, được giữ nguyên sắc thái cảnh báo và không phải dự đoán định mệnh chắc chắn.",
+        "sourceExplanationVi": "Vế đất hãm thành bại đứng ngay sau vế nhập miếu ở dòng đầu mục Thiên Tướng tại cung Quan Lộc và tách riêng với ba vế đồng cung Tử Vi, Vũ Khúc và Liêm Trinh.",
+        "relationNoticeVi": "Quy tắc này chỉ áp cho Thiên Tướng đơn thủ ở vị trí hãm địa (Mão hoặc Dậu), tách biệt với các vế đơn thủ nhập miếu và đồng cung chính tinh khác.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Tướng (đối chiếu bảng độ sáng Thiên Tướng quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng hãm địa đánh giá riêng theo bảng quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6OQ",
+      "publication": "released",
+      "contentDigest": "169299968e68ca9ea7a83993606fcbc91180341e1328d0a2db7cdcd0f532e059",
+      "publicContent": {
+        "starId": "thien_tuong",
+        "palace": "quan_loc",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Tướng ghi khi Thiên Tướng đứng đơn thủ ở vị trí nhập miếu thì hợp cả văn chức lẫn võ chức, hưởng bổng lộc dồi dào."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Tướng đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc và ở vị trí nhập miếu theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (thế đơn thủ nhập miếu rơi vào cung Sửu; hai vị trí Tý, Ngọ đồng cung Liêm Trinh và Dần, Thân đồng cung Vũ Khúc có mục riêng). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (trong đó Tân Biên ghi Sửu là đắc địa).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ theo vế cuối mục Thiên Tướng nói gặp lục sát tinh dễ bị giáng chức. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo hình ảnh bổng lộc cổ điển, không phải sự bảo đảm chắc chắn về thu nhập hay chức vụ thực tế.",
+        "sourceExplanationVi": "Câu mở đầu mục Thiên Tướng tại cung Quan Lộc áp dụng riêng cho thế đơn thủ nhập miếu, tách biệt với vế hãm địa và ba vế đồng cung Tử Vi, Vũ Khúc, Liêm Trinh.",
+        "relationNoticeVi": "Quy tắc này chỉ áp cho Thiên Tướng đơn thủ nhập miếu; sự khác biệt nhãn độ sáng giữa Toàn Thư quyển 2 và Tân Biên tại cung Sửu được nêu minh bạch, còn các thế đồng cung Vũ Khúc, Tử Vi và Liêm Trinh được đánh giá theo các quy tắc đồng cung riêng.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Tướng (đối chiếu bảng độ sáng Thiên Tướng quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng nhập miếu đánh giá riêng theo bảng quyển 2 Toàn Thư, khác với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzoy",
+      "publication": "released",
+      "contentDigest": "c986dce499055621ad8bf91307956e5995ad2323dbaaa9fae9832bcd94507d44",
+      "publicContent": {
+        "starId": "vu_khuc",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "tham_lang"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Vũ Khúc ghi khi Vũ Khúc đồng cung với Tham Lang thì sách cổ luận là mẫu quan chức dễ vướng vào tham ô, bất liêm trong công vụ."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Vũ Khúc và sao Tham Lang cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) hoặc Hóa Kỵ bản mệnh, lời luận bị loại trừ vì câu cuối mục Vũ Khúc nêu riêng tình huống gặp Đà La, Linh Tinh, Địa Kiếp hoặc Hóa Kỵ thì công danh vô phận, kết hợp hàng rào an toàn lục sát tinh chung. Chữ “Kỵ” trong câu gốc được hiểu là sao Hóa Kỵ của lá số gốc theo thiên can năm sinh (có cách đọc thiểu số coi “Kỵ” là Đà La, vốn đã nằm trong nhóm lục sát tinh loại trừ trực tiếp ở trên). Các bảng an Tứ Hóa được lấy từ ngoài quyển 2 Tử Vi Đẩu Số Toàn Thư (gồm hệ bản in Toàn Thư thời Minh và thời Thanh, bản Tân Biên, bảng Nam phái hiện đại và bộ máy an sao); hệ thống đối chiếu đồng thời cả năm bảng đã đăng ký trên toàn bộ biểu thức và giữ trạng thái chưa giải quyết nếu bất đồng giữa các bảng làm thay đổi kết quả (trong bộ năm bảng có điểm bất đồng ở can Canh Hóa Kỵ giữa Thiên Tướng và Thiên Đồng). Nếu lục sát tinh chỉ ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết; Hóa Kỵ và năm phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Quan Lộc. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận bất lợi về liêm chính công vụ theo văn phong cổ điển được giữ nguyên sắc thái thẳng thắn của nguyên văn, không làm nhẹ ý, nhưng chỉ để tham khảo truyền thống và không phải sự quy chụp đạo đức cá nhân.",
+        "sourceExplanationVi": "Câu gốc đặt vế đồng cung Tham Lang ngay giữa mục Vũ Khúc tại cung Quan Lộc, tách riêng với các vế đồng cung Phá Quân và Thất Sát.",
+        "relationNoticeVi": "Mục sao Tham Lang tại cung Quan Lộc không nêu riêng vế đồng cung Vũ Khúc; đây là ghi chép một chiều từ phía mục Vũ Khúc và được giữ độc lập.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Vũ Khúc.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; năm bảng an Tứ Hóa dùng để đối chiếu Hóa Kỵ được lấy từ ngoài quyển 2 Tử Vi Đẩu Số Toàn Thư."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDoy",
+      "publication": "released",
+      "contentDigest": "128cc789b65b7c7043f6c55cde90e1fa3e87542be561a515f9083d22d4da4b64",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "thien_tuong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tài Bạch, mục sao Liêm Trinh ghi khi Liêm Trinh đồng cung với Thiên Tướng thì tài lộc đầy đủ, kho lẫm sung túc."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh và sao Thiên Tướng cùng tọa thủ tại cung Tài Bạch (hai sao này chỉ đồng cung ở Tý hoặc Ngọ theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Tài Bạch xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), hoặc Thiên Không, Đại Hao, Tiểu Hao, thì lời luận bị loại trừ theo vế cuối mục Liêm Trinh cảnh báo khi gặp Hao, Địa Kiếp và Thiên Không thì thường phá tài chốn quan phủ, kết hợp hàng rào an toàn lục sát tinh chung. Chữ “Hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (không tính Phá Quân là “Hao”), đồng thời ghi nhận cách đọc khác của trường phái chỉ tính Đại Hao. Cụm “Thiên Không” trong câu gốc được loại trừ theo cả sao Thiên Không lẫn sao Địa Không (ghi nhận sự giao thoa giữa sao Thiên Không riêng biệt và cách gọi Thiên Không – Địa Kiếp trong quyển 2), đồng thời ghi nhận cách đọc khác của trường phái hiểu “Không” là Tuần Không hoặc Triệt Lộ Không Vong (chưa được tính trong quy tắc này). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Tài Bạch có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết; Thiên Không, Đại Hao, Tiểu Hao và bảy phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Tài Bạch. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo hình ảnh kho lẫm đầy đủ của sách cổ, không phải sự bảo đảm chắc chắn về mức tài sản thực tế.",
+        "sourceExplanationVi": "Vế đồng cung Thiên Tướng đứng ngay trước câu cảnh báo Hao, Địa Kiếp và Thiên Không ở dòng thứ hai mục Liêm Trinh tại cung Tài Bạch.",
+        "relationNoticeVi": "Mục sao Thiên Tướng tại cung Tài Bạch ghi vế đồng cung Liêm Trinh theo hướng buôn bán sinh tài; hai mục được tách biệt theo từng chính tinh và không tự động gộp.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tài Bạch, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDoz",
+      "publication": "released",
+      "contentDigest": "d966e588b7cc00d5d1178ed1be1235c186bfc5da32ada5f529463ec90b3b98aa",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "that_sat"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tài Bạch, mục sao Liêm Trinh ghi khi Liêm Trinh đồng cung với Thất Sát thì tiền bạc được tạo lập trong môi trường bận rộn, náo động và có tính tranh đua."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh và sao Thất Sát cùng tọa thủ tại cung Tài Bạch (hai sao này chỉ đồng cung ở Sửu hoặc Mùi theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Tài Bạch xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), hoặc Thiên Không, Đại Hao, Tiểu Hao, thì lời luận bị loại trừ theo vế cuối mục Liêm Trinh cảnh báo khi gặp Hao, Địa Kiếp và Thiên Không thì thường phá tài chốn quan phủ, kết hợp hàng rào an toàn lục sát tinh chung. Chữ “Hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (không tính Phá Quân là “Hao”), đồng thời ghi nhận cách đọc khác của trường phái chỉ tính Đại Hao. Cụm “Thiên Không” trong câu gốc được loại trừ theo cả sao Thiên Không lẫn sao Địa Không (ghi nhận sự giao thoa giữa sao Thiên Không riêng biệt và cách gọi Thiên Không – Địa Kiếp trong quyển 2), đồng thời ghi nhận cách đọc khác của trường phái hiểu “Không” là Tuần Không hoặc Triệt Lộ Không Vong (chưa được tính trong quy tắc này). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Tài Bạch có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết; Thiên Không, Đại Hao, Tiểu Hao và bảy phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Tài Bạch. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là mô tả mang sắc thái vừa có thu hoạch vừa nhiều tất bật cạnh tranh theo sách cổ, không phải dự báo chắc chắn về môi trường kiếm sống thực tế.",
+        "sourceExplanationVi": "Vế đồng cung Thất Sát mở đầu dòng thứ hai mục Liêm Trinh tại cung Tài Bạch, đứng trước câu cảnh báo Hao, Địa Kiếp và Thiên Không, tách biệt với vế ở Dần Thân và vế đồng cung Thiên Tướng.",
+        "relationNoticeVi": "Chương cung Tài Bạch trong bản chép này không có mục riêng cho sao Thất Sát; ghi chép này chỉ đến từ phía mục Liêm Trinh và đứng độc lập với bản suy dẫn của Thất Sát.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tài Bạch, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0aGllbl9kaToy",
+      "publication": "released",
+      "contentDigest": "385bdc039ec995ad79693c3cd7fd79f8be6874bf379ec7d228bf8c61b2134e2a",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "thien_di",
+        "cohostStarIds": [
+          "thien_tuong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Thiên Di, mục sao Liêm Trinh ghi khi Liêm Trinh đồng cung với Thiên Tướng thì ra ngoài ở thế năng động, đi lại giao tiếp sẽ gặp điều cát lợi."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh và sao Thiên Tướng cùng tọa thủ tại cung Thiên Di (hai sao này chỉ đồng cung ở Tý hoặc Ngọ theo cách an sao truyền thống), và toàn bộ bốn cung tam phương tứ chính của cung Thiên Di vắng mặt nhóm hung sát được kiểm soát thận trọng.",
+        "exclusionVi": "Cuối mục Liêm Trinh cung Thiên Di ghi cảnh báo rất nặng về việc gặp Kình Dương, Đà La cùng hung sát tại tam phương dễ bỏ mạng nơi đất khách. Theo quy ước loại trừ thận trọng bao trùm cả tam phương tứ chính: nếu bất kỳ sao nào trong tám hung sát chính (Thiên Hình, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Kiếp Sát) xuất hiện ở bản cung, cung đối diện hoặc hai cung tam hợp của cung Thiên Di thì lời luận bị loại trừ. Nếu không có tám sao trên nhưng tam phương tứ chính có Hóa Kỵ (đối chiếu đồng thời cả năm bảng Tứ Hóa ngoài quyển 2, giữ chưa giải quyết khi các bảng bất đồng như can Canh), Thiên Không, Bạch Hổ, Đại Hao, Tiểu Hao hoặc Phá Toái, hoặc bản cung Thiên Di có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết.",
+        "cautionVi": "Sách cổ ghi cảnh báo rất nặng khi Liêm Trinh cung Thiên Di gặp Kình Dương, Đà La và hung sát hội chiếu; sắc thái nghiêm trọng này được giữ nguyên, còn lời thuận lợi khi ra ngoài chỉ mang tính tham khảo truyền thống, không phải bảo đảm an toàn hay dự đoán tính mạng.",
+        "sourceExplanationVi": "Vế đồng cung Thiên Tướng đứng ngay trước cảnh báo hung sát cuối dòng mục Liêm Trinh cung Thiên Di và áp dụng cùng hàng rào kiểm soát tam phương tứ chính.",
+        "relationNoticeVi": "Mục sao Thiên Tướng tại cung Thiên Di ghi riêng vế đồng cung Liêm Trinh gặp tứ sát thì chiêu thị phi tiểu nhân; hai mục được tách độc lập theo từng chính tinh.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Thiên Di, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; áp dụng quy ước loại trừ thận trọng trên tam phương tứ chính và đối chiếu năm bảng Tứ Hóa ngoài quyển 2."
       },
       "provenance": {
         "sourceAuthentication": "unverified",

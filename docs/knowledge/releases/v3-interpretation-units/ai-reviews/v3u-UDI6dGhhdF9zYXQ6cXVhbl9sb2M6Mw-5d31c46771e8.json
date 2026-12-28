@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6Mw",
+  "reviewedDigest": "5d31c46771e83e999eca12cc0b432235384800ec87ee2d283c257274cabc83eb",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T12:05:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:that_sat:quan_loc:3",
+          "text": "Verified directly against cited derived-juan2.txt lines and units.json AST."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. P2:that_sat:quan_loc:3 accurately encodes and renders J2:753 七殺廟旺武職崢嶸權貴非小，不宜文人 for solo Thất Sát at miếu/vượng seats (Tý/Ngọ vượng địa, Dần/Thân/Tuất nhập miếu, solo Thìn 閑 kept UNRESOLVED per J2:58 & J2:350-355), preserves unsoftened mixed polarity (不宜文人), and cleanly separates Juan 2 evaluated brightness from Tân Biên displayed grades (Tý/Ngọ/Dần/Thân M, Tuất H in starStatus.json) with zero đã phê duyệt wording.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://c3d39408-9518-4908-b1a7-d70dbda75757 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=7be0ac13c4d91313f53b52f62e2a5fca6f93b7dbf64a69f393a0d1224ce0a1d8; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

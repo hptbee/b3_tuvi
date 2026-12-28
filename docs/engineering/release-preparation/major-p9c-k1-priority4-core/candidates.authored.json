@@ -1,0 +1,4232 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "major-p9c-k1-priority4-core",
+  "about": "Phase 9C Batch K1 pure-J2 major contextual readings: Lead Case 1 (Thiên Lương Tài Bạch), Lead Case 2 (Tham Lang Quan Lộc), Symmetry Pair 1 (Thái Dương+Thiên Lương Phụ Mẫu), Quan Lộc Tier-A solo+co-host expansion, Tài Bạch Liêm Trinh co-hosts, and Thiên Di Liêm Trinh co-hosts.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-argon",
+    "model": "gemini-neon-execution"
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-major-p9c-k1/units.json",
+    "sha256": "d444a3a4a3d4a959f19cc3762cb01f30305ce2d0c0068fff41bfb3d95c1e58f1"
+  },
+  "sources": [
+    {
+      "id": "J2-57",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 57,
+      "endLine": 57,
+      "sha256": "1cb5f0be979a48baa40882fcf15611afd00dc4ae0d44534af70a2359aa492166",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "紫微在子辰亥為閑宮，貪狼在寅辰為閑宮，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-58",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 58,
+      "endLine": 58,
+      "sha256": "0d5cbcc1378884679695ecee53d991b02552290a3718a6a1651693ed944abd27",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天相在辰戌為閑宮，七殺在辰亥為閑宮，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-60",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 60,
+      "endLine": 60,
+      "sha256": "c2fd4f13adea8ac3916633850e663485c5380afb4a286d1bf964c9ff8499a28e",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "破軍在巳申為閑宮，武曲在申為閑宮。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-92",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 92,
+      "endLine": 92,
+      "sha256": "e038d04f1fc57b029c760f14467876d20ad640e2ade83a44a04953b4a7ca2638",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天空地劫屬火",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-220",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 220,
+      "endLine": 220,
+      "sha256": "b95849cbf7b586bc4d331f9bbda8bb6f53ce52cb320d698700794ada8320c0ed",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "子午宮和平，與天相同度，丁己甲生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-221",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 221,
+      "endLine": 221,
+      "sha256": "e88409f526da72155d4a494ee04262a7d89916c0c4b8c20dea01ddabd67b1d49",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "卯酉宮和平，與破軍同度，乙辛癸生人吉。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-222",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 222,
+      "endLine": 222,
+      "sha256": "3bdc792026c128091741688c2988e9cea577638b5a56bb57f96f4a85d9c7d3e5",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "寅宮和平，甲庚己生人貴格。申宮入廟甲庚戊生人貴格，丙生人次之。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-223",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 223,
+      "endLine": 223,
+      "sha256": "f15742839c121335ced7a86dce17c25538898201f0e89abbbb5feec861b5d0bb",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "巳亥宮陷地，甲己丙戊生人福不耐久。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-224",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 224,
+      "endLine": 224,
+      "sha256": "f737dde50b5b7e03a5ee51620c5a969c5f256c3cbc0d39ce866b55b7c065ff76",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "辰戌宮利益，與天府同度，甲庚生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-225",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 225,
+      "endLine": 225,
+      "sha256": "feb1058c0e6d2499ee7487950a656d39a9bf46e0ddeaa058feaffcd76e6f13ed",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "丑未宮利益，與七殺同度，加吉星財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-237",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 237,
+      "endLine": 237,
+      "sha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天府土，南鬥化令星，為財帛主。為人面方圓，容紅齒白，心性溫和，聰明俊秀，博學機變，能解一切災厄。 喜紫微昌曲左右祿存魁鉞權祿，居廟旺必中高第。羊陀火鈴會合好詐。 命坐寅午戌亥卯未，六己生人貴格。 若居巳酉丑宮，乙丙戊辛生人，文武財官格，如亥卯未辰酉宮安命者，甲庚生人不貴，先大後小，有始無終。 女命清白機巧，旺夫益子，遇紫微左右同垣極美，作命婦論。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-238",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 238,
+      "endLine": 238,
+      "sha256": "a685417297ca9bf7a444230e1d6d3e78a0fea159d46a448ac55a0621000fdcb2",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "子午宮與武曲同度，丁己癸生人為福，財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-239",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 239,
+      "endLine": 239,
+      "sha256": "803a5b15ce1edda44e874bf1459457a7b843c1b7202f8b923a899e8bca32bb8f",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "卯宮入廟，酉宮旺地，乙丙辛生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-240",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 240,
+      "endLine": 240,
+      "sha256": "ef7981f0168db441a3752c50a2795128fa39f17a192a5a27098f5e26d0e57b7e",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "寅宮入廟，申宮得地，與紫微同度，丁己生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-241",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 241,
+      "endLine": 241,
+      "sha256": "a0eac2e4b812eee311794a50608dd9bf76e4e006a7dd7145e4c3bbf49b607138",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "巳亥宮得地，乙丙戊辛生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-242",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 242,
+      "endLine": 242,
+      "sha256": "5f546defb4a5090ffee8868678bd17f89a2bce967f01d710529963432d23d99c",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "辰戌宮入廟，與廉貞同度，甲庚壬生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-243",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 243,
+      "endLine": 243,
+      "sha256": "dc1ae12dca7e5588a97db7860440008bc3d889cf9395df5fb728f852c53bdf7c",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "丑未宮入廟加吉星財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-273",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 273,
+      "endLine": 273,
+      "sha256": "28be167259475367b7da7c54926b7dbc2f2101e5cebea6e2005ba3427fc26e2b",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "子午宮旺地，丁己生人福厚，丙戊庚生寅申人下局。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-274",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 274,
+      "endLine": 274,
+      "sha256": "50b84e67786db0519ce91567ee585ff91b3aa5380e15e4070bf257fd63b6ce23",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "卯酉宮利益，與紫微同度，見火星貴，乙辛己生人宜之，財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-275",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 275,
+      "endLine": 275,
+      "sha256": "2c020b5a978dbf09940938d04f91d20e4072a532a904149e58e98833d419d9af",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "寅申宮和平，庚生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-276",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 276,
+      "endLine": 276,
+      "sha256": "8f5856c7807e0d22066bf7e98671b15d5597aad4650433b09abbbd9fd3b48c83",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "巳亥宮陷地，與廉貞同度，丙戊壬生人為福不耐久。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-277",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 277,
+      "endLine": 277,
+      "sha256": "66b80bef4755796bcacb5a152607591fad60da9cd0798878a2840121ac2cfed3",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "辰戌宮入廟，戊己生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-278",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 278,
+      "endLine": 278,
+      "sha256": "b6d230e17c6adf95244ea5388b1ab963f41da69ca3f3edd8a1423ee3fff2e4cd",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "丑未宮入廟，與武曲同度，見火星，戊己庚生人貴格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-314",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 314,
+      "endLine": 314,
+      "sha256": "85f9d8ba76e9b7d6cd2191cb5f63ada201848a637f03e7f2877d3553f263c14a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "子午宮入廟，與廉貞同度，丁己癸甲生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-315",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 315,
+      "endLine": 315,
+      "sha256": "4bd295e9bd158b87410c6038bfddbf3b851e043378da4a8082a2197099f93da6",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "卯酉宮陷地，乙辛生人吉。甲庚生人主困。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-316",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 316,
+      "endLine": 316,
+      "sha256": "861970807dc26a6d8d5f68417f4e0a05d160a4aa2199dd18e704b14f18b47cb5",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "辰戌宮得地，與紫微同度，財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-317",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 317,
+      "endLine": 317,
+      "sha256": "f5a33b9e81c0335740d2ee1206277ee9cf63b4ac55bea1c4123b5db6a63375f3",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "丑宮入廟未宮得地，加吉星財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-318",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 318,
+      "endLine": 318,
+      "sha256": "88b68f9516c00aa33efa1bab9f6f8525aca2eb9d8e87de639d7f7f1932a1337f",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "寅申宮入廟，與武曲同度，丁甲庚生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-319",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 319,
+      "endLine": 319,
+      "sha256": "57244c6f98fe57b4e076001d20dd4ad71dab5afaa321648b505c19211a056c2f",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "巳亥宮得地，丙戊壬生人為福。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-350",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 350,
+      "endLine": 350,
+      "sha256": "f38e364cc3129fc6e84d9f653e24291365b40eefe64f0aa88e8618457528e3af",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "子午宮旺地，丁己甲生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-351",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 351,
+      "endLine": 351,
+      "sha256": "93647ca553fd97793a321ba8faef271e0339919f66c9c14a0622013b5e85ff2e",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "卯酉宮旺地，與武曲同度，乙辛生人福厚財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-352",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 352,
+      "endLine": 352,
+      "sha256": "5fe8d8e4ba12ec1019637a4112afcd5c6951a4b85ec6b443f48b77713ee739fa",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "辰戌宮入廟，加吉星財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-353",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 353,
+      "endLine": 353,
+      "sha256": "dd4812eebded2b7a7e3f64117e48f60152a24b3de8d0cf03e0ae70ed5500b0b3",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "丑未宮入廟，與廉貞同度，加吉星財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-354",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 354,
+      "endLine": 354,
+      "sha256": "7d03650c79c3d02ef89fb23300a1fdb62216c6dca3260f04195f87238dfb2f45",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "寅申宮入廟，甲庚丁己生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-355",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 355,
+      "endLine": 355,
+      "sha256": "296d740c9173e07e080b382b3c7f39bcc79ed4489c62b48afbfb94f08e63ac3e",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "巳亥宮和平，與紫微同度，丙戊壬生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-369",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 369,
+      "endLine": 369,
+      "sha256": "79faa309ef41ff3f2239bce62bd134e98180febe59dd85cd1c95b2f7ec99d97a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "子午宮入廟，丁己癸生人福厚，丙戊生人主困。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-370",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 370,
+      "endLine": 370,
+      "sha256": "678595162fca497b8d46a6013dfa74bc18b6caaee5b0bfbed3226922ae73cb2b",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "卯酉宮陷地與廉貞同度，乙辛癸生人利，甲庚丙生人不耐久。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-371",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 371,
+      "endLine": 371,
+      "sha256": "fd344b2de59e6364a5e94325651c8c9ca919a89fd7cc250d3c7e4fd175fb95ee",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "辰戌宮旺地，甲癸生人為福。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-372",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 372,
+      "endLine": 372,
+      "sha256": "2d3eda9df956c82176786140ba8197c62f23c7f99fa59274aa5f90e03cee7444",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "丑未宮旺地與紫微同度，丙戊乙生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-373",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 373,
+      "endLine": 373,
+      "sha256": "f0ee1ddd1787aa8c6f25ad2f40cfeb671db2d1e58446298134ed0e148514b576",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "寅申宮得地，甲庚丁己生人財官格。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-374",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 374,
+      "endLine": 374,
+      "sha256": "a972f203589f1a2654f124eb63475ac2667f577ffb530a2d6e03c89963c00299",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "巳亥宮與武曲同度，戊生人福厚。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-633",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 633,
+      "endLine": 633,
+      "sha256": "a73bcb2230912d809b3fca5625d90ebfc40ede825cc5d6360251cde01a98fdc0",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "財帛宮 ​",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-636",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 636,
+      "endLine": 636,
+      "sha256": "a41e2c92935aff69625f57ffde88fa0224f0c7414e8f85502bcb5b673a138dd1",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天機勞心費力生財，巨門同鬧中求取，天梁同機關巧計生外財，太陰同陷宮成敗，加羊陀火鈴空劫一生有成有敗。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-640",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 640,
+      "endLine": 640,
+      "sha256": "e2676e81747847f8436be4c118127a2cbeae575f937e34c1e039a2280f059a1e",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天同白手生財晚發，巨門同財氣進退，天梁同財大旺，加四殺空劫或九流人生財成家。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-641",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 641,
+      "endLine": 641,
+      "sha256": "568e07114c00e2824e6d968577cef3c3bbb8885fd8c902fbbc57142515fe1abe",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "廉貞在申寅宮鬧中生財，陷宮先難後易，貪狼生橫發橫破，見羊火極生橫進之財，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-642",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 642,
+      "endLine": 642,
+      "sha256": "25702aa8c1d8fc690900971fc7251f910fee1d06ae5b34d5a5beda6c129368ee",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "七殺同鬧中取，天相同富足倉箱，如耗劫天空常在官府中破財。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-648",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 648,
+      "endLine": 648,
+      "sha256": "922f7cc7d6fa3b786da75d03710810b28be5ce69ec3e85cbcf05128d23bb83fb",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天相富足，紫微同財氣橫進，武曲同加四殺百工生財，廉貞同商賈生財，加羊陀火鈴空劫耗忌，成敗無積聚。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-649",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 649,
+      "endLine": 649,
+      "sha256": "5f12d80fbee3224231c01377fcd114f6eab020e6f9df28b86299e55a66ba1f8b",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天梁富足入廟上等富貴，陷宮辛勤求財度日，天同同白手生財勝祖，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-650",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 650,
+      "endLine": 650,
+      "sha256": "32ab44d27e8f6d0374c656ceeb8ac9afcbdcb6febcd057f4bd0e665d3f2f9564",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天機同勞心用力發財不多，更改方見成家，加羊陀火鈴空劫，先難後易僅足度日。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-687",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 687,
+      "endLine": 687,
+      "sha256": "ec643a8830d95673c743056633f78928bdf48201b90f39753a698ee33c7a0974",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "遷移宮 ​",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-693",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 693,
+      "endLine": 693,
+      "sha256": "f5c9de54a20ec5355e2657d0077990603e2db91cce567a0e04816f33f011c2f3",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "廉貞出外通達近貴，在家日少，貪狼同鬧中立腳，七殺同在外廣招財，天相同動中則吉，加羊陀並三方有兇殺死於外道。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-698",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 698,
+      "endLine": 698,
+      "sha256": "534759eeb4ef2254f2feabf20ca4acfe2fb7939cf9b1fc0f0d32fedd5f5eabe4",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天相出外貴人提撕，紫微同吉利，武曲同在外發財，廉貞同加羊陀火鈴招是非小人不足。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-737",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 737,
+      "endLine": 737,
+      "sha256": "bf93dae9559060048963e8ee3936dad0346625ad2e9142a5a07749817a7847f0",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "官祿宮 ​",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-739",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 739,
+      "endLine": 739,
+      "sha256": "a6a9db731e2c666e49c900c3fe519839a4b04b62e62ea886361388dfb824599c",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天機入廟權貴，會文曲為良巨，見羊陀火鈴方宜，天梁同文武之材，太陰同名振邊夷，陷宮退官失職，吏員立腳。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-741",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 741,
+      "endLine": 741,
+      "sha256": "a4934c61e56f5d336cf6bbf845875383034dcca6598713f6ae0b2e85e3bb0890",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "武曲入廟與昌曲左右同宮，武職崢嶸，常人發福，會科權祿為財富之官，貪狼同為貪汙之官，破軍同軍旅內出身，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-742",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 742,
+      "endLine": 742,
+      "sha256": "9f99bb6f7b3beb66c33339493667a2e1cbe61454c19a067f22f70fef407a750f",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "與安身七殺同橫立功名，陷宮及陀鈴劫忌功名無分。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-744",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 744,
+      "endLine": 744,
+      "sha256": "55fa70a25dd0d6c7878e411434fb125f1f9526dd6d4bcdd79b431ab39b546a6c",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "廉貞入廟武職權貴不耐久，貪狼同鬧中權貴，紫微會三方文職諭，七殺同軍旅出身，天相天府同衣錦富貴。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-745",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 745,
+      "endLine": 745,
+      "sha256": "1d2c54e92ab7dfa18cc191f41e8c33886f30598fa7dbaba97fa9df8896735965",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天府入廟文武皆吉，無羊陀火鈴空耗全美，紫微同文武聲名，廉貞武曲同權貴，見空劫平常。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-746",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 746,
+      "endLine": 746,
+      "sha256": "dfe1a6df1fa7fc6a403ddedda8e9cc2825e9470a3b6623baaf42eb847ef0c5eb",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陰入廟多貴，陷地氣高橫破難顯達，會太陽昌曲左右三品之貴，天同同文武皆宜，天機同鬧中進身吏員立腳。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-747",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 747,
+      "endLine": 747,
+      "sha256": "3bd9d451129375f6f17f9503b042a78c1301ac8e8e30fbd47be4b73fa8f1aecf",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "貪狼入廟遇火鈴武職掌大權，紫微同文武之職權貴非小，陷宮貪汙之官，加羊陀空劫平常。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-750",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 750,
+      "endLine": 750,
+      "sha256": "24a17458b6667a0527230099fa65d565b2ca85e3c3baa308480fa5bfe8112e26",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天相入廟文武皆宜食祿千鐘，陷地成敗，紫微同權貴，昌曲左右同權顯榮貴，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-751",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 751,
+      "endLine": 751,
+      "sha256": "c78d91e28fdeebeb5b1068befdb3b2288b3873892bb21d3be9f9cca6dd5c8f88",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "武曲同邊夷之職，廉貞同崢嶸權貴，加羊陀火鈴空劫有貶謫。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-752",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 752,
+      "endLine": 752,
+      "sha256": "18bbabb78784889884eb6ecc53b1e9d106ff0b88ac66de6b7857e11055e2fe5a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天梁廟午會左右魁鉞，文武之材天同同權貴不小，天機同崢嶸貴顯，加羊陀火鈴空劫平。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-753",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 753,
+      "endLine": 753,
+      "sha256": "e158c74ecf982ebd5aaf42b8bb3b89140d626b89e47106a939478d902a75ca50",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "七殺廟旺武職崢嶸權貴非小，不宜文人，武曲同權貴，廉貞同功名顯達。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-754",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 754,
+      "endLine": 754,
+      "sha256": "f2a17eb08f47e0a5709a9a80af7c15a6d2a967aca1532307db691a8816ecb3c0",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "破軍廟旺武職軒勝，武曲同加權祿，文昌文曲顯達，加羊陀火鈴平常，紫微同宮名振揚，廉貞同文人不耐久，胥吏最美。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-817",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 817,
+      "endLine": 817,
+      "sha256": "64c5b0faddc145d98c6730f71d578ab89dc007026ad0c728ca3f4d694c224e5f",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "父母宮 ​",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-818",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 818,
+      "endLine": 818,
+      "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "凡看父母以太陽星為父，太陰星為母。太陽在陷宮主先克父，太陰星在陷宮主先克母。 如二星具在陷地，只以人之本生時，日生者主父存，夜生者主母在。若夜生者太陰星主母存，反背不明主母先克。 日生時者主父在，反背暗晦主父先克。余試之屢驗矣，學者宜細心識之。先有本宮某星主刑克，又加惡殺的以刑克斷之， 據理參詳，在乎人之自悟耳。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-822",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 822,
+      "endLine": 822,
+      "sha256": "8d8109a3417ce78f4a6c63c9e3aa8a9a6f16dd8f4d278548675f39cb2c4d5e66",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陽入廟無克，陷地克父，加羊陀火鈴空劫克父母早，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-823",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 823,
+      "endLine": 823,
+      "sha256": "2bbf604e52f8cc42f44a8d4ec8074583a0257faf3e5ea611df6ec020d03a6e79",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陰同看無，羊陀湊父母全遲刑，巨門同加四殺空劫早克，天梁同無刑。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-832",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 832,
+      "endLine": 832,
+      "sha256": "40ffc24094ba8f6ea997c0ad2ec06008bea745ade2dd7e8e42c7f75231819be1",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天梁陷地，加羊陀火鈴孤克，棄祖入贅，更名寄人，保養免刑，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-833",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 833,
+      "endLine": 833,
+      "sha256": "13aa69ceac986e0177ad4308d057e77333ca1a4ee3eed95ad3a8855dabd70e80",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天同同加四殺有刑，無殺無刑，天機同無刑，太陽同克遲，加四殺空劫亦克早。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "MAJOR-CT13-UNITS",
+      "path": "docs/knowledge/research/v3-p2-major-p9c-k1/units.json",
+      "sha256": "d444a3a4a3d4a959f19cc3762cb01f30305ce2d0c0068fff41bfb3d95c1e58f1",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "DECISION-RECORD:CT13",
+      "path": "docs/planning/adoption/v2/CT13.ai-delegated.v2.json",
+      "sha256": "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    },
+    {
+      "id": "DECISION-RECORD:P2-SETS",
+      "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+      "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    },
+    {
+      "id": "DECISION-RECORD:M3-D3",
+      "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+      "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    },
+    {
+      "id": "DECISION-RECORD:P2-BR",
+      "path": "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+      "sha256": "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "owner_adoption_record"
+    },
+    {
+      "id": "DECISION-RECORD:BR-COMPLETE",
+      "path": "docs/planning/adoption/v2/BR-COMPLETE.ai-delegated.v2.json",
+      "sha256": "ebddd7c8ec190532a25653203cca93e2d165381d7feab912643129e708fd515c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:thien_luong:tai_bach:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_luong",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [
+          "thien_dong"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thien_luong-tai-bach-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tài Bạch, mục sao Thiên Lương ghi khi Thiên Lương đồng cung với Thiên Đồng thì có khả năng tự tay trắng làm nên tiền tài, vượt trội hơn nền tảng của tổ nghiệp."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Lương và sao Thiên Đồng cùng tọa thủ tại cung Tài Bạch (hai sao này chỉ đồng cung ở Dần hoặc Thân theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Tài Bạch xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ theo vế cuối mục Thiên Lương nói gặp lục sát tinh thì trước khó sau dễ, chỉ vừa đủ sống qua ngày. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Tài Bạch có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về năng lực tự lập tài chính, không phải lời cam kết hay bảo đảm chắc chắn về mức thu nhập hay tài sản thực tế.",
+        "detailVi": "Câu gốc đặt vế đồng cung Thiên Đồng ngay sau phần đơn thủ miếu hãm của Thiên Lương tại cung Tài Bạch, không kèm điều kiện độ sáng hay năm sinh riêng.",
+        "relationNoticeVi": "Mục sao Thiên Đồng tại cung Tài Bạch cũng ghi vế đồng cung Thiên Lương theo chiều tài khí thịnh vượng; mỗi sao được trình bày tách biệt theo nguyên văn và không tự động cộng điểm hay gộp lại.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tài Bạch, mục sao Thiên Lương.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "970b0f7336e754ffbbd09ed3c849d22fc7e89c262aa3fb2323534505c5f777ee",
+          "sourceIds": [
+            "J2-633",
+            "J2-640",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "643d6ade7844c4c1d6969d02d26db2a3bc5c5c0bc1621588f399dcce58de30dd",
+          "sourceIds": [
+            "J2-633",
+            "J2-640",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "4857a618f2bdd4534a8ffb5a59ce44b375a68cf2e8c70110af739aacc4ce0aae",
+          "sourceIds": [
+            "J2-633",
+            "J2-640",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "905cca56ef04d8daca268f47ac4f8aa859ec0bc3f2c21b88b4cc9b4f60274ad6",
+          "sourceIds": [
+            "J2-633",
+            "J2-640",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f91e685d91c5100b05ab25d572489f7d0ddc51b96bef84007bf2ef68f9a3c87c",
+          "sourceIds": [
+            "J2-633",
+            "J2-640",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "25abc8aedb1936ee0af3505e5d0943f9b8cae6c9a61f88e9291368f218450f96",
+          "sourceIds": [
+            "J2-633",
+            "J2-640",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d371e45598ccac9ca62a6aafae0cee52314bc5d4b92a792e4b4af8d591002b22",
+          "sourceIds": [
+            "J2-633",
+            "J2-640",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-633",
+            "J2-640",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thien_luong:tai_bach:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_luong",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [
+          "thien_co"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thien_luong-tai-bach-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tài Bạch, mục sao Thiên Lương ghi khi Thiên Lương đồng cung với Thiên Cơ thì kiếm tiền vất vả, lao tâm khổ lực mà phát tài không lớn, phải qua sự thay đổi điều chỉnh mới dần gây dựng nên cơ nghiệp."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Lương và sao Thiên Cơ cùng tọa thủ tại cung Tài Bạch (hai sao này chỉ đồng cung ở Thìn hoặc Tuất theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Tài Bạch xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ theo vế nối tiếp ngay trong dòng gốc nói gặp lục sát tinh thì trước khó sau dễ, chỉ vừa đủ độ nhật. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Tài Bạch có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là mô tả mang sắc thái pha trộn theo sách cổ, ghi nhận cả sự vất vả hạn chế ban đầu lẫn khả năng lập nghiệp sau khi chuyển đổi, không phải kết luận định mệnh về tài chính cá nhân.",
+        "detailVi": "Nguyên văn đặt vế đồng cung Thiên Cơ ngay trước câu cảnh báo lục sát tinh trong mục Thiên Lương cung Tài Bạch, giữ nguyên cả hai vế khó nhọc và chuyển hướng mới thành.",
+        "relationNoticeVi": "Mục sao Thiên Cơ tại cung Tài Bạch ghi khác về sắc thái khi đồng cung Thiên Lương (nêu ý khéo léo tính toán sinh tài bên ngoài); hai mục được giữ độc lập song song để đối chiếu, không tự động gộp hay triệt tiêu.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tài Bạch, mục sao Thiên Lương.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "491546f0ec2dafe09d503b9d32c4967a577636edc61c58c5396db5e6413ee6a8",
+          "sourceIds": [
+            "J2-633",
+            "J2-636",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "75ab5ec8d9beef8b471d95e7e0d702e699f3e3c7491701f83a28d1032fd280b8",
+          "sourceIds": [
+            "J2-633",
+            "J2-636",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "7b226afdc229edac192341ff13733d516ad70d6e0b5de8b66a0ca9f806743b63",
+          "sourceIds": [
+            "J2-633",
+            "J2-636",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "de8a3410141c8dcee6b82a9f1ee7fbc1856c0de403a581a4afa682c229e603b4",
+          "sourceIds": [
+            "J2-633",
+            "J2-636",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "707e338ff6bce7b500067d1488daf84f0e465b00d0111748269fc3e7562da4bf",
+          "sourceIds": [
+            "J2-633",
+            "J2-636",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ea214302646c800dff19de27826ecb307429788f2f892594e3cb742487652975",
+          "sourceIds": [
+            "J2-633",
+            "J2-636",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d371e45598ccac9ca62a6aafae0cee52314bc5d4b92a792e4b4af8d591002b22",
+          "sourceIds": [
+            "J2-633",
+            "J2-636",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-633",
+            "J2-636",
+            "J2-649",
+            "J2-650",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:tham_lang:quan_loc:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "tham_lang",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-tham_lang-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Tham Lang ghi khi Tham Lang rơi vào cung hãm tại Quan Lộc thì sách cổ luận theo hướng quan chức tham ô, thiếu thanh liêm trong công vụ."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Tham Lang tọa thủ tại cung Quan Lộc ở vị trí hãm địa theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (theo bảng này, Tham Lang chỉ hãm tại Tỵ hoặc Hợi, và ở hai cung Tỵ, Hợi sao Tham Lang luôn đồng cung với sao Liêm Trinh theo cách an sao truyền thống; các vị trí tồn nghi dấu phụ như Dần, Thìn được giữ trạng thái chưa giải quyết). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (cả hai hệ đều ghi Tỵ và Hợi là hãm địa, trong khi Tân Biên còn ghi hãm ở Tý, Ngọ, Mão, Dậu nhưng quy tắc này không áp dụng tại các cung đó).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ (trong đó câu nối tiếp của mục Tham Lang nêu gặp Kình Dương, Đà La, Địa Không, Địa Kiếp thì chuyển sang mức bình thường, còn Hỏa Tinh và Linh Tinh được loại trừ theo hàng rào an toàn chung). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận bất lợi về đạo đức công vụ theo văn phong cổ điển được giữ nguyên sắc thái thẳng thắn của nguyên văn, không làm nhẹ ý, nhưng chỉ để tham khảo truyền thống và không phải sự quy chụp hay phán xét đạo đức cá nhân thực tế.",
+        "detailVi": "Câu gốc đặt vế cung hãm giữa vế đồng cung Tử Vi và vế gặp sát tinh bình thường trong mục Tham Lang cung Quan Lộc; độ sáng hãm được đối chiếu trực tiếp theo bảng quyển 2.",
+        "relationNoticeVi": "Tại hai vị trí Tỵ và Hợi, Tham Lang luôn đồng cung với Liêm Trinh; mục sao Liêm Trinh tại cung Quan Lộc lại ghi vế đồng cung Tham Lang theo chiều quyền quý chốn náo nhiệt. Hai lời luận khác chiều này được trình bày song song theo từng chính tinh và không tự động cộng trừ hay thay thế nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Tham Lang (đối chiếu bảng độ sáng Tham Lang quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng hãm địa đánh giá riêng theo bảng quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b54b294f9dd556cb775835f75136a9ceb61ff26905cb7b909389c68e72c099cd",
+          "sourceIds": [
+            "J2-57",
+            "J2-273",
+            "J2-274",
+            "J2-275",
+            "J2-276",
+            "J2-277",
+            "J2-278",
+            "J2-737",
+            "J2-744",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "89896ab737c9b30ecdbc4fc4755b4cd4bf22f28dc971baff51181a4460074080",
+          "sourceIds": [
+            "J2-57",
+            "J2-273",
+            "J2-274",
+            "J2-275",
+            "J2-276",
+            "J2-277",
+            "J2-278",
+            "J2-737",
+            "J2-744",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "42ed593a2e6c829eb50666fa8afc3991e00f9b417718c79256a4fe461fca082b",
+          "sourceIds": [
+            "J2-57",
+            "J2-273",
+            "J2-274",
+            "J2-275",
+            "J2-276",
+            "J2-277",
+            "J2-278",
+            "J2-737",
+            "J2-744",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "fbde4011960f489bef194048c169cb084b497d0a95591f2224b32c96c4aa4dae",
+          "sourceIds": [
+            "J2-57",
+            "J2-273",
+            "J2-274",
+            "J2-275",
+            "J2-276",
+            "J2-277",
+            "J2-278",
+            "J2-737",
+            "J2-744",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "61a75a76fcfe4286b7a2d2a596761a59169fcf6f4770974c4d8a75ad82bd3dd0",
+          "sourceIds": [
+            "J2-57",
+            "J2-273",
+            "J2-274",
+            "J2-275",
+            "J2-276",
+            "J2-277",
+            "J2-278",
+            "J2-737",
+            "J2-744",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "b20030df21426f48e184b3908c202b9a8de2316cff9f1d3a9f15b8af936c563e",
+          "sourceIds": [
+            "J2-57",
+            "J2-273",
+            "J2-274",
+            "J2-275",
+            "J2-276",
+            "J2-277",
+            "J2-278",
+            "J2-737",
+            "J2-744",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "9438dbd2993bb6479aadfecdaca6c8a57b4180fae308f65349e3108f5218d9f7",
+          "sourceIds": [
+            "J2-57",
+            "J2-273",
+            "J2-274",
+            "J2-275",
+            "J2-276",
+            "J2-277",
+            "J2-278",
+            "J2-737",
+            "J2-744",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "5486fa8e13b46b0d3232bb3dd36d676495b4c885b053a25b56b304cf3e20cf47",
+          "sourceIds": [
+            "J2-57",
+            "J2-273",
+            "J2-274",
+            "J2-275",
+            "J2-276",
+            "J2-277",
+            "J2-278",
+            "J2-737",
+            "J2-744",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thien_luong:phu_mau:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_luong",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [
+          "thai_duong"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thien_luong-phu-mau-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phụ Mẫu, mục sao Thiên Lương ghi khi Thiên Lương đồng cung với Thái Dương thì có sự hình khắc đối với song thân nhưng ứng vào giai đoạn muộn."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Lương và sao Thái Dương cùng tọa thủ tại cung Phụ Mẫu (hai sao này chỉ đồng cung ở Mão hoặc Dậu theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Phụ Mẫu xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ theo vế nối tiếp ngay sau câu gốc nói gặp tứ sát không kiếp thì lại khắc sớm. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Phụ Mẫu có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận bất lợi về hình khắc song thân theo truyền thống được giữ nguyên sắc thái thẳng thắn của sách cổ, không phải lời khẳng định về cha mẹ hay hoàn cảnh gia đình thực tế. Cần đọc kèm lưu ý chung của chương Phụ Mẫu.",
+        "detailVi": "Câu gốc đặt vế đồng cung Thái Dương ở cuối mục sao Thiên Lương tại cung Phụ Mẫu, phân biệt rõ vế khắc muộn với vế gặp tứ sát không kiếp thì khắc sớm.",
+        "relationNoticeVi": "Mục sao Thái Dương tại cung Phụ Mẫu ghi trái chiều khi đồng cung Thiên Lương là không hình khắc; hai vế đối lập giữa hai mục chính tinh được trình bày song song để đối chiếu, không tự động gộp hay bù trừ. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phụ Mẫu (lời tổng luận đầu chương và mục sao Thiên Lương).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "0db968a4c0a40ae01d885ce1ef8bcf69cf042a977108c172125a424f84f9bab3",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-823",
+            "J2-832",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2e04475dd1b0d7ef1fa43a76659a22d4e653ad42b7387e2cf8d8f466a279c5b4",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-823",
+            "J2-832",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "2cfe5f41026769564ef5988c89d1e4b3d5b070188d986a6570bec7e457db518d",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-823",
+            "J2-832",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "b83492355b87b34e060cb840aa12fbcc9dcd5d5d5473f28724e53bc4afd482e4",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-823",
+            "J2-832",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "32aa7a35103b72372a80637db1e91289142ac93674e0cf4a336227c3ddc46bc5",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-823",
+            "J2-832",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "5fb29d167bb588c5d94c87311258152dcbd41f0f8e82774d2cff78def15f97fb",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-823",
+            "J2-832",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "da281b0787ad8428d4077283bfa6d2ace26cde0c95e5f4171a9a14718fcd712d",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-823",
+            "J2-832",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-823",
+            "J2-832",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thai_duong:phu_mau:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [
+          "thien_luong"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thai_duong-phu-mau-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phụ Mẫu, mục sao Thái Dương ghi khi Thái Dương đồng cung với Thiên Lương thì không có sự hình khắc đối với cha mẹ."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thái Dương và sao Thiên Lương cùng tọa thủ tại cung Phụ Mẫu (hai sao này chỉ đồng cung ở Mão hoặc Dậu theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Phụ Mẫu xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ theo cảnh báo lục sát tinh gây khắc cha mẹ sớm trong mục Thái Dương. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Phụ Mẫu có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về sự bình yên của cung Phụ Mẫu, không phải lời khẳng định về cha mẹ hay hoàn cảnh gia đình thực tế. Cần đọc kèm lưu ý chung của chương Phụ Mẫu.",
+        "detailVi": "Vế đồng cung Thiên Lương nằm ở cuối mục sao Thái Dương tại cung Phụ Mẫu, không kèm điều kiện độ sáng hay giờ sinh riêng.",
+        "relationNoticeVi": "Mục sao Thiên Lương tại cung Phụ Mẫu ghi khác chiều khi đồng cung Thái Dương là hình khắc muộn; hai vế khác biệt giữa hai chính tinh được giữ độc lập song song, không tự động gộp hay cộng trừ. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phụ Mẫu (lời tổng luận đầu chương và mục sao Thái Dương).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "59c0775025b6c19c50a2e5cd4287192f4b1a6037db6a1c0d1dbe9b8c9e2e1b5e",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a71d8d312e4910ca97d2af2f3f5b2461a31d63b246e7730a8d0bfe10bce142c4",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "5a334cad77af0149f1250fdfb680fed4478c0c272869a0aec0892a45e4d8dfae",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e0fab9ce5b1f5cfb8cd102ff6f8c6dd457fb4bb8183cbf627a53ad3fbe57b316",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8126610a8be08043dbddb14352a527517155f6c740b1563b04bc0d32744ac621",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "02f48c5ac920d3a3d964a29895da20239eb4bc9d7c1b34c62e444370a930ba45",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "e573f8304a052f76467fdb55d38d71bfc26061cf80cba280a84a05212bb579f7",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "J2-833",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:quan_loc:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "that_sat",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-that_sat-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thất Sát ghi khi Thất Sát đóng ở vị trí miếu hoặc vượng thì đường võ chức nổi bật hiển hách, quyền quý không nhỏ, tuy nhiên lại không thích hợp cho người theo đường văn chức."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thất Sát đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc ở vị trí miếu hoặc vượng theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (các vị trí đơn thủ đạt điều kiện là Tý, Ngọ vượng địa và Dần, Thân, Tuất nhập miếu; cung Thìn còn tồn nghi dấu phụ nên được giữ trạng thái chưa giải quyết). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (trong đó Tân Biên ghi Tý, Ngọ, Dần, Thân là miếu địa nhưng ghi Tuất là hãm địa).",
+        "exclusionVi": "Theo hàng rào an toàn chung (dù câu mục Thất Sát không nêu riêng vế sát tinh), nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) thì lời luận không được áp dụng. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là nhận định hai chiều theo phân loại văn chức và võ chức cổ điển, giữ nguyên cả mặt quyền quý nổi bật lẫn hạn chế không hợp đường văn, không phải sự giới hạn nghề nghiệp thực tế.",
+        "detailVi": "Câu mở đầu mục Thất Sát tại cung Quan Lộc đặt song song với hai vế đồng cung Vũ Khúc và Liêm Trinh, nên chỉ áp dụng riêng cho thế đơn thủ khi đạt miếu hoặc vượng.",
+        "relationNoticeVi": "Quy tắc này đứng tách biệt với hai lời luận đồng cung Vũ Khúc và Liêm Trinh của sao Thất Sát tại cung Quan Lộc; sự khác biệt nhãn độ sáng giữa Toàn Thư quyển 2 và Tân Biên (đặc biệt tại cung Tuất) được nêu minh bạch.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thất Sát (đối chiếu bảng độ sáng Thất Sát quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng miếu vượng đánh giá riêng theo bảng quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "9b493302ff21b4514c113f9e61434e92b89e4815a012c601ace85c1437891518",
+          "sourceIds": [
+            "J2-58",
+            "J2-350",
+            "J2-351",
+            "J2-352",
+            "J2-353",
+            "J2-354",
+            "J2-355",
+            "J2-737",
+            "J2-753",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "46c506278125e1c70f19108186ff334d140d93a0c1e1354a176a85d3f52733c6",
+          "sourceIds": [
+            "J2-58",
+            "J2-350",
+            "J2-351",
+            "J2-352",
+            "J2-353",
+            "J2-354",
+            "J2-355",
+            "J2-737",
+            "J2-753",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "84f282d2192ffb9a487f2ca6abc57d1de7a01ad769494e523e82fd10eae5d599",
+          "sourceIds": [
+            "J2-58",
+            "J2-350",
+            "J2-351",
+            "J2-352",
+            "J2-353",
+            "J2-354",
+            "J2-355",
+            "J2-737",
+            "J2-753",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "4e72d2593e49d877fd727f8396de37998bf1ddc5a328216c4b70c497ffca8cc9",
+          "sourceIds": [
+            "J2-58",
+            "J2-350",
+            "J2-351",
+            "J2-352",
+            "J2-353",
+            "J2-354",
+            "J2-355",
+            "J2-737",
+            "J2-753",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "71f8e17c6c444622e54706409b0e8ed92a712b104cbc4da92cacdf92023bbe6a",
+          "sourceIds": [
+            "J2-58",
+            "J2-350",
+            "J2-351",
+            "J2-352",
+            "J2-353",
+            "J2-354",
+            "J2-355",
+            "J2-737",
+            "J2-753",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "9ecb5b3c9236ad8c050f040255d63271c5c8006775290c03908b5cc54d81d416",
+          "sourceIds": [
+            "J2-58",
+            "J2-350",
+            "J2-351",
+            "J2-352",
+            "J2-353",
+            "J2-354",
+            "J2-355",
+            "J2-737",
+            "J2-753",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d14e7dc4ece07403441d27e84ff9a930d16a538d9a266435c21dd30a849b57e0",
+          "sourceIds": [
+            "J2-58",
+            "J2-350",
+            "J2-351",
+            "J2-352",
+            "J2-353",
+            "J2-354",
+            "J2-355",
+            "J2-737",
+            "J2-753",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "a7efc3398a05df476d187e261b37860b1354b963f7778cbd3f40b68e73137737",
+          "sourceIds": [
+            "J2-58",
+            "J2-350",
+            "J2-351",
+            "J2-352",
+            "J2-353",
+            "J2-354",
+            "J2-355",
+            "J2-737",
+            "J2-753",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:pha_quan:quan_loc:6",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "pha_quan",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-pha_quan-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Phá Quân ghi khi Phá Quân đóng ở vị trí miếu hoặc vượng thì đường võ chức nổi trội, khí thế hiên ngang và dễ đạt thành tựu."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Phá Quân đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc ở vị trí miếu hoặc vượng theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (các vị trí đơn thủ đạt điều kiện là Tý, Ngọ nhập miếu và Thìn, Tuất vượng địa; cung Thân còn tồn nghi dấu phụ nên được giữ trạng thái chưa giải quyết). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (trong đó Tân Biên ghi Tý, Ngọ là miếu địa còn Thìn, Tuất là đắc địa).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ (trong đó mục Phá Quân nêu rõ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chuyển sang mức bình thường, còn Địa Không và Địa Kiếp được loại trừ theo hàng rào an toàn chung). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo bối cảnh võ chức cổ điển, không phải sự bảo đảm chắc chắn về chức vị hay lựa chọn nghề nghiệp thực tế.",
+        "detailVi": "Câu mở đầu mục Phá Quân tại cung Quan Lộc áp dụng cho thế đơn thủ miếu vượng, tách riêng với các vế đồng cung Vũ Khúc, Tử Vi và Liêm Trinh trong cùng dòng.",
+        "relationNoticeVi": "Quy tắc này tách biệt với các lời luận đồng cung Tử Vi và Liêm Trinh của sao Phá Quân tại cung Quan Lộc; sự khác biệt nhãn độ sáng giữa Toàn Thư quyển 2 và Tân Biên tại Thìn, Tuất được nêu minh bạch.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Phá Quân (đối chiếu bảng độ sáng Phá Quân quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng miếu vượng đánh giá riêng theo bảng quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "cf6038798e2ec89debe2a3bb1527f07045ec09f9e865cd047898ffb46698b527",
+          "sourceIds": [
+            "J2-60",
+            "J2-369",
+            "J2-370",
+            "J2-371",
+            "J2-372",
+            "J2-373",
+            "J2-374",
+            "J2-737",
+            "J2-754",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9aa865ecf915d046b22912cf36ac976860a376cd9f0e92992a365b9e5fd06d78",
+          "sourceIds": [
+            "J2-60",
+            "J2-369",
+            "J2-370",
+            "J2-371",
+            "J2-372",
+            "J2-373",
+            "J2-374",
+            "J2-737",
+            "J2-754",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "f67f981414331a57bb4cf0cfe1e891dc1cababc7ce27aafb10687453c314f42f",
+          "sourceIds": [
+            "J2-60",
+            "J2-369",
+            "J2-370",
+            "J2-371",
+            "J2-372",
+            "J2-373",
+            "J2-374",
+            "J2-737",
+            "J2-754",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "1000bcc18609cac8ef897be390d965c65dcb1f87825e887491fb1ab2e9e45055",
+          "sourceIds": [
+            "J2-60",
+            "J2-369",
+            "J2-370",
+            "J2-371",
+            "J2-372",
+            "J2-373",
+            "J2-374",
+            "J2-737",
+            "J2-754",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "0b26e7edafc24d63749d8ef96da83fb83ce816fdfe4b4f281b2aaa94edf453cd",
+          "sourceIds": [
+            "J2-60",
+            "J2-369",
+            "J2-370",
+            "J2-371",
+            "J2-372",
+            "J2-373",
+            "J2-374",
+            "J2-737",
+            "J2-754",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a137d02a830855397635c914bcca85fd751dc7a225f028f6763f74ef23703e0d",
+          "sourceIds": [
+            "J2-60",
+            "J2-369",
+            "J2-370",
+            "J2-371",
+            "J2-372",
+            "J2-373",
+            "J2-374",
+            "J2-737",
+            "J2-754",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "7e3a01d0c72a28bbb8ec3ecf381b9377bfddfd584249e3a8975f49204a87d8f1",
+          "sourceIds": [
+            "J2-60",
+            "J2-369",
+            "J2-370",
+            "J2-371",
+            "J2-372",
+            "J2-373",
+            "J2-374",
+            "J2-737",
+            "J2-754",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "a7efc3398a05df476d187e261b37860b1354b963f7778cbd3f40b68e73137737",
+          "sourceIds": [
+            "J2-60",
+            "J2-369",
+            "J2-370",
+            "J2-371",
+            "J2-372",
+            "J2-373",
+            "J2-374",
+            "J2-737",
+            "J2-754",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:quan_loc:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "thien_tuong"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-liem_trinh-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Liêm Trinh ghi khi Liêm Trinh đồng cung với Thiên Tướng (cùng mẫu câu ghép với Thiên Phủ) thì chủ công danh phú quý, vinh hiển rực rỡ."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh và sao Thiên Tướng cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Tý hoặc Ngọ theo cách an sao truyền thống).",
+        "exclusionVi": "Theo hàng rào an toàn chung (dù câu mục Liêm Trinh không nêu riêng vế sát tinh), nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) thì lời luận không được áp dụng. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về danh vị và sự phú quý trên đường công danh, không phải sự bảo đảm tuyệt đối trong đời sống thực tế.",
+        "detailVi": "Câu cuối mục Liêm Trinh tại cung Quan Lộc gộp chung hai trường hợp đồng cung Thiên Tướng hoặc Thiên Phủ (hai sao không thể cùng lúc đồng cung với Liêm Trinh); quy tắc này tách riêng trường hợp đồng cung Thiên Tướng.",
+        "relationNoticeVi": "Mục sao Thiên Tướng tại cung Quan Lộc cũng đã phát hành lời luận đồng cung Liêm Trinh theo chiều quyền quý nổi bật; hai mục được giữ tách biệt theo từng chính tinh và không tự động cộng điểm.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "87c647e036f20f3d29699ba5465a1345d5a3a8603fdd65e4ad38668524b4be0d",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "46bfad295b82a6317d1adf06c57875c6598750415dcd74a61b70828ef95bcad4",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "834f8a8eac4c2f7cfbb0bfc43ac842d7ea6f603d9fd3e068664f53423ddd2d04",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "f28dc136d124039280d02b36e83ed3efcb98c8af16d7fa15d91dd5065aee1813",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "6de8b0e626f3bf794a0faf0dda8fb4326293226e8532df12092768f9045ea6bd",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "fe7e02e33ebefd7186f5a839c286ca76a53a8ec3ba20e6d517455ea2ae7586f9",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "814e93fdd1bec46b6dd4fa10af47b9e8e716f978681f9acde2ac7943daf98949",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:quan_loc:4",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "thien_phu"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-liem_trinh-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Liêm Trinh ghi khi Liêm Trinh đồng cung với Thiên Phủ (cùng mẫu câu ghép với Thiên Tướng) thì chủ công danh phú quý, vinh hiển rực rỡ."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh và sao Thiên Phủ cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Thìn hoặc Tuất theo cách an sao truyền thống).",
+        "exclusionVi": "Theo hàng rào an toàn chung (dù câu mục Liêm Trinh không nêu riêng vế sát tinh), nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) thì lời luận không được áp dụng. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về danh vị và phú quý trên đường sự nghiệp, không phải cam kết chắc chắn cho từng cá nhân.",
+        "detailVi": "Câu cuối mục Liêm Trinh tại cung Quan Lộc nêu gộp hai trường hợp đồng cung Thiên Tướng hoặc Thiên Phủ; quy tắc này tách riêng trường hợp đồng cung Thiên Phủ tại Thìn hoặc Tuất.",
+        "relationNoticeVi": "Mục sao Thiên Phủ tại cung Quan Lộc cũng có vế đồng cung Liêm Trinh chủ quyền quý; mỗi sao giữ mục đọc riêng biệt và không tự động gộp.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "715ec888e7fd0f1e4e338b81f92eb204b2ecac5ad8f1e886d1bfb6599b0827e5",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "dd66789bf06ff50313e87dd51c917fdc1a56759298ce4e3811103d0874fe84a9",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "834f8a8eac4c2f7cfbb0bfc43ac842d7ea6f603d9fd3e068664f53423ddd2d04",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8d6593795f6378711c9380bb85bbfb00c977d4779eea33ed65a38baa11e6a417",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "c1565a1d73d67e5e0b09764e85881534da9583bdf475895e174b1ac91b57a853",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "d806a07c5cc6dba21eec542f59fdc1d6dcf764eff7602a5810f06b38a2a3e5f5",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "814e93fdd1bec46b6dd4fa10af47b9e8e716f978681f9acde2ac7943daf98949",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:quan_loc:5",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-liem_trinh-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Liêm Trinh ghi khi Liêm Trinh đóng ở vị trí nhập miếu tại Quan Lộc thì theo đường võ chức có quyền quý nhưng không giữ được lâu bền."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc và ở vị trí nhập miếu theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (thế đơn thủ nhập miếu chỉ rơi vào cung Thân; vị trí Dần đơn thủ ở mức bình hòa). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (trong đó Tân Biên ghi Thân là vượng địa).",
+        "exclusionVi": "Theo hàng rào an toàn chung (dù câu mục Liêm Trinh không nêu riêng vế sát tinh), nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) thì lời luận không được áp dụng. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận pha trộn theo sách cổ, ghi nhận song song cả quyền quý võ chức lẫn hạn chế khó bền lâu, không phải sự khẳng định chắc chắn về độ bền công danh thực tế.",
+        "detailVi": "Câu mở đầu mục Liêm Trinh tại cung Quan Lộc tách riêng với các vế đồng cung Tham Lang, Thất Sát, Thiên Tướng và Thiên Phủ trong cùng dòng, nên chỉ áp dụng cho thế đơn thủ nhập miếu.",
+        "relationNoticeVi": "Quy tắc này chỉ áp cho Liêm Trinh đơn thủ nhập miếu tại cung Thân; sự khác biệt nhãn độ sáng giữa Toàn Thư quyển 2 và Tân Biên tại Thân được nêu minh bạch, còn khi Liêm Trinh đồng cung chính tinh khác thì dùng các mục đồng cung tương ứng.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Liêm Trinh (đối chiếu bảng độ sáng Liêm Trinh quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng nhập miếu đánh giá riêng theo bảng quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e0461cf8e79dc33bbb30a4c749902b6b31c800408772462f986cb15d19f46979",
+          "sourceIds": [
+            "J2-220",
+            "J2-221",
+            "J2-222",
+            "J2-223",
+            "J2-224",
+            "J2-225",
+            "J2-737",
+            "J2-744",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a2c44ea76dc0a84fefca95012eeb6e6b7c92db1e75c2ddfb8f35a50406b88593",
+          "sourceIds": [
+            "J2-220",
+            "J2-221",
+            "J2-222",
+            "J2-223",
+            "J2-224",
+            "J2-225",
+            "J2-737",
+            "J2-744",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "834f8a8eac4c2f7cfbb0bfc43ac842d7ea6f603d9fd3e068664f53423ddd2d04",
+          "sourceIds": [
+            "J2-220",
+            "J2-221",
+            "J2-222",
+            "J2-223",
+            "J2-224",
+            "J2-225",
+            "J2-737",
+            "J2-744",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "9ba9404299107741f32ad7f4fb0bbcc4f2f4d5c472164f5f41c4649871a3bdcf",
+          "sourceIds": [
+            "J2-220",
+            "J2-221",
+            "J2-222",
+            "J2-223",
+            "J2-224",
+            "J2-225",
+            "J2-737",
+            "J2-744",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "0845aee1fb30d109d537ee3283172c09009f0a30c88e03b1f8cc561a2c92468f",
+          "sourceIds": [
+            "J2-220",
+            "J2-221",
+            "J2-222",
+            "J2-223",
+            "J2-224",
+            "J2-225",
+            "J2-737",
+            "J2-744",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "c8e5041756f4514a01a9079f5cd63582df2510a59fc60a27db1ddd888f613fe3",
+          "sourceIds": [
+            "J2-220",
+            "J2-221",
+            "J2-222",
+            "J2-223",
+            "J2-224",
+            "J2-225",
+            "J2-737",
+            "J2-744",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "58893d5354304948c348eae0e855404414a72c7d4331b822473680e43f628aa4",
+          "sourceIds": [
+            "J2-220",
+            "J2-221",
+            "J2-222",
+            "J2-223",
+            "J2-224",
+            "J2-225",
+            "J2-737",
+            "J2-744",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "2157d740bf82de1bd66cce5eb50d748eb133b0df42d475d51a9ef7bdad3efb5b",
+          "sourceIds": [
+            "J2-220",
+            "J2-221",
+            "J2-222",
+            "J2-223",
+            "J2-224",
+            "J2-225",
+            "J2-737",
+            "J2-744",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thien_phu:quan_loc:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_phu",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thien_phu-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Phủ ghi khi Thiên Phủ đồng cung với Liêm Trinh (cùng mẫu câu ghép với Vũ Khúc) thì chủ quyền quý trên đường quan lộc."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Phủ và sao Liêm Trinh cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Thìn hoặc Tuất theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), hoặc Đại Hao, Tiểu Hao, lời luận bị loại trừ vì mục Thiên Phủ nêu không gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Không và Hao mới trọn vẹn tốt đẹp, còn gặp Địa Không, Địa Kiếp thì chuyển sang mức bình thường. Chữ “Hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (không tính Phá Quân là “Hao”), đồng thời ghi nhận cách đọc khác của trường phái chỉ tính Đại Hao. Chữ “Không” đứng riêng trong câu gốc được hiểu là Địa Không, đồng thời ghi nhận cách đọc khác của trường phái coi chữ “Không” là Tuần Không hoặc Triệt Lộ Không Vong (chưa được tính trong quy tắc này). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết; Đại Hao, Tiểu Hao và năm phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Quan Lộc. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về vị thế và quyền quý sự nghiệp, không phải bảo đảm tuyệt đối về chức vụ thực tế.",
+        "detailVi": "Câu gốc mục Thiên Phủ tại cung Quan Lộc gộp chung hai cặp đồng cung Liêm Trinh hoặc Vũ Khúc; quy tắc này tách riêng cặp đồng cung Liêm Trinh tại Thìn hoặc Tuất.",
+        "relationNoticeVi": "Mục sao Liêm Trinh tại cung Quan Lộc cũng có vế đồng cung Thiên Phủ theo chiều phú quý vinh hiển; hai mục giữ tách biệt theo từng chính tinh và không cộng trừ.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Phủ.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "3649efc0f87427735ae1ac8e213c1a9c7ca9db7039456a7bcc6364a79e3763b4",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2ee475543cbb345b7e74c8dd58546ff54c2933dba47c7e0db75ea4c1c340a9c1",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ddb91a1356bcf95d731f6a4dff3b53629ef0c68d865c567391301797f6caed6c",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "34d4ecce7c16f7a3f2e90486b334713ab5e8c77d9bbb2994a14264e38d649ce0",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "d40ca38797fc0ba63a831c64b6130896cbd06a57087e8dbdadd6ada23defc5e0",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ed2f5fe243d6a919d207f4bbfbdbd99665cfe8d9871661f9caf00a34e0cb1651",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1f73b82c5359a2240b8392673c1b030a6de921b6c978e1249f293d42184813fa",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-737",
+            "J2-744",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thien_phu:quan_loc:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_phu",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "vu_khuc"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thien_phu-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Phủ ghi khi Thiên Phủ đồng cung với Vũ Khúc (cùng mẫu câu ghép với Liêm Trinh) thì chủ quyền quý trên đường quan lộc."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Phủ và sao Vũ Khúc cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Tý hoặc Ngọ theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), hoặc Đại Hao, Tiểu Hao, lời luận bị loại trừ vì mục Thiên Phủ nêu không gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Không và Hao mới trọn vẹn tốt đẹp, còn gặp Địa Không, Địa Kiếp thì chuyển sang mức bình thường. Chữ “Hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (không tính Phá Quân là “Hao”), đồng thời ghi nhận cách đọc khác của trường phái chỉ tính Đại Hao. Chữ “Không” đứng riêng trong câu gốc được hiểu là Địa Không, đồng thời ghi nhận cách đọc khác của trường phái coi chữ “Không” là Tuần Không hoặc Triệt Lộ Không Vong (chưa được tính trong quy tắc này). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết; Đại Hao, Tiểu Hao và năm phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Quan Lộc. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về vị thế sự nghiệp, không phải khẳng định chắc chắn về địa vị của một cá nhân.",
+        "detailVi": "Câu gốc mục Thiên Phủ tại cung Quan Lộc gộp chung hai trường hợp đồng cung Liêm Trinh hoặc Vũ Khúc; quy tắc này tách riêng trường hợp đồng cung Vũ Khúc tại Tý hoặc Ngọ.",
+        "relationNoticeVi": "Mục sao Vũ Khúc tại cung Quan Lộc không nêu riêng vế đồng cung Thiên Phủ (và có câu cuối nhắc đến Hóa Kỵ vốn không xét trong quy tắc của Thiên Phủ); đây là ghi chép một chiều từ mục Thiên Phủ và được giữ độc lập.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Phủ.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "398388a0d2f738d67437085593475ec2e533c68ea8fe9e4eb1340b08148d5c6a",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "17aacbfa7c5d46132c576824231a42330724c79388ba792b7773abc6710237aa",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ddb91a1356bcf95d731f6a4dff3b53629ef0c68d865c567391301797f6caed6c",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "591953f3e5a46a18a09cb5704c62c5b76cbff6aecd643463a5a6abb02581b970",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "c82cf4c106b70f9d040d7c0467a5cd8dc8a4507034a59223ea7903b14bea32b1",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "61dc304845014b40b451febb6cd8cd8b4a8879b1d99c4098a573bf330ec32159",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1f73b82c5359a2240b8392673c1b030a6de921b6c978e1249f293d42184813fa",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thien_phu:quan_loc:4",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_phu",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thien_phu-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Phủ ghi khi Thiên Phủ đứng đơn thủ ở vị trí nhập miếu thì dù theo đường văn chức hay võ chức đều thuận lợi tốt đẹp."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Phủ đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc và ở vị trí nhập miếu (quy về bậc miếu) theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (các vị trí đơn thủ nhập miếu là Sửu, Mão và Mùi). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn độ sáng hiển thị trên lá số theo Tân Biên (trong đó Tân Biên ghi Sửu và Mão là bình hòa, còn Mùi là đắc địa).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), hoặc Đại Hao, Tiểu Hao, lời luận bị loại trừ theo câu nối tiếp nói không gặp sát, không, hao mới trọn vẹn và gặp Không Kiếp thì bình thường. Chữ “Hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (không tính Phá Quân là “Hao”), đồng thời ghi nhận cách đọc khác của trường phái chỉ tính Đại Hao. Chữ “Không” đứng riêng trong câu gốc được hiểu là Địa Không, đồng thời ghi nhận cách đọc khác của trường phái coi chữ “Không” là Tuần Không hoặc Triệt Lộ Không Vong (chưa được tính trong quy tắc này). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết; Đại Hao, Tiểu Hao và năm phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Quan Lộc. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về sự hanh thông nghề nghiệp cả văn lẫn võ, không phải bảo đảm tuyệt đối cho mọi hoàn cảnh thực tế.",
+        "detailVi": "Câu mở đầu mục Thiên Phủ tại cung Quan Lộc đi cùng các vế đồng cung Tử Vi, Liêm Trinh và Vũ Khúc nên chỉ áp dụng cho thế đơn thủ nhập miếu.",
+        "relationNoticeVi": "Quy tắc này đứng độc lập với các lời luận đồng cung Tử Vi, Liêm Trinh và Vũ Khúc của sao Thiên Phủ tại cung Quan Lộc; sự khác biệt nhãn độ sáng giữa Toàn Thư quyển 2 và Tân Biên tại Sửu, Mão, Mùi được nêu minh bạch.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Phủ (đối chiếu bảng độ sáng Thiên Phủ quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng nhập miếu đánh giá riêng theo bảng quyển 2, khác với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b161b30bf770cb4a94d44f31cd5eb643c84d14bb655e8a2f5e7d87379022f1c3",
+          "sourceIds": [
+            "J2-237",
+            "J2-238",
+            "J2-239",
+            "J2-240",
+            "J2-241",
+            "J2-242",
+            "J2-243",
+            "J2-737",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2023ecee01776ef60a3830c98a882b2c760d1496c5a7286775f7d2641806a7ae",
+          "sourceIds": [
+            "J2-237",
+            "J2-238",
+            "J2-239",
+            "J2-240",
+            "J2-241",
+            "J2-242",
+            "J2-243",
+            "J2-737",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "81943bc09afbcbdcb96b669f65af16cf1cfd43d249c5c1b7da82c3b9a459ce6e",
+          "sourceIds": [
+            "J2-237",
+            "J2-238",
+            "J2-239",
+            "J2-240",
+            "J2-241",
+            "J2-242",
+            "J2-243",
+            "J2-737",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "0721db4c5a84deeeff0de56272f50497eb27e454fa86f7fff94c7e6e6d20cd60",
+          "sourceIds": [
+            "J2-237",
+            "J2-238",
+            "J2-239",
+            "J2-240",
+            "J2-241",
+            "J2-242",
+            "J2-243",
+            "J2-737",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "49f77c4eed408a2119e8b55e894f52eaad521fe6a1e1f3e04ea21fae5add2e91",
+          "sourceIds": [
+            "J2-237",
+            "J2-238",
+            "J2-239",
+            "J2-240",
+            "J2-241",
+            "J2-242",
+            "J2-243",
+            "J2-737",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "301adbd291cceaf36e18445fc0d2337232f181deea692664be501ee93f35e92e",
+          "sourceIds": [
+            "J2-237",
+            "J2-238",
+            "J2-239",
+            "J2-240",
+            "J2-241",
+            "J2-242",
+            "J2-243",
+            "J2-737",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "8641c1eaa4c7a33e25c660f3b71c0f5e88408fe9826db47b786d6c531f3bdf1e",
+          "sourceIds": [
+            "J2-237",
+            "J2-238",
+            "J2-239",
+            "J2-240",
+            "J2-241",
+            "J2-242",
+            "J2-243",
+            "J2-737",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "fbc44876981eeab8d673af1470b9cdcb32acdf79efebe50270ae1deadc3de4f1",
+          "sourceIds": [
+            "J2-237",
+            "J2-238",
+            "J2-239",
+            "J2-240",
+            "J2-241",
+            "J2-242",
+            "J2-243",
+            "J2-737",
+            "J2-745",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:quan_loc:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_co",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "thien_luong"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thien_co-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Cơ ghi khi Thiên Cơ đồng cung với Thiên Lương thì có tài năng cả về văn lẫn võ trên đường công danh."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Cơ và sao Thiên Lương cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Thìn hoặc Tuất theo cách an sao truyền thống).",
+        "exclusionVi": "Bản chép điện tử mục Thiên Cơ tại cung Quan Lộc ghi vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì thích hợp, tuy nhiên có bản in cổ ghi ngược lại là không gặp bốn sát tinh này mới thích hợp nên nghĩa và sắc thái cát hung của vế ấy còn chưa thống nhất; đồng thời mục Thiên Lương đối ứng cũng ghi gặp lục sát tinh thì bình thường. Theo hàng rào an toàn chung, quy tắc đồng cung này không áp dụng khi tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo truyền thống về sự linh hoạt tài năng văn võ, không phải sự khẳng định chắc chắn về năng lực hay thành công thực tế.",
+        "detailVi": "Vế đồng cung Thiên Lương nằm ở giữa dòng mục Thiên Cơ tại cung Quan Lộc, tách riêng với các vế đơn thủ nhập miếu và cung hãm.",
+        "relationNoticeVi": "Mục sao Thiên Lương tại cung Quan Lộc cũng đã phát hành lời luận đồng cung Thiên Cơ theo chiều quý hiển nổi bật; hai mục được tách riêng theo từng chính tinh và không tự động gộp.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Cơ.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "5f71692f567f029a1062cf64edd86251e8e683b355a3208fffbcbce9e4533ec1",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-752",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7765f983561c134de91a0111ecc7fcf5569e129ec5b9b5244e46d89619ceaca5",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-752",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "cfbb662d0b0eb8bd69528bb32ddefca6c72a799cb237d5ac0bcc149143fb1ab0",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-752",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "c30a13c99527bd1ea9f310b96b631defda4eae60256240fe2ef6801a5c680ad3",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-752",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "03e1ef9dd87787d046ec2ba464dbd1858439eca8fa8375fa615a8b39b9ae4f9a",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-752",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "af14b2fc941c7e219324f7b22768f1c0042c6fc9bf9e4213b2c23d8f497abb4d",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-752",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "e3caa64b258420e2c961d3e612d48161f063f4d4696de9992fc8cd3ea7325bf2",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-752",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-752",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:quan_loc:4",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_co",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thien_co-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Cơ ghi khi Thiên Cơ đồng cung với Thái Âm thì thanh danh vang dội ở nơi xa hoặc vùng biên địa."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Cơ và sao Thái Âm cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Dần hoặc Thân theo cách an sao truyền thống).",
+        "exclusionVi": "Bản chép điện tử mục Thiên Cơ tại cung Quan Lộc ghi vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì thích hợp, tuy nhiên có bản in cổ ghi ngược lại là không gặp bốn sát tinh này mới thích hợp nên nghĩa và sắc thái cát hung của vế ấy còn chưa thống nhất. Theo hàng rào an toàn chung, quy tắc đồng cung này không áp dụng khi tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo hình ảnh thanh danh nơi biên địa của sách cổ, không phải lời tiên đoán chắc chắn về vị trí công tác hay danh tiếng thực tế.",
+        "detailVi": "Vế đồng cung Thái Âm đứng liền sau vế đồng cung Thiên Lương trong mục Thiên Cơ cung Quan Lộc, tách biệt với các vế đơn thủ miếu hãm.",
+        "relationNoticeVi": "Mục sao Thái Âm tại cung Quan Lộc lại ghi vế đồng cung Thiên Cơ theo hướng tiến thân trong chỗ ồn ã và lập thân ở ngạch thư lại hành chính; hai góc nhìn khác sắc thái này được giữ độc lập song song để đối chiếu.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Cơ.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "89fa98f8c1c15ce62a0bcf654d7c73aafd3d8cc59e997e2f702f9d6530d54d9f",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-746",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9100e0891f759804fed61c6d8600aa72025d037fd65d8be275d7bdb2c1c72da9",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-746",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "e5265070be7e7d1b4d0645aad447025e685795d8c7c7693fe9e216877dadffaa",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-746",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "4d37e5e657c59f864f84791e165c96abace41654b2332adbd66d958479ea05b6",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-746",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f9a758b8cb08b37bb9a108a0262ad7e265c38f01c74ae33cedea41b0ab4d70fb",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-746",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "5291b424844a7be363ae071dc4326ede8d1baf697164da3a049e7d035eb17816",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-746",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "e3caa64b258420e2c961d3e612d48161f063f4d4696de9992fc8cd3ea7325bf2",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-746",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-737",
+            "J2-739",
+            "J2-746",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:8",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_tuong",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thien_tuong-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Tướng ghi khi Thiên Tướng đứng đơn thủ tại đất hãm ở cung Quan Lộc thì đường sự nghiệp dễ gặp cảnh thành bại, trồi sụt không ổn định."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Tướng đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc và ở vị trí hãm địa theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (hai vị trí hãm địa của Thiên Tướng là Mão và Dậu). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (cả hai hệ đều ghi Mão và Dậu là hãm địa).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ vì câu cuối mục Thiên Tướng nêu riêng mức nặng hơn là có sự biếm trích, giáng chức khi gặp lục sát tinh. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận bất lợi theo sách cổ về sự thăng trầm thành bại trong công việc, được giữ nguyên sắc thái cảnh báo và không phải dự đoán định mệnh chắc chắn.",
+        "detailVi": "Vế đất hãm thành bại đứng ngay sau vế nhập miếu ở dòng đầu mục Thiên Tướng tại cung Quan Lộc và tách riêng với ba vế đồng cung Tử Vi, Vũ Khúc và Liêm Trinh.",
+        "relationNoticeVi": "Quy tắc này chỉ áp cho Thiên Tướng đơn thủ ở vị trí hãm địa (Mão hoặc Dậu), tách biệt với các vế đơn thủ nhập miếu và đồng cung chính tinh khác.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Tướng (đối chiếu bảng độ sáng Thiên Tướng quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng hãm địa đánh giá riêng theo bảng quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b8d4e09f1cc7feead3a68260f4d65c45f59d9b3c6723f5270456edb02be0db53",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9c651800453cd6c50f7271de7477e1f72a1320e88ab30e658773dd14de678352",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "889e57ae0cbb0e75a76eda946c246704965d83f0d0900676732df779eace9843",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "ee0f11f01fc559e50cc42ac264a31ded9f5edae38173126cca68e9cde7e1b2a0",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "df718f75c69b5d4adf04ae29812c98c265076ca008405560cfaa21276484de2e",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "647e2f21a405d8a2aa88ac056ecda26c5c851cd82b9c23eb5f92781fa4453cd6",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "4270f554e9fc94b1d4aebc07717017676ac57e37109b479518492c03d31808f7",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "5486fa8e13b46b0d3232bb3dd36d676495b4c885b053a25b56b304cf3e20cf47",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:9",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_tuong",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-thien_tuong-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Thiên Tướng ghi khi Thiên Tướng đứng đơn thủ ở vị trí nhập miếu thì hợp cả văn chức lẫn võ chức, hưởng bổng lộc dồi dào."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Tướng đứng đơn thủ (không đồng cung chính tinh khác) tại cung Quan Lộc và ở vị trí nhập miếu theo bảng độ sáng Tử Vi Đẩu Số Toàn Thư quyển 2 (thế đơn thủ nhập miếu rơi vào cung Sửu; hai vị trí Tý, Ngọ đồng cung Liêm Trinh và Dần, Thân đồng cung Vũ Khúc có mục riêng). Độ sáng dùng để đánh giá điều kiện này lấy riêng theo quyển 2 Toàn Thư, tách biệt với nhãn hiển thị theo Tân Biên trên lá số (trong đó Tân Biên ghi Sửu là đắc địa).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ theo vế cuối mục Thiên Tướng nói gặp lục sát tinh dễ bị giáng chức. Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo hình ảnh bổng lộc cổ điển, không phải sự bảo đảm chắc chắn về thu nhập hay chức vụ thực tế.",
+        "detailVi": "Câu mở đầu mục Thiên Tướng tại cung Quan Lộc áp dụng riêng cho thế đơn thủ nhập miếu, tách biệt với vế hãm địa và ba vế đồng cung Tử Vi, Vũ Khúc, Liêm Trinh.",
+        "relationNoticeVi": "Quy tắc này chỉ áp cho Thiên Tướng đơn thủ nhập miếu; sự khác biệt nhãn độ sáng giữa Toàn Thư quyển 2 và Tân Biên tại cung Sửu được nêu minh bạch, còn các thế đồng cung Vũ Khúc, Tử Vi và Liêm Trinh được đánh giá theo các quy tắc đồng cung riêng.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Thiên Tướng (đối chiếu bảng độ sáng Thiên Tướng quyển 2).",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; độ sáng nhập miếu đánh giá riêng theo bảng quyển 2 Toàn Thư, khác với nhãn hiển thị theo Tân Biên trên lá số."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "5e38270a1204008b5b58e044744a5bc708f73c3c6392a648dc739749a8aaa205",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2e3380b63e2c08d49efe7ebc2b9f37c3ced8ce20369a5cbe0b269c60868afebf",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "f1928186601a2d1b857041675a61e75abe4a955524537749e2b14411b116fc49",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "85bd2b6f5c94d3fb87f22d61d49e2f5769cd87bb36a1cedc8d526d9f64ce6f59",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "1bdec276ed8d46750ee6e929ce06cbdb7ab9c48cac3ecbd5760002a685b1a038",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a7c1bd2c741ebcd7360d2be775f1bcfe5c40649556c718e1056f7ab5e009a882",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "4270f554e9fc94b1d4aebc07717017676ac57e37109b479518492c03d31808f7",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "7cac94a11551dfa98e1f3db59d42dbf24fe32f162f476e0f80d6408c471bd4db",
+          "sourceIds": [
+            "J2-314",
+            "J2-315",
+            "J2-316",
+            "J2-317",
+            "J2-318",
+            "J2-319",
+            "J2-737",
+            "J2-750",
+            "J2-751",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2-BR"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:vu_khuc:quan_loc:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "vu_khuc",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "tham_lang"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-vu_khuc-quan-loc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-D3/1#L-10",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục sao Vũ Khúc ghi khi Vũ Khúc đồng cung với Tham Lang thì sách cổ luận là mẫu quan chức dễ vướng vào tham ô, bất liêm trong công vụ."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Vũ Khúc và sao Tham Lang cùng tọa thủ tại cung Quan Lộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Quan Lộc xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) hoặc Hóa Kỵ bản mệnh, lời luận bị loại trừ vì câu cuối mục Vũ Khúc nêu riêng tình huống gặp Đà La, Linh Tinh, Địa Kiếp hoặc Hóa Kỵ thì công danh vô phận, kết hợp hàng rào an toàn lục sát tinh chung. Chữ “Kỵ” trong câu gốc được hiểu là sao Hóa Kỵ của lá số gốc theo thiên can năm sinh (có cách đọc thiểu số coi “Kỵ” là Đà La, vốn đã nằm trong nhóm lục sát tinh loại trừ trực tiếp ở trên). Các bảng an Tứ Hóa được lấy từ ngoài quyển 2 Tử Vi Đẩu Số Toàn Thư (gồm hệ bản in Toàn Thư thời Minh và thời Thanh, bản Tân Biên, bảng Nam phái hiện đại và bộ máy an sao); hệ thống đối chiếu đồng thời cả năm bảng đã đăng ký trên toàn bộ biểu thức và giữ trạng thái chưa giải quyết nếu bất đồng giữa các bảng làm thay đổi kết quả (trong bộ năm bảng có điểm bất đồng ở can Canh Hóa Kỵ giữa Thiên Tướng và Thiên Đồng). Nếu lục sát tinh chỉ ở cung đối diện (đối cung xung chiếu), hoặc tại cung Quan Lộc có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết; Hóa Kỵ và năm phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Quan Lộc. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận bất lợi về liêm chính công vụ theo văn phong cổ điển được giữ nguyên sắc thái thẳng thắn của nguyên văn, không làm nhẹ ý, nhưng chỉ để tham khảo truyền thống và không phải sự quy chụp đạo đức cá nhân.",
+        "detailVi": "Câu gốc đặt vế đồng cung Tham Lang ngay giữa mục Vũ Khúc tại cung Quan Lộc, tách riêng với các vế đồng cung Phá Quân và Thất Sát.",
+        "relationNoticeVi": "Mục sao Tham Lang tại cung Quan Lộc không nêu riêng vế đồng cung Vũ Khúc; đây là ghi chép một chiều từ phía mục Vũ Khúc và được giữ độc lập.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Quan Lộc, mục sao Vũ Khúc.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; năm bảng an Tứ Hóa dùng để đối chiếu Hóa Kỵ được lấy từ ngoài quyển 2 Tử Vi Đẩu Số Toàn Thư."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "82533be48aaaa317f4e7b5529c92dbdffc1bf2b7461eb0c225b5b6106eba1e10",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "90e432f6e242d2ed2d1b2d579df618b8ef72eacc2af5f938d140249bf34094f7",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1b366cf2c6fe4f5a61741e67f7be7c169a326df03fb645ce0cdd1a9da9424205",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "79a4d01332db84a1c37926e41e89f459a3b4d21a6fa2b84847a2f1e1f6373971",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "310b3c0459257014dff6d7bfc332be8c7b65261ce85c4a4ff360beb1add76dc6",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "aea8cd95e5dc3b015d360d90ae77b4de151a66e6fb7c1ea59d4b8fce896a5080",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "5b47327c0b22f77021e702e38b5c7b796da322e052cf292ad41edd498c374a34",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "2eadcacff832c93eb7dce2eac00e08eaef5fe9b8540f1c415a9b0258e42d3968",
+          "sourceIds": [
+            "J2-737",
+            "J2-741",
+            "J2-742",
+            "J2-747",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:tai_bach:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [
+          "thien_tuong"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-liem_trinh-tai-bach-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tài Bạch, mục sao Liêm Trinh ghi khi Liêm Trinh đồng cung với Thiên Tướng thì tài lộc đầy đủ, kho lẫm sung túc."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh và sao Thiên Tướng cùng tọa thủ tại cung Tài Bạch (hai sao này chỉ đồng cung ở Tý hoặc Ngọ theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Tài Bạch xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), hoặc Thiên Không, Đại Hao, Tiểu Hao, thì lời luận bị loại trừ theo vế cuối mục Liêm Trinh cảnh báo khi gặp Hao, Địa Kiếp và Thiên Không thì thường phá tài chốn quan phủ, kết hợp hàng rào an toàn lục sát tinh chung. Chữ “Hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (không tính Phá Quân là “Hao”), đồng thời ghi nhận cách đọc khác của trường phái chỉ tính Đại Hao. Cụm “Thiên Không” trong câu gốc được loại trừ theo cả sao Thiên Không lẫn sao Địa Không (ghi nhận sự giao thoa giữa sao Thiên Không riêng biệt và cách gọi Thiên Không – Địa Kiếp trong quyển 2), đồng thời ghi nhận cách đọc khác của trường phái hiểu “Không” là Tuần Không hoặc Triệt Lộ Không Vong (chưa được tính trong quy tắc này). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Tài Bạch có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết; Thiên Không, Đại Hao, Tiểu Hao và bảy phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Tài Bạch. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là lời luận thuận lợi theo hình ảnh kho lẫm đầy đủ của sách cổ, không phải sự bảo đảm chắc chắn về mức tài sản thực tế.",
+        "detailVi": "Vế đồng cung Thiên Tướng đứng ngay trước câu cảnh báo Hao, Địa Kiếp và Thiên Không ở dòng thứ hai mục Liêm Trinh tại cung Tài Bạch.",
+        "relationNoticeVi": "Mục sao Thiên Tướng tại cung Tài Bạch ghi vế đồng cung Liêm Trinh theo hướng buôn bán sinh tài; hai mục được tách biệt theo từng chính tinh và không tự động gộp.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tài Bạch, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "614367b966a8cc25415dd4336857ef60aeb8d2839bd42d742accfb43cd137937",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "J2-648",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "345c4ef7ad6330de53ddd1be91707731843ae45539d80688f42c59c3c2b21469",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "J2-648",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "61b519d90235d46559bfc8d78a1b5927e2505e66d3062a765d8bfbb6d1daa32b",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "J2-648",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8a85c6bf53e792238f745950d8e024a14593689b9a82488892b52d2058697cb4",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "J2-648",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "bde5f7d996c57e092e53827ded4e29ee74f4099d749c49ab4da38b0e1f7f4481",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "J2-648",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "aaab984a20e38ce771fa2eb30293b468bb4caa7dcac6fb4021451b3ad809622d",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "J2-648",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6d3a8d5151eb6d12c9e331cdae63874d4d3907c5a256836214dd7f442069832f",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "J2-648",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "J2-648",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:tai_bach:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [
+          "that_sat"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-liem_trinh-tai-bach-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-02",
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tài Bạch, mục sao Liêm Trinh ghi khi Liêm Trinh đồng cung với Thất Sát thì tiền bạc được tạo lập trong môi trường bận rộn, náo động và có tính tranh đua."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh và sao Thất Sát cùng tọa thủ tại cung Tài Bạch (hai sao này chỉ đồng cung ở Sửu hoặc Mùi theo cách an sao truyền thống).",
+        "exclusionVi": "Nếu tại cung Tài Bạch xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), hoặc Thiên Không, Đại Hao, Tiểu Hao, thì lời luận bị loại trừ theo vế cuối mục Liêm Trinh cảnh báo khi gặp Hao, Địa Kiếp và Thiên Không thì thường phá tài chốn quan phủ, kết hợp hàng rào an toàn lục sát tinh chung. Chữ “Hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (không tính Phá Quân là “Hao”), đồng thời ghi nhận cách đọc khác của trường phái chỉ tính Đại Hao. Cụm “Thiên Không” trong câu gốc được loại trừ theo cả sao Thiên Không lẫn sao Địa Không (ghi nhận sự giao thoa giữa sao Thiên Không riêng biệt và cách gọi Thiên Không – Địa Kiếp trong quyển 2), đồng thời ghi nhận cách đọc khác của trường phái hiểu “Không” là Tuần Không hoặc Triệt Lộ Không Vong (chưa được tính trong quy tắc này). Nếu lục sát tinh ở cung đối diện (đối cung xung chiếu), hoặc tại cung Tài Bạch có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ trạng thái chưa giải quyết; Thiên Không, Đại Hao, Tiểu Hao và bảy phụ tinh vừa nêu chỉ được kiểm tra tại bản cung Tài Bạch. Các sao nằm ở hai cung tam hợp (tam phương) không được xét hay loại trừ trong quy tắc này.",
+        "cautionVi": "Đây là mô tả mang sắc thái vừa có thu hoạch vừa nhiều tất bật cạnh tranh theo sách cổ, không phải dự báo chắc chắn về môi trường kiếm sống thực tế.",
+        "detailVi": "Vế đồng cung Thất Sát mở đầu dòng thứ hai mục Liêm Trinh tại cung Tài Bạch, đứng trước câu cảnh báo Hao, Địa Kiếp và Thiên Không, tách biệt với vế ở Dần Thân và vế đồng cung Thiên Tướng.",
+        "relationNoticeVi": "Chương cung Tài Bạch trong bản chép này không có mục riêng cho sao Thất Sát; ghi chép này chỉ đến từ phía mục Liêm Trinh và đứng độc lập với bản suy dẫn của Thất Sát.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tài Bạch, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d812727fce9dbd981fe487de8122fccdffcedaefe8e7381d528d2d81273ba27e",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "433e072dde866d65e59eba21808c158b6f52df9e67812f43ccb1f79dd672228e",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "61b519d90235d46559bfc8d78a1b5927e2505e66d3062a765d8bfbb6d1daa32b",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "ad999b8baccca92165936b454f228a0d9593c6889cf5eb85066e9e8994bfc997",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "e696cfd2aa2dd239820fb067d87ed3b3726b501051e05a223a23fc6263befef1",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "1cc0cfd655b3b0d745e20ebe5f91f6137d3663b10a85257cace750b7caff6983",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6d3a8d5151eb6d12c9e331cdae63874d4d3907c5a256836214dd7f442069832f",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d9782ab3cfc828652d35ed1c14fd1b95b5a06830be01ced2c3d4bdfea38d2f2",
+          "sourceIds": [
+            "J2-92",
+            "J2-633",
+            "J2-641",
+            "J2-642",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:thien_di:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [
+          "thien_tuong"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p9c-k1-liem_trinh-thien-di-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13/1#OD-CT13-04",
+          "MDC-D3/1#L-10",
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+          "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
+        ]
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Thiên Di, mục sao Liêm Trinh ghi khi Liêm Trinh đồng cung với Thiên Tướng thì ra ngoài ở thế năng động, đi lại giao tiếp sẽ gặp điều cát lợi."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi sao Liêm Trinh và sao Thiên Tướng cùng tọa thủ tại cung Thiên Di (hai sao này chỉ đồng cung ở Tý hoặc Ngọ theo cách an sao truyền thống), và toàn bộ bốn cung tam phương tứ chính của cung Thiên Di vắng mặt nhóm hung sát được kiểm soát thận trọng.",
+        "exclusionVi": "Cuối mục Liêm Trinh cung Thiên Di ghi cảnh báo rất nặng về việc gặp Kình Dương, Đà La cùng hung sát tại tam phương dễ bỏ mạng nơi đất khách. Theo quy ước loại trừ thận trọng bao trùm cả tam phương tứ chính: nếu bất kỳ sao nào trong tám hung sát chính (Thiên Hình, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Kiếp Sát) xuất hiện ở bản cung, cung đối diện hoặc hai cung tam hợp của cung Thiên Di thì lời luận bị loại trừ. Nếu không có tám sao trên nhưng tam phương tứ chính có Hóa Kỵ (đối chiếu đồng thời cả năm bảng Tứ Hóa ngoài quyển 2, giữ chưa giải quyết khi các bảng bất đồng như can Canh), Thiên Không, Bạch Hổ, Đại Hao, Tiểu Hao hoặc Phá Toái, hoặc bản cung Thiên Di có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, hệ thống giữ trạng thái chưa giải quyết.",
+        "cautionVi": "Sách cổ ghi cảnh báo rất nặng khi Liêm Trinh cung Thiên Di gặp Kình Dương, Đà La và hung sát hội chiếu; sắc thái nghiêm trọng này được giữ nguyên, còn lời thuận lợi khi ra ngoài chỉ mang tính tham khảo truyền thống, không phải bảo đảm an toàn hay dự đoán tính mạng.",
+        "detailVi": "Vế đồng cung Thiên Tướng đứng ngay trước cảnh báo hung sát cuối dòng mục Liêm Trinh cung Thiên Di và áp dụng cùng hàng rào kiểm soát tam phương tứ chính.",
+        "relationNoticeVi": "Mục sao Thiên Tướng tại cung Thiên Di ghi riêng vế đồng cung Liêm Trinh gặp tứ sát thì chiêu thị phi tiểu nhân; hai mục được tách độc lập theo từng chính tinh.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Thiên Di, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc; áp dụng quy ước loại trừ thận trọng trên tam phương tứ chính và đối chiếu năm bảng Tứ Hóa ngoài quyển 2."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "96746637fa5c45d685fccd1aca6d0c9fc5c19b499174f15071a26bb54c6c3ce8",
+          "sourceIds": [
+            "J2-687",
+            "J2-693",
+            "J2-698",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9a22e90ebfa3f2c4350240ef6051dc3248b792d3eb3a250f04725e23abfb61a7",
+          "sourceIds": [
+            "J2-687",
+            "J2-693",
+            "J2-698",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "5bc807c30f52817cbeeccb7c68627f7d4e1610f0a843c2f502d2d65745953b82",
+          "sourceIds": [
+            "J2-687",
+            "J2-693",
+            "J2-698",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "afdf2545b0a9535ed9f26c3ed3bb3b15fa1a1cb680a295e9576f5242e579f919",
+          "sourceIds": [
+            "J2-687",
+            "J2-693",
+            "J2-698",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "b63e57c0887e7f9d945a287e255ccb87a79ddab14b094fd19fe368e1d963a364",
+          "sourceIds": [
+            "J2-687",
+            "J2-693",
+            "J2-698",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "6bf14d6774d2999b11a7ac7e2d2aee7d6e4ffd842c78dc91af7d962c61ea5fd3",
+          "sourceIds": [
+            "J2-687",
+            "J2-693",
+            "J2-698",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "62577af70a7ea0c467cb86563ba56cc2afb558dcf12016f04e0a08c225620f13",
+          "sourceIds": [
+            "J2-687",
+            "J2-693",
+            "J2-698",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "cfb690c146c220863f59d79f0e79067d25dac59119a844fd214813d33034f082",
+          "sourceIds": [
+            "J2-687",
+            "J2-693",
+            "J2-698",
+            "MAJOR-CT13-UNITS",
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:M3-D3"
+          ]
+        }
+      ]
+    }
+  ]
+}
