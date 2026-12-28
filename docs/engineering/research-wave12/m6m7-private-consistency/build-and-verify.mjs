@@ -83,13 +83,18 @@ function runStaticIsolationScan() {
 
     const privateImportRx = /(?:(?:import|export)\b[^;'"]*?\bfrom\s*|import\s*\(\s*|require\s*\(\s*)['"][^'"]*private[\\/]/;
     const auditorRefRx = /\bm6m7ConsistencyAuditor\b/;
+    const synthRouteRel = 'backend/src/routes/structuralSynthesisRoutes.js';
     const hits = [];
 
     for (const filePath of targets) {
+        const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, '/');
         const text = fs.readFileSync(filePath, 'utf8');
-        if (privateImportRx.test(text) || auditorRefRx.test(text)) {
-            hits.push(path.relative(REPO_ROOT, filePath).replace(/\\/g, '/'));
-        }
+        if (privateImportRx.test(text)) { hits.push(rel); continue; }
+        const refLines = text.split('\n').filter((line) => auditorRefRx.test(line));
+        if (!refLines.length) continue;
+        // Exempt only the defensive leak-guard regex literal in structuralSynthesisRoutes.js FORBIDDEN_PUBLIC_LEAK_SCHEMA_PATTERNS.
+        if (rel === synthRouteRel && refLines.every((line) => /^\s*\/m6m7ConsistencyAuditor\/i,?\s*$/.test(line))) continue;
+        hits.push(rel);
     }
 
     const auditorSource = fs.readFileSync(

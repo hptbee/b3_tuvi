@@ -316,13 +316,17 @@ try {
             // Reviewed P3 formation evaluation under adopted MDC-D2/1 (+ MDC-D2P3/1 Tier-1, W1 pure-geometry Tier-2, Phase E lifecycle metadata, D2-R6/R7 peer display).
             "import {TRUSTED_FORMATION_CONVENTIONS,TRUSTED_FORMATION_DEFINITIONS} from '../semantics/formationsV3/catalogV1.js';",
             "import {FORMATION_DEFINITIONS_W1_PURE_7,loadW1FormationSources,evaluateW1Formation} from '../semantics/formationsV3/catalogW1.js';",
+            "import {FORMATION_DEFINITIONS_W1_EXT_33,FORMATION_DEFINITIONS_PHASE5B_MING_W1,FORMATION_DEFINITIONS_SCOPE007_MING_W1,evaluateW1ExtFormation,resolveD3FiveProfileUnanimousCarrier} from '../semantics/formationsV3/catalogW1Ext.js';",
+            "import {evaluateScope006FormationReadiness} from '../semantics/formationsV3/scope006FormationReadiness.js';",
             "import {publicFormationLifecycleFor} from '../semantics/formationsV3/formationLifecycleMetadata.js';",
             "import {evaluateDynamicFormationLifecycle} from '../semantics/formationsV3/lifecycleEngine.js';",
-            "import {prepareFormationChart} from '../semantics/formationsV3/chartFacts.js';",
+            "import {prepareFormationChart,formationChartRecord} from '../semantics/formationsV3/chartFacts.js';",
             "import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';",
             "import {loadFormationSources} from '../semantics/formationsV3/sources.js';",
-            "import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPalace,formationStarPeers} from '../semantics/domainContracts/d2FormationAuthority.js';",
-            "import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';"
+            "import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPalace,formationStarPeers,isScope006CapabilityAuthorized,isScope007FormationAuthorized} from '../semantics/domainContracts/d2FormationAuthority.js';",
+            "import {inspectAuthority,activeDecisions,decisionLanes,DECISION_LANES,simulationExtras,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';",
+            "import {DK} from '../semantics/domainContracts/contracts.js';",
+            "import {createD1Hook} from '../semantics/domainContracts/d1Brightness.js';"
         ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation, the pinned Wave 1 and Wave 2 cross-wave cell evaluation and the exact pinned Quan Loc, managed Tai Bach, supporting P2 and palace-family published cohort loaders');
         // Build-time V3 source derivation compiles the frozen units it registers (never served by itself).
         const V3_INPUTS = 'knowledge/v3Release/v3Inputs.js';
@@ -331,7 +335,7 @@ try {
             "import {applyQuanLocRelationSuccessors,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '../semantics/interpretationV3/quanLocRelations.js';",
             "import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';",
             // Pure contract metadata (no imports, env or I/O); added by the reviewed P2-SETS decision hook (954b2ac4) to validate servedUnder.
-            "import {CONTRACTS,DECISION_INFO,P2_REACHABLE_DECISION_KEYS,adoptionPathFor,delegatedRecordPathFor} from '../semantics/domainContracts/contracts.js';"
+            "import {CONTRACTS,DECISION_INFO,P2_REACHABLE_DECISION_KEYS,QUAN_LOC_R2_REACHABLE_DECISION_KEYS,adoptionPathFor,delegatedRecordPathFor} from '../semantics/domainContracts/contracts.js';"
         ], 'v3Inputs.js compiles frozen units and binds reviewed digests/declared decisions using the exact pure contract registry');
         // The V3 gateway takes only the owner-capability loader and its inspectors (gateway amendment of 2026-11-05).
         const V3_RUNTIME = 'knowledge/v3Release/v3Runtime.js';

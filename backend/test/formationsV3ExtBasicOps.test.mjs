@@ -252,7 +252,13 @@ test('module hygiene: pure ESM, zero forbidden imports/literals/evaluative keys,
         ...walkFiles(join(backendDir, '..', 'frontend', 'src'))
     ];
     assert.ok(publicFiles.length > 100);
-    const leakedRefs = publicFiles.filter(f => readFileSync(f, 'utf8').includes('formationsV3Ext'));
+    // Defensive blocklist entry `'formationsV3Ext',` in structuralSynthesisRoutes.js FORBIDDEN_PUBLIC_LEAK_KEYS is permitted (zero private imports).
+    const synthRoute = join(backendDir, 'src', 'routes', 'structuralSynthesisRoutes.js');
+    const leakedRefs = publicFiles.filter(f => {
+        const lines = readFileSync(f, 'utf8').split('\n').filter(l => l.includes('formationsV3Ext'));
+        if (!lines.length) return false;
+        return f !== synthRoute || !lines.every(l => /^\s*'formationsV3Ext',?\s*$/.test(l));
+    });
     assert.deepEqual(leakedRefs, []);
 
     // Quarantined external commentary/commercial patterns

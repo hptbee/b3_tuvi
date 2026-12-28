@@ -64,7 +64,7 @@ const PINNED_INPUTS = {
   },
   ownerDecisionQueue: {
     path: 'docs/planning/adoption/pending/owner-decision-queue.v1.json',
-    lfSha256: 'ecc0123638c7277db0067b3363fea6e1b9fcc57baa666a8c9981a1aeab2e77d0',
+    lfSha256: '9f809ebcc8e7a5ad32f435a3dc9e84296f9ba8282de9eea869025ada7f66a6b3',
   },
   thatSatRevisions32Candidate: {
     path: 'docs/engineering/release-preparation/chinhtinh-wave15-that-sat-19/that-sat-19-revisions-32-candidate.v1.json',
@@ -72,7 +72,7 @@ const PINNED_INPUTS = {
   },
   thatSatIsolatedHandoff: {
     path: 'docs/engineering/release-preparation/chinhtinh-wave16-isolated-loader/wave16-that-sat-19-isolated-handoff.v1.json',
-    lfSha256: 'c32aaa4a54abdc2ed7885fcbdc0351e7580d2a5de04a21ba39f0ef9f71032b3d',
+    lfSha256: 'c358bf861fd16124a2eb4c6973ece91b42c072372833e4b669d60bbf4bb48c89',
   },
   v3Release: {
     path: 'backend/src/knowledge/v3Release/v3-release.v1.json',
@@ -125,6 +125,12 @@ export function buildWave25ManifestPayload() {
       const histV3 = JSON.parse(text);
       const liveBaseline = JSON.parse(
         fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'),
+      );
+      assert(
+        Array.isArray(liveBaseline.unitIds)
+          && liveBaseline.unitIds.length === 1
+          && liveBaseline.unitIds[0] === 'P2:cu_mon:tu_tuc:1',
+        'Unexpected v3TrineDisclosureBaseline.json expansion',
       );
       const liveReleasedIds = new Set(
         liveV3.candidates.filter((c) => c.publication === 'released').map((c) => c.candidateId),

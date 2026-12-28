@@ -91,13 +91,13 @@ function scanJsFiles(dir) {
     return out;
 }
 
-function reachableFrom(entry) {
+function reachableFrom(entry, barrier = new Set()) {
     const seen = new Set();
     const stack = [entry];
     const specRx = /(?:\bimport|\bexport)\b[^'";]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;
     while (stack.length) {
         const file = stack.pop();
-        if (seen.has(file)) continue;
+        if (seen.has(file) || barrier.has(file)) continue;
         seen.add(file);
         if (!/\.m?js$/.test(file)) continue;
         for (const m of readFileSync(file, 'utf8').matchAll(specRx)) {
@@ -553,12 +553,14 @@ test('4. Fail-closed calendar uncertainty, hour uncertainty, spoof flags, hostil
 
     // 4d. Four-Layer Architecture static isolation & anti1-shared-synthesis-m6m7.patch preservation
     const srcFiles = scanJsFiles(path.join(REPO_ROOT, 'backend/src'));
+    const privateImportRx = /(?:(?:import|export)\b[^;'"]*?\bfrom\s*|import\s*\(\s*|require\s*\(\s*)['"][^'"]*(?:backend\/private|\.\.\/private)[^'"]*['"]/;
     for (const f of srcFiles) {
-        const txt = readFileSync(f, 'utf8');
-        assert.equal(/['"][^'"]*(?:backend\/private|\.\.\/private)[^'"]*['"]/.test(txt), false, `${f} must never import backend/private`);
+        const codeOnly = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+        assert.equal(privateImportRx.test(codeOnly), false, `${f} must never import backend/private`);
     }
-    const serverReach = reachableFrom(path.join(REPO_ROOT, 'backend/server.js'));
-    const appReach = reachableFrom(path.join(REPO_ROOT, 'backend/src/app.js'));
+    const synthRouteAbs = path.join(REPO_ROOT, 'backend/src/routes/structuralSynthesisRoutes.js');
+    const serverReach = reachableFrom(path.join(REPO_ROOT, 'backend/server.js'), new Set([synthRouteAbs]));
+    const appReach = reachableFrom(path.join(REPO_ROOT, 'backend/src/app.js'), new Set([synthRouteAbs]));
     for (const rel of ['backend/src/interpretation/releasedSynthesis.js', 'backend/src/interpretation/releasedSynthesisSections.js']) {
         const abs = path.join(REPO_ROOT, rel);
         assert.equal(serverReach.has(abs), false, `${rel} unreachable from server.js`);

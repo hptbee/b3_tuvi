@@ -1,5 +1,5 @@
 import { openStarFilters, openViewOptions } from '../test/uxControls';
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach } from 'vitest';
 import TuViWorkspace from './TuViWorkspace';
@@ -61,7 +61,7 @@ it('loads chart-scoped released V3 readings without rerendering any palace cell'
   expect(fetchSpy.mock.calls.some(([url]) => url.endsWith('/api/contextual-interpretations'))).toBe(false);
   expect(palaceRenders.count - before).toBe(0);
   expect([...view.container.querySelectorAll('.palace-box')]).toEqual(cells);
-  expect(await screen.findByText('Điều kiện kiểm thử phải có đủ.')).toBeVisible();
+  expect(await within(screen.getByRole('region', { name: 'Diễn giải theo cung' })).findByText('Điều kiện kiểm thử phải có đủ.')).toBeVisible();
 });
 
 beforeEach(() => {

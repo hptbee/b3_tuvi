@@ -184,7 +184,7 @@ test('parseArgs handles --check, --strict, --json, and rejects unknown flags', (
     assert.throws(() => parseArgs(['--release']), /Missing value for --release/);
 });
 
-test('live runReachabilityCheck covers 144/144 layouts and 24/24 pairs in < 30s with only allowlisted dead units', async () => {
+test('live runReachabilityCheck covers 144/144 layouts and 24/24 pairs (eval < 30s, total incl. cold V3 warm < 60s) with only allowlisted dead units', async () => {
     const result = await runReachabilityCheck({ strict: false });
     assert.equal(result.ok, true, JSON.stringify(result.deadUnitGate));
     assert.equal(result.exitCode, 0);
@@ -199,7 +199,8 @@ test('live runReachabilityCheck covers 144/144 layouts and 24/24 pairs in < 30s 
     assert.deepEqual(result.deadUnitGate.contestedHeldVerified, [...RULE_E_CONTESTED_HELD_MAJOR_UNITS]);
     assert.deepEqual(result.deadUnitGate.staleAllowlist, []);
     assert.deepEqual(result.deadUnitGate.staleContestedHeld, []);
-    assert.ok(result.timing.elapsedMs < 30000, `Expected < 30000ms, got ${result.timing.elapsedMs}ms`);
+    assert.ok(result.timing.evalMs < 30000, `Expected evalMs < 30000ms, got ${result.timing.evalMs}ms`);
+    assert.ok(result.timing.elapsedMs < 60000, `Expected elapsedMs < 60000ms, got ${result.timing.elapsedMs}ms`);
 });
 
 test('evaluateDeadUnitGate verifies Rule-E CONTESTED-held units empirically and rejects 0-hit, overflow, and overlap', () => {

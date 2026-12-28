@@ -7,6 +7,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createApp } from '../src/app.js';
+import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
 import { initDatabase, closeDatabase } from '../src/db/sqlite.js';
 import { LEAK_PATTERNS } from '../../deploy/smoke.mjs';
 
@@ -62,6 +63,8 @@ test('standalone smoke CLI passes healthy service and detects leaks and command 
     const oldDb = process.env.SQLITE_PATH;
     process.env.SQLITE_PATH = join(dir, 'test.sqlite');
     initDatabase();
+    // Pre-warm lazy V3 runtime before spawning smoke CLI so GET /api/health responds within smoke's 15s timeout.
+    defaultV3Release.warm();
     const server = await listen(createApp({ publicRateLimit: { limit: 1000 } }));
     const times = [];
     server.on('request', () => times.push(performance.now()));

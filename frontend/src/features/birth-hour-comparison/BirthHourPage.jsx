@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { API_BASE } from '../../apiBase';
 import { BIRTH_RANGE_TEXT, validateBirthInput } from '../../tuvi/birthInput';
+import { buildLaSoHref, scenarioInputHour } from './laSoHref';
 import { computePalaceCoverageByFnId, isCalendarBoundaryUncertain } from '../../tuvi/readingLayers';
 import { loadChartReadings } from '../../tuvi/useChartReadings';
 import { PALACE_LABELS } from '../../components/structuredAnalysisContract.js';
@@ -16,7 +17,6 @@ import './birth-hour.css';
 const ComparisonDetails = lazy(() => import('./ComparisonDetails.jsx'));
 const TuViChart = lazy(() => import('../../components/TuViChart'));
 const EMPTY_BIRTH = { day: '', month: '', year: '', gender: '' };
-const LA_SO_QUERY_KEYS = Object.freeze(['day', 'month', 'year', 'hour', 'gender']);
 const UNCERTAIN_RELEASED_RESOURCE = Object.freeze({ status: 'available', availability: 'not_evaluable', palaces: Object.freeze([]) });
 const MODES = [['all', 'Chưa biết giờ sinh'], ['range', 'Nhớ khoảng giờ'], ['specific', 'Có vài giờ nghi ngờ']];
 const LIMIT = 4;
@@ -24,30 +24,6 @@ const numberInput = (value) => value === '' ? '' : Number(value);
 const display = (value) => value == null || value === '' ? 'Chưa có dữ liệu' : String(value);
 const branch = (id) => BRANCH_NAMES[id] ?? 'Chưa có dữ liệu';
 const major = (names) => names == null ? 'Chưa có dữ liệu' : names.join(', ') || 'Vô Chính Diệu';
-
-function scenarioInputHour(scenario) {
-  return Array.isArray(scenario?.selectedClockHours) && scenario.selectedClockHours[0] === 23
-    ? 23
-    : scenario?.calculationHour;
-}
-
-// SEC-07: Strict allowlist of birth-date/hour/gender fields only — never name or notes PII.
-export function buildLaSoHref(birth, scenario) {
-  const hour = scenarioInputHour(scenario);
-  const allowlisted = {
-    day: birth?.day,
-    month: birth?.month,
-    year: birth?.year,
-    hour,
-    gender: birth?.gender,
-  };
-  if (validateBirthInput({ ...allowlisted, name: '' })) return null;
-  const params = new URLSearchParams();
-  for (const key of LA_SO_QUERY_KEYS) {
-    params.set(key, String(allowlisted[key]));
-  }
-  return `/la-so?${params.toString()}`;
-}
 
 function previewCacheKey(birth, scenario) {
   const hour = scenarioInputHour(scenario);

@@ -430,14 +430,15 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     // profile generator or any release evaluator. Sprint F separately permits the exact V3 gateway closure below.
     const RUNTIME = path.join(BACKEND, 'src', 'knowledge', 'contextualRelease', 'contextualReleaseRuntime.js');
     const V3_RUNTIME = path.join(BACKEND, 'src', 'knowledge', 'v3Release', 'v3Runtime.js');
+    const STRUCTURAL_SYNTHESIS_ROUTE = path.join(BACKEND, 'src', 'routes', 'structuralSynthesisRoutes.js');
     const NEVER_SERVED = /contextual(?:Resolver|Quality|Preview)|buildContextual(?:Profile|Release)|internal-contextual-resolver|resolveContextualInterpretation|aiReleasePolicy|contextualReleasePolicy|starReleaseGates|editorial-vi|[\\/]docs[\\/]knowledge[\\/]research[\\/]/;
     const routes = scan(path.join(BACKEND, 'src', 'routes')).filter((f) => /\.(m?js)$/.test(f));
     const entries = [path.join(BACKEND, 'server.js'), path.join(BACKEND, 'src', 'app.js'), ...['pipeline.js', 'eligibility.js', 'publicAnalysis.js'].map((n) => scan(path.join(BACKEND, 'src')).find((f) => path.basename(f) === n)), ...routes];
     assert.ok(routes.length > 0);
     for (const entryFile of entries) {
         assert.ok(entryFile, 'entry exists');
-        for (const f of reachableFiles(entryFile, { skip: new Set([RUNTIME, V3_RUNTIME]) })) assert.ok(!MARK.test(f), `${f} is reachable from ${entryFile} other than through the contextual runtime`);
-        for (const f of reachableFiles(entryFile, { skip: new Set([V3_RUNTIME]) })) assert.ok(!NEVER_SERVED.test(f), `${f} is reachable outside the V3 release gateway from ${entryFile}`);
+        for (const f of reachableFiles(entryFile, { skip: new Set([RUNTIME, V3_RUNTIME, STRUCTURAL_SYNTHESIS_ROUTE]) })) assert.ok(!MARK.test(f), `${f} is reachable from ${entryFile} other than through the contextual runtime`);
+        for (const f of reachableFiles(entryFile, { skip: new Set([V3_RUNTIME, STRUCTURAL_SYNTHESIS_ROUTE]) })) assert.ok(!NEVER_SERVED.test(f), `${f} is reachable outside the V3 release gateway from ${entryFile}`);
         // Even the reviewed gateway cannot expose legacy diagnostics, release research or local preview modules.
         for (const f of reachableFiles(entryFile)) assert.doesNotMatch(f, /contextual(?:Resolver|Quality|Preview)|buildContextual(?:Profile|Release)|internal-contextual-resolver|contextualReleasePolicy|[\\/]docs[\\/]knowledge[\\/]research[\\/]|preview/i, `${f} is private`);
     }
@@ -462,7 +463,7 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     // contextual reference remains forbidden outside the canonical V3 publication boundary.
     const V3_ROOT = path.join(SEM, 'interpretationV3');
     const V3_APPLICABILITY = path.join(V3_ROOT, 'applicability.js');
-    for (const entryFile of entries) for (const file of reachableFiles(entryFile, { skip: new Set([V3_RUNTIME]) })) assert.ok(!file.startsWith(`${V3_ROOT}${path.sep}`), `private V3 module ${file} is reachable from ${entryFile}`);
+    for (const entryFile of entries) for (const file of reachableFiles(entryFile, { skip: new Set([V3_RUNTIME, STRUCTURAL_SYNTHESIS_ROUTE]) })) assert.ok(!file.startsWith(`${V3_ROOT}${path.sep}`), `private V3 module ${file} is reachable from ${entryFile}`);
     // Additive Sprint F contract: reuse only the source-pinned P2 intrinsic evaluator and Rule E, never P3/P4/P5
     // (domainContractBatch.js: the owner-only cross-wave entry of the gateway amendment of 2026-11-05),
     // synthesis or authenticated local-preview transports. Pin the complete evaluator closure, not the namespace.
@@ -479,15 +480,22 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     assert.deepEqual(v3Closure.filter(f => NEVER_SERVED.test(f)).map(f => path.relative(BACKEND, f).replaceAll('\\', '/')).sort(), [
         'src/knowledge/stars/aiReleasePolicy.js', 'src/knowledge/stars/starReleaseGates.js'
     ]);
-    const PUBLIC_V3_IMPORTERS = ['src/knowledge/v3Release/v3ChartReadings.js', 'src/routes/v3ReleaseRoutes.js'];
+    const PUBLIC_V3_IMPORTERS = ['src/app.js', 'src/knowledge/v3Release/v3ChartReadings.js', 'src/routes/structuralSynthesisRoutes.js', 'src/routes/v3ReleaseRoutes.js'];
     const PRIVATE_SYNTHESIS_IMPORTERS = ['src/interpretation/releasedSynthesis.js', 'src/knowledge/semantics/interpretationV3/preview/synthesisWorker.js'];
     const serverReachable = reachableFiles(path.join(BACKEND, 'server.js'));
     const appReachable = reachableFiles(path.join(BACKEND, 'src/app.js'));
+    const serverNoSynthRoute = reachableFiles(path.join(BACKEND, 'server.js'), { skip: new Set([STRUCTURAL_SYNTHESIS_ROUTE]) });
+    const appNoSynthRoute = reachableFiles(path.join(BACKEND, 'src/app.js'), { skip: new Set([STRUCTURAL_SYNTHESIS_ROUTE]) });
     assert.ok(serverReachable.has(V3_RUNTIME), 'the actual server reaches the governed V3 gateway');
     for (const rel of PRIVATE_SYNTHESIS_IMPORTERS) {
         const abs = path.join(BACKEND, rel);
-        assert.equal(serverReachable.has(abs), false, `${rel} must never be reachable from server.js`);
-        assert.equal(appReachable.has(abs), false, `${rel} must never be reachable from src/app.js`);
+        if (rel === 'src/interpretation/releasedSynthesis.js') {
+            assert.equal(serverNoSynthRoute.has(abs), false, `${rel} must only be reachable via structuralSynthesisRoutes.js from server.js`);
+            assert.equal(appNoSynthRoute.has(abs), false, `${rel} must only be reachable via structuralSynthesisRoutes.js from src/app.js`);
+        } else {
+            assert.equal(serverReachable.has(abs), false, `${rel} must never be reachable from server.js`);
+            assert.equal(appReachable.has(abs), false, `${rel} must never be reachable from src/app.js`);
+        }
     }
     const importers = scan(path.join(BACKEND, 'src')).filter(f => /\.m?js$/.test(f) && /\b(?:from|import\s*\()\s*['"][^'"]*v3Runtime\.js['"]/.test(readFileSync(f, 'utf8')));
     // The chart-wide product consumer delegates to the same governed interpreter; private synthesis/worker modules stay unreachable from routes/app/server.
@@ -549,7 +557,7 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     // app.js mounts exactly the contextual publication route (no resolver, preview or internal route).
     assert.deepEqual(readFileSync(path.join(BACKEND, 'src', 'app.js'), 'utf8').match(/^.*contextual.*$/gim).filter((line) => !/^\s*\/\//.test(line)).map((line) => line.trim()), [
         "import { createContextualRoutes } from './routes/contextualRoutes.js';",
-        'export function createApp({ publicRateLimit = {}, starRelease, supportingStarRelease, contextualRelease, v3Release } = {}) {',
+        'export function createApp({ publicRateLimit = {}, starRelease, supportingStarRelease, contextualRelease, v3Release, structuralSynthesis } = {}) {',
         "app.use('/api/contextual-interpretations', createContextualRoutes(contextualRelease));"
     ]);
     // The internal scripts: no network, no server, no model. The preview CLI also writes nothing.

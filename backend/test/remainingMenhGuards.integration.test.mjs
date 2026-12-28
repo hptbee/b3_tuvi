@@ -43,7 +43,10 @@ test('blocked Mệnh cells stay empty; the D-8a cells serve only their released 
             assert.equal(trace.traceStatus,'COMPLETE');
             assert.equal(trace.response.availability,'not_evaluable');
             assert.deepEqual(trace.served,[]);
-            assert.deepEqual(trace.undetermined,[{unitId,candidateId:tokenOf(unitId),contentDigest:digest,servedUnder:['MDC-D1-D6/1#D1','MDC-D8A/1#D8A-SOLO']}]);
+            assert.deepEqual(trace.undetermined,[
+                {unitId,candidateId:tokenOf(unitId),contentDigest:digest,servedUnder:['MDC-D1-D6/1#D1','MDC-D8A/1#D8A-SOLO']},
+                {unitId:'M3:menh:thai_duong:06a',candidateId:tokenOf('M3:menh:thai_duong:06a'),contentDigest:'a8a469bf24396adcaf504f66851d20d0486c5604076d9d0250c7701acb4f9b8a',servedUnder:['MDC-BR-COMPLETE/1#BR-MV-PAIR','MDC-D1-D6/1#D1','MDC-D1-D6/1#DN-COMBINED','MDC-D8A/1#D8A-SOLO']}
+            ]);
             const decisions=defaultV3Release.activeDecisionIds();
             for(const id of ['MDC-D1-D6/1#D1','MDC-D8A/1#D8A-SOLO'])assert.ok(decisions?.includes(id),id);
         }

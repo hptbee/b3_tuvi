@@ -88,7 +88,9 @@ try {
             });
             await t.test('health, correlation header and preflight stay compatible', async () => {
                 const { response, body } = await request(`/api/health?birthDate=${privateValue}`, { headers: { 'x-request-id': privateValue } });
-                assert.equal(response.status, 200); assert.deepEqual(body, { status: 'server is running', database: 'sqlite' });
+                assert.equal(response.status, 200); assert.deepEqual(Object.keys(body).sort(), ['database', 'status', 'v3Release']);
+                assert.equal(body.status, 'server is running'); assert.equal(body.database, 'sqlite');
+                assert.equal(['ready', 'degraded', 'unavailable'].includes(body.v3Release), true);
                 assert.equal(response.headers.get('x-request-id'), privateValue); safeJson(response, body);
                 for (const url of ['/api/charts/generate', '/api/numerology/calculate']) {
                     const r = await fetch(base + url, { method: 'OPTIONS', headers: { Origin: 'https://example.com', 'Access-Control-Request-Method': 'POST' } });

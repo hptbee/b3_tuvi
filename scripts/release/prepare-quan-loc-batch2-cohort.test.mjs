@@ -34,13 +34,14 @@ test('validator accepts the authored cohort: one successor candidate, Phá Quân
         ['P2:thai_duong:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:thai_duong:quan_loc:1']],
         ['P2:tu_vi:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:tu_vi:quan_loc:1']],
         ['P2:that_sat:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:that_sat:quan_loc:1']],
-        ['P2:thai_am:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:thai_am:quan_loc:1']]
+        ['P2:thai_am:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:thai_am:quan_loc:1']],
+        ['P2:liem_trinh:quan_loc:1',V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests['P2:liem_trinh:quan_loc:1']]
     ]);
 });
 
 test('the successor record replaces the batch-1 record in place under the same id and token; every other record is unchanged', () => {
-    const base=deriveQuanLocBatch1BaseRecords(read),current=deriveQuanLocBatch1Records(read),[successor]=preparePalaceCohort(ROOT,QUAN_LOC_BATCH2_COHORT).records,[tdSuccessor]=preparePalaceCohort(ROOT,'quan-loc-thai-duong-r2-cohort').records,[tvSuccessor]=preparePalaceCohort(ROOT,'quan-loc-tu-vi-r2-cohort').records,[ts1Successor]=preparePalaceCohort(ROOT,'quan-loc-that-sat-1-r2-cohort').records,[ta1Successor]=preparePalaceCohort(ROOT,'quan-loc-thai-am-1-r2-cohort').records;
-    const byId=new Map([[ID,successor],['P2:thai_duong:quan_loc:1',tdSuccessor],['P2:tu_vi:quan_loc:1',tvSuccessor],['P2:that_sat:quan_loc:1',ts1Successor],['P2:thai_am:quan_loc:1',ta1Successor]]);
+    const base=deriveQuanLocBatch1BaseRecords(read),current=deriveQuanLocBatch1Records(read),[successor]=preparePalaceCohort(ROOT,QUAN_LOC_BATCH2_COHORT).records,[tdSuccessor]=preparePalaceCohort(ROOT,'quan-loc-thai-duong-r2-cohort').records,[tvSuccessor]=preparePalaceCohort(ROOT,'quan-loc-tu-vi-r2-cohort').records,[ts1Successor]=preparePalaceCohort(ROOT,'quan-loc-that-sat-1-r2-cohort').records,[ta1Successor]=preparePalaceCohort(ROOT,'quan-loc-thai-am-1-r2-cohort').records,[lt1Successor]=preparePalaceCohort(ROOT,'quan-loc-liem-trinh-1-r2-cohort').records;
+    const byId=new Map([[ID,successor],['P2:thai_duong:quan_loc:1',tdSuccessor],['P2:tu_vi:quan_loc:1',tvSuccessor],['P2:that_sat:quan_loc:1',ts1Successor],['P2:thai_am:quan_loc:1',ta1Successor],['P2:liem_trinh:quan_loc:1',lt1Successor]]);
     assert.deepEqual(current.map(r=>r.definition.unitId),QUAN_LOC_BATCH1_UNIT_IDS);
     for(let i=0;i<base.length;i++){
         const expectedSucc=byId.get(base[i].definition.unitId);
@@ -57,8 +58,9 @@ test('the successor record replaces the batch-1 record in place under the same i
     assert.deepEqual(d.lineage.relations.map(r=>[r.id,r.peerEffect]),[['QL1-REL-001','SHOWN_TOGETHER']]);
     for(const line of [753,744,756,757,758,760,761,762,763])assert.ok(d.lineage.sourceRefs.some(s=>s.startLine===line),line);
     assert.equal(records.find(r=>r.starId===TOKEN).contentDigest,V3_COMMITTED_RELEASED_DIGESTS[TOKEN],'the canonical packet carries the latest released successor (REVISIONS-39 V3-QA-161)');
-    // The pair partner keeps its digest: the successor changes nothing in the Liêm Trinh record.
-    assert.equal(records.find(r=>r.starId===tokenOf(PEER)).contentDigest,V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests[PEER]);
+    // The batch-1 pair partner record keeps its original digest; the canonical packet carries the latest released successor (updated by W12-2 prose hygiene).
+    assert.equal(base.find(r=>r.starId===tokenOf(PEER)).contentDigest,V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests[PEER]);
+    assert.equal(records.find(r=>r.starId===tokenOf(PEER)).contentDigest,V3_COMMITTED_RELEASED_DIGESTS[tokenOf(PEER)]);
 });
 
 test('registration is additive: existing released records byte-identical; the successor is released on its own review', () => {

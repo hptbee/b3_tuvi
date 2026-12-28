@@ -110,8 +110,15 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
   const postLevelCSupportingUnits = [
     ...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,
     ...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,
+    'P2:huu_bat:menh:2',
+    'P2:huu_bat:menh:3',
+    'P2:ta_phu:no_boc:2',
     'P3:formation:phu_bat_giap_menh:1',
     'P3:formation:xuong_khuc_giap_menh:1',
+    'P3:formation:luong_trung_hoa_cai:1',
+    'P3:formation:khoi_viet_giap_menh:1',
+    'P3:formation:hoa_linh_giap_menh:1',
+    'P3:formation:loc_ma_boi_an:1',
   ];
   const liveReleasedGridCandidates = new Map(
     (liveRelease?.candidates ?? [])

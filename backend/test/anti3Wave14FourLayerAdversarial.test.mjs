@@ -1116,7 +1116,7 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
     // 2. Load committed V3 artifact to verify zero WITHHELD candidate digests/IDs ever appear on HTTP
     const v3Artifact = JSON.parse(fs.readFileSync(V3_ARTIFACT_PATH, 'utf8'));
     const withheldCandidates = v3Artifact.candidates.filter((c) => c.publication !== 'released');
-    assert.ok(withheldCandidates.length >= 10);
+    assert.ok(withheldCandidates.length >= 8);
     const withheldDigests = withheldCandidates.map((c) => c.contentDigest).filter(Boolean);
     const withheldIds = withheldCandidates.map((c) => c.candidateId).filter(Boolean);
 

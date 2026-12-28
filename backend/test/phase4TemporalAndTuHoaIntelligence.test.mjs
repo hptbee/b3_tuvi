@@ -579,13 +579,15 @@ test('6. Four-Layer Architecture isolation: backend/src never imports backend/pr
         .map((f) => path.relative(REPO_ROOT, f));
     assert.deepEqual(privateRefOffenders, []);
 
+    // P6E-T007 (#1155) explicitly authorizes POST /api/v3/structural-synthesis to expose the guarded public D7 surface.
+    const routeBarrier = new Set([path.join(srcDir, 'routes', 'structuralSynthesisRoutes.js')]);
     const reachableFrom = (entry) => {
         const seen = new Set();
         const stack = [entry];
         const specRx = /(?:\bimport|\bexport)\b[^'";]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;
         while (stack.length > 0) {
             const file = stack.pop();
-            if (seen.has(file)) continue;
+            if (seen.has(file) || routeBarrier.has(file)) continue;
             seen.add(file);
             if (!/\.m?js$/.test(file)) continue;
             for (const m of readFileSync(file, 'utf8').matchAll(specRx)) {

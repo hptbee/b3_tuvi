@@ -48,7 +48,7 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Cu Mon at
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
  // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
  // eleven records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
- const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,1124); // 194 pre-LevelC + 839 LevelC + 11 P3 formations + 1 P2:tu_vi:quan_loc:1 + 9 Wave EXP-1 + 13 Phase B1-B2 Major-168 + 52 Wave EXP-2/3 + 3 Wave EXP-4 + 2 Phase 5D Quan Loc r2 (that_sat:quan_loc:1, thai_am:quan_loc:1) servedUnder records
+ const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,1144); // +20 from W12-1/W12-3/W13-1 servedUnder records
  // When all records are synthetically approved, P2:cu_mon:tu_tuc:2 retires P2:cu_mon:tu_tuc:1 (OD-CU-MON-TU-TUC-RETIRE-01).
  const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);
  assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[['P2:cu_mon:tu_tuc:1',['SUPERSEDED_BY_CU_MON_TU_TUC_2']]]);
@@ -188,14 +188,16 @@ test('WS10 #1/#2/#7: /v3/chart stays under 45 KiB, preserves huu_bat@menh indivi
   }
  }
 
- // Issue #2 exact witness: 1980-09-22 12h nam -> huu_bat@menh has BOTH individual derived_rule AND Phụ Bật Củng Chủ formation_peer
+ // Issue #2 exact witness: 1980-09-22 12h nam -> huu_bat@menh preserves Phụ Bật Củng Chủ formation_peer;
+ // under MDC-LEVELC/2 (W11-3 #1156), derived_rule is suppressed while explicit P2:huu_bat:menh:2/:3 evaluate UNRESOLVED (undetermined: true).
  const hbBirth={day:22,month:9,year:1980,hour:12,gender:1};
  const hbBody=await (await h.post({input:hbBirth})).json();
  const menh=hbBody.palaces.find(p=>p.palaceId==='menh');
  const hbEntry=menh.readings.find(r=>r.selection.starId==='huu_bat');
  assert.ok(hbEntry,'huu_bat@menh present in chart readings');
  assert.equal(hbEntry.availability,'released');
- assert.ok(hbEntry.interpretations.some(i=>i.regime==='derived_rule'),'huu_bat@menh preserves individual derived_rule reading');
+ assert.equal(hbEntry.undetermined,true,'unresolved explicit huu_bat:menh:2/:3 keep undetermined=true');
+ assert.equal(hbEntry.interpretations.some(i=>i.regime==='derived_rule'),false,'MDC-LEVELC/2 suppresses derived_rule when explicit units are UNRESOLVED');
  assert.ok(hbEntry.interpretations.some(i=>i.regime==='formation_peer'&&i.formationName==='Phụ Bật Củng Chủ'&&i.formationId==='phu-bat-cung-chu'),'huu_bat@menh preserves Phụ Bật Củng Chủ peer with formationId');
  assert.deepEqual(hbEntry,defaultV3Release.interpret(hbBirth,{starId:'huu_bat',palaceId:'menh'}));
 

@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 import { UNVERIFIED_SOURCE_NOTE } from '../tuvi/publicProvenance';
-import { KienThuc, TaiLieu, LuanGiai, LienHe, GLOSSARY_MAJOR_STARS, GLOSSARY_SUPPORTING_STARS, GLOSSARY_STARS } from './Pages';
+import { KienThuc, TaiLieu, LuanGiai, LienHe } from './Pages';
+import { GLOSSARY_MAJOR_STARS, GLOSSARY_SUPPORTING_STARS, GLOSSARY_STARS } from './starGlossaryData';
 
 afterEach(cleanup);
 const show = element => render(<MemoryRouter>{element}</MemoryRouter>);

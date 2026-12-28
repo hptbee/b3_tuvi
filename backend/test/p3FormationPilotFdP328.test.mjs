@@ -659,7 +659,8 @@ test('canonical v3Release P3:formation:phiem_thuy_dao_hoa:1 is legitimately RELE
   assert.equal(adv4Exec?.result, 'DOES_NOT_APPLY', 'ADV-4 FX-02 Cự Môn at Mệnh must evaluate DOES_NOT_APPLY');
   for (const starId of ['cu_mon', 'tham_lang']) {
     const body = await postV3('/api/released-interpretations/v3', { input: adv4, selection: { starId, palaceId: 'menh' } });
-    assert.equal(body.interpretations.some((i) => i.regime === 'formation_peer'), false);
+    // Scope solely to the pilot formation; unrelated released peers (e.g. hoa-linh-giap-menh from W12-1) may legitimately appear.
+    assert.equal(body.interpretations.some((i) => i.regime === 'formation_peer' && i.formationId === 'phiem-thuy-dao-hoa'), false);
   }
 
   // Control 9: UNRES-1-LUNAR-YEAR-BOUNDARY-UNCERTAIN (2117-02-01 h=12 g=1)

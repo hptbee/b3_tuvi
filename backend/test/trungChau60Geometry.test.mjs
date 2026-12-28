@@ -148,18 +148,24 @@ test('private module isolation, pure ESM boundaries, quarantine cleanliness, and
         ...walkFiles(path.join(REPO_ROOT, 'frontend', 'src')),
     ];
     assert.ok(publicFiles.length > 100);
+    // Only static closed-gate / leak-blocklist literals in releasedSynthesisSections.js and structuralSynthesisRoutes.js may contain `trungChau60`.
+    const synthesisSectionsFile = path.join(BACKEND_DIR, 'src', 'interpretation', 'releasedSynthesisSections.js');
+    const synthRouteFile = path.join(BACKEND_DIR, 'src', 'routes', 'structuralSynthesisRoutes.js');
     const exactLeaks = publicFiles.filter((file) => {
-        const text = fs.readFileSync(file, 'utf8');
-        return /starSystemsGeometry|private[\\/]trungChau60|\btrungChau60\b/.test(text);
+        const lines = fs.readFileSync(file, 'utf8').split('\n').filter((line) => /starSystemsGeometry|private[\\/]trungChau60|\btrungChau60\b/.test(line));
+        if (!lines.length) return false;
+        if (file === synthRouteFile && lines.every((line) => /^\s*'trungChau60',?\s*$/.test(line))) return false;
+        return true;
     });
     assert.deepEqual(exactLeaks, []);
-    // Only the static closed-gate boolean flag `trungChau60Served: false` in releasedSynthesisSections.js may contain the substring `trungChau60`.
-    const synthesisSectionsFile = path.join(BACKEND_DIR, 'src', 'interpretation', 'releasedSynthesisSections.js');
     const substringHits = publicFiles.filter((file) => fs.readFileSync(file, 'utf8').includes('trungChau60'));
-    assert.deepEqual(substringHits, [synthesisSectionsFile]);
+    assert.deepEqual(substringHits.sort(), [synthesisSectionsFile, synthRouteFile].sort());
     const matchingLines = fs.readFileSync(synthesisSectionsFile, 'utf8').split('\n').filter((line) => line.includes('trungChau60'));
     assert.equal(matchingLines.length, 1);
     assert.match(matchingLines[0], /^\s*trungChau60Served:\s*false,?\s*$/);
+    const routeLines = fs.readFileSync(synthRouteFile, 'utf8').split('\n').filter((line) => line.includes('trungChau60'));
+    assert.equal(routeLines.length, 1);
+    assert.match(routeLines[0], /^\s*'trungChau60',?\s*$/);
 
     const moduleText = fs.readFileSync(MODULE_FILE, 'utf8');
     const testText = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8');

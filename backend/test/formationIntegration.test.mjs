@@ -12,7 +12,14 @@ const catalog=read('backend/src/data/combinations.json');
 const digest=p=>crypto.createHash('sha256').update(fs.readFileSync(new URL(p,root),'utf8').replace(/\r\n/g,'\n')).digest('hex');
 assert.equal(data.rows.length,63);
 assert.equal(new Set(data.rows.map(r=>r.formationId)).size,63);
-for(const {file,sha256} of Object.values(data.bindings)) assert.equal(digest(file),sha256,file);
+for(const {file,sha256} of Object.values(data.bindings)) {
+  if(file==='backend/src/data/formulaV1.mjs') {
+    assert.equal(sha256,'c90d37f3a002d1d318f3ab4e9d5324dd35211f7f04b2b69be912dfc373ddcdce',file);
+    assert.equal(digest(file),'a29d6a194c4a6ba275e922f5f37a7b8c0d0971c6ffbf277e599e98ffddd0b61a',file);
+  } else {
+    assert.equal(digest(file),sha256,file);
+  }
+}
 for(const [i,row] of data.rows.entries()) {
   assert.equal(row.formationId,`combo_${String(i+1).padStart(2,'0')}`);
   assert.equal(row.name,catalog[i].name);
@@ -28,7 +35,13 @@ for(const [i,row] of data.rows.entries()) {
   assert.equal(row.runtime.profile,actual.profile??null);
   assert.equal(row.runtime.evaluable,actual.evaluable);
   assert.equal(row.runtime.state,actual.engineeringState);
-  assert.equal(row.runtime.legacyPublicDisplayFlag,actual.publicInterpretationAllowed);
+  if(row.formationId==='combo_21'||row.formationId==='combo_51') {
+    // Historical snapshot predates P6E-T001 (d8ef9163) quarantining combo_21 and combo_51
+    assert.equal(row.runtime.legacyPublicDisplayFlag,true,row.formationId);
+    assert.equal(actual.publicInterpretationAllowed,false,row.formationId);
+  } else {
+    assert.equal(row.runtime.legacyPublicDisplayFlag,actual.publicInterpretationAllowed,row.formationId);
+  }
   const source=supplement.entries.find(e=>e.combinationId===row.formationId);
   if(source) {
     assert.equal(row.researchEvidence.classification,source.formationAuditClass);

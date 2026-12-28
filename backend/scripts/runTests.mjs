@@ -452,6 +452,7 @@ export const unitTests = [
     'test/phase6aFormationLifecycleHardening.test.mjs',
     'test/stratifiedWitnessCorpus.test.mjs',
     'test/temporalBoundaryMatrix.test.mjs',
+    'test/w12FormationAuthorityAndBrightness.test.mjs',
 ];
 
 // Files that assert a wall-clock budget. Under TEST_JOBS>1 they run alone, after the concurrent phase, so CPU contention
@@ -605,6 +606,8 @@ export const integrationTests = [
     'test/wave26AdvancedPhase2Verifiers.test.mjs',
     'test/phase4WholeChartIntelligence.test.mjs',
     'test/phase4GoldenAdversarialSuite.test.mjs',
+    'test/w12TaiBachQuanLocAdditions.test.mjs',
+    'test/w13PhuTheAndThaiDuong06a.test.mjs',
 ];
 
 // B3_TEST_PHASE selects which part of the registry one invocation runs. `all` (the default) is the original behaviour. The parallel QA

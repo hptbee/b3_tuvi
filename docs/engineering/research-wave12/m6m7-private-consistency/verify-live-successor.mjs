@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildWave12ConsistencyReport, REPORT_PATH } from './build-and-verify.mjs';
 
 export const HISTORICAL_DIGEST = 'b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7';
-export const REFRESHED_DIGEST = '26781d74fe74601f82cb46b31b4d8a370ef79dc364f06489b396bcfa171cc5a0';
+export const REFRESHED_DIGEST = 'c428f403a3a629784b3aaab758b52920e8beef33fc5262985d8e166b8bb6997d';
 export const HISTORICAL_REPORT_PATH = fileURLToPath(new URL('./m6m7-consistency-report.pr986.snapshot.json', import.meta.url));
 const canonical = value => Array.isArray(value) ? value.map(canonical)
     : value !== null && typeof value === 'object'
@@ -19,14 +19,17 @@ export function reportDigest(report) {
 }
 
 const HEX64 = /^[0-9a-f]{64}$/u;
-// Audited quarantine transition for W12-C06-1990-LEAP-DAYS-1-TO-14 when P6E-T001 disables D-7 forbidden legacy matcher #51 hoa_cai_cu_phu_the.
+// Audited synthesisDigest pins for W12-C06-1990-LEAP-DAYS-1-TO-14:
+// - PRE/POST_P6E_T001: disabling D-7 forbidden legacy matcher #51 hoa_cai_cu_phu_the.
+// - POST_W13: Wave 11-13 released-unit growth (1,266 released units) & AUTHORITY_V2 Scope-007 (71 active keys).
 export const W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST = 'ebe21022e0e117a6c0f478688fa609fe3338d6d814110a59960dff4e7d459d96';
 export const W12_C06_POST_P6E_T001_SYNTHESIS_DIGEST = 'f83880ac9260a004a674687cd0c26dd92e96f96b1a47d1555175df780dc30671';
+export const W12_C06_POST_W13_SYNTHESIS_DIGEST = '3e69b5465c9fd2a6af56251f57df36b9afad3679dfe23457c71a2e26c1a776a1';
 const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
 
 // The original PR #986 snapshot and refreshed report are authenticated separately.
 // Live comparison excludes only the file scan counts and fingerprintM6Software()-derived digests (plus enclosing reportDigest),
-// and accepts the single audited W12-C06 post-P6E-T001 synthesisDigest pin when hoa_cai_cu_phu_the is quarantined.
+// and accepts only the three audited W12-C06 synthesisDigest pins above.
 // Neither object is modified, and no historical digest is attributed to the live report.
 export function verifyLiveSuccessor(historical, refreshed, live) {
     const historicalAuthentic = historical?.reportDigest === HISTORICAL_DIGEST
@@ -69,6 +72,7 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
                     && (
                         caseRest.synthesisDigest === W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_P6E_T001_SYNTHESIS_DIGEST
+                        || caseRest.synthesisDigest === W12_C06_POST_W13_SYNTHESIS_DIGEST
                     )
                 ) {
                     return { ...caseRest, synthesisDigest: W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST };
