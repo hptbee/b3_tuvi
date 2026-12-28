@@ -1,4 +1,5 @@
 // Server-side publication gate. A deploy snapshot, like existing release runtimes; no birth/result cache.
+import {types} from 'node:util';
 import {readV3Inputs,readV3Text,V3_PATHS,deriveV3Release} from '../../../scripts/buildV3Release.mjs';
 import {REPO_ROOT} from '../../../scripts/buildStarRelease.mjs';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
@@ -108,6 +109,64 @@ const validFormationAttachment=(actual,palaceId)=>{
  const a=actual?.formationAttachment,p=a?.peerPolicy;
  return Boolean(a&&a.matchedAnchor===palaceId&&p&&p.precedence==='NONE'&&p.netting===false&&p.suppression===false&&p.polarityRead===false);
 };
+const PUBLIC_LIFECYCLE_ALLOWED=Object.freeze({
+ thanhCach:new Set(['SOURCE_BACKED','UNRESOLVED']),
+ phaCach:new Set(['UNRESOLVED','QUALIFIER_HELD','DISPUTED_HELD']),
+ bienCach:new Set(['UNRESOLVED']),
+ cuuGiai:new Set(['UNRESOLVED','GATED_HELD'])
+});
+const isPlainOwnRecord=v=>{
+ if(!v||typeof v!=='object'||types.isProxy(v)||Array.isArray(v))return false;
+ const proto=Object.getPrototypeOf(v);
+ return proto===Object.prototype||proto===null;
+};
+const ownData=(obj,key)=>{
+ if(!isPlainOwnRecord(obj)||!Object.hasOwn(obj,key))return undefined;
+ const d=Object.getOwnPropertyDescriptor(obj,key);
+ if(!d||d.get!==undefined||d.set!==undefined||!Object.hasOwn(d,'value'))return undefined;
+ return d.value;
+};
+/**
+ * Sanitizes and projects static formation lifecycle metadata + optional authority-gated dynamicLifecycle
+ * into the strict 4-axis public DTO accepted by frontend/src/tuvi/v3PublicInterpretations.js and
+ * SC05_FOUR_AXIS_LIFECYCLE_ENUMS. Rejects proxied, prototype-inherited, getter-backed, or non-ok dynamic
+ * payloads; never leaks dynamicLifecycle internals, AST/predicate/rule IDs, or non-allowlisted enum values;
+ * fails closed to UNRESOLVED / QUALIFIER_HELD on missing/tampered/unsatisfied data.
+ */
+export function projectPublicFormationLifecycle(staticLifecycle,dynamicLifecycle=null){
+ if(!isPlainOwnRecord(staticLifecycle))return null;
+ const pick=(axis,val,fallback='UNRESOLVED')=>PUBLIC_LIFECYCLE_ALLOWED[axis].has(val)?val:fallback;
+ let thanhCach=pick('thanhCach',ownData(staticLifecycle,'thanhCach'),'UNRESOLVED');
+ let phaCach=pick('phaCach',ownData(staticLifecycle,'phaCach'),'UNRESOLVED');
+ // Public DTO contract (v3PublicInterpretations.js / SC05_FOUR_AXIS_LIFECYCLE_ENUMS) currently pins
+ // bienCach to 'UNRESOLVED'; live bien_cach matches remain observable via server-side dynamicLifecycle.
+ const bienCach='UNRESOLVED';
+ let cuuGiai=pick('cuuGiai',ownData(staticLifecycle,'cuuGiai'),'UNRESOLVED');
+ if(isPlainOwnRecord(dynamicLifecycle)
+  &&ownData(dynamicLifecycle,'ok')===true
+  &&ownData(dynamicLifecycle,'scoring')==='NONE'
+  &&ownData(dynamicLifecycle,'netting')===false
+  &&ownData(dynamicLifecycle,'precedence')==='NONE'){
+  const axes=ownData(dynamicLifecycle,'axes');
+  if(isPlainOwnRecord(axes)){
+   const fullSat=ownData(axes,'fullSatisfaction');
+   if(isPlainOwnRecord(fullSat)&&ownData(fullSat,'status')==='MATCH'&&ownData(fullSat,'satisfied')===true){
+    thanhCach='SOURCE_BACKED';
+   }
+   const breaker=ownData(axes,'breaker');
+   if(isPlainOwnRecord(breaker)&&ownData(breaker,'sourceSupported')===true
+    &&(ownData(breaker,'status')==='MATCH'||ownData(breaker,'status')==='UNRESOLVED')){
+    if(phaCach!=='DISPUTED_HELD')phaCach='QUALIFIER_HELD';
+   }
+   const rescue=ownData(axes,'rescue');
+   if(isPlainOwnRecord(rescue)&&ownData(rescue,'sourceSupported')===true
+    &&ownData(rescue,'status')==='MATCH'&&ownData(rescue,'matched')===true){
+    cuuGiai='GATED_HELD';
+   }
+  }
+ }
+ return Object.freeze({thanhCach,phaCach,bienCach,cuuGiai});
+}
 /**
  * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,
  * origin/main missing, base not an ancestor of origin/main or of HEAD, record or pin problems) yields null: declared records are
@@ -313,9 +372,9 @@ export function createV3Interpreter(records,options={}){
    const chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
    const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
    const starInPalace=Boolean(palace?.stars.some(s=>s.starId===selection.starId));
-   const evalRecord=(runFn,prepared,released)=>{
+   const evalRecord=(runFn,prepared,released,includeDynamicLifecycle=false)=>{
     const unitId=unitIdOf(released.candidateId);let actual=null;
-    try{actual=runFn(chart,unitId,certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity,...(prepared?{preparedChart:prepared}:{})});}catch{actual=null;}
+    try{actual=runFn(chart,unitId,certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity,...(prepared?{preparedChart:prepared}:{}),...(includeDynamicLifecycle===true?{includeDynamicLifecycle:true}:{})});}catch{actual=null;}
     return {unitId,actual};
    };
    const isConventionFreeNeg=(actual,unitId,released=null)=>{
@@ -330,10 +389,10 @@ export function createV3Interpreter(records,options={}){
    const items=[];let undetermined=false;
    const servedEntries=[];
    const evalFormationRecord=(released,idx,runFn,prepared)=>{
-    const {unitId,actual}=evalRecord(runFn,prepared,released);
+    const {unitId,actual}=evalRecord(runFn,prepared,released,true);
     if(servedUnderDecision(actual,unitId,released.servedUnder,capability)&&validFormationAttachment(actual,selection.palaceId)){
      const peerCohosts=[...new Set([released.publicContent.starId,...(released.publicContent.cohostStarIds||[])])].filter(s=>s&&s!==selection.starId);
-     const lifecycle=actual.formationAttachment?.lifecycle;
+     const lifecycle=projectPublicFormationLifecycle(actual.formationAttachment?.lifecycle,actual.formationAttachment?.dynamicLifecycle);
      const formationId=publicFormationIdOf(unitId);
      servedEntries.push({idx,item:{...released.publicContent,starId:selection.starId,cohostStarIds:peerCohosts,applicability:'APPLIES',provenance:released.provenance,regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},...(formationId?{formationId}:{}),...(lifecycle?{lifecycle}:{})},identity:identityOf(released,unitId)});
     }else if(!isConventionFreeNeg(actual,unitId,released)){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}

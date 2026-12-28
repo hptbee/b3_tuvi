@@ -365,12 +365,24 @@ test('B2: all 24 candidates (Bucket A 3 + Bucket B 21) verify definitionDigestV1
             } else if (pkg.definitionRef.formationId === 'dingfu-02') {
                 // Disputed dual-route formation: POSITIVE hits W1_QUANSHU (APPLIES) vs TRUNG_CHAU (DOES_NOT_APPLY) -> CONTESTED
                 assert.equal(sim.structuralStatus, w.kind === 'POSITIVE' ? 'CONTESTED' : 'DOES_NOT_APPLY');
-            } else if (['combo_01', 'combo_25', 'combo_06', 'combo_09', 'combo_27'].includes(pkg.definitionRef.formationId)) {
-                // Formations with irreducible undefined_set (Sát / Sát tinh / Bại tinh / ác độc) or open R-LOC vs R-HOA-LOC reading disagreement or Q-19.5
+            } else if (['combo_01', 'combo_25', 'combo_27'].includes(pkg.definitionRef.formationId)) {
+                // Formations with irreducible undefined_set (Sát / ác độc) or open R-LOC vs R-HOA-LOC reading disagreement
                 if (w.kind !== 'POSITIVE') {
                     assert.equal(sim.structuralStatus, 'DOES_NOT_APPLY', `${slug}:${w.witnessId}`);
                 } else {
                     assert.ok(['UNRESOLVED', 'CONTESTED'].includes(sim.structuralStatus), `${slug}:${w.witnessId} -> ${sim.structuralStatus}`);
+                }
+            } else if (['combo_06', 'combo_09'].includes(pkg.definitionRef.formationId)) {
+                // Category-B S6-D2P7-PREFACE formations with non-gating Q-19.5 DIMINISHES qualifier:
+                // APPLIES when d2p7NonGatingPreface === true, and strictly UNRESOLVED / QUALIFIER_UNRESOLVED when false.
+                assert.equal(sim.structuralStatus, w.kind === 'POSITIVE' ? 'APPLIES' : 'DOES_NOT_APPLY', `${slug}:${w.witnessId}`);
+                if (w.kind === 'POSITIVE') {
+                    const simNoPreface = evaluateScope006FormationReadiness(pkg.definitionRef.formationId, prep.handle, {
+                        simulatedScope006Gates: { ...SIM_ALL_SCOPE006, d2p7NonGatingPreface: false },
+                    });
+                    assertLockedResult(simNoPreface);
+                    assert.equal(simNoPreface.structuralStatus, 'UNRESOLVED', `${slug}:${w.witnessId} without S6-D2P7-PREFACE`);
+                    assert.ok(simNoPreface.reasonCodes.includes('QUALIFIER_UNRESOLVED'), `${slug}:${w.witnessId} missing QUALIFIER_UNRESOLVED`);
                 }
             } else if (['patterns-21', 'patterns-27', 'dinggui-25'].includes(pkg.definitionRef.formationId)) {
                 // Disputed 2-profile formations where all active profiles agree APPLIES -> APPLIES under d2Struct:true

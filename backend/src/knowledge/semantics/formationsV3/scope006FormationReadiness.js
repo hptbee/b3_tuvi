@@ -90,6 +90,14 @@ const NON_GATING_PREFACE_LABELS = deepFreeze(new Set([
     'Cung Mệnh sáng sủa tốt đẹp',
 ]));
 
+// Category-B formations whose Q-19.5 DIMINISHES qualifier is authorized as a disclosed non-gating caveat
+// under MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE (Category-C formations FD-V05A, FD-V11A, FD-V38B, and Wave-4
+// Bucket-C formations FD-P3-54, FD-05 remain strictly fail-closed with QUALIFIER_UNRESOLVED).
+const NON_GATING_Q195_CATEGORY_B_IDS = deepFreeze(new Set([
+    'FD-P3-06', // combo_06 Minh Châu Xuất Hải
+    'FD-04',    // combo_09 Nguyệt Lãng Thiên Môn
+]));
+
 const BANNED_CONVENTIONS = deepFreeze(new Set([
     'CONV-CHIEU-ZONE',
     'CONV-HOP-CHIEU-ZONE',
@@ -1448,13 +1456,39 @@ function evaluateCandidateClosed(entry, def, chartCtx, options) {
     };
 }
 
-function applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCodes, simGates }) {
+// Dense own-element check preventing sparse-array / prototype-inherited bypass of QUALIFIER_UNRESOLVED.
+export function isNonGatingQ195QualifierList(qualifiers) {
+    if (!Array.isArray(qualifiers) || qualifiers.length === 0) return false;
+    for (let i = 0; i < qualifiers.length; i += 1) {
+        if (!Object.hasOwn(qualifiers, i)) return false;
+        const q = qualifiers[i];
+        if (!q || typeof q !== 'object' || Array.isArray(q)) return false;
+        if (!Object.hasOwn(q, 'qualifierId') || !Object.hasOwn(q, 'effect')) return false;
+        if (q.qualifierId !== 'Q-19.5' || q.effect !== 'DIMINISHES') return false;
+    }
+    return true;
+}
+
+function applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCodes, simGates, markersKnown = false }) {
     let status = structuralStatus;
     const codes = [...reasonCodes];
-    // Validate Q-19.5 / unresolved qualifiers uniformly across readings, condition, and schoolProfiles
+    // Validate Q-19.5 / unresolved qualifiers uniformly across readings, condition, and schoolProfiles.
+    // Under active S6-D2P7-PREFACE + S6-SP01-KONG + S6-D2P8-OPS with markersKnown === true, Category-B
+    // allowlisted non-gating Q-19.5 DIMINISHES qualifiers (FD-P3-06 combo_06, FD-04 combo_09) evaluate
+    // without blocking establishment; breaking qualifiers, undefined_set exclusions, missing SP-01/markers,
+    // sparse qualifier lists, and all Category-C / Wave-4 formations stay fail-closed with QUALIFIER_UNRESOLVED.
     if (status === 'APPLIES' && Array.isArray(def.qualifiers) && def.qualifiers.length > 0) {
-        status = 'UNRESOLVED';
-        codes.push('QUALIFIER_UNRESOLVED');
+        const hasOwnTrue = (obj, key) => Boolean(obj && typeof obj === 'object' && Object.hasOwn(obj, key) && obj[key] === true);
+        const allNonGatingQ195 = hasOwnTrue(simGates, 'd2p7NonGatingPreface')
+            && hasOwnTrue(simGates, 'sp01Marker')
+            && hasOwnTrue(simGates, 'd2p8CompleteEvidence')
+            && markersKnown === true
+            && NON_GATING_Q195_CATEGORY_B_IDS.has(def.definitionId)
+            && isNonGatingQ195QualifierList(def.qualifiers);
+        if (!allNonGatingQ195) {
+            status = 'UNRESOLVED';
+            codes.push('QUALIFIER_UNRESOLVED');
+        }
     }
     const evState = simGates.d2p8CompleteEvidence === true ? 'COMPLETE' : closedEvidenceFor(def).state;
     if (status === 'APPLIES' && evState !== 'COMPLETE') {
@@ -1531,7 +1565,7 @@ function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
             structuralStatus = 'UNRESOLVED';
             reasonCodes.push('SOURCE_DISAGREEMENT_OPEN');
         }
-        const gated = applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCodes, simGates });
+        const gated = applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCodes, simGates, markersKnown: chartCtx.markersKnown === true });
         return {
             structuralStatus: gated.structuralStatus,
             conditionStatus: readingRows[0]?.condStatus ?? null,
@@ -1554,6 +1588,7 @@ function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
             structuralStatus: rawStatus,
             reasonCodes: [...cond.reasonCodes, ...(excl?.reasonCodes ?? [])],
             simGates,
+            markersKnown: chartCtx.markersKnown === true,
         });
         return {
             structuralStatus: gated.structuralStatus,
@@ -1600,7 +1635,7 @@ function evaluateCandidateSimulated(entry, def, chartCtx, options, simGates) {
         structuralStatus = 'UNRESOLVED';
         reasonCodes.push('SCHOOL_PROFILE_UNRESOLVED');
     }
-    const gated = applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCodes, simGates });
+    const gated = applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCodes, simGates, markersKnown: chartCtx.markersKnown === true });
     return {
         structuralStatus: gated.structuralStatus,
         conditionStatus: null,
