@@ -453,6 +453,7 @@ export const unitTests = [
     'test/stratifiedWitnessCorpus.test.mjs',
     'test/temporalBoundaryMatrix.test.mjs',
     'test/w12FormationAuthorityAndBrightness.test.mjs',
+    'test/phase8MeasurementHarness.test.mjs',
 ];
 
 // Files that assert a wall-clock budget. Under TEST_JOBS>1 they run alone, after the concurrent phase, so CPU contention

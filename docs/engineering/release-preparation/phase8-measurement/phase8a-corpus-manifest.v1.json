@@ -1,0 +1,153 @@
+{
+  "schema": "b3.phase8-corpus-manifest/1",
+  "generator": "scripts/evaluation/phase8Corpus.mjs",
+  "seed": "b3-phase8-corpus-v1-20261228",
+  "splitSeed": "b3-phase8-split-v1-20261228",
+  "size": 10000,
+  "supportedDateRange": {
+    "min": "1960-01-01",
+    "max": "2199-12-31",
+    "totalDays": 87659
+  },
+  "samplingDiagnostics": {
+    "sampledCandidates": 10153,
+    "skippedDuplicateInputs": 17,
+    "skippedUncertainDates": 136,
+    "skippedInvalidCasts": 0
+  },
+  "splitIntegrity": {
+    "devCharts": 7973,
+    "holdoutCharts": 2027,
+    "devPct": 79.73,
+    "holdoutPct": 20.27,
+    "uniqueNatalFactGroups": 9934,
+    "devGroups": 7923,
+    "holdoutGroups": 2011,
+    "multiChartGroups": 66,
+    "overlappingGroupCount": 0,
+    "personalBirthRecords": 0
+  },
+  "coverage": {
+    "gendersCovered": 2,
+    "hoursCovered": 12,
+    "stemsCovered": 10,
+    "branchesCovered": 12,
+    "cucsCovered": 5,
+    "layoutsCovered": 144,
+    "layoutGenderCovered": 288,
+    "validJiaziCovered": 60,
+    "jiaziCucCovered": 300,
+    "hourGenderCovered": 24
+  },
+  "missingIntersections": {
+    "missingLayouts": [],
+    "missingLayoutGenderCount": 0,
+    "missingLayoutGenderSample": [],
+    "missingValidJiazi": [],
+    "impossibleStemBranchParityPairs": 60,
+    "missingJiaziCucCount": 0,
+    "missingJiaziCucSample": [],
+    "scalingTo50kNeeded": false
+  },
+  "strata": {
+    "split": {
+      "dev": 7973,
+      "holdout": 2027
+    },
+    "gender": {
+      "1": 5089,
+      "-1": 4911
+    },
+    "hour": {
+      "0": 813,
+      "2": 865,
+      "4": 829,
+      "6": 798,
+      "8": 831,
+      "10": 841,
+      "12": 817,
+      "14": 842,
+      "16": 825,
+      "18": 854,
+      "20": 830,
+      "22": 855
+    },
+    "stem": {
+      "0": 983,
+      "1": 1025,
+      "2": 1083,
+      "3": 982,
+      "4": 980,
+      "5": 984,
+      "6": 957,
+      "7": 988,
+      "8": 1021,
+      "9": 997
+    },
+    "branch": {
+      "1": 806,
+      "2": 866,
+      "3": 827,
+      "4": 847,
+      "5": 850,
+      "6": 835,
+      "7": 830,
+      "8": 800,
+      "9": 913,
+      "10": 827,
+      "11": 798,
+      "12": 801
+    },
+    "cuc": {
+      "2": 2031,
+      "3": 1934,
+      "4": 2036,
+      "5": 2048,
+      "6": 1951
+    },
+    "era": {
+      "1960-1989": 1324,
+      "1990-2029": 1710,
+      "2030-2099": 2925,
+      "2100-2199": 4041
+    }
+  },
+  "splitStrata": {
+    "dev": {
+      "gender": {
+        "1": 4056,
+        "-1": 3917
+      },
+      "era": {
+        "1960-1989": 1052,
+        "1990-2029": 1345,
+        "2030-2099": 2346,
+        "2100-2199": 3230
+      },
+      "layoutsCovered": 144
+    },
+    "holdout": {
+      "gender": {
+        "1": 1033,
+        "-1": 994
+      },
+      "era": {
+        "1960-1989": 272,
+        "1990-2029": 365,
+        "2030-2099": 579,
+        "2100-2199": 811
+      },
+      "layoutsCovered": 144
+    }
+  },
+  "separateControls": {
+    "calendarUncertainCount": 10,
+    "invalidInputCount": 8,
+    "rareWitnessCount": 8
+  },
+  "digests": {
+    "corpusRowsDigest": "37b3743ab70fb690315e8dc0699ca484f1f3fc0e007caa0447b392e7733433c3",
+    "controlsDigest": "fedf18534c961e7555a90db4dde56f4dc6d624786e30d28da13205589045abb2",
+    "manifestSha256": "599ba73042678d5d593fa129ffe5023ffce2516d26ebd95f8019ea154e7abdbd"
+  }
+}
