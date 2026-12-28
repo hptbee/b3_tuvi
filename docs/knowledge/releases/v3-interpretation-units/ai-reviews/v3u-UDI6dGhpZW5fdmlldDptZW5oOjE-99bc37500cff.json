@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdmlldDptZW5oOjE",
+  "reviewedDigest": "99bc37500cffa90c667cd132e9e6d3d9c49beced02eec597cedc604fc3627507",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T16:48:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_viet:menh:1",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved REVISIONS-81 V3-QA-1246 P2:thien_viet:menh:1. Clean-room Level-C upgrade with external glosses removed, OD-SUP-KV-01 joint Khôi Việt subject and OD-INTERP-02 adverse limbs preserved, Ming/Qing dispute disclosed, Rule G compliant, UNRESOLVED sourceAuthentication/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://0cd2db26-17de-45fd-83f8-3e292369b5a2 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c58f0ce82291cea7e24ec6f1318ba3f6e119f2bd60b14a7a7539ad4e811b4200; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

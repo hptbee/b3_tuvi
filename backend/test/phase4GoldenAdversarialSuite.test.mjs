@@ -86,7 +86,7 @@ function scanJsFiles(dir, out = []) {
     return out.sort();
 }
 
-test('live V3 inventory binds exact 8 withheld IDs and exact 21 public P3 identities', () => {
+test('live V3 inventory binds exact 8 withheld IDs and exact 26 public P3 identities', () => {
     const release = JSON.parse(readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
     const { candidates } = release;
     const checkWithheld = (value) => inspectPhase4V3Inventory(value).exactWithheldInventory;
@@ -94,7 +94,7 @@ test('live V3 inventory binds exact 8 withheld IDs and exact 21 public P3 identi
     const held = candidates.map((c, i) => c.publication === 'withheld' ? i : -1).filter((i) => i >= 0);
     const releasedP3Token = tokenOf(PHASE4_RELEASED_P3_FORMATION_FIXTURES[0].unitId);
     const releasedP3Index = candidates.findIndex((c) => c.candidateId === releasedP3Token);
-    const expectedL6 = { catalog63Summary: { totalCatalogEntries: 63, releasedCount: 21 }, declarativeSpecCount: 27 };
+    const expectedL6 = { catalog63Summary: { totalCatalogEntries: 63, releasedCount: 26 }, declarativeSpecCount: 27 };
     assert.equal(held.length, 8);
     assert.ok(releasedP3Index >= 0);
     assert.equal(checkWithheld(candidates.toReversed()), true, 'order is not identity');
@@ -135,7 +135,7 @@ test('1. buildPhase4GoldenChartCorpus and runPhase4GoldenAdversarialSuite pass a
     assert.deepEqual(corpus.dimensionOrder, [...PHASE4_GOLDEN_DIMENSIONS]);
     assert.equal(corpus.twelveOrbits.length, 12);
     assert.equal(corpus.tenStems.length, 10);
-    assert.equal(corpus.releasedP3FormationsCount, 21);
+    assert.equal(corpus.releasedP3FormationsCount, 26);
     assert.equal(corpus.v3ReleaseSummary.withheldUnitsCount, 8);
 
     assert.equal(corpus.status, 'INERT');
@@ -360,7 +360,7 @@ test('2. extractPhase4OptInFlag hardening rejects all hostile inputs directly an
     assert.equal(verifyM6EnvelopeIsolation(bridgeOptIn).isolated, true);
 });
 
-test('3. Live HTTP/runtime isolation with defaultV3Release serves all 21 released P3 formations, leaks 0/8 WITHHELD candidates, and blocks private/PII payloads', async (t) => {
+test('3. Live HTTP/runtime isolation with defaultV3Release serves all 26 released P3 formations, leaks 0/8 WITHHELD candidates, and blocks private/PII payloads', async (t) => {
     assert.equal(defaultV3Release.warm(), true);
     const v3Disk = JSON.parse(
         readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'),

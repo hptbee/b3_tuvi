@@ -1,0 +1,3219 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6dGhhdF9zYXQ6dGFpX2JhY2g6MQ",
+      "baseDigest": "ee508ec9fdfdda762faf6c807cc8c2e0f5d8f4b35572a666293aa881e803bef3",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1229"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi mục riêng trực tiếp cho sao Thất Sát tại cung Tài Bạch; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thất Sát thuộc Nam đẩu, mang hai hành Hỏa và Kim, không ghi hóa khí hay cung chủ quản; về danh xưng có khác biệt chữ chép giữa các bản khi phần mô tả riêng và bảng tra bản chép đời Minh ghi là tướng tinh còn bảng tra bản chính ghi là giáng tinh hoặc hàng tinh; phần mô tả riêng ghi rằng ngoài trường hợp gặp Tử Vi thì ở các cung khác sao đều mang tính sát, đồng thời tả tính chất là nóng nảy, vui giận thất thường và làm việc tiến lui do dự.",
+          "Đặt nét nền cương liệt, tính sát và trạng thái nóng nảy, vui giận thất thường cùng sự tiến lui do dự ấy vào cung Tài Bạch (tiền bạc, nguồn thu và sự tụ tán tài vật), suy dẫn đơn sao gợi mở nhịp tài chính thiên về biến động mạnh, quyết định kiếm và giữ tiền dễ dao động giữa bứt phá quyết liệt với chần chừ thiếu ổn định. Phạm vi suy dẫn này chỉ xét riêng Thất Sát tọa thủ, chưa tự gộp chính tinh đồng cung, bảng độ sáng, sát tinh hay mượn cung đối diện."
+        ],
+        "conditionVi": "Áp dụng khi sao Thất Sát tọa thủ tại cung Tài Bạch trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
+        "cautionVi": "Giữ nguyên sắc thái nghiêm khắc, bất lợi trong phần mô tả riêng của sách cổ khi xác định Thất Sát ở các cung khác (ngoài trường hợp gặp Tử Vi) đều mang tính sát cùng tính nóng nảy, vui giận thất thường và làm việc tiến lui do dự, không làm nhẹ lời luận. Chỉ tham khảo truyền thống, không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có mục riêng phát hành tại cung này; suy dẫn chỉ lấy cơ sở cấu trúc nền đã lọc sạch từ hồ sơ chung, không trộn vấn đáp hay bản chờ kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ chung chính tinh Thất Sát, cung Tài Bạch.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "519c5f59b8dc8b3d243eeb485768fe320d61183a95cba35506deab3838b60fc8",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "dccc704eda3bdbed2e71ff419dc211102222e8f7f43082187e7a218ddfbe7095",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1762ae1f04942292dcb8408edca25be8e736f421c08534c04568802a1882fc81",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "7d447b9e0b2f43e206a512d4be7a4b47a61e9cfe3bc8fee5e2604e4547b8e3f9",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7b6b80a8f52a6f37067606f8f5501d6dc6b06875b57c0aab1343b1eef5716db1",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "f3a6d365a6fe77faff095c126e0c407933c9f15b9688a6e9aec062aff831d228",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C major-star depth revision: replace shallow 1-sentence label-swapped paragraphs[1] with palace-specific clean-room structural reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhhdF9zYXQ6ZGllbl90cmFjaDox",
+      "baseDigest": "d0b3690f3b71a1d2d902ae2d295fcda1f3c6e6291cc81c87bd5dd6149fc1722b",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1230"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi mục riêng trực tiếp cho sao Thất Sát tại cung Điền Trạch; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thất Sát thuộc Nam đẩu, mang hai hành Hỏa và Kim, không ghi hóa khí hay cung chủ quản; về danh xưng có khác biệt chữ chép giữa các bản khi phần mô tả riêng và bảng tra bản chép đời Minh ghi là tướng tinh còn bảng tra bản chính ghi là giáng tinh hoặc hàng tinh; phần mô tả riêng ghi rằng ngoài trường hợp gặp Tử Vi thì ở các cung khác sao đều mang tính sát, đồng thời tả tính chất là nóng nảy, vui giận thất thường và làm việc tiến lui do dự.",
+          "Đặt nét nền tính sát, khí chất nóng nảy, vui giận thất thường và sự tiến lui do dự ấy vào cung Điền Trạch (nhà đất, điền sản và sự ổn định nơi ở), suy dẫn đơn sao gợi mở môi trường cư trú và quá trình gây dựng, giữ gìn bất động sản dễ chịu sức ép thay đổi đột ngột, khó yên tĩnh phẳng lặng và dễ do dự trước các bước chuyển dịch chỗ ở. Phạm vi suy dẫn chỉ dừng ở đơn sao Thất Sát tọa thủ, không tự gộp chính tinh đồng cung hay mượn cung đối diện."
+        ],
+        "conditionVi": "Áp dụng khi sao Thất Sát tọa thủ tại cung Điền Trạch trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
+        "cautionVi": "Giữ nguyên sắc thái nghiêm khắc, bất lợi trong phần mô tả riêng của sách cổ khi xác định Thất Sát ở các cung khác (ngoài trường hợp gặp Tử Vi) đều mang tính sát cùng tính nóng nảy, vui giận thất thường và làm việc tiến lui do dự, không làm nhẹ lời luận. Chỉ tham khảo truyền thống, không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có mục riêng phát hành tại cung này; suy dẫn chỉ lấy cơ sở cấu trúc nền đã lọc sạch từ hồ sơ chung, không trộn vấn đáp hay bản chờ kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ chung chính tinh Thất Sát, cung Điền Trạch.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "57964f22a8bbb5b87bcd1b178518421ce6208374112f2949e7ce158b094e6fff",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "f57bce983ed138ddb7df9d7505bafcf7638f57ef92574e5237f21d16a4a5cfe5",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1762ae1f04942292dcb8408edca25be8e736f421c08534c04568802a1882fc81",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "7d447b9e0b2f43e206a512d4be7a4b47a61e9cfe3bc8fee5e2604e4547b8e3f9",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7b6b80a8f52a6f37067606f8f5501d6dc6b06875b57c0aab1343b1eef5716db1",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "fb07c72641202ce00ff000286f22a424e7a7c80d533e2e568e4d46442f20bfad",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAT_SAT",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C major-star depth revision: replace shallow 1-sentence label-swapped paragraphs[1] with palace-specific clean-room structural reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1Y19kdWM6MQ",
+      "baseDigest": "919189b1fed35e755ddf43ac13f9eb1db0920c214f18355fee0c0697e52915cb",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1231"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi mục riêng trực tiếp cho sao Thiên Lương tại cung Phúc Đức; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thiên Lương thuộc Nam đẩu, hành Thổ, hóa khí Ấm, trong bảng thuộc tính không ghi cung chủ quản cố định mà nêu vai trò chủ về thọ (hoặc Thọ tinh); các nét tính chất nền gắn với hình ảnh che chở, bảo vệ, sự thông minh, cương trực, lòng không thiên tư, ưa cứu giúp bố thí và phong thái đôn hậu, chững chạc, thanh tú.",
+          "Đặt nét nền hành Thổ, hóa khí Ấm, chủ thọ cùng khí chất cương trực không thiên tư, đôn hậu và ưa cứu giúp bố thí ấy vào cung Phúc Đức (phúc phần, tinh thần và nếp hưởng thụ nội tâm), suy dẫn đơn sao gợi mở đời sống tinh thần thiên về sự chững chạc, trọng nguyên tắc, coi trọng an ổn lâu dài và tìm sự thanh thản qua tinh thần che chở, chia sẻ hơn là phô trương. Phạm vi suy dẫn chỉ tham khảo đơn sao Thiên Lương tọa thủ, chưa gộp chính tinh đồng cung hay cát sát tinh hội chiếu."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Lương tọa thủ tại cung Phúc Đức trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
+        "cautionVi": "Bên cạnh sắc thái cát lợi nền về sự che chở, chính trực và vai trò chủ thọ theo sách cổ, hồ sơ chung cũng ghi nhận khả năng phá cách bất lợi nặng khi rơi vào đất hãm gặp sát tinh (điều kiện độ sáng và sát tinh này chưa được mã hóa tự động ở chế độ suy dẫn nên cần đối chiếu toàn lá số). Chỉ tham khảo truyền thống, không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có mục riêng phát hành tại cung này; suy dẫn chỉ lấy cơ sở cấu trúc nền đã lọc sạch từ hồ sơ chung, không trộn vấn đáp hay bản chờ kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ chung chính tinh Thiên Lương, cung Phúc Đức.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "42d0c6c59d1ab3787791e32ca2ecb8bbcbd9eda54153c57cc075d38d5fb1e569",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "8d95ac6d868d5f68bdc9b426eb9598683ac06d046600ae6eec5473a65a17948a",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1762ae1f04942292dcb8408edca25be8e736f421c08534c04568802a1882fc81",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "d551e654dceefc3d82a58a6e4c774eec74df014160206fe95e1014a7912fb5e1",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7b6b80a8f52a6f37067606f8f5501d6dc6b06875b57c0aab1343b1eef5716db1",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d400efab254299a697c51a6cd8e9e542d7eb6b505e5ea22e111be9b2d0016605",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C major-star depth revision: replace shallow 1-sentence label-swapped paragraphs[1] with palace-specific clean-room structural reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dGF0X2FjaDox",
+      "baseDigest": "44659f2b4a8e77bf42f88af4c6086c5865e4e6ebc51c733b57d9b9ff7cddcc00",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1232"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi mục riêng trực tiếp cho sao Thiên Lương tại cung Tật Ách; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thiên Lương thuộc Nam đẩu, hành Thổ, hóa khí Ấm, trong bảng thuộc tính không ghi cung chủ quản cố định mà nêu vai trò chủ về thọ (hoặc Thọ tinh); các nét tính chất nền gắn với hình ảnh che chở, bảo vệ, sự thông minh, cương trực, lòng không thiên tư, ưa cứu giúp bố thí và phong thái đôn hậu, chững chạc, thanh tú.",
+          "Đặt nét nền hóa khí Ấm mang hình tượng che chở, bảo vệ cùng khí chất đôn hậu, điềm tĩnh ấy vào cung Tật Ách (sức khỏe, thể trạng và biến cố thân thể), suy dẫn đơn sao theo văn mạch cổ thư gợi mở khuynh hướng thiên về sự giữ gìn, điều hòa và khả năng ứng phó thận trọng trước các trở ngại thân thể, tuyệt đối không hiểu như lời bảo chứng miễn trừ bệnh tật. Phạm vi suy dẫn chỉ dừng ở đơn sao Thiên Lương tọa thủ, chưa gộp chính tinh đồng cung hay sát tinh hội chiếu."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Lương tọa thủ tại cung Tật Ách trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
+        "cautionVi": "Bên cạnh sắc thái cát lợi nền về sự che chở, chính trực và vai trò chủ thọ theo sách cổ, hồ sơ chung cũng ghi nhận khả năng phá cách bất lợi nặng khi rơi vào đất hãm gặp sát tinh (điều kiện độ sáng và sát tinh này chưa được mã hóa tự động ở chế độ suy dẫn nên cần đối chiếu toàn lá số). Chỉ tham khảo truyền thống, không phải chẩn đoán y khoa hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có mục riêng phát hành tại cung này; suy dẫn chỉ lấy cơ sở cấu trúc nền đã lọc sạch từ hồ sơ chung, không trộn vấn đáp hay bản chờ kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ chung chính tinh Thiên Lương, cung Tật Ách.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6afbe090808f34a2ed54dfbaabc10bca0e3eeb7ede6695dffe81d1bdaec34bea",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ac0e3a47db7930efb681f6649ffd0c14e90cdb90bc907218b5d4a8fe780c499c",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1762ae1f04942292dcb8408edca25be8e736f421c08534c04568802a1882fc81",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e314905ce5189665ebbfe90a222c9d20617af399698b274d7cb052167f1c3c98",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7b6b80a8f52a6f37067606f8f5501d6dc6b06875b57c0aab1343b1eef5716db1",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "33b7d9ff7d7e0df242eef29bc15f466c8bf11b4529ea7ce7dce72d1f1f0a956e",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_LUONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C major-star depth revision: replace shallow 1-sentence label-swapped paragraphs[1] with palace-specific clean-room structural reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhhbV9sYW5nOnRhdF9hY2g6MQ",
+      "baseDigest": "7e90de3c8524d227d8670fac98422043e890b499425b45bc350e73aeadff9b42",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1233"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Các mục mười hai cung đã kiểm tra không ghi mục riêng trực tiếp cho sao Tham Lang tại cung Tật Ách; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Tham Lang thuộc Bắc đẩu, mang ngũ hành có dị biệt giữa các nguồn (bảng tra ở bản chính và một bản chép từ ấn bản khác ghi cả Thủy và Mộc, còn phần mô tả riêng chỉ ghi Mộc), hóa khí thường hiểu là Đào hoa nhưng cụm chữ gốc trong bảng tra và phần mô tả riêng có nhiều cách tách câu (có thể đọc thành đào hoa mang ý sát, tách riêng Đào hoa và Sát, hoặc nối chữ Sát sang vế sau), và không ghi cung chủ quản cố định trong khi vai trò chủ họa phúc cũng còn dị biệt phụ thuộc cách tách câu ấy; phần mô tả riêng nêu rõ các nét tính chất nền bất lợi gồm tính khí không thường, lòng nhiều tính toán, làm việc gấp gáp không chịu được yên tĩnh, làm khéo hóa vụng và thích cờ bạc, hoa rượu.",
+          "Đặt nét nền hóa khí thường hiểu là Đào hoa (cùng cách tách câu còn dị biệt quanh chữ Sát) và các nét tính khí không thường, gấp gáp không chịu yên tĩnh, thích cờ bạc hoa rượu, dễ làm khéo hóa vụng ấy vào cung Tật Ách (sức khỏe, thể trạng và biến cố thân thể), suy dẫn đơn sao giữ nguyên sắc thái cảnh báo cổ thư về nguy cơ suy hao thể lực hoặc phát sinh rắc rối từ nếp sinh hoạt thiếu điều độ, vội vã và khó giữ nhịp nghỉ ngơi ổn định. Phạm vi suy dẫn chỉ xét đơn sao Tham Lang tọa thủ, chưa gộp chính tinh đồng cung hay sát tinh hội chiếu."
+        ],
+        "conditionVi": "Áp dụng khi sao Tham Lang tọa thủ tại cung Tật Ách trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
+        "cautionVi": "Giữ nguyên sắc thái cảnh báo bất lợi rõ rệt trong phần mô tả riêng của sách cổ về tính khí không thường, lòng nhiều tính toán, làm việc gấp gáp không chịu yên tĩnh, làm khéo hóa vụng và thích cờ bạc, hoa rượu của Tham Lang mà không làm dịu đi. Chỉ tham khảo truyền thống, không phải chẩn đoán y khoa hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có mục riêng phát hành tại cung này; suy dẫn chỉ lấy cơ sở cấu trúc nền đã lọc sạch từ hồ sơ chung, không trộn vấn đáp hay bản chờ kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ chung chính tinh Tham Lang, cung Tật Ách.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "3d1736c7066cd0d274fce844772ca6e7444760699610856ac3467f66edbf19cd",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAM_LANG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ce72f5a708000f0c8fc2ea9b5d311163a1726d1042234d4a32ad483b2e72a994",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAM_LANG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1762ae1f04942292dcb8408edca25be8e736f421c08534c04568802a1882fc81",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAM_LANG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "ff8804813180da7e26f7ec9f237f80ea26c36eb33f1ee930bc6a87bba14a1b68",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAM_LANG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7b6b80a8f52a6f37067606f8f5501d6dc6b06875b57c0aab1343b1eef5716db1",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAM_LANG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAM_LANG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "8998ec726c22ae664b3635ab91f2de477f19490804de17eb7c84aca4e32dafe9",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAM_LANG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THAM_LANG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C major-star depth revision: replace shallow 1-sentence label-swapped paragraphs[1] with palace-specific clean-room structural reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fZG9uZzpxdWFuX2xvYzox",
+      "baseDigest": "72d233b889d4964ace5725e570f84611b4c0b0d7b4fe9829938d78ca87e99a96",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1234"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Hiện chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Đồng tại cung Quan Lộc; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thiên Đồng thuộc Nam đẩu, mang ngũ hành có dị biệt giữa các nguồn (cả bảng tra ở bản chính lẫn bảng tra ở bản khác đều ghi hai hành Thủy và Kim, còn phần mô tả riêng của sao chỉ ghi hành Thủy), hóa khí Phúc và chủ quản cung Phúc Đức (lưu ý chủ quản không bao giờ đồng nghĩa với tọa thủ); cơ sở cấu trúc lọc sạch này chỉ giữ sắc thái biểu tượng nền gắn với hóa khí Phúc và vai trò chủ cung Phúc Đức, không mang sang các phẩm chất phụ thuộc điều kiện nhập miếu hay lớp vấn đáp.",
+          "Đặt sắc thái biểu tượng nền của sao Nam đẩu có hóa khí Phúc vào cung Quan Lộc (công danh, chức vụ và đường nghề nghiệp), suy dẫn đơn sao ở tầng cấu trúc lọc sạch chỉ giữ gam nền cát tường mang ý nghĩa phúc khí thay vì sát khí hay hình khắc, đồng thời tách rõ vai trò chủ quản cung Phúc Đức không đồng nghĩa mặc định khi tọa thủ tại Quan Lộc. Các phẩm chất phụ thuộc điều kiện nhập miếu, lớp vấn đáp, thiên can hay sát tinh đi kèm không được tự ý suy rộng tại đơn vị này."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Đồng tọa thủ tại cung Quan Lộc trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
+        "cautionVi": "Dù sắc thái nền của hóa khí Phúc mang chiều hướng thuận lợi, phần mô tả riêng trong hồ sơ chung vẫn ghi nhận những trường hợp bất lợi có điều kiện khi rơi vào vị trí bất lợi, gặp sát tinh hoặc theo can năm sinh (các điều kiện độ sáng, sát tinh và can năm sinh này không được mã hóa tự động ở chế độ suy dẫn nên cần đối chiếu toàn lá số). Chỉ tham khảo truyền thống, không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có mục riêng phát hành tại cung này; suy dẫn chỉ lấy cơ sở cấu trúc nền đã lọc sạch từ hồ sơ chung, không trộn vấn đáp hay bản chờ kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ chung chính tinh Thiên Đồng, cung Quan Lộc.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e5cf62812627e4c1aecae4f1f714bd28feb4f03b2c7202afb1eddfe963b8a4ec",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1b24ea0fe30b2889de57df0238e10f3798474c8f4d50419d0b5fadc21ce3b77e",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1762ae1f04942292dcb8408edca25be8e736f421c08534c04568802a1882fc81",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "c8cdd814c0654a8431b2df22f58e774cf8800b1eb14c434ebcbfafb23fa70843",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7b6b80a8f52a6f37067606f8f5501d6dc6b06875b57c0aab1343b1eef5716db1",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "31f02854380a38ff98bdd91cf840d95f31a67cc61b1a757eeb0054a1b11da325",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_DONG",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C major-star depth revision: replace shallow 1-sentence label-swapped paragraphs[1] with palace-specific clean-room structural reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fcGh1OnRoaWVuX2RpOjE",
+      "baseDigest": "335bf5a566f403d5e9eeee99b30e77d78b74dde59e6d5bd614ceee7718e6602f",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1235"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Hiện chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Phủ tại cung Thiên Di; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thiên Phủ thuộc Nam đẩu, hành Thổ; về hóa khí có nhiều cách đọc chưa thống nhất giữa các nguồn (có cách hiểu hóa khí là Lệnh tức hiệu lệnh, có cách hiểu Lệnh tinh là danh hiệu của sao, lại có nguồn không dùng thuật ngữ hóa khí mà chỉ mô tả vai trò đứng đầu giữ hiệu lệnh ở Nam đẩu); về cung chủ quản, bảng tra ở bản chính và bản khác ghi hai cung Tài Bạch và Điền Trạch trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (lưu ý chủ quản không bao giờ đồng nghĩa với tọa thủ); phần mô tả riêng nêu các nét tính chất nền gồm tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến.",
+          "Đặt nét nền hành Thổ, khí tượng giữ hiệu lệnh Nam đẩu cùng tính ôn hòa, thông minh, học rộng và cơ biến ấy vào cung Thiên Di (xuất hành, giao tiếp xã hội và môi trường bên ngoài), suy dẫn đơn sao gợi mở tác phong ra ngoài chững chạc, khéo ứng xử, giữ chuẩn mực và dễ tạo độ tin cậy khi giao thiệp. Phạm vi suy dẫn chỉ tham khảo đơn sao Thiên Phủ tọa thủ, chưa gộp chính tinh đồng cung hay sát tinh hội chiếu."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Phủ tọa thủ tại cung Thiên Di trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
+        "cautionVi": "Dù sắc thái nền trong phần mô tả riêng thiên về tính ôn hòa, thông minh, tuấn tú, học rộng và cơ biến, hồ sơ kiến thức chung cũng ghi nhận một điểm tranh luận chưa được giải quyết giữa các lớp nguồn về tác động khi đồng thời hội hợp bốn sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (phần mô tả riêng nêu khuynh hướng hay gian trá, trong khi một lớp nguồn khác lại ghi chiều hướng chế hóa); tổ hợp sao có điều kiện và còn tranh luận này không được mã hóa tự động ở chế độ suy dẫn nên cần đối chiếu toàn lá số. Chỉ tham khảo truyền thống, không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có mục riêng phát hành tại cung này; suy dẫn chỉ lấy cơ sở cấu trúc nền đã lọc sạch từ hồ sơ chung, không trộn vấn đáp hay bản chờ kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ chung chính tinh Thiên Phủ, cung Thiên Di.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "660ff24eb14c046dbbe3f7cf868ab1ce4725eebc26c4eaf12ceff2305bdd5d75",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "508d1a49ffe497e8d830cebda53f9d64f791ebca0ab3499db73356c492fd8f15",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1762ae1f04942292dcb8408edca25be8e736f421c08534c04568802a1882fc81",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8a8412b972aa4deed09a65cb28068ed21851d0545a38e3d21bc090cbac69551d",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7b6b80a8f52a6f37067606f8f5501d6dc6b06875b57c0aab1343b1eef5716db1",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "618996285d42bcd2ef285d7a390f7d79214daf599e9cd74da544a8e32d216e3a",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C major-star depth revision: replace shallow 1-sentence label-swapped paragraphs[1] with palace-specific clean-room structural reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fcGh1OnBodV90aGU6MQ",
+      "baseDigest": "38f85435f65f1ae22886704e9149de8596d764ed2ae310247305b7503af4b8b0",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1236"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Hiện chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Phủ tại cung Phu Thê; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thiên Phủ thuộc Nam đẩu, hành Thổ; về hóa khí có nhiều cách đọc chưa thống nhất giữa các nguồn (có cách hiểu hóa khí là Lệnh tức hiệu lệnh, có cách hiểu Lệnh tinh là danh hiệu của sao, lại có nguồn không dùng thuật ngữ hóa khí mà chỉ mô tả vai trò đứng đầu giữ hiệu lệnh ở Nam đẩu); về cung chủ quản, bảng tra ở bản chính và bản khác ghi hai cung Tài Bạch và Điền Trạch trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (lưu ý chủ quản không bao giờ đồng nghĩa với tọa thủ); phần mô tả riêng nêu các nét tính chất nền gồm tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến.",
+          "Đặt nét nền hành Thổ, khí tượng giữ hiệu lệnh Nam đẩu cùng tính ôn hòa, thông minh, học rộng và cơ biến ấy vào cung Phu Thê (hôn nhân, lứa đôi và cách tổ chức đời sống chung), suy dẫn đơn sao gợi mở khuynh hướng quan hệ vợ chồng đề cao sự chững chạc, ổn định, khả năng quán xuyến và ứng xử điềm đạm. Phạm vi suy dẫn chỉ tham khảo đơn sao Thiên Phủ tọa thủ, chưa gộp chính tinh đồng cung hay sát tinh hội chiếu."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Phủ tọa thủ tại cung Phu Thê trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
+        "cautionVi": "Dù sắc thái nền trong phần mô tả riêng thiên về tính ôn hòa, thông minh, tuấn tú, học rộng và cơ biến, hồ sơ kiến thức chung cũng ghi nhận một điểm tranh luận chưa được giải quyết giữa các lớp nguồn về tác động khi đồng thời hội hợp bốn sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (phần mô tả riêng nêu khuynh hướng hay gian trá, trong khi một lớp nguồn khác lại ghi chiều hướng chế hóa); tổ hợp sao có điều kiện và còn tranh luận này không được mã hóa tự động ở chế độ suy dẫn nên cần đối chiếu toàn lá số. Chỉ tham khảo truyền thống, không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Chưa có mục riêng phát hành tại cung này; suy dẫn chỉ lấy cơ sở cấu trúc nền đã lọc sạch từ hồ sơ chung, không trộn vấn đáp hay bản chờ kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ chung chính tinh Thiên Phủ, cung Phu Thê.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "dac8e35e1e6f6b092de638fc2cdda7394ed778bbcf4a2e3e62aa93a662ee802b",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2903fdaa53ee932c0210d363d2aa51875bfaf3ae0ef91b5fda06e6af9719948b",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1762ae1f04942292dcb8408edca25be8e736f421c08534c04568802a1882fc81",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8a8412b972aa4deed09a65cb28068ed21851d0545a38e3d21bc090cbac69551d",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7b6b80a8f52a6f37067606f8f5501d6dc6b06875b57c0aab1343b1eef5716db1",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "484be22bbc6919a2ba78389cfe4c3519291be817a323030e8771ee27cf973b8d",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C major-star depth revision: replace shallow 1-sentence label-swapped paragraphs[1] with palace-specific clean-room structural reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX3h1b25nOm1lbmg6MQ",
+      "baseDigest": "c1662ffee822141b11ed6d0e5a515154925943926d6344ed90238fed0f291493",
+      "revision": 4,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1237"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 có các đoạn luận Văn Xương tại cung Mệnh gắn với điều kiện nhập miếu và hãm địa, nhưng do bảng độ sáng và các câu thơ, văn xuôi trong sách cổ còn bất đồng nên chưa mã hóa thành quy tắc trực tiếp tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung đã phát hành của Văn Xương đặt vào phạm vi cung Mệnh.",
+          "Theo sách cổ trong hồ sơ gốc: Văn Xương là cát tinh hành Kim, thuộc cả Nam đẩu và Bắc đẩu, chủ khoa cử, đứng đầu các văn tinh, gắn với mày mắt thanh tú và tài học đa năng; gặp Thái Dương, Thiên Lương và Lộc Tồn thì giàu sang, danh tiếng lan xa. Mặt bất lợi: ở đất hãm đơn độc gặp sát tinh thì mang bệnh tật; Xương, Khúc ở cung hãm bị hung sát phá chỉ có hư danh; Xương, Khúc cùng Liêm Trinh ở Tỵ, Hợi chủ gặp hình phạt, không tốt, lại hay khoe khoang; Xương, Khúc cùng Phá Quân ở Dần, Mão bị sát tinh và Kình Dương xung phá thì vất vả, bôn ba."
+        ],
+        "conditionVi": "Áp dụng khi sao Văn Xương thực sự tọa thủ tại cung Mệnh trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Văn Xương được an trên lá số gốc theo giờ sinh (khởi Tuất đếm nghịch đến giờ sinh); điều kiện hiện tại chưa tự động phân tách độ sáng hay các sao hội chiếu.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ có các đoạn về Văn Xương tại Mệnh nhưng phụ thuộc độ sáng chưa thống nhất giữa bảng và câu thơ (Miếu Tị, Dậu, Sửu; đắc Thân, Tí, Thìn; hãm Dần, Ngọ, Tuất so với Thìn, Tị vượng; Ngọ lợi; Mão, Dậu không ưa; Dần, Ngọ, Tuất đắc theo can năm) nên giữ mở và suy dẫn từ hồ sơ chung.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Văn Xương (Tử Vi Đẩu Số Toàn Thư, phần mô tả văn tinh và phú chú) sang cung Mệnh.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "7bef53deeccfe4f104f917b4cf3517ed7ad91dafd5a18ec371517dcd866fa9ae",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2de22835571da4f4f9315f04311e8f5a1114954d03c6442fb2fe0e70c8c1a609",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7a1e22177140ca8cf3ef642186157c8eaadd12ad147800f5f9952adbca338013",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "598a9c4584342279ccc660d4057891b617c1bd10efe8cb50b859a870f2bf51ad",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6aHV1X2JhdDpxdWFuX2xvYzox",
+      "baseDigest": "26923017bbe1de1b3e7eecaf9a00b892b44c381e5db6205aab2a7e05dae481d8",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1238"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Quan Lộc có câu luận về Hữu Bật, nhưng do còn phụ thuộc điều kiện độ sáng chưa đóng cứng và có chữ chép dị bản cần đối chiếu bản khắc gốc nên chưa mã hóa thành quy tắc trực tiếp tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung đã phát hành của Hữu Bật đặt vào phạm vi nghề nghiệp, chức vụ và công danh.",
+          "Theo sách cổ trong hồ sơ gốc: Hữu Bật là thiện tinh phò tá đế tinh, ban phúc ở mọi cung, đặc biệt tốt ở bốn cung tứ mộ; nhập Miếu thì đôn hậu, ngay thẳng, khoan dung; cùng Tử Vi, Thiên Phủ và cát tinh thì có quan lộc, tài lộc, hội thêm Thiên Tướng, Văn Xương, Văn Khúc thì phúc dồi dào. Ngược lại, sách chép Tả, Hữu đơn thủ hay chiếu cung Mệnh (lời chú: khi Thân, Mệnh không có chính tinh) thì ly tông, là con dòng thứ; Tả, Hữu cùng Liêm Trinh và Kình Dương thì gặp hình phạt, trộm cướp; khi Hữu Bật gặp sát tinh hoặc Hóa Kỵ thì cát giảm, thương tàn mang tật — trong cùng sách đời Thanh, phần hỏi đáp luận hạ cục còn phần mô tả sao chỉ nói phúc mỏng, không thành hung."
+        ],
+        "conditionVi": "Áp dụng khi sao Hữu Bật thực sự tọa thủ tại cung Quan Lộc trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Hữu Bật được an trên lá số gốc theo tháng sinh âm lịch (khởi Tuất đếm nghịch đến tháng sinh); điều kiện hiện tại chỉ xét Hữu Bật tọa thủ bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ có câu mục Quan Lộc về Hữu Bật nhưng đang giữ chờ phân giải độ sáng và dị bản chữ chép; hồ sơ chung cũng ghi nhận khác biệt nguồn về ngũ hành (Thủy so với Thổ), Nam Bắc đẩu so với Bắc đẩu, và mức hung khi gặp sát tinh trong cùng sách đời Thanh (hạ cục ở phần hỏi đáp so với phúc mỏng ở phần mô tả sao).",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Hữu Bật (Tử Vi Đẩu Số Toàn Thư, phần mô tả sao và hỏi đáp) sang cung Quan Lộc.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e6dd9a925d07510eb8ade97790d3d00ba0eea83181d5163d04b6719306a22558",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HUU_BAT",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9b7ec8cc1005228c5997e99aa297b43460e981b368a8b33d337c1be55bf07ed2",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HUU_BAT",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HUU_BAT",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HUU_BAT",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "a31e270f568f750a307fb3bd76c398aa5c526784fecd25d70dc87e20cbac177c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HUU_BAT",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HUU_BAT",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "ce2898fb91bc3c5d0c17d81a5fee71a5d24c2a82ce94afdeb743ac8b2167d984",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HUU_BAT",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HUU_BAT",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fbWE6cGh1X3RoZTox",
+      "baseDigest": "98e1614d50b6bc26db274da8af2e528b857cfb70e56a4d519c1a3f55b7371b8b",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1239"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 có câu luận về Thiên Mã tại cung Phu Thê nằm trong phần luận chung về sao kèm điều kiện kỵ Triệt Lộ Không Vong và các tổ hợp liên cung chưa đóng cứng quy tắc tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung đã phát hành của Thiên Mã đặt vào phạm vi hôn nhân và đời sống vợ chồng.",
+          "Theo sách cổ trong hồ sơ gốc: Thiên Mã là cát tinh hành Hỏa (không thuộc chính diệu), ý nghĩa phụ thuộc mạnh vào sao đi cùng; ưa nhất gặp Lộc Tồn tạo thế Lộc Mã giao trì, và tốt khi có Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc thủ chiếu. Riêng về cung Phu Thê, sách ghi Thiên Mã ở bốn đất sinh thì giàu sang, được phong tặng; một bản ghi rõ khi Mệnh ở Thìn, Tuất, Sửu, Mùi mà Mã ở Phu Thê, hội cát tinh thì giàu sang, thêm Quyền, Lộc chiếu thì nam làm quan, nữ được phong tặng, còn gặp sát tinh thì không tốt. Mặt bất lợi chung: rất kỵ Triệt Lộ Không Vong (tức Triệt) chủ bôn ba suốt đời; Lộc Mã giao trì gặp sát tinh, Kình Dương, Hỏa Tinh, Triệt thì phần nhiều vất vả; các biến cách như phụ thi mã (cùng hình sát), tử mã hay vong mã (gặp không vong hoặc ở đất Tuyệt, Tử), chiết túc mã (gặp Đà La) được chép phạm vào thì chủ tai họa, bệnh tật (phạm vi câu này chưa rõ)."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Mã thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Mã được an trên lá số gốc theo địa chi năm sinh tại bốn cung Tứ Sinh (Dần, Thân, Tỵ, Hợi); điều kiện hiện tại chưa tự động kiểm tra Lộc Tồn, Triệt hay các sát tinh hội hợp.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Hồ sơ chung của Thiên Mã ghi nhận: sách không ghi độ sáng hay Nam Bắc đẩu; cách hiểu không vong là Triệt chỉ dựa vào một lời chú đời Minh; phạm vi câu tai họa, bệnh tật sau danh sách biến cách và nghĩa chữ Lộc (chưa rõ Hóa Lộc hay Lộc Tồn) trong cụm Quyền, Lộc chiếu ở câu Phu Thê đều chưa được phân giải.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Mã (Tử Vi Đẩu Số Toàn Thư, phần mô tả sao và chú giải) sang cung Phu Thê.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "79a538c5c15ad82a780b0ce054bde3fbeaf9c121d8c7b1b0e8caa02aa7bfffe0",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_MA",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "148b27b14b433c908cbc786a7d4e2caa32debc8ebd5d4c0637fe5ede0da04944",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_MA",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_MA",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_MA",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "94abc3a6d3ac25c6f083aeedc715fc899a851da968fcf8f05a636036d46f89f5",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_MA",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_MA",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1866eb3aa4c274bb50f006e967cd3e7021dfc26ae740f4d1bf78d45dc4a1aa8c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_MA",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_MA",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fa2hvaTptZW5oOjE",
+      "baseDigest": "739f5d4aa027593e873aa9d2606dad6fdb6bb1f1052eb17bbaa5225e017cb259",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1240"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Khôi tại cung Mệnh.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Mệnh (tính cách và khuynh hướng bản thân), suy dẫn nền chỉ gợi mở sắc thái quý nhân trợ giúp và hòa hợp khi đi cùng cát tinh, nhưng không tự suy rộng toàn bộ câu cặp sang trường hợp chỉ có một sao đứng tại Mệnh; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Mệnh trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Khôi được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Tý, Sửu, Mão, Ngọ, Hợi); điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Khôi); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Mệnh.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "41782eac220927024a2df8edc056bab42050e3c4a35e5ab18a708ba6371c7b8f",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "4925d0f7ac3fe0f3393ca5396ea5a7752277aaa09e3620dc7492ae39f42a697d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7561ecc2d9e648ad91b34087f3a935fa940c98015dd1ffd40f032bf40e9ccd0b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "25e721c69dc83a20661d76f1cd5b4adaa1bd7b95207d838ba722844eaac09c50",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fa2hvaTpwaHVfdGhlOjE",
+      "baseDigest": "54e3ac58defa28aaad9511938985130b59270342e03ea7594b9be38453096325",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1241"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Khôi tại cung Phu Thê.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Phu Thê (hôn nhân và đời sống vợ chồng), suy dẫn nền chỉ gợi mở sắc thái hòa hợp và sự nâng đỡ từ phối ngẫu khi có cát tinh trợ lực, đồng thời giữ rõ giới hạn rằng các câu về Mệnh hay cặp Khôi Việt không tự áp đặt kết luận cho hôn nhân; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Khôi được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Tý, Sửu, Mão, Ngọ, Hợi); điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Khôi); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phu Thê.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "352d15c3af9ab89af6e22d83a133f80dc34ae5a56f363ac80d13ab5f32578a54",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "c0bef741d59849d8d550b037047636d5f40daad6d25c3047819fd77996044741",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7561ecc2d9e648ad91b34087f3a935fa940c98015dd1ffd40f032bf40e9ccd0b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d34cca9d78189ab7efd81f919e45c5dd278df96eb8b87cfd3d5a4266ba5e351f",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fa2hvaTp0dV90dWM6MQ",
+      "baseDigest": "3cfb8379524781369247a410143e64f93bf8802949e4c17bc53a617b1b73ebc1",
+      "revision": 3,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1242"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư luận Thiên Khôi và Thiên Việt chung thành cặp Khôi Việt (hành Hỏa, Thiên Ất quý nhân), không tách nghĩa riêng cho Thiên Khôi; các câu theo cung cũng lấy cả cặp làm chủ ngữ trong khi hai sao không đồng cung trên lá số, nên phần này suy dẫn có kiểm soát sang cung Tử Tức.",
+          "Hồ sơ cặp sao ghi ở Mệnh, Thân kèm cát tinh thì đỗ đạt, thanh tú, gặp nạn có quý nhân giúp; gặp hung tinh hay Hóa Kỵ không thành văn chương xuất chúng, bị hình sát xung hội chỉ bình thường và hợp tu hành, nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân vào cung Tử Tức (con cái và hậu duệ) chỉ gợi sắc thái hòa thuận, có quý nhân nâng đỡ trong phương diện con cái khi hội cát tinh; câu nhiều sát tinh còn dị bản Thanh–Minh (một bản nói bệnh lâu ngày)."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Tử Tức trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung (chưa mã hóa cặp Khôi – Việt hay sát tinh).",
+        "exclusionVi": "Không loại trừ tự động; độ sáng, Tuần/Triệt và sao hội xét chung.",
+        "cautionVi": "Suy dẫn tham khảo giữ thuận nghịch; không phải chẩn đoán y khoa hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ chỉ luận gộp cặp Khôi Việt, chưa tách quy tắc riêng cho Thiên Khôi tại cung Tử Tức; giữ đủ thuận nghịch và dị bản nguồn.",
+        "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Khác biệt chữ “tất nhiên” (tất yếu) và “e” được giữ nguyên. Điều kiện chưa xác định, không loại bỏ luận giải trên, và không phải dự đoán chắc chắn. Chỉ xét tọa thủ; chiếu, hội, giáp và chủ quản khác tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Tử Tức.",
+        "sourceDisclosureVi": "Suy dẫn hồ sơ chung; giữ thuận nghịch."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "8e351c919e505e2a9853e87d122f766c56ad03efd551a0c2f93b8977859a1ca4",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7e107732991a7da0312e7efad4b28a9e2087725157d96f39a43ff59c09a0103d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "caff5e684d184fad783b730c59742a597c9d1bfea127eddf15ff3ba92bac11dc",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "3aa79eb908c57a08410d75456c2bf2a92471af57bf1c1e3a426a6eecaefe5999",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "db2ab13189769af1143a9613189520ff0d4df7e38b55491ba33451bd5179df27",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "d290a22913f486b0b3dcca4bd2b68a8f493bbd81fcbc0692067069c4c7184f73",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "3e77ae69bb769a836f3b3793f140ff20a3681be87e148f87be92fd940d14e51a",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "c18a808ce823f4627bb4a74851d0a80b2c35bd9c2eeead736c45f31d9dcaf4ab",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fa2hvaTp0YWlfYmFjaDox",
+      "baseDigest": "6014394ce0b1fb94a15e882d2642953ad48fba15c42569348b1a9aeea24e75c3",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1243"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Khôi tại cung Tài Bạch.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Tài Bạch (tiền bạc và phương thức mưu sinh), suy dẫn nền chỉ gợi mở khía cạnh gặp quý nhân trợ lực trong nguồn thu khi hội cát tinh, đồng thời phụ thuộc chặt vào chính tinh chủ tài và hung sát tinh đi kèm; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Tài Bạch trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Khôi được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Tý, Sửu, Mão, Ngọ, Hợi); điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Khôi); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Tài Bạch.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "fa1856176aee7aac9e5b45177bded9e67be19ac116d3dd4c60c0758d8528f12e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "0e9b06b4ec37516307f4b727010ed80dc83cf9c6f840997752c50a4e3062ed0e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7561ecc2d9e648ad91b34087f3a935fa940c98015dd1ffd40f032bf40e9ccd0b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6590a343fc2826ce9d9dd50879376de97b28f209bc2cc6a075c498eb52455444",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fa2hvaTpwaHVjX2R1Yzox",
+      "baseDigest": "98c10f7ec769884dc9bc2d2148f63ba9458ffb41af7f01b75c2e7fc8e30d67ab",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1244"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Khôi tại cung Phúc Đức.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Phúc Đức (phúc phần và đời sống tinh thần), suy dẫn nền chỉ gợi mở khía cạnh hòa hợp và được người trợ giúp về tinh thần khi hội cát tinh, nhưng vẫn chịu chi phối bởi chính tinh và hung sát tinh đồng cung; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Khôi được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Tý, Sửu, Mão, Ngọ, Hợi); điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Khôi); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phúc Đức.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "42c161d86698305aa07837b60db7d73a4f1748c4288a07b811dd0ad63647534f",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ece558569920611c8025c31353bd4be87467eaa40afca44dca3dc539b8c28115",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7561ecc2d9e648ad91b34087f3a935fa940c98015dd1ffd40f032bf40e9ccd0b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "ac40a4735e15de148ee12c569bd8b100bd3a12be0a0591b595d1d1dafbde26e3",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fa2hvaTpwaHVfbWF1OjE",
+      "baseDigest": "5d8f03de1a94fcbfa11c593fecd722fb80762d1bf017fab12da449f5bfdf8598",
+      "revision": 3,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1245"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư luận Thiên Khôi và Thiên Việt chung thành cặp Khôi Việt (hành Hỏa, Thiên Ất quý nhân), không tách nghĩa riêng cho Thiên Khôi; các câu theo cung cũng lấy cả cặp làm chủ ngữ trong khi hai sao không đồng cung trên lá số, nên phần này suy dẫn có kiểm soát sang cung Phụ Mẫu.",
+          "Hồ sơ cặp sao ghi ở Mệnh, Thân kèm cát tinh thì đỗ đạt, thanh tú, gặp nạn có quý nhân giúp; gặp hung tinh hay Hóa Kỵ không thành văn chương xuất chúng, bị hình sát xung hội chỉ bình thường và hợp tu hành, nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân vào cung Phụ Mẫu (cha mẹ và trưởng bối) chỉ gợi sắc thái hòa hợp và sự nâng đỡ từ cha mẹ, trưởng bối khi hội cát tinh; câu nhiều sát tinh còn dị bản Thanh–Minh (một bản nói bệnh lâu ngày)."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Phụ Mẫu trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung (chưa mã hóa cặp Khôi – Việt hay sát tinh).",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ chỉ luận gộp cặp Khôi Việt, chưa tách quy tắc riêng cho Thiên Khôi tại cung Phụ Mẫu; giữ đủ thuận nghịch và dị bản nguồn.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phụ Mẫu.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "54b7d8da23407e6f264142ef8be607fa2090c7a2e5ed898ef62f744c005735da",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a6944fd7b4e3afe4169055b7f912f6a599f56452c506c8ede22f03d1d1bdd917",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3fe1bbbc3d960c5d335ad1d44db4fa1dace73e801a88c3fd343655fd345a68fd",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4320503630562beee505805cfd1a226be5426e84133d4bec33f8e771f7641889",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "09e1197a9787680f5ff4d08ff91da4bba3113d60ba597d2f1ee32866676fc4d2",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_KHOI",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fdmlldDptZW5oOjE",
+      "baseDigest": "65917652c6b65c63a5a9396611edf85b534c52f528efb2ccc92ed494a504e886",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1246"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Việt tại cung Mệnh.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Mệnh (tính cách và khuynh hướng bản thân), suy dẫn nền chỉ gợi mở sắc thái quý nhân trợ giúp và hòa hợp khi đi cùng cát tinh, nhưng không tự suy rộng toàn bộ câu cặp sang trường hợp chỉ có một sao đứng tại Mệnh; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Mệnh trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Việt được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Dần, Tỵ, Mùi, Thân, Dậu); điều kiện hiện tại chỉ xét đơn sao Thiên Việt tọa thủ bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Việt); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Mệnh.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "49b2d53ba88c222d9cd59e124c67cca64085672f907cb68c7ebe5a9eddc3dc7d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "b361eb76f7b7eb75477c5e4688e8ea8517a3636fb10e952dbf8eaf7897c69fe0",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3ad07220213393e9da4649335f06c418a39994628d523249c3514f67d88bba13",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0c615778718828d1cc802965647525b912b0c4492ecbd2b25870733293d312fb",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fdmlldDpwaHVfdGhlOjE",
+      "baseDigest": "b9e3e806356ba192e3e3ef0079ba6a37e2cc8dd1ea2902c91cefa4a1a754a0ae",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1247"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Việt tại cung Phu Thê.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Phu Thê (hôn nhân và đời sống vợ chồng), suy dẫn nền chỉ gợi mở sắc thái hòa hợp và sự nâng đỡ từ phối ngẫu khi có cát tinh trợ lực, đồng thời giữ rõ giới hạn rằng các câu về Mệnh hay cặp Khôi Việt không tự áp đặt kết luận cho hôn nhân; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Việt được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Dần, Tỵ, Mùi, Thân, Dậu); điều kiện hiện tại chỉ xét đơn sao Thiên Việt tọa thủ bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Việt); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phu Thê.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "27ee0caefe9a4c2aa62edabbd1104d6602c0e1d44fae19edf889dba871760e45",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "65288a7b2b41b70ee9c4b004ac39259df7373e2d888fa29b9d55d4a83efd9a82",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3ad07220213393e9da4649335f06c418a39994628d523249c3514f67d88bba13",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0265e07040165fd9a5b1f0214f4fca3964a41ce83f2dac6ae82cab3a920ebfee",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fdmlldDp0dV90dWM6MQ",
+      "baseDigest": "0715202507eb212fcc4f3f700f9a78436385999c287f204499a29bc4b542fe8e",
+      "revision": 3,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1248"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư luận Thiên Khôi và Thiên Việt chung thành cặp Khôi Việt (hành Hỏa, Thiên Ất quý nhân), không tách nghĩa riêng cho Thiên Việt; các câu theo cung cũng lấy cả cặp làm chủ ngữ trong khi hai sao không đồng cung trên lá số, nên phần này suy dẫn có kiểm soát sang cung Tử Tức.",
+          "Hồ sơ cặp sao ghi ở Mệnh, Thân kèm cát tinh thì đỗ đạt, thanh tú, gặp nạn có quý nhân giúp; gặp hung tinh hay Hóa Kỵ không thành văn chương xuất chúng, bị hình sát xung hội chỉ bình thường và hợp tu hành, nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân vào cung Tử Tức (con cái và hậu duệ) chỉ gợi sắc thái hòa thuận, có quý nhân nâng đỡ trong phương diện con cái khi hội cát tinh; câu nhiều sát tinh còn dị bản Thanh–Minh (một bản nói bệnh lâu ngày)."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Tử Tức trên lá số gốc (không tính chiếu, hội hay giáp cung).",
+        "exclusionVi": "Không loại trừ tự động; độ sáng, Tuần/Triệt và sao hội xét chung.",
+        "cautionVi": "Suy dẫn tham khảo giữ thuận nghịch; không phải chẩn đoán y khoa hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ chỉ luận gộp cặp Khôi Việt, chưa tách quy tắc riêng cho Thiên Việt tại cung Tử Tức; giữ đủ thuận nghịch và dị bản nguồn.",
+        "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn. Chỉ xét tọa thủ; chiếu, hội, giáp và chủ quản khác tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Tử Tức.",
+        "sourceDisclosureVi": "Suy dẫn hồ sơ chung; giữ thuận nghịch."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6f335053313d3ccd990bad3e986b89bb26648195648d2dabcd7736afba8a3afc",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "940944152ec68e02cdb5206a995f1728f0b8c5d8ddd0cdef7dc51348bf8900c2",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "caff5e684d184fad783b730c59742a597c9d1bfea127eddf15ff3ba92bac11dc",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "3aa79eb908c57a08410d75456c2bf2a92471af57bf1c1e3a426a6eecaefe5999",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8a6feb87f7f1c5534606251f08ef75d7d32bbf9813fd16371608ed7abb094e38",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "2c98401099b8a73078ac31909769ff9edcab0c77f77ab79e85fa09f74915a220",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "73738d1857d0a9459f0f8888ec1ad088443c97e1e73c55dd50a0a249589ab9e0",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "c18a808ce823f4627bb4a74851d0a80b2c35bd9c2eeead736c45f31d9dcaf4ab",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-601",
+            "J2-604",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fdmlldDp0YWlfYmFjaDox",
+      "baseDigest": "7a53b51c4c7f8f0fe9c25d57dcf0d7d95463a361099bf784640eef256058447c",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1249"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Việt tại cung Tài Bạch.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Tài Bạch (tiền bạc và phương thức mưu sinh), suy dẫn nền chỉ gợi mở khía cạnh gặp quý nhân trợ lực trong nguồn thu khi hội cát tinh, đồng thời phụ thuộc chặt vào chính tinh chủ tài và hung sát tinh đi kèm; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Tài Bạch trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Việt được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Dần, Tỵ, Mùi, Thân, Dậu); điều kiện hiện tại chỉ xét đơn sao Thiên Việt tọa thủ bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Việt); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Tài Bạch.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "18badaf1a9d13a24f04cdcd0540db5e7eb8b3dc9f1ca8e1ec0fd943fb2d17983",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "834f631cf300b23525bd5c4d89d5d1055e6ef31c17c2b978d310bf898a8bf7fa",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3ad07220213393e9da4649335f06c418a39994628d523249c3514f67d88bba13",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a5772226a1122927031fdc7dda5eaf42fa481afbd089898ecdd27c36b9b3af3b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fdmlldDpwaHVjX2R1Yzox",
+      "baseDigest": "64593a03db8b8b1f97e8bca121eacacad6423d95f7c81fa8c748cf8f20a9526b",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1250"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Việt tại cung Phúc Đức.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Phúc Đức (phúc phần và đời sống tinh thần), suy dẫn nền chỉ gợi mở khía cạnh hòa hợp và được người trợ giúp về tinh thần khi hội cát tinh, nhưng vẫn chịu chi phối bởi chính tinh và hung sát tinh đồng cung; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Việt được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Dần, Tỵ, Mùi, Thân, Dậu); điều kiện hiện tại chỉ xét đơn sao Thiên Việt tọa thủ bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Việt); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phúc Đức.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "8e1241541243dde3f37309d61d601867c719dbf427d33f9e3aa6afcb2f753a40",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "56cb22edbdf502ff2273bbabbcc9af1020cde5941f0a742c9b1db9487e1bcd5b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3ad07220213393e9da4649335f06c418a39994628d523249c3514f67d88bba13",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a96fb97b59ee0e3e26342f5be4386ec9fc0bffc406e1c4343a6ba65808a3ecfd",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fdmlldDpwaHVfbWF1OjE",
+      "baseDigest": "7a365235d97f4d90a10f5e849c48514130c35baf9e2c80cfcb43249151055053",
+      "revision": 3,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1251"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư luận Thiên Khôi và Thiên Việt chung thành cặp Khôi Việt (hành Hỏa, Thiên Ất quý nhân), không tách nghĩa riêng cho Thiên Việt; các câu theo cung cũng lấy cả cặp làm chủ ngữ trong khi hai sao không đồng cung trên lá số, nên phần này suy dẫn có kiểm soát sang cung Phụ Mẫu.",
+          "Hồ sơ cặp sao ghi ở Mệnh, Thân kèm cát tinh thì đỗ đạt, thanh tú, gặp nạn có quý nhân giúp; gặp hung tinh hay Hóa Kỵ không thành văn chương xuất chúng, bị hình sát xung hội chỉ bình thường và hợp tu hành, nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân vào cung Phụ Mẫu (cha mẹ và trưởng bối) chỉ gợi sắc thái hòa hợp và sự nâng đỡ từ cha mẹ, trưởng bối khi hội cát tinh; câu nhiều sát tinh còn dị bản Thanh–Minh (một bản nói bệnh lâu ngày)."
+        ],
+        "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Phụ Mẫu trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Việt được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Dần, Tỵ, Mùi, Thân, Dậu); điều kiện hiện tại chỉ xét đơn sao Thiên Việt tọa thủ bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ chỉ luận gộp cặp Khôi Việt, chưa tách quy tắc riêng cho Thiên Việt tại cung Phụ Mẫu; giữ đủ thuận nghịch và dị bản nguồn.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phụ Mẫu.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "79ed24ed470172a130f6ef2f612cc6c2bcb10cfe6ffc0ff828bf67c33faa4aeb",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "98479cc7456c483ed0081c028b4cdeb1935fc176b014672a0f010545e81ec551",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "67a3414b06e8c6f3298c264c5fb6043e93c9a5cc9509151efe9bbc10707b9ea8",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4320503630562beee505805cfd1a226be5426e84133d4bec33f8e771f7641889",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "ee3e76e67d97ead3da235f2a94d26cce639606d3d6919485c312c326514ddc5d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "J2-818",
+            "LEVELC-BASIS-THIEN_VIET",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX3h1b25nOnBodWNfZHVjOjE",
+      "baseDigest": "ed67df5b28dbedc24a7cd345bcf4d0802046c8bdee8bf3018975b7e7d236d3fa",
+      "revision": 4,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1252"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Phúc Đức có câu riêng về sao Văn Xương gắn với điều kiện nhập miếu gặp cát tinh và hãm địa gặp lục sát, nhưng do bảng miếu hãm của Văn Xương giữa các đoạn sách cổ còn bất đồng nên chưa mã hóa thành quy tắc trực tiếp tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung về sao Văn Xương (hành Kim, đứng đầu văn tinh, chủ học thức và sự thanh nhã).",
+          "Đặt tính chất văn tinh ấy vào cung Phúc Đức, suy dẫn nền gợi mở đời sống tinh thần ưa đọc sách, trau dồi trí tuệ, coi trọng sự thanh tao và tìm niềm vui trong sinh hoạt văn hóa; tuy nhiên theo sắc thái hai chiều của hồ sơ sao, khi gặp sát tinh ở thế bất lợi tinh thần dễ ưu tư, thiếu yên tĩnh."
+        ],
+        "conditionVi": "Áp dụng khi sao Văn Xương thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Văn Xương được an trên lá số gốc theo giờ sinh (khởi Tuất đếm nghịch đến giờ sinh); điều kiện hiện tại chưa tự động phân tách độ sáng hay các sao hội chiếu.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ có câu riêng cho Văn Xương tại Phúc Đức nhưng phụ thuộc độ sáng chưa đóng cứng; suy dẫn nền từ hồ sơ chung sao Văn Xương, giữ đủ chiều thuận nghịch.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Văn Xương (Tử Vi Đẩu Số Toàn Thư, phần mô tả văn tinh và phú chú) sang cung Phúc Đức.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "67e172381526d6de03ac50df4b9b238b1770abd3d16073925ec27e0c1ce0c634",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "09f38bf7e39e630b371c1093c24c1ea1231d756d1009fcc966d3745c6670f37b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "e10a38fcb46cb2e6a24f2402d1ce2e2904a5f6d4241e3698a98c4781a1bca187",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "377525433314f256c4370239e8b7323eabb531734a16e4b451c2f87b222e5ba8",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-VAN_XUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6aG9hX3Rpbmg6cGh1X3RoZTox",
+      "baseDigest": "8cb2262369c519bf4396118f1434bac82a83321957f67aa7fb433222b1d28b32",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1253"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Phu Thê có câu luận chung cho cặp Hỏa Tinh Linh Tinh gắn với điều kiện nhập miếu gặp cát tinh và hãm địa, nhưng do trục độ sáng của Hỏa Tinh giữa các bản cổ chưa thống nhất nên chưa mã hóa thành quy tắc trực tiếp tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung sao Hỏa Tinh (thuộc Tứ sát, hành Hỏa, tính cương mãnh, nóng nảy và bộc phát).",
+          "Đặt khí chất cương liệt, gấp gáp ấy vào cung Phu Thê, suy dẫn nền giữ nguyên sắc thái cảnh báo cổ thư về nguy cơ dễ nảy sinh va chạm cảm xúc, nóng vội hoặc xáo trộn trong quan hệ vợ chồng; mức độ tiết chế phụ thuộc vào thế miếu vượng, chính tinh chủ cung và cát tinh hỗ trợ."
+        ],
+        "conditionVi": "Áp dụng khi sao Hỏa Tinh thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Hỏa Tinh được an trên lá số gốc theo chi năm sinh, giờ sinh và chiều thuận nghịch âm dương nam nữ; điều kiện hiện tại chỉ xét sự hiện diện của sao tại bản cung mà chưa lọc tự động độ sáng hay sao đồng cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ có câu chung Hỏa Tinh Linh Tinh tại Phu Thê phụ thuộc độ sáng chưa đóng cứng; suy dẫn nền từ hồ sơ chung sao Hỏa Tinh, giữ đủ chiều thuận nghịch.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Hỏa Tinh (Tử Vi Đẩu Số Toàn Thư, phần mô tả Tứ sát và phú chú) sang cung Phu Thê.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d4fa65a7499237c13c8cda40e88c60f93e445a1dc4418c3c6cbfbe5616b9c595",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HOA_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "54532a95868237ecb4654fb7a91e3b25d9fe47a3d9f944d4bf77dec5a01e5dc4",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HOA_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HOA_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HOA_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3af3cbee9b2f3f3a0bce48f8dd52a15c1fcb0783d85b2f0ecbd0db620486605f",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HOA_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HOA_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0c58056784e57b8c179ba22fc33ea0cee4c99dfe77f8c66bdac4f34f49ff6c38",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HOA_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-HOA_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6bGluaF90aW5oOnBodV90aGU6MQ",
+      "baseDigest": "4c881228b40276efe4da706bf53edf6dbec1d01e5dd92abb9585a9298fedd53d",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1254"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Phu Thê có câu luận chung cho cặp Hỏa Tinh Linh Tinh gắn với điều kiện nhập miếu gặp cát tinh và hãm địa, nhưng do bảng độ sáng của Linh Tinh chưa được đóng cứng cho quy tắc tự động nên đây là suy dẫn có kiểm soát từ hồ sơ chung sao Linh Tinh (thuộc Tứ sát, hành Hỏa, tính sắc bén, âm ỉ, dễ tạo áp lực và cô khắc).",
+          "Đặt khí chất sắc lạnh, hay chất chứa ấy vào cung Phu Thê, suy dẫn nền giữ nguyên sắc thái cảnh báo cổ thư về khuynh hướng dễ căng thẳng ngầm, khó giải tỏa khúc mắc hoặc tạo khoảng cách trong đời sống vợ chồng; mức độ giảm nhẹ phụ thuộc chính tinh chủ cung và cát tinh đi kèm."
+        ],
+        "conditionVi": "Áp dụng khi sao Linh Tinh thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Linh Tinh được an trên lá số gốc theo chi năm sinh, giờ sinh và chiều âm dương nam nữ; điều kiện kích hoạt chỉ xét Linh Tinh tọa thủ bản cung, chưa tự động lọc chi năm sinh hay tổ hợp sao đi kèm.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ có câu chung Hỏa Tinh Linh Tinh tại Phu Thê phụ thuộc độ sáng chưa đóng cứng; suy dẫn nền từ hồ sơ chung sao Linh Tinh, giữ đủ chiều thuận nghịch.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Linh Tinh (Tử Vi Đẩu Số Toàn Thư, phần mô tả Tứ sát và phú chú) sang cung Phu Thê.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a69df8cfc75ffa5ddf403a432158f0fac18af3cbbff8a5dd8418b5134a1034dc",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1f8eb9661135f71f6863235eaed5ca0c416c8b532f1bee1164f60d0e974dcd71",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "e54504778610e7e5d181bb8e7b4e1df7f94cb76a5a44890b7a4a0a9b2959390e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d396143eece005bd7edd5181cbb74dad4cfb594643c648705018c40449284fa1",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6bGluaF90aW5oOnRhaV9iYWNoOjE",
+      "baseDigest": "059244ed8a2bbdc9e9814f0a037d7886d39e9db530547b16ffa3bd56267a2020",
+      "revision": 2,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1255"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Tài Bạch có câu riêng cho sao Linh Tinh phân biệt thế nhập miếu độc thủ với thế hãm địa, nhưng do độ sáng của Linh Tinh chưa được đóng cứng trong quy tắc tự động nên đây là suy dẫn có kiểm soát từ hồ sơ chung sao Linh Tinh (thuộc Tứ sát, hành Hỏa, tính sắc bén, quyết liệt, có thể bộc phát mạnh nhưng cũng dễ gây hao tổn và cô độc).",
+          "Đặt hai cực bộc phát và khắc nghiệt ấy vào cung Tài Bạch, suy dẫn nền gợi mở dòng tài chính không đi theo nhịp bằng phẳng mà dễ biến động mạnh: khi đắc thế có thể nắm cơ hội bất ngờ, còn khi thất thế lại vất vả, chật vật trong việc tích lũy. Thực tế vẫn phụ thuộc chính tinh chủ tài và cát sát tinh hội chiếu."
+        ],
+        "conditionVi": "Áp dụng khi sao Linh Tinh thực sự tọa thủ tại cung Tài Bạch trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Linh Tinh được an trên lá số gốc theo chi năm sinh, giờ sinh và chiều âm dương nam nữ; điều kiện kích hoạt chỉ xét Linh Tinh tọa thủ bản cung, chưa tự động lọc chi năm sinh hay tổ hợp sao đi kèm.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ có câu riêng cho Linh Tinh tại Tài Bạch phụ thuộc độ sáng chưa đóng cứng; suy dẫn nền từ hồ sơ chung sao Linh Tinh, giữ đủ chiều thuận nghịch.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Linh Tinh (Tử Vi Đẩu Số Toàn Thư, phần mô tả Tứ sát và phú chú) sang cung Tài Bạch.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "7bb3ddc293c687b9019a9b7944f055014869d9dd2e34419c4785b062da9e620b",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "970e3b47bcfe8e342875f1315b57c3ff200afd7ecf697b2ad83dddc959c03e19",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2073f8b10db15b77407b12df58f555975622fa904e567c3bfe40b2ec60587a00",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "3a18fe08dbbdab7950b7d2b01e87432a594d9fcbbcdfe173af29670ae2837f0e",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-LINH_TINH",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    },
+    {
+      "starId": "v3u-UDI6a2luaF9kdW9uZzpodXluaF9kZTox",
+      "baseDigest": "529aeda90b2c2b8fa48a30e66549fb00b801b90e1ddb9c5c6cefd8bc45326bee",
+      "revision": 3,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1256"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Huynh Đệ có câu ghi tên Kình Dương nhưng chữ đi kèm trong bản chép còn dị bản chưa thống nhất nên chưa mã hóa thành quy tắc trực tiếp tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung sao Kình Dương (sát tinh thuộc Tứ sát, Bắc đẩu, hóa khí thành Hình, bản ghi hành Kim hoặc Hỏa Kim). Sách cổ xem Kình Dương là tai ương trong số mệnh, hung thần ở mọi cung, tính thô bạo, hung hăng hiếu đấu, cô độc, dễ hình thương và hình khắc lục thân; chỉ khi nhập Miếu (có lời chú kèm điều kiện gặp cát tinh) mới luận cương quyết, quả đoán, mưu lược táo bạo và chủ quyền quý.",
+          "Đặt nền tảng hung sát đó vào cung Huynh Đệ (quan hệ anh chị em), hồ sơ chung của sách cổ ghi rõ Kình Dương kỵ cung Huynh Đệ nên giữ nguyên cảnh báo về thế cô độc, xung khắc mạnh và hình khắc giữa anh chị em; các dấu hiệu hòa hoãn chỉ được sách ghi khi sao nhập Miếu hoặc hội nhiều cát tinh, đồng thời bản Thanh và bản Minh còn khác nhau về bảng độ sáng nên lớp suy dẫn này không tự chốt mức sáng."
+        ],
+        "conditionVi": "Áp dụng khi sao Kình Dương thực sự tọa thủ tại cung Huynh Đệ trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Kình Dương an theo thiên can năm sinh ở cung đứng liền trước Lộc Tồn (chỉ rơi vào tám chi Tý, Sửu, Mão, Thìn, Ngọ, Mùi, Dậu, Tuất); quy tắc kích hoạt này chưa tự động lọc độ sáng Miếu, Hãm hay các sao hội hợp.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Sách cổ có câu mục Huynh Đệ nêu tên Kình Dương nhưng còn dị bản chữ chép chưa đóng cứng quy tắc tự động; suy dẫn nền từ hồ sơ chung sao Kình Dương, bảo toàn đủ điều kiện nhập Miếu và cảnh báo kỵ cung Huynh Đệ.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Kình Dương (Tử Vi Đẩu Số Toàn Thư, phần tổng luận và phú chú Tứ sát) sang cung Huynh Đệ.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "da4be7dd9ef2e5792dd98124ea4cf12b581e92c4dce30a5989e35538b6c58ba3",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-KINH_DUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "8332c2c689073ea56e900f94f8169cd1795da4bdc50c76df0490180ef7835368",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-KINH_DUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae3740babf34971827ef8dbd07fa7e1c1feccd39c178d0f02dc28ba0242cce6d",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-KINH_DUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-KINH_DUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "98a798d45ebb1569399e199f1150ca4bdb0ddef2f9fa2968698a105a66fd083c",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-KINH_DUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-KINH_DUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "96504fe47497d13d1f8bb6a4806e5bf64f1b1e7ef3efb9a807d7927a4bd14215",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-KINH_DUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-KINH_DUONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "rationale": "Phase 9D-05 Level-C supporting truthfulness & depth revision: remove false direct-passage absence claim and replace boilerplate paragraphs[1] with palace-specific clean-room reflection within <= 599 words."
+    }
+  ]
+}

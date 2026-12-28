@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_viet:phuc_duc:1",
+  "starId": "v3u-UDI6dGhpZW5fdmlldDpwaHVjX2R1Yzox",
+  "reviewedDigest": "64593a03db8b8b1f97e8bca121eacacad6423d95f7c81fa8c748cf8f20a9526b",
+  "allegedDefect": "paragraphs[0] and detailVi falsely assert no direct passage exists for Thiên Việt at Phúc Đức, contradicting Toàn Thư quyển 2 line 810 joint Khôi-Việt Phúc Đức clause; paragraphs[1] pastes Mệnh prose.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[0] and detailVi falsely assert no direct passage exists for Thiên Việt at Phúc Đức, contradicting Toàn Thư quyển 2 line 810 joint Khôi-Việt Phúc Đức clause; paragraphs[1] pastes Mệnh prose.",
+      "evidence": "Independent Gemini Carbon High QA audit (b824e6c7-d96c-4572-b0b3-af6531b95e93) verified v3-release.v1.json record v3u-UDI6dGhpZW5fdmlldDpwaHVjX2R1Yzox at digest 64593a03db8b8b1f97e8bca121eacacad6423d95f7c81fa8c748cf8f20a9526b against derived-juan2.txt.",
+      "severity": "HIGH",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing the false direct-passage absence claim with accurate classical status and palace-specific clean-room reflection within <= 599 total served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b824e6c7-d96c-4572-b0b3-af6531b95e93"
+  },
+  "reviewedAt": "2026-12-28T14:27:00Z"
+}

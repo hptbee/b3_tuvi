@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:huu_bat:quan_loc:1",
+  "starId": "v3u-UDI6aHV1X2JhdDpxdWFuX2xvYzox",
+  "reviewedDigest": "26923017bbe1de1b3e7eecaf9a00b892b44c381e5db6205aab2a7e05dae481d8",
+  "allegedDefect": "paragraphs[0] and detailVi falsely assert no direct twelve-palace passage exists for Hữu Bật at Quan Lộc, contradicting Toàn Thư quyển 2 line 758, whose direct clause remains contract-held pending unclosed brightness and scribal-variant gates.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "paragraphs[0] and detailVi falsely assert no direct twelve-palace passage exists for Hữu Bật at Quan Lộc, contradicting Toàn Thư quyển 2 line 758, whose direct clause remains contract-held pending unclosed brightness and scribal-variant gates.",
+      "evidence": "Independent Gemini Carbon High QA audit (b824e6c7-d96c-4572-b0b3-af6531b95e93) verified v3-release.v1.json record v3u-UDI6aHV1X2JhdDpxdWFuX2xvYzox at digest 26923017bbe1de1b3e7eecaf9a00b892b44c381e5db6205aab2a7e05dae481d8 against derived-juan2.txt.",
+      "severity": "HIGH",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction replacing the false direct-passage absence claim with accurate classical status and palace-specific clean-room reflection within <= 599 total served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b824e6c7-d96c-4572-b0b3-af6531b95e93"
+  },
+  "reviewedAt": "2026-12-28T14:27:00Z"
+}

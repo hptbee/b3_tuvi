@@ -236,10 +236,10 @@ const WAVE12_WITNESS_SPECS = Object.freeze([
     },
 ]);
 
-test('P8C-01: 22/22 registered P3 formations map cleanly across source span, detector digest, presentation lifecycle metadata, and release/ledger status (tai_loc_giap_ma:1 held)', () => {
+test('P8C-01: 27/27 registered P3 formations map cleanly across source span, detector digest, presentation lifecycle metadata, and release/ledger status (tai_loc_giap_ma:1 held)', () => {
     assert.ok(liveCap, 'live Scope-005/006/007 authority must load');
-    assert.equal(P3_FORMATION_UNIT_IDS.length, 22);
-    assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 22);
+    assert.equal(P3_FORMATION_UNIT_IDS.length, 27);
+    assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 27);
     assert.equal(FORMATION_LIFECYCLE_METADATA_23.length, 23);
     assert.equal(FORMATION_LIFECYCLE_METADATA_W1_7.length, 7);
     assert.equal(FORMATION_LIFECYCLE_METADATA_PHASE5C_12.length, 12);
@@ -274,11 +274,14 @@ test('P8C-01: 22/22 registered P3 formations map cleanly across source span, det
         assert.equal(def.formationId, pin.formationId, pin.unitId);
         assert.equal(canonicalDefDigest(def), pin.definitionDigestV1, `digest mismatch for ${pin.definitionId}`);
 
-        // Stage 3: Presentation lifecycle metadata (22/22 non-null and valid 4-axis DTO)
+        // Stage 3: Presentation lifecycle metadata (27/27 non-null and valid 4-axis DTO)
         const meta = getFormationLifecycleMetadataByDefinitionId(pin.definitionId);
         assert.ok(meta, `missing lifecycle metadata for ${pin.definitionId}`);
         const pubLc = publicFormationLifecycleFor(pin.definitionId);
-        assert.deepEqual(pubLc, EXPECTED_PUBLIC_LIFECYCLE_CLEAN, `unexpected publicLifecycle for ${pin.definitionId}`);
+        const expectedPubLc = (pin.definitionId === 'FD-P3-06' || pin.definitionId === 'FD-04')
+            ? { ...EXPECTED_PUBLIC_LIFECYCLE_CLEAN, phaCach: 'QUALIFIER_HELD' }
+            : EXPECTED_PUBLIC_LIFECYCLE_CLEAN;
+        assert.deepEqual(pubLc, expectedPubLc, `unexpected publicLifecycle for ${pin.definitionId}`);
         const dtoCheck = validateScope006FourAxisLifecycleDto({
             ...pubLc,
             witnessIds: [`P8C:${pin.definitionId}`],
@@ -313,7 +316,7 @@ test('P8C-01: 22/22 registered P3 formations map cleanly across source span, det
         }
     }
 
-    assert.equal(releasedCount, 21);
+    assert.equal(releasedCount, 26);
     assert.equal(withheldCount, 1);
 
     // Verify all 7 newly wired W12 metadata entries carry governance locks & exact disk passage digests

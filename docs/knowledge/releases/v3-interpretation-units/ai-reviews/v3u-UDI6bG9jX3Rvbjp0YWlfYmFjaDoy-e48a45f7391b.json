@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3Rvbjp0YWlfYmFjaDoy",
+  "reviewedDigest": "e48a45f7391b71aad923b89d05bdd8ae5d7a990429d93fbe129daa8695506105",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T17:10:49Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:loc_ton:tai_bach:2",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:loc_ton:tai_bach:2 (J2:656 先無後有, p9d-loc-ton-tai-bach-2-vi/3). Clean Rule D separation between verbatim J2:656 and host-palace convention, exact AST-to-prose fidelity across opposite-palace 4-malefic UNRESOLVED vs host-only unanimous Hóa Kỵ DOES_NOT_APPLY vs stem-Canh disputed-carrier-at-Tài-Bạch UNRESOLVED, mandatory SUP-ZONE trine and Bác Sĩ / HAO-B geometric disclosures, exact zero-gap/zero-overlap complement parity with P2:loc_ton:tai_bach:1 across 240 cast charts, Rule G compliant, UNRESOLVED sourceAuthentication/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://17d99a75-4982-4e34-9a0a-11d1e1f2dc85 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=e9a8f64844212e69682107e510c4f053be0d6acc55018d01ed35536597fee495; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

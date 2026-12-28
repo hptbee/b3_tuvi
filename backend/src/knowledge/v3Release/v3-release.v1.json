@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "4a3911aa86f311e8fd7c44dd5896dd02ee161e983d57083361ede6f23133f105",
-    "aiLedgerSha256": "5871766ad0e96df2f3c0af948486f30bae4b99f8e17bd0ceabf47a9a68943534",
+    "packetSha256": "6eca54e86e95cdf119c9cab0d4f9f3931608b627708978794358284b931a18fc",
+    "aiLedgerSha256": "88c58ce4c443bac33e6f127f31476f4f775bd6eb1becdf7ce2535efd2397ea01",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "c4181b3ce5850d78302bae56de6599fd7305e60dcc6048f4b161f4c4bc990758"
+    "reportsSha256": "cd9477d38dc75776e91f61204e2a7c8d2885825978f23e065a1ead8445da4dd2"
   },
   "candidates": [
     {
@@ -12249,21 +12249,20 @@
     {
       "candidateId": "v3u-UDI6a2luaF9kdW9uZzpodXluaF9kZTox",
       "publication": "released",
-      "contentDigest": "529aeda90b2c2b8fa48a30e66549fb00b801b90e1ddb9c5c6cefd8bc45326bee",
+      "contentDigest": "162f11a2f60116eb5b4d262b80f43e05864c2083d93e94e6badac0b36fb13312",
       "publicContent": {
         "starId": "kinh_duong",
         "palace": "huynh_de",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Kình Dương tại cung Huynh Đệ; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo sách cổ trong hồ sơ chung đã công bố, Kình Dương (còn gọi Dương Nhận) thuộc nhóm Tứ sát, hóa khí là Hình, phần tổng luận xem là tai ương và hung thần ở các cung với tính cương bạo, cô khắc, hình thương, song khi nhập Miếu hội cát tinh thì lại có lời luận về quyền quý và mưu lược quả đoán.",
-          "Theo sách cổ, nét hung nền tảng của Kình Dương biểu hiện qua sự cứng rắn quá mức, hiếu thắng, dễ gây va chạm, chia cắt hay hình thương; mặt thuận chỉ xét trong điều kiện hẹp như nhập miếu hoặc hợp cách võ nghiệp.",
-          "Các bản chép cổ còn khác nhau ở bốn điểm chưa phân xử: ngũ hành ghi Kim hoặc Hỏa Kim, cách đánh giá tổ hợp Kình gặp Hỏa (một câu khen quyền uy áp chúng, câu khác xếp hạ cách), nhãn phù tinh hay trợ tinh, và bảng độ sáng giữa bản đời Thanh với bản đọc đời Minh ở các vị trí Tý, Dậu."
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Huynh Đệ có câu ghi tên Kình Dương nhưng chữ đi kèm trong bản chép còn dị bản chưa thống nhất nên chưa mã hóa thành quy tắc trực tiếp tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung sao Kình Dương (sát tinh thuộc Tứ sát, Bắc đẩu, hóa khí thành Hình, bản ghi hành Kim hoặc Hỏa Kim). Sách cổ xem Kình Dương là tai ương trong số mệnh, hung thần ở mọi cung, tính thô bạo, hung hăng hiếu đấu, cô độc, dễ hình thương và hình khắc lục thân; chỉ khi nhập Miếu (có lời chú kèm điều kiện gặp cát tinh) mới luận cương quyết, quả đoán, mưu lược táo bạo và chủ quyền quý.",
+          "Đặt nền tảng hung sát đó vào cung Huynh Đệ (quan hệ anh chị em), hồ sơ chung của sách cổ ghi rõ Kình Dương kỵ cung Huynh Đệ nên giữ nguyên cảnh báo về thế cô độc, xung khắc mạnh và hình khắc giữa anh chị em; các dấu hiệu hòa hoãn chỉ được sách ghi khi sao nhập Miếu hoặc hội nhiều cát tinh, đồng thời bản Thanh và bản Minh còn khác nhau về bảng độ sáng nên lớp suy dẫn này không tự chốt mức sáng."
         ],
         "conditionVi": "Áp dụng khi sao Kình Dương thực sự tọa thủ tại cung Huynh Đệ trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Kình Dương an theo thiên can năm sinh ở cung đứng liền trước Lộc Tồn (chỉ rơi vào tám chi Tý, Sửu, Mão, Thìn, Ngọ, Mùi, Dậu, Tuất); quy tắc kích hoạt này chưa tự động lọc độ sáng Miếu, Hãm hay các sao hội hợp.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Sách cổ có câu mục Huynh Đệ nêu tên Kình Dương nhưng còn dị bản chữ chép chưa đóng cứng quy tắc tự động; suy dẫn nền từ hồ sơ chung sao Kình Dương, bảo toàn đủ điều kiện nhập Miếu và cảnh báo kỵ cung Huynh Đệ.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Kình Dương (Tử Vi Đẩu Số Toàn Thư, phần tổng luận và phú chú Tứ sát) sang cung Huynh Đệ.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -12486,21 +12485,20 @@
     {
       "candidateId": "v3u-UDI6aG9hX3Rpbmg6cGh1X3RoZTox",
       "publication": "released",
-      "contentDigest": "8cb2262369c519bf4396118f1434bac82a83321957f67aa7fb433222b1d28b32",
+      "contentDigest": "67b13bc46e1a1d7c22ee341484ce2796b7c2afb7eb66c367ece8b47b2236dc52",
       "publicContent": {
         "starId": "hoa_tinh",
         "palace": "phu_the",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Hỏa Tinh tại cung Phu Thê; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo sách cổ trong hồ sơ chung đã công bố, Hỏa Tinh thuộc nhóm Tứ sát, hành Hỏa, thuộc Nam đẩu; phần mô tả chung nhận định sao vốn không tốt ở các cung, chủ tính cương mãnh gấp gáp và biểu tượng hình thương, cô khắc, song trong vài tổ hợp đặc thù như cùng Tham Lang ở đất Miếu, Vượng hoặc hội nhiều cát tinh thì lại chuyển thành cách phát đạt uy danh.",
-          "Theo truyền thống sách cổ, mặt bất lợi gốc của Hỏa Tinh là sự nóng nảy, biến động đột ngột, dễ gây hao tổn, va chạm hoặc cô khắc người thân (nhất là khi đồng cung Kình Dương hay giáp Mệnh cùng Linh Tinh, sao Kỵ); mặt thuận chỉ thành hình trong các điều kiện riêng của sách cổ như hội Tham Lang Miếu Vượng lập công danh hoặc ở cung Vượng gặp cát tinh nâng đỡ.",
-          "Các nguồn cổ chưa thống nhất về trục phân định độ sáng của Hỏa Tinh (một dòng bản gắn tam hợp tuổi với chi năm sinh, hai bản khác gắn với vị trí cung) cũng như đánh giá trái chiều khi Kình Dương gặp Hỏa Tinh (quyền uy so với hạ cách)."
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Phu Thê có câu luận chung cho cặp Hỏa Tinh Linh Tinh gắn với điều kiện nhập miếu gặp cát tinh và hãm địa, nhưng do trục độ sáng của Hỏa Tinh giữa các bản cổ chưa thống nhất nên chưa mã hóa thành quy tắc trực tiếp tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung sao Hỏa Tinh (thuộc Tứ sát, hành Hỏa, tính cương mãnh, nóng nảy và bộc phát).",
+          "Đặt khí chất cương liệt, gấp gáp ấy vào cung Phu Thê, suy dẫn nền giữ nguyên sắc thái cảnh báo cổ thư về nguy cơ dễ nảy sinh va chạm cảm xúc, nóng vội hoặc xáo trộn trong quan hệ vợ chồng; mức độ tiết chế phụ thuộc vào thế miếu vượng, chính tinh chủ cung và cát tinh hỗ trợ."
         ],
         "conditionVi": "Áp dụng khi sao Hỏa Tinh thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Hỏa Tinh được an trên lá số gốc theo chi năm sinh, giờ sinh và chiều thuận nghịch âm dương nam nữ; điều kiện hiện tại chỉ xét sự hiện diện của sao tại bản cung mà chưa lọc tự động độ sáng hay sao đồng cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Sách cổ có câu chung Hỏa Tinh Linh Tinh tại Phu Thê phụ thuộc độ sáng chưa đóng cứng; suy dẫn nền từ hồ sơ chung sao Hỏa Tinh, giữ đủ chiều thuận nghịch.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Hỏa Tinh (Tử Vi Đẩu Số Toàn Thư, phần mô tả Tứ sát và phú chú) sang cung Phu Thê.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -12670,21 +12668,20 @@
     {
       "candidateId": "v3u-UDI6bGluaF90aW5oOnRhaV9iYWNoOjE",
       "publication": "released",
-      "contentDigest": "059244ed8a2bbdc9e9814f0a037d7886d39e9db530547b16ffa3bd56267a2020",
+      "contentDigest": "fea1223e42115254920e2b5087ff8352801196dc717da8d556bbc20a0733564b",
       "publicContent": {
         "starId": "linh_tinh",
         "palace": "tai_bach",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Linh Tinh tại cung Tài Bạch; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo sách cổ trong hồ sơ chung đã công bố, Linh Tinh thuộc nhóm Tứ sát, hành Hỏa, thuộc Nam đẩu, đi đôi với Hỏa Tinh; sách cổ mô tả sao chủ tính độc, gan dạ khác thường, ở thế bất lợi gắn với biểu tượng phá tướng, ly tổ, thăng trầm không bền, nhưng khi hợp tuổi Dần, Ngọ, Tuất hoặc nhập Miếu gặp Tham Lang, Vũ Khúc và cát tinh thì lại chủ quyền chức, uy danh.",
-          "Trong sách cổ, chiều bất lợi của Linh Tinh thể hiện qua sự âm ỉ sắc lạnh, dễ gây xáo trộn, hao tán hoặc hình khắc khi ở đất hãm, khi giáp Mệnh cùng Hỏa Tinh, sao Kỵ hay khi gặp Kình Dương thành hạ cách; chiều thuận chỉ đặt trong các điều kiện nguồn nêu như tuổi Dần, Ngọ, Tuất hoặc hội Tham Vũ, Tử Phủ, Tả Hữu ở thế sáng sủa.",
-          "Bảng độ sáng của Linh Tinh giữa bản đời Thanh và bản đọc đời Minh không thống nhất (bản Thanh chép trùng bảng Hỏa Tinh, bản Minh ghi bảng riêng), nên ứng dụng không tự áp một bảng độ sáng cố định cho đơn vị suy dẫn này."
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Tài Bạch có câu riêng cho sao Linh Tinh phân biệt thế nhập miếu độc thủ với thế hãm địa, nhưng do độ sáng của Linh Tinh chưa được đóng cứng trong quy tắc tự động nên đây là suy dẫn có kiểm soát từ hồ sơ chung sao Linh Tinh (thuộc Tứ sát, hành Hỏa, tính sắc bén, quyết liệt, có thể bộc phát mạnh nhưng cũng dễ gây hao tổn và cô độc).",
+          "Đặt hai cực bộc phát và khắc nghiệt ấy vào cung Tài Bạch, suy dẫn nền gợi mở dòng tài chính không đi theo nhịp bằng phẳng mà dễ biến động mạnh: khi đắc thế có thể nắm cơ hội bất ngờ, còn khi thất thế lại vất vả, chật vật trong việc tích lũy. Thực tế vẫn phụ thuộc chính tinh chủ tài và cát sát tinh hội chiếu."
         ],
         "conditionVi": "Áp dụng khi sao Linh Tinh thực sự tọa thủ tại cung Tài Bạch trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Linh Tinh được an trên lá số gốc theo chi năm sinh, giờ sinh và chiều âm dương nam nữ; điều kiện kích hoạt chỉ xét Linh Tinh tọa thủ bản cung, chưa tự động lọc chi năm sinh hay tổ hợp sao đi kèm.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Sách cổ có câu riêng cho Linh Tinh tại Tài Bạch phụ thuộc độ sáng chưa đóng cứng; suy dẫn nền từ hồ sơ chung sao Linh Tinh, giữ đủ chiều thuận nghịch.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Linh Tinh (Tử Vi Đẩu Số Toàn Thư, phần mô tả Tứ sát và phú chú) sang cung Tài Bạch.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -12723,21 +12720,20 @@
     {
       "candidateId": "v3u-UDI6bGluaF90aW5oOnBodV90aGU6MQ",
       "publication": "released",
-      "contentDigest": "4c881228b40276efe4da706bf53edf6dbec1d01e5dd92abb9585a9298fedd53d",
+      "contentDigest": "b0e84c34a6e01da4b7ddfe4a87dfed42acaa41e5b4b2380ffea0534cf36ea60a",
       "publicContent": {
         "starId": "linh_tinh",
         "palace": "phu_the",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Linh Tinh tại cung Phu Thê; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo sách cổ trong hồ sơ chung đã công bố, Linh Tinh thuộc nhóm Tứ sát, hành Hỏa, thuộc Nam đẩu, đi đôi với Hỏa Tinh; sách cổ mô tả sao chủ tính độc, gan dạ khác thường, ở thế bất lợi gắn với biểu tượng phá tướng, ly tổ, thăng trầm không bền, nhưng khi hợp tuổi Dần, Ngọ, Tuất hoặc nhập Miếu gặp Tham Lang, Vũ Khúc và cát tinh thì lại chủ quyền chức, uy danh.",
-          "Trong sách cổ, chiều bất lợi của Linh Tinh thể hiện qua sự âm ỉ sắc lạnh, dễ gây xáo trộn, hao tán hoặc hình khắc khi ở đất hãm, khi giáp Mệnh cùng Hỏa Tinh, sao Kỵ hay khi gặp Kình Dương thành hạ cách; chiều thuận chỉ đặt trong các điều kiện nguồn nêu như tuổi Dần, Ngọ, Tuất hoặc hội Tham Vũ, Tử Phủ, Tả Hữu ở thế sáng sủa.",
-          "Bảng độ sáng của Linh Tinh giữa bản đời Thanh và bản đọc đời Minh không thống nhất (bản Thanh chép trùng bảng Hỏa Tinh, bản Minh ghi bảng riêng), nên ứng dụng không tự áp một bảng độ sáng cố định cho đơn vị suy dẫn này."
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Phu Thê có câu luận chung cho cặp Hỏa Tinh Linh Tinh gắn với điều kiện nhập miếu gặp cát tinh và hãm địa, nhưng do bảng độ sáng của Linh Tinh chưa được đóng cứng cho quy tắc tự động nên đây là suy dẫn có kiểm soát từ hồ sơ chung sao Linh Tinh (thuộc Tứ sát, hành Hỏa, tính sắc bén, âm ỉ, dễ tạo áp lực và cô khắc).",
+          "Đặt khí chất sắc lạnh, hay chất chứa ấy vào cung Phu Thê, suy dẫn nền giữ nguyên sắc thái cảnh báo cổ thư về khuynh hướng dễ căng thẳng ngầm, khó giải tỏa khúc mắc hoặc tạo khoảng cách trong đời sống vợ chồng; mức độ giảm nhẹ phụ thuộc chính tinh chủ cung và cát tinh đi kèm."
         ],
         "conditionVi": "Áp dụng khi sao Linh Tinh thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Linh Tinh được an trên lá số gốc theo chi năm sinh, giờ sinh và chiều âm dương nam nữ; điều kiện kích hoạt chỉ xét Linh Tinh tọa thủ bản cung, chưa tự động lọc chi năm sinh hay tổ hợp sao đi kèm.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Sách cổ có câu chung Hỏa Tinh Linh Tinh tại Phu Thê phụ thuộc độ sáng chưa đóng cứng; suy dẫn nền từ hồ sơ chung sao Linh Tinh, giữ đủ chiều thuận nghịch.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Linh Tinh (Tử Vi Đẩu Số Toàn Thư, phần mô tả Tứ sát và phú chú) sang cung Phu Thê.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -13072,21 +13068,20 @@
     {
       "candidateId": "v3u-UDI6dmFuX3h1b25nOm1lbmg6MQ",
       "publication": "released",
-      "contentDigest": "c1662ffee822141b11ed6d0e5a515154925943926d6344ed90238fed0f291493",
+      "contentDigest": "5842ea6bbeb67e01e8637ede2634aa3414336e796da302064e95b6e4d94e628b",
       "publicContent": {
         "starId": "van_xuong",
         "palace": "menh",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Văn Xương tại cung Mệnh; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Toàn Thư, Văn Xương (hành Kim, đứng đầu văn tinh) chủ khoa cử, mày mắt thanh tú, học rộng đa tài; gặp Thái Dương, Thiên Lương và Lộc Tồn thì giàu sang nổi bật; đi cùng Vũ Khúc thì học rộng (giới hạn Thân, Mệnh).",
-          "Bốn tổ hợp bất lợi giữ đúng điều kiện nguồn: ở đất hãm đơn độc gặp sát tinh thì mang bệnh; Xương, Khúc ở cung hãm bị hung sát phá thì chỉ hư danh; Xương, Khúc cùng Phá Quân ở Dần, Mão mà bị sát tinh và Kình Dương xung phá thì vất vả, bôn ba; Xương, Khúc cùng Liêm Trinh ở Tỵ, Hợi thì chủ gặp hình phạt, không tốt, lại hay khoe khoang.",
-          "Các đoạn nguồn trong sách cổ ghi không thống nhất về cung tốt xấu của Văn Xương (câu phú khen Thìn, Tị, Ngọ và chê Mão, Dậu, trong khi bảng độ sáng lại xếp Tị, Dậu, Sửu là Miếu và Dần, Ngọ, Tuất là Hãm), nên điều kiện độ sáng chưa được đóng cứng."
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 có các đoạn luận Văn Xương tại cung Mệnh gắn với điều kiện nhập miếu và hãm địa, nhưng do bảng độ sáng và các câu thơ, văn xuôi trong sách cổ còn bất đồng nên chưa mã hóa thành quy tắc trực tiếp tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung đã phát hành của Văn Xương đặt vào phạm vi cung Mệnh.",
+          "Theo sách cổ trong hồ sơ gốc: Văn Xương là cát tinh hành Kim, thuộc cả Nam đẩu và Bắc đẩu, chủ khoa cử, đứng đầu các văn tinh, gắn với mày mắt thanh tú và tài học đa năng; gặp Thái Dương, Thiên Lương và Lộc Tồn thì giàu sang, danh tiếng lan xa. Mặt bất lợi: ở đất hãm đơn độc gặp sát tinh thì mang bệnh tật; Xương, Khúc ở cung hãm bị hung sát phá chỉ có hư danh; Xương, Khúc cùng Liêm Trinh ở Tỵ, Hợi chủ gặp hình phạt, không tốt, lại hay khoe khoang; Xương, Khúc cùng Phá Quân ở Dần, Mão bị sát tinh và Kình Dương xung phá thì vất vả, bôn ba."
         ],
         "conditionVi": "Áp dụng khi sao Văn Xương thực sự tọa thủ tại cung Mệnh trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Văn Xương được an trên lá số gốc theo giờ sinh (khởi Tuất đếm nghịch đến giờ sinh); điều kiện hiện tại chưa tự động phân tách độ sáng hay các sao hội chiếu.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Sách cổ có các đoạn về Văn Xương tại Mệnh nhưng phụ thuộc độ sáng chưa thống nhất giữa bảng và câu thơ (Miếu Tị, Dậu, Sửu; đắc Thân, Tí, Thìn; hãm Dần, Ngọ, Tuất so với Thìn, Tị vượng; Ngọ lợi; Mão, Dậu không ưa; Dần, Ngọ, Tuất đắc theo can năm) nên giữ mở và suy dẫn từ hồ sơ chung.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Văn Xương (Tử Vi Đẩu Số Toàn Thư, phần mô tả văn tinh và phú chú) sang cung Mệnh.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -13125,21 +13120,20 @@
     {
       "candidateId": "v3u-UDI6dmFuX3h1b25nOnBodWNfZHVjOjE",
       "publication": "released",
-      "contentDigest": "ed67df5b28dbedc24a7cd345bcf4d0802046c8bdee8bf3018975b7e7d236d3fa",
+      "contentDigest": "a3fe50f58c7ece3ab69e03c3682d618504c4c50010509c85e45feda6e97e5f3d",
       "publicContent": {
         "starId": "van_xuong",
         "palace": "phuc_duc",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Văn Xương tại cung Phúc Đức; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Toàn Thư, Văn Xương (hành Kim, đứng đầu văn tinh) chủ khoa cử, mày mắt thanh tú, học rộng đa tài; gặp Thái Dương, Thiên Lương và Lộc Tồn thì giàu sang nổi bật; đi cùng Vũ Khúc thì học rộng (câu Văn Xương – Vũ Khúc trong nguồn giới hạn ở Thân, Mệnh).",
-          "Bốn tổ hợp bất lợi giữ đúng điều kiện nguồn: ở đất hãm đơn độc gặp sát tinh thì mang bệnh; Xương, Khúc ở cung hãm bị hung sát phá thì chỉ hư danh; Xương, Khúc cùng Phá Quân ở Dần, Mão mà bị sát tinh và Kình Dương xung phá thì vất vả, bôn ba; Xương, Khúc cùng Liêm Trinh ở Tỵ, Hợi thì chủ gặp hình phạt, không tốt, lại hay khoe khoang.",
-          "Các đoạn nguồn trong sách cổ ghi không thống nhất về cung tốt xấu của Văn Xương (câu phú khen Thìn, Tị, Ngọ và chê Mão, Dậu, trong khi bảng độ sáng lại xếp Tị, Dậu, Sửu là Miếu và Dần, Ngọ, Tuất là Hãm), nên điều kiện độ sáng chưa được đóng cứng."
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Phúc Đức có câu riêng về sao Văn Xương gắn với điều kiện nhập miếu gặp cát tinh và hãm địa gặp lục sát, nhưng do bảng miếu hãm của Văn Xương giữa các đoạn sách cổ còn bất đồng nên chưa mã hóa thành quy tắc trực tiếp tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung về sao Văn Xương (hành Kim, đứng đầu văn tinh, chủ học thức và sự thanh nhã).",
+          "Đặt tính chất văn tinh ấy vào cung Phúc Đức, suy dẫn nền gợi mở đời sống tinh thần ưa đọc sách, trau dồi trí tuệ, coi trọng sự thanh tao và tìm niềm vui trong sinh hoạt văn hóa; tuy nhiên theo sắc thái hai chiều của hồ sơ sao, khi gặp sát tinh ở thế bất lợi tinh thần dễ ưu tư, thiếu yên tĩnh."
         ],
         "conditionVi": "Áp dụng khi sao Văn Xương thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Văn Xương được an trên lá số gốc theo giờ sinh (khởi Tuất đếm nghịch đến giờ sinh); điều kiện hiện tại chưa tự động phân tách độ sáng hay các sao hội chiếu.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Sách cổ có câu riêng cho Văn Xương tại Phúc Đức nhưng phụ thuộc độ sáng chưa đóng cứng; suy dẫn nền từ hồ sơ chung sao Văn Xương, giữ đủ chiều thuận nghịch.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Văn Xương (Tử Vi Đẩu Số Toàn Thư, phần mô tả văn tinh và phú chú) sang cung Phúc Đức.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -13735,21 +13729,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fbWE6cGh1X3RoZTox",
       "publication": "released",
-      "contentDigest": "98e1614d50b6bc26db274da8af2e528b857cfb70e56a4d519c1a3f55b7371b8b",
+      "contentDigest": "88ba2f237184b1f4bea2513ca56c5b108fb4e74d26fa289dd887d09a4201584d",
       "publicContent": {
         "starId": "thien_ma",
         "palace": "phu_the",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Mã tại cung Phu Thê; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo sách cổ trong hồ sơ chung đã công bố, Thiên Mã hành Hỏa, được bảng sao xếp là cát tinh gắn với sự dịch chuyển, năng động và rất đáng mừng khi gặp Lộc Tồn thành thế Lộc Mã giao trì hoặc hội Tử Phủ, Xương Khúc, nhưng lại chuyển sang bôn ba vất vả và tai ách khi gặp Triệt Lộ Không Vong hoặc các sát tinh.",
-          "Theo sách cổ, bản chất dịch mã của Thiên Mã biến đổi mạnh theo sao đi cùng: gặp Lộc Tồn, Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc thì thuận lợi cho sự hanh thông, tiến thủ và tài lộc; trái lại, sách cổ đặc biệt kỵ Thiên Mã gặp Không Vong (lời chú đời Minh giải là Triệt) khiến bôn ba nhọc nhằn, hoặc gặp Đà La (chiết túc mã), hình sát, Kình, Hỏa làm tăng vất vả, trắc trở.",
-          "Trong hồ sơ chung, phạm vi câu kết về tai bệnh sau danh sách các biến cách của Thiên Mã (trong đó có cả tên chiến mã với Hỏa Tinh) vẫn chưa được nguồn cổ phân định rõ, nên không tự suy rộng ngoài các vế đã xác lập."
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 có câu luận về Thiên Mã tại cung Phu Thê nằm trong phần luận chung về sao kèm điều kiện kỵ Triệt Lộ Không Vong và các tổ hợp liên cung chưa đóng cứng quy tắc tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung đã phát hành của Thiên Mã đặt vào phạm vi hôn nhân và đời sống vợ chồng.",
+          "Theo sách cổ trong hồ sơ gốc: Thiên Mã là cát tinh hành Hỏa (không thuộc chính diệu), ý nghĩa phụ thuộc mạnh vào sao đi cùng; ưa nhất gặp Lộc Tồn tạo thế Lộc Mã giao trì, và tốt khi có Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc thủ chiếu. Riêng về cung Phu Thê, sách ghi Thiên Mã ở bốn đất sinh thì giàu sang, được phong tặng; một bản ghi rõ khi Mệnh ở Thìn, Tuất, Sửu, Mùi mà Mã ở Phu Thê, hội cát tinh thì giàu sang, thêm Quyền, Lộc chiếu thì nam làm quan, nữ được phong tặng, còn gặp sát tinh thì không tốt. Mặt bất lợi chung: rất kỵ Triệt Lộ Không Vong (tức Triệt) chủ bôn ba suốt đời; Lộc Mã giao trì gặp sát tinh, Kình Dương, Hỏa Tinh, Triệt thì phần nhiều vất vả; các biến cách như phụ thi mã (cùng hình sát), tử mã hay vong mã (gặp không vong hoặc ở đất Tuyệt, Tử), chiết túc mã (gặp Đà La) được chép phạm vào thì chủ tai họa, bệnh tật (phạm vi câu này chưa rõ)."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Mã thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Mã được an trên lá số gốc theo địa chi năm sinh tại bốn cung Tứ Sinh (Dần, Thân, Tỵ, Hợi); điều kiện hiện tại chưa tự động kiểm tra Lộc Tồn, Triệt hay các sát tinh hội hợp.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Hồ sơ chung của Thiên Mã ghi nhận: sách không ghi độ sáng hay Nam Bắc đẩu; cách hiểu không vong là Triệt chỉ dựa vào một lời chú đời Minh; phạm vi câu tai họa, bệnh tật sau danh sách biến cách và nghĩa chữ Lộc (chưa rõ Hóa Lộc hay Lộc Tồn) trong cụm Quyền, Lộc chiếu ở câu Phu Thê đều chưa được phân giải.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Mã (Tử Vi Đẩu Số Toàn Thư, phần mô tả sao và chú giải) sang cung Phu Thê.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -13998,21 +13991,20 @@
     {
       "candidateId": "v3u-UDI6aHV1X2JhdDpxdWFuX2xvYzox",
       "publication": "released",
-      "contentDigest": "26923017bbe1de1b3e7eecaf9a00b892b44c381e5db6205aab2a7e05dae481d8",
+      "contentDigest": "2593271832dbf4f4837383b6a58adf994569138236abc19a3c58ff0fa0abffd6",
       "publicContent": {
         "starId": "huu_bat",
         "palace": "quan_loc",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Hữu Bật tại cung Quan Lộc; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo sách cổ trong hồ sơ chung đã công bố, Hữu Bật đi đôi với Tả Phù, là thiện tinh phò tá đế tinh, chủ sự khoan dung, ngay thẳng, mưu lược và ban phúc ở các cung khi hội Tử Vi, Thiên Phủ, cát tinh, song khi gặp sát tinh và Hóa Kỵ xung phá hoặc thiếu chính tinh thì cát khí suy giảm, phát sinh bất lợi.",
-          "Theo sách cổ, mặt thuận của Hữu Bật đem lại sự trợ giúp, chững chạc và phúc lộc dồi dào nhất là ở bốn cung tứ mộ hoặc khi hội Tử Phủ, Xương Khúc; mặt bất lợi xuất hiện khi bị Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ xung hợp (phần hỏi đáp xếp hạ cục, phần mô tả nói phúc mỏng hoặc mang tì vết), khi đơn thủ không chính tinh (ly tông), hoặc khi đồng độ Liêm Trinh, Kình Dương.",
-          "Giữa các nguồn cổ có năm điểm ghi khác nhau được bảo lưu nguyên trạng: ngũ hành Thủy (bản Thanh) hay Thổ (bảng Minh), mức độ khi gặp sát tinh (hạ cục so với chỉ phúc mỏng), Nam Bắc đẩu, tháng sinh ở lời chú giáp Mệnh, và lời luận trái chiều nhau tại cung Phu Thê."
+          "Tử Vi Đẩu Số Toàn Thư quyển 2 mục Quan Lộc có câu luận về Hữu Bật, nhưng do còn phụ thuộc điều kiện độ sáng chưa đóng cứng và có chữ chép dị bản cần đối chiếu bản khắc gốc nên chưa mã hóa thành quy tắc trực tiếp tự động; đây là suy dẫn có kiểm soát từ hồ sơ chung đã phát hành của Hữu Bật đặt vào phạm vi nghề nghiệp, chức vụ và công danh.",
+          "Theo sách cổ trong hồ sơ gốc: Hữu Bật là thiện tinh phò tá đế tinh, ban phúc ở mọi cung, đặc biệt tốt ở bốn cung tứ mộ; nhập Miếu thì đôn hậu, ngay thẳng, khoan dung; cùng Tử Vi, Thiên Phủ và cát tinh thì có quan lộc, tài lộc, hội thêm Thiên Tướng, Văn Xương, Văn Khúc thì phúc dồi dào. Ngược lại, sách chép Tả, Hữu đơn thủ hay chiếu cung Mệnh (lời chú: khi Thân, Mệnh không có chính tinh) thì ly tông, là con dòng thứ; Tả, Hữu cùng Liêm Trinh và Kình Dương thì gặp hình phạt, trộm cướp; khi Hữu Bật gặp sát tinh hoặc Hóa Kỵ thì cát giảm, thương tàn mang tật — trong cùng sách đời Thanh, phần hỏi đáp luận hạ cục còn phần mô tả sao chỉ nói phúc mỏng, không thành hung."
         ],
         "conditionVi": "Áp dụng khi sao Hữu Bật thực sự tọa thủ tại cung Quan Lộc trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Hữu Bật được an trên lá số gốc theo tháng sinh âm lịch (khởi Tuất đếm nghịch đến tháng sinh); điều kiện hiện tại chỉ xét Hữu Bật tọa thủ bản cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Sách cổ có câu mục Quan Lộc về Hữu Bật nhưng đang giữ chờ phân giải độ sáng và dị bản chữ chép; hồ sơ chung cũng ghi nhận khác biệt nguồn về ngũ hành (Thủy so với Thổ), Nam Bắc đẩu so với Bắc đẩu, và mức hung khi gặp sát tinh trong cùng sách đời Thanh (hạ cục ở phần hỏi đáp so với phúc mỏng ở phần mô tả sao).",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Hữu Bật (Tử Vi Đẩu Số Toàn Thư, phần mô tả sao và hỏi đáp) sang cung Quan Lộc.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -23932,21 +23924,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fa2hvaTptZW5oOjE",
       "publication": "released",
-      "contentDigest": "739f5d4aa027593e873aa9d2606dad6fdb6bb1f1052eb17bbaa5225e017cb259",
+      "contentDigest": "0b453a9ad867a003779c86deda414e9b85eaeab9936a0c19b244b4ea7fc38805",
       "publicContent": {
         "starId": "thien_khoi",
         "palace": "menh",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Khôi tại cung Mệnh; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Khôi thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân, chủ việc khoa cử, sự hòa hợp thanh tú và sự nâng đỡ của quý nhân khi hội cát tinh, nhưng đồng thời sách cổ cũng ghi các vế giảm cát hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Khi suy dẫn có kiểm soát phần tính chất chung của Thiên Ất quý nhân tại Mệnh, chiều thuận của Thiên Khôi gợi mở sự sáng sủa, lễ độ, thuận lợi về học vấn danh dự và dễ gặp sự trợ giúp khi hội cát tinh (như Tử Phủ, Nhật Nguyệt, Xương Khúc, Tả Hữu, Quyền Lộc); chiều bất lợi trong sách cổ cũng được giữ đầy đủ rằng nếu gặp hung tinh, Hóa Kỵ hoặc hình sát xung hội thì văn chương danh vị trở nên bình thường, thậm chí ở nữ mệnh gặp ác sát sách cổ có lời bất lợi về tư tình.",
-          "Trong Toàn Thư còn một câu về trường hợp Khôi Việt gặp nhiều sát tinh hội tụ có khác biệt hai chữ cuối giữa bản đời Thanh và bản đọc đời Minh nên chưa đưa thành kết luận; đặc biệt sách gốc luôn viết gộp cả cặp Khôi Việt làm chủ thể chung."
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Khôi tại cung Mệnh.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Mệnh (tính cách và khuynh hướng bản thân), suy dẫn nền chỉ gợi mở sắc thái quý nhân trợ giúp và hòa hợp khi đi cùng cát tinh, nhưng không tự suy rộng toàn bộ câu cặp sang trường hợp chỉ có một sao đứng tại Mệnh; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Mệnh trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Khôi được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Tý, Sửu, Mão, Ngọ, Hợi); điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Khôi); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Mệnh.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -23959,21 +23950,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fa2hvaTpwaHVfbWF1OjE",
       "publication": "released",
-      "contentDigest": "5d8f03de1a94fcbfa11c593fecd722fb80762d1bf017fab12da449f5bfdf8598",
+      "contentDigest": "0edffd195f65c01cd57a7c1f23eea71f1f5e288d26e2254a1dc234c404d245eb",
       "publicContent": {
         "starId": "thien_khoi",
         "palace": "phu_mau",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Khôi tại cung Phụ Mẫu; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Khôi thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân, chủ việc khoa cử, sự hòa hợp thanh tú và sự nâng đỡ của quý nhân khi hội cát tinh, nhưng đồng thời sách cổ cũng ghi các vế giảm cát hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Chiều thuận của Thiên Khôi gợi mở quý nhân phò trợ, thi cử hanh thông; ngược lại, gặp hung tinh, Hóa Kỵ hoặc hình sát thì văn chương danh vị tầm thường, và nữ mệnh gặp ác sát thì bất lợi về tư tình.",
-          "Trong Toàn Thư còn một câu về trường hợp Khôi Việt gặp nhiều sát tinh hội tụ có khác biệt hai chữ cuối giữa bản đời Thanh và bản đọc đời Minh nên chưa đưa thành kết luận; đặc biệt sách gốc luôn viết gộp cả cặp Khôi Việt làm chủ thể chung."
+          "Toàn Thư luận Thiên Khôi và Thiên Việt chung thành cặp Khôi Việt (hành Hỏa, Thiên Ất quý nhân), không tách nghĩa riêng cho Thiên Khôi; các câu theo cung cũng lấy cả cặp làm chủ ngữ trong khi hai sao không đồng cung trên lá số, nên phần này suy dẫn có kiểm soát sang cung Phụ Mẫu.",
+          "Hồ sơ cặp sao ghi ở Mệnh, Thân kèm cát tinh thì đỗ đạt, thanh tú, gặp nạn có quý nhân giúp; gặp hung tinh hay Hóa Kỵ không thành văn chương xuất chúng, bị hình sát xung hội chỉ bình thường và hợp tu hành, nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân vào cung Phụ Mẫu (cha mẹ và trưởng bối) chỉ gợi sắc thái hòa hợp và sự nâng đỡ từ cha mẹ, trưởng bối khi hội cát tinh; câu nhiều sát tinh còn dị bản Thanh–Minh (một bản nói bệnh lâu ngày)."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Phụ Mẫu trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung (chưa mã hóa cặp Khôi – Việt hay sát tinh).",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố.",
+        "sourceExplanationVi": "Sách cổ chỉ luận gộp cặp Khôi Việt, chưa tách quy tắc riêng cho Thiên Khôi tại cung Phụ Mẫu; giữ đủ thuận nghịch và dị bản nguồn.",
         "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phụ Mẫu.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -23986,21 +23976,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fa2hvaTpwaHVjX2R1Yzox",
       "publication": "released",
-      "contentDigest": "98c10f7ec769884dc9bc2d2148f63ba9458ffb41af7f01b75c2e7fc8e30d67ab",
+      "contentDigest": "07f73a8c6695c8a6ca0ac98603ff72104933ca32f3a6461f8251989f06775310",
       "publicContent": {
         "starId": "thien_khoi",
         "palace": "phuc_duc",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Khôi tại cung Phúc Đức; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Khôi thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân, chủ việc khoa cử, sự hòa hợp thanh tú và sự nâng đỡ của quý nhân khi hội cát tinh, nhưng đồng thời sách cổ cũng ghi các vế giảm cát hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Khi suy dẫn có kiểm soát phần tính chất chung của Thiên Ất quý nhân tại Phúc Đức, chiều thuận của Thiên Khôi gợi mở sự sáng sủa, lễ độ, thuận lợi về học vấn danh dự và dễ gặp sự trợ giúp khi hội cát tinh (như Tử Phủ, Nhật Nguyệt, Xương Khúc, Tả Hữu, Quyền Lộc); chiều bất lợi trong sách cổ cũng được giữ đầy đủ rằng nếu gặp hung tinh, Hóa Kỵ hoặc hình sát xung hội thì văn chương danh vị trở nên bình thường, thậm chí ở nữ mệnh gặp ác sát sách cổ có lời bất lợi về tư tình.",
-          "Trong Toàn Thư còn một câu về trường hợp Khôi Việt gặp nhiều sát tinh hội tụ có khác biệt hai chữ cuối giữa bản đời Thanh và bản đọc đời Minh nên chưa đưa thành kết luận; đặc biệt sách gốc luôn viết gộp cả cặp Khôi Việt làm chủ thể chung."
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Khôi tại cung Phúc Đức.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Phúc Đức (phúc phần và đời sống tinh thần), suy dẫn nền chỉ gợi mở khía cạnh hòa hợp và được người trợ giúp về tinh thần khi hội cát tinh, nhưng vẫn chịu chi phối bởi chính tinh và hung sát tinh đồng cung; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Khôi được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Tý, Sửu, Mão, Ngọ, Hợi); điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Khôi); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phúc Đức.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -24148,21 +24137,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fa2hvaTp0YWlfYmFjaDox",
       "publication": "released",
-      "contentDigest": "6014394ce0b1fb94a15e882d2642953ad48fba15c42569348b1a9aeea24e75c3",
+      "contentDigest": "1ee81c52a6d04246dc2f0fff92b0a34d7c791292b8efb5e5e9d10b5f8d44cde0",
       "publicContent": {
         "starId": "thien_khoi",
         "palace": "tai_bach",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Khôi tại cung Tài Bạch; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Khôi thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân, chủ việc khoa cử, sự hòa hợp thanh tú và sự nâng đỡ của quý nhân khi hội cát tinh, nhưng đồng thời sách cổ cũng ghi các vế giảm cát hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Khi suy dẫn có kiểm soát phần tính chất chung của Thiên Ất quý nhân tại Tài Bạch, chiều thuận của Thiên Khôi gợi mở sự sáng sủa, lễ độ, thuận lợi về học vấn danh dự và dễ gặp sự trợ giúp khi hội cát tinh (như Tử Phủ, Nhật Nguyệt, Xương Khúc, Tả Hữu, Quyền Lộc); chiều bất lợi trong sách cổ cũng được giữ đầy đủ rằng nếu gặp hung tinh, Hóa Kỵ hoặc hình sát xung hội thì văn chương danh vị trở nên bình thường, thậm chí ở nữ mệnh gặp ác sát sách cổ có lời bất lợi về tư tình.",
-          "Trong Toàn Thư còn một câu về trường hợp Khôi Việt gặp nhiều sát tinh hội tụ có khác biệt hai chữ cuối giữa bản đời Thanh và bản đọc đời Minh nên chưa đưa thành kết luận; đặc biệt sách gốc luôn viết gộp cả cặp Khôi Việt làm chủ thể chung."
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Khôi tại cung Tài Bạch.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Tài Bạch (tiền bạc và phương thức mưu sinh), suy dẫn nền chỉ gợi mở khía cạnh gặp quý nhân trợ lực trong nguồn thu khi hội cát tinh, đồng thời phụ thuộc chặt vào chính tinh chủ tài và hung sát tinh đi kèm; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Tài Bạch trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Khôi được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Tý, Sửu, Mão, Ngọ, Hợi); điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Khôi); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Tài Bạch.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -24175,21 +24163,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fa2hvaTp0dV90dWM6MQ",
       "publication": "released",
-      "contentDigest": "3cfb8379524781369247a410143e64f93bf8802949e4c17bc53a617b1b73ebc1",
+      "contentDigest": "57904cefca291f7447a63d3b747829c1e5e6c0efb485be03b8205e1ad8ea8be0",
       "publicContent": {
         "starId": "thien_khoi",
         "palace": "tu_tuc",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục đã kiểm tra không ghi câu luận trực tiếp cho Thiên Khôi tại cung Tử Tức; đây là suy dẫn từ hồ sơ chung. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Khôi thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân, chủ việc khoa cử, sự hòa hợp thanh tú và sự nâng đỡ của quý nhân khi hội cát tinh, nhưng đồng thời sách cổ cũng ghi các vế giảm cát hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Chiều thuận của Thiên Khôi gợi mở quý nhân phò trợ, thi cử hanh thông; ngược lại, gặp hung tinh, Hóa Kỵ hoặc hình sát thì văn chương danh vị tầm thường, và nữ mệnh gặp ác sát thì bất lợi về tư tình.",
-          "Trong Toàn Thư còn một câu về trường hợp Khôi Việt gặp nhiều sát tinh hội tụ có khác biệt hai chữ cuối giữa bản đời Thanh và bản đọc đời Minh nên chưa đưa thành kết luận; đặc biệt sách gốc luôn viết gộp cả cặp Khôi Việt làm chủ thể chung."
+          "Toàn Thư luận Thiên Khôi và Thiên Việt chung thành cặp Khôi Việt (hành Hỏa, Thiên Ất quý nhân), không tách nghĩa riêng cho Thiên Khôi; các câu theo cung cũng lấy cả cặp làm chủ ngữ trong khi hai sao không đồng cung trên lá số, nên phần này suy dẫn có kiểm soát sang cung Tử Tức.",
+          "Hồ sơ cặp sao ghi ở Mệnh, Thân kèm cát tinh thì đỗ đạt, thanh tú, gặp nạn có quý nhân giúp; gặp hung tinh hay Hóa Kỵ không thành văn chương xuất chúng, bị hình sát xung hội chỉ bình thường và hợp tu hành, nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân vào cung Tử Tức (con cái và hậu duệ) chỉ gợi sắc thái hòa thuận, có quý nhân nâng đỡ trong phương diện con cái khi hội cát tinh; câu nhiều sát tinh còn dị bản Thanh–Minh (một bản nói bệnh lâu ngày)."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Tử Tức trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung (chưa mã hóa cặp Khôi – Việt hay sát tinh).",
         "exclusionVi": "Không loại trừ tự động; độ sáng, Tuần/Triệt và sao hội xét chung.",
         "cautionVi": "Suy dẫn tham khảo giữ thuận nghịch; không phải chẩn đoán y khoa hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng; suy dẫn từ hồ sơ sao.",
+        "sourceExplanationVi": "Sách cổ chỉ luận gộp cặp Khôi Việt, chưa tách quy tắc riêng cho Thiên Khôi tại cung Tử Tức; giữ đủ thuận nghịch và dị bản nguồn.",
         "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Khác biệt chữ “tất nhiên” (tất yếu) và “e” được giữ nguyên. Điều kiện chưa xác định, không loại bỏ luận giải trên, và không phải dự đoán chắc chắn. Chỉ xét tọa thủ; chiếu, hội, giáp và chủ quản khác tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Tử Tức.",
         "sourceDisclosureVi": "Suy dẫn hồ sơ chung; giữ thuận nghịch."
@@ -24202,21 +24189,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fa2hvaTpwaHVfdGhlOjE",
       "publication": "released",
-      "contentDigest": "54e3ac58defa28aaad9511938985130b59270342e03ea7594b9be38453096325",
+      "contentDigest": "c4e16a85b16029f5bdb10b742fd7ba170668f4265ecc4ec22e831652f2d4fe67",
       "publicContent": {
         "starId": "thien_khoi",
         "palace": "phu_the",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Khôi tại cung Phu Thê; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Khôi thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân, chủ việc khoa cử, sự hòa hợp thanh tú và sự nâng đỡ của quý nhân khi hội cát tinh, nhưng đồng thời sách cổ cũng ghi các vế giảm cát hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Khi suy dẫn có kiểm soát phần tính chất chung của Thiên Ất quý nhân tại Phu Thê, chiều thuận của Thiên Khôi gợi mở sự sáng sủa, lễ độ, thuận lợi về học vấn danh dự và dễ gặp sự trợ giúp khi hội cát tinh (như Tử Phủ, Nhật Nguyệt, Xương Khúc, Tả Hữu, Quyền Lộc); chiều bất lợi trong sách cổ cũng được giữ đầy đủ rằng nếu gặp hung tinh, Hóa Kỵ hoặc hình sát xung hội thì văn chương danh vị trở nên bình thường, thậm chí ở nữ mệnh gặp ác sát sách cổ có lời bất lợi về tư tình.",
-          "Trong Toàn Thư còn một câu về trường hợp Khôi Việt gặp nhiều sát tinh hội tụ có khác biệt hai chữ cuối giữa bản đời Thanh và bản đọc đời Minh nên chưa đưa thành kết luận; đặc biệt sách gốc luôn viết gộp cả cặp Khôi Việt làm chủ thể chung."
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Khôi tại cung Phu Thê.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Phu Thê (hôn nhân và đời sống vợ chồng), suy dẫn nền chỉ gợi mở sắc thái hòa hợp và sự nâng đỡ từ phối ngẫu khi có cát tinh trợ lực, đồng thời giữ rõ giới hạn rằng các câu về Mệnh hay cặp Khôi Việt không tự áp đặt kết luận cho hôn nhân; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Khôi thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Khôi được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Tý, Sửu, Mão, Ngọ, Hợi); điều kiện hiện tại chỉ xét đơn sao Thiên Khôi tọa thủ bản cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Khôi); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Khôi (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phu Thê.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -24256,21 +24242,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fdmlldDptZW5oOjE",
       "publication": "released",
-      "contentDigest": "65917652c6b65c63a5a9396611edf85b534c52f528efb2ccc92ed494a504e886",
+      "contentDigest": "99bc37500cffa90c667cd132e9e6d3d9c49beced02eec597cedc604fc3627507",
       "publicContent": {
         "starId": "thien_viet",
         "palace": "menh",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Việt tại cung Mệnh; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Việt thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân luận chung cùng Thiên Khôi, gắn với việc khoa cử, phong thái thanh tú hòa hợp và sự trợ giúp của quý nhân khi hội cát tinh, đồng thời kèm các vế suy giảm hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Khi suy dẫn có kiểm soát phần tính chất chung của Thiên Ất quý nhân tại Mệnh, chiều thuận của Thiên Việt gợi mở sự đoan trang, sáng sủa và cơ duyên được người trên hay quý nhân nâng đỡ khi hội cát tinh; chiều bất lợi trong hồ sơ gốc cũng được bảo lưu nguyên vẹn khi gặp hung tinh, Hóa Kỵ hoặc hình sát xung phá làm giảm hẳn danh vị văn chương, cũng như câu riêng cho nữ mệnh gặp ác sát.",
-          "Tử Vi Đẩu Số Toàn Thư luận chung cặp Khôi Việt mà không tách câu nghĩa riêng cho từng sao Thiên Việt, đồng thời bảo lưu điểm khác chữ giữa bản Thanh và bản Minh ở câu gặp nhiều sát tinh hội tụ."
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Việt tại cung Mệnh.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Mệnh (tính cách và khuynh hướng bản thân), suy dẫn nền chỉ gợi mở sắc thái quý nhân trợ giúp và hòa hợp khi đi cùng cát tinh, nhưng không tự suy rộng toàn bộ câu cặp sang trường hợp chỉ có một sao đứng tại Mệnh; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Mệnh trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Việt được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Dần, Tỵ, Mùi, Thân, Dậu); điều kiện hiện tại chỉ xét đơn sao Thiên Việt tọa thủ bản cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Việt); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Mệnh.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -24283,21 +24268,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fdmlldDpwaHVfbWF1OjE",
       "publication": "released",
-      "contentDigest": "7a365235d97f4d90a10f5e849c48514130c35baf9e2c80cfcb43249151055053",
+      "contentDigest": "820646a11d8ff006d142c00c8eac21d7bc1b0782abf1eb21c932752946b0103b",
       "publicContent": {
         "starId": "thien_viet",
         "palace": "phu_mau",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Việt tại cung Phụ Mẫu; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Việt thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân luận chung cùng Thiên Khôi, gắn với việc khoa cử, phong thái thanh tú hòa hợp và sự trợ giúp của quý nhân khi hội cát tinh, đồng thời kèm các vế suy giảm hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Chiều thuận của Thiên Việt gợi mở quý nhân nâng đỡ và danh vị văn chương; ngược lại, khi gặp hung tinh, Hóa Kỵ hoặc hình sát xung phá thì danh vị giảm hẳn, cùng câu riêng nữ mệnh gặp ác sát bất lợi.",
-          "Tử Vi Đẩu Số Toàn Thư luận chung cặp Khôi Việt mà không tách câu nghĩa riêng cho từng sao Thiên Việt, đồng thời bảo lưu điểm khác chữ giữa bản Thanh và bản Minh ở câu gặp nhiều sát tinh hội tụ."
+          "Toàn Thư luận Thiên Khôi và Thiên Việt chung thành cặp Khôi Việt (hành Hỏa, Thiên Ất quý nhân), không tách nghĩa riêng cho Thiên Việt; các câu theo cung cũng lấy cả cặp làm chủ ngữ trong khi hai sao không đồng cung trên lá số, nên phần này suy dẫn có kiểm soát sang cung Phụ Mẫu.",
+          "Hồ sơ cặp sao ghi ở Mệnh, Thân kèm cát tinh thì đỗ đạt, thanh tú, gặp nạn có quý nhân giúp; gặp hung tinh hay Hóa Kỵ không thành văn chương xuất chúng, bị hình sát xung hội chỉ bình thường và hợp tu hành, nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân vào cung Phụ Mẫu (cha mẹ và trưởng bối) chỉ gợi sắc thái hòa hợp và sự nâng đỡ từ cha mẹ, trưởng bối khi hội cát tinh; câu nhiều sát tinh còn dị bản Thanh–Minh (một bản nói bệnh lâu ngày)."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Phụ Mẫu trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Việt được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Dần, Tỵ, Mùi, Thân, Dậu); điều kiện hiện tại chỉ xét đơn sao Thiên Việt tọa thủ bản cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố.",
+        "sourceExplanationVi": "Sách cổ chỉ luận gộp cặp Khôi Việt, chưa tách quy tắc riêng cho Thiên Việt tại cung Phụ Mẫu; giữ đủ thuận nghịch và dị bản nguồn.",
         "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phụ Mẫu.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -24310,21 +24294,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fdmlldDpwaHVjX2R1Yzox",
       "publication": "released",
-      "contentDigest": "64593a03db8b8b1f97e8bca121eacacad6423d95f7c81fa8c748cf8f20a9526b",
+      "contentDigest": "05ae49563a2380e5c4f0fd0393c2e23999cc83a39673465bfbbb3dbba73e829f",
       "publicContent": {
         "starId": "thien_viet",
         "palace": "phuc_duc",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Việt tại cung Phúc Đức; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Việt thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân luận chung cùng Thiên Khôi, gắn với việc khoa cử, phong thái thanh tú hòa hợp và sự trợ giúp của quý nhân khi hội cát tinh, đồng thời kèm các vế suy giảm hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Khi suy dẫn có kiểm soát phần tính chất chung của Thiên Ất quý nhân tại Phúc Đức, chiều thuận của Thiên Việt gợi mở sự đoan trang, sáng sủa và cơ duyên được người trên hay quý nhân nâng đỡ khi hội cát tinh; chiều bất lợi trong hồ sơ gốc cũng được bảo lưu nguyên vẹn khi gặp hung tinh, Hóa Kỵ hoặc hình sát xung phá làm giảm hẳn danh vị văn chương, cũng như câu riêng cho nữ mệnh gặp ác sát.",
-          "Tử Vi Đẩu Số Toàn Thư luận chung cặp Khôi Việt mà không tách câu nghĩa riêng cho từng sao Thiên Việt, đồng thời bảo lưu điểm khác chữ giữa bản Thanh và bản Minh ở câu gặp nhiều sát tinh hội tụ."
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Việt tại cung Phúc Đức.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Phúc Đức (phúc phần và đời sống tinh thần), suy dẫn nền chỉ gợi mở khía cạnh hòa hợp và được người trợ giúp về tinh thần khi hội cát tinh, nhưng vẫn chịu chi phối bởi chính tinh và hung sát tinh đồng cung; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Phúc Đức trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Việt được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Dần, Tỵ, Mùi, Thân, Dậu); điều kiện hiện tại chỉ xét đơn sao Thiên Việt tọa thủ bản cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Việt); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phúc Đức.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -24472,21 +24455,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fdmlldDp0YWlfYmFjaDox",
       "publication": "released",
-      "contentDigest": "7a53b51c4c7f8f0fe9c25d57dcf0d7d95463a361099bf784640eef256058447c",
+      "contentDigest": "13cd643ff4e346f7e32a971fc3f4c53cc96122491c8c6feae402cd5d2c44abb0",
       "publicContent": {
         "starId": "thien_viet",
         "palace": "tai_bach",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Việt tại cung Tài Bạch; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Việt thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân luận chung cùng Thiên Khôi, gắn với việc khoa cử, phong thái thanh tú hòa hợp và sự trợ giúp của quý nhân khi hội cát tinh, đồng thời kèm các vế suy giảm hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Khi suy dẫn có kiểm soát phần tính chất chung của Thiên Ất quý nhân tại Tài Bạch, chiều thuận của Thiên Việt gợi mở sự đoan trang, sáng sủa và cơ duyên được người trên hay quý nhân nâng đỡ khi hội cát tinh; chiều bất lợi trong hồ sơ gốc cũng được bảo lưu nguyên vẹn khi gặp hung tinh, Hóa Kỵ hoặc hình sát xung phá làm giảm hẳn danh vị văn chương, cũng như câu riêng cho nữ mệnh gặp ác sát.",
-          "Tử Vi Đẩu Số Toàn Thư luận chung cặp Khôi Việt mà không tách câu nghĩa riêng cho từng sao Thiên Việt, đồng thời bảo lưu điểm khác chữ giữa bản Thanh và bản Minh ở câu gặp nhiều sát tinh hội tụ."
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Việt tại cung Tài Bạch.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Tài Bạch (tiền bạc và phương thức mưu sinh), suy dẫn nền chỉ gợi mở khía cạnh gặp quý nhân trợ lực trong nguồn thu khi hội cát tinh, đồng thời phụ thuộc chặt vào chính tinh chủ tài và hung sát tinh đi kèm; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Tài Bạch trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Việt được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Dần, Tỵ, Mùi, Thân, Dậu); điều kiện hiện tại chỉ xét đơn sao Thiên Việt tọa thủ bản cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Việt); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Tài Bạch.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -24499,21 +24481,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fdmlldDp0dV90dWM6MQ",
       "publication": "released",
-      "contentDigest": "0715202507eb212fcc4f3f700f9a78436385999c287f204499a29bc4b542fe8e",
+      "contentDigest": "d86df1b2d3e1c3836124234a996e8a1be95eff58c9e20fa77ff20df19b934a1c",
       "publicContent": {
         "starId": "thien_viet",
         "palace": "tu_tuc",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục đã kiểm tra không ghi câu luận trực tiếp cho Thiên Việt tại cung Tử Tức; đây là suy dẫn từ hồ sơ chung. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Việt thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân luận chung cùng Thiên Khôi, gắn với việc khoa cử, phong thái thanh tú hòa hợp và sự trợ giúp của quý nhân khi hội cát tinh, đồng thời kèm các vế suy giảm hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Chiều thuận của Thiên Việt gợi mở quý nhân nâng đỡ và danh vị văn chương; ngược lại, khi gặp hung tinh, Hóa Kỵ hoặc hình sát xung phá thì danh vị giảm hẳn, cùng câu riêng nữ mệnh gặp ác sát bất lợi.",
-          "Tử Vi Đẩu Số Toàn Thư luận chung cặp Khôi Việt mà không tách câu nghĩa riêng cho từng sao Thiên Việt, đồng thời bảo lưu điểm khác chữ giữa bản Thanh và bản Minh ở câu gặp nhiều sát tinh hội tụ."
+          "Toàn Thư luận Thiên Khôi và Thiên Việt chung thành cặp Khôi Việt (hành Hỏa, Thiên Ất quý nhân), không tách nghĩa riêng cho Thiên Việt; các câu theo cung cũng lấy cả cặp làm chủ ngữ trong khi hai sao không đồng cung trên lá số, nên phần này suy dẫn có kiểm soát sang cung Tử Tức.",
+          "Hồ sơ cặp sao ghi ở Mệnh, Thân kèm cát tinh thì đỗ đạt, thanh tú, gặp nạn có quý nhân giúp; gặp hung tinh hay Hóa Kỵ không thành văn chương xuất chúng, bị hình sát xung hội chỉ bình thường và hợp tu hành, nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân vào cung Tử Tức (con cái và hậu duệ) chỉ gợi sắc thái hòa thuận, có quý nhân nâng đỡ trong phương diện con cái khi hội cát tinh; câu nhiều sát tinh còn dị bản Thanh–Minh (một bản nói bệnh lâu ngày)."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Tử Tức trên lá số gốc (không tính chiếu, hội hay giáp cung).",
         "exclusionVi": "Không loại trừ tự động; độ sáng, Tuần/Triệt và sao hội xét chung.",
         "cautionVi": "Suy dẫn tham khảo giữ thuận nghịch; không phải chẩn đoán y khoa hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng; suy dẫn từ hồ sơ sao.",
+        "sourceExplanationVi": "Sách cổ chỉ luận gộp cặp Khôi Việt, chưa tách quy tắc riêng cho Thiên Việt tại cung Tử Tức; giữ đủ thuận nghịch và dị bản nguồn.",
         "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn. Chỉ xét tọa thủ; chiếu, hội, giáp và chủ quản khác tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Tử Tức.",
         "sourceDisclosureVi": "Suy dẫn hồ sơ chung; giữ thuận nghịch."
@@ -24526,21 +24507,20 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fdmlldDpwaHVfdGhlOjE",
       "publication": "released",
-      "contentDigest": "b9e3e806356ba192e3e3ef0079ba6a37e2cc8dd1ea2902c91cefa4a1a754a0ae",
+      "contentDigest": "5458da51affb68b8532fbc388ad40fb4dcbd9a691e63a6895d0d1b9a581c5e21",
       "publicContent": {
         "starId": "thien_viet",
         "palace": "phu_the",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Các mục mười hai cung đã kiểm tra không ghi câu luận trực tiếp riêng cho sao Thiên Việt tại cung Phu Thê; đây là suy dẫn có kiểm soát từ hồ sơ kiến thức chung về sao. Theo Tử Vi Đẩu Số Toàn Thư trong hồ sơ chung đã công bố, Thiên Việt thuộc hành Hỏa, được xếp là cát tinh Thiên Ất quý nhân luận chung cùng Thiên Khôi, gắn với việc khoa cử, phong thái thanh tú hòa hợp và sự trợ giúp của quý nhân khi hội cát tinh, đồng thời kèm các vế suy giảm hoặc bất lợi khi gặp hung tinh, Hóa Kỵ, hình sát xung hội.",
-          "Khi suy dẫn có kiểm soát phần tính chất chung của Thiên Ất quý nhân tại Phu Thê, chiều thuận của Thiên Việt gợi mở sự đoan trang, sáng sủa và cơ duyên được người trên hay quý nhân nâng đỡ khi hội cát tinh; chiều bất lợi trong hồ sơ gốc cũng được bảo lưu nguyên vẹn khi gặp hung tinh, Hóa Kỵ hoặc hình sát xung phá làm giảm hẳn danh vị văn chương, cũng như câu riêng cho nữ mệnh gặp ác sát.",
-          "Tử Vi Đẩu Số Toàn Thư luận chung cặp Khôi Việt mà không tách câu nghĩa riêng cho từng sao Thiên Việt, đồng thời bảo lưu điểm khác chữ giữa bản Thanh và bản Minh ở câu gặp nhiều sát tinh hội tụ."
+          "Tử Vi Đẩu Số Toàn Thư luận Thiên Khôi và Thiên Việt chung như một cặp (Khôi Việt, cát tinh hành Hỏa không thuộc chính diệu, gọi là Thiên Ất quý nhân) và không tách nghĩa riêng cho từng sao; các câu theo từng cung chức năng trong sách cổ cũng lấy cả cặp làm chủ ngữ trong khi hai sao không bao giờ đồng cung trên lá số, nên chưa mã hóa thành quy tắc trực tiếp tách riêng cho Thiên Việt tại cung Phu Thê.",
+          "Theo hồ sơ chung của cặp Khôi Việt, phần lớn câu cát gắn điều kiện ở Mệnh hoặc Thân kèm cát tinh (đỗ đạt, thông minh, thanh tú, có uy, gặp nạn lớn có quý nhân giúp đỡ); mặt bất lợi ghi rõ ở Mệnh hoặc Thân gặp hung tinh hay Hóa Kỵ thì không thành văn chương xuất chúng (có thể làm thầy dạy học), cách có Văn Xương, Văn Khúc, Lộc Tồn mà bị hình sát xung hội thì chỉ bình thường và chỉ hợp người tu hành, còn nữ mệnh gặp ác sát vẫn phú quý nhưng không tránh khỏi chuyện tư tình, dâm dật. Đặt biểu tượng Thiên Ất quý nhân và các giới hạn điều kiện ấy vào cung Phu Thê (hôn nhân và đời sống vợ chồng), suy dẫn nền chỉ gợi mở sắc thái hòa hợp và sự nâng đỡ từ phối ngẫu khi có cát tinh trợ lực, đồng thời giữ rõ giới hạn rằng các câu về Mệnh hay cặp Khôi Việt không tự áp đặt kết luận cho hôn nhân; câu về Khôi Việt trùng phùng sát tinh hội tụ còn dị bản giữa bản đời Thanh và đời Minh (một cách đọc nói về bệnh lâu ngày) nên chưa chốt luận."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Việt thực sự tọa thủ tại cung Phu Thê trên lá số gốc (không tính trường hợp chiếu, hội hoặc giáp cung). Thiên Việt được an trên lá số gốc theo thiên can năm sinh (chỉ đóng tại năm chi Dần, Tỵ, Mùi, Thân, Dậu); điều kiện hiện tại chỉ xét đơn sao Thiên Việt tọa thủ bản cung.",
         "exclusionVi": "Không mã hóa loại trừ tự động; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
         "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
-        "sourceExplanationVi": "Chưa có câu riêng mười hai cung; suy dẫn từ hồ sơ chung đã công bố, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "sourceExplanationVi": "Hồ sơ chung là lời luận gộp cặp Khôi Việt (không có nghĩa riêng tách rời cho Thiên Việt); các câu theo cung chức năng lấy cả cặp làm chủ ngữ nên chưa áp dụng trực tiếp, giữ mở cả dị bản nguồn về nhiều sát tinh.",
         "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
         "attributionVi": "Suy dẫn từ hồ sơ chung sao Thiên Việt (Tử Vi Đẩu Số Toàn Thư, mục chung Khôi Việt và đoạn hỏi đáp) sang cung Phu Thê.",
         "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
@@ -31538,6 +31518,140 @@
       }
     },
     {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOnRhX2h1dV9kb25nX2N1bmc6MQ",
+      "publication": "released",
+      "contentDigest": "4c8e96427b102981c7b735809906f92a490d764e5a2795a169e344b19a19e13d",
+      "publicContent": {
+        "starId": "ta_phu",
+        "palace": "menh",
+        "cohostStarIds": [
+          "huu_bat"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Phú giải, câu Tả Hữu đồng cung, phi la y tử), khi cung Mệnh an tại Sửu hoặc Mùi có cả Tả Phù và Hữu Bật tọa thủ đồng cung thì nhập cách Tả Hữu Đồng Cung. Sách ví hình tượng người mặc áo gấm tía, luận chủ về phú quý song toàn khi được cát tinh sáng sủa, nhất là Khoa Quyền Lộc hội hợp."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng khi cung Mệnh an tại địa chi Sửu hoặc Mùi và có đồng thời cả Tả Phù lẫn Hữu Bật tọa thủ ngay trong cung Mệnh.",
+        "exclusionVi": "Phần tăng cường gặp nhiều sao sáng sủa tốt đẹp và Khoa Quyền Lộc hội hợp trong đoạn nguồn mang tính bổ trợ mức độ hiển đạt, không đặt làm điều kiện loại trừ cấu trúc lõi; hệ thống chưa tự động chấm điểm hay gộp thêm các bộ cát tinh mở rộng chưa định nghĩa.",
+        "cautionVi": "Đây là cách cục phú quý trong cổ thư và Tân Biên được trình bày trung thực theo nguyên văn, không phải lời cam kết chắc chắn về giàu sang, địa vị hay thành công cho từng cá nhân.",
+        "sourceExplanationVi": "Câu phú Tả Hữu đồng cung, phi la y tử gắn hình tượng hai sao phụ bật đồng tọa tại Mệnh ở hai cung thổ Sửu hoặc Mùi với khí tượng được nâng đỡ toàn diện. Đoạn chú nhấn mạnh giá trị cát cách rõ rệt hơn khi hội hợp thêm các sao sáng sủa và bộ Khoa Quyền Lộc, đồng thời giữ nguyên ranh giới rằng các yếu tố phụ họa đó chưa được quy đổi thành điểm số.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và hiển thị song song, độc lập với các lời luận đơn tinh của Tả Phù, Hữu Bật và chính tinh tại Mệnh nếu có; hệ thống không triệt tiêu cát hung giữa các nguồn.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Phú giải, cách Tả Hữu Đồng Cung).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc.",
+        "formationName": "Tả Hữu Đồng Cung"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOmFtX2xvYzox",
+      "publication": "released",
+      "contentDigest": "d6bc44b7d64c02b920dfb1bed95eaf26af3fc0296323d234d1bd0e81ae902bfe",
+      "publicContent": {
+        "starId": "loc_ton",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Phú giải, câu Minh Lộc Ám Lộc, vị chí công khanh), khi cung Mệnh có Lộc Tồn tọa thủ và cung nhị hợp có Hóa Lộc tọa thủ, hoặc ngược lại cung Mệnh có Hóa Lộc tọa thủ và cung nhị hợp có Lộc Tồn tọa thủ thì nhập cách Minh Lộc Ám Lộc (còn gọi Uyên Ương Lộc Hội). Sách ví như gấm thêu hoa, luận chủ về giàu sang, chức vị lớn và uy quyền hiển hách."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng khi cung Mệnh và cung nhị hợp với Mệnh cùng hình thành cặp đối ứng Lộc Tồn và Hóa Lộc (Lộc Tồn ở Mệnh, Hóa Lộc ở nhị hợp hoặc ngược lại), với sao mang Hóa Lộc được xác định đồng thuận trên toàn bộ bảng Tứ Hóa của hệ thống.",
+        "exclusionVi": "Cụm cung Mệnh sáng sủa tốt đẹp trong đoạn nguồn mang tính mô tả nền thuận lợi chứ chưa định nghĩa thành danh mục sao loại trừ riêng; nếu Hóa Lộc bị bất đồng giữa các phái Tứ Hóa thì hệ thống dừng ở trạng thái chưa xác định thay vì kết luận đạt cách.",
+        "cautionVi": "Đây là cách cục tài lộc và chức vị trong phú Tử Vi được bảo toàn theo đúng văn bản nguồn, không phải lời khẳng định chắc chắn về tài sản, địa vị hay uy quyền của bất kỳ cá nhân nào.",
+        "sourceExplanationVi": "Tân Biên nêu hai chiều bố trí đối xứng giữa cung Mệnh và cung nhị hợp: một cung có Lộc Tồn tọa thủ và cung kia có Hóa Lộc tọa thủ, ví như gấm thêu hoa và còn gọi là Uyên Ương Lộc Hội. Khi sao mang Hóa Lộc năm sinh được xác định đồng thuận giữa các bảng Tứ Hóa tại đúng cặp cung này, cấu trúc cát cách được ghi nhận độc lập.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Lộc Tồn, sao mang Hóa Lộc và chính tinh tại cung Mệnh; hệ thống không cộng trừ điểm số và không làm mờ các yếu tố bất lợi khác trên lá số.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Phú giải, cách Minh Lộc Ám Lộc).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc.",
+        "formationName": "Minh Lộc Ám Lộc"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOm1pbmhfY2hhdV94dWF0X2hhaTox",
+      "publication": "released",
+      "contentDigest": "191d8fc8f4c1b51ed32cfec9fbe9c53a0207ba84415d6811979319053ae6439f",
+      "publicContent": {
+        "starId": "thai_am",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Quý cục, dẫn chiếu Minh Châu Xuất Hải sang Nguyệt Sinh Thương Hải), khi cung Mệnh an tại Tý có Thái Âm tọa thủ thì nhập quý cách. Địa chi Tý thuộc quẻ Khảm tượng trưng cho nước và biển lớn, nên mang hình tượng trăng sáng sinh từ biển cả (Thương hải) và được xếp vào nhóm quý cục."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng cho nhánh cung Mệnh: cung Mệnh an đúng địa chi Tý và có chính tinh Thái Âm tọa thủ ngay tại cung Mệnh.",
+        "exclusionVi": "Phần Phụ luận nêu quý cục rất cần xa lánh Tuần, Triệt, sát tinh và bại tinh để tránh bị chiết giảm vẻ tốt đẹp, đồng thời rất cần Khoa Quyền Lộc hội hợp mới được toàn mỹ. Các yếu tố chiết giảm và tăng cường này được ghi nhận theo trục trạng thái bổ trợ mà không tự động xóa bỏ điều kiện lõi của cách cục.",
+        "cautionVi": "Đây là quý cục cổ truyền trong Tử Vi Đẩu Số Tân Biên được giữ nguyên sắc thái văn bản nguồn, không phải lời khẳng định chắc chắn về địa vị, tài sản hay thành tựu của bất kỳ cá nhân nào.",
+        "sourceExplanationVi": "Tân Biên ghi mục Minh Châu Xuất Hải xem chung định nghĩa với Nguyệt Sinh Thương Hải: Thái Âm tọa thủ tại cung Tý thuộc thủy tượng biển cả (Thương hải). Bản diễn giải tách riêng nhánh tọa thủ tại cung Mệnh và giữ rõ phần phụ luận cảnh báo Tuần, Triệt, sát tinh, bại tinh có thể làm chiết giảm cát khí, còn Khoa Quyền Lộc làm tăng mức toàn mỹ.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với Thái Âm tại cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Thái Âm hay chính tinh đồng cung tại Mệnh; hệ thống không chấm điểm và không gộp triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Quý cục, cách Minh Châu Xuất Hải và Phụ luận).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc.",
+        "formationName": "Minh Châu Xuất Hải"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOm5ndXlldF9sYW5nX3RoaWVuX21vbjox",
+      "publication": "released",
+      "contentDigest": "e1a4a578a1435d09ae87643bf7d3e5c8d8df5cb57abb1369dbb0a39e7b0662a9",
+      "publicContent": {
+        "starId": "thai_am",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Quý cục, cách Nguyệt Lãng Thiên Môn), khi cung Mệnh an tại Hợi có Thái Âm tọa thủ thì nhập quý cách. Địa chi Hợi thuộc quẻ Kiền là biểu tượng của Trời nên gọi là Thiên Môn, tượng trưng cho vầng trăng trong sáng tỏ rạng giữa cửa trời."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng cho nhánh cung Mệnh: cung Mệnh an đúng địa chi Hợi và có chính tinh Thái Âm tọa thủ ngay tại cung Mệnh.",
+        "exclusionVi": "Phần Phụ luận nêu quý cục rất cần xa lánh Tuần, Triệt, sát tinh và bại tinh để tránh chiết giảm vẻ tốt đẹp, đồng thời rất cần Khoa Quyền Lộc hội hợp mới được toàn mỹ. Các yếu tố phụ luận này được tách riêng ở tầng trạng thái bổ trợ và không tự động phủ định kết quả khớp cấu trúc lõi.",
+        "cautionVi": "Đây là quý cục truyền thống trong Tử Vi Đẩu Số Tân Biên được bảo toàn đúng nguyên nghĩa, không phải lời khẳng định chắc chắn về địa vị, tài lộc hay vận mệnh của cá nhân.",
+        "sourceExplanationVi": "Trong hệ thống quý cục của Tân Biên, Nguyệt Lãng Thiên Môn mô tả Thái Âm tọa thủ cung Hợi (biểu tượng cửa trời Thiên Môn). Bản diễn giải bám sát nhánh cung Mệnh tại Hợi có Thái Âm tọa thủ, đồng thời giữ nguyên lời dặn của Phụ luận về việc tránh Tuần, Triệt, sát tinh, bại tinh và cần Khoa Quyền Lộc hội hợp để cách cục được trọn vẹn.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với Thái Âm tại cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Thái Âm tại Mệnh; hệ thống không chấm điểm và không cộng trừ cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Quý cục, cách Nguyệt Lãng Thiên Môn và Phụ luận).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc.",
+        "formationName": "Nguyệt Lãng Thiên Môn"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X3RhdF9hY2hfbWVuaDox",
+      "publication": "released",
+      "contentDigest": "00c5ff5aba61971d831ad70085eccb8fc212a6a7b94241003e4cd6f28bad26ce",
+      "publicContent": {
+        "starId": "thai_duong",
+        "palace": "menh",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo quyển năm mục Luận chư tinh đồng vị viên trong Tử Vi Đẩu Số Toàn Thư, tiểu chú của cách Nhật Nguyệt Tật Ách nêu rõ khi Thái Dương hoặc Thái Âm đóng tại cung Mệnh mà gặp Không Vong đồng cung thì cũng luận tương tự nhánh cung Tật Ách, nguyên văn cổ thư ghi hình tượng tật gù lưng, mù mắt (yêu đà mục cổ)."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng riêng cho nhánh cung Mệnh theo tiểu chú Mệnh cung diệc nhiên: Thái Dương hoặc Thái Âm tọa thủ tại cung Mệnh và ngay tại cung Mệnh đồng thời gặp Tuần Không, Triệt Không hoặc Địa Không (sao Thiên Không được tách riêng không gộp vào nhóm Không Vong này). Khi cung Mệnh chưa có Địa Không mà trạng thái Tuần Triệt chưa xác định, hệ thống giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đoạn nguồn quyển năm không nêu điều kiện cứu giải hay miễn trừ; đơn vị nhánh cung Mệnh này không tự động kích hoạt khi chỉ có cung Tật Ách khớp điều kiện mà cung Mệnh không có Thái Dương hoặc Thái Âm đi kèm Không Vong.",
+        "cautionVi": "Đây là hình ảnh cảnh báo tật bệnh trong phú cổ Tử Vi được bảo toàn nguyên nghĩa văn bản theo quy tắc biên tập, tuyệt đối không phải lời chẩn đoán y khoa, kết luận bệnh lý hay nhận định sức khỏe, thị lực cho bất kỳ cá nhân nào.",
+        "sourceExplanationVi": "Tiểu chú cổ văn ghi Như Nhật Nguyệt tại Tật Ách cung phùng Không Vong tất chủ yêu đà mục cổ, Mệnh cung diệc nhiên, qua đó mở rộng rõ ràng phạm vi hung cách sang cung Mệnh khi hai vầng Nhật Nguyệt bị Không Vong che lấp. Bản diễn giải giữ nguyên chữ yêu đà mục cổ không nói giảm và neo đúng riêng nhánh cung Mệnh song song với đơn vị nhánh cung Tật Ách đã phát hành.",
+        "relationNoticeVi": "Lời luận cách cục này gắn riêng với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh của Thái Dương và Thái Âm tại cung Mệnh; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, quyển 5, mục Luận chư tinh đồng vị viên, cách Nhật Nguyệt Tật Ách — nhánh cung Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.",
+        "formationName": "Nhật Nguyệt Tật Ách (Nhánh Cung Mệnh)"
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
       "candidateId": "v3u-UDI6dGFfcGh1OnBodV90aGU6Mg",
       "publication": "released",
       "contentDigest": "994bf697b1f6ed9b1a53f92fe046f43aad0790686a1b2f20d1907a9f1b9ce480",
@@ -31903,7 +32017,7 @@
     {
       "candidateId": "v3u-UDI6dGhhdF9zYXQ6dGFpX2JhY2g6MQ",
       "publication": "released",
-      "contentDigest": "ee508ec9fdfdda762faf6c807cc8c2e0f5d8f4b35572a666293aa881e803bef3",
+      "contentDigest": "e8efaa4a0922c0235fb74ae527c358c2cbb2284858737f8f6e1d57fd96da4ad8",
       "publicContent": {
         "starId": "that_sat",
         "palace": "tai_bach",
@@ -31911,7 +32025,7 @@
         "polarity": "unfavourable",
         "paragraphs": [
           "Các mục mười hai cung đã kiểm tra không ghi mục riêng trực tiếp cho sao Thất Sát tại cung Tài Bạch; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thất Sát thuộc Nam đẩu, mang hai hành Hỏa và Kim, không ghi hóa khí hay cung chủ quản; về danh xưng có khác biệt chữ chép giữa các bản khi phần mô tả riêng và bảng tra bản chép đời Minh ghi là tướng tinh còn bảng tra bản chính ghi là giáng tinh hoặc hàng tinh; phần mô tả riêng ghi rằng ngoài trường hợp gặp Tử Vi thì ở các cung khác sao đều mang tính sát, đồng thời tả tính chất là nóng nảy, vui giận thất thường và làm việc tiến lui do dự.",
-          "Đặt nét nền ấy tại cung Tài Bạch (tiền bạc, thu nhập và tụ tán tài vật): chỉ tham khảo đơn sao, không tự gộp chính tinh đồng cung hay mượn cung đối diện."
+          "Đặt nét nền cương liệt, tính sát và trạng thái nóng nảy, vui giận thất thường cùng sự tiến lui do dự ấy vào cung Tài Bạch (tiền bạc, nguồn thu và sự tụ tán tài vật), suy dẫn đơn sao gợi mở nhịp tài chính thiên về biến động mạnh, quyết định kiếm và giữ tiền dễ dao động giữa bứt phá quyết liệt với chần chừ thiếu ổn định. Phạm vi suy dẫn này chỉ xét riêng Thất Sát tọa thủ, chưa tự gộp chính tinh đồng cung, bảng độ sáng, sát tinh hay mượn cung đối diện."
         ],
         "conditionVi": "Áp dụng khi sao Thất Sát tọa thủ tại cung Tài Bạch trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
         "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
@@ -31929,7 +32043,7 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1Y19kdWM6MQ",
       "publication": "released",
-      "contentDigest": "919189b1fed35e755ddf43ac13f9eb1db0920c214f18355fee0c0697e52915cb",
+      "contentDigest": "3e54023d3ba8d31e2dc90e319fe393d9c406d51122c8d90e83134110269476f7",
       "publicContent": {
         "starId": "thien_luong",
         "palace": "phuc_duc",
@@ -31937,7 +32051,7 @@
         "polarity": "favourable",
         "paragraphs": [
           "Các mục mười hai cung đã kiểm tra không ghi mục riêng trực tiếp cho sao Thiên Lương tại cung Phúc Đức; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thiên Lương thuộc Nam đẩu, hành Thổ, hóa khí Ấm, trong bảng thuộc tính không ghi cung chủ quản cố định mà nêu vai trò chủ về thọ (hoặc Thọ tinh); các nét tính chất nền gắn với hình ảnh che chở, bảo vệ, sự thông minh, cương trực, lòng không thiên tư, ưa cứu giúp bố thí và phong thái đôn hậu, chững chạc, thanh tú.",
-          "Đặt nét nền ấy tại cung Phúc Đức (phúc phần và đời sống tinh thần): chỉ tham khảo đơn sao, không tự gộp chính tinh đồng cung hay mượn cung đối diện."
+          "Đặt nét nền hành Thổ, hóa khí Ấm, chủ thọ cùng khí chất cương trực không thiên tư, đôn hậu và ưa cứu giúp bố thí ấy vào cung Phúc Đức (phúc phần, tinh thần và nếp hưởng thụ nội tâm), suy dẫn đơn sao gợi mở đời sống tinh thần thiên về sự chững chạc, trọng nguyên tắc, coi trọng an ổn lâu dài và tìm sự thanh thản qua tinh thần che chở, chia sẻ hơn là phô trương. Phạm vi suy dẫn chỉ tham khảo đơn sao Thiên Lương tọa thủ, chưa gộp chính tinh đồng cung hay cát sát tinh hội chiếu."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Lương tọa thủ tại cung Phúc Đức trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
         "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
@@ -31955,7 +32069,7 @@
     {
       "candidateId": "v3u-UDI6dGhhdF9zYXQ6ZGllbl90cmFjaDox",
       "publication": "released",
-      "contentDigest": "d0b3690f3b71a1d2d902ae2d295fcda1f3c6e6291cc81c87bd5dd6149fc1722b",
+      "contentDigest": "30728bf97d6b4273e32c272156926541e72d88bb9070669c873303d98cd4d111",
       "publicContent": {
         "starId": "that_sat",
         "palace": "dien_trach",
@@ -31963,7 +32077,7 @@
         "polarity": "unfavourable",
         "paragraphs": [
           "Các mục mười hai cung đã kiểm tra không ghi mục riêng trực tiếp cho sao Thất Sát tại cung Điền Trạch; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thất Sát thuộc Nam đẩu, mang hai hành Hỏa và Kim, không ghi hóa khí hay cung chủ quản; về danh xưng có khác biệt chữ chép giữa các bản khi phần mô tả riêng và bảng tra bản chép đời Minh ghi là tướng tinh còn bảng tra bản chính ghi là giáng tinh hoặc hàng tinh; phần mô tả riêng ghi rằng ngoài trường hợp gặp Tử Vi thì ở các cung khác sao đều mang tính sát, đồng thời tả tính chất là nóng nảy, vui giận thất thường và làm việc tiến lui do dự.",
-          "Đặt nét nền ấy tại cung Điền Trạch (nhà đất, điền sản và nơi ở): chỉ tham khảo đơn sao, không tự gộp chính tinh đồng cung hay mượn cung đối diện."
+          "Đặt nét nền tính sát, khí chất nóng nảy, vui giận thất thường và sự tiến lui do dự ấy vào cung Điền Trạch (nhà đất, điền sản và sự ổn định nơi ở), suy dẫn đơn sao gợi mở môi trường cư trú và quá trình gây dựng, giữ gìn bất động sản dễ chịu sức ép thay đổi đột ngột, khó yên tĩnh phẳng lặng và dễ do dự trước các bước chuyển dịch chỗ ở. Phạm vi suy dẫn chỉ dừng ở đơn sao Thất Sát tọa thủ, không tự gộp chính tinh đồng cung hay mượn cung đối diện."
         ],
         "conditionVi": "Áp dụng khi sao Thất Sát tọa thủ tại cung Điền Trạch trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
         "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
@@ -31981,7 +32095,7 @@
     {
       "candidateId": "v3u-UDI6dGhhbV9sYW5nOnRhdF9hY2g6MQ",
       "publication": "released",
-      "contentDigest": "7e90de3c8524d227d8670fac98422043e890b499425b45bc350e73aeadff9b42",
+      "contentDigest": "09f806c812f8142979f0911c7a0b651fdef9217de85f22dc3d1bb5272496f559",
       "publicContent": {
         "starId": "tham_lang",
         "palace": "tat_ach",
@@ -31989,7 +32103,7 @@
         "polarity": "unfavourable",
         "paragraphs": [
           "Các mục mười hai cung đã kiểm tra không ghi mục riêng trực tiếp cho sao Tham Lang tại cung Tật Ách; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Tham Lang thuộc Bắc đẩu, mang ngũ hành có dị biệt giữa các nguồn (bảng tra ở bản chính và một bản chép từ ấn bản khác ghi cả Thủy và Mộc, còn phần mô tả riêng chỉ ghi Mộc), hóa khí thường hiểu là Đào hoa nhưng cụm chữ gốc trong bảng tra và phần mô tả riêng có nhiều cách tách câu (có thể đọc thành đào hoa mang ý sát, tách riêng Đào hoa và Sát, hoặc nối chữ Sát sang vế sau), và không ghi cung chủ quản cố định trong khi vai trò chủ họa phúc cũng còn dị biệt phụ thuộc cách tách câu ấy; phần mô tả riêng nêu rõ các nét tính chất nền bất lợi gồm tính khí không thường, lòng nhiều tính toán, làm việc gấp gáp không chịu được yên tĩnh, làm khéo hóa vụng và thích cờ bạc, hoa rượu.",
-          "Đặt nét nền ấy tại cung Tật Ách (sức khỏe, thể trạng và biến cố thân thể): chỉ tham khảo đơn sao, không tự gộp chính tinh đồng cung hay mượn cung đối diện."
+          "Đặt nét nền hóa khí thường hiểu là Đào hoa (cùng cách tách câu còn dị biệt quanh chữ Sát) và các nét tính khí không thường, gấp gáp không chịu yên tĩnh, thích cờ bạc hoa rượu, dễ làm khéo hóa vụng ấy vào cung Tật Ách (sức khỏe, thể trạng và biến cố thân thể), suy dẫn đơn sao giữ nguyên sắc thái cảnh báo cổ thư về nguy cơ suy hao thể lực hoặc phát sinh rắc rối từ nếp sinh hoạt thiếu điều độ, vội vã và khó giữ nhịp nghỉ ngơi ổn định. Phạm vi suy dẫn chỉ xét đơn sao Tham Lang tọa thủ, chưa gộp chính tinh đồng cung hay sát tinh hội chiếu."
         ],
         "conditionVi": "Áp dụng khi sao Tham Lang tọa thủ tại cung Tật Ách trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
         "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
@@ -32007,7 +32121,7 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6dGF0X2FjaDox",
       "publication": "released",
-      "contentDigest": "44659f2b4a8e77bf42f88af4c6086c5865e4e6ebc51c733b57d9b9ff7cddcc00",
+      "contentDigest": "3a5e0a696a95d51edf05d22f16eb760ea939b230f03642bf1661a41a88d036e8",
       "publicContent": {
         "starId": "thien_luong",
         "palace": "tat_ach",
@@ -32015,7 +32129,7 @@
         "polarity": "favourable",
         "paragraphs": [
           "Các mục mười hai cung đã kiểm tra không ghi mục riêng trực tiếp cho sao Thiên Lương tại cung Tật Ách; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thiên Lương thuộc Nam đẩu, hành Thổ, hóa khí Ấm, trong bảng thuộc tính không ghi cung chủ quản cố định mà nêu vai trò chủ về thọ (hoặc Thọ tinh); các nét tính chất nền gắn với hình ảnh che chở, bảo vệ, sự thông minh, cương trực, lòng không thiên tư, ưa cứu giúp bố thí và phong thái đôn hậu, chững chạc, thanh tú.",
-          "Đặt nét nền ấy tại cung Tật Ách (sức khỏe, thể trạng và biến cố thân thể): chỉ tham khảo đơn sao, không tự gộp chính tinh đồng cung hay mượn cung đối diện."
+          "Đặt nét nền hóa khí Ấm mang hình tượng che chở, bảo vệ cùng khí chất đôn hậu, điềm tĩnh ấy vào cung Tật Ách (sức khỏe, thể trạng và biến cố thân thể), suy dẫn đơn sao theo văn mạch cổ thư gợi mở khuynh hướng thiên về sự giữ gìn, điều hòa và khả năng ứng phó thận trọng trước các trở ngại thân thể, tuyệt đối không hiểu như lời bảo chứng miễn trừ bệnh tật. Phạm vi suy dẫn chỉ dừng ở đơn sao Thiên Lương tọa thủ, chưa gộp chính tinh đồng cung hay sát tinh hội chiếu."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Lương tọa thủ tại cung Tật Ách trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
         "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
@@ -32033,7 +32147,7 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpxdWFuX2xvYzox",
       "publication": "released",
-      "contentDigest": "72d233b889d4964ace5725e570f84611b4c0b0d7b4fe9829938d78ca87e99a96",
+      "contentDigest": "9768c0dbabfa02e7708b010570016aeeef1243b8ec107a8da54f5aec19520805",
       "publicContent": {
         "starId": "thien_dong",
         "palace": "quan_loc",
@@ -32041,7 +32155,7 @@
         "polarity": "favourable",
         "paragraphs": [
           "Hiện chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Đồng tại cung Quan Lộc; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thiên Đồng thuộc Nam đẩu, mang ngũ hành có dị biệt giữa các nguồn (cả bảng tra ở bản chính lẫn bảng tra ở bản khác đều ghi hai hành Thủy và Kim, còn phần mô tả riêng của sao chỉ ghi hành Thủy), hóa khí Phúc và chủ quản cung Phúc Đức (lưu ý chủ quản không bao giờ đồng nghĩa với tọa thủ); cơ sở cấu trúc lọc sạch này chỉ giữ sắc thái biểu tượng nền gắn với hóa khí Phúc và vai trò chủ cung Phúc Đức, không mang sang các phẩm chất phụ thuộc điều kiện nhập miếu hay lớp vấn đáp.",
-          "Đặt nét nền ấy tại cung Quan Lộc (công danh, chức vụ và nghề nghiệp): chỉ tham khảo đơn sao, không tự gộp chính tinh đồng cung hay mượn cung đối diện."
+          "Đặt sắc thái biểu tượng nền của sao Nam đẩu có hóa khí Phúc vào cung Quan Lộc (công danh, chức vụ và đường nghề nghiệp), suy dẫn đơn sao ở tầng cấu trúc lọc sạch chỉ giữ gam nền cát tường mang ý nghĩa phúc khí thay vì sát khí hay hình khắc, đồng thời tách rõ vai trò chủ quản cung Phúc Đức không đồng nghĩa mặc định khi tọa thủ tại Quan Lộc. Các phẩm chất phụ thuộc điều kiện nhập miếu, lớp vấn đáp, thiên can hay sát tinh đi kèm không được tự ý suy rộng tại đơn vị này."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Đồng tọa thủ tại cung Quan Lộc trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
         "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
@@ -32059,7 +32173,7 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fcGh1OnRoaWVuX2RpOjE",
       "publication": "released",
-      "contentDigest": "335bf5a566f403d5e9eeee99b30e77d78b74dde59e6d5bd614ceee7718e6602f",
+      "contentDigest": "164f831f81a3fc44f186bab70c7cc357f072a5772d12906886c31b8b058ce1be",
       "publicContent": {
         "starId": "thien_phu",
         "palace": "thien_di",
@@ -32067,7 +32181,7 @@
         "polarity": "favourable",
         "paragraphs": [
           "Hiện chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Phủ tại cung Thiên Di; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thiên Phủ thuộc Nam đẩu, hành Thổ; về hóa khí có nhiều cách đọc chưa thống nhất giữa các nguồn (có cách hiểu hóa khí là Lệnh tức hiệu lệnh, có cách hiểu Lệnh tinh là danh hiệu của sao, lại có nguồn không dùng thuật ngữ hóa khí mà chỉ mô tả vai trò đứng đầu giữ hiệu lệnh ở Nam đẩu); về cung chủ quản, bảng tra ở bản chính và bản khác ghi hai cung Tài Bạch và Điền Trạch trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (lưu ý chủ quản không bao giờ đồng nghĩa với tọa thủ); phần mô tả riêng nêu các nét tính chất nền gồm tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến.",
-          "Đặt nét nền ấy tại cung Thiên Di (xuất hành, đi lại và môi trường ngoài): chỉ tham khảo đơn sao, không tự gộp chính tinh đồng cung hay mượn cung đối diện."
+          "Đặt nét nền hành Thổ, khí tượng giữ hiệu lệnh Nam đẩu cùng tính ôn hòa, thông minh, học rộng và cơ biến ấy vào cung Thiên Di (xuất hành, giao tiếp xã hội và môi trường bên ngoài), suy dẫn đơn sao gợi mở tác phong ra ngoài chững chạc, khéo ứng xử, giữ chuẩn mực và dễ tạo độ tin cậy khi giao thiệp. Phạm vi suy dẫn chỉ tham khảo đơn sao Thiên Phủ tọa thủ, chưa gộp chính tinh đồng cung hay sát tinh hội chiếu."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Phủ tọa thủ tại cung Thiên Di trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
         "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
@@ -32085,7 +32199,7 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fcGh1OnBodV90aGU6MQ",
       "publication": "released",
-      "contentDigest": "38f85435f65f1ae22886704e9149de8596d764ed2ae310247305b7503af4b8b0",
+      "contentDigest": "bfc753f52840b879ca197e0a0147f10313123b588762672dfb423e91a3859ac3",
       "publicContent": {
         "starId": "thien_phu",
         "palace": "phu_the",
@@ -32093,7 +32207,7 @@
         "polarity": "favourable",
         "paragraphs": [
           "Hiện chưa có diễn giải sách cổ riêng được phát hành cho sao Thiên Phủ tại cung Phu Thê; đây là suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao. Theo hồ sơ nguồn, Thiên Phủ thuộc Nam đẩu, hành Thổ; về hóa khí có nhiều cách đọc chưa thống nhất giữa các nguồn (có cách hiểu hóa khí là Lệnh tức hiệu lệnh, có cách hiểu Lệnh tinh là danh hiệu của sao, lại có nguồn không dùng thuật ngữ hóa khí mà chỉ mô tả vai trò đứng đầu giữ hiệu lệnh ở Nam đẩu); về cung chủ quản, bảng tra ở bản chính và bản khác ghi hai cung Tài Bạch và Điền Trạch trong khi phần mô tả riêng chỉ nêu cung Tài Bạch (lưu ý chủ quản không bao giờ đồng nghĩa với tọa thủ); phần mô tả riêng nêu các nét tính chất nền gồm tính tình ôn hòa, thông minh, tuấn tú, học rộng và cơ biến.",
-          "Đặt nét nền ấy tại cung Phu Thê (hôn nhân, lứa đôi và sự hòa hợp): chỉ tham khảo đơn sao, không tự gộp chính tinh đồng cung hay mượn cung đối diện."
+          "Đặt nét nền hành Thổ, khí tượng giữ hiệu lệnh Nam đẩu cùng tính ôn hòa, thông minh, học rộng và cơ biến ấy vào cung Phu Thê (hôn nhân, lứa đôi và cách tổ chức đời sống chung), suy dẫn đơn sao gợi mở khuynh hướng quan hệ vợ chồng đề cao sự chững chạc, ổn định, khả năng quán xuyến và ứng xử điềm đạm. Phạm vi suy dẫn chỉ tham khảo đơn sao Thiên Phủ tọa thủ, chưa gộp chính tinh đồng cung hay sát tinh hội chiếu."
         ],
         "conditionVi": "Áp dụng khi sao Thiên Phủ tọa thủ tại cung Phu Thê trên lá số gốc (không tính chiếu, hội hay giáp cung) và chưa có diễn giải sách cổ riêng được phát hành.",
         "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; cần xét tổng thể lá số.",
@@ -35884,6 +35998,56 @@
         "sourceExplanationVi": "Ứng dụng tách riêng vế gia hung tinh, hao tinh và Hóa Kỵ khỏi vế độc thủ vượng tướng (còn giữ mở do chưa có quy ước miếu vượng cho Tả Phù). Quy ước ứng dụng gắn chữ Hao với cặp Đại Hao – Tiểu Hao thuộc vòng Bác Sĩ; các trường phái cổ học khác còn có cách hiểu chữ Hao là Tuế Phá (vòng Thái Tuế), là hóa khí Hao của Phá Quân, hoặc chỉ tính riêng Đại Hao. Theo quy ước chữ gia và đối chiếu 5 bảng Tứ Hóa, đồng cung kích hoạt xác định, đối cung giữ chưa xác định.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Tả Phù tại cung Nô Bộc gia thêm sát tinh, hao tinh hoặc Hóa Kỵ tại bản cung. Ý nghĩa chung của sao Tả Phù xem tại mục kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc (mục Tả Phù).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6ZGlhX2tpZXA6bWVuaDoz",
+      "publication": "released",
+      "contentDigest": "c19f0a234dee75c82f21cb072456b63784f58cb08a81c98452a9252980522ac5",
+      "publicContent": {
+        "starId": "dia_kiep",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, bài ca Địa Kiếp nhập Mệnh cát hung quyết), Địa Kiếp vốn sinh bệnh tật, vào cung Mệnh gặp nhau thì lắm điều buồn phiền lo âu; nếu ngay trong cung Mệnh lại đồng cung gặp Kình Dương hoặc Hỏa Tinh thì vất vả gìn giữ gia đạo và phải đề phòng chuyện bất ổn trong nhà."
+        ],
+        "conditionVi": "Địa Kiếp tọa thủ tại cung Mệnh và đồng cung ngay tại Mệnh có Kình Dương hoặc Hỏa Tinh (đúng nghĩa cụm tại kỳ trung chỉ cùng ở một cung Mệnh).",
+        "exclusionVi": "Không có vế loại trừ riêng trong câu thơ này; bài ca Địa Kiếp nhập Mệnh cát hung quyết đứng độc lập với câu văn xuôi nữ mệnh ở dòng phía trên và không gộp vế tam phương hay đối cung.",
+        "cautionVi": "Đây là lời cảnh báo truyền thống về bệnh tật và nỗi vất vả gia đạo trong ca quyết cổ thư Tử Vi, không phải chẩn đoán y khoa hay kết luận cố định về thân thể và hôn nhân.",
+        "sourceExplanationVi": "Câu ca quyết Địa Kiếp nhập Mệnh ghi thẳng sắc thái sinh bệnh tật và nhiều ưu phiền khi Địa Kiếp đóng Mệnh, nhấn mạnh thêm vế đồng cung Kình Dương hoặc Hỏa Tinh tại chính cung Mệnh thì nhọc nhằn giữ nhà và cần phòng chuyện nội thất.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Địa Kiếp cùng Kình Dương hoặc Hỏa Tinh đồng tọa ngay tại cung Mệnh; chiếu hay hội từ cung khác không tính là đồng cung. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, bài ca Địa Kiếp nhập Mệnh cát hung quyết.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bG9jX3Rvbjp0YWlfYmFjaDoy",
+      "publication": "released",
+      "contentDigest": "e48a45f7391b71aad923b89d05bdd8ae5d7a990429d93fbe129daa8695506105",
+      "publicContent": {
+        "starId": "loc_ton",
+        "palace": "tai_bach",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), vế sau của mục Lộc Tồn viết rằng khi gặp Dương, Đà, Hỏa, Linh, Không, Kiếp, Hao, Kỵ thì trước không có, về sau mới dần tạo dựng được của cải. Theo quy ước vùng kiểm tra tại bản cung của hệ thống, lời luận này được kích hoạt khi Lộc Tồn tọa thủ tại cung Tài Bạch có đồng cung ít nhất một trong các sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ ngay tại cung Tài Bạch và ngay tại bản cung có ít nhất một trong các sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ (riêng Hóa Kỵ chỉ xét tại bản cung Tài Bạch và yêu cầu đồng thuận giữa năm bảng Tứ Hóa). Theo hình học an sao chuẩn, Kình Dương và Đà La luôn giáp Lộc Tồn còn Đại Hao và Tiểu Hao vòng Bác Sĩ luôn vuông góc Lộc Tồn nên không đồng cung với Lộc Tồn (đồng thời ghi nhận thuyết trường phái coi Hao là Tuế Phá vòng Thái Tuế hoặc hóa khí hao của Phá Quân).",
+        "exclusionVi": "Đơn vị này chỉ kích hoạt vế trước không sau có khi bản cung Tài Bạch có ít nhất một trong các sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ đồng thuận. Theo quy ước vùng kiểm tra tại bản cung: nếu bốn sát tinh Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp vắng mặt ở Tài Bạch nhưng xuất hiện ở đối cung Phúc Đức thì hệ thống giữ trạng thái chưa xác định; riêng Hóa Kỵ chỉ kiểm tra tại bản cung Tài Bạch nên Hóa Kỵ xuất hiện ở đối cung Phúc Đức khi bảng Tứ Hóa đồng thuận không kích hoạt đơn vị này và không bị giữ chưa xác định. Khi bản cung Tài Bạch và đối cung Phúc Đức đều không có bốn sát tinh trên nhưng năm bảng Tứ Hóa bất đồng vị trí Hóa Kỵ và có sao tranh chấp Hóa Kỵ đóng tại chính cung Tài Bạch (chẳng hạn năm can Canh có Thiên Đồng hoặc Thiên Tướng tại Tài Bạch), hệ thống giữ trạng thái chưa xác định. Nếu các sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ chỉ nằm ở hai cung tam hợp (Mệnh, Quan Lộc) ngoài Tài Bạch và Phúc Đức thì đơn vị này không kích hoạt theo quy ước bản cung, dù cách luận cổ rộng theo tam phương tứ chính vẫn có thể xét đến chúng. Trường hợp Tài Bạch sạch sát kỵ được xét ở đơn vị Lộc Tồn tại Tài Bạch cùng dòng.",
+        "cautionVi": "Đây là lời luận truyền thống trong sách cổ phản ánh nhịp tụ tài gian nan ban đầu rồi mới có về sau, không phải cam kết hay dự đoán cố định về tài sản cá nhân. Việc thu hẹp vế gặp sát kỵ về bản cung Tài Bạch là quy ước kỹ thuật của hệ thống; các cách đọc cổ rộng theo tam phương tứ chính hoặc đối cung Phúc Đức có thể khác.",
+        "sourceExplanationVi": "Vế sau của mục Lộc Tồn tại Tài Bạch dùng chuỗi liệt kê quen thuộc gồm tám tên hung tinh và Hao Kỵ mà nguyên văn không ghi rõ phạm vi bản cung hay hội chiếu; hệ thống áp dụng quy ước vùng kiểm tra tại bản cung cho từng sao, thuyết minh rõ các cặp bất khả thi hình học của Kình Đà và Song Hao vòng Bác Sĩ, đồng thời giữ ranh giới với đối cung Phúc Đức và hai cung tam hợp Mệnh, Quan Lộc.",
+        "relationNoticeVi": "Lời luận này áp dụng theo quy ước bản cung khi Lộc Tồn tọa thủ tại cung Tài Bạch cùng Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ; các sao này đóng riêng ở hai cung tam hợp (Mệnh, Quan Lộc) không kích hoạt đơn vị này theo quy ước hệ thống, còn trường hợp Tài Bạch sạch sát kỵ được xét song song ở đơn vị phú túc cùng dòng. Ý nghĩa chung của Lộc Tồn xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "provenance": {

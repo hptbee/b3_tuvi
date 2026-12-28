@@ -39,7 +39,7 @@ const ttUnit = n => `M3:menh:thien_tuong:${n}`;
 const LT_SELECTION = Object.freeze({starId: 'liem_trinh', palaceId: 'menh'});
 const TA_SELECTION = Object.freeze({starId: 'thai_am', palaceId: 'menh'});
 const ltUnit = n => n.startsWith('P3:') ? n : `M3:menh:liem_trinh:${n}`;
-const taUnit = n => `M3:menh:thai_am:${n}`;
+const taUnit = n => n.startsWith('P3:') ? n : `M3:menh:thai_am:${n}`;
 const input = (day, month, year, hour, gender) => ({day, month, year, hour, gender});
 // [input, availability, undetermined, served unit suffixes in artifact order]
 const CASES = Object.freeze([
@@ -57,7 +57,7 @@ const CASES = Object.freeze([
 ]);
 // Vu Khuc / Menh: verified real-chart outcomes. [label, input, availability, undetermined, served unit suffixes in artifact order]
 const VU_CASES = Object.freeze([
-    ['03a then 04a + Tham Vũ Đồng Hành (P3)', input(19, 3, 1969, 16, 1), 'released', true, ['03a', '04a', 'P3:formation:tham_vu_dong_hanh:1']],
+    ['03a then 04a + Tham Vũ Đồng Hành & Minh Lộc Ám Lộc (P3)', input(19, 3, 1969, 16, 1), 'released', true, ['03a', '04a', 'P3:formation:tham_vu_dong_hanh:1', 'P3:formation:am_loc:1']],
     ['03a with convention-dependent 04a', input(10, 1, 1960, 4, 1), 'released', true, ['03a']],
     ['04a only + Tham Vũ Đồng Hành (P3)', input(24, 3, 1965, 16, 1), 'released', true, ['04a', 'P3:formation:tham_vu_dong_hanh:1']],
     ['female chart: 03a contested by a live peer; only the D-8a 02 is served, the chart stays undetermined', input(24, 5, 2004, 14, -1), 'released', true, ['02']],
@@ -93,8 +93,8 @@ const LT_CASES = Object.freeze([
 ]);
 const TA_CASES = Object.freeze([
     ['05a', input(12, 12, 1992, 10, -1), 'released', true, ['05a']],
-    ['05b', input(8, 5, 2005, 12, -1), 'released', false, ['05b', '02']],
-    ['05a then 05b', input(27, 1, 1969, 4, 1), 'released', false, ['05a', '05b', '02']],
+    ['05b + Nguyệt Lãng Thiên Môn (P3)', input(8, 5, 2005, 12, -1), 'released', false, ['05b', '02', 'P3:formation:nguyet_lang_thien_mon:1']],
+    ['05a then 05b + Nguyệt Lãng Thiên Môn (P3)', input(27, 1, 1969, 4, 1), 'released', false, ['05a', '05b', '02', 'P3:formation:nguyet_lang_thien_mon:1']],
     ['05a contested by the Mao solitary-and-short-lived peer; only the D-8a 02 is served', input(13, 4, 1988, 0, 1), 'released', true, ['02']],
     ['Thai Am in Menh, only the D-8a 02 applies', input(10, 9, 1991, 12, -1), 'released', false, ['02']],
     ['Thai Am not matching a released placement', input(12, 3, 2002, 14, -1), 'no_applicable', false, []],
@@ -194,7 +194,7 @@ test('committed artifact: every earlier release preserved except the six OD-PP-1
     // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
     // 42 with the seven D-8a Menh cohort-2 records served under decision; 36 once the six commissioned post-publication
     // rejections (OD-PP-1: Pha Quan 04a, 05, 07, 12, 14 and That Sat 19) withhold their records (AI_REJECTED).
-    assert.equal(V3_COMMITTED_RELEASED.length, 400 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A/B/C, Wave 5-7.2, isolated M3:menh:that_sat:19, P2:cu_mon:tu_tuc:2 replacing :1, Phase B1-B3, Phase 4 P3/EXP-1/EXP-23, W10-C/W11-3/W12-1/W12-3/W13-1, Phase 8B (+14), Phase 9C-K1 (+21), Phase 9C-K2 (+46) promotions, and all committed supporting contextual units');
+    assert.equal(V3_COMMITTED_RELEASED.length, 407 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A/B/C, Wave 5-7.2, isolated M3:menh:that_sat:19, P2:cu_mon:tu_tuc:2 replacing :1, Phase B1-B3, Phase 4 P3/EXP-1/EXP-23, W10-C/W11-3/W12-1/W12-3/W13-1, Phase 8B (+14), Phase 9C-K1 (+21), Phase 9C-K2 (+46), Phase 9D+9E-04 (+5 P3 +2 supporting) promotions, and all committed supporting contextual units');
     const PP1_WITHHELD = ['P2M3:pha_quan:menh:04a', 'P2M3:pha_quan:menh:05', 'P2M3:pha_quan:menh:07', 'P2M3:pha_quan:menh:12', 'P2M3:pha_quan:menh:14'];
     for (const id of PP1_WITHHELD) assert.equal(candidate(id).publication, 'withheld', id);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, PP1_WITHHELD.includes(id) ? 'withheld' : 'released', id);

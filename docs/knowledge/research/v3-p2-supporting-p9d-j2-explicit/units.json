@@ -1,0 +1,242 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "witnessFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "independentOfJ2": null
+  },
+  "units": [
+    {
+      "unitId": "P2:dia_kiep:menh:3",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "dia_kiep",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 502,
+        "endLine": 502,
+        "lfSpanSha256": "178235444cc94a88555a5cb9affc9a5133548bf8792f66c50b2ffc3c843fd266"
+      },
+      "clause": "地劫從來生發疾，命中相遇多啾唧，若遇羊火在其中，辛苦持家防內室。",
+      "baseSegments": [
+        "地劫從來生發疾，命中相遇多啾唧，若遇羊火在其中，辛苦持家防內室。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, bài ca Địa Kiếp nhập Mệnh cát hung quyết), Địa Kiếp vốn sinh bệnh tật, vào cung Mệnh gặp nhau thì lắm điều buồn phiền lo âu; nếu ngay trong cung Mệnh lại đồng cung gặp Kình Dương hoặc Hỏa Tinh thì vất vả gìn giữ gia đạo và phải đề phòng chuyện bất ổn trong nhà.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "WELLBEING",
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dia_kiep"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "hoa_tinh"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-SUPCTX-S4/1#PRE553-MENH"
+      ],
+      "notes": null,
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:tai_bach:2",
+      "source": "SUPPORTING_TOAN_THU_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "loc_ton",
+      "palace": "tai_bach",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 656,
+        "endLine": 656,
+        "lfSpanSha256": "2159c437b482049978e105c5b64b60970861e386a76a6520338453062c55fea1"
+      },
+      "clause": "祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。",
+      "baseSegments": [
+        "祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), khi Lộc Tồn tọa thủ tại cung Tài Bạch mà đồng cung gặp Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc Hóa Kỵ (nằm trong công thức liệt kê Dương Đà Hỏa Linh Không Kiếp Hao Kỵ của vế sau) thì sách cổ luận trước không có, về sau mới dần tạo dựng được của cải.",
+      "valence": "MIXED",
+      "domains": [
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "loc_ton"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "supctx_zone_tail",
+                "target": "tai_bach",
+                "hostStarId": "loc_ton",
+                "verb": "gia",
+                "mode": "adverse_only",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep",
+                  "dai_hao",
+                  "tieu_hao"
+                ]
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_ky"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[0]",
+          "op": "supctx_zone_tail",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+        "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+        "MDC-D3/1#L-10",
+        "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+        "MDC-P2-HAO/1#OD-P2-HAO-01",
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "notes": null,
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    }
+  ]
+}
