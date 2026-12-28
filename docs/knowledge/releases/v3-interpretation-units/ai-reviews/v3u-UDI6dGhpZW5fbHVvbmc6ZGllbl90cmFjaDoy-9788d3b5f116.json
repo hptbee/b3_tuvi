@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6ZGllbl90cmFjaDoy",
+  "reviewedDigest": "9788d3b5f116c6830876c6001ba084a139992387b08839092396ac2390d51372",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T13:40:55Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_luong:dien_trach:2",
+          "text": "Verified directly against cited derived-juan2.txt lines and units.json AST."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. J2:778 co-host clause is faithfully rendered at mixed polarity keeping both initial difficulty and later ease, with neutral parallel reference to J2:771 reciprocal Thiên Đồng entry. Exact 1:1 AST-to-prose parity holds across same_palace [thien_luong, thien_dong] at Điền Trạch (Dần or Thân), 6-malefic host exclusion, opposite-palace 6-malefic UNRESOLVED, 4-star Điền Trạch CO-1 UNRESOLVED (Văn Xương, Văn Khúc, Tả Phù, Lộc Tồn), and trine non-evaluation. Zero raw Han, Rule G passes, and sourceAuthentication/rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://a401dd7a-bd13-4de6-9aa3-c19864fc1791 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=33d336e22fb67db43a4de02a5b588dccaf3333aceff09a8404b214e21eb9ce97; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

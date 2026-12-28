@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildWave12ConsistencyReport, REPORT_PATH } from './build-and-verify.mjs';
 
 export const HISTORICAL_DIGEST = 'b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7';
-export const REFRESHED_DIGEST = 'c27a13e1abe5f49af4388ab4454962cd61cb06c1c3df7ee65044dee9b744fbf5';
+export const REFRESHED_DIGEST = 'a49ffc26038779686db1e6f91d9b594ddc38c68cc84df8c538fd7526592c1532';
 export const HISTORICAL_REPORT_PATH = fileURLToPath(new URL('./m6m7-consistency-report.pr986.snapshot.json', import.meta.url));
 const canonical = value => Array.isArray(value) ? value.map(canonical)
     : value !== null && typeof value === 'object'
@@ -30,7 +30,7 @@ const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
 
 // The original PR #986 snapshot and refreshed report are authenticated separately.
 // Live comparison excludes only the file scan counts and fingerprintM6Software()-derived digests (plus enclosing reportDigest),
-// and accepts only the three audited W12-C06 synthesisDigest pins above.
+// and accepts only the four audited W12-C06 synthesisDigest pins above.
 // Neither object is modified, and no historical digest is attributed to the live report.
 export function verifyLiveSuccessor(historical, refreshed, live) {
     const historicalAuthentic = historical?.reportDigest === HISTORICAL_DIGEST

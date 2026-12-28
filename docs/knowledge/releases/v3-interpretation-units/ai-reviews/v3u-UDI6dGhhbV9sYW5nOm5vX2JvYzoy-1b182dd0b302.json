@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOm5vX2JvYzoy",
+  "reviewedDigest": "1b182dd0b3028be2186ea5da1b4ba630ba386e39d79755ae805d8597bd5b3e5c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T13:40:55Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:tham_lang:no_boc:2",
+          "text": "Verified directly against cited derived-juan2.txt lines and units.json AST."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. J2:721 solo opening and adjacent hãm qualifier are faithfully rendered with unsoftened unfavourable polarity. Exact 1:1 AST-to-prose parity holds across host_stars exact [tham_lang], MDC-P2BR/1#P2-BR brightness exclusion (Tý, Ngọ, Thân, Tuất active; Tỵ, Hợi hãm excluded; Dần, Thìn J2:57 nhàn overlay UNRESOLVED), 6-malefic host exclusion, opposite-palace 6-malefic UNRESOLVED, 5-star Nô Bộc CO-1 UNRESOLVED, and trine non-evaluation, with neutral disclosure of the truncated Tử Vi segment in J2:721 and Toàn Thư vs Tân Biên brightness attribution. Zero raw Han, Rule G passes, and sourceAuthentication/rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://a401dd7a-bd13-4de6-9aa3-c19864fc1791 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=33d336e22fb67db43a4de02a5b588dccaf3333aceff09a8404b214e21eb9ce97; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

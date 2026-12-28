@@ -194,7 +194,7 @@ test('committed artifact: every earlier release preserved except the six OD-PP-1
     // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
     // 42 with the seven D-8a Menh cohort-2 records served under decision; 36 once the six commissioned post-publication
     // rejections (OD-PP-1: Pha Quan 04a, 05, 07, 12, 14 and That Sat 19) withhold their records (AI_REJECTED).
-    assert.equal(V3_COMMITTED_RELEASED.length, 354 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A/B/C, Wave 5-7.2, isolated M3:menh:that_sat:19, P2:cu_mon:tu_tuc:2 replacing :1, Phase B1-B3, Phase 4 P3/EXP-1/EXP-23, W10-C/W11-3/W12-1/W12-3/W13-1, Phase 8B (+14), Phase 9C-K1 (+21) promotions, and all committed supporting contextual units');
+    assert.equal(V3_COMMITTED_RELEASED.length, 400 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'plus Wave A/B/C, Wave 5-7.2, isolated M3:menh:that_sat:19, P2:cu_mon:tu_tuc:2 replacing :1, Phase B1-B3, Phase 4 P3/EXP-1/EXP-23, W10-C/W11-3/W12-1/W12-3/W13-1, Phase 8B (+14), Phase 9C-K1 (+21), Phase 9C-K2 (+46) promotions, and all committed supporting contextual units');
     const PP1_WITHHELD = ['P2M3:pha_quan:menh:04a', 'P2M3:pha_quan:menh:05', 'P2M3:pha_quan:menh:07', 'P2M3:pha_quan:menh:12', 'P2M3:pha_quan:menh:14'];
     for (const id of PP1_WITHHELD) assert.equal(candidate(id).publication, 'withheld', id);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, PP1_WITHHELD.includes(id) ? 'withheld' : 'released', id);
@@ -298,7 +298,8 @@ test('real HTTP: Thien Luong / No Boc serves the released Ref001 co-host unit on
     assert.equal(hit.body.availability, 'released');assert.equal(hit.body.undetermined, false);
     assert.deepEqual(hit.body.interpretations, [{...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}]);
     const miss = await h.post('', {input: {day: 5, month: 1, year: 1980, hour: 8, gender: 1}, selection});
-    assert.equal(miss.body.availability, 'no_applicable');assert.deepEqual(miss.body.interpretations, []);
+    // P2:thien_luong:no_boc:2 (co-host Thien Co) does not apply; newly released solo peer P2:thien_luong:no_boc:3 (P9C-K2) fails closed to not_evaluable on this chart's unresolved tam-phuong malefic exclusion.
+    assert.equal(miss.body.availability, 'not_evaluable');assert.deepEqual(miss.body.interpretations, []);
     privacy(hit.text, 'thien_luong no_boc');
 });
 
@@ -319,18 +320,19 @@ test('real HTTP: Thien Tuong / Quan Loc serves the released Ref001 co-host unit 
 test('real HTTP: the Ref001 co-host cohort (Pha Quan+Vu Khuc at Phu The, Tham Lang+Tu Vi and Liem Trinh+Pha Quan at Phuc Duc) serves only with the named co-host', async t => {
     const h = await host(t);
     const cases = [
-        ['P2:pha_quan:phu_the:2', {starId: 'pha_quan', palaceId: 'phu_the'}, {day: 25, month: 5, year: 1980, hour: 8, gender: 1}, {day: 5, month: 1, year: 1980, hour: 8, gender: 1}],
-        ['P2:tham_lang:phuc_duc:3', {starId: 'tham_lang', palaceId: 'phuc_duc'}, {day: 25, month: 5, year: 1980, hour: 8, gender: 1}, {day: 5, month: 1, year: 1980, hour: 8, gender: 1}],
-        ['P2:liem_trinh:phuc_duc:5', {starId: 'liem_trinh', palaceId: 'phuc_duc'}, {day: 25, month: 1, year: 1980, hour: 12, gender: 1}, {day: 5, month: 1, year: 1980, hour: 0, gender: 1}]
+        // On 1980-01-05 h8, Pha Quan is solo at Phu The: P2:pha_quan:phu_the:2 (with Vu Khuc) does not apply, while newly released solo peer P2:pha_quan:phu_the:4 (P9C-K2) fails closed to not_evaluable.
+        ['P2:pha_quan:phu_the:2', {starId: 'pha_quan', palaceId: 'phu_the'}, {day: 25, month: 5, year: 1980, hour: 8, gender: 1}, {day: 5, month: 1, year: 1980, hour: 8, gender: 1}, 'not_evaluable'],
+        ['P2:tham_lang:phuc_duc:3', {starId: 'tham_lang', palaceId: 'phuc_duc'}, {day: 25, month: 5, year: 1980, hour: 8, gender: 1}, {day: 5, month: 1, year: 1980, hour: 8, gender: 1}, 'no_applicable'],
+        ['P2:liem_trinh:phuc_duc:5', {starId: 'liem_trinh', palaceId: 'phuc_duc'}, {day: 25, month: 1, year: 1980, hour: 12, gender: 1}, {day: 5, month: 1, year: 1980, hour: 0, gender: 1}, 'no_applicable']
     ];
-    for (const [id, selection, hitInput, missInput] of cases) {
+    for (const [id, selection, hitInput, missInput, missAvailability] of cases) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id));
         assert.equal(c.publication, 'released', id);
         const hit = await h.post('', {input: hitInput, selection});
         assert.equal(hit.body.availability, 'released', id);assert.equal(hit.body.undetermined, false, id);
         assert.deepEqual(hit.body.interpretations, [{...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}], id);
         const miss = await h.post('', {input: missInput, selection});
-        assert.equal(miss.body.availability, 'no_applicable', id);assert.deepEqual(miss.body.interpretations, [], id);
+        assert.equal(miss.body.availability, missAvailability, id);assert.deepEqual(miss.body.interpretations, [], id);
         privacy(hit.text, id);
     }
 });

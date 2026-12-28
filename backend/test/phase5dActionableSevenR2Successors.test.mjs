@@ -295,8 +295,8 @@ test('Phase 5D reconciliation rejects cross-release substitution of the reported
 });
 
 test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legitimately RELEASED while 8 historical units stay WITHHELD', () => {
-    assert.equal(artifact.candidates.length, 1309);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1301);
+    assert.equal(artifact.candidates.length, 1355);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1347);
     assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, 8);
 
     const expectedReleased = [
@@ -484,7 +484,7 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
         };
     };
 
-    // Positive: +1 frontendTestFiles (109), +1 backendSerialTests (14), live P9C-K1 release counts (1309/1301/8).
+    // Positive: +1 frontendTestFiles (109), +1 backendSerialTests (14), live P9C-K2 release counts (1355/1347/8).
     const baseReg = validateRegistry();
     const promotedRead = makePromotedFixture();
     const posRes = verifyReconciliation(reconciliation, promotedRead, {
@@ -492,8 +492,8 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
         registry: { ...baseReg, serialCount: 14 },
     });
     assert.equal(posRes.ok, true);
-    assert.equal(posRes.v3Total, 1309);
-    assert.equal(posRes.v3Released, 1301);
+    assert.equal(posRes.v3Total, 1355);
+    assert.equal(posRes.v3Released, 1347);
     assert.equal(posRes.v3Withheld, 8);
 
     // Negative control: unmotivated editorial revision (no motivating rejection on historical digest) must be rejected.

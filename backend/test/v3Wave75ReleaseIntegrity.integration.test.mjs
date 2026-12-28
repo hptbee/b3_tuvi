@@ -301,6 +301,53 @@ function collectSeedInputs() {
         { year: 1970, month: 7, day: 1, hour: 4, gender: 1 },   // P2:liem_trinh:tai_bach:2
         { year: 1971, month: 4, day: 1, hour: 10, gender: 1 },  // P2:liem_trinh:tai_bach:3
         { year: 1974, month: 6, day: 13, hour: 0, gender: 1 },  // P2:liem_trinh:thien_di:2
+    // Phase 9C-K2 (major-p9c-k2-phuthe-secondary8-depth) 46 pure-J2 major depth units
+        { year: 1972, month: 2, day: 13, hour: 8, gender: -1 }, // P2:tu_vi:tai_bach:3
+        { year: 1971, month: 2, day: 25, hour: 0, gender: 1 }, // P2:thai_duong:phu_the:2
+        { year: 1971, month: 10, day: 1, hour: 0, gender: 1 }, // P2:vu_khuc:phu_the:2
+        { year: 1970, month: 2, day: 13, hour: 0, gender: -1 }, // P2:thien_dong:phu_the:2
+        { year: 1970, month: 4, day: 19, hour: 0, gender: -1 }, // P2:thien_dong:phu_the:3
+        { year: 1976, month: 11, day: 25, hour: 12, gender: 1 }, // P2:tham_lang:phu_the:3
+        { year: 1972, month: 6, day: 7, hour: 12, gender: -1 }, // P2:cu_mon:phu_the:2
+        { year: 1971, month: 3, day: 13, hour: 0, gender: -1 }, // P2:cu_mon:phu_the:3
+        { year: 1970, month: 5, day: 1, hour: 8, gender: 1 }, // P2:thien_tuong:phu_the:2
+        { year: 1970, month: 4, day: 25, hour: 0, gender: -1 }, // P2:thien_tuong:phu_the:3
+        { year: 1970, month: 6, day: 19, hour: 8, gender: -1 }, // P2:thien_luong:phu_the:3
+        { year: 1970, month: 3, day: 7, hour: 12, gender: 1 }, // P2:that_sat:phu_the:3
+        { year: 1970, month: 2, day: 19, hour: 12, gender: -1 }, // P2:pha_quan:phu_the:4
+        { year: 1972, month: 4, day: 1, hour: 12, gender: -1 }, // P2:pha_quan:phu_the:5
+        { year: 1970, month: 12, day: 19, hour: 8, gender: -1 }, // P2:thien_phu:tu_tuc:3
+        { year: 1970, month: 9, day: 7, hour: 8, gender: 1 }, // P2:thien_phu:tu_tuc:4
+        { year: 1972, month: 9, day: 19, hour: 20, gender: 1 }, // P2:liem_trinh:tu_tuc:2
+        { year: 1970, month: 5, day: 7, hour: 16, gender: 1 }, // P2:liem_trinh:tu_tuc:3
+        { year: 1970, month: 6, day: 13, hour: 8, gender: -1 }, // P2:vu_khuc:tu_tuc:2
+        { year: 1972, month: 12, day: 7, hour: 0, gender: -1 }, // P2:vu_khuc:tu_tuc:3
+        { year: 1970, month: 5, day: 13, hour: 4, gender: 1 }, // P2:tu_vi:huynh_de:2
+        { year: 1970, month: 3, day: 19, hour: 20, gender: 1 }, // P2:tu_vi:huynh_de:3
+        { year: 1974, month: 3, day: 1, hour: 4, gender: 1 }, // P2:thien_dong:huynh_de:2
+        { year: 1970, month: 3, day: 1, hour: 16, gender: 1 }, // P2:pha_quan:huynh_de:2
+        { year: 1972, month: 4, day: 19, hour: 12, gender: -1 }, // P2:pha_quan:huynh_de:3
+        { year: 1971, month: 12, day: 25, hour: 0, gender: 1 }, // P2:vu_khuc:phu_mau:2
+        { year: 1976, month: 2, day: 19, hour: 0, gender: -1 }, // P2:vu_khuc:phu_mau:3
+        { year: 1970, month: 2, day: 13, hour: 8, gender: -1 }, // P2:thien_phu:phu_mau:2
+        { year: 1970, month: 8, day: 7, hour: 20, gender: -1 }, // P2:liem_trinh:phu_mau:2
+        { year: 1971, month: 2, day: 13, hour: 12, gender: 1 }, // P2:thai_duong:no_boc:3
+        { year: 1970, month: 2, day: 1, hour: 8, gender: -1 }, // P2:thai_duong:no_boc:4
+        { year: 1970, month: 1, day: 13, hour: 16, gender: 1 }, // P2:thien_dong:no_boc:4
+        { year: 1970, month: 2, day: 1, hour: 12, gender: -1 }, // P2:tham_lang:no_boc:2
+        { year: 1970, month: 7, day: 19, hour: 12, gender: 1 }, // P2:thien_luong:no_boc:3
+        { year: 1970, month: 2, day: 25, hour: 20, gender: -1 }, // P2:tu_vi:phuc_duc:2
+        { year: 1970, month: 5, day: 25, hour: 4, gender: 1 }, // P2:thien_dong:phuc_duc:3
+        { year: 1970, month: 2, day: 19, hour: 20, gender: -1 }, // P2:thien_co:phuc_duc:2
+        { year: 1970, month: 3, day: 7, hour: 8, gender: 1 }, // P2:cu_mon:phuc_duc:2
+        { year: 1971, month: 4, day: 25, hour: 16, gender: 1 }, // P2:thien_tuong:phuc_duc:2
+        { year: 1970, month: 3, day: 13, hour: 8, gender: 1 }, // P2:thien_luong:dien_trach:2
+        { year: 1972, month: 12, day: 13, hour: 0, gender: -1 }, // P2:tham_lang:dien_trach:3
+        { year: 1970, month: 5, day: 13, hour: 8, gender: 1 }, // P2:liem_trinh:dien_trach:3
+        { year: 1971, month: 7, day: 7, hour: 0, gender: -1 }, // P2:thai_duong:thien_di:2
+        { year: 1972, month: 7, day: 19, hour: 0, gender: 1 }, // P2:tham_lang:thien_di:2
+        { year: 1970, month: 1, day: 7, hour: 4, gender: 1 }, // P2:that_sat:thien_di:6
+        { year: 1970, month: 7, day: 7, hour: 0, gender: 1 }, // P2:tu_vi:tat_ach:2
     ]) addInput(input);
     return [...unique.values()];
 }
@@ -458,11 +505,11 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1301/1301 released V3 units serve on real ENGINE_CAST charts (withheld 8/8 unserved; 0/8 WITHHELD served)', () => {
+test('full 1347/1347 released V3 units serve on real ENGINE_CAST charts (withheld 8/8 unserved; 0/8 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1301);
-    assert.equal(releasedCandidates.length, 1301);
+    assert.equal(defaultV3Release.releasedCount(), 1347);
+    assert.equal(releasedCandidates.length, 1347);
     assert.equal(withheldCandidates.length, 8);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
@@ -541,7 +588,7 @@ test('full 1301/1301 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1290, `expected 1290 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1336, `expected 1336 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses
