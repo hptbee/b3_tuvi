@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnF1YW5fbG9jOjM",
+  "reviewedDigest": "639e00dc73e71630e555f4785b65ec36c7bc732b4554ec773e33cbd2234c6cf1",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-28T05:10:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.relationNoticeVi; definition.lineage.sourceRefs",
+          "text": "relationNoticeVi accurately notes Thái Dương Quan Lộc (J2:740) has no reciprocal Cự Môn co-host clause; J2-740 is not in sourceRefs (advisory)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:cu_mon:quan_loc:3 (digest 639e00dc73e7) across all 7 b3-ai-editorial-rubric/1 dimensions (zero HIGH/MEDIUM findings; one LOW citation-completeness advisory on J2-740). Verified against derived-juan2.txt J2:737, J2:748 (太陽同有進退), J2:749, and J2:740: accurate Dần/Thân co-location, explicit non-merging of 入廟久長, mixed polarity fidelity, exact AST exclusion parity, clean Vietnamese with zero raw Han/IDs/guarantees, and UNRESOLVED source/rights statuses.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ad7e14d2-71f6-47d9-8c4f-e8039da482d5 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; transcriptSha256=217f6cee340c9706b2707551179be6ed935e922ae22ab2b8acd1ff79eb64983c; profileId=carbon-high-editorial; model=gemini-4-carbon-high; provider=google; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

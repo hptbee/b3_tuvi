@@ -13,7 +13,8 @@
     "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
     "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
     "docs/knowledge/research/v3-p2-major-w12-taibach-quanloc/units.json": "959e272f27d517d200808e85b91dc999e3eac3d70dd34f85c761750f14d13a93",
-    "docs/knowledge/research/v3-p2-major-w13-phuthe/units.json": "6ffb0bcba636fde66019570dd21fc313a9eb041ab0714eac8f7736acad53985f"
+    "docs/knowledge/research/v3-p2-major-w13-phuthe/units.json": "6ffb0bcba636fde66019570dd21fc313a9eb041ab0714eac8f7736acad53985f",
+    "docs/knowledge/research/v3-p2-major-p8b-depth/units.json": "901ef0d07b4bf95ba89aa3a5c5659c9250232a75a200d6b329f3dab489be8677"
   },
   "families": [
     {
@@ -169,6 +170,68 @@
         "P2:tu_vi:phu_the:2": "7a08ac9435efcba79117098c1184224a411a44ed0d8d8655576deef257404bb3",
         "P2:pha_quan:phu_the:3": "6d9b001c9274aa1ebf075a3d51328975086fc55330b038ee8d38e5a742ff226a",
         "P2:that_sat:phu_the:2": "aa66ab23dac782b7a5e4932da5d16eb5d16cea76d949d344245893fc99f0d9d2"
+      }
+    },
+    {
+      "id": "major-p8b-depth-14",
+      "sourceKind": "MAJOR_CT13_EXPLICIT",
+      "packetRef": "docs/knowledge/research/v3-p2-major-p8b-depth/units.json",
+      "unitsSha256": "901ef0d07b4bf95ba89aa3a5c5659c9250232a75a200d6b329f3dab489be8677",
+      "stars": [
+        "cu_mon",
+        "liem_trinh",
+        "pha_quan",
+        "thai_am",
+        "thai_duong",
+        "tham_lang",
+        "thien_co",
+        "thien_luong",
+        "thien_phu",
+        "thien_tuong",
+        "tu_vi",
+        "vu_khuc"
+      ],
+      "palaces": [
+        "dien_trach",
+        "phu_the",
+        "phuc_duc",
+        "quan_loc",
+        "tai_bach",
+        "tu_tuc"
+      ],
+      "cells": [
+        "cu_mon:quan_loc",
+        "liem_trinh:phu_the",
+        "pha_quan:quan_loc",
+        "thai_am:phu_the",
+        "thai_duong:phuc_duc",
+        "tham_lang:dien_trach",
+        "thien_co:phu_the",
+        "thien_luong:phu_the",
+        "thien_phu:tu_tuc",
+        "thien_tuong:quan_loc",
+        "tu_vi:quan_loc",
+        "vu_khuc:tai_bach"
+      ],
+      "packet": "c28088d8f30655f676644ef81c4868ce4ecfc96098dea738ef87907a6559905f",
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tu_vi:quan_loc:3": "5d5ac3f0ba348d7864f075cc270f7712f308a9ffec1d35b6d9965d1a37c4aa3b",
+        "P2:thien_tuong:quan_loc:6": "470d91eb0fba939ba2a0ff4f795cb380ecb20aa51360dd58a85ca1c1ea8ac6e2",
+        "P2:thien_tuong:quan_loc:7": "d90ac55864128121150e081f18fa58a3ea705d4fb039ad63c8305c6a765d7562",
+        "P2:cu_mon:quan_loc:2": "de8e310daca90e3af699f6233bea0a5d7b0df7d832410aa8554d3ae9c568e0f0",
+        "P2:cu_mon:quan_loc:3": "7663f6bea7865ebff8db539ef6f609ff64f55e5ec8a3bc9cf2753595a6ef5ae4",
+        "P2:pha_quan:quan_loc:5": "04e45ead7f00d455dcdaf6d8b5f6641621360506a207feb70f8081e3d232a650",
+        "P2:thai_am:phu_the:2": "506b02ebaa1e9a5beebe336d8e50d9fe73062080a31a79dea3450df2b17d80c9",
+        "P2:thien_luong:phu_the:2": "79345ff49adab9d1ca1b7a28321559db61595ba3c1018b5355d37d2e8c1c10cf",
+        "P2:thien_co:phu_the:2": "67a50a29f7f3aed978b6cf81637010ab759c4d766cbf0b32143943d147425650",
+        "P2:liem_trinh:phu_the:2": "f66325c8f23869de62dc148a8a450eab9ca6a89c1bafcecc027c62a74f54fbe9",
+        "P2:vu_khuc:tai_bach:4": "1b498a6422ff0b5f7f6397f752cc9e73e958c3433fde296192289213d80aacde",
+        "P2:thien_phu:tu_tuc:2": "3d3fcb1b93042c4e5b95c49d5720a6b66669738a406786e07465a3208b991af4",
+        "P2:tham_lang:dien_trach:2": "1305e022f2748e8bbb7f628a78bddecd0cd335c780acf7f8a0b1b4b2dfecb985",
+        "P2:thai_duong:phuc_duc:3": "86d063a40d0bc5b2f64083323b7c483c4b81a9232c50ed124b4025081aed6ef3"
       }
     }
   ]

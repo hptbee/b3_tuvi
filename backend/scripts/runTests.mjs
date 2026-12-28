@@ -609,6 +609,7 @@ export const integrationTests = [
     'test/phase4GoldenAdversarialSuite.test.mjs',
     'test/w12TaiBachQuanLocAdditions.test.mjs',
     'test/w13PhuTheAndThaiDuong06a.test.mjs',
+    'test/phase8bStarPalaceDepth.test.mjs',
     'test/phase8cFormationsMatrix.test.mjs',
     'test/phase8dPublicApiParity.test.mjs',
 ];
