@@ -50,6 +50,23 @@ const TIMEZONE = 'Asia/Ho_Chi_Minh';
 const YEAR_BOUNDARY = 'lunar_new_year';
 const FORBIDDEN_PROTO_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
+// Strict allowlist of unambiguously view-only hold reason codes (SEC-01).
+// Any d7Temporal hold reason outside this set (or empty reasonCodes) fails closed as a natal hold
+// unless independently proven view-only by server-side viewConv / viewDate verification.
+export const VIEW_ONLY_HOLD_REASON_CODES = Object.freeze(new Set([
+    'VIEW_DATE_UNCOMPUTED',
+    'INVALID_VIEW_DATE',
+    'VIEW_PRECEDES_BIRTH_DATE',
+    'VIEW_LEAP_MONTH_DAY_LE_15_HOLD',
+    'VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT',
+    'VIEW_CALENDAR_CERTAINTY_NOT_COMPUTED',
+    'VIEW_CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+    'VIEW_CALENDAR_LUNAR_MONTH_BOUNDARY_UNCERTAIN',
+    'VIEW_CALENDAR_SOLAR_TERM_BOUNDARY_UNCERTAIN',
+    'VIEW_CALENDAR_E4B_BOUNDARY_WINDOW',
+    'VIEW_CALENDAR_1984_UTC7_VS_UTC8_HOLD',
+]));
+
 // Exact frozen copy of the 29 forbidden public leak keys (never imported from backend/private/).
 export const FORBIDDEN_PUBLIC_LEAK_KEYS = Object.freeze([
     'wave5ControlledSynthesis',
@@ -414,6 +431,17 @@ export function validatePublicStructuralResponse(payload) {
             violations.push('INVALID_D7_DV4_DECADE_STEM');
         }
     }
+    // SEC-02: Whenever the top-level structural synthesis response is held, d7Temporal must
+    // fail closed with held: true and null temporal pointers.
+    if (payload.held === true) {
+        if (!payload.d7Temporal || typeof payload.d7Temporal !== 'object') {
+            violations.push('HELD_MISSING_D7_TEMPORAL');
+        } else {
+            if (payload.d7Temporal.held !== true) violations.push('HELD_D7_TEMPORAL_NOT_HELD');
+            if (payload.d7Temporal.luuThaiTue !== null) violations.push('HELD_D7_LUU_THAI_TUE_NOT_NULL');
+            if (payload.d7Temporal.dv5Parallel !== null) violations.push('HELD_D7_DV5_PARALLEL_NOT_NULL');
+        }
+    }
 
     const datedEventProblems = findDatedEventProblems(payload);
     for (const hit of datedEventProblems) violations.push(`DATED_EVENT:${hit}`);
@@ -500,8 +528,12 @@ export function createStructuralSynthesisRoutes({
     authority,
     d4TemplateReviewPath = DEFAULT_D4_TEMPLATE_REVIEW_PATH,
     d4TemplateReview,
+    evaluateTemporalSurface,
 } = {}) {
     const hasInjectedAuthority = authority !== undefined;
+    const evalTemporalSurface = typeof evaluateTemporalSurface === 'function'
+        ? evaluateTemporalSurface
+        : evaluatePublicTemporalDisplaySurface;
     const expectedTemplateSha256 = computeD4StaticTemplatesDigest();
 
     return function structuralSynthesisRoutes(req, res, next) {
@@ -551,60 +583,95 @@ export function createStructuralSynthesisRoutes({
         const birthConv = convertB3(birthDate);
         const viewConv = convertB3(viewDate);
         const d7Temporal = sanitizeTemporalSurface(
-            evaluatePublicTemporalDisplaySurface(birth, temporalViewRequest, { authority: serverAuthority }),
+            evalTemporalSurface(birth, temporalViewRequest, { authority: serverAuthority }),
         );
 
-        const holdReasons = [];
+        const natalHoldReasons = [];
+        const viewHoldReasons = [];
+        const birthLunarYearUncertain = birthConv.ok && isB3LunarYearUncertain(birthDate);
+        const birthCertaintyNotComputed = birthConv.ok && birthConv.calendar.certainty !== 'COMPUTED';
+        const birthE4b = birthConv.ok ? classifyTetVsLapXuanWindow(birthDate, birthConv.lunar.lunarYear) : null;
         if (!birthConv.ok) {
-            holdReasons.push(birthConv.code ?? 'INVALID_BIRTH_DATE');
+            natalHoldReasons.push(birthConv.code ?? 'INVALID_BIRTH_DATE');
         } else {
-            if (isB3LunarYearUncertain(birthDate)) holdReasons.push('CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN');
-            if (birthConv.calendar.certainty !== 'COMPUTED') holdReasons.push('CALENDAR_CERTAINTY_NOT_COMPUTED');
+            if (birthLunarYearUncertain) natalHoldReasons.push('CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+            if (birthCertaintyNotComputed) natalHoldReasons.push('CALENDAR_CERTAINTY_NOT_COMPUTED');
             if (birthConv.lunar.isLeapMonth === true && birthConv.lunar.lunarDay === 15) {
-                holdReasons.push('LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+                natalHoldReasons.push('LEAP_MONTH_DAY15_SPLIT_CONFLICT');
             } else if (birthConv.lunar.isLeapMonth === true && birthConv.lunar.lunarDay <= 15) {
-                holdReasons.push('LEAP_MONTH_DAY_LE_15_HOLD');
+                natalHoldReasons.push('LEAP_MONTH_DAY_LE_15_HOLD');
             }
-            const birthE4b = classifyTetVsLapXuanWindow(birthDate, birthConv.lunar.lunarYear);
-            if (birthE4b.divergesOrUncertain) holdReasons.push('E4B_TET_VS_LAP_XUAN_HOLD');
-        }
-        if (!viewConv.ok) {
-            holdReasons.push('VIEW_DATE_UNCOMPUTED');
-        } else {
-            if (isB3LunarYearUncertain(viewDate)) holdReasons.push('VIEW_CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN');
-            if (viewConv.calendar.certainty !== 'COMPUTED') holdReasons.push('VIEW_CALENDAR_CERTAINTY_NOT_COMPUTED');
-            if (viewConv.lunar.isLeapMonth === true && viewConv.lunar.lunarDay === 15) {
-                holdReasons.push('VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT');
-            } else if (viewConv.lunar.isLeapMonth === true && viewConv.lunar.lunarDay <= 15) {
-                holdReasons.push('VIEW_LEAP_MONTH_DAY_LE_15_HOLD');
-            }
-            const viewE4b = classifyTetVsLapXuanWindow(viewDate, viewConv.lunar.lunarYear);
-            if (viewE4b.divergesOrUncertain) holdReasons.push('E4B_TET_VS_LAP_XUAN_HOLD');
+            if (birthE4b.divergesOrUncertain) natalHoldReasons.push('E4B_TET_VS_LAP_XUAN_HOLD');
         }
         if (birth.hour === 23) {
-            holdReasons.push('DUAL_CANDIDATE_LATE_TY_BOUNDARY');
+            natalHoldReasons.push('DUAL_CANDIDATE_LATE_TY_BOUNDARY');
         }
-        if (
-            isWithin1984DivergenceSpan(birthDate)
-            || isWithin1984DivergenceSpan(viewDate)
-            || (Array.isArray(d7Temporal?.reasonCodes) && d7Temporal.reasonCodes.includes('CALENDAR_1984_UTC7_VS_UTC8_HOLD'))
-        ) {
-            holdReasons.push('CALENDAR_1984_UTC7_VS_UTC8_HOLD');
-        }
-        if (d7Temporal?.held === true) {
-            const d7Reasons = Array.isArray(d7Temporal.reasonCodes) ? d7Temporal.reasonCodes : [];
-            if (d7Reasons.length > 0) holdReasons.push(...d7Reasons);
-            else holdReasons.push('TEMPORAL_SURFACE_HELD');
+        const birthIn1984Divergence = isWithin1984DivergenceSpan(birthDate);
+        if (birthIn1984Divergence) {
+            natalHoldReasons.push('CALENDAR_1984_UTC7_VS_UTC8_HOLD');
         }
 
-        const uniqueHoldReasons = [...new Set(holdReasons)];
+        const viewLunarYearUncertain = viewConv.ok && isB3LunarYearUncertain(viewDate);
+        const viewCertaintyNotComputed = viewConv.ok && viewConv.calendar.certainty !== 'COMPUTED';
+        const viewE4b = viewConv.ok ? classifyTetVsLapXuanWindow(viewDate, viewConv.lunar.lunarYear) : null;
+        const viewIn1984Divergence = isWithin1984DivergenceSpan(viewDate);
+        if (!viewConv.ok) {
+            viewHoldReasons.push('VIEW_DATE_UNCOMPUTED');
+        } else {
+            if (viewLunarYearUncertain) viewHoldReasons.push('VIEW_CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+            if (viewCertaintyNotComputed) viewHoldReasons.push('VIEW_CALENDAR_CERTAINTY_NOT_COMPUTED');
+            if (viewConv.lunar.isLeapMonth === true && viewConv.lunar.lunarDay === 15) {
+                viewHoldReasons.push('VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+            } else if (viewConv.lunar.isLeapMonth === true && viewConv.lunar.lunarDay <= 15) {
+                viewHoldReasons.push('VIEW_LEAP_MONTH_DAY_LE_15_HOLD');
+            }
+            if (viewE4b.divergesOrUncertain) viewHoldReasons.push('E4B_TET_VS_LAP_XUAN_HOLD');
+        }
+        if (viewIn1984Divergence) {
+            viewHoldReasons.push('CALENDAR_1984_UTC7_VS_UTC8_HOLD');
+        }
+
+        // SEC-01: Strict view-only allowlist for d7Temporal.reasonCodes.
+        // Any unknown, future, unattributed, or empty hold reason defaults to natalHoldReasons (fail-closed).
+        const viewMonthBoundaryOnly = birthConv.ok && !birthCertaintyNotComputed && viewCertaintyNotComputed;
+        const viewLunarYearOnly = birthConv.ok && !birthLunarYearUncertain && viewLunarYearUncertain;
+        const viewE4bOnly = birthConv.ok && !birthE4b.divergesOrUncertain && Boolean(viewE4b?.divergesOrUncertain);
+        const view1984Only = !birthIn1984Divergence && viewIn1984Divergence;
+        if (d7Temporal?.held === true) {
+            const d7Reasons = Array.isArray(d7Temporal.reasonCodes)
+                ? d7Temporal.reasonCodes.filter((r) => typeof r === 'string' && r.length > 0)
+                : [];
+            if (d7Reasons.length === 0) {
+                natalHoldReasons.push('TEMPORAL_SURFACE_HELD');
+            } else {
+                for (const reason of d7Reasons) {
+                    if (VIEW_ONLY_HOLD_REASON_CODES.has(reason)) {
+                        viewHoldReasons.push(reason);
+                    } else if (reason === 'CALENDAR_MONTH_OR_DAY_BOUNDARY_UNCERTAIN' && viewMonthBoundaryOnly) {
+                        viewHoldReasons.push(reason);
+                    } else if (reason === 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN' && viewLunarYearOnly) {
+                        viewHoldReasons.push(reason);
+                    } else if (reason === 'E4B_TET_VS_LAP_XUAN_HOLD' && viewE4bOnly) {
+                        viewHoldReasons.push(reason);
+                    } else if (reason === 'CALENDAR_1984_UTC7_VS_UTC8_HOLD' && view1984Only) {
+                        viewHoldReasons.push(reason);
+                    } else {
+                        natalHoldReasons.push(reason);
+                    }
+                }
+            }
+        }
+
+        const uniqueNatalHoldReasons = [...new Set(natalHoldReasons)];
+        const uniqueHoldReasons = [...new Set([...natalHoldReasons, ...viewHoldReasons])];
+        const natalHeld = uniqueNatalHoldReasons.length > 0;
         const held = uniqueHoldReasons.length > 0;
         const templateReview = loadD4TemplateReview(d4TemplateReviewPath, expectedTemplateSha256, d4TemplateReview);
 
         let d5Menh;
         let d4Summary;
 
-        if (held) {
+        if (natalHeld) {
             d5Menh = buildHeldD5Menh(uniqueHoldReasons);
             d4Summary = buildWithheldD4Summary({
                 reasonCodes: [
@@ -634,7 +701,15 @@ export function createStructuralSynthesisRoutes({
                         templateReviewPassed: templateReview.approved,
                     }),
                     d5Menh: buildHeldD5Menh(failReasons),
-                    d7Temporal,
+                    d7Temporal: d7Temporal?.held === true
+                        ? d7Temporal
+                        : {
+                            ...(d7Temporal && typeof d7Temporal === 'object' ? d7Temporal : { schema: PUBLIC_TEMPORAL_SURFACE_SCHEMA }),
+                            held: true,
+                            availability: 'withheld',
+                            luuThaiTue: null,
+                            dv5Parallel: null,
+                        },
                 };
                 const guard = validatePublicStructuralResponse(failBody);
                 if (!guard.ok) return res.status(500).json(GUARD_FAILED);

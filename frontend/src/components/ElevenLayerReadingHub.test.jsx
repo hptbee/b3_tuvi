@@ -1431,7 +1431,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     );
     expect(leapDay10Temporal.calendarUncertainty.hasUncertainty).toBe(true);
     expect(leapDay10Temporal.calendarUncertainty.hasLeapDay15).toBe(false);
-    expect(leapDay10Temporal.calendarUncertainty.reasonCode).toBe('LEAP_MONTH_FIRST_HALF_HOLD');
+    expect(leapDay10Temporal.calendarUncertainty.reasonCode).toBe('LEAP_MONTH_DAY_LE_15_HOLD');
     expect(leapDay10Temporal.luuThaiTue).toBeNull();
     expect(leapDay10Temporal.daiVanParallel.decades).toEqual([]);
 
@@ -2464,7 +2464,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     expect(describeNatalBoundary(leap10Fixture.chartData.calendar, leap10Fixture.chartData.lunarInfo, leap10Fixture.birth).leapZone).toBe('days_1_14');
     expect(buildTuHoaAndFlyingSummary(leap10Chart, leap10Fixture.chartData.lunarInfo, leap10Fixture.chartData.calendar, leap10Fixture.birth).available).toBe(true);
     expect(buildLaiNhanModel(leap10Chart, leap10Fixture.chartData.lunarInfo, 'bac_phai', leap10Fixture.chartData.calendar, leap10Fixture.birth).projected).toBe(true);
-    expect(buildTemporalDisplayModel(leap10Chart, 'Tí', leap10Fixture.chartData.calendar, leap10Fixture.chartData.lunarInfo, leap10Fixture.birth).calendarUncertainty.reasonCode).toBe('LEAP_MONTH_FIRST_HALF_HOLD');
+    expect(buildTemporalDisplayModel(leap10Chart, 'Tí', leap10Fixture.chartData.calendar, leap10Fixture.chartData.lunarInfo, leap10Fixture.birth).calendarUncertainty.reasonCode).toBe('LEAP_MONTH_DAY_LE_15_HOLD');
 
     const leap20Fixture = realChartFixture({ day: 10, month: 4, year: 2023, hour: 8, gender: 1, name: '' });
     const leap20Chart = mapChart(leap20Fixture.chartData);

@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { createApp } from '../src/app.js';
 import {
     B3_CERTAINTY,
     convertB3,
@@ -25,6 +26,7 @@ import {
     findDatedEventProblems,
 } from '../src/knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
 import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
+import { VIEW_ONLY_HOLD_REASON_CODES, validatePublicStructuralResponse } from '../src/routes/structuralSynthesisRoutes.js';
 import { CLASSICAL_MAJOR_PROFILE, classicalMajorCapability } from '../src/time/classicalMajor.js';
 import { MODERN_MAJOR_PROFILE, modernMajorCapability } from '../src/time/modernMajor.js';
 import {
@@ -34,7 +36,9 @@ import {
     evaluatePublicTemporalDisplaySurface,
 } from '../src/time/sharedTemporalDisplay.js';
 import { timeOverlay } from '../src/time/timeEngine.js';
+import { mapChart } from '../../frontend/src/tuvi/chartModel.js';
 import {
+    buildTemporalDisplayModel,
     classifyTetVsLapXuanWindow as classifyTetVsLapXuanFrontend,
 } from '../../frontend/src/tuvi/readingLayers.js';
 
@@ -549,6 +553,451 @@ describe('W5 P6D-T004 Temporal Boundary Matrix (Backend + FE/BE Parity)', () => 
             assert.equal(res.netting, false);
             assert.equal(res.winner, null);
             assert.equal(res.publication, 'WITHHELD');
+        }
+    });
+});
+
+// Phase 8E (P8E-01 .. P8E-04): Comprehensive Temporal Boundary, Profile Invariance,
+// Tieu Han / Luu Nien Parity, View-Only Hold Preservation, and 10 Filtered Surfaces Matrix.
+describe('Phase 8E (P8E-01..P8E-04) Temporal Hardening & Parity Matrix', () => {
+    const ALL_FIVE_CUC_BIRTHS = Object.freeze([
+        { cuc: 2, birth: { year: 1970, month: 6, day: 15, hour: 18, gender: 1 } },
+        { cuc: 2, birth: { year: 1970, month: 6, day: 15, hour: 18, gender: -1 } },
+        { cuc: 3, birth: { year: 1971, month: 6, day: 15, hour: 6, gender: 1 } },
+        { cuc: 3, birth: { year: 1971, month: 6, day: 15, hour: 6, gender: -1 } },
+        { cuc: 4, birth: { year: 1970, month: 6, day: 15, hour: 2, gender: 1 } },
+        { cuc: 4, birth: { year: 1970, month: 6, day: 15, hour: 2, gender: -1 } },
+        { cuc: 5, birth: { year: 1970, month: 6, day: 15, hour: 6, gender: 1 } },
+        { cuc: 5, birth: { year: 1970, month: 6, day: 15, hour: 6, gender: -1 } },
+        { cuc: 6, birth: { year: 1970, month: 6, day: 15, hour: 10, gender: 1 } },
+        { cuc: 6, birth: { year: 1970, month: 6, day: 15, hour: 10, gender: -1 } },
+    ]);
+
+    const ALL_TEN_STEM_BIRTHS = Object.freeze([
+        { stemIndex: 0, stemName: 'Giáp', birth: { year: 1994, month: 6, day: 15, hour: 2, gender: 1 } },
+        { stemIndex: 1, stemName: 'Ất', birth: { year: 1975, month: 6, day: 15, hour: 2, gender: 1 } },
+        { stemIndex: 2, stemName: 'Bính', birth: { year: 1976, month: 6, day: 15, hour: 2, gender: 1 } },
+        { stemIndex: 3, stemName: 'Đinh', birth: { year: 1977, month: 6, day: 15, hour: 2, gender: 1 } },
+        { stemIndex: 4, stemName: 'Mậu', birth: { year: 1978, month: 6, day: 15, hour: 2, gender: 1 } },
+        { stemIndex: 5, stemName: 'Kỷ', birth: { year: 1979, month: 6, day: 15, hour: 2, gender: 1 } },
+        { stemIndex: 6, stemName: 'Canh', birth: { year: 1970, month: 6, day: 15, hour: 2, gender: 1 } },
+        { stemIndex: 7, stemName: 'Tân', birth: { year: 1971, month: 6, day: 15, hour: 2, gender: 1 } },
+        { stemIndex: 8, stemName: 'Nhâm', birth: { year: 1972, month: 6, day: 15, hour: 2, gender: 1 } },
+        { stemIndex: 9, stemName: 'Quý', birth: { year: 1973, month: 6, day: 15, hour: 2, gender: 1 } },
+    ]);
+
+    it('P8E-01: covers all 5 Cuc (2..6) x both genders, range edges (1959-12-31/1960-01-01/2199-12-31/2200-01-01), nominalAge 0, Cuc 6 ages 125 & 126, and leap day 15 vs day 16', () => {
+        const seenCucs = new Set();
+        for (const item of ALL_FIVE_CUC_BIRTHS) {
+            const cast = castLocalChart(item.birth).normalizedChart;
+            assert.equal(cast.cuc.number, item.cuc, `expected Cuc ${item.cuc}`);
+            seenCucs.add(cast.cuc.number);
+
+            // nominalAge === 0 fails closed across shared display, public surface, classical & modern capabilities
+            const age0Env = evalTemporal(item.birth, { ...VIEW_2026, nominalAge: 0 });
+            assert.equal(age0Env.ok, false);
+            assert.equal(age0Env.status, 'BLOCKED');
+            assert.equal(age0Env.reasonCode, 'INVALID_NOMINAL_AGE');
+            const age0Pub = evalPublic(item.birth, { ...VIEW_2026, nominalAge: 0 });
+            assert.equal(age0Pub.held, true);
+            assert.ok(age0Pub.reasonCodes.includes('INVALID_NOMINAL_AGE'));
+            assert.equal(
+                classicalMajorCapability(cast, { gender: item.birth.gender, majorPeriod: { profile: CLASSICAL_MAJOR_PROFILE, nominalAge: 0 } }).status,
+                'NOT_APPLIED',
+            );
+            assert.equal(
+                modernMajorCapability(cast, { gender: item.birth.gender, majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 0 } }).status,
+                'not_applied',
+            );
+
+            // Pre-Cuc (cuc - 1), first valid (cuc), last valid (cuc + 119), post-12th (cuc + 120)
+            const pre = evalTemporal(item.birth, { ...VIEW_2026, nominalAge: item.cuc - 1 });
+            assert.equal(pre.dv5Parallel.daiVanBoundsStatus, 'BEFORE_FIRST_PERIOD_PRE_CUC');
+            assert.equal(pre.dv5Parallel.dv1Candidate.branchId, null);
+            assert.equal(pre.dv5Parallel.dv4Candidate.branchId, null);
+
+            const first = evalTemporal(item.birth, { ...VIEW_2026, nominalAge: item.cuc });
+            assert.equal(first.dv5Parallel.daiVanBoundsStatus, 'IN_RANGE');
+            assert.equal(first.dv5Parallel.dv1Candidate.periodIndex, 0);
+            assert.equal(first.dv5Parallel.dv4Candidate.periodIndex, 0);
+            assert.equal(first.dv5Parallel.dv1Candidate.startAge, item.cuc);
+            assert.equal(first.dv5Parallel.dv4Candidate.startAge, item.cuc);
+
+            const last = evalTemporal(item.birth, { ...VIEW_2026, nominalAge: item.cuc + 119 });
+            assert.equal(last.dv5Parallel.daiVanBoundsStatus, 'IN_RANGE');
+            assert.equal(last.dv5Parallel.dv1Candidate.periodIndex, 11);
+            assert.equal(last.dv5Parallel.dv4Candidate.periodIndex, 11);
+            assert.equal(last.dv5Parallel.dv1Candidate.endAge, item.cuc + 119);
+            assert.equal(last.dv5Parallel.dv4Candidate.endAge, item.cuc + 119);
+
+            const post = evalTemporal(item.birth, { ...VIEW_2026, nominalAge: item.cuc + 120 });
+            assert.equal(post.dv5Parallel.daiVanBoundsStatus, 'AFTER_LAST_PERIOD_POST_12TH_DECADE');
+            assert.equal(post.dv5Parallel.dv1Candidate.branchId, null);
+            assert.equal(post.dv5Parallel.dv4Candidate.branchId, null);
+        }
+        assert.deepEqual([...seenCucs].sort((a, b) => a - b), [2, 3, 4, 5, 6]);
+
+        // Explicit Cuc 6 age 125 (in-range 12th decade) vs age 126 (post-12th / out of modern 1..125 cap)
+        const cuc6Birth = { year: 1970, month: 6, day: 15, hour: 10, gender: 1 };
+        const cuc6Cast = castLocalChart(cuc6Birth).normalizedChart;
+        assert.equal(cuc6Cast.cuc.number, 6);
+        const age125 = evalTemporal(cuc6Birth, { ...VIEW_2026, nominalAge: 125 });
+        assert.equal(age125.dv5Parallel.daiVanBoundsStatus, 'IN_RANGE');
+        assert.equal(age125.dv5Parallel.dv1Candidate.periodIndex, 11);
+        assert.equal(age125.dv5Parallel.dv1Candidate.startAge, 116);
+        assert.equal(age125.dv5Parallel.dv1Candidate.endAge, 125);
+        assert.equal(age125.dv5Parallel.dv4Candidate.periodIndex, 11);
+        assert.equal(age125.dv5Parallel.dv4Candidate.endAge, 125);
+        assert.equal(
+            modernMajorCapability(cuc6Cast, { gender: 1, majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 125 } }).status,
+            'branch_placed',
+        );
+        const age126 = evalTemporal(cuc6Birth, { ...VIEW_2026, nominalAge: 126 });
+        assert.equal(age126.dv5Parallel.daiVanBoundsStatus, 'AFTER_LAST_PERIOD_POST_12TH_DECADE');
+        assert.equal(age126.dv5Parallel.dv1Candidate.branchId, null);
+        assert.equal(age126.dv5Parallel.dv4Candidate.branchId, null);
+        assert.equal(
+            modernMajorCapability(cuc6Cast, { gender: 1, majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 126 } }).reason,
+            'invalid_major_period',
+        );
+
+        // Supported range edges: 1960-01-01 & 2199-12-31 succeed; 1959-12-31 & 2200-01-01 fail closed OUTSIDE_PRODUCT_RANGE
+        const minEdge = evalTemporal({ year: 1960, month: 1, day: 1, hour: 10, gender: 1 }, VIEW_2026);
+        assert.equal(minEdge.ok, true);
+        assert.equal(evalPublic({ year: 1960, month: 1, day: 1, hour: 10, gender: 1 }, VIEW_2026).held, false);
+
+        for (const outDate of [{ year: 1959, month: 12, day: 31 }, { year: 2200, month: 1, day: 1 }]) {
+            assert.equal(convertB3(outDate).ok, false);
+            const outBirth = evalTemporal({ ...outDate, hour: 10, gender: 1 }, VIEW_2026);
+            assert.equal(outBirth.ok, false);
+            assert.equal(outBirth.status, 'BLOCKED');
+            assert.equal(outBirth.reasonCode, 'OUTSIDE_PRODUCT_RANGE');
+
+            const outView = evalTemporal(BIRTH_1970, { date: outDate, timezone: 'Asia/Ho_Chi_Minh' });
+            assert.equal(outView.ok, false);
+            assert.equal(outView.status, 'BLOCKED');
+            assert.equal(outView.reasonCode, 'OUTSIDE_PRODUCT_RANGE');
+        }
+
+        // Exact leap day 15 (held) vs leap day 16 (open) transition for both natal and view dates
+        const leap15Date = { year: 2023, month: 4, day: 5 };
+        const leap16Date = { year: 2023, month: 4, day: 6 };
+        const conv16 = convertB3(leap16Date);
+        assert.equal(conv16.ok, true);
+        assert.equal(conv16.lunar.isLeapMonth, true);
+        assert.equal(conv16.lunar.lunarDay, 16);
+
+        const natalLeap15Pub = evalPublic({ ...leap15Date, hour: 10, gender: 1 }, VIEW_2026);
+        assert.equal(natalLeap15Pub.held, true);
+        assert.ok(natalLeap15Pub.reasonCodes.includes('LEAP_MONTH_DAY15_SPLIT_CONFLICT'));
+        assert.ok(natalLeap15Pub.reasonCodes.includes('LEAP_MONTH_DAY_LE_15_HOLD'));
+
+        const natalLeap16Env = evalTemporal({ ...leap16Date, hour: 10, gender: 1 }, { ...VIEW_2026, nominalAge: 10 });
+        assert.equal(natalLeap16Env.ok, true);
+        assert.equal(natalLeap16Env.dv5Parallel.dv1Candidate.status, 'SUPPORTED_WITH_CONVENTION');
+        assert.equal(natalLeap16Env.dv5Parallel.dv4Candidate.status, 'SUPPORTED_CANDIDATE');
+        const natalLeap16Pub = evalPublic({ ...leap16Date, hour: 10, gender: 1 }, { ...VIEW_2026, nominalAge: 10 });
+        assert.equal(natalLeap16Pub.held, false);
+        assert.deepEqual(natalLeap16Pub.reasonCodes, []);
+
+        const viewLeap15Pub = evalPublic(BIRTH_1970, { date: leap15Date, timezone: 'Asia/Ho_Chi_Minh' });
+        assert.equal(viewLeap15Pub.held, true);
+        assert.ok(viewLeap15Pub.reasonCodes.includes('VIEW_LEAP_MONTH_DAY_LE_15_HOLD'));
+        const viewLeap16Pub = evalPublic(BIRTH_1970, { date: leap16Date, timezone: 'Asia/Ho_Chi_Minh' });
+        assert.equal(viewLeap16Pub.held, false);
+        assert.deepEqual(viewLeap16Pub.reasonCodes, []);
+    });
+
+    it('P8E-02 & P8E-03: explicit DV-1 vs DV-4 profiles, Tieu Han / Luu Nien FE-BE parity, natal invariance, and view-only hold preservation over HTTP', async () => {
+        const realLog = console.log;
+        const realError = console.error;
+        console.log = () => {};
+        console.error = () => {};
+        const app = createApp({ publicRateLimit: { limit: 100000, windowMs: 60000 } });
+        const server = await new Promise((resolve) => {
+            const s = app.listen(0, '127.0.0.1', () => resolve(s));
+        });
+        const base = `http://127.0.0.1:${server.address().port}`;
+        const post = async (route, body) => {
+            const res = await fetch(base + route, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body),
+            });
+            return { status: res.status, json: await res.json() };
+        };
+
+        try {
+            const birth = { year: 1990, month: 6, day: 15, hour: 8, gender: 1 };
+            const genRes = await post('/api/charts/generate', birth);
+            assert.equal(genRes.status, 200);
+            const baselineChartJson = JSON.stringify(genRes.json.normalizedChart);
+
+            // 1. P8E-02: Strict natal invariance across viewing years, nominal ages, and analyze temporal options
+            const synth2026 = await post('/api/v3/structural-synthesis', { birth, view: { year: 2026, month: 6, day: 15, nominalAge: 37 } });
+            const synth2035 = await post('/api/v3/structural-synthesis', { birth, view: { year: 2035, month: 6, day: 15, nominalAge: 46 } });
+            const synthPreCuc = await post('/api/v3/structural-synthesis', { birth, view: { year: 1991, month: 6, day: 15, nominalAge: 2 } });
+            for (const r of [synth2026, synth2035, synthPreCuc]) {
+                assert.equal(r.status, 200);
+                assert.equal(r.json.held, false);
+                assert.equal(r.json.d4Summary.availability, 'released');
+                assert.equal(r.json.d5Menh.held, false);
+                assert.equal(validatePublicStructuralResponse(r.json).ok, true);
+            }
+            assert.equal(JSON.stringify(synth2026.json.d4Summary), JSON.stringify(synth2035.json.d4Summary));
+            assert.equal(JSON.stringify(synth2026.json.d4Summary), JSON.stringify(synthPreCuc.json.d4Summary));
+            assert.equal(JSON.stringify(synth2026.json.d5Menh), JSON.stringify(synth2035.json.d5Menh));
+            assert.equal(JSON.stringify(synth2026.json.d5Menh), JSON.stringify(synthPreCuc.json.d5Menh));
+            assert.notEqual(synth2026.json.d7Temporal.luuThaiTue.yearBranch, synth2035.json.d7Temporal.luuThaiTue.yearBranch);
+            assert.equal(synth2026.json.d7Temporal.dv5Parallel.winner, null);
+            assert.equal(synth2026.json.d7Temporal.dv5Parallel.dv1Candidate.profileId, CLASSICAL_MAJOR_PROFILE);
+            assert.equal(synth2026.json.d7Temporal.dv5Parallel.dv4Candidate.profileId, MODERN_MAJOR_PROFILE);
+            assert.equal(synth2026.json.d7Temporal.dv5Parallel.dv1VsDv4AgreeOnBranch, false);
+
+            // Analyze route: adding explicit majorPeriod / minorPeriod / viewYearBranch leaves natal statements byte-identical
+            const analyzeBase = await post('/api/interpretations/analyze', birth);
+            const analyzeWithPeriods = await post('/api/interpretations/analyze', {
+                ...birth,
+                viewYearBranch: 'Ngọ',
+                majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 37 },
+                minorPeriod: { profile: 'iztro-pinned-age1-sex-triad', nominalAge: 37 },
+            });
+            assert.equal(analyzeBase.status, 200);
+            assert.equal(analyzeWithPeriods.status, 200);
+            assert.equal(JSON.stringify(analyzeBase.json.statements), JSON.stringify(analyzeWithPeriods.json.statements));
+            assert.equal(analyzeBase.json.time.capabilities.dai_han_modern.status, 'not_applied');
+            assert.equal(analyzeBase.json.time.capabilities.tieu_han_modern.status, 'not_applied');
+            assert.equal(analyzeBase.json.time.capabilities.tieu_han.status, 'blocked');
+            assert.equal(analyzeWithPeriods.json.time.capabilities.tieu_han_modern.status, 'branch_placed');
+            assert.equal(analyzeWithPeriods.json.time.capabilities.tieu_han_modern.publicFortune, false);
+            assert.equal(analyzeWithPeriods.json.time.capabilities.tieu_han_modern.interpretation, null);
+            assert.equal(analyzeWithPeriods.json.time.capabilities.dai_han_modern.branch, synth2026.json.d7Temporal.dv5Parallel.dv4Candidate.branchName);
+            const localChart = castLocalChart({ ...birth, name: '' }).normalizedChart;
+            assert.equal(JSON.stringify(localChart.palaces), JSON.stringify(genRes.json.normalizedChart.palaces));
+            assert.equal(JSON.stringify(localChart.byStarId), JSON.stringify(genRes.json.normalizedChart.byStarId));
+            assert.equal(JSON.stringify(genRes.json.normalizedChart), baselineChartJson);
+
+            // 2. P8E-03: Backend d7Temporal Luu Thai Tue vs Frontend Layer 10 buildTemporalDisplayModel parity across years
+            const feChart = mapChart(genRes.json);
+            for (const [viewYear, expectedAge] of [[2024, 35], [2026, 37], [2031, 42]]) {
+                const beRes = await post('/api/v3/structural-synthesis', {
+                    birth,
+                    view: { year: viewYear, month: 6, day: 15, nominalAge: expectedAge },
+                });
+                const feModel = buildTemporalDisplayModel(
+                    feChart,
+                    '',
+                    genRes.json.calendar,
+                    genRes.json.lunarInfo,
+                    birth,
+                    { viewYear, nominalAge: expectedAge },
+                );
+                assert.equal(beRes.json.d7Temporal.held, false);
+                assert.equal(feModel.calendarUncertainty.hasUncertainty, false);
+                assert.equal(feModel.luuThaiTue.branch, beRes.json.d7Temporal.luuThaiTue.yearBranch);
+                assert.equal(feModel.luuThaiTue.position, beRes.json.d7Temporal.luuThaiTue.branchId);
+                assert.equal(feModel.tieuVan.held, true);
+                assert.equal(feModel.tieuVan.status, beRes.json.d7Temporal.tieuVanHold.status);
+                const activeRow = feModel.daiVanParallel.comparisonRows[feModel.ageLookup.activePeriodIndex];
+                assert.equal(activeRow.dv1Classical.position, beRes.json.d7Temporal.dv5Parallel.dv1Candidate.branchId);
+                assert.equal(activeRow.dv1Classical.branchName, beRes.json.d7Temporal.dv5Parallel.dv1Candidate.branchName);
+                assert.equal(activeRow.dv4Modern.position, beRes.json.d7Temporal.dv5Parallel.dv4Candidate.branchId);
+                assert.equal(activeRow.dv4Modern.branchName, beRes.json.d7Temporal.dv5Parallel.dv4Candidate.branchName);
+            }
+
+            // Missing inputs never infer an active period or year branch on FE Layer 10
+            const feEmpty = buildTemporalDisplayModel(feChart, '', genRes.json.calendar, genRes.json.lunarInfo, birth, {});
+            assert.equal(feEmpty.luuThaiTue, null);
+            assert.equal(feEmpty.ageLookup.status, 'NOT_SELECTED');
+            assert.equal(feEmpty.ageLookup.activePeriodIndex, null);
+
+            // 3. P8E-03 & P8E-05: View-only holds strictly preserve natal d4Summary & d5Menh while failing closed d7Temporal
+            const viewOnlyHoldMatrix = [
+                { label: 'view leap day 10', birth, cleanView: { year: 2026, month: 6, day: 15 }, heldView: { year: 2023, month: 3, day: 31 }, expectedReason: 'VIEW_LEAP_MONTH_DAY_LE_15_HOLD' },
+                { label: 'view leap day 15', birth, cleanView: { year: 2026, month: 6, day: 15 }, heldView: { year: 2023, month: 4, day: 5 }, expectedReason: 'VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT' },
+                { label: 'view E-4b window', birth, cleanView: { year: 2026, month: 6, day: 15 }, heldView: { year: 2024, month: 2, day: 8 }, expectedReason: 'E4B_TET_VS_LAP_XUAN_HOLD' },
+                { label: 'view 1984 divergent', birth: BIRTH_1970, cleanView: { year: 2026, month: 6, day: 15 }, heldView: { year: 1984, month: 6, day: 15 }, expectedReason: 'CALENDAR_1984_UTC7_VS_UTC8_HOLD' },
+                { label: 'view month boundary uncertain', birth: { year: 1965, month: 6, day: 15, hour: 8, gender: 1 }, cleanView: { year: 2026, month: 6, day: 15 }, heldView: { year: 1967, month: 7, day: 7 }, expectedReason: 'VIEW_CALENDAR_CERTAINTY_NOT_COMPUTED' },
+                { label: 'view lunar year uncertain', birth, cleanView: { year: 2026, month: 6, day: 15 }, heldView: { year: 2117, month: 2, day: 1 }, expectedReason: 'VIEW_CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN' },
+                { label: 'view precedes birth', birth: { year: 2050, month: 6, day: 15, hour: 8, gender: 1 }, cleanView: { year: 2060, month: 6, day: 15 }, heldView: undefined, expectedReason: 'VIEW_PRECEDES_BIRTH_DATE' },
+            ];
+            for (const tc of viewOnlyHoldMatrix) {
+                const cleanRes = await post('/api/v3/structural-synthesis', { birth: tc.birth, view: tc.cleanView });
+                const heldReq = tc.heldView === undefined ? { birth: tc.birth } : { birth: tc.birth, view: tc.heldView };
+                const heldRes = await post('/api/v3/structural-synthesis', heldReq);
+                assert.equal(cleanRes.status, 200, tc.label);
+                assert.equal(heldRes.status, 200, tc.label);
+                assert.equal(cleanRes.json.held, false, tc.label);
+                assert.equal(heldRes.json.held, true, tc.label);
+                assert.ok(heldRes.json.holdReasons.includes(tc.expectedReason), `${tc.label}: ${JSON.stringify(heldRes.json.holdReasons)}`);
+                assert.equal(heldRes.json.d4Summary.availability, 'released', `${tc.label}: preserve natal d4Summary`);
+                assert.deepEqual(heldRes.json.d4Summary, cleanRes.json.d4Summary, `${tc.label}: byte-identical d4Summary`);
+                assert.equal(heldRes.json.d5Menh.authorityActive, true, `${tc.label}: preserve natal d5Menh`);
+                assert.deepEqual(heldRes.json.d5Menh, cleanRes.json.d5Menh, `${tc.label}: byte-identical d5Menh`);
+                assert.equal(heldRes.json.d7Temporal.held, true, tc.label);
+                assert.equal(heldRes.json.d7Temporal.luuThaiTue, null, tc.label);
+                assert.equal(heldRes.json.d7Temporal.dv5Parallel, null, tc.label);
+                assert.equal(validatePublicStructuralResponse(heldRes.json).ok, true, tc.label);
+            }
+        } finally {
+            await new Promise((resolve) => server.close(resolve));
+            console.log = realLog;
+            console.error = realError;
+        }
+    });
+
+    it('P8E-04: locks all 10 filtered temporal surfaces, null decadeStem across all 10 stems, and zero leaked temporal Tu Hoa or predictions', () => {
+        const expected10Surfaces = [
+            'ANNUAL_THIEN_MA_T1',
+            'P7_T05',
+            'ANNUAL_THIEN_DUC_NGUYET_DUC',
+            'DAI_VAN_TU_HOA',
+            'ANNUAL_TU_HOA',
+            'T1_ANNUAL_LUU_BRANCH_IDS',
+            'CAT3E_DAU_QUAN_11_PALACES',
+            'NGUYET_HAN',
+            'DONG_HAN_CHILDHOOD',
+            'GENERIC_LUU_NIEN',
+        ];
+        assert.equal(TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES.length, 10);
+        assert.deepEqual([...TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES], expected10Surfaces);
+
+        const disputedStemNames = new Set(['Mậu', 'Canh', 'Tân', 'Nhâm', 'Quý']);
+        for (const entry of ALL_TEN_STEM_BIRTHS) {
+            const env = evalTemporal(entry.birth, { ...VIEW_2026, nominalAge: 35 });
+            const pub = evalPublic(entry.birth, { ...VIEW_2026, nominalAge: 35 });
+            assert.equal(env.ok, true, entry.stemName);
+            assert.equal(pub.held, false, entry.stemName);
+            assert.equal(env.natalAnchor.yearStem, entry.stemName);
+            assert.deepEqual(env.filteredOutSurfaces, expected10Surfaces);
+            assert.deepEqual(pub.filteredOutSurfaces, expected10Surfaces);
+
+            // Both DV-1 and DV-4 must always withhold decade stem & non-natal Tu Hoa across all 10 stems
+            for (const surface of [env, pub]) {
+                assert.equal(surface.dv5Parallel.dv1Candidate.decadeStem, null, `${entry.stemName} dv1 decadeStem`);
+                assert.equal(surface.dv5Parallel.dv4Candidate.decadeStem, null, `${entry.stemName} dv4 decadeStem`);
+                assert.equal(surface.dv5Parallel.dv1Candidate.decadeTuHoaStatus, 'WITHHELD_NON_NATAL_L10');
+                assert.equal(surface.dv5Parallel.dv4Candidate.decadeTuHoaStatus, 'WITHHELD_NON_NATAL_L10');
+                assert.equal(surface.nguyetHanHold.status, 'BLOCKED');
+                assert.equal(surface.dauQuanHold.status, 'BLOCKED');
+                assert.equal(surface.tieuVanHold.status, 'WITHHELD_NOT_ADOPTED');
+                assert.equal(surface.interpretation, null);
+                assert.equal(surface.publication, 'WITHHELD');
+                assert.equal(surface.datedEventProblemsCount, 0);
+                assert.deepEqual(findDatedEventProblems(surface), []);
+                assert.equal(JSON.stringify(surface).includes('generalTuHoaLibrary'), false);
+            }
+
+            // Disputed natal stems keep disputed slots gated while non-natal Tu Hoa stays strictly WITHHELD
+            const natalTuHoa = env.temporalAssessment.natalBaseline.natalTuHoaSummary;
+            assert.equal(natalTuHoa.timing, 'NATAL');
+            assert.equal(natalTuHoa.nonNatalStatus, 'WITHHELD');
+            assert.equal(natalTuHoa.disputedSlotCount > 0, disputedStemNames.has(entry.stemName), entry.stemName);
+        }
+    });
+
+    it('SEC-01 & SEC-02: unknown, empty, or unattributed d7Temporal hold reasons fail closed to natalHeld and guard blocks held responses with leaked temporal pointers', async () => {
+        // Bare unattributed codes must NOT be in the strict VIEW_ONLY_HOLD_REASON_CODES allowlist
+        assert.equal(VIEW_ONLY_HOLD_REASON_CODES.has('CALENDAR_1984_UTC7_VS_UTC8_HOLD'), false);
+        assert.equal(VIEW_ONLY_HOLD_REASON_CODES.has('E4B_TET_VS_LAP_XUAN_HOLD'), false);
+        assert.equal(VIEW_ONLY_HOLD_REASON_CODES.has('TEMPORAL_SURFACE_HELD'), false);
+        assert.equal(VIEW_ONLY_HOLD_REASON_CODES.has('VIEW_LEAP_MONTH_DAY_LE_15_HOLD'), true);
+        assert.equal(VIEW_ONLY_HOLD_REASON_CODES.has('VIEW_PRECEDES_BIRTH_DATE'), true);
+
+        const realLog = console.log;
+        const realError = console.error;
+        console.log = () => {};
+        console.error = () => {};
+
+        const cleanBirth = { year: 1990, month: 6, day: 15, hour: 8, gender: 1 };
+        const cleanView = { year: 2026, month: 6, day: 15 };
+        const makeHeldTemporal = (reasonCodes, overrides = {}) => ({
+            schema: 'b3.public.temporal-surface/1',
+            scoring: 'NONE',
+            netting: false,
+            winner: null,
+            winnerProfileId: null,
+            publication: 'WITHHELD',
+            publicRelease: 'WITHHELD',
+            held: true,
+            availability: 'withheld',
+            reasonCodes,
+            luuThaiTue: null,
+            dv5Parallel: null,
+            ...overrides,
+        });
+
+        const failClosedCases = [
+            { label: 'unknown future d7 reason', reasonCodes: ['UNKNOWN_FUTURE_HOLD_CODE'], expectedReason: 'UNKNOWN_FUTURE_HOLD_CODE' },
+            { label: 'empty d7 reasonCodes', reasonCodes: [], expectedReason: 'TEMPORAL_SURFACE_HELD' },
+            { label: 'unattributed bare 1984 code on non-1984 view', reasonCodes: ['CALENDAR_1984_UTC7_VS_UTC8_HOLD'], expectedReason: 'CALENDAR_1984_UTC7_VS_UTC8_HOLD' },
+            { label: 'unattributed bare E-4b code on non-E-4b view', reasonCodes: ['E4B_TET_VS_LAP_XUAN_HOLD'], expectedReason: 'E4B_TET_VS_LAP_XUAN_HOLD' },
+            { label: 'mixed allowlisted view + unknown reason', reasonCodes: ['VIEW_LEAP_MONTH_DAY_LE_15_HOLD', 'UNATTRIBUTED_INTERNAL_HOLD'], expectedReason: 'UNATTRIBUTED_INTERNAL_HOLD' },
+        ];
+
+        try {
+            for (const tc of failClosedCases) {
+                const app = createApp({
+                    publicRateLimit: { limit: 1000, windowMs: 60000 },
+                    structuralSynthesis: {
+                        authority: AUTHORITY,
+                        evaluateTemporalSurface: () => makeHeldTemporal(tc.reasonCodes),
+                    },
+                });
+                const srv = await new Promise((resolve) => {
+                    const s = app.listen(0, '127.0.0.1', () => resolve(s));
+                });
+                try {
+                    const res = await fetch(`http://127.0.0.1:${srv.address().port}/api/v3/structural-synthesis`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ birth: cleanBirth, view: cleanView }),
+                    });
+                    const body = await res.json();
+                    assert.equal(res.status, 200, tc.label);
+                    assert.equal(body.held, true, tc.label);
+                    assert.equal(body.availability, 'not_evaluable', tc.label);
+                    assert.ok(body.holdReasons.includes(tc.expectedReason), `${tc.label}: ${JSON.stringify(body.holdReasons)}`);
+                    // Must fail closed for d4Summary and d5Menh (never default to view-only!)
+                    assert.equal(body.d4Summary.availability, 'withheld', `${tc.label}: d4Summary must be withheld`);
+                    assert.equal(body.d5Menh.held, true, `${tc.label}: d5Menh must be held`);
+                    assert.equal(body.d7Temporal.held, true, tc.label);
+                    assert.equal(body.d7Temporal.luuThaiTue, null, tc.label);
+                    assert.equal(body.d7Temporal.dv5Parallel, null, tc.label);
+                    assert.equal(validatePublicStructuralResponse(body).ok, true, tc.label);
+                } finally {
+                    await new Promise((resolve) => srv.close(resolve));
+                }
+            }
+
+            // SEC-02 HTTP guard check: if a held response leaks non-null luuThaiTue/dv5Parallel or held:false, route returns 500 PUBLIC_RESPONSE_GUARD_FAILED
+            const leakyApp = createApp({
+                publicRateLimit: { limit: 1000, windowMs: 60000 },
+                structuralSynthesis: {
+                    authority: AUTHORITY,
+                    evaluateTemporalSurface: () => makeHeldTemporal(['UNKNOWN_FUTURE_HOLD_CODE'], {
+                        luuThaiTue: { branchId: 7, yearBranch: 'Ngọ' },
+                    }),
+                },
+            });
+            const leakySrv = await new Promise((resolve) => {
+                const s = leakyApp.listen(0, '127.0.0.1', () => resolve(s));
+            });
+            try {
+                const res = await fetch(`http://127.0.0.1:${leakySrv.address().port}/api/v3/structural-synthesis`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ birth: cleanBirth, view: cleanView }),
+                });
+                const body = await res.json();
+                assert.equal(res.status, 500);
+                assert.equal(body.code, 'PUBLIC_RESPONSE_GUARD_FAILED');
+            } finally {
+                await new Promise((resolve) => leakySrv.close(resolve));
+            }
+        } finally {
+            console.log = realLog;
+            console.error = realError;
         }
     });
 });

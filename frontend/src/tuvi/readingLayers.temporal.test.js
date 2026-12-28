@@ -5,7 +5,10 @@
 
 import { describe, expect, it } from 'vitest';
 import {
+  buildControlledSummaryModel,
+  buildFormationLayerModel,
   buildLaiNhanModel,
+  buildLayer1TuHoaAttribution,
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
   classifyTetVsLapXuanWindow,
@@ -427,5 +430,197 @@ describe('W5 P6D-T004 Frontend Temporal Boundary Matrix', () => {
       'Nguyệt Hạn',
       'Tứ Hóa vận hạn (Đại Vận / Lưu Niên / Tiểu Hạn)',
     ]);
+  });
+
+  it('P8E-05: Layer 10 and Layer 11 Theme 7 (xu_huong_van_han) hold in lockstep on e4bWindow, is1984Divergent, and normalizedChart.lunar.yearCertainty while preserving natal Themes 1..6', () => {
+    const heldTemporalDates = [
+      { label: 'E-4b pre-Tet post-Lap Xuan 2024-02-08', birth: { year: 2024, month: 2, day: 8, hour: 10, gender: 1 }, expectedCode: 'E4B_TET_VS_LAP_XUAN_HOLD' },
+      { label: 'E-4b approx window 1990-02-04', birth: { year: 1990, month: 2, day: 4, hour: 10, gender: 1 }, expectedCode: 'E4B_TET_VS_LAP_XUAN_HOLD' },
+      { label: 'E-4b post-Tet pre-Lap Xuan 2023-01-25', birth: { year: 2023, month: 1, day: 25, hour: 10, gender: 1 }, expectedCode: 'E4B_TET_VS_LAP_XUAN_HOLD' },
+      { label: '1984 divergent span 1 start 1984-05-30', birth: { year: 1984, month: 5, day: 30, hour: 10, gender: 1 }, expectedCode: 'CALENDAR_1984_UTC7_VS_UTC8_HOLD' },
+      { label: '1984 divergent span 1 mid 1984-06-15', birth: { year: 1984, month: 6, day: 15, hour: 10, gender: 1 }, expectedCode: 'CALENDAR_1984_UTC7_VS_UTC8_HOLD' },
+      { label: '1984 divergent span 2 start 1984-11-23', birth: { year: 1984, month: 11, day: 23, hour: 10, gender: 1 }, expectedCode: 'CALENDAR_1984_UTC7_VS_UTC8_HOLD' },
+      { label: '1984 divergent span 2 end 1984-12-31', birth: { year: 1984, month: 12, day: 31, hour: 10, gender: 1 }, expectedCode: 'CALENDAR_1984_UTC7_VS_UTC8_HOLD' },
+    ];
+
+    for (const tc of heldTemporalDates) {
+      const fx = buildFixture(tc.birth);
+      const l10 = buildTemporalDisplayModel(fx.chart, 'Ngọ', fx.calendar, fx.lunarInfo, fx.birth, { viewYear: 2026 });
+      const l11 = buildControlledSummaryModel(fx.chart, { status: 'idle' }, 'nam_phai', [], fx.calendar, fx.lunarInfo, fx.birth);
+      const theme7 = l11.thematicBuckets.find((b) => b.id === 'xu_huong_van_han');
+      const natalThemes = l11.thematicBuckets.filter((b) => b.timingScope === 'NATAL_STRUCTURAL');
+
+      expect(l10.calendarUncertainty.hasUncertainty, tc.label).toBe(true);
+      expect(l10.calendarUncertainty.held, tc.label).toBe(true);
+      expect(l10.calendarUncertainty.reasonCode, tc.label).toBe(tc.expectedCode);
+      expect(l10.luuThaiTue, tc.label).toBeNull();
+      expect(l10.daiVanParallel.held, tc.label).toBe(true);
+
+      expect(theme7.epistemicBadgeId, tc.label).toBe('unresolved');
+      expect(theme7.epistemicStatus, tc.label).toBe('unresolved');
+      const theme7Facts = theme7.groundedFacts.join(' ');
+      expect(theme7Facts, tc.label).not.toContain('Đại Vận khởi từ');
+      expect(theme7Facts, tc.label).toContain('đang tạm giữ');
+
+      // Valid natal structural themes (1..6) stay structural_analysis (not falsely erased by temporal hold)
+      expect(natalThemes).toHaveLength(6);
+      for (const nt of natalThemes) {
+        expect(nt.epistemicBadgeId, `${tc.label} ${nt.id}`).toBe('structural_analysis');
+      }
+    }
+
+    // Positive controls: non-divergent 1984 (1984-03-15) and normal 1990-06-15 stay open on Layer 10 & Theme 7
+    for (const cleanBirth of [
+      { year: 1984, month: 3, day: 15, hour: 10, gender: 1 },
+      { year: 1990, month: 6, day: 15, hour: 10, gender: 1 },
+    ]) {
+      const fx = buildFixture(cleanBirth);
+      const l10 = buildTemporalDisplayModel(fx.chart, 'Ngọ', fx.calendar, fx.lunarInfo, fx.birth, { viewYear: 2026 });
+      const l11 = buildControlledSummaryModel(fx.chart, { status: 'idle' }, 'nam_phai', [], fx.calendar, fx.lunarInfo, fx.birth);
+      const theme7 = l11.thematicBuckets.find((b) => b.id === 'xu_huong_van_han');
+      expect(l10.calendarUncertainty.hasUncertainty).toBe(false);
+      expect(theme7.epistemicBadgeId).toBe('structural_analysis');
+      expect(theme7.groundedFacts.join(' ')).toContain('Đại Vận khởi từ');
+    }
+
+    // normalizedChart.lunar.yearCertainty === 'UNCERTAIN' (even if lunarInfo omits it) holds Layers 1, 7, 8, 9, 10, & 11 in lockstep (SEC-04 / F1)
+    const baseFx = buildFixture({ year: 1990, month: 6, day: 15, hour: 10, gender: 1 });
+    const chartWithUncertainNorm = {
+      ...baseFx.chart,
+      calendar: baseFx.calendar,
+      lunarInfo: baseFx.lunarInfo,
+      normalizedChart: {
+        ...baseFx.normalizedChart,
+        lunar: { ...baseFx.normalizedChart.lunar, yearCertainty: 'UNCERTAIN' },
+      },
+    };
+    const l1NormUnc = buildLayer1TuHoaAttribution(chartWithUncertainNorm, baseFx.lunarInfo, 'nam_phai', baseFx.calendar, baseFx.birth);
+    const l7NormUnc = buildFormationLayerModel(
+      {
+        status: 'available',
+        palaces: [{
+          palaceId: 'menh',
+          readings: [{
+            availability: 'released',
+            interpretations: [{ regime: 'formation_peer', starId: 'tu_vi', formationId: 'test-form' }],
+          }],
+        }],
+      },
+      [],
+      chartWithUncertainNorm,
+      baseFx.lunarInfo,
+    );
+    const l8NormUnc = buildTuHoaAndFlyingSummary(chartWithUncertainNorm, baseFx.lunarInfo, baseFx.calendar, baseFx.birth);
+    const l9NormUnc = buildLaiNhanModel(chartWithUncertainNorm, baseFx.lunarInfo, 'bac_phai', baseFx.calendar, baseFx.birth);
+    const l10NormUnc = buildTemporalDisplayModel(chartWithUncertainNorm, 'Ngọ', baseFx.calendar, baseFx.lunarInfo, baseFx.birth, { viewYear: 2026 });
+    const l11NormUnc = buildControlledSummaryModel(chartWithUncertainNorm, { status: 'idle' }, 'nam_phai', [], baseFx.calendar, baseFx.lunarInfo, baseFx.birth);
+    expect(l1NormUnc.available).toBe(false);
+    expect(l1NormUnc.uncertainCalendar).toBe(true);
+    expect(l7NormUnc.releasedPeers).toEqual([]);
+    expect(l8NormUnc.available).toBe(false);
+    expect(l8NormUnc.uncertainCalendar).toBe(true);
+    expect(l9NormUnc.projected).toBe(false);
+    expect(l9NormUnc.uncertainCalendar).toBe(true);
+    expect(l10NormUnc.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(l10NormUnc.calendarUncertainty.reasonCode).toBe('CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+    expect(l11NormUnc.thematicBuckets.find((b) => b.id === 'xu_huong_van_han').epistemicBadgeId).toBe('unresolved');
+    expect(l11NormUnc.thematicBuckets.find((b) => b.id === 'xu_huong_van_han').groundedFacts.join(' ')).not.toContain('Đại Vận khởi từ');
+  });
+
+  it('P8E-05: exact FE/BE hold reason-code parity across late-Ty, natal/view leap <= 15, and BOUNDARY_UNCERTAIN without reason', () => {
+    const clean = buildFixture({ year: 1990, month: 6, day: 15, hour: 10, gender: 1 });
+
+    // Late Ty hour === 23 -> DUAL_CANDIDATE_LATE_TY_BOUNDARY
+    const lateTy = buildFixture({ year: 2023, month: 1, day: 21, hour: 23, gender: 1 });
+    const l10LateTy = buildTemporalDisplayModel(lateTy.chart, 'Ngọ', lateTy.calendar, lateTy.lunarInfo, lateTy.birth, { viewYear: 2026 });
+    expect(l10LateTy.calendarUncertainty.reasonCode).toBe('DUAL_CANDIDATE_LATE_TY_BOUNDARY');
+
+    // Odd canh gio edge -> DUAL_CANDIDATE_CANH_GIO_BOUNDARY
+    const canhGio = buildTemporalDisplayModel(clean.chart, 'Ngọ', clean.calendar, clean.lunarInfo, { ...clean.birth, hour: 9, minute: 0 }, { viewYear: 2026 });
+    expect(canhGio.calendarUncertainty.reasonCode).toBe('DUAL_CANDIDATE_CANH_GIO_BOUNDARY');
+
+    // Natal leap day 10 -> LEAP_MONTH_DAY_LE_15_HOLD
+    const leap10 = buildFixture({ year: 2023, month: 3, day: 31, hour: 10, gender: 1 });
+    const l10Leap10 = buildTemporalDisplayModel(leap10.chart, 'Ngọ', leap10.calendar, leap10.lunarInfo, leap10.birth, { viewYear: 2026 });
+    expect(l10Leap10.calendarUncertainty.reasonCode).toBe('LEAP_MONTH_DAY_LE_15_HOLD');
+
+    // View leap day 10 -> VIEW_LEAP_MONTH_DAY_LE_15_HOLD (Layer 10 & Layer 11 Theme 7 held, natal Themes 1..6 preserved)
+    const viewLeap10Opts = { viewYear: 2023, viewConv: { lunar: { isLeapMonth: true, lunarDay: 10 } } };
+    const l10ViewLeap10 = buildTemporalDisplayModel(clean.chart, 'Mão', clean.calendar, clean.lunarInfo, clean.birth, viewLeap10Opts);
+    const l11ViewLeap10 = buildControlledSummaryModel(clean.chart, { status: 'idle' }, 'nam_phai', [], clean.calendar, clean.lunarInfo, clean.birth, viewLeap10Opts);
+    expect(l10ViewLeap10.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(l10ViewLeap10.calendarUncertainty.reasonCode).toBe('VIEW_LEAP_MONTH_DAY_LE_15_HOLD');
+    expect(l11ViewLeap10.thematicBuckets.find((b) => b.id === 'xu_huong_van_han').epistemicBadgeId).toBe('unresolved');
+    expect(l11ViewLeap10.thematicBuckets.find((b) => b.id === 'tinh_cach_hanh_vi').epistemicBadgeId).toBe('structural_analysis');
+
+    // View leap day 15 -> VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT
+    const l10ViewLeap15 = buildTemporalDisplayModel(clean.chart, 'Mão', clean.calendar, clean.lunarInfo, clean.birth, { viewYear: 2023, viewConv: { lunar: { isLeapMonth: true, lunarDay: 15 } } });
+    expect(l10ViewLeap15.calendarUncertainty.reasonCode).toBe('VIEW_LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+
+    // BOUNDARY_UNCERTAIN with reason: null / omitted must produce non-null backend-aligned fallback
+    const boundaryNoReason = buildTemporalDisplayModel(
+      clean.chart,
+      'Ngọ',
+      { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: null },
+      clean.lunarInfo,
+      clean.birth,
+      { viewYear: 2026 },
+    );
+    expect(boundaryNoReason.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(boundaryNoReason.calendarUncertainty.reasonCode).toBe('CALENDAR_CERTAINTY_NOT_COMPUTED');
+
+    const yearUncNoReason = buildTemporalDisplayModel(
+      clean.chart,
+      'Ngọ',
+      { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: null, yearCertainty: 'UNCERTAIN' },
+      clean.lunarInfo,
+      clean.birth,
+      { viewYear: 2026 },
+    );
+    expect(yearUncNoReason.calendarUncertainty.reasonCode).toBe('CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+  });
+
+  it('P8E-05: leap day 15 vs day 16 and viewing-date boundary transitions hold/open cleanly', () => {
+    // Natal leap day 15 (2023-04-05) held vs leap day 16 (2023-04-06) open on both Layer 10 and Layer 11 Theme 7
+    const leap15 = buildFixture({ year: 2023, month: 4, day: 5, hour: 10, gender: 1 });
+    const leap16 = buildFixture({ year: 2023, month: 4, day: 6, hour: 10, gender: 1 });
+    expect(leap15.lunarInfo.isLeapMonth).toBe(true);
+    expect(leap15.lunarInfo.lunarDay).toBe(15);
+    expect(leap16.lunarInfo.isLeapMonth).toBe(true);
+    expect(leap16.lunarInfo.lunarDay).toBe(16);
+
+    const l10Day15 = buildTemporalDisplayModel(leap15.chart, 'Ngọ', leap15.calendar, leap15.lunarInfo, leap15.birth, { viewYear: 2026 });
+    const l11Day15 = buildControlledSummaryModel(leap15.chart, { status: 'idle' }, 'nam_phai', [], leap15.calendar, leap15.lunarInfo, leap15.birth);
+    expect(l10Day15.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(l10Day15.calendarUncertainty.reasonCode).toBe('LEAP_MONTH_DAY15_SPLIT_CONFLICT');
+    expect(l11Day15.thematicBuckets.find((b) => b.id === 'xu_huong_van_han').epistemicBadgeId).toBe('unresolved');
+
+    const l10Day16 = buildTemporalDisplayModel(leap16.chart, 'Ngọ', leap16.calendar, leap16.lunarInfo, leap16.birth, { viewYear: 2026 });
+    const l11Day16 = buildControlledSummaryModel(leap16.chart, { status: 'idle' }, 'nam_phai', [], leap16.calendar, leap16.lunarInfo, leap16.birth);
+    expect(l10Day16.calendarUncertainty.hasUncertainty).toBe(false);
+    expect(l10Day16.calendarUncertainty.reasonCode).toBeNull();
+    expect(l10Day16.luuThaiTue).not.toBeNull();
+    expect(l10Day16.daiVanParallel.comparisonRows).toHaveLength(12);
+    expect(l11Day16.thematicBuckets.find((b) => b.id === 'xu_huong_van_han').epistemicBadgeId).toBe('structural_analysis');
+    expect(l11Day16.thematicBuckets.find((b) => b.id === 'xu_huong_van_han').groundedFacts.join(' ')).toContain('Đại Vận khởi từ');
+
+    // View leap day 15 held vs view leap day 16 open
+    const clean = buildFixture({ year: 1990, month: 6, day: 15, hour: 10, gender: 1 });
+    const v15 = buildTemporalDisplayModel(clean.chart, 'Mão', clean.calendar, clean.lunarInfo, clean.birth, { viewYear: 2023, viewConv: { lunar: { isLeapMonth: true, lunarDay: 15 } } });
+    const v16 = buildTemporalDisplayModel(clean.chart, 'Mão', clean.calendar, clean.lunarInfo, clean.birth, { viewYear: 2023, viewConv: { lunar: { isLeapMonth: true, lunarDay: 16 } } });
+    expect(v15.calendarUncertainty.hasUncertainty).toBe(true);
+    expect(v15.luuThaiTue).toBeNull();
+    expect(v16.calendarUncertainty.hasUncertainty).toBe(false);
+    expect(v16.luuThaiTue).not.toBeNull();
+
+    // Viewing-year boundary sweep: before birth -> pre-Cuc -> in-decade -> post-12th -> invalid year
+    const firstAge = clean.chart.palaces[clean.chart.menhId].daiHan;
+    expect(buildTemporalDisplayModel(clean.chart, '', clean.calendar, clean.lunarInfo, clean.birth, { viewYear: 1989 }).ageLookup.status).toBe('BEFORE_BIRTH_YEAR');
+    expect(buildTemporalDisplayModel(clean.chart, '', clean.calendar, clean.lunarInfo, clean.birth, { viewYear: 1990 }).ageLookup.status).toBe('BEFORE_FIRST_DECADE');
+    const inDecade = buildTemporalDisplayModel(clean.chart, '', clean.calendar, clean.lunarInfo, clean.birth, { viewYear: 1990 + firstAge - 1 });
+    expect(inDecade.ageLookup.status).toBe('IN_DECADE');
+    expect(inDecade.ageLookup.activePeriodIndex).toBe(0);
+    expect(buildTemporalDisplayModel(clean.chart, '', clean.calendar, clean.lunarInfo, clean.birth, { viewYear: 1990 + firstAge + 120 }).ageLookup.status).toBe('AFTER_LAST_DECADE');
+    expect(buildTemporalDisplayModel(clean.chart, '', clean.calendar, clean.lunarInfo, clean.birth, { viewYear: 2200 }).solarYearContext.invalidViewYearInput).toBe(true);
   });
 });
