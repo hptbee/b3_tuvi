@@ -1195,9 +1195,22 @@ test('POST /api/v3/structural-synthesis: fail-closed natal holds vs view-only ho
         assert.equal(res.json.held, true, label);
         assert.equal(res.json.availability, 'not_evaluable', label);
         assert.ok(res.json.holdReasons.includes(expectedReason), `${label}: expected ${expectedReason} in ${JSON.stringify(res.json.holdReasons)}`);
-        // Valid natal projections are strictly preserved (byte-identical to clean view)
+        // Valid natal projections (summary, Themes 1-6, and d5Menh) are strictly preserved verbatim,
+        // while Theme 7 (life_period_tendencies) is explicitly annotated with VIEW_ONLY_TEMPORAL_HOLD (P9G-04).
+        assert.equal(baseline.holdScope, 'NONE', label);
+        assert.equal(res.json.holdScope, 'VIEW_ONLY', label);
         assert.equal(res.json.d4Summary.availability, 'released', `${label}: natal d4Summary must remain released`);
-        assert.deepEqual(res.json.d4Summary, baseline.d4Summary, `${label}: natal d4Summary invariant`);
+        assert.deepEqual(res.json.d4Summary.summary, baseline.d4Summary.summary, `${label}: natal d4Summary.summary invariant`);
+        for (const natalThemeId of ['personality_behavior', 'career_development', 'financial_tendencies', 'relationships_family', 'social_interactions', 'strengths_vulnerabilities']) {
+            assert.deepEqual(
+                res.json.d4Summary.sevenThemes.themesById[natalThemeId],
+                baseline.d4Summary.sevenThemes.themesById[natalThemeId],
+                `${label}: natal theme ${natalThemeId} invariant`,
+            );
+        }
+        const heldTheme7 = res.json.d4Summary.sevenThemes.themesById.life_period_tendencies;
+        assert.equal(heldTheme7.viewOnlyTemporalHold, true, `${label}: Theme 7 viewOnlyTemporalHold`);
+        assert.equal(heldTheme7.status, 'VIEW_ONLY_TEMPORAL_HOLD', `${label}: Theme 7 status`);
         assert.equal(res.json.d5Menh.authorityActive, true, `${label}: natal d5Menh must remain evaluated`);
         assert.deepEqual(res.json.d5Menh, baseline.d5Menh, `${label}: natal d5Menh invariant`);
         assert.equal(res.json.d5Menh.borrowedStarsMutateOccupancy, false, label);

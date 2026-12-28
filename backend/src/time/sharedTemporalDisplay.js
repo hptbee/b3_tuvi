@@ -1357,6 +1357,27 @@ function safeAuthorityOption(options) {
 export function evaluatePublicTemporalDisplaySurface(rawBirthInput, rawViewRequest, options = {}) {
     const { display } = evaluateSharedTemporalDisplayInternal(rawBirthInput, rawViewRequest, options);
     const boundary = buildPublicSurfaceHoldSummary(display, safeAuthorityOption(options));
+    const changedVsInvariant = {
+        invariantNatalFields: [
+            'menh_palace_and_major_stars',
+            'than_overlay_and_cuc_number',
+            'twelve_palace_structure_and_tuan_triet',
+            'unanimous_natal_tu_hoa',
+        ],
+        viewDependentFields: [
+            'luu_thai_tue_year_branch_pointer',
+            'nominal_age_and_dv1_dv4_active_decade',
+            'view_date_calendar_boundary_status',
+        ],
+        natalChartStableAcrossViewDates: true,
+        luuThaiTueVariesWithViewingLunarYear: true,
+        activeDecadeVariesWithNominalAge: true,
+        activeLuuThaiTueBranch: boundary.held ? null : (display.luuThaiTue?.yearBranch ?? null),
+        activeNominalAge: boundary.held ? null : (display.dv5Parallel?.nominalAge ?? null),
+        cucNumber: boundary.held ? null : (display.dv5Parallel?.cucNumber ?? null),
+        temporalTuHoaStatus: 'WITHHELD_NON_NATAL_L10',
+        decadeStem: null,
+    };
     const payload = {
         ...SHARED_TEMPORAL_DISPLAY_GOVERNANCE_LOCKS,
         ...boundary,
@@ -1368,6 +1389,7 @@ export function evaluatePublicTemporalDisplaySurface(rawBirthInput, rawViewReque
         hourUncertainty: display.hourUncertainty ?? null,
         luuThaiTue: boundary.held ? null : display.luuThaiTue,
         dv5Parallel: boundary.held ? null : display.dv5Parallel,
+        changedVsInvariant,
         tieuVanHold: display.tieuVanHold,
         dauQuanHold: display.dauQuanHold,
         nguyetHanHold: display.nguyetHanHold,

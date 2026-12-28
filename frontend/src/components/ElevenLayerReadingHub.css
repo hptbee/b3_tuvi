@@ -911,6 +911,27 @@
   }
 }
 
+.hub-journeys-section {
+  margin: var(--space-4, 1rem) 0;
+}
+
+.hub-journey-block {
+  margin-bottom: var(--space-4, 1rem);
+}
+
+.hub-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3, .75rem);
+  margin-top: var(--space-2, .5rem);
+}
+
+.hub-theme-temporal-status {
+  font-size: var(--text-meta, .875rem);
+  color: var(--ink-soft, #3f4c45);
+  margin: var(--space-1, .25rem) 0 var(--space-2, .5rem);
+}
+
 @media print {
   .hub-school-bar,
   .hub-layer-tablist,
@@ -927,7 +948,7 @@
     border: .5pt solid #666;
     background: #fff;
     color: #111;
-    break-inside: avoid;
+    break-inside: auto;
   }
   .hub-layer-panel {
     border: 0;
