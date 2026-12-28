@@ -454,6 +454,7 @@ export const unitTests = [
     'test/temporalBoundaryMatrix.test.mjs',
     'test/w12FormationAuthorityAndBrightness.test.mjs',
     'test/phase8MeasurementHarness.test.mjs',
+    'test/phase9aDiagnosisAndHoldout.test.mjs',
     'test/phase9bOperandsAndDynamicLifecycle.test.mjs',
 ];
 
