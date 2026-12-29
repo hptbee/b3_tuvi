@@ -26,7 +26,7 @@
 - `backend/src/knowledge/v3Release/v3-release.v1.json` — LF SHA-256: `ff2668a11f437e114625549c6a9bbaab25912aa3520479fa7d62c9cf03764748`
 - `docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json` — LF SHA-256: `f22af5376b163aabd93a4b148cb23a8eb6599a473a4aa44f3bba9999bb6ecced`
 - [`AUTHORITY_V2.scope-008.json`](../../../planning/adoption/v2/AUTHORITY_V2.scope-008.json) — LF SHA-256: `192942cf22789a28618114e292705ce22dcb7b0b09ec956b8edb110252693021` (`V3_DOMAIN_AUTHORITY_V2_BASE = a4d1dd919f99771bd0484d9f01517e79edc9de9e`, `74` active keys = `2` V1 + `72` V2)
-- [`evaluatePhase10H.mjs`](../../../../scripts/evaluation/evaluatePhase10H.mjs) — LF SHA-256: `328162275d842eb95ab6786e6c40cf65ffb25386c38366952cb36076db3636d8`
+- [`evaluatePhase10H.mjs`](../../../../scripts/evaluation/evaluatePhase10H.mjs) — LF SHA-256: `59a22734dc7ad441e9cee25554737ac4fd271b1efe4b5950d091046cdaf09983`
 - [`phase10h-holdout-and-dev-eval.v1.json`](phase10h-holdout-and-dev-eval.v1.json) — LF SHA-256: `8ac8da5b06b3821e568e8b4a3df6fbb222e598b317ef2d5dcf4c474a05d5a9e5` (`deterministicDigest`: `a22a978320551433428cb24477f346d52ad7b612608e5654ba2e3217aeadb24f`)
 - [`phase10h-tet2027-before-after.v1.json`](phase10h-tet2027-before-after.v1.json) — LF SHA-256: `7105bef5f839f66d7e007fb03b2d82bb41a0ce23b53cd01581e6837e0d95dc6f` (`deterministicDigest`: `446a1650dc5b37eea34f382c67e566fdf85f04f8c077a103e7c8c23effe2f7fc`)
 - [`phase10h-blind-ab-and-cross-model.v1.json`](phase10h-blind-ab-and-cross-model.v1.json) — LF SHA-256: `665c513d1212c8afe0377a26f6eac9cb2d3e2e54384a399f983f00beac3f1103` (`deterministicDigest`: `c3478b6cbabc8484d03bcc8ccd17d322c916742dfea86cceefc31c61933fe98f`, `manifestSha256`: `67d1b71661fc1520094ff8523cc2d9e37cbdd85ae2896a70a70350a0c1cbe879`)
