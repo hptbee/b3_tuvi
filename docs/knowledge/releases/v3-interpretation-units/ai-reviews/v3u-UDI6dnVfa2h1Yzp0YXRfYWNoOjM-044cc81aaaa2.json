@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0YXRfYWNoOjM",
+  "reviewedDigest": "044cc81aaaa239d0f9fdfd3b2e9173fd9eba6e7a7eec591e90eefcf1cd645697",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:37:45Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:vu_khuc:tat_ach:3",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:vu_khuc:tat_ach:3 (digest 044cc81aaaa2...). Independently verified against derived-juan2.txt J2:664, J2:668 (七殺同血疾), J2:676, v3-p2-major-p10e-m1/units.json (136b23bd...), candidates.authored.json (b9202564...), and majorCompletionCohorts.js. Unsoftened unfavourable polarity for huyết tật under OD-INTERP-01/02, exact Mão/Dậu co-host AST parity, 6-malefic host exclusion with opposite-palace and 5-star CO-1 unresolved disclosures plus trine non-evaluation notice, reciprocal J2:676 four-malefic clause separation without netting, Rule G non-medical caution, clean Vietnamese prose, and UNRESOLVED sourceAuthentication/rights all pass.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://14432927-244a-4131-b299-d4d04c0b226d (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c431700a48bbf3218144600728b68cde2c2965543ebce005b8b12298d02c712e; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

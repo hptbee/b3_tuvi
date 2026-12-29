@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_la:thien_di:1",
+  "starId": "v3u-UDI6dGhpZW5fbGE6dGhpZW5fZGk6MQ",
+  "reviewedDigest": "2b6f14a15db1ac31b0202e33ad2103b4a1503025e1df48496f5bc9eab4e16b39",
+  "allegedDefect": "Tier-A Level-C cross-palace repetition QA flagged P2:thien_la:thien_di:1 (thien_la at thien_di): base template shares pairwise Dice >= 0.80 across all 12 palaces with minimal palace-specific differentiation.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Tier-A Level-C cross-palace repetition QA flagged P2:thien_la:thien_di:1 (thien_la at thien_di): base template shares pairwise Dice >= 0.80 across all 12 palaces with minimal palace-specific differentiation.",
+      "evidence": "Independent Gemini Carbon High Phase 10D/10E Level-C repetition audit (7c16ace8-a911-4076-8c88-e5c5050ee90a) and editorial verification (1c02425f-29c3-497a-898e-412e2fe2cf53) verified v3-release.v1.json record v3u-UDI6dGhpZW5fbGE6dGhpZW5fZGk6MQ at digest 2b6f14a15db1ac31b0202e33ad2103b4a1503025e1df48496f5bc9eab4e16b39.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a clean-room text-only post_release_correction differentiating thien_la at thien_di concretely within the released general star basis so cross-palace Dice stays strictly < 0.80 within <= 599 served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "7c16ace8-a911-4076-8c88-e5c5050ee90a"
+  },
+  "reviewedAt": "2026-12-29T05:32:06Z"
+}

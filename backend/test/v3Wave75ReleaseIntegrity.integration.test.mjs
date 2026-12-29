@@ -348,6 +348,55 @@ function collectSeedInputs() {
         { year: 1972, month: 7, day: 19, hour: 0, gender: 1 }, // P2:tham_lang:thien_di:2
         { year: 1970, month: 1, day: 7, hour: 4, gender: 1 }, // P2:that_sat:thien_di:6
         { year: 1970, month: 7, day: 7, hour: 0, gender: 1 }, // P2:tu_vi:tat_ach:2
+    // Phase 9D + 9E-04 (5 P3 formations + 2 supporting explicit) + Phase 10E-M1 (46 major) + Phase 10F (2 quan_loc P3 formations)
+        { year: 1970, month: 5, day: 5, hour: 20, gender: 1 }, // P3:formation:ta_huu_dong_cung:1
+        { year: 1970, month: 2, day: 19, hour: 12, gender: 1 }, // P3:formation:am_loc:1
+        { year: 1970, month: 1, day: 16, hour: 2, gender: 1 }, // P3:formation:minh_chau_xuat_hai:1
+        { year: 1970, month: 4, day: 5, hour: 8, gender: 1 }, // P3:formation:nguyet_lang_thien_mon:1
+        { year: 1970, month: 4, day: 5, hour: 16, gender: 1 }, // P3:formation:nhat_nguyet_tat_ach_menh:1
+        { year: 1970, month: 7, day: 5, hour: 20, gender: 1 }, // P2:dia_kiep:menh:3
+        { year: 2027, month: 1, day: 31, hour: 9, gender: 1 }, // P3:formation:minh_chau_xuat_hai_quan_loc:1
+        { year: 2027, month: 1, day: 30, hour: 11, gender: 1 }, // P3:formation:nguyet_lang_thien_mon_quan_loc:1 + P2:vu_khuc:tat_ach:2
+        { year: 1970, month: 1, day: 4, hour: 4, gender: -1 }, // P2:loc_ton:tai_bach:2
+        { year: 1970, month: 1, day: 7, hour: 16, gender: 1 }, // P2:cu_mon:quan_loc:4
+        { year: 1970, month: 1, day: 13, hour: 6, gender: 1 }, // P2:tham_lang:thien_di:3
+        { year: 1970, month: 1, day: 22, hour: 4, gender: -1 }, // P2:thai_am:no_boc:2
+        { year: 1970, month: 1, day: 22, hour: 22, gender: -1 }, // P2:vu_khuc:tat_ach:3
+        { year: 1970, month: 2, day: 7, hour: 0, gender: -1 }, // P2:that_sat:tu_tuc:3
+        { year: 1970, month: 2, day: 7, hour: 12, gender: -1 }, // P2:thien_tuong:phu_the:4
+        { year: 1970, month: 2, day: 7, hour: 20, gender: -1 }, // P2:thien_dong:tat_ach:2
+        { year: 1970, month: 2, day: 10, hour: 8, gender: 1 }, // P2:pha_quan:phuc_duc:2
+        { year: 1970, month: 3, day: 13, hour: 2, gender: 1 }, // P2:liem_trinh:tu_tuc:6 + P2:tham_lang:tu_tuc:2
+        { year: 1970, month: 3, day: 13, hour: 22, gender: 1 }, // P2:cu_mon:phu_the:4
+        { year: 1970, month: 4, day: 7, hour: 4, gender: -1 }, // P2:thien_co:tai_bach:3
+        { year: 1970, month: 4, day: 7, hour: 20, gender: -1 }, // P2:tham_lang:huynh_de:3 + P2:tham_lang:huynh_de:4
+        { year: 1970, month: 4, day: 16, hour: 20, gender: 1 }, // P2:tu_vi:phu_the:3
+        { year: 1970, month: 4, day: 19, hour: 2, gender: -1 }, // P2:pha_quan:tai_bach:4
+        { year: 1970, month: 6, day: 4, hour: 18, gender: 1 }, // P2:tham_lang:tai_bach:4
+        { year: 1970, month: 6, day: 7, hour: 0, gender: -1 }, // P2:thien_dong:thien_di:3 + P2:thai_duong:tai_bach:3
+        { year: 1970, month: 6, day: 10, hour: 20, gender: 1 }, // P2:tu_vi:tai_bach:5
+        { year: 1970, month: 6, day: 13, hour: 0, gender: -1 }, // P2:thien_dong:tai_bach:3
+        { year: 1970, month: 8, day: 13, hour: 0, gender: -1 }, // P2:thien_dong:thien_di:4 + P2:thien_luong:thien_di:2
+        { year: 1971, month: 1, day: 10, hour: 22, gender: 1 }, // P2:pha_quan:tu_tuc:3
+        { year: 1971, month: 1, day: 28, hour: 0, gender: 1 }, // P2:tu_vi:huynh_de:4
+        { year: 1971, month: 1, day: 28, hour: 22, gender: 1 }, // P2:tu_vi:phu_the:4
+        { year: 1971, month: 2, day: 1, hour: 0, gender: 1 }, // P2:thien_luong:quan_loc:3
+        { year: 1971, month: 2, day: 25, hour: 18, gender: 1 }, // P2:liem_trinh:tu_tuc:4
+        { year: 1971, month: 3, day: 4, hour: 10, gender: 1 }, // P2:liem_trinh:tu_tuc:5
+        { year: 1971, month: 3, day: 25, hour: 10, gender: -1 }, // P2:thai_am:tu_tuc:2
+        { year: 1971, month: 4, day: 4, hour: 10, gender: -1 }, // P2:thai_am:phuc_duc:2 + P2:thai_duong:phuc_duc:4
+        { year: 1971, month: 4, day: 10, hour: 6, gender: -1 }, // P2:thien_co:phuc_duc:3
+        { year: 1971, month: 4, day: 10, hour: 8, gender: -1 }, // P2:thien_dong:huynh_de:3
+        { year: 1971, month: 4, day: 13, hour: 10, gender: 1 }, // P2:tu_vi:tai_bach:4 + P2:pha_quan:tai_bach:3
+        { year: 1971, month: 5, day: 10, hour: 22, gender: 1 }, // P2:vu_khuc:tat_ach:4
+        { year: 1971, month: 5, day: 13, hour: 10, gender: -1 }, // P2:thai_am:phu_mau:7
+        { year: 1971, month: 5, day: 22, hour: 2, gender: 1 }, // P2:tham_lang:huynh_de:2
+        { year: 1971, month: 5, day: 28, hour: 6, gender: 1 }, // P2:vu_khuc:tat_ach:5
+        { year: 1971, month: 7, day: 28, hour: 12, gender: 1 }, // P2:thien_dong:thien_di:2
+        { year: 1971, month: 10, day: 19, hour: 6, gender: 1 }, // P2:pha_quan:tai_bach:5
+        { year: 1971, month: 11, day: 4, hour: 6, gender: 1 }, // P2:tham_lang:tai_bach:3
+        { year: 1972, month: 8, day: 25, hour: 6, gender: -1 }, // P2:tu_vi:phu_the:5
+        { year: 1973, month: 8, day: 1, hour: 20, gender: 1 }, // P2:thien_tuong:tai_bach:4
     ]) addInput(input);
     return [...unique.values()];
 }
@@ -505,11 +554,11 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1354/1354 released V3 units serve on real ENGINE_CAST charts (withheld 8/8 unserved; 0/8 WITHHELD served)', () => {
+test('full 1402/1402 released V3 units serve on real ENGINE_CAST charts (withheld 8/8 unserved; 0/8 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1354);
-    assert.equal(releasedCandidates.length, 1354);
+    assert.equal(defaultV3Release.releasedCount(), 1402);
+    assert.equal(releasedCandidates.length, 1402);
     assert.equal(withheldCandidates.length, 8);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
@@ -588,7 +637,7 @@ test('full 1354/1354 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1336, `expected 1336 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1391, `expected 1391 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses
@@ -606,14 +655,17 @@ test('full 1354/1354 released V3 units serve on real ENGINE_CAST charts (withhel
         assert.equal(trace.undetermined.some((u) => u.unitId === unitId), true, `${unitId} must appear in undetermined while CONTESTED`);
     }
 
-    // Verify both remaining released units honestly evaluate to not_evaluable on positive host charts
-    for (const [unitId, selection, input] of [
-        ['M3:menh:that_sat:02', { starId: 'that_sat', palaceId: 'menh' }, { year: 1973, month: 6, day: 23, hour: 16, gender: 1 }],
-        ['M3:menh:thai_duong:02a', { starId: 'thai_duong', palaceId: 'menh' }, { day: 19, month: 11, year: 2007, hour: 16, gender: 1 }],
-    ]) {
-        const res = defaultV3Release.interpret(input, selection);
-        assert.equal(res.availability, 'not_evaluable', `${unitId} remains fail-closed not_evaluable`);
-        assert.deepEqual(res.interpretations, []);
+    // Verify both remaining allowlisted dead major units stay honestly undetermined (never served) on positive host charts
+    {
+        const tsTrace = defaultV3Release.interpretIdentified({ year: 1973, month: 6, day: 23, hour: 16, gender: 1 }, { starId: 'that_sat', palaceId: 'menh' });
+        assert.equal(tsTrace.response.availability, 'not_evaluable', 'M3:menh:that_sat:02 remains fail-closed not_evaluable');
+        assert.deepEqual(tsTrace.response.interpretations, []);
+        assert.equal(tsTrace.served.some((s) => s.unitId === 'M3:menh:that_sat:02'), false);
+        assert.equal(tsTrace.undetermined.some((u) => u.unitId === 'M3:menh:that_sat:02'), true);
+
+        const tdTrace = defaultV3Release.interpretIdentified({ day: 19, month: 11, year: 2007, hour: 16, gender: 1 }, { starId: 'thai_duong', palaceId: 'menh' });
+        assert.equal(tdTrace.served.some((s) => s.unitId === 'M3:menh:thai_duong:02a'), false, 'M3:menh:thai_duong:02a must never be served');
+        assert.equal(tdTrace.undetermined.some((u) => u.unitId === 'M3:menh:thai_duong:02a'), true, 'M3:menh:thai_duong:02a remains undetermined');
     }
     const tsFemale = defaultV3Release.interpretIdentified({ year: 1973, month: 6, day: 23, hour: 16, gender: -1 }, { starId: 'that_sat', palaceId: 'menh' });
     assert.equal(tsFemale.response.availability, 'released');

@@ -655,6 +655,26 @@ export const PHASE4_RELEASED_P3_FORMATION_FIXTURES = deepFreeze([
         negativeInput: { year: 1970, month: 4, day: 5, hour: 18, gender: 1 },
         negativeStarId: 'thai_duong',
     },
+    {
+        unitId: 'P3:formation:minh_chau_xuat_hai_quan_loc:1',
+        formationName: 'Minh Châu Xuất Hải (Nhánh Cung Quan Lộc)',
+        palaceId: 'quan_loc',
+        polarity: 'favourable',
+        positiveInput: { year: 2027, month: 1, day: 31, hour: 9, gender: 1 },
+        positiveStarId: 'thai_am',
+        negativeInput: { year: 2027, month: 1, day: 31, hour: 11, gender: 1 },
+        negativeStarId: 'thai_am',
+    },
+    {
+        unitId: 'P3:formation:nguyet_lang_thien_mon_quan_loc:1',
+        formationName: 'Nguyệt Lãng Thiên Môn (Nhánh Cung Quan Lộc)',
+        palaceId: 'quan_loc',
+        polarity: 'favourable',
+        positiveInput: { year: 2027, month: 1, day: 30, hour: 11, gender: 1 },
+        positiveStarId: 'thai_am',
+        negativeInput: { year: 2027, month: 1, day: 30, hour: 13, gender: 1 },
+        negativeStarId: 'thai_am',
+    },
 ]);
 
 export const PHASE4_WITHHELD_FORMATION_CONTROL = deepFreeze({

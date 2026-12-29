@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   defaultV3Release,
+  loadPublishedDomainAuthority,
   V3_DOMAIN_AUTHORITY_V2_BASE
 } from '../src/knowledge/v3Release/v3Runtime.js';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
@@ -225,8 +226,27 @@ test('P10C-01: exhaustive tai_bach residual decomposition (532/777/454) + live E
     assert.ok(witnesses.some(([k]) => k.includes('|NEGATIVE_')), `${target.cell} must have NEGATIVE witness`);
     assert.ok(witnesses.some(([k]) => k.includes('|UNRESOLVED|')), `${target.cell} must have UNRESOLVED witness`);
 
+    const liveExec = createPublishedP2Executor(ROOT, { capability: loadPublishedDomainAuthority(ROOT) });
     for (const [wKey, w] of witnesses) {
       const res = defaultV3Release.interpretIdentified({ name: '', ...w.input }, w.selection);
+      // On tham_lang+tu_vi at Mão (2129-08-24 h=2 F), Phase 10E-M1 added P2:tham_lang:tai_bach:3 (紫微同),
+      // which evaluates UNRESOLVED on this chart while historical P2:tham_lang:tai_bach:2 stays DOES_NOT_APPLY.
+      if (wKey === 'tham_lang|tai_bach|NEGATIVE_DOES_NOT_APPLY') {
+        const cast = normalizedChartCastOf({ name: '', ...w.input });
+        assert.equal(
+          liveExec(cast.chart, 'P2:tham_lang:tai_bach:2', 'COMPUTED', { underDecision: true })?.result,
+          'DOES_NOT_APPLY',
+          `${wKey} historical P2:tham_lang:tai_bach:2 must remain DOES_NOT_APPLY`
+        );
+        assert.equal(
+          liveExec(cast.chart, 'P2:tham_lang:tai_bach:3', 'COMPUTED', { underDecision: true })?.result,
+          'UNRESOLVED',
+          `${wKey} newly released P2:tham_lang:tai_bach:3 must hold UNRESOLVED`
+        );
+        assert.equal(res.response.availability, 'not_evaluable', `${wKey} post-P10E-M1 availability`);
+        assert.deepEqual(res.response.interpretations, []);
+        continue;
+      }
       assert.equal(res.response.availability, w.expectedAvailability, `${wKey} availability`);
       if (w.expectedAvailability === 'released') {
         assert.equal(res.response.undetermined, false, `${wKey} clean release must have undetermined=false`);

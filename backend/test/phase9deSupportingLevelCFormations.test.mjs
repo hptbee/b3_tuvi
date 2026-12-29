@@ -89,12 +89,12 @@ const P9E4_CASES = Object.freeze([
   },
 ]);
 
-test('1: V3 release counts (1362 registered = 1354 released + 8 withheld) and all 35 K3 approvals carry clean LF provenance reports', () => {
-  assert.equal(RELEASE_DOC.candidates.length, 1362);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1354);
+test('1: V3 release counts (1410 registered = 1402 released + 8 withheld) and all 35 K3 approvals carry clean LF provenance reports', () => {
+  assert.equal(RELEASE_DOC.candidates.length, 1410);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1402);
   assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld').length, 8);
-  assert.equal(LEDGER_DOC.entries.length, 1362);
-  assert.equal(defaultV3Release.releasedCount(), 1354);
+  assert.equal(LEDGER_DOC.entries.length, 1410);
+  assert.equal(defaultV3Release.releasedCount(), 1402);
 
   // Tai Loc Giap Ma stays honestly WITHHELD
   const heldToken = tokenOf('P3:formation:tai_loc_giap_ma:1');
@@ -270,8 +270,8 @@ test('4: P9D-05 REVISIONS-81 (28 Level-C units) preserves OD-SUP-KV-01, held-cla
 
   const hygiene = evaluateV3ProseHygiene(RELEASE_DOC);
   assert.equal(hygiene.ok, true);
-  assert.equal(hygiene.counts.released, 1354);
+  assert.equal(hygiene.counts.released, 1402);
   assert.equal(hygiene.offenders.length, 0);
   assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, 174);
-  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.FORMATION.count, 26);
+  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.FORMATION.count, 28);
 });

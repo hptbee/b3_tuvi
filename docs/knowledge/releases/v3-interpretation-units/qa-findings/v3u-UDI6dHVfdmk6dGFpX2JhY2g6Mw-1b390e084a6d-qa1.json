@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:tu_vi:tai_bach:3",
+  "starId": "v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mw",
+  "reviewedDigest": "1b390e084a6d1f021f6b99a916f44a84e61e961c3a04fb6a410d9a85880c1129",
+  "allegedDefect": "Phase 9H blind A/B review (P9H-AB-081) flagged explanation_of_modifiers=1/2 and clarity_vi=1/2 on P2:tu_vi:tai_bach:3: listing seven auspicious stars in conditionVi and then holding six of them unresolved in exclusionVi is awkward to read.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 9H blind A/B review (P9H-AB-081) flagged explanation_of_modifiers=1/2 and clarity_vi=1/2 on P2:tu_vi:tai_bach:3: listing seven auspicious stars in conditionVi and then holding six of them unresolved in exclusionVi is awkward to read.",
+      "evidence": "Independent Gemini Carbon High Phase 9H blind A/B review session 7f3595fa-a4c4-419b-99a0-0d21a16eea10 (P9H-AB-081) evaluated v3-release.v1.json record v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mw at digest 1b390e084a6d207601531a8a464377815ef9b024d273c63712e9708c8154e5d1.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction reconciling conditionVi and exclusionVi clearly so readers understand why Thiên Mã triggers cleanly while the other six auspicious stars and Lộc Tồn evaluate as unresolved.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "7f3595fa-a4c4-419b-99a0-0d21a16eea10"
+  },
+  "reviewedAt": "2026-12-28T18:50:21Z"
+}

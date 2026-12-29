@@ -163,10 +163,10 @@ const DERIVED_WITNESSES = Object.freeze([
   },
 ]);
 
-test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 major-completion units are RELEASED with digest-bound carbon-high-editorial receipts and zero host-path leaks', () => {
-  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 93);
+test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 major-completion units are RELEASED with digest-bound carbon-high-editorial receipts and zero host-path leaks', () => {
+  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 139);
   assert.equal(MAJOR_LEVELC_DERIVED_UNIT_IDS.length, 8);
-  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 101);
+  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 147);
 
   const byId = new Map(RAW_RELEASE.candidates.map((c) => [c.candidateId, c]));
   const reviewsDir = path.join(root, 'docs/knowledge/releases/v3-interpretation-units/ai-reviews');
@@ -179,13 +179,14 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 major-completio
     'P2:thai_am:phu_the:1': 'b7f8598ec69d4c267f0d1af7e748d5398c3d2d1658ef184543a29457548e6381',
     'P2:vu_khuc:tai_bach:3': '36957d1ced72a0ed95a4d5759da908aff2e5cccd9f1961d3236824a539e0da4e',
     'P2:that_sat:tai_bach:1': 'e8efaa4a0922c0235fb74ae527c358c2cbb2284858737f8f6e1d57fd96da4ad8',
-    'P2:thien_luong:phuc_duc:1': '3e54023d3ba8d31e2dc90e319fe393d9c406d51122c8d90e83134110269476f7',
+    'P2:thien_luong:phuc_duc:1': '6b1b8ff6c50ef51b9c7c5eb3d2d2aa190854b5ff0e9c125347a4b7e18396ca74',
     'P2:that_sat:dien_trach:1': '30728bf97d6b4273e32c272156926541e72d88bb9070669c873303d98cd4d111',
     'P2:tham_lang:tat_ach:1': '09f806c812f8142979f0911c7a0b651fdef9217de85f22dc3d1bb5272496f559',
     'P2:thien_luong:tat_ach:1': '3a5e0a696a95d51edf05d22f16eb760ea939b230f03642bf1661a41a88d036e8',
     'P2:thien_dong:quan_loc:1': '9768c0dbabfa02e7708b010570016aeeef1243b8ec107a8da54f5aec19520805',
-    'P2:thien_phu:thien_di:1': '164f831f81a3fc44f186bab70c7cc357f072a5772d12906886c31b8b058ce1be',
+    'P2:thien_phu:thien_di:1': 'bbe70b1615181d6dffa527e46efdd2357b7618e6d11c0ca1080beccbe2c6dac0',
     'P2:thien_phu:phu_the:1': 'bfc753f52840b879ca197e0a0147f10313123b588762672dfb423e91a3859ac3',
+    'P2:tu_vi:tai_bach:3': '3e00243383c3a13d79354e4b5abc85471a816ca0f39e1dd1bebbf74b872c2a9e',
   };
 
   for (const unitId of MAJOR_COMPLETION_UNIT_IDS) {

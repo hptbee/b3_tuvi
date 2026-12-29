@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mw",
+  "reviewedDigest": "3e00243383c3a13d79354e4b5abc85471a816ca0f39e1dd1bebbf74b872c2a9e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T04:59:24Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:tu_vi:tai_bach:3",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: cleanly reconciles `conditionVi` and `exclusionVi` to match `J2:633–635` (`七殺同加吉財帛橫發`) and the encoded 3-valued AST, explaining clearly why Thiên Mã (lacking a dedicated Tài Bạch auxiliary entry in `J2:653–661`) triggers a clean match with Tử Vi + Thất Sát (at Tỵ/Hợi), whereas the other six auspicious stars and Lộc Tồn evaluate as unresolved due to dedicated Tài Bạch entries, same-palace Lục sát excludes per `J2:634`, opposite-palace Lục sát stays unresolved, and trine palaces are unassessed.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://efd72c6c-4cc6-4a16-b11d-97f50b997a17 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=ca407791aa6072fa7f7f31ca555429dcb5a5171b097a0379ee241d732ff3ac13; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

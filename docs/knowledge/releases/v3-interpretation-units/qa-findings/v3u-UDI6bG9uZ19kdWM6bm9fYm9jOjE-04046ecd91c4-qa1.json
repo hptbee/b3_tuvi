@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:long_duc:no_boc:1",
+  "starId": "v3u-UDI6bG9uZ19kdWM6bm9fYm9jOjE",
+  "reviewedDigest": "04046ecd91c4b6b46044d3f43da59401ce70eb011553ac22053e88be50ac58af",
+  "allegedDefect": "Tier-A Level-C cross-palace repetition QA flagged P2:long_duc:no_boc:1 (long_duc at no_boc): base template shares pairwise Dice >= 0.80 across all 12 palaces with minimal palace-specific differentiation.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Tier-A Level-C cross-palace repetition QA flagged P2:long_duc:no_boc:1 (long_duc at no_boc): base template shares pairwise Dice >= 0.80 across all 12 palaces with minimal palace-specific differentiation.",
+      "evidence": "Independent Gemini Carbon High Phase 10D/10E Level-C repetition audit (7c16ace8-a911-4076-8c88-e5c5050ee90a) and editorial verification (1c02425f-29c3-497a-898e-412e2fe2cf53) verified v3-release.v1.json record v3u-UDI6bG9uZ19kdWM6bm9fYm9jOjE at digest 04046ecd91c4b6b46044d3f43da59401ce70eb011553ac22053e88be50ac58af.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a clean-room text-only post_release_correction differentiating long_duc at no_boc concretely within the released general star basis so cross-palace Dice stays strictly < 0.80 within <= 599 served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "7c16ace8-a911-4076-8c88-e5c5050ee90a"
+  },
+  "reviewedAt": "2026-12-29T05:32:06Z"
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzo0",
+  "reviewedDigest": "767a0e8fa7571e3070e417c647e8ab7a23c1e98994acc6489ecda3adb881d27d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:36:35Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thai_duong:phuc_duc:4",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thai_duong:phuc_duc:4 (digest 767a0e8fa757...). Faithful favourable paraphrase of J2:792 太陰同快樂 with J2:793 continuation tail 加羊陀火鈴空劫忌耗，終身不美之論 and reciprocal J2:799 cited in sourceRefs. Full 1:1 AST-to-prose parity for Thái Dương + Thái Âm co-location at Phúc Đức (Sửu/Mùi), nine-star host exclusion (six malefics + Đại Hao/Tiểu Hao under MDC-P2SETS/1#P2-HAO excluding Phá Quân and disclosing the Đại Hao-only variant + natal Hóa Kỵ under MDC-D3/1#L-10 five-table unanimity with external-table and Canh dispute disclosure), opposite-palace malefic and exact six Phúc Đức auspicious co-star UNRESOLVED arms, trine non-evaluation, Rule G caution, and UNRESOLVED sourceAuthentication/rights posture.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://d85db54b-f5ae-4b1c-85f6-ecedcc38e33e (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=02b94a0139230341d3a0f750bff835bdca3b521d3e353b82ed5ad5fbc571174f; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
