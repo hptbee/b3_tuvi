@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:hoa_cai:dien_trach:1",
+  "starId": "v3u-UDI6aG9hX2NhaTpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "02543c34627e343270b2979645be4068c6e8a59ff3410e587af9d781d15f6369",
+  "allegedDefect": "Phase 12A Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:hoa_cai:dien_trach:1 (hoa_cai at dien_trach): base template shares pairwise Dice >= 0.80 across palaces and carries unattested Tuần/Triệt in exclusionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 12A Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:hoa_cai:dien_trach:1 (hoa_cai at dien_trach): base template shares pairwise Dice >= 0.80 across palaces and carries unattested Tuần/Triệt in exclusionVi.",
+      "evidence": "Independent Gemini Carbon High Phase 12A quality audit and editorial verification (46c68507-89ae-4669-8204-4fe437cf6ae0) verified v3-release.v1.json record v3u-UDI6aG9hX2NhaTpkaWVuX3RyYWNoOjE at base digest 02543c34627e343270b2979645be4068c6e8a59ff3410e587af9d781d15f6369.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a clean-room text-only post_release_correction differentiating hoa_cai at dien_trach concretely within the released general star basis without unattested Tuần/Triệt so within-family Dice stays strictly < 0.50 within <= 599 served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "46c68507-89ae-4669-8204-4fe437cf6ae0"
+  },
+  "reviewedAt": "2026-12-29T15:55:00Z"
+}

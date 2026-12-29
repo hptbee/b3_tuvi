@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZGlldTp0YWlfYmFjaDox",
+  "reviewedDigest": "19f746420790ad5dcb0e5af6764cf2f167da4124d690e45bc0b5f14749a4f738",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T16:05:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_dieu:tai_bach:1",
+          "text": "Verified directly against cited classical source passages, released supporting-star profile, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved REVISIONS-85 V3-QA-1391 P2:thien_dieu:tai_bach:1. Approved across all 7 dimensions: controlled Level-C projection of Thiên Diêu onto Tài Bạch pairs conditional miếu/vượng wealth clauses against ác tinh 'phá gia bại sản, vì sắc phạm hình' and bại tinh hardship without softening, claims no element, separates Thiên Y, and removes unattested Tuần/Triệt (581 words <= 599).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://46c68507-89ae-4669-8204-4fe437cf6ae0 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=76a71d4e9e48e546d61904b1f6693f111c7f2464239ca489e526b88a5f24694a; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

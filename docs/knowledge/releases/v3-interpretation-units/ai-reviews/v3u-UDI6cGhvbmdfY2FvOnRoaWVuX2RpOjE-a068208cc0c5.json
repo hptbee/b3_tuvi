@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhvbmdfY2FvOnRoaWVuX2RpOjE",
+  "reviewedDigest": "a068208cc0c549fa306434971916028bb3af8897fae8912fdc563d53de60195c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T16:05:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:phong_cao:thien_di:1",
+          "text": "Verified directly against cited classical source passages, released supporting-star profile, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved REVISIONS-85 V3-QA-1413 P2:phong_cao:thien_di:1. Approved across all 7 dimensions: controlled Level-C projection of Phong Cáo onto Thiên Di explicitly binds Thổ đới Thủy to Phong Cáo and Kim đới Thổ to Thai Phụ, preserves full favourable and adverse polarity (tự đắc, khoe khoang, hiếu danh, ưa hình thức bề ngoài), discloses joint-entry limits and 8-palace separation, and removes unattested Tuần/Triệt (423w <= 599w).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://0b5dcaa8-f290-4062-8449-477d94eecf67 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=d91ef920cf21ce3a1f71d31de788c92c213ca12128cba3f5581a61c1f3dc2f48; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
