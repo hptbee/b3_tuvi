@@ -1,9 +1,9 @@
-// Focused P10B-04 verification suite for AUTHORITY_V2 Scope-008:
+// Focused P10B-04 / P10B-05 verification suite for AUTHORITY_V2 Scope-008:
 //   - MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG (non-Menh J2:553-847 listed-pair DOES_NOT_APPLY settlement)
 //   - MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL (non-Menh J2:553-847 PAIR_LEVEL/NO_TAIL EXCLUDED settlement; F-B1-03 ENTRY_LEVEL block)
 //   - MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET (11-palace additive non-netting channel; F-B2-01 top-level exclusionSourceLines check)
-//   - Zero drift on current trusted base cef7ab00 (71 active keys); simulated base activation (74 active keys, 0 problems)
-//   - All 8 mandatory Batch 1 adversarial witnesses + REF001 P2:that_sat:thien_di:5 + L-10 union + Batch 2 deferred fail-closed holds.
+//   - Live activated trusted base a4d1dd91 (74 active keys: 72 V2 + 2 V1, 0 problems) vs pre-activation base cef7ab00 (71 active keys)
+//   - All 8 mandatory Batch 1 adversarial witnesses + REF001 P2:that_sat:thien_di:5 + L-10 union + 4 deferred/rejected fail-closed holds.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -17,6 +17,7 @@ import { makeTrustedBaseV2 } from '../../scripts/trust/authority-v2-adapter.mjs'
 import { readV3Inputs } from '../scripts/buildV3Release.mjs';
 import {
     createV3ReleaseRuntime,
+    defaultV3Release,
     loadPublishedDomainAuthority,
     V3_DOMAIN_AUTHORITY_BASE,
     V3_DOMAIN_AUTHORITY_V2_BASE,
@@ -47,7 +48,8 @@ import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Executio
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const CURRENT_V2_BASE = 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17';
+const PREV_V2_BASE = 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17';
+const ACTIVATED_V2_BASE = 'a4d1dd919f99771bd0484d9f01517e79edc9de9e';
 const SCOPE008_KEYS = Object.freeze([
     DK.P2_SCOPE1_LISTED_PAIR_NEG,
     DK.P2_EX1_ENTRY_TAIL_EXCL,
@@ -84,8 +86,8 @@ function getScope008Env() {
     execFileSync('git', ['-C', dir, 'update-ref', 'refs/remotes/origin/main', rev], { stdio: 'pipe' });
     execFileSync('git', ['-C', dir, 'checkout', '-q', '--detach', rev], { stdio: 'pipe' });
 
-    const capOff = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
-    const capOn = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, rev);
+    const capOff = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, PREV_V2_BASE);
+    const capOn = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, ACTIVATED_V2_BASE);
     const inputs = readV3Inputs();
     const artifactText = readFileSync(join(root, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8');
     const rtOff = createV3ReleaseRuntime(inputs, artifactText, { root, domainAuthority: () => capOff });
@@ -110,14 +112,33 @@ function approvedD1Profiles() {
     return { ...all, [D1_PROFILE_PIN.profileId]: copy };
 }
 
-test('Two-PR authority boundary: current trusted base stays at cef7ab00 (71 active keys, 0 Scope-008 drift) and contract allowlists stay isolated', () => {
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, CURRENT_V2_BASE);
-    assert.equal(PUBLISHED_DOMAIN_AUTHORITY_V2_BASE, CURRENT_V2_BASE);
+test('Base-Move PR B live activation: V3_DOMAIN_AUTHORITY_V2_BASE is a4d1dd91 (74 active keys: 72 V2 + 2 V1), pre-activation cef7ab00 stays 71, and allowlists stay isolated', () => {
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, ACTIVATED_V2_BASE);
+    assert.equal(PUBLISHED_DOMAIN_AUTHORITY_V2_BASE, ACTIVATED_V2_BASE);
 
-    const { capOff } = getScope008Env();
+    const { capOff, capOn } = getScope008Env();
     const activeOff = activeDecisions(capOff);
     assert.equal(activeOff.size, 71);
-    for (const k of SCOPE008_KEYS) assert.equal(activeOff.has(k), false, `${k} must be inactive on current base`);
+    for (const k of SCOPE008_KEYS) assert.equal(activeOff.has(k), false, `${k} must be inactive on pre-activation base cef7ab00`);
+
+    const activeOn = activeDecisions(capOn);
+    assert.equal(activeOn.size, 74);
+    for (const k of SCOPE008_KEYS) assert.equal(activeOn.has(k), true, `${k} must be active on activated base a4d1dd91`);
+
+    // Live defaultV3Release runtime resolves 74 active keys (72 V2 + 2 V1) when full Git repo is present
+    const liveIds = defaultV3Release.activeDecisionIds();
+    if (liveIds !== null) {
+        const liveSet = new Set(liveIds);
+        assert.equal(liveSet.size, 74, 'defaultV3Release live runtime must resolve 74 active keys (72 V2 + 2 V1)');
+        const v1Count = liveIds.filter((k) => k.startsWith('MDC-D8/1#') || k.startsWith('MDC-D8A/1#')).length;
+        assert.equal(v1Count, 2, '2 V1 keys active');
+        assert.equal(liveIds.length - v1Count, 72, '72 V2 keys active');
+        for (const k of SCOPE008_KEYS) assert.equal(liveSet.has(k), true, `live defaultV3Release must activate ${k}`);
+        // Deferred/rejected groups (B3-ADJ-v1-016, Q-BR-01a, DN_BOUNDARY_OPEN, SUPBR-EXT) must never appear as active keys
+        for (const forbiddenKey of ['B3-ADJ-v1-016', 'Q-BR-01a', 'DN_BOUNDARY_OPEN', 'MDC-SUPBR-EXT/2']) {
+            assert.equal(liveIds.some((k) => k.includes(forbiddenKey)), false, `${forbiddenKey} must remain fail-closed`);
+        }
+    }
 
     // F-B1-06: P2_SCOPE1_LISTED_PAIR_NEG and P2_EX1_ENTRY_TAIL_EXCL are never added to P2_REACHABLE_DECISION_KEYS.
     assert.equal(P2_REACHABLE_DECISION_KEYS.includes(DK.P2_SCOPE1_LISTED_PAIR_NEG), false);
@@ -129,13 +150,13 @@ test('Two-PR authority boundary: current trusted base stays at cef7ab00 (71 acti
     );
 });
 
-test('Simulated PR A head base activation resolves 74 active keys (72 V2 + 2 V1) with 0 problems across all 3 AI_DELEGATED_DOMAIN_DECISION records', () => {
-    const { dir, rev, capOn } = getScope008Env();
+test('Activated base a4d1dd91 resolves 74 active keys (72 V2 + 2 V1) with 0 problems across all 3 AI_DELEGATED_DOMAIN_DECISION records', () => {
+    const { dir, capOn } = getScope008Env();
     const v1 = loadDomainContractAuthority(dir, Date.now(), {
         trustedBase: makeTrustedBase({ repoRoot: dir, revision: V3_DOMAIN_AUTHORITY_BASE }),
     });
     const v2 = loadDomainContractAuthorityV2(dir, Date.now(), {
-        trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: rev }),
+        trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: ACTIVATED_V2_BASE }),
         v1Capability: v1.capability,
     });
     assert.deepEqual(v2.report.problems, []);

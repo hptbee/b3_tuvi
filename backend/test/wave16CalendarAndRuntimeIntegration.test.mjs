@@ -82,7 +82,7 @@ test('1: verify-anti1-calendar-patch.mjs reports ALREADY_APPLIED cleanly while p
 
     // Authority pins and Scope-005 contract boundaries
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
     const active = new Set(defaultV3Release.activeDecisionIds());
     assert.equal(active.has(DK.D2_STRUCT), true);
     assert.equal(active.has(DK.D4_A), true);

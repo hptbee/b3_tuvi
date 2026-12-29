@@ -53,7 +53,8 @@ test('P9H-02: frozen Phase 9A holdout artifacts remain immutable and P9H-02 repl
   assert.equal(doc.inventory.released, 1354);
   assert.equal(doc.inventory.withheld, 8);
   assert.equal(doc.inventory.servable, 1348);
-  assert.equal(doc.authorityPins.V3_DOMAIN_AUTHORITY_V2_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
+  // Frozen Phase 9H historical baseline pin (cef7ab00 / 71 active keys); live V3_DOMAIN_AUTHORITY_V2_BASE is verified separately in P9H-03
+  assert.equal(doc.authorityPins.V3_DOMAIN_AUTHORITY_V2_BASE, 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17');
   assert.equal(doc.authorityPins.activeDecisionKeyCount, 71);
   assert.equal(doc.freshSealedHoldout2400.separateControlsSummary.calendarUncertainAllFailClosed, true);
   assert.equal(doc.freshSealedHoldout2400.separateControlsSummary.invalidInputsAllRejected, true);
@@ -167,7 +168,7 @@ test('P9H-01: blind A/B evaluation satisfies >=120 pairs, >=10/palace, 0 critica
 
 test('P9H-03: canonical V3 release inventory, 8 withheld holds, and AUTHORITY_V2 pin stay preserved', () => {
   assert.equal(defaultV3Release.releasedCount(), 1354);
-  assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17');
+  assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
 
   const ledger = JSON.parse(
     fs.readFileSync(

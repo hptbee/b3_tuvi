@@ -51,7 +51,7 @@ const D2_KEYS = ['MDC-D3/1#L-10', 'MDC-P2SETS/1#P2-HAO', 'MDC-P2SETS/1#P2-KONG',
 
 test('simulated main: the d2 records serve exactly on their APPLIES witnesses, never without the capability', (t) => {
     const sim = simulatedMainCapability(t);
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17', 'production v2 lane at the reviewed base');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e', 'production v2 lane at the reviewed base');
     assert.equal(sim.v1AtHead, null, 'v1 alone at HEAD yields no capability (rewritten v1 pin history)');
     assert.ok(sim.v1Only, 'v1 capability at the production pin on the simulated main base');
     for (const k of D2_KEYS) assert.ok(!activeDecisions(sim.v1Only).has(k), `${k} not active with the v2 lane off`);
