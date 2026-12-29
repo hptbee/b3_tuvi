@@ -6,6 +6,21 @@ Start **P10B-01 and P10A-01 together on day one**. Put the first Scope-008 decis
 
 Use this plan directly with Research Ship in existing-plan mode. [Master roadmap](MASTER_ROADMAP.md) owns sequence and [current status](CURRENT_STATUS.md) owns live counts. Follow [repository instructions](../../AGENTS.md), [orchestration](THREE_ANTI_KNOWLEDGE_ACTIVATION.md), [editorial policy](../tuvi/INTERPRETATION_EDITORIAL_POLICY.md) and [release governance](../tuvi/RELEASE_GOVERNANCE_V2.md). Planning and merging this document grant no domain delegation, adoption, runtime activation, publication or deployment.
 
+## P0 from day one — Birth charts around Tết Đinh Mùi 2027
+
+Run this priority cohort alongside Scope-008 from P10A-01 through P10H-04. Treat the dates as **birth dates** in Vietnam (UTC+7). Hold viewing-time inputs fixed when comparing natal readings. Use the same rendering and authority rules as for every other birth date.
+
+| Lunar dates inclusive | Gregorian birth dates inclusive | Days | Hour and gender inputs |
+| --- | --- | ---: | ---: |
+| 23–29 tháng Chạp, Bính Ngọ | 2027-01-30 through 2027-02-05 | 7 | 336 |
+| 1–6 tháng Giêng, Đinh Mùi | 2027-02-06 through 2027-02-11 | 6 | 288 |
+| Total | 2027-01-30 through 2027-02-11 | 13 | 624 |
+
+1. **P10A-01/03 · Freeze the date matrix.** Cross-check each civil date with Calendar V4 and an independent [Vietnamese calendar reference](https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/lich-tet-duong-lich-am-lich-nam-2027-roi-vao-ngay-nao-mung-1-tet-am-lich-2027-vao-ngay-bao-nhieu-305401.html). Month 12 ends on day 29. Verify the transition to lunar day 1 on February 6. Run 13 dates × 24 integer clock hours × both supported genders. Keep January 29 and February 12 as separate boundary controls. Check 22:00, 23:00, 00:00 and 01:00 across midnight, especially February 5–6. Distinguish civil date, late Tý policy and Tết versus Lập Xuân conventions. Investigate disagreements before using affected charts.
+2. **P10B-02 and P10C-01/05 · Prioritize diagnosis.** Report all 624 input outcomes, including holds and errors. Group by normalized natal facts before measuring distinct chart gains. Show each of the 12 hour branches per day and gender, retaining both Tý clock cases. Identify empty charts, unresolved peers and the highest-volume unknown causes. Include affected cohort witnesses in SCOPE-1 and EX-1 packets where applicable.
+3. **P10D–G · Deliver readings early.** Give the first source-ready cases from this cohort priority within each batch. Cover all 12 palaces, with detail for Mệnh, Tài Bạch, Quan Lộc and Phu Thê. For each changed interpretation, trace a chart through engine, authorized V3 response and UI. Include a near miss outside the window. Never hard-code a reading or relax a rule for these dates.
+4. **P10H · Publish a separate before/after report.** Include a 13-day breakdown, distinct natal group counts, clean and explicit gains, first hits, losses, unknown transitions and examples on both sides of Tết. Target additional clean readings without losses on ≥30% of distinct groups, stretch ≥50%. Round required counts up after grouping. Report remaining gaps and every unexplained loss. Keep this targeted development cohort and adjacent controls out of the fresh holdout. Do not append them to the frozen 10k corpus or inflate aggregate gains.
+
 ## What success means for readers
 
 The [Phase 9 results](../engineering/release-preparation/phase9h-final-evaluation/phase9h-holdout-and-dev-eval.v1.json) cover 10,000 synthetic charts. Already 9,144 have at least one clean selection. Measure the requested 30–50% expansion both across all charts and among the remaining 856. These are proposed targets. The upper value is a stretch target, never a cap.
