@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnF1YW5fbG9jOjU",
+  "reviewedDigest": "434d69ebb85b47aa8a7a79ee250aeae2dc4cf425dccc2b90ee58680c13729b50",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T13:44:52Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "sentenceMap; publicContent.conditionVi; publicContent.sourceExplanationVi",
+          "text": "Missing J2 brightness line citations in sentenceMap: conditionVi and sourceExplanationVi explicitly assert Cự Môn's Toàn Thư quyển 2 brightness grades across all 6 solo seats ('Tý, Ngọ, Tỵ, Hợi bậc Vượng; Thìn, Tuất bậc Bình hòa' and zero Hãm solo seats), which derive from J2-294 (子午宮旺地), J2-297 (巳亥旺宮單守), and J2-298 (辰戌宮和平) (with J2-295, J2-296, J2-299 completing the 12-branch Cự Môn table already present in cohort sources), but sentenceMap currently cites only J2-748, J2-749, J2-760, and J2-762. Include J2-294..299 in sentenceMap (consistent with sibling P2:cu_mon:quan_loc:4 and cohort peer P2:cu_mon:tai_bach:4)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.conditionVi; publicContent.sourceExplanationVi",
+          "text": "Factual misstatement of Tân Biên / UI chart brightness labels on Cự Môn's 6 solo seats: both conditionVi ('nhãn Tân Biên ghi Thìn, Tuất là Hãm') and sourceExplanationVi ('Tân Biên ghi Thìn, Tuất Hãm') omit Tỵ. In backend/src/data/starStatus.json ('Cự Môn': {'1':'V','5':'H','6':'H','7':'V','11':'H','12':'Đ'}) and Tân Biên (T1 L1160-1164), THREE of Cự Môn's six solo branches are Hãm (Thìn, Tuất, Tỵ — while Hợi is Đắc địa and Tý, Ngọ are Vượng), and the unit's first live witness (1970-01-03 22:00, Quan Lộc at Tị) displays cu_mon(H) on the UI. Update both fields to name all three Tân Biên Hãm solo branches ('Thìn, Tuất, Tỵ') or phrase the UI-label separation neutrally without an incomplete branch list."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:cu_mon:quan_loc:5 (digest 434d69ebb85b47aa8a7a79ee250aeae2dc4cf425dccc2b90ee58680c13729b50) on disputes_and_gaps / conditional_applicability and source_fidelity. While polarity_preservation (unfavourable 退宮卸職 / thoái cung tá chức), non_certainty_rule_g (0 personalPredictionHits), vietnamese_editorial_quality (wordCount 548 <= 599, 0 raw Hán, 0 internal MDC/ticket/line IDs), provenance_and_rights_disclosure (0 rights wording, UNRESOLVED disclosure), and 1:1 AST-to-prose condition/exclusion parity (including live createPublishedP2Executor APPLIES_UNDER_CONVENTION on all 3 witnesses and DOES_NOT_APPLY on negativeControl) pass cleanly, two blocking editorial defects remain in conditionVi, sourceExplanationVi, and sentenceMap: (1) conditionVi and sourceExplanationVi assert that Tân Biên marks only Thìn and Tuất as Hãm among Cự Môn's 6 solo branches ('nhãn Tân Biên ghi Thìn, Tuất là Hãm' / 'Tân Biên ghi Thìn, Tuất Hãm'), omitting Tỵ — which is also Hãm ('6': 'H') in starStatus.json and Tân Biên (T1 L1160-1164, p. 37) and renders directly as Cự Môn (H) on the unit's primary live witness chart (1970-01-03 22:00, Quan Lộc at Tị); (2) conditionVi and sourceExplanationVi explicitly state Cự Môn's Quyển 2 Toàn Thư seat grades across the 6 solo branches (Tý, Ngọ, Tỵ, Hợi Vượng; Thìn, Tuất Bình hòa) without citing J2-294..299 (already declared in cohort sources) in sentenceMap.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://fca60fa3-9093-430d-9781-d3af4d8d1cc9 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=56f74ba7c117d48e30cbd2b4edcaaaad23b1afede99b27e135ada6eb190507ea; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

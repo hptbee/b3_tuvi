@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjM",
+  "reviewedDigest": "bb3caeeb48171f14217d05394c99e34ba9719be6c294814bd90dc5dc1b790521",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T12:54:14Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "exclusionAst; publicContent.exclusionVi",
+          "text": "Missing CO-1 extraHold for Kình Dương (J2:811 擎羊入廟動中有福, released as P2:kinh_duong:phuc_duc:1 favourable) and Đà La (J2:812 陀羅...入廟有福祿, released as P2:da_la:phuc_duc:2 favourable) at miếu địa Sửu/Thìn/Mùi/Tuất (branchIds [2,5,8,11]), plus Văn Khúc under J2:811–814 得吉星/加吉星: on this unit's own primary liveWitness (1970-01-03 h=14, Phúc Đức at Mùi with Thiên Phủ + Kình Dương), both favourable P2:kinh_duong:phuc_duc:1 and unfavourable P2:thien_phu:phuc_duc:3 fire APPLIES instead of holding UNRESOLVED as done in Quan Lộc (J2:760) and Điền Trạch (J2:784)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi",
+          "text": "Neither withholds via CO-1 UNRESOLVED at [2,5,8,11] nor provides the bidirectional opposing-testimony Vietnamese disclosure required by MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET (S1.2) when an UNFAVOURABLE major clause co-applies with auspicious J2:811/J2:812 supporting entries."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_phu:phuc_duc:3 because exclusionAst/exclusionVi omit the CO-1 opposing-polarity UNRESOLVED guard (and lack CO1-NONNET disclosure) when activating Kình Dương or Đà La sits at miếu địa [2,5,8,11] where released J2:811/J2:812 Phúc Đức supporting units fire FAVOURABLE.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://204a7015-9be2-4f5b-b9dd-c645bdfe45b2 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=5bfbd3e833cbcff122ebf0d7ec25bf1fa544dcc0df53ca5301de7bc3306ae7c3; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

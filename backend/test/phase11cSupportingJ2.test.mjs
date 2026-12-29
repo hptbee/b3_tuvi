@@ -41,7 +41,7 @@ const P11C_RELEASED_IDS = Object.freeze(
   SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS.filter((id) => !P11C_WITHHELD_SET.has(id)),
 );
 
-const EXPECTED_WITHHELD_12 = Object.freeze([
+const EXPECTED_WITHHELD_21 = Object.freeze([
   'P2M3:pha_quan:menh:04a',
   'P2M3:pha_quan:menh:05',
   'P2M3:pha_quan:menh:07',
@@ -54,24 +54,33 @@ const EXPECTED_WITHHELD_12 = Object.freeze([
   'P2:cu_mon:tat_ach:2',
   'P2:loc_ton:tu_tuc:2',
   'P2:linh_tinh:phuc_duc:3',
+  'P2:liem_trinh:tai_bach:4',
+  'P2:liem_trinh:tai_bach:6',
+  'P2:thien_co:quan_loc:5',
+  'P2:cu_mon:quan_loc:5',
+  'P2:thai_duong:phu_the:3',
+  'P2:thien_phu:phuc_duc:3',
+  'P2:thai_duong:phuc_duc:6',
+  'P2:cu_mon:phuc_duc:4',
+  'P2:thien_co:phuc_duc:4',
 ]);
 
-test('1: canonical release counts (1518/1506/12), 42/44 P11C released, 2/44 honestly AI_REJECTED/WITHHELD, and zero new AUTHORITY_V2 keys', () => {
+test('1: canonical release counts (1560/1539/21), 42/44 P11C released, 2/44 honestly AI_REJECTED/WITHHELD, and zero new AUTHORITY_V2 keys', () => {
   assert.equal(SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS.length, 44);
   assert.equal(P11C_RELEASED_IDS.length, 42);
   assert.equal(P11C_WITHHELD_IDS.length, 2);
 
-  assert.equal(RELEASE_DOC.candidates.length, 1518);
+  assert.equal(RELEASE_DOC.candidates.length, 1560);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1506);
-  assert.equal(withheld.length, 12);
-  assert.equal(LEDGER_DOC.entries.length, 1518);
-  assert.equal(defaultV3Release.releasedCount(), 1506);
+  assert.equal(released.length, 1539);
+  assert.equal(withheld.length, 21);
+  assert.equal(LEDGER_DOC.entries.length, 1560);
+  assert.equal(defaultV3Release.releasedCount(), 1539);
 
-  // Exact 12 withheld IDs with ZERO publicContent
+  // Exact 21 withheld IDs with ZERO publicContent
   const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();
-  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_12].sort());
+  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_21].sort());
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);
   }
@@ -185,6 +194,6 @@ test('2: all 42/42 released P11C units serve live on real ENGINE_CAST charts, 2/
 test('3: strict V3 prose hygiene passes globally with 0 offenders after Phase 11C', () => {
   const result = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(result.ok, true);
-  assert.equal(result.counts.released, 1506);
+  assert.equal(result.counts.released, 1539);
   assert.equal(result.counts.offendingUnits, 0);
 });

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Ng",
+  "reviewedDigest": "935543fde092ecdcb1473d34fd1e6bf1f67a46c9e9fd7a5925e2f77581b2f1c4",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T13:10:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_tuong:tai_bach:6",
+          "text": "Verified directly against cited Tử Vi Đẩu Số Toàn Thư (Juan 2) clause and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_tuong:tai_bach:6 (J2:648 加羊陀火鈴空劫耗忌，成敗無積聚): faithfully encodes solo Thiên Tướng with disjunctive six malefics, Đại/Tiểu Hao, and 5-table unanimous Hóa Kỵ at Tài Bạch under MDC-D3/1#L-10 and MDC-P2SETS/1#P2-HAO, including explicit Canh-stem UNRESOLVED and HAO-B/Đà La disclosures.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://74d95ba9-6193-44fa-a869-92469b785524 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=a255efc3ca03d5703b13ea6f3d9d9a9b90df6e00ca586d86c0d9de5a5b1b92d8; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

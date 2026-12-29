@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6NQ",
+  "reviewedDigest": "87416c1faa24f84e5a4986aa09f0e8fea58cfb3fe681f67d34ea9c005a5c896d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T12:53:34Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "sourceExplanationVi",
+          "text": "sourceExplanationVi unilaterally emends pinned J2:739 '良巨' into 'lương thần (bản chép in nhầm chữ “thần” thành chữ “cự”)' as settled fact without any authenticated print witness, violating PRINT_VERIFICATION.md ('Retained digital wording is never corrected using the provisional report') and Rule D/H."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:739 / sourceExplanationVi / cautionVi",
+          "text": "J2:739 (會文曲為良巨，見羊陀火鈴方宜) carries a documented polarity-inverting textual dispute recorded in dispositions.json#B4D09, PRINT_VERIFICATION.md §V2 ('為良巨，見 versus proposed 為良不見 is a potentially material negation difference. No image was read and no polarity is accepted here'), and already-released sibling P2:thien_co:quan_loc:2 ('một số bản cổ khác chép vi lương bất kiến…, tạo dị bản phủ định cho vế sau'). P2:thien_co:quan_loc:5 completely conceals the polarity-reversing 'bất kiến' variant while serving the 'kiến Dương Đà Hỏa Linh phương nghi' reading without dispute disclosure."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "cautionVi",
+          "text": "cautionVi invents an unsourced modern psychological rationalization ('sắc thái hỗn hợp vì dùng sát tinh làm động lực nghề nghiệp thay vì thuần cát', also hitting the contextualQuality NEUTRALISING_PHRASES marker 'động lực') that has zero textual support in J2:739."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_co:quan_loc:5 on disputes_and_gaps (HIGH), source_fidelity (MEDIUM), and unsupported_assertions (MEDIUM) for concealing the documented polarity-reversing J2:739 textual variant (B4D09 / PRINT_VERIFICATION §V2), asserting an unverified emendation as settled fact, and inventing a modern career-motivation gloss.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://516ecc13-822c-4a82-bb23-6405168126b3 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c92fbc7ccd9d1d2b8563343d23464c04feea579c4ef7752bb24c95649c949cf8; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

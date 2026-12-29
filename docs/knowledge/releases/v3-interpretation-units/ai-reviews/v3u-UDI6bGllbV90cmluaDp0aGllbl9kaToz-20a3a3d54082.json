@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0aGllbl9kaToz",
+  "reviewedDigest": "20a3a3d54082c419e1ff4afbebf9d6c2c4808b02033a9ced23fef28cff7eb8d3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T13:28:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:liem_trinh:thien_di:3",
+          "text": "Verified directly against cited Tử Vi Đẩu Số Toàn Thư (Juan 2) clause and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "APPROVED across all 7 editorial dimensions (wordCount 542 <= 599, zero raw Hán, zero internal IDs, zero Rule G certainty hits). Faithful to J2:693 (`貪狼同鬧中立腳`, tail `加羊陀並三方有兇殺死於外道`) and J2:696; 1:1 parity with `conditionAst` (Liêm Trinh + Tham Lang at Thiên Di, Tỵ/Hợi) and `exclusionAst` (`MDC-CT13/1#OD-CT13-04` 4-palace `tam_phuong_tu_chinh` exclusion on 8 malefics, 4-palace `tam_phuong_tu_chinh` UNRESOLVED on 5-table Hóa Kỵ, Thiên Không, Bạch Hổ, Đại Hao, Tiểu Hao, Phá Toái without falsely claiming literal Hao/Kỵ characters on J2:693, and host-palace-only UNRESOLVED on 5 auspicious stars).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://9d57dce5-3ff8-45eb-8ec4-d9cfb8f87716 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2129b10f9434eeef63f3525b7ebfebbcabaecc5506c802ca17af024b55636f46; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDo0",
+  "reviewedDigest": "d6c39d89642a10df852b7cd8c06d2fafc931544cff6c7da4a483d0ae2c115395",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T13:10:22Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "conditionAst; servedUnder; publicContent.sourceExplanationVi",
+          "text": "Pinned derived-juan2.txt J2:641 reads '貪狼生橫發橫破' (生, not 同). Without any owner or delegated textual-variant decision in servedUnder (docs/knowledge/research/v3-p2-tai-bach-decisions/SOURCE-VARIANTS.md holds J2:641 生/同 AWAITING OWNER with fail-closed SOURCE_LIMITED status; NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md DISP-W1-J4-06 marks v2_f0010 貪狼同 expertVerified: false pending W1-J4-THIENDI-HUYNHDE; and released reciprocal P2:tham_lang:tai_bach:4 explicitly states that the Liêm Trinh Tài Bạch variant remains open and unactivated), the unit encodes same_palace(['liem_trinh','tham_lang']) and makes an unsubstantiated manuscript claim ('lỗi tự dạng thường gặp của văn bản chép tay') in sourceExplanationVi."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.exclusionVi; servedUnder.decisions (MDC-P2SETS/1#P2-KONG)",
+          "text": "Under MDC-P2SETS/1#P2-KONG (Statement S6: '天空 at J2:642 with the alternative disclosed; KONG-B disclosed'), exclusionVi excludes both Thiên Không and Địa Không for J2:642 如耗劫天空常在官府中破財 but omits disclosing the 天空 identity alternatives (sao Thiên Không vs Địa Không in J2:92 天空地劫, plus the KONG-B Tuần Không / Triệt Lộ Không Vong reading disclosed in released siblings P2:liem_trinh:tai_bach:2 and P2:liem_trinh:tai_bach:3)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:liem_trinh:tai_bach:4 (J2:641 貪狼生橫發橫破) for unilaterally emending the predicate-bearing character 生 to 同 without an adopted variant ruling and omitting the mandatory MDC-P2SETS/1#P2-KONG 天空 alternative disclosure on J2:642.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://74d95ba9-6193-44fa-a869-92469b785524 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=a255efc3ca03d5703b13ea6f3d9d9a9b90df6e00ca586d86c0d9de5a5b1b92d8; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

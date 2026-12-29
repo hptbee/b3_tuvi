@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDo2",
+  "reviewedDigest": "f900e17c91b797526a77bdf0080a3eed042576cbe477c5bc648ae4ce72f03f00",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T13:10:22Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "conditionAst; publicContent.conditionVi; publicContent.sourceExplanationVi",
+          "text": "In J2:641 ('廉貞在申寅宮鬧中生財，陷宮先難後易，貪狼生橫發橫破，見羊火極生橫進之財，'), 見羊火極生橫進之財 sits mid-entry immediately after 貪狼生橫發橫破 rather than after the solo opening or at the entry tail. Encoding host_stars: ['liem_trinh'] exact restricts the unit exclusively to solo Dần/Thân—where Kình Dương (羊) never lands in vn-tam-hop-default (0 reachable charts), making the source's explicit 羊 operand dead code—while severing attachment to the preceding 貪狼 sub-clause / wider co-host seats (where 羊 is reachable at Sửu/Mùi and Tý/Ngọ) and assuming disjunctive or(kinh_duong, hoa_tinh) for 羊火 without an adopted 2-star compound ruling (MDC-P2SETS/1#P2-SISHA covers 四殺, not 羊火)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Omits any disclosure of the J2:641 syntactic attachment dispute (attachment to 貪狼[同] vs entry-wide vs trine 見, and conjunctive vs disjunctive 羊火) documented in v3-p2-tai-bach-inventory/units-triage.json (TB-J2-liem_trinh-L641-4) and SOURCE-VARIANTS.md, and omits the mandatory MDC-P2SETS/1#P2-KONG Statement S6 天空 alternative disclosure (Thiên Không vs Địa Không and KONG-B Tuần/Triệt) on J2:642."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:liem_trinh:tai_bach:6 (J2:641 見羊火極生橫進之財) for inventing an unsupported solo-only host restriction on a mid-entry clause following 貪狼生橫發橫破 (rendering the 羊 operand geometrically unreachable on 100% of solo charts) without disclosing attachment/conjunction disputes or J2:642 P2-KONG alternatives.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://74d95ba9-6193-44fa-a869-92469b785524 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=a255efc3ca03d5703b13ea6f3d9d9a9b90df6e00ca586d86c0d9de5a5b1b92d8; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
