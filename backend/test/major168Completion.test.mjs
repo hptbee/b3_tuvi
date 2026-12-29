@@ -163,14 +163,26 @@ const DERIVED_WITNESSES = Object.freeze([
   },
 ]);
 
-test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 major-completion units are RELEASED with digest-bound carbon-high-editorial receipts and zero host-path leaks', () => {
-  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 194);
+test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10E-M2 + P11B + P12B major-completion units have digest-bound carbon-high-editorial receipts, exact withheld holds, and zero host-path leaks', () => {
+  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 284);
   assert.equal(MAJOR_LEVELC_DERIVED_UNIT_IDS.length, 8);
-  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 202);
+  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 292);
 
   const byId = new Map(RAW_RELEASE.candidates.map((c) => [c.candidateId, c]));
   const reviewsDir = path.join(root, 'docs/knowledge/releases/v3-interpretation-units/ai-reviews');
   const LEAK_RE = /(?<![a-zA-Z0-9+.-])[A-Za-z]:[\\/]|[\\/](?:Users|home|root)[\\/]|file:\/\/|\\\\[A-Za-z0-9._-]+[\\/]/;
+
+  const P11B_REJECTED_WITHHELD = new Set([
+    'P2:liem_trinh:tai_bach:4',
+    'P2:liem_trinh:tai_bach:6',
+    'P2:thien_co:quan_loc:5',
+    'P2:cu_mon:quan_loc:5',
+    'P2:thai_duong:phu_the:3',
+    'P2:thien_phu:phuc_duc:3',
+    'P2:thai_duong:phuc_duc:6',
+    'P2:cu_mon:phuc_duc:4',
+    'P2:thien_co:phuc_duc:4',
+  ]);
 
   const remediatedReleasedDigests = {
     'P2:thai_duong:huynh_de:1': '38770f700f95e3ecfb7c4c40abb7d29b5d5d1647bb5423cb62b6618ac0c5769b',
@@ -189,23 +201,31 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 major
     'P2:tu_vi:tai_bach:3': '3e00243383c3a13d79354e4b5abc85471a816ca0f39e1dd1bebbf74b872c2a9e',
   };
 
+  let releasedCompletionCount = 0;
+  let withheldCompletionCount = 0;
   for (const unitId of MAJOR_COMPLETION_UNIT_IDS) {
     const tok = tokenOf(unitId);
     const digest = remediatedReleasedDigests[unitId] ?? MAJOR_COMPLETION_CONTENT_DIGESTS[unitId];
     const cand = byId.get(tok);
     assert.ok(cand, `${unitId} (${tok}) must exist in v3-release.v1.json`);
-    if (unitId === 'P2:cu_mon:tat_ach:2') {
-      assert.equal(cand.publication, 'withheld', `${unitId} was genuinely rejected in Phase 10E-M2 and must stay WITHHELD`);
+    if (unitId === 'P2:cu_mon:tat_ach:2' || P11B_REJECTED_WITHHELD.has(unitId)) {
+      withheldCompletionCount += 1;
+      assert.equal(cand.publication, 'withheld', `${unitId} was genuinely rejected and must stay WITHHELD`);
       assert.equal(Object.hasOwn(cand, 'publicContent'), false);
       const rejFile = path.join(reviewsDir, `${tok}-${digest.slice(0, 12)}.json`);
       assert.ok(fs.existsSync(rejFile), `rejected AI review report missing for ${unitId}`);
-      const rejReport = JSON.parse(fs.readFileSync(rejFile, 'utf8'));
+      const rejRaw = fs.readFileSync(rejFile, 'utf8');
+      assert.equal(rejRaw.includes('\r\n'), false, `${unitId} review report must be LF-only`);
+      assert.equal(LEAK_RE.test(rejRaw), false, `${unitId} review report leaked local host path`);
+      const rejReport = JSON.parse(rejRaw);
       assert.equal(rejReport.decision, 'rejected');
       assert.equal(rejReport.profileId, 'carbon-high-editorial');
+      assert.equal(rejReport.model, 'gemini-4-carbon-high');
       assert.equal(rejReport.reviewedDigest, digest);
       continue;
     }
     if (unitId === 'P2:thien_phu:phu_the:2') {
+      withheldCompletionCount += 1;
       assert.equal(cand.publication, 'withheld', `${unitId} must stay WITHHELD subtractively under MAJOR_LEVELC_OVERLAP_HELD`);
       assert.equal(Object.hasOwn(cand, 'publicContent'), false);
       const heldFile = path.join(reviewsDir, `${tok}-${digest.slice(0, 12)}.json`);
@@ -220,6 +240,7 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 major
       assert.equal(heldReport.reviewedDigest, digest);
       continue;
     }
+    releasedCompletionCount += 1;
     assert.equal(cand.publication, 'released', `${unitId} must be RELEASED`);
     assert.equal(cand.contentDigest, digest, `${unitId} contentDigest must match pinned digest`);
     const pkt = PACKET_RECORDS.get(unitId);
@@ -237,6 +258,8 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 major
     assert.equal(report.model, 'gemini-4-carbon-high');
     assert.equal(report.reviewedDigest, digest);
   }
+  assert.equal(releasedCompletionCount, 281);
+  assert.equal(withheldCompletionCount, 11);
 
   const liveActive = activeDecisions(CAP_LIVE);
   for (const d of [

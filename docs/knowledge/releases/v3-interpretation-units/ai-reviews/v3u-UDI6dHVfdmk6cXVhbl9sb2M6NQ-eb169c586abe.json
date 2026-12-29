@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6NQ",
+  "reviewedDigest": "eb169c586abee7f29b360c8abe4860d0e7852332dfb6259e5df83f2187206f87",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T16:40:19Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:tu_vi:quan_loc:5",
+          "text": "Verified directly against cited Tử Vi Đẩu Số Toàn Thư (Juan 2) clause and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:tu_vi:quan_loc:5 across all 7 b3-ai-editorial-rubric/1 dimensions: faithful to derived-juan2.txt line 738 (Tu Vi mieu vuong ngo Ta Huu Xuong Khuc Khoi Viet, hien thang vi chi phong hau ba) with neutral disclosure of the uncollated electronic 'hau/hau' character and position lines 128-134; exact 1:1 AST parity under MDC-P2BR/1#P2-BR (solo Tu Vi at Ngo = Nhap mieu matches while Ty is unmarked + nhan overlay in w2-iztro-juan2.v1.json and stays UNRESOLVED, cleanly separated from Tan Bien starStatus.json Ngo=Mieu, Ty=Binh hoa), OR over the 6 auspicious stars (verified Khoi/Viet cannot co-locate so all 6 never converge), six-malefic exclusion, opposite-palace hold, and Loc Ton CO-1 hold; clean Vietnamese (555 words), Rule G compliance, and UNRESOLVED source/rights posture.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://f6e04d74-d9e5-4fc7-85d3-39de2b7a351c (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=6c4c609a6e59ab07b902752181355f5478c724f3e90c70bd0491ed05e559e9c9; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

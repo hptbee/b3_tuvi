@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286ZGllbl90cmFjaDo0",
+  "reviewedDigest": "d17be0814b2709c80ba211854130fa67816b51cbce11de5f4e83eae5b1238923",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T16:40:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_co:dien_trach:4",
+          "text": "Verified directly against cited Tử Vi Đẩu Số Toàn Thư (Juan 2) clause and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_co:dien_trach:4 across all 7 b3-ai-editorial-rubric/1 dimensions: faithful to derived-juan2.txt line 767 (Thien Luong dong huu tri van nien phu) and concordant reciprocal Thien Luong Dien Trach entry line 778 (P2:thien_luong:dien_trach:1) with explicit non-netting disclosure; exact Thin/Tuat co-host geometry, 1:1 AST parity with six-malefic host exclusion, opposite-palace malefic hold, and 4-star Dien Trach CO-1 hold (Van Xuong, Van Khuc, Ta Phu, Loc Ton); preserved favourable polarity, clean Vietnamese (315 words), Rule G compliance, and UNRESOLVED source/rights posture.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://f6e04d74-d9e5-4fc7-85d3-39de2b7a351c (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=6c4c609a6e59ab07b902752181355f5478c724f3e90c70bd0491ed05e559e9c9; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

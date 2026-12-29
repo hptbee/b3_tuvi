@@ -30,8 +30,8 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Cu Mon at
  assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
  assert.equal(body.availability,'released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
  const readings=body.palaces.flatMap(p=>p.readings);
-  // P2:cu_mon:dien_trach:5 (P2BR/D2), P2:tu_vi:phu_the:1 (Phu The), P2:thien_dong:no_boc:3 (AUTHORITY_V2 batch-E r2), and P2:pha_quan:phu_the:5 (P9C-K2, Tu Vi + Pha Quan at Phu The -> fail-closed not_evaluable on this chart) are RELEASED on main.
- assert.deepEqual(readings.map(r=>r.selection),[{starId:'tham_lang',palaceId:'phuc_duc'},{starId:'cu_mon',palaceId:'dien_trach'},{starId:'thien_tuong',palaceId:'quan_loc'},{starId:'thien_dong',palaceId:'no_boc'},{starId:'vu_khuc',palaceId:'thien_di'},{starId:'tu_vi',palaceId:'phu_the'},{starId:'pha_quan',palaceId:'phu_the'}]);
+  // P2:cu_mon:dien_trach:5 (P2BR/D2), P2:tu_vi:phu_the:1 (Phu The), P2:thien_dong:no_boc:3 (AUTHORITY_V2 batch-E r2), P2:that_sat:thien_di:7 (P12B, Vu Khuc + That Sat at Thien Di), and P2:pha_quan:phu_the:5 (P9C-K2, Tu Vi + Pha Quan at Phu The -> fail-closed not_evaluable on this chart) are RELEASED on main.
+ assert.deepEqual(readings.map(r=>r.selection),[{starId:'tham_lang',palaceId:'phuc_duc'},{starId:'cu_mon',palaceId:'dien_trach'},{starId:'thien_tuong',palaceId:'quan_loc'},{starId:'thien_dong',palaceId:'no_boc'},{starId:'vu_khuc',palaceId:'thien_di'},{starId:'that_sat',palaceId:'thien_di'},{starId:'tu_vi',palaceId:'phu_the'},{starId:'pha_quan',palaceId:'phu_the'}]);
  for(const reading of readings)assert.deepEqual(reading,defaultV3Release.interpret(input,reading.selection));
  assert.equal(readings.find(r=>r.selection.starId==='thien_tuong'&&r.selection.palaceId==='quan_loc').availability,'not_evaluable');
  assert.deepEqual(readings.find(r=>r.selection.starId==='thien_tuong'&&r.selection.palaceId==='quan_loc').interpretations,[]);
@@ -52,7 +52,7 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Cu Mon at
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
  // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
  // eleven records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
- const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,1430); // +20 W12-1/W12-3/W13-1 +14 P8B +21 P9C-K1 +46 P9C-K2 +7 P9D/9E-04 +48 P10E-M1/10F +64 P10E-M2/10E-02 +44 P11C +42 P11B servedUnder records
+ const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,1478); // +20 W12-1/W12-3/W13-1 +14 P8B +21 P9C-K1 +46 P9C-K2 +7 P9D/9E-04 +48 P10E-M1/10F +64 P10E-M2/10E-02 +44 P11C +42 P11B +48 P12B servedUnder records
  // When all records are synthetically approved, P2:cu_mon:tu_tuc:2 retires P2:cu_mon:tu_tuc:1 (OD-CU-MON-TU-TUC-RETIRE-01).
  const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);
  assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[['P2:cu_mon:tu_tuc:1',['SUPERSEDED_BY_CU_MON_TU_TUC_2']],['P2:thien_phu:phu_the:2',['MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK']]]);

@@ -65,10 +65,10 @@ const K1_CASES = Object.freeze([
 
 test('1: all 21 major-p9c-k1-priority4-core units are RELEASED with digest-bound carbon-high-editorial approvals and clean hygiene', () => {
   assert.equal(K1_COHORT.unitIds.length, 21);
-  assert.equal(RELEASE_DOC.candidates.length, 1560);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1539);
+  assert.equal(RELEASE_DOC.candidates.length, 1608);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1587);
   assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, 21);
-  assert.equal(LEDGER_DOC.entries.length, 1560);
+  assert.equal(LEDGER_DOC.entries.length, 1608);
 
   for (const sc of K1_CASES) {
     const token = tokenOf(sc.unitId);
@@ -105,7 +105,7 @@ test('1: all 21 major-p9c-k1-priority4-core units are RELEASED with digest-bound
 });
 
 test('2: real ENGINE_CAST witnesses fire all 21 K1 units cleanly with CSI-D-071 non-netting, OD-H5-SCOPE-01 & BR-ATTRIBUTION/1 disclosures', () => {
-  assert.equal(defaultV3Release.releasedCount(), 1539);
+  assert.equal(defaultV3Release.releasedCount(), 1587);
 
   for (const sc of K1_CASES) {
     const res = defaultV3Release.interpretIdentified(sc.pos, { starId: sc.starId, palaceId: sc.palaceId });
@@ -159,10 +159,10 @@ test('2: real ENGINE_CAST witnesses fire all 21 K1 units cleanly with CSI-D-071 
 test('3: live HTTP POST /api/released-interpretations/v3 serves lead cases & fails closed on uncertain calendar; strict prose hygiene passes', async (t) => {
   const hygiene = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(hygiene.ok, true);
-  assert.equal(hygiene.counts.released, 1539);
+  assert.equal(hygiene.counts.released, 1587);
   assert.equal(hygiene.counts.withheld, 21);
   assert.equal(hygiene.counts.offendingUnits, 0);
-  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 439);
+  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
 
   const server = createApp({ v3Release: defaultV3Release, publicRateLimit: { maxRequests: 100 } }).listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));

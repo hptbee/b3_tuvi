@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzo3",
+  "reviewedDigest": "4d55a4b21f998be6210122432e2c17cbdcf826ddc128f423641e582318c7d3a7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T16:40:02Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thai_duong:phuc_duc:7",
+          "text": "Verified directly against cited Tử Vi Đẩu Số Toàn Thư (Juan 2) clause and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thai_duong:phuc_duc:7 (581w <= 599w) across all 7 rubric dimensions: faithful to J2:792–793 (加羊陀火鈴空劫忌耗，終身不美之論) preserving full unfavourable strength without fatalistic certainty; exact 1:1 AST-to-prose parity on solo Thái Dương + disjunctive {6 malefics, Đại Hao, Tiểu Hao, L-10 unanimous Hóa Kỵ} with CO-1 UNRESOLVED holds on Kình Dương and Đà La at tứ mộ [2,5,8,11] (J2:811–812), all 8 P2-JI auspicious stars incl. Văn Khúc (J2:811–814), and opposite-palace 6 malefics; complete sentenceMap citations and P2-HAO/L-10 disclosures; 0 raw Hán, 0 internal IDs, 0 Rule G violations, UNRESOLVED source/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://13c8f654-f74e-48c5-bc68-62d7d920abdd (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=e60c8c64280d5daa59024efac9523cf6ce754784807103b7ee43002ade9e80e7; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6Nw",
+  "reviewedDigest": "d0cad0bbf8508b84db528789faa6c2ae87e38bc1b2b609d6ee4f443dd9dc7b1e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T16:40:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:that_sat:thien_di:7",
+          "text": "Verified directly against cited Tử Vi Đẩu Số Toàn Thư (Juan 2) clause and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:that_sat:thien_di:7 across all 7 b3-ai-editorial-rubric/1 dimensions: faithful to derived-juan2.txt line 700 (Vu Khuc dong dong trung tac cat) with explicit side-by-side non-netting disclosure of the opposing-polarity reciprocal Vu Khuc Thien Di entry line 691 (That Sat Pha Quan dong than tam bat dac tinh thu, P2:vu_khuc:thien_di:2 unfavourable) without hiding or scoring; exact Mao/Dau co-host geometry, 1:1 AST parity with six-malefic host exclusion, opposite-palace malefic hold, and 5-star Thien Di CO-1 hold; preserved favourable polarity, clean Vietnamese (326 words), Rule G compliance, and UNRESOLVED source/rights posture.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://f6e04d74-d9e5-4fc7-85d3-39de2b7a351c (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=6c4c609a6e59ab07b902752181355f5478c724f3e90c70bd0491ed05e559e9c9; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
