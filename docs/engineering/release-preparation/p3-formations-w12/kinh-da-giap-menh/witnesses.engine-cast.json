@@ -1,0 +1,93 @@
+{
+  "schema": "b3.formation-engine-cast-witnesses/1",
+  "formationId": "combo_58",
+  "definitionId": "W3-W1-COMBO_58",
+  "candidateId": "W4-W1-combo_58",
+  "unitId": "P3:formation:kinh_da_giap_menh:1",
+  "tier": "TIER_3_SCOPE006_W1EXT",
+  "provenanceKind": "ENGINE_CAST",
+  "calendarConvention": "b3-vietnamese-utc7/v1",
+  "calendarCertainty": "COMPUTED",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "forensicNotes": "Clean-room Phase 12C witnesses for P3:formation:kinh_da_giap_menh:1 (W3-W1-COMBO_58): POS-1 (1971-10-19 h=2 g=1, Tan Hoi, Menh=Dau with Loc Ton + unanimous Hoa Ky Van Xuong flanked by Da La@Than & Kinh Duong@Tuat -> APPLIES), NEARMISS-1 (1970-01-01 h=12 g=1, Ky Dau, Loc Ton@Menh without Hoa Ky -> DOES_NOT_APPLY), NEG-1 (1970-01-03 h=0 g=1, no Kinh/Da flank -> DOES_NOT_APPLY), CANH-UNRESOLVED-1 (1970-10-15 h=4 g=1, Canh Tuat, Menh=Than with Loc Ton & Thai Am flanked by Da La@Mui & Kinh Duong@Dau, 5-table Canh Hoa Ky disagrees -> fail-closed UNRESOLVED).",
+  "witnesses": [
+    {
+      "witnessId": "COMBO_58-POS-1",
+      "kind": "POSITIVE",
+      "expectedStatus": "APPLIES",
+      "expectedMatch": true,
+      "birthInput": {
+        "year": 1971,
+        "month": 10,
+        "day": 19,
+        "hour": 2,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Dậu",
+        "menhLocTon": true,
+        "flankSplit": true,
+        "hoaKyAtMenh": true,
+        "fiveProfileUnanimousHoaKy": true
+      }
+    },
+    {
+      "witnessId": "COMBO_58-NEARMISS-1",
+      "kind": "NEAR_MISS",
+      "expectedStatus": "DOES_NOT_APPLY",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Ngọ",
+        "menhLocTon": true,
+        "flankSplit": true,
+        "hoaKyAtMenh": false
+      }
+    },
+    {
+      "witnessId": "COMBO_58-NEG-1",
+      "kind": "NEGATIVE",
+      "expectedStatus": "DOES_NOT_APPLY",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "menhBranch": "Tý",
+        "flankSplit": false
+      }
+    },
+    {
+      "witnessId": "COMBO_58-CANH-UNRESOLVED-1",
+      "kind": "UNRESOLVED_CONTROL",
+      "expectedStatus": "UNRESOLVED",
+      "expectedMatch": false,
+      "birthInput": {
+        "year": 1970,
+        "month": 10,
+        "day": 15,
+        "hour": 4,
+        "gender": 1
+      },
+      "observed": {
+        "lunarStem": "Canh",
+        "menhBranch": "Thân",
+        "menhLocTon": true,
+        "flankSplit": true,
+        "d3HoaKyFiveProfileDisagreement": true
+      }
+    }
+  ],
+  "historicalDefinitionPreserved": "FD-P58"
+}

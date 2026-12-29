@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3Rvbjp0dV90dWM6Mw",
+  "reviewedDigest": "511c94f5146786d93ca3edfd0cf0302650269948d89627f29356a6bbe3c1bf18",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T16:54:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:loc_ton:tu_tuc:3",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with condition/exclusion AST and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 editorial dimensions: faithfully renders J2:627 Limb 2 (加吉星有一人) with mixed softening polarity, exact 1:1 SUP-JI + SUP-ZONE AST parity (7 core JI-B' stars, 4 self-excluded wider-arm stars Tử Vi/Thiên Phủ/Thái Dương/Thái Âm, opposite Điền Trạch UNRESOLVED, Nô Bộc/Phụ Mẫu trine non-activation), honest disclosure of the unencoded '加火星諸殺孤刑' tail, 100% disjoint separation from released P2:loc_ton:tu_tuc:1, verbatim J2:601 and J2:604 Tử Tức notices (579 <= 599 words), Rule G non-certainty framing, zero raw Hán or internal IDs, and UNRESOLVED sourceAuthentication/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://16630583-419b-4ec5-bc4c-ecbc8906bf9e (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=897a596664fac40f03582f36f7e26a325ee95b8c02848a68be9b811e0c890eca; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -63,21 +63,23 @@ const EXPECTED_WITHHELD_21 = Object.freeze([
   'P2:thai_duong:phuc_duc:6',
   'P2:cu_mon:phuc_duc:4',
   'P2:thien_co:phuc_duc:4',
+  'P2:van_khuc:tai_bach:3',
+  'P2:van_khuc:tai_bach:4',
 ]);
 
-test('1: canonical release counts (1608/1587/21), P2:cu_mon:tat_ach:2 rejected/withheld, P2:thien_phu:phu_the:2 subtractively held, and all pre-existing withheld records preserved', () => {
+test('1: canonical release counts (1616/1593/23), P2:cu_mon:tat_ach:2 rejected/withheld, P2:thien_phu:phu_the:2 subtractively held, and all pre-existing withheld records preserved', () => {
   assert.ok(M2_COHORT, 'major-p10e-m2-60-units cohort must be registered');
   assert.equal(M2_COHORT.unitIds.length, 55);
   assert.equal(SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS.length, 9);
   assert.equal(REV83_DOC.revisions.length, 35);
 
-  assert.equal(RELEASE_DOC.candidates.length, 1608);
+  assert.equal(RELEASE_DOC.candidates.length, 1616);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1587);
-  assert.equal(withheld.length, 21);
-  assert.equal(LEDGER_DOC.entries.length, 1608);
-  assert.equal(defaultV3Release.releasedCount(), 1587);
+  assert.equal(released.length, 1593);
+  assert.equal(withheld.length, 23);
+  assert.equal(LEDGER_DOC.entries.length, 1616);
+  assert.equal(defaultV3Release.releasedCount(), 1593);
 
   // Exact 21 withheld set with ZERO publicContent
   const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();

@@ -424,13 +424,14 @@ it('covers every actually released record with a literal real-chart rendering wi
  for(const id of [...witnessed,...failClosedRuntimeCases.map(row=>row[0])]){
   expect(releasedIds.has('v3u-'+Buffer.from(id).toString('base64url')),id).toBe(true);
  }
- // 21 canonical withheld units: 5 P2M3 pha_quan menh historical,
+ // 23 canonical withheld units: 5 P2M3 pha_quan menh historical,
  // retired P2:cu_mon:tu_tuc:1 (superseded by :2), supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION),
  // P3:formation:tai_loc_giap_ma:1 (held on bare 祿 ambiguity),
  // P2:thien_phu:phu_the:2 (subtractively held MAJOR_LEVELC_OVERLAP_HELD), P2:cu_mon:tat_ach:2 (rejected in P10E-M2 #1188),
  // P2:loc_ton:tu_tuc:2 and P2:linh_tinh:phuc_duc:3 (honestly AI_REJECTED in Phase 11C #1191),
- // plus 9 honestly AI_REJECTED units in Phase 11B #1192 (major-p11b-p4).
- const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1','P2:thien_phu:phu_the:2','P2:cu_mon:tat_ach:2','P2:liem_trinh:tai_bach:4','P2:liem_trinh:tai_bach:6','P2:thien_co:quan_loc:5','P2:cu_mon:quan_loc:5','P2:thai_duong:phu_the:3','P2:thien_phu:phuc_duc:3','P2:thai_duong:phuc_duc:6','P2:cu_mon:phuc_duc:4','P2:thien_co:phuc_duc:4','P2:loc_ton:tu_tuc:2','P2:linh_tinh:phuc_duc:3'];
+ // 9 honestly AI_REJECTED units in Phase 11B #1192 (major-p11b-p4),
+ // plus 2 honestly AI_REJECTED units in Phase 12C #1195 (P2:van_khuc:tai_bach:3..4 on VH-B2-04 家忌).
+ const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1','P2:thien_phu:phu_the:2','P2:cu_mon:tat_ach:2','P2:liem_trinh:tai_bach:4','P2:liem_trinh:tai_bach:6','P2:thien_co:quan_loc:5','P2:cu_mon:quan_loc:5','P2:thai_duong:phu_the:3','P2:thien_phu:phuc_duc:3','P2:thai_duong:phuc_duc:6','P2:cu_mon:phuc_duc:4','P2:thien_co:phuc_duc:4','P2:loc_ton:tu_tuc:2','P2:linh_tinh:phuc_duc:3','P2:van_khuc:tai_bach:3','P2:van_khuc:tai_bach:4'];
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
  expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
 });

@@ -1,0 +1,41 @@
+{
+  "schema": "b3.supporting-p2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-p2-supporting-p12c-j2-tail/units-rem3.json": "bc7a97fae9ed84a55617e372b340a5505bdd034e79912c4a6b273df7dff6b488",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  "families": [
+    {
+      "id": "supporting-toan-thu-j2-tail-p12c-rem3",
+      "sourceKind": "TOAN_THU_J2",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-p12c-j2-tail/units-rem3.json",
+      "stars": [
+        "ta_phu",
+        "van_xuong"
+      ],
+      "palaces": [
+        "tu_tuc",
+        "tat_ach"
+      ],
+      "cells": [
+        "ta_phu:tu_tuc",
+        "van_xuong:tat_ach"
+      ],
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "packet": "695e4288e36b3fa130860cd25c417da531cf1ba8dad9ef5ed72f039caba7d3f6",
+      "units": {
+        "P2:ta_phu:tu_tuc:4": "a19e45380e6c0a5f006f0b4f1acb438fc51c9f5e6eaacaa10d77f457585fd480",
+        "P2:ta_phu:tu_tuc:5": "2a7b56d1f54b443b7d9dd0ba5a05bf8e5591c1c7fe43d4a6f613dfb4257f999a",
+        "P2:van_xuong:tat_ach:3": "f2c6a83f6ce4204fb6d031e8dcf6987016dd63b777df4d31af0d12fb63b3993a"
+      }
+    }
+  ]
+}

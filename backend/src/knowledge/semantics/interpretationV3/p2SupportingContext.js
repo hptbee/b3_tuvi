@@ -46,13 +46,17 @@ const toanThuExplicitP10ePins=JSON.parse(readFileSync(new URL('./supporting-p10e
 freeze(toanThuExplicitP10ePins);
 const toanThuExplicitP11cPins=JSON.parse(readFileSync(new URL('./supporting-p11c-j2-explicit-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(toanThuExplicitP11cPins);
+const toanThuExplicitP12cPins=JSON.parse(readFileSync(new URL('./supporting-p12c-j2-tail-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(toanThuExplicitP12cPins);
+const toanThuExplicitP12cRem3Pins=JSON.parse(readFileSync(new URL('./supporting-p12c-j2-tail-rem3-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(toanThuExplicitP12cRem3Pins);
 // Controlled Level-C derived supporting-star contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01; sourceKind SUPPORTING_LEVEL_C_DERIVED).
 const levelCPins=JSON.parse(readFileSync(new URL('./supporting-levelc-context-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(levelCPins);
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const fail=code=>{throw Error(code);};
 // The compiled source family a descriptor must yield: T1 descriptors never accept a Toàn Thư unit, and the reverse.
-const isToanThuPin=d=>d===toanThu3Pins||d===toanThu3BPins||d===toanThu3CPins||d===toanThuSupCtxW7Pins||d===toanThuTier1W26Pins||d===toanThuExplicitS004Pins||d===toanThuExplicitExp1Pins||d===toanThuExplicitExp23Pins||d===toanThuExplicitExp4Pins||d===toanThuExplicitP9dPins||d===toanThuExplicitP10ePins||d===toanThuExplicitP11cPins;
+const isToanThuPin=d=>d===toanThu3Pins||d===toanThu3BPins||d===toanThu3CPins||d===toanThuSupCtxW7Pins||d===toanThuTier1W26Pins||d===toanThuExplicitS004Pins||d===toanThuExplicitExp1Pins||d===toanThuExplicitExp23Pins||d===toanThuExplicitExp4Pins||d===toanThuExplicitP9dPins||d===toanThuExplicitP10ePins||d===toanThuExplicitP11cPins||d===toanThuExplicitP12cPins||d===toanThuExplicitP12cRem3Pins;
 const expectedFamily=descriptor=>{
  const kinds=new Set(descriptor.families.map(f=>f.sourceKind??'T1'));
  if(kinds.size!==1)fail('SUPPORTING_CONTEXT_MIXED_SOURCE_FAMILY');
@@ -139,6 +143,10 @@ export const loadSupportingToanThuExplicitP10eSources=root=>loadSources(root,toa
 export const loadP2SupportingToanThuExplicitP10eContext=root=>loadPrepared(root,toanThuExplicitP10ePins);
 export const loadSupportingToanThuExplicitP11cSources=root=>loadSources(root,toanThuExplicitP11cPins);
 export const loadP2SupportingToanThuExplicitP11cContext=root=>loadPrepared(root,toanThuExplicitP11cPins);
+export const loadSupportingToanThuExplicitP12cSources=root=>loadSources(root,toanThuExplicitP12cPins);
+export const loadP2SupportingToanThuExplicitP12cContext=root=>loadPrepared(root,toanThuExplicitP12cPins);
+export const loadSupportingToanThuExplicitP12cRem3Sources=root=>loadSources(root,toanThuExplicitP12cRem3Pins);
+export const loadP2SupportingToanThuExplicitP12cRem3Context=root=>loadPrepared(root,toanThuExplicitP12cRem3Pins);
 export const loadSupportingLevelCSources=root=>loadSources(root,levelCPins);
 export const loadP2SupportingLevelCContext=root=>loadPrepared(root,levelCPins);
 function prepareSources(sources,relations,known,family){
@@ -165,7 +173,7 @@ function loadPrepared(root,descriptor){
  * have no peer edges or touching cell disputes. Any new dependency needs a reviewed closure adapter. */
 export function verifySupportingPublishedClosure(relations,rawUnits){
  const ids=new Set(rawUnits.map(u=>u.unitId));
- const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins,toanThu3CPins,toanThuSupCtxW7Pins,toanThuTier1W26Pins,toanThuExplicitS004Pins,toanThuExplicitExp1Pins,toanThuExplicitExp23Pins,toanThuExplicitExp4Pins,toanThuExplicitP9dPins,toanThuExplicitP10ePins,toanThuExplicitP11cPins,levelCPins].find(d=>{
+ const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins,toanThu3CPins,toanThuSupCtxW7Pins,toanThuTier1W26Pins,toanThuExplicitS004Pins,toanThuExplicitExp1Pins,toanThuExplicitExp23Pins,toanThuExplicitExp4Pins,toanThuExplicitP9dPins,toanThuExplicitP10ePins,toanThuExplicitP11cPins,toanThuExplicitP12cPins,toanThuExplicitP12cRem3Pins,levelCPins].find(d=>{
   const expected=d.families.flatMap(f=>Object.keys(f.units));
   return ids.size===rawUnits.length&&expected.length===ids.size&&expected.every(id=>ids.has(id));
  });
@@ -202,4 +210,6 @@ export const loadPublishedP2SupportingToanThuExplicitExp4Context=root=>loadPubli
 export const loadPublishedP2SupportingToanThuExplicitP9dContext=root=>loadPublishedPrepared(root,toanThuExplicitP9dPins);
 export const loadPublishedP2SupportingToanThuExplicitP10eContext=root=>loadPublishedPrepared(root,toanThuExplicitP10ePins);
 export const loadPublishedP2SupportingToanThuExplicitP11cContext=root=>loadPublishedPrepared(root,toanThuExplicitP11cPins);
+export const loadPublishedP2SupportingToanThuExplicitP12cContext=root=>loadPublishedPrepared(root,toanThuExplicitP12cPins);
+export const loadPublishedP2SupportingToanThuExplicitP12cRem3Context=root=>loadPublishedPrepared(root,toanThuExplicitP12cRem3Pins);
 export const loadPublishedP2SupportingLevelCContext=root=>loadPublishedPrepared(root,levelCPins);

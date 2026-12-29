@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6NA",
+  "reviewedDigest": "525b5e3ed2133510628d8f90d185aa5ad00b658d5781e2aed51f5ffdbb79ee39",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T16:54:40Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "exclusionVi; paragraphs",
+          "text": "exclusionVi renders J2:654's two-character token '家忌' as bare 'Riêng chữ kỵ ở cuối dòng chưa được lọc tự động', silently dropping '家' ('cụm chữ gia kỵ') and concealing the 'gia kỵ' vs 'hao kỵ' (Song Hao + Hóa Kỵ) / Hóa Kỵ textual ambiguity explicitly disclosed on released sibling P2:van_khuc:tai_bach:2."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "exclusionAst; paragraphs; exclusionVi; relationNoticeVi",
+          "text": "Same J2:654 ('加羊陀火鈴空劫家忌，東來西去成敗不遂') counter-condition defect and direct contradiction with released sibling P2:van_khuc:tai_bach:2 on van_khuc:tai_bach: omitting unresolved '家忌' from exclusionAst causes :4 to fire APPLIES_UNDER_CONVENTION on 12/44 (27.3%) matching charts in the 3,456-chart sweep where Đại Hao, Tiểu Hao, or Hóa Kỵ co-occupies Tài Bạch (violating Rules C & E and VH-B2-04) while released :2 on the same cell states that this limb is withheld pending a textual convention for 'gia kỵ'. In addition, exclusionVi omits the classifyApplicability precedence guard on 'nếu lục sát chỉ ở đối cung Phúc Đức thì giữ chưa xác định' (true only when the supset_ji condition is MATCH or UNRESOLVED; returns DOES_NOT_APPLY when condition is NO_MATCH) and writes 'tam hợp (Mệnh, Quan Lộc) không kích hoạt' instead of 'không kích hoạt hay loại trừ'."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected under conditional_applicability and source_fidelity: drops J2:654's unresolved scribal counter-condition token '家忌' from exclusionAst (serving unqualified favourable readings on 12/44 matching charts with Song Hao or Hóa Kỵ at Tài Bạch and directly contradicting released sibling P2:van_khuc:tai_bach:2), misrenders '家忌' in exclusionVi as bare 'chữ kỵ', and omits the classifyApplicability condition-precedence qualifier and trine 'hay loại trừ' wording.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://16630583-419b-4ec5-bc4c-ecbc8906bf9e (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=897a596664fac40f03582f36f7e26a325ee95b8c02848a68be9b811e0c890eca; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

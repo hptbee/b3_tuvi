@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOmtpbmhfZGFfZ2lhcF9tZW5oOjE",
+  "reviewedDigest": "5dca0366fc17ab32414b1c025885d26994aa4a0525dd0f224a0806a92ba4cef0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T17:44:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P3:formation:kinh_da_giap_menh:1",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with condition/exclusion AST and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "PASS across all 7 editorial dimensions (source_fidelity, conditional_applicability, disputes_and_gaps, polarity_preservation, vietnamese_editorial_quality, non_certainty_rule_g, provenance_and_rights_disclosure). Verified contentDigest/definitionDigest/servedUnder against live readV3Inputs and createV3Interpreter on worktree anti1-p12c-combo58-sup. Faithfully renders W1-SHISI-B-26-30 (w1_shisi_B.txt:L26-30) and comparative COMP-W1-TONGYUAN-E-138 (w1_tongyuan_E.txt:L138): preserves full unfavourable classical verdict (Giáp Bại / bại cục, cô hàn, hình khắc, chịu tai ương) alongside the relative severity note (lighter than Không Kiếp / Hỏa Linh) and the Lộc Tồn miếu vượng + cát tinh exception; removes uncited second-transcription claim and neutrally discloses the unemended uncertain character before Hóa Kỵ in the opening prose; matches flank_split(menh,[kinh_duong,da_la]) + 5-table unanimous natal Hóa Kỵ @ Mệnh AST and non-gating S6-D2P7-PREFACE / ungraded D-1 Lộc Tồn brightness disclosure 1:1; distinguishes Mệnh single-star peers from flanking Phụ Mẫu/Huynh Đệ Kình/Đà readings; carries canonical OD-REL-04 sourceDisclosureVi, UNRESOLVED source/rights, zero raw Hán, zero internal IDs, zero Rule G certainty claims, wordCount <= 599.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://4dcbb865-1536-4a89-9b93-a9b7ef82f514 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=eefbc6f6923341d77444a0f592d5f70924380e87e4fdd65328d30c707e563667; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

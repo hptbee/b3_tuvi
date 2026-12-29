@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1OnR1X3R1Yzo0",
+  "reviewedDigest": "0ee444ad448f220e0bec968ade430dd3d1ba9b3d731d55ebb104de9c61f9099e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T17:44:20Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:ta_phu:tu_tuc:4",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with condition/exclusion AST and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "PASS across all 7 editorial dimensions (source_fidelity, conditional_applicability, disputes_and_gaps, polarity_preservation, vietnamese_editorial_quality, non_certainty_rule_g, provenance_and_rights_disclosure). Verified against derived-juan2.txt:L623 (左輔單居男三女一...), MDC-SUPCTX/1 (#SUP-EX1, #SUP-SOLO, #SUP-ZONE), released sibling P2:ta_phu:tu_tuc:3, sectionScopeNotices.js, and live createV3Interpreter. 1:1 parity between conditionAst (star_present + supctx_solo) + exclusionAst (supctx_zone_tail verb='kien' over 6 unambiguous malefics) and conditionVi/exclusionVi, including settled exclusion on co-located main stars or 6 malefics, UNRESOLVED on other tracked J2 minor stars at Tử Tức or 6 malefics at opposite Điền Trạch when Tả Phù is solo, non-excluding trine, and transparent disclosure of unencoded Phá Sát matching :3. Preserves neutral polarity, Rule G symbolic offspring framing, verbatim SECTION_SCOPE_NOTICES.tu_tuc.text and J2_604_NOTICE.text, canonical OD-REL-04 disclosure, UNRESOLVED source/rights, zero raw Hán, zero internal IDs, wordCount <= 599, and 0 co-application overlap with :3 or :5.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://4dcbb865-1536-4a89-9b93-a9b7ef82f514 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=eefbc6f6923341d77444a0f592d5f70924380e87e4fdd65328d30c707e563667; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -35,13 +35,13 @@ const LEDGER_BY_ID = new Map(LEDGER_DOC.entries.map((e) => [e.starId, e]));
 const countWords = (text) => (typeof text === 'string' && text.trim() ? text.trim().split(/\s+/u).length : 0);
 const totalServedWords = (pc) => servedTexts(pc).reduce((sum, s) => sum + countWords(s), 0);
 
-test('1: REVISIONS-84 canonical inventory (51 revisions, V3-QA-1332..1382) and live release counts (1608/1587/21)', () => {
+test('1: REVISIONS-84 canonical inventory (51 revisions, V3-QA-1332..1382) and live release counts (1616/1593/23)', () => {
   assert.equal(REV84_DOC.revisions.length, 51);
-  assert.equal(RELEASE_DOC.candidates.length, 1608);
+  assert.equal(RELEASE_DOC.candidates.length, 1616);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1587);
-  assert.equal(withheld.length, 21);
+  assert.equal(released.length, 1593);
+  assert.equal(withheld.length, 23);
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);
   }

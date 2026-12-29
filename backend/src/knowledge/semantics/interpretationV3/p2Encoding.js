@@ -101,11 +101,14 @@ if(supportingP10eExplicitPins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))thr
 const supportingP11cExplicitPins = JSON.parse(readFileSync(new URL('./supporting-p11c-j2-explicit-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingP11cExplicitPins);
 if(supportingP11cExplicitPins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
+const supportingP12cExplicitPins = JSON.parse(readFileSync(new URL('./supporting-p12c-j2-tail-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingP12cExplicitPins);
+if(supportingP12cExplicitPins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
 // Controlled Level-C derived supporting-star contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01).
 const supportingLevelCPins = JSON.parse(readFileSync(new URL('./supporting-levelc-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingLevelCPins);
 if(supportingLevelCPins.families.some(f=>f.sourceKind!=='SUPPORTING_LEVEL_C_DERIVED'))throw Error('SUPPORTING_LEVELC_FAMILY_INVALID');
-const supportingContextFamilyMap = indexFamilies([...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families,...supportingToanThuExplicitExp1Pins.families,...supportingToanThuExplicitExp23Pins.families,...supportingP9dExplicitPins.families,...supportingP10eExplicitPins.families,...supportingP11cExplicitPins.families,...supportingLevelCPins.families]);
+const supportingContextFamilyMap = indexFamilies([...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families,...supportingToanThuExplicitExp1Pins.families,...supportingToanThuExplicitExp23Pins.families,...supportingP9dExplicitPins.families,...supportingP10eExplicitPins.families,...supportingP11cExplicitPins.families,...supportingP12cExplicitPins.families,...supportingLevelCPins.families]);
 export function supportingContextFamily(unitId){return supportingContextFamilyMap.get(unitId)??null;}
 // The one J2 witness a TOAN_THU_J2 family may cite: fixed source id, edition, path and full LF file SHA-256 (never taken from the packet).
 export const TOAN_THU_J2_SOURCE=Object.freeze({sourceId:'ziwei-quanshu-iztro-transcription',editionId:'iztro-juan2-2f00e2ab0c80',
@@ -132,6 +135,10 @@ const supportingExp4Pins = JSON.parse(readFileSync(new URL('./supporting-toan-th
 freeze(supportingExp4Pins);
 if(supportingExp4Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
 export function supportingExp4Family(unitId,digest){return supportingExp4Pins.families.find(f=>Object.hasOwn(f.units,unitId)&&f.units[unitId]===digest)??null;}
+const supportingP12cRem3Pins = JSON.parse(readFileSync(new URL('./supporting-p12c-j2-tail-rem3-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingP12cRem3Pins);
+if(supportingP12cRem3Pins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))throw Error('SUPPORTING_TOAN_THU_FAMILY_INVALID');
+export function supportingP12cRem3Family(unitId,digest){return supportingP12cRem3Pins.families.find(f=>Object.hasOwn(f.units,unitId)&&f.units[unitId]===digest)??null;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
 export function wave1R2RelationDigest(){return wave1R2Pins.relations;}
@@ -297,7 +304,7 @@ function checkedContext(input) {
     const familyR2=raw&&!family?quanLocR2Family(raw.unitId,rawDigest):null;
     // A palace-family (wave 5) successor resolves the same way (palace-successor-pins.v1.json, palaceSuccessors.js): id AND digest.
     const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?(palaceSuccessorFamily(raw.unitId,rawDigest)??palaceFamily(raw.unitId)):null;
-    const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingExp4Family(raw.unitId,rawDigest)??supportingSuccessorFamily(raw.unitId,rawDigest)??supportingContextFamily(raw.unitId)):null;
+    const supportingFamily=raw&&!family&&!family3&&!family4&&!family5?(supportingP12cRem3Family(raw.unitId,rawDigest)??supportingExp4Family(raw.unitId,rawDigest)??supportingSuccessorFamily(raw.unitId,rawDigest)??supportingContextFamily(raw.unitId)):null;
     const majorCompFamily=raw&&!family&&!family3&&!family4&&!family5&&!supportingFamily?majorCompletionFamily(raw.unitId,rawDigest):null;
     const registration=family??family3??family4??family5??supportingFamily??majorCompFamily??{...pins,packetRef};
     const expectedUnitDigest=c.isolatedThatSat19===true&&raw?.unitId==='M3:menh:that_sat:09a'?ISOLATED_THAT_SAT_09A_UNIT_DIGEST:registration.units[raw?.unitId];
