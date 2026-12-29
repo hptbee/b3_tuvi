@@ -1,5 +1,22 @@
 # Tử Vi master roadmap
 
+## Phase 10 — Scope-008 and chart coverage (planned, 2026-12-29)
+
+Start **P10B-01 and P10A-01 together** on current main. The [36-task work plan](PHASE_10_SCOPE008_AND_CHART_COVERAGE.md) prioritizes SCOPE-1 and EX-1 decisions, alongside reproduction of the [Phase 9 baseline](https://github.com/hptbee/b3_tuvi/pull/1180). Verify authority for each rule before adoption and keep the base move separate. This plan grants no new authority.
+
+| Wave | Tasks | Expected evidence |
+| --- | ---: | --- |
+| 10B | 5 | Scope-008 decision packets, then separately authorized adoption and base move |
+| 10A | 5 | Trace 58,682 unknowns, 3,931 unresolved peers and 856 empty charts |
+| 10C | 5 | Predicate fixes and transitions across all 168 major cells |
+| 10D | 4 | Verified passages and source-backed explicit readings |
+| 10E | 5 | Major and supporting interactions and Level-C improvements |
+| 10F | 4 | Formation conditions, disruption and mitigation |
+| 10G | 4 | Integrated readings and temporal boundaries |
+| 10H | 4 | Independent depth review, fresh evaluation and closeout |
+
+Aim for additional clean readings on 3,000–5,000 distinct charts out of 10,000, with first hits on 257–428 of the 856 previously empty charts. Count the latter as a subset. Target at most 35,000 not-evaluable placements out of 140,000. Track actual results in [current status](CURRENT_STATUS.md).
+
 ## Phase 9 — Knowledge expansion and interpretation depth (COMPLETE, `36/36` Tasks Done, 2026-12-28)
 
 Completed [the Phase 9 work plan](PHASE_9_KNOWLEDGE_DEPTH.md) (`P9A-01` through `P9H-03`) from starting checkpoint [#1173](https://github.com/hptbee/b3_tuvi/pull/1173) (`6d97e1de`) through integrated `origin/main` `5bd095fc` + Phase 9H closure. Live V3 release advanced **`1,280 -> 1,354` `RELEASED`** (`1,362` registered, `8` withheld preserved incl. `P3:formation:tai_loc_giap_ma:1`, `1,348` servable, `26` released P3 formations, `0` new authority keys; `AUTHORITY_V2` unchanged at `71` active keys on `cef7ab00`), dual-major symmetry closed at **`24/24` (`0` asymmetric / `0` unreleased)**, the fresh sealed 2,400-chart holdout passed (`coverageGainClaimAllowed: true`, Overall Explicit **`+1.256 pp`** 95% CI `[+1.134, +1.377]`, Priority-4 **`+1.897 pp`** 95% CI `[+1.621, +2.173]`, `0` palace losses, `0` errors), and the 128-pair 4-session independent blind A/B review passed (`depthGainClaimAllowed: true`, `0` critical defects, `27–0–0` Candidate preference on changed comparable pairs). Numerical `25%/15%/30%/<=25%/95%` stretch targets remain honestly unmet within existing source and authority boundaries with zero gate weakening. See [CURRENT_STATUS](CURRENT_STATUS.md) and [`PHASE9H_FINAL_EVALUATION_REPORT.md`](../engineering/release-preparation/phase9h-final-evaluation/PHASE9H_FINAL_EVALUATION_REPORT.md).
