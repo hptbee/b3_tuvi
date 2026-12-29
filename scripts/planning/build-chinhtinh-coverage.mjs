@@ -504,6 +504,13 @@ const LEFT_RULES = {
   'DEAD_MAJOR_UNIT_ALLOWLIST stays size 2 because M3:menh:that_sat:02 remains CONTESTED under Rule E against M3:menh:that_sat:03a': { kind: 'NOT_CLAUSE', why: 'Mệnh Rule-E contest boundary note; binds no P2 star-palace clause' },
   'BR-CONTEST 8 cells, OVERLAY_PENDING_QBR01A 15 seats, 10 open Q3 hours, and LI_LIYI 13 cells remain fail-closed': { kind: 'NOT_CLAUSE', why: 'brightness open-boundary summary note; existing D-1/P2-BR rules handle cells fail-closed' },
   'Historical W3-DISP-22-DINGGUI_08 and candidates/loc-ma-boi-an/* remain byte-identical; any future V2 candidate requires fresh b3-release-policy/3 editorial review': { kind: 'NOT_CLAUSE', why: 'P3 formation immutability and editorial review gate; binds no P2 Chính Tinh clause' },
+  // ---- Scope-008 AUTHORITY_V2 records (P10B-04) ----
+  'All 35 NM-S1-B unlisted co-host units remain UNRESOLVED; Menh solo openings remain isolated under MDC-D8A/1#D8A-SOLO': { kind: 'RUNTIME', why: 'unlisted co-host arms evaluate UNRESOLVED and Menh solo stays isolated under AUTHORITY_V1' },
+  'B3-ADJ-v1-016 opposite-palace malefics remain fail-closed (REJECT) across Regimes A and B': { kind: 'RUNTIME', why: 'opposite-palace malefic conventions stay fail-closed' },
+  'Competing-count ENTRY_LEVEL unit P2:cu_mon:tu_tuc:2 (J2:617) remains excluded and fail-closed; P2:cu_mon:tu_tuc:1 remains WITHHELD': { kind: 'RUNTIME', why: 'P2:cu_mon:tu_tuc:2 ENTRY_LEVEL dual-alternative stays fail-closed; :1 remains withheld' },
+  'Unknown/unapproved tail operands (D-04 Thien Khong, RU.UNDEFINED_SET, unapproved brightness, disputed Tu Hoa) and M3 Menh P2M3:vu_khuc:menh:04a remain untouched': { kind: 'RUNTIME', why: 'unknown/unapproved tail operands and Menh EX-1 remain governed by existing rules' },
+  'Zero in-place runtime waiver on the 162 frozen single-star released CO-1 units; future CO1-NONNET units require clean-slate ordinal :N, atomic retirement of superseded frozen bases, and fresh b3-release-policy/3 editorial review': { kind: 'NOT_CLAUSE', why: 'CO1-NONNET release governance and anti-peer-shift discipline; binds no new P2 clause until authored' },
+  'Q-BR-01a, DN_BOUNDARY_OPEN, and MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01 (reject /2) remain DEFERRED/fail-closed; huynh_de UNCOMPUTABLE sibling-count reconciliation stays UNRESOLVED': { kind: 'RUNTIME', why: 'deferred Scope-008 groups remain fail-closed under existing runtime rules' },
 };
 const LEFT_UNMAPPED = AUTH_RECORDS.filter((r) => r.on).flatMap((r) => r.leftUnresolved.filter((x) => !LEFT_RULES[x]).map((x) => `${r.path}: ${x}`));
 // Lexical operand scan of one verbatim (J2 text) -> decision keys / open items it needs. Compounds are matched first and removed,

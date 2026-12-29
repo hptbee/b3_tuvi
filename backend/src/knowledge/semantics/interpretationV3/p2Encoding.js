@@ -10,7 +10,7 @@ import { getStarById } from '../../../engine/starCatalog.js';
 import {calculationDependencies} from './calculationDependencies.js';
 import { quanLocR2Family } from './quanLocSuccessors.js';
 import { palaceSuccessorFamily } from './palaceSuccessors.js';
-import { P2_REACHABLE_DECISION_KEYS, QUAN_LOC_R2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
+import { DK, P2_REACHABLE_DECISION_KEYS, QUAN_LOC_R2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
 // private Wave1 filesystem loader or research packets, even without calling it.
@@ -386,11 +386,54 @@ export function validateP2SourceRecord(input){
     try{const c=checkedContext(input);return freeze({valid:true,raw:c.raw,wave1:c.wave1,errors:[]});}
     catch(e){return freeze({valid:false,raw:null,wave1:false,errors:[{path:'/',code:e.message}]});}
 }
+/**
+ * F-B2-01 (MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET): top-level exclusionSourceLines SHA-256 verification against pinned
+ * TOAN_THU_J2_SOURCE and non-netting metadata enforcement whenever a unit declares MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET,
+ * running even when raw.exclusion === null (which annotate() short-circuits before line-level hash checks).
+ */
+export function verifyCo1NonnetEncoding({ raw, source, sourceText }) {
+    const blockers = Array.isArray(raw?.blockers) ? raw.blockers : [];
+    if (!blockers.includes(DK.CO1_OPPOSING_NONNET)) return { checked: false, linesVerified: 0 };
+    const starMeta = typeof raw?.starId === 'string' ? getStarById(raw.starId) : null;
+    if (!starMeta || starMeta.category !== 'chinh_tinh' || typeof raw?.palace !== 'string' || raw.palace === 'menh') {
+        fail('CO1_NONNET_SCOPE_INVALID');
+    }
+    const w = TOAN_THU_J2_SOURCE;
+    const textInfo = typeof sourceText === 'string' ? getSourceTextInfo(sourceText) : null;
+    if (!source || source.path !== w.path || source.sourceId !== w.sourceId || source.editionId !== w.editionId
+        || source.fileLfSha256 !== w.fileLfSha256 || !textInfo || textInfo.lfSha !== w.fileLfSha256) {
+        fail('CO1_NONNET_SOURCE_INTEGRITY_FAILURE');
+    }
+    const exLines = raw?.exclusionSourceLines;
+    if (!Array.isArray(exLines) || exLines.length === 0) {
+        fail('CO1_NONNET_EXCLUSION_SOURCE_LINES_REQUIRED');
+    }
+    for (const ref of exLines) {
+        if (!ref || typeof ref !== 'object' || !Number.isInteger(ref.line) || ref.line < 1 || ref.line > textInfo.lines.length
+            || typeof ref.lfLineSha256 !== 'string' || !/^[a-f0-9]{64}$/.test(ref.lfLineSha256)) {
+            fail('CO1_NONNET_EXCLUSION_SOURCE_LINES_INVALID');
+        }
+        const line = textInfo.lines[ref.line - 1];
+        if (hash(line) !== ref.lfLineSha256) {
+            fail('CO1_NONNET_EXCLUSION_SOURCE_LINES_DIGEST_MISMATCH');
+        }
+    }
+    if (raw?.nonNetting !== undefined && raw?.co1NonNetting !== undefined) {
+        fail('CO1_NONNET_METADATA_INVALID');
+    }
+    const nonNet = raw?.nonNetting ?? raw?.co1NonNetting ?? null;
+    if (!nonNet || typeof nonNet !== 'object' || Array.isArray(nonNet)
+        || nonNet.netting !== false || nonNet.scoring !== 'NONE' || nonNet.winner !== null) {
+        fail('CO1_NONNET_METADATA_INVALID');
+    }
+    return { checked: true, linesVerified: exLines.length };
+}
 function compile(c) {
     const { raw: r, source, registration, expectedUnitDigest } = c;
     if(c.wave1 && wave1Blocked(r))fail(r.encodeStatus);
     if (!r.starId || r.encodeStatus === 'BLOCKED_RESEARCH') fail(!r.starId ? 'SECTION_ANCHOR_NOT_DEFINED' : 'RB607_RESEARCH_BLOCKED');
     if (!getStarById(r.starId)) fail('INVALID_STAR_IDENTITY');
+    verifyCo1NonnetEncoding({ raw: r, source, sourceText: c.sourceText });
     const spanLocator = c.supportingContext || c.majorCompletionSourceFamily === 'MAJOR_LEVEL_C_DERIVED';
     const locator = { file: source.path, startLine: r.locator.line, endLine: spanLocator?r.locator.endLine:r.locator.line, hash: spanLocator?r.locator.lfSpanSha256:r.locator.lfLineSha256, hashMethod: 'LF_SPAN_SHA256' };
     const known = new Set([...c.p1Conventions.conventions, ...c.p2Conventions.conventions].map(v => v.id));

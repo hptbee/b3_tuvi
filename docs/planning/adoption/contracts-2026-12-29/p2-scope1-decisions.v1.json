@@ -1,0 +1,56 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "P2-SCOPE1-DFR/1",
+  "contract": "MDC-P2-SCOPE1/1",
+  "adoptionName": "P2-SCOPE1",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "about": "Narrow capability-gated negative settlement clearing SCOPE-1 ADD (SOLO_GATE_REMOVE) solely when a non-Menh J2:553-847 solo-host P2 major-star unit evaluates deterministically to DOES_NOT_APPLY on a listed co-host or solo-only branch seat. Preserves unlisted co-hosts (35 NM-S1-B units), Menh (MDC-D8A/1#D8A-SOLO), incomplete inventories, and positive servedUnder decision lists unchanged.",
+  "decisions": [
+    {
+      "id": "P2-SCOPE1-LISTED-PAIR-NEG",
+      "statement": "S1",
+      "decisionKey": "MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG",
+      "requires": [],
+      "title": "Capability-gated non-Menh J2:553-847 listed-pair negative settlement (DOES_NOT_APPLY only) clearing decisive SCOPE-1 ADD alternatives on complete COMPUTED charts while preserving all 35 NM-S1-B unlisted co-hosts as UNRESOLVED, Menh V1 isolation (MDC-D8A/1#D8A-SOLO), positive servedUnder meta.decisions, and 0 derived_fallback activations.",
+      "strictBoundaryRule": {
+        "allowedIntrinsicResults": [
+          "DOES_NOT_APPLY"
+        ],
+        "allowedPalaces": [
+          "huynh_de",
+          "phu_the",
+          "tu_tuc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "no_boc",
+          "quan_loc",
+          "dien_trach",
+          "phuc_duc",
+          "phu_mau"
+        ],
+        "menhExcluded": true,
+        "requiresJ2BoundUnit": true,
+        "requiresDefaultSchoolId": "vn-tam-hop-default",
+        "requiresCompleteMainStarInventory": true,
+        "requiresComputedCalendarCertainty": true,
+        "unlistedCohostPreservedUnresolved": true,
+        "positiveServedUnderMetaDecisionsUnchanged": true,
+        "derivedFallbackActivations": 0
+      },
+      "verifiedUnitCounts": {
+        "compiledPlanTotal": 90,
+        "m3MenhOutOfScope": 14,
+        "nonMenhExecutableSoloGate": 68,
+        "nonMenhNmS1AListedOrBranch": 33,
+        "nonMenhNmS1BUnlistedGuarded": 35,
+        "nonMenhNoteOnly": 9,
+        "proseRevisionsRequired": 0
+      }
+    }
+  ]
+}

@@ -449,6 +449,7 @@ export const unitTests = [
     'test/phase5dSynthesisAndDerivedAudit.test.mjs',
     'test/phase5dActionableSevenR2Successors.test.mjs',
     'test/scope007BrMvAndDinggui08.test.mjs',
+    'test/scope008Scope1Ex1Co1.test.mjs',
     'test/phase6aFormationLifecycleHardening.test.mjs',
     'test/stratifiedWitnessCorpus.test.mjs',
     'test/temporalBoundaryMatrix.test.mjs',

@@ -69,6 +69,13 @@ const V2_SCOPE007 = [
 ];
 const V2_WITH_SCOPE007 = [...V2_WITH_SCOPE006, ...V2_SCOPE007].sort();
 const carriesSCOPE007 = (revision) => execFileSync('git', ['-C', root, 'ls-tree', '--name-only', revision, '--', 'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json'], { encoding: 'utf8' }).trim() !== '';
+const V2_SCOPE008 = [
+    'MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG',
+    'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL',
+    'MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET',
+];
+const V2_WITH_SCOPE008 = [...V2_WITH_SCOPE007, ...V2_SCOPE008].sort();
+const carriesSCOPE008 = (revision) => execFileSync('git', ['-C', root, 'ls-tree', '--name-only', revision, '--', 'docs/planning/adoption/v2/AUTHORITY_V2.scope-008.json'], { encoding: 'utf8' }).trim() !== '';
 // The 12 decisions of the first v2 base (8bb26890, #530), before the one-off MDC-P2BR/1 adoption (#606).
 const V2_FIRST = V2_EXPECTED.filter(k => !k.startsWith('MDC-P2BR/1#'));
 const FIRST_V2_MERGE = '8bb26890320da7fd7cf233428b1127339a704995';
@@ -128,7 +135,7 @@ test('production pin: V3_DOMAIN_AUTHORITY_V2_BASE is exactly the reviewed SHA an
 
 test('candidate base: the combined capability activates exactly the candidate v2 decisions plus v1 D-8/D-8A, with lane provenance', () => {
     const { dir, head } = candidate();
-    const v2Head = carriesSCOPE007(head) ? V2_WITH_SCOPE007 : carriesSCOPE006(head) ? V2_WITH_SCOPE006 : carriesSCOPE005(head) ? V2_WITH_SCOPE005 : carriesSCOPE004(head) ? V2_WITH_SCOPE004 : carriesSUPBR(head) ? V2_WITH_TIER1 : carriesSUPCTX(head) ? V2_WITH_SUPCTX : V2_EXPECTED;
+    const v2Head = carriesSCOPE008(head) ? V2_WITH_SCOPE008 : carriesSCOPE007(head) ? V2_WITH_SCOPE007 : carriesSCOPE006(head) ? V2_WITH_SCOPE006 : carriesSCOPE005(head) ? V2_WITH_SCOPE005 : carriesSCOPE004(head) ? V2_WITH_SCOPE004 : carriesSUPBR(head) ? V2_WITH_TIER1 : carriesSUPCTX(head) ? V2_WITH_SUPCTX : V2_EXPECTED;
     const v1 = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
     const cap = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, head);
     const report = inspectAuthority(cap);
@@ -186,7 +193,7 @@ test('negative: forged combined capability, raw v2 to v1 helpers, combined as v1
     // raw v2 capability is still refused by v1 helpers and vice versa
     assert.equal(inspectAuthority(v2.capability), null); assert.equal(activeDecisions(v2.capability).size, 0);
     assert.equal(inspectAuthorityV2(v1), null); assert.equal(inspectAuthorityV2(combined), null);
-    assert.deepEqual([...activeDecisionsV2(v2.capability)].sort(), carriesSCOPE007(head) ? V2_WITH_SCOPE007 : carriesSCOPE006(head) ? V2_WITH_SCOPE006 : carriesSCOPE005(head) ? V2_WITH_SCOPE005 : carriesSCOPE004(head) ? V2_WITH_SCOPE004 : carriesSUPBR(head) ? V2_WITH_TIER1 : carriesSUPCTX(head) ? V2_WITH_SUPCTX : V2_EXPECTED);
+    assert.deepEqual([...activeDecisionsV2(v2.capability)].sort(), carriesSCOPE008(head) ? V2_WITH_SCOPE008 : carriesSCOPE007(head) ? V2_WITH_SCOPE007 : carriesSCOPE006(head) ? V2_WITH_SCOPE006 : carriesSCOPE005(head) ? V2_WITH_SCOPE005 : carriesSCOPE004(head) ? V2_WITH_SCOPE004 : carriesSUPBR(head) ? V2_WITH_TIER1 : carriesSUPCTX(head) ? V2_WITH_SUPCTX : V2_EXPECTED);
     assert.ok(profileApprovalV2(v2.capability));
     // a combined capability is not v1 evidence for the v2 ambiguity rule
     const again = loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: head }), v1Capability: combined });

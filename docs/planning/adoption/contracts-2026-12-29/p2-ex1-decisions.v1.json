@@ -1,0 +1,55 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "P2-EX1-DFR/1",
+  "contract": "MDC-P2-EX1/1",
+  "adoptionName": "P2-EX1",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "about": "Conservative capability-gated ENTRY_LEVEL exclusion settlement clearing EX-1 PAIR_LEVEL/NO_TAIL alternatives strictly when a non-Menh J2:553-847 P2 major-star unit evaluates deterministically to EXCLUDED on host-palace adverse tail facts. Wholly excludes competing-count units carrying any ENTRY_LEVEL EX-1 alternative (P2:cu_mon:tu_tuc:2), preserves UNRESOLVED operands, preserves co-occurring conventions, blocks MDC-LEVELC/2 derived_fallback on EXCLUDED, and isolates Menh (P2M3:vu_khuc:menh:04a).",
+  "decisions": [
+    {
+      "id": "P2-EX1-ENTRY-TAIL-EXCL",
+      "statement": "S1",
+      "decisionKey": "MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL",
+      "requires": [],
+      "title": "Capability-gated non-Menh J2:553-847 ENTRY_LEVEL adverse-tail EXCLUDED settlement (PAIR_LEVEL/NO_TAIL only; wholly excluding ENTRY_LEVEL-alternative competing-count units such as P2:cu_mon:tu_tuc:2) with per-profile L-10 convention union, 0 manufactured APPLIES, and preserved MDC-LEVELC/2 EXCLUDED fallback block.",
+      "strictBoundaryRule": {
+        "allowedIntrinsicResults": [
+          "EXCLUDED"
+        ],
+        "allowedDecisiveAlternatives": [
+          "PAIR_LEVEL",
+          "NO_TAIL"
+        ],
+        "forbiddenUnitAlternatives": [
+          "ENTRY_LEVEL"
+        ],
+        "explicitlyExcludedUnits": [
+          "P2:cu_mon:tu_tuc:2"
+        ],
+        "menhExcluded": true,
+        "requiresJ2BoundUnit": true,
+        "requiresDefaultSchoolId": "vn-tam-hop-default",
+        "requiresCompleteMainStarInventory": true,
+        "requiresComputedCalendarCertainty": true,
+        "l10PerProfileConventionUnionRequired": true,
+        "levelC2FallbackBlockedOnExcluded": true,
+        "positiveServedUnderMetaDecisionsUnchanged": true
+      },
+      "verifiedUnitCounts": {
+        "totalRegisteredEx1": 135,
+        "m3MenhOutOfScope": 1,
+        "nonMenhEligibleReleasedPairLevel": 113,
+        "nonMenhEligibleReleasedNoTail": 2,
+        "nonMenhEligibleReleasedTotal": 115,
+        "nonMenhWithheldUntouched": 1,
+        "nonMenhExcludedCompetingCount": 1,
+        "nonMenhNoteOnly": 17,
+        "proseRevisionsRequired": 0
+      }
+    }
+  ]
+}

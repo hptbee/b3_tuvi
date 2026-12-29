@@ -1,0 +1,58 @@
+{
+  "id": "CO1-NONNET.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-29/co1-nonnet-decisions.v1.json",
+    "specSha256": "c8b9a7e6b572158c00134d35ed3e42c0abc383e68874de44860c0981320221f6",
+    "decisionId": "CO1-NONNET-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-29/DECISION_CONTRACT_CO1_NONNET_V1.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET"
+    ],
+    "leftUnresolved": [
+      "sourceAuthentication and rights stay UNRESOLVED; expertVerified stays false",
+      "Zero in-place runtime waiver on the 162 frozen single-star released CO-1 units; future CO1-NONNET units require clean-slate ordinal :N, atomic retirement of superseded frozen bases, and fresh b3-release-policy/3 editorial review",
+      "Q-BR-01a, DN_BOUNDARY_OPEN, and MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01 (reject /2) remain DEFERRED/fail-closed; huynh_de UNCOMPUTABLE sibling-count reconciliation stays UNRESOLVED"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-29",
+    "date": "2026-12-29",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "Ok ủy quyền luôn cho Carbon High xử lý Scope-008 như Scope-006 và 007 đi, cập nhật lại prompt để Anti 1 chạy liên tục ko cần dừng chờ mình duyệt nha",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "a3bea4fa53a906df4",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-29/PHASE10-SCOPE008-BATCH2.primary-analysis.md",
+      "sha256": "e0885aa1ebc296469f930c88a5198b68293137071d5cf2a224897a38305d0f2b"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a339cd1c96a0d7f23",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-29/PHASE10-SCOPE008-BATCH2.adversarial-review.md",
+      "sha256": "12818a0cd27a21ad94daa5e022ca62cca1797344e825799c9b6de9550b3adbab"
+    }
+  },
+  "leadSelection": {
+    "by": "Anti1 Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OWNER-DELEGATION-2026-12-29 on 2026-12-29",
+    "option": "Adopt MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET additive 11-palace non-Menh bidirectional non-netting channel (netting:false, scoring:NONE, winner:null) with F-B2-01 top-level exclusionSourceLines J2 SHA-256 verification and zero in-place runtime waiver of the 162 frozen CO-1 units.",
+    "rationale": "Primary analysis a3bea4fa53a906df4 and independent adversarial review a339cd1c96a0d7f23 proved runtime CO-1 waiver is unsafe on frozen cards and tightened release governance to clean-slate ordinal :N with atomic retirement plus top-level exclusionSourceLines verification even when exclusion is null, while deferring Q-BR-01a, DN_BOUNDARY_OPEN, and SUPBR-EXT. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "e9fd2253b23e7d9e137795a7c4a97482696814b2",
+  "recordedAt": "2026-12-29T03:22:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

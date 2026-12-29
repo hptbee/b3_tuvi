@@ -1,0 +1,68 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "CO1-NONNET-DFR/1",
+  "contract": "MDC-CO1-NONNET/1",
+  "adoptionName": "CO1-NONNET",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "about": "Additive 11-palace non-netting disclosure contract generalizing CO-1 opposing co-host and supporting-star testimony handling beyond P2:liem_trinh:quan_loc:1 while keeping all 162 frozen single-star CO-1 cards strictly unchanged. Requires bidirectional opposing disclosure, netting:false, scoring:NONE, winner:null, permutation invariance, clean-slate ordinal :N registration with atomic retirement of superseded frozen bases, top-level exclusionSourceLines J2 SHA-256 verification even when exclusion is null, and fresh b3-release-policy/3 editorial review.",
+  "decisions": [
+    {
+      "id": "CO1-OPPOSING-NONNET",
+      "statement": "S1",
+      "decisionKey": "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET",
+      "requires": [],
+      "title": "Additive 11-palace non-Menh J2 bidirectional non-netting channel (netting:false, scoring:NONE, winner:null, order-invariant, solo/co-host/opposite strictly separated) with zero in-place waiver of the 162 frozen single-star CO-1 units, mandatory top-level exclusionSourceLines verification, clean-slate ordinal + atomic retirement anti-peer-shift discipline, and fresh b3-release-policy/3 editorial review.",
+      "strictBoundaryRule": {
+        "inPlaceRuntimeWaiverAllowed": false,
+        "frozenSingleStarUnitsUnchanged": 162,
+        "allowedPalaces": [
+          "huynh_de",
+          "phu_the",
+          "tu_tuc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "no_boc",
+          "quan_loc",
+          "dien_trach",
+          "phuc_duc",
+          "phu_mau"
+        ],
+        "menhExcluded": true,
+        "bidirectionalPolarityPreserved": true,
+        "netting": false,
+        "scoring": "NONE",
+        "winner": null,
+        "orderInvariant": true,
+        "requiresTopLevelExclusionSourceLinesCheck": true,
+        "requiresCleanSlateOrdinalWithAtomicRetirement": true,
+        "requiresFreshEditorialReview": true
+      },
+      "verifiedUnitCounts": {
+        "effectiveCo1Units": 165,
+        "releasedTotal": 163,
+        "alreadyMigratedQuanLocR2": 1,
+        "frozenActiveCo1Released": 162,
+        "withheldUntouched": 1,
+        "unregisteredUntouched": 1,
+        "perPalaceReleased": {
+          "no_boc": 21,
+          "tai_bach": 20,
+          "quan_loc": 17,
+          "dien_trach": 16,
+          "tu_tuc": 15,
+          "huynh_de": 15,
+          "phuc_duc": 13,
+          "phu_the": 12,
+          "phu_mau": 12,
+          "thien_di": 11,
+          "tat_ach": 11
+        }
+      }
+    }
+  ]
+}

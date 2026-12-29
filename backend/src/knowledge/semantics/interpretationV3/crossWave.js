@@ -207,7 +207,7 @@ function evaluateFull(registryHandles, chartHandle, expectedRevision, domain = n
     const results = new Map();
     for (const bin of bins) {
         const handles = bin.ids.map(id => byId.get(id).handle);
-        const batch = domain ? evaluateV3BatchUnderDomainContracts(handles, chartHandle, domain.capability, {calendarCertainty: domain.calendarCertainty})
+        const batch = domain ? evaluateV3BatchUnderDomainContracts(handles, chartHandle, domain.capability, {calendarCertainty: domain.calendarCertainty, p2NegSettleOnly: domain.p2NegSettleOnly === true})
             : evaluateV3Batch(handles, chartHandle);
         if (!batch.valid) return {context, registries, plan, valid: false, errors: batch.errors, results, batches: bins.length};
         if (directMode) {
@@ -283,7 +283,7 @@ export function evaluateP2CrossWaveCell(registryHandles, chartHandle, palaceId, 
 }
 
 /** Many cells (max 168, no duplicates) from ONE full evaluation. Each entry is identical to evaluateP2CrossWaveCell for that cell. */
-export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {calendarCertainty, expectedRevision, capability, unitIds, peerClosure = 'component'} = {}) {
+export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {calendarCertainty, expectedRevision, capability, unitIds, peerClosure = 'component', p2NegSettleOnly = false} = {}) {
     if (!Array.isArray(cells) || cells.length > CROSS_WAVE_CELL_LIMIT) fail('P2_INVALID_CELL');
     if (peerClosure !== 'component' && peerClosure !== 'direct') fail('P2_INVALID_PEER_CLOSURE');
     const seen = new Set();
@@ -305,7 +305,7 @@ export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {c
         targetUnitIds = seenUnits;
     }
     // `capability` (optional): an owner domain-contract capability; undefined keeps the default evaluation byte for byte.
-    const run = evaluateFull(registryHandles, chartHandle, expectedRevision, capability === undefined ? null : {capability, calendarCertainty}, cells, targetUnitIds, peerClosure), head = runHead(run);
+    const run = evaluateFull(registryHandles, chartHandle, expectedRevision, capability === undefined ? null : {capability, calendarCertainty, p2NegSettleOnly: p2NegSettleOnly === true}, cells, targetUnitIds, peerClosure), head = runHead(run);
     const projected = cells.map(c => projectCell(run, registryHandles, head, c.palaceId, c.starId, calendarCertainty));
     return freeze({schemaVersion: CROSS_WAVE_CELLS_SCHEMA, valid: run.valid, errors: run.errors, state: run.valid && calendarCertainty === 'COMPUTED' ? 'evaluated' : 'not_evaluable',
         ...head, cells: projected, method: 'NONE', publication: 'WITHHELD'});
