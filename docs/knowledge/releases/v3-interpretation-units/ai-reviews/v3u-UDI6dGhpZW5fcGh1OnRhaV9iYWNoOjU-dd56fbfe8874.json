@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjU",
+  "reviewedDigest": "dd56fbfe887432909a291c4addca712e182e9a9bb0989f4e107492e1fdbbd10e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:41:40Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_phu:tai_bach:5",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_phu:tai_bach:5 at digest dd56fbfe887432909a291c4addca712e182e9a9bb0989f4e107492e1fdbbd10e across all seven b3-ai-editorial-rubric/1 dimensions and Q1-Q8. Verified against derived-juan2.txt J2:643, units.json (d84f35e2...), candidates.authored.json (0bd30278...), and majorCompletionCohorts.js. Faithfully renders the solo Thiên Phủ + six-malefic Tài Bạch clause (hữu thành bại) with mixed polarity and clean complement separation from P2:thien_phu:tai_bach:2, exact 1:1 AST-to-prose parity under MDC-P2SETS/1 (P2-KIAN, P2-SISHA, P2-KONG) with opposite-palace 6-malefic and host 7-supporting-star UNRESOLVED arms, Rule G non-certainty framing, clean Vietnamese prose hygiene, and UNRESOLVED sourceAuthentication/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://fa08a467-9f8c-4d51-9f9f-436ee1cd554b (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=f7dfc2b7ed7cc952b9bc07445461ff6aba3a64d866e4e0364943dbd8279bf9b8; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -622,6 +622,7 @@ export const integrationTests = [
     'test/phase9deSupportingLevelCFormations.test.mjs',
     'test/phase9hFinalEvaluation.test.mjs',
     'test/phase10aBaselineAndTet2027.test.mjs',
+    'test/phase10eM2SupRev83.test.mjs',
     'test/phase10fFormationLifecycle.test.mjs',
     'test/phase10gSynthesisTemporalBoundaries.test.mjs',
 ];

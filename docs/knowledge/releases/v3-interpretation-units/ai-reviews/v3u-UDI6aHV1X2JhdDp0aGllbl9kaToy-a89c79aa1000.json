@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDp0aGllbl9kaToy",
+  "reviewedDigest": "a89c79aa100092638074d06b9152c4d7a3c2f99799389cbe71bb78c06443f92b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:20:58Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:huu_bat:thien_di:2",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all seven b3-ai-editorial-rubric/1 dimensions and Q1-Q8 checks (zero findings). Public prose traces strictly to derived-juan2.txt:705 (Limb 2 加羊陀火鈴空劫，在外與人有爭競 in 遷移宮) with unsoftened unfavourable polarity ('ở bên ngoài có tranh chấp, cạnh tranh với người khác', zero 'dễ' hedge in paragraphs[0]). conditionVi and exclusionVi match conditionAst (star_present huu_bat + supctx_zone_tail verb=gia mode=adverse_only over all 6 malefics, all reachable for Hữu Bật at Thiên Di) and null exclusionAst 1:1, accurately stating host activation at Thiên Di, opposite-palace Mệnh UNRESOLVED, tam hợp (Phúc Đức, Phu Thê) non-activation under host-palace convention with wider classical tam phương tứ chính disclosure, and full base-limb contrast ('ra ngoài gặp quý nhân phù trì phát đạt, không nên ở yên một chỗ'). Disjointness from P2:huu_bat:thien_di:1, Rule G non-predictive caution, clean Vietnamese register, canonical unverified-source disclosure, UNRESOLVED authentication/rights, and exact digest/servedUnder bindings (MDC-SUPCTX/1#SUP-ZONE) are all verified.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://53373807-ef5e-4632-9c3e-64c8ac3b43f6 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=6257a83422dceb5d92f4eb4f64b6f5720f647ad7936864ac550de6eb9ae85429; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

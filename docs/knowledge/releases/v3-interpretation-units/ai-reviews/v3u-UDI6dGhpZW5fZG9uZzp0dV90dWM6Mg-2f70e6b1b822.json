@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzp0dV90dWM6Mg",
+  "reviewedDigest": "2f70e6b1b82291026521c17c18dac49eaad0af23fbb2dff33aad52d3977594d9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:42:38Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_dong:tu_tuc:2",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_dong:tu_tuc:2 (digest 2f70e6b1b822...). Independently verified against derived-juan2.txt J2:610-611 (天梁同先女後男有二子，守在申宮只可留一子送終; 在寅宮加吉星有三子...), J2:601, J2:604, reciprocal J2:620, units.json (d84f35e2...), candidates.authored.json (0bd30278...), and majorCompletionCohorts.js. Remediated Dần-only gate branch('tu_tuc', [3]) strictly honors the immediate J2:610 Thân carve-out (returning DOES_NOT_APPLY at Thân) while holding 7 Tử Tức auspicious stars (incl. Khôi/Việt) UNRESOLVED for J2:611/623-631; carries byte-exact verbatim J2:601 (OD-H5-SCOPE-01) and J2:604 (MDC-P2SETS/1#P2-J2-604) notices, Rule G non-deterministic framing, clean Vietnamese, and UNRESOLVED source/rights statuses.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://eb2994b3-76ab-47ac-9667-4d662a4241a7 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c469832dbdf8dc8c9a432e771f8aa46398288cf0aca24573436a8975354bf9eb; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "b3.supporting-p2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-p2-supporting-p10e-j2-explicit/units.json": "2d0bc7656846f3813f88436b096a245ccb5bb4bd8fbc4ece31b4fd0633b07829",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  "families": [
+    {
+      "id": "supporting-toan-thu-j2-explicit-p10e",
+      "sourceKind": "TOAN_THU_J2",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-p10e-j2-explicit/units.json",
+      "stars": [
+        "ta_phu",
+        "huu_bat",
+        "van_xuong",
+        "van_khuc"
+      ],
+      "palaces": [
+        "tai_bach",
+        "phuc_duc",
+        "thien_di"
+      ],
+      "cells": [
+        "ta_phu:tai_bach",
+        "huu_bat:tai_bach",
+        "huu_bat:phuc_duc",
+        "van_xuong:thien_di",
+        "van_khuc:thien_di",
+        "ta_phu:thien_di",
+        "huu_bat:thien_di"
+      ],
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "packet": "5917052b40043d88b3739ee5050d843d7cfc1ea4562f10f3f61ab5c779d7adf2",
+      "units": {
+        "P2:ta_phu:tai_bach:3": "c59fe7b01c7b4bfb1e392c3516557dab4c43da92f41586caf059764481ac4498",
+        "P2:huu_bat:tai_bach:3": "fc965f3ac2cffa935904eec33fac2c58a0bd49178b4c1c030cc87a4288427887",
+        "P2:huu_bat:phuc_duc:2": "42e10274d49a5fec0c0d62a0297342dc11d8d4dfefb91bb94fe68ac2e683a190",
+        "P2:huu_bat:phuc_duc:3": "6db3ded57e049033d6511d2ace65f63b1fcb98f86f3527aeaf59811425000ced",
+        "P2:van_xuong:thien_di:2": "7776b184b1f617998eb5e4f9410705192cab59a0a099ba186a6f99c713b77a41",
+        "P2:van_khuc:thien_di:2": "268b1c48be77adf7e0955f751f2f35827f69a3c97e9f668f1da178aefcb7b2d0",
+        "P2:van_khuc:thien_di:3": "e3ef548a31311ec95ccb3b6648e86395900936009d2cac8788dd3559e7e136e8",
+        "P2:ta_phu:thien_di:2": "47eb9041b335232a8a378781c98951ac038422cc4f69a0acbec6dffbe12486eb",
+        "P2:huu_bat:thien_di:2": "ca742bb767341bf15c4d8a164ce22eb3b72f670f7a0d8da7ab61048eb2edf1cb"
+      }
+    }
+  ]
+}

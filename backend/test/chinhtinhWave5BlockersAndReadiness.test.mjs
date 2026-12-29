@@ -44,14 +44,14 @@ const supportingBundles = JSON.parse(
     readLf('docs/engineering/release-preparation/supporting-withheld-review-bundles/review-bundles.json'),
 );
 
-test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 1410 candidates (1402 RELEASED, 8 WITHHELD)', () => {
-    assert.equal(releaseArtifact.candidates.length, 1410);
-    assert.equal(V3_UNIT_IDS.length, 1410);
+test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 1474 candidates (1465 RELEASED, 9 WITHHELD)', () => {
+    assert.equal(releaseArtifact.candidates.length, 1474);
+    assert.equal(V3_UNIT_IDS.length, 1474);
 
     const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
     const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
-    assert.equal(released.length, 1402);
-    assert.equal(withheld.length, 8);
+    assert.equal(released.length, 1465);
+    assert.equal(withheld.length, 9);
 
     assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 215);
     assert.equal(remediationMatrix.totals.v3Released, 204);
@@ -75,6 +75,7 @@ test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidat
             ...TU_TUC_CM2_UNIT_IDS,
             'P2:cu_mon:tu_tuc:1',
             'P3:formation:tai_loc_giap_ma:1',
+            'P2:cu_mon:tat_ach:2',
         ].map((u) => tokenOf(u)),
     );
     const actualPreTier1WithheldIds = withheld
