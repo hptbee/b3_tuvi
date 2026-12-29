@@ -4,6 +4,8 @@
 
 Start **P10B-01 and P10A-01 together** on current main. The [36-task work plan](PHASE_10_SCOPE008_AND_CHART_COVERAGE.md) prioritizes SCOPE-1 and EX-1 decisions, alongside reproduction of the [Phase 9 baseline](https://github.com/hptbee/b3_tuvi/pull/1180). Verify authority for each rule before adoption and keep the base move separate. This plan grants no new authority.
 
+**Day-one P0 birth cohort:** [Tết Đinh Mùi 2027](PHASE_10_SCOPE008_AND_CHART_COVERAGE.md) covers 23 tháng Chạp Bính Ngọ through 6 tháng Giêng Đinh Mùi (2027-01-30 to 2027-02-11 inclusive, UTC+7). Run all 624 clock-hour and gender inputs. Prioritize supported improvements for these charts and report distinct natal groups separately from the 10k benchmark and fresh holdout.
+
 | Wave | Tasks | Expected evidence |
 | --- | ---: | --- |
 | 10B | 5 | Scope-008 decision packets, then separately authorized adoption and base move |
