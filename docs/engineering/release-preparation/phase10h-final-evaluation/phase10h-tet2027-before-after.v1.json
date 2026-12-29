@@ -1,0 +1,2032 @@
+{
+  "schema": "b3.phase10h-tet2027-before-after/1",
+  "evaluatedAt": "2026-12-29T11:13:04.060Z",
+  "candidateHeadSha": "0b0e8a86a974f40cabe05469b048d86a70b0bc03",
+  "frozenBaselineRef": {
+    "sourceSha": "ef5ae03dcaab2f4c09ede787b9bb7c60cae13896",
+    "authorityV2Base": "cef7ab004cc4688c225f8e1d76e8c8da6d89ff17",
+    "releasedCount": 1354,
+    "fileSha256Lf": "01565be25109d704c3e542bfa16b6544bf439c81bfe337b89b03ea8e0149cba7",
+    "deterministicDigest": "aad706d6601a4508ac9ddd0981b41a875c8cec91e3ed43abd3fd8f389ba9a0d8"
+  },
+  "candidateRef": {
+    "authorityV2Base": "a4d1dd919f99771bd0484d9f01517e79edc9de9e",
+    "releasedCount": 1464,
+    "liveDeterministicDigest": "531614bad9d2622a4c390c8bd882ada42119f0679e368991e06ed1fedde5545e"
+  },
+  "window": {
+    "lunarInclusive": "23/12 Bính Ngọ -> 06/01 Đinh Mùi",
+    "gregorianInclusiveUtc7": "2027-01-30 -> 2027-02-11",
+    "days": 13,
+    "hoursPerDay": 24,
+    "genders": 2,
+    "totalInputs": 624,
+    "adjacentControls": [
+      "2027-01-29",
+      "2027-02-12"
+    ],
+    "lapXuan2027Utc7": "2027-02-04T08:43:00+07:00"
+  },
+  "calendarAndLapXuanVerification": {
+    "dateMatrixByteIdentical": true,
+    "totalDaysVerified": 15,
+    "lapXuan2027Utc7": "2027-02-04T08:43:00+07:00",
+    "e4bApproximateSolarTermWindowDates": [
+      {
+        "iso": "2027-02-03",
+        "lunarDate": "27/12/2026",
+        "canChiYear": "Bính Ngọ"
+      },
+      {
+        "iso": "2027-02-04",
+        "lunarDate": "28/12/2026",
+        "canChiYear": "Bính Ngọ"
+      },
+      {
+        "iso": "2027-02-05",
+        "lunarDate": "29/12/2026",
+        "canChiYear": "Bính Ngọ"
+      }
+    ],
+    "mung1TetDate": {
+      "iso": "2027-02-06",
+      "isControl": false,
+      "lunarDate": "1/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "certainty": "COMPUTED",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "e4bNote": null
+    }
+  },
+  "totals624Comparison": {
+    "before": {
+      "inputs": 624,
+      "attemptedMajorPlacements": 8736,
+      "clean": 1324,
+      "cleanExplicit": 766,
+      "cleanDerived": 452,
+      "cleanFormationOnly": 106,
+      "priority4Clean": 544,
+      "unresolvedPeers": 234,
+      "noApplicable": 3396,
+      "notEvaluable": 3782,
+      "errors": 0,
+      "emptyInputs": 50,
+      "nonEmptyInputs": 574,
+      "lateTyInputs": 26,
+      "lateTyNotEvaluableInputs": 4,
+      "cleanRatePct": 15.16,
+      "explicitCleanRatePct": 8.77,
+      "notEvaluableRatePct": 43.29
+    },
+    "after": {
+      "inputs": 624,
+      "attemptedMajorPlacements": 8736,
+      "clean": 1664,
+      "cleanExplicit": 1090,
+      "cleanDerived": 452,
+      "cleanFormationOnly": 122,
+      "priority4Clean": 614,
+      "unresolvedPeers": 174,
+      "noApplicable": 4272,
+      "notEvaluable": 2626,
+      "errors": 0,
+      "emptyInputs": 26,
+      "nonEmptyInputs": 598,
+      "lateTyInputs": 26,
+      "lateTyNotEvaluableInputs": 2,
+      "cleanRatePct": 19.05,
+      "explicitCleanRatePct": 12.48,
+      "notEvaluableRatePct": 30.06
+    },
+    "delta": {
+      "clean": 340,
+      "cleanPp": 3.89,
+      "cleanExplicit": 324,
+      "explicitPp": 3.71,
+      "cleanDerived": 0,
+      "cleanFormationOnly": 16,
+      "priority4Clean": 70,
+      "unresolvedPeers": -60,
+      "noApplicable": 876,
+      "notEvaluable": -1156,
+      "notEvaluablePp": -13.23,
+      "notEvaluableRelativeReductionPct": 30.57,
+      "emptyInputs": -24,
+      "lateTyNotEvaluableInputs": -2,
+      "errors": 0
+    }
+  },
+  "distinctNatalGroupsComparison": {
+    "totalDistinctGroups": 338,
+    "groupsGainingCleanZeroLoss": 133,
+    "groupsGainingCleanZeroLossPct": 39.35,
+    "target30PctMinGroups": 102,
+    "target30PctMet": true,
+    "stretch50PctMinGroups": 169,
+    "stretch50PctMet": false,
+    "groupsWithAnyCleanLoss": 0,
+    "groupsUnchangedClean": 205,
+    "groupsWithGainedExplicit": 129,
+    "emptyGroupsBefore": 29,
+    "emptyGroupsAfter": 15,
+    "emptyGroupsUnlockedFirstHit": 14,
+    "emptyGroupsUnlockedPct": 48.28,
+    "emptyGroupsTarget30PctMin": 9,
+    "emptyGroupsTarget30PctMet": true,
+    "emptyGroupsStretch50PctMin": 15,
+    "emptyGroupsStretch50PctMet": false,
+    "groupsWithLowerNotEvaluable": 286,
+    "groupsWithLowerNotEvaluablePct": 84.62,
+    "groupsWithHigherNotEvaluable": 18,
+    "groupsWithUnchangedNotEvaluable": 34,
+    "groupsWithLowerUnresolvedPeers": 36,
+    "groupsWithHigherUnresolvedPeers": 8,
+    "cleanPalaceHistogramBefore": {
+      "0": 29,
+      "1": 89,
+      "2": 105,
+      "3": 84,
+      "4": 26,
+      "5": 5,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0
+    },
+    "cleanPalaceHistogramAfter": {
+      "0": 15,
+      "1": 70,
+      "2": 93,
+      "3": 92,
+      "4": 55,
+      "5": 13,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0
+    }
+  },
+  "adjacentControlsComparison": {
+    "dates": [
+      "2027-01-29",
+      "2027-02-12"
+    ],
+    "inputs": 96,
+    "before": {
+      "inputs": 96,
+      "clean": 204,
+      "notEvaluable": 544,
+      "errors": 0
+    },
+    "after": {
+      "inputs": 96,
+      "clean": 228,
+      "notEvaluable": 362,
+      "errors": 0
+    },
+    "delta": {
+      "clean": 24,
+      "notEvaluable": -182,
+      "errors": 0
+    }
+  },
+  "dayByDay13Days": [
+    {
+      "iso": "2027-01-30",
+      "lunarDate": "23/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "sideOfTet": "PRE_TET_BINH_NGO",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 90,
+        "explicit": 60,
+        "unresolvedPeers": 30,
+        "noApplicable": 290,
+        "notEvaluable": 262,
+        "emptyInputs": 0,
+        "errors": 0
+      },
+      "after": {
+        "clean": 134,
+        "explicit": 100,
+        "unresolvedPeers": 14,
+        "noApplicable": 334,
+        "notEvaluable": 190,
+        "emptyInputs": 0,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 44,
+        "explicit": 40,
+        "unresolvedPeers": -16,
+        "noApplicable": 44,
+        "notEvaluable": -72,
+        "emptyInputs": 0
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-01-31",
+      "lunarDate": "24/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "sideOfTet": "PRE_TET_BINH_NGO",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 146,
+        "explicit": 84,
+        "unresolvedPeers": 34,
+        "noApplicable": 218,
+        "notEvaluable": 274,
+        "emptyInputs": 4,
+        "errors": 0
+      },
+      "after": {
+        "clean": 174,
+        "explicit": 108,
+        "unresolvedPeers": 20,
+        "noApplicable": 294,
+        "notEvaluable": 184,
+        "emptyInputs": 0,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 28,
+        "explicit": 24,
+        "unresolvedPeers": -14,
+        "noApplicable": 76,
+        "notEvaluable": -90,
+        "emptyInputs": -4
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-02-01",
+      "lunarDate": "25/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "sideOfTet": "PRE_TET_BINH_NGO",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 124,
+        "explicit": 62,
+        "unresolvedPeers": 22,
+        "noApplicable": 256,
+        "notEvaluable": 270,
+        "emptyInputs": 0,
+        "errors": 0
+      },
+      "after": {
+        "clean": 142,
+        "explicit": 80,
+        "unresolvedPeers": 24,
+        "noApplicable": 320,
+        "notEvaluable": 186,
+        "emptyInputs": 0,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 18,
+        "explicit": 18,
+        "unresolvedPeers": 2,
+        "noApplicable": 64,
+        "notEvaluable": -84,
+        "emptyInputs": 0
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-02-02",
+      "lunarDate": "26/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "sideOfTet": "PRE_TET_BINH_NGO",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 102,
+        "explicit": 56,
+        "unresolvedPeers": 0,
+        "noApplicable": 286,
+        "notEvaluable": 284,
+        "emptyInputs": 8,
+        "errors": 0
+      },
+      "after": {
+        "clean": 130,
+        "explicit": 84,
+        "unresolvedPeers": 2,
+        "noApplicable": 344,
+        "notEvaluable": 196,
+        "emptyInputs": 4,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 28,
+        "explicit": 28,
+        "unresolvedPeers": 2,
+        "noApplicable": 58,
+        "notEvaluable": -88,
+        "emptyInputs": -4
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-02-03",
+      "lunarDate": "27/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "sideOfTet": "PRE_TET_BINH_NGO",
+      "e4bStatus": "APPROXIMATE_SOLAR_TERM_WINDOW",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 104,
+        "explicit": 64,
+        "unresolvedPeers": 10,
+        "noApplicable": 292,
+        "notEvaluable": 266,
+        "emptyInputs": 8,
+        "errors": 0
+      },
+      "after": {
+        "clean": 140,
+        "explicit": 100,
+        "unresolvedPeers": 8,
+        "noApplicable": 330,
+        "notEvaluable": 194,
+        "emptyInputs": 4,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 36,
+        "explicit": 36,
+        "unresolvedPeers": -2,
+        "noApplicable": 38,
+        "notEvaluable": -72,
+        "emptyInputs": -4
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "not_evaluable"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "not_evaluable"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "not_evaluable"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "not_evaluable"
+      ]
+    },
+    {
+      "iso": "2027-02-04",
+      "lunarDate": "28/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "sideOfTet": "PRE_TET_BINH_NGO",
+      "e4bStatus": "APPROXIMATE_SOLAR_TERM_WINDOW",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 104,
+        "explicit": 76,
+        "unresolvedPeers": 10,
+        "noApplicable": 268,
+        "notEvaluable": 290,
+        "emptyInputs": 4,
+        "errors": 0
+      },
+      "after": {
+        "clean": 140,
+        "explicit": 112,
+        "unresolvedPeers": 12,
+        "noApplicable": 332,
+        "notEvaluable": 188,
+        "emptyInputs": 4,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 36,
+        "explicit": 36,
+        "unresolvedPeers": 2,
+        "noApplicable": 64,
+        "notEvaluable": -102,
+        "emptyInputs": 0
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-02-05",
+      "lunarDate": "29/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "sideOfTet": "PRE_TET_BINH_NGO",
+      "e4bStatus": "APPROXIMATE_SOLAR_TERM_WINDOW",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 112,
+        "explicit": 68,
+        "unresolvedPeers": 24,
+        "noApplicable": 234,
+        "notEvaluable": 302,
+        "emptyInputs": 0,
+        "errors": 0
+      },
+      "after": {
+        "clean": 156,
+        "explicit": 104,
+        "unresolvedPeers": 16,
+        "noApplicable": 296,
+        "notEvaluable": 204,
+        "emptyInputs": 0,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 44,
+        "explicit": 36,
+        "unresolvedPeers": -8,
+        "noApplicable": 62,
+        "notEvaluable": -98,
+        "emptyInputs": 0
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-02-06",
+      "lunarDate": "1/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "sideOfTet": "POST_TET_DINH_MUI",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 100,
+        "explicit": 48,
+        "unresolvedPeers": 16,
+        "noApplicable": 246,
+        "notEvaluable": 310,
+        "emptyInputs": 6,
+        "errors": 0
+      },
+      "after": {
+        "clean": 114,
+        "explicit": 62,
+        "unresolvedPeers": 14,
+        "noApplicable": 340,
+        "notEvaluable": 204,
+        "emptyInputs": 4,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 14,
+        "explicit": 14,
+        "unresolvedPeers": -2,
+        "noApplicable": 94,
+        "notEvaluable": -106,
+        "emptyInputs": -2
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-02-07",
+      "lunarDate": "2/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "sideOfTet": "POST_TET_DINH_MUI",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 88,
+        "explicit": 30,
+        "unresolvedPeers": 26,
+        "noApplicable": 248,
+        "notEvaluable": 310,
+        "emptyInputs": 4,
+        "errors": 0
+      },
+      "after": {
+        "clean": 104,
+        "explicit": 46,
+        "unresolvedPeers": 16,
+        "noApplicable": 330,
+        "notEvaluable": 222,
+        "emptyInputs": 4,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 16,
+        "explicit": 16,
+        "unresolvedPeers": -10,
+        "noApplicable": 82,
+        "notEvaluable": -88,
+        "emptyInputs": 0
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-02-08",
+      "lunarDate": "3/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "sideOfTet": "POST_TET_DINH_MUI",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 72,
+        "explicit": 56,
+        "unresolvedPeers": 20,
+        "noApplicable": 246,
+        "notEvaluable": 334,
+        "emptyInputs": 6,
+        "errors": 0
+      },
+      "after": {
+        "clean": 100,
+        "explicit": 84,
+        "unresolvedPeers": 14,
+        "noApplicable": 306,
+        "notEvaluable": 252,
+        "emptyInputs": 2,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 28,
+        "explicit": 28,
+        "unresolvedPeers": -6,
+        "noApplicable": 60,
+        "notEvaluable": -82,
+        "emptyInputs": -4
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "not_evaluable"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "not_evaluable"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-02-09",
+      "lunarDate": "4/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "sideOfTet": "POST_TET_DINH_MUI",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 84,
+        "explicit": 58,
+        "unresolvedPeers": 16,
+        "noApplicable": 248,
+        "notEvaluable": 324,
+        "emptyInputs": 4,
+        "errors": 0
+      },
+      "after": {
+        "clean": 108,
+        "explicit": 82,
+        "unresolvedPeers": 10,
+        "noApplicable": 304,
+        "notEvaluable": 250,
+        "emptyInputs": 2,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 24,
+        "explicit": 24,
+        "unresolvedPeers": -6,
+        "noApplicable": 56,
+        "notEvaluable": -74,
+        "emptyInputs": -2
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-02-10",
+      "lunarDate": "5/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "sideOfTet": "POST_TET_DINH_MUI",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 112,
+        "explicit": 56,
+        "unresolvedPeers": 14,
+        "noApplicable": 264,
+        "notEvaluable": 282,
+        "emptyInputs": 2,
+        "errors": 0
+      },
+      "after": {
+        "clean": 124,
+        "explicit": 68,
+        "unresolvedPeers": 16,
+        "noApplicable": 358,
+        "notEvaluable": 174,
+        "emptyInputs": 2,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 12,
+        "explicit": 12,
+        "unresolvedPeers": 2,
+        "noApplicable": 94,
+        "notEvaluable": -108,
+        "emptyInputs": 0
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    },
+    {
+      "iso": "2027-02-11",
+      "lunarDate": "6/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "sideOfTet": "POST_TET_DINH_MUI",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "inputs": 48,
+      "distinctGroups": 26,
+      "before": {
+        "clean": 86,
+        "explicit": 48,
+        "unresolvedPeers": 12,
+        "noApplicable": 300,
+        "notEvaluable": 274,
+        "emptyInputs": 4,
+        "errors": 0
+      },
+      "after": {
+        "clean": 98,
+        "explicit": 60,
+        "unresolvedPeers": 8,
+        "noApplicable": 384,
+        "notEvaluable": 182,
+        "emptyInputs": 0,
+        "errors": 0
+      },
+      "delta": {
+        "clean": 12,
+        "explicit": 12,
+        "unresolvedPeers": -4,
+        "noApplicable": 84,
+        "notEvaluable": -92,
+        "emptyInputs": -4
+      },
+      "lateTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "lateTyBatchAvailabilityAfter": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityBefore": [
+        "released"
+      ],
+      "earlyTyBatchAvailabilityAfter": [
+        "released"
+      ]
+    }
+  ],
+  "byPalace624Comparison": {
+    "menh": {
+      "attempted": 680,
+      "before": {
+        "attempted": 680,
+        "clean": 224,
+        "cleanRatePct": 32.94,
+        "explicit": 150,
+        "unresolvedPeers": 120,
+        "noApplicable": 194,
+        "notEvaluable": 142,
+        "notEvaluableRatePct": 20.88
+      },
+      "after": {
+        "attempted": 680,
+        "clean": 224,
+        "cleanRatePct": 32.94,
+        "explicit": 150,
+        "unresolvedPeers": 120,
+        "noApplicable": 194,
+        "notEvaluable": 142,
+        "notEvaluableRatePct": 20.88
+      },
+      "delta": {
+        "clean": 0,
+        "cleanPp": 0,
+        "explicit": 0,
+        "unresolvedPeers": 0,
+        "noApplicable": 0,
+        "notEvaluable": 0,
+        "notEvaluablePp": 0
+      }
+    },
+    "phu_mau": {
+      "attempted": 700,
+      "before": {
+        "attempted": 700,
+        "clean": 44,
+        "cleanRatePct": 6.29,
+        "explicit": 44,
+        "unresolvedPeers": 4,
+        "noApplicable": 412,
+        "notEvaluable": 240,
+        "notEvaluableRatePct": 34.29
+      },
+      "after": {
+        "attempted": 700,
+        "clean": 60,
+        "cleanRatePct": 8.57,
+        "explicit": 60,
+        "unresolvedPeers": 0,
+        "noApplicable": 502,
+        "notEvaluable": 138,
+        "notEvaluableRatePct": 19.71
+      },
+      "delta": {
+        "clean": 16,
+        "cleanPp": 2.28,
+        "explicit": 16,
+        "unresolvedPeers": -4,
+        "noApplicable": 90,
+        "notEvaluable": -102,
+        "notEvaluablePp": -14.58
+      }
+    },
+    "phuc_duc": {
+      "attempted": 716,
+      "before": {
+        "attempted": 716,
+        "clean": 120,
+        "cleanRatePct": 16.76,
+        "explicit": 60,
+        "unresolvedPeers": 0,
+        "noApplicable": 404,
+        "notEvaluable": 192,
+        "notEvaluableRatePct": 26.82
+      },
+      "after": {
+        "attempted": 716,
+        "clean": 138,
+        "cleanRatePct": 19.27,
+        "explicit": 78,
+        "unresolvedPeers": 0,
+        "noApplicable": 458,
+        "notEvaluable": 120,
+        "notEvaluableRatePct": 16.76
+      },
+      "delta": {
+        "clean": 18,
+        "cleanPp": 2.51,
+        "explicit": 18,
+        "unresolvedPeers": 0,
+        "noApplicable": 54,
+        "notEvaluable": -72,
+        "notEvaluablePp": -10.06
+      }
+    },
+    "dien_trach": {
+      "attempted": 724,
+      "before": {
+        "attempted": 724,
+        "clean": 154,
+        "cleanRatePct": 21.27,
+        "explicit": 78,
+        "unresolvedPeers": 8,
+        "noApplicable": 252,
+        "notEvaluable": 310,
+        "notEvaluableRatePct": 42.82
+      },
+      "after": {
+        "attempted": 724,
+        "clean": 182,
+        "cleanRatePct": 25.14,
+        "explicit": 98,
+        "unresolvedPeers": 0,
+        "noApplicable": 356,
+        "notEvaluable": 186,
+        "notEvaluableRatePct": 25.69
+      },
+      "delta": {
+        "clean": 28,
+        "cleanPp": 3.87,
+        "explicit": 20,
+        "unresolvedPeers": -8,
+        "noApplicable": 104,
+        "notEvaluable": -124,
+        "notEvaluablePp": -17.13
+      }
+    },
+    "quan_loc": {
+      "attempted": 724,
+      "before": {
+        "attempted": 724,
+        "clean": 164,
+        "cleanRatePct": 22.65,
+        "explicit": 96,
+        "unresolvedPeers": 10,
+        "noApplicable": 372,
+        "notEvaluable": 178,
+        "notEvaluableRatePct": 24.59
+      },
+      "after": {
+        "attempted": 724,
+        "clean": 182,
+        "cleanRatePct": 25.14,
+        "explicit": 106,
+        "unresolvedPeers": 0,
+        "noApplicable": 364,
+        "notEvaluable": 178,
+        "notEvaluableRatePct": 24.59
+      },
+      "delta": {
+        "clean": 18,
+        "cleanPp": 2.49,
+        "explicit": 10,
+        "unresolvedPeers": -10,
+        "noApplicable": -8,
+        "notEvaluable": 0,
+        "notEvaluablePp": 0
+      }
+    },
+    "no_boc": {
+      "attempted": 748,
+      "before": {
+        "attempted": 748,
+        "clean": 98,
+        "cleanRatePct": 13.1,
+        "explicit": 98,
+        "unresolvedPeers": 28,
+        "noApplicable": 302,
+        "notEvaluable": 320,
+        "notEvaluableRatePct": 42.78
+      },
+      "after": {
+        "attempted": 748,
+        "clean": 148,
+        "cleanRatePct": 19.79,
+        "explicit": 148,
+        "unresolvedPeers": 22,
+        "noApplicable": 326,
+        "notEvaluable": 252,
+        "notEvaluableRatePct": 33.69
+      },
+      "delta": {
+        "clean": 50,
+        "cleanPp": 6.69,
+        "explicit": 50,
+        "unresolvedPeers": -6,
+        "noApplicable": 24,
+        "notEvaluable": -68,
+        "notEvaluablePp": -9.09
+      }
+    },
+    "thien_di": {
+      "attempted": 772,
+      "before": {
+        "attempted": 772,
+        "clean": 138,
+        "cleanRatePct": 17.88,
+        "explicit": 90,
+        "unresolvedPeers": 0,
+        "noApplicable": 228,
+        "notEvaluable": 406,
+        "notEvaluableRatePct": 52.59
+      },
+      "after": {
+        "attempted": 772,
+        "clean": 178,
+        "cleanRatePct": 23.06,
+        "explicit": 130,
+        "unresolvedPeers": 0,
+        "noApplicable": 324,
+        "notEvaluable": 270,
+        "notEvaluableRatePct": 34.97
+      },
+      "delta": {
+        "clean": 40,
+        "cleanPp": 5.18,
+        "explicit": 40,
+        "unresolvedPeers": 0,
+        "noApplicable": 96,
+        "notEvaluable": -136,
+        "notEvaluablePp": -17.62
+      }
+    },
+    "tat_ach": {
+      "attempted": 764,
+      "before": {
+        "attempted": 764,
+        "clean": 184,
+        "cleanRatePct": 24.08,
+        "explicit": 60,
+        "unresolvedPeers": 24,
+        "noApplicable": 108,
+        "notEvaluable": 448,
+        "notEvaluableRatePct": 58.64
+      },
+      "after": {
+        "attempted": 764,
+        "clean": 244,
+        "cleanRatePct": 31.94,
+        "explicit": 120,
+        "unresolvedPeers": 20,
+        "noApplicable": 250,
+        "notEvaluable": 250,
+        "notEvaluableRatePct": 32.72
+      },
+      "delta": {
+        "clean": 60,
+        "cleanPp": 7.86,
+        "explicit": 60,
+        "unresolvedPeers": -4,
+        "noApplicable": 142,
+        "notEvaluable": -198,
+        "notEvaluablePp": -25.92
+      }
+    },
+    "tai_bach": {
+      "attempted": 748,
+      "before": {
+        "attempted": 748,
+        "clean": 64,
+        "cleanRatePct": 8.56,
+        "explicit": 8,
+        "unresolvedPeers": 30,
+        "noApplicable": 102,
+        "notEvaluable": 552,
+        "notEvaluableRatePct": 73.8
+      },
+      "after": {
+        "attempted": 748,
+        "clean": 98,
+        "cleanRatePct": 13.1,
+        "explicit": 42,
+        "unresolvedPeers": 4,
+        "noApplicable": 296,
+        "notEvaluable": 350,
+        "notEvaluableRatePct": 46.79
+      },
+      "delta": {
+        "clean": 34,
+        "cleanPp": 4.54,
+        "explicit": 34,
+        "unresolvedPeers": -26,
+        "noApplicable": 194,
+        "notEvaluable": -202,
+        "notEvaluablePp": -27.01
+      }
+    },
+    "tu_tuc": {
+      "attempted": 736,
+      "before": {
+        "attempted": 736,
+        "clean": 8,
+        "cleanRatePct": 1.09,
+        "explicit": 8,
+        "unresolvedPeers": 0,
+        "noApplicable": 408,
+        "notEvaluable": 320,
+        "notEvaluableRatePct": 43.48
+      },
+      "after": {
+        "attempted": 736,
+        "clean": 8,
+        "cleanRatePct": 1.09,
+        "explicit": 8,
+        "unresolvedPeers": 0,
+        "noApplicable": 460,
+        "notEvaluable": 268,
+        "notEvaluableRatePct": 36.41
+      },
+      "delta": {
+        "clean": 0,
+        "cleanPp": 0,
+        "explicit": 0,
+        "unresolvedPeers": 0,
+        "noApplicable": 52,
+        "notEvaluable": -52,
+        "notEvaluablePp": -7.07
+      }
+    },
+    "phu_the": {
+      "attempted": 728,
+      "before": {
+        "attempted": 728,
+        "clean": 92,
+        "cleanRatePct": 12.64,
+        "explicit": 40,
+        "unresolvedPeers": 8,
+        "noApplicable": 328,
+        "notEvaluable": 300,
+        "notEvaluableRatePct": 41.21
+      },
+      "after": {
+        "attempted": 728,
+        "clean": 110,
+        "cleanRatePct": 15.11,
+        "explicit": 58,
+        "unresolvedPeers": 8,
+        "noApplicable": 394,
+        "notEvaluable": 216,
+        "notEvaluableRatePct": 29.67
+      },
+      "delta": {
+        "clean": 18,
+        "cleanPp": 2.47,
+        "explicit": 18,
+        "unresolvedPeers": 0,
+        "noApplicable": 66,
+        "notEvaluable": -84,
+        "notEvaluablePp": -11.54
+      }
+    },
+    "huynh_de": {
+      "attempted": 696,
+      "before": {
+        "attempted": 696,
+        "clean": 34,
+        "cleanRatePct": 4.89,
+        "explicit": 34,
+        "unresolvedPeers": 2,
+        "noApplicable": 286,
+        "notEvaluable": 374,
+        "notEvaluableRatePct": 53.74
+      },
+      "after": {
+        "attempted": 696,
+        "clean": 92,
+        "cleanRatePct": 13.22,
+        "explicit": 92,
+        "unresolvedPeers": 0,
+        "noApplicable": 348,
+        "notEvaluable": 256,
+        "notEvaluableRatePct": 36.78
+      },
+      "delta": {
+        "clean": 58,
+        "cleanPp": 8.33,
+        "explicit": 58,
+        "unresolvedPeers": -2,
+        "noApplicable": 62,
+        "notEvaluable": -118,
+        "notEvaluablePp": -16.96
+      }
+    }
+  },
+  "giaoThuaAuditComparison": [
+    {
+      "iso": "2027-02-05",
+      "hour": 22,
+      "gender": 1,
+      "lunar": "29/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "calendarCertainty": "COMPUTED",
+      "e4bStatus": "APPROXIMATE_SOLAR_TERM_WINDOW",
+      "batchAvailabilityBefore": "released",
+      "batchAvailabilityAfter": "released",
+      "cleanBefore": 2,
+      "cleanAfter": 4,
+      "cleanDelta": 2,
+      "notEvaluableBefore": 4,
+      "notEvaluableAfter": 3,
+      "notEvaluableDelta": -1
+    },
+    {
+      "iso": "2027-02-05",
+      "hour": 22,
+      "gender": -1,
+      "lunar": "29/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "calendarCertainty": "COMPUTED",
+      "e4bStatus": "APPROXIMATE_SOLAR_TERM_WINDOW",
+      "batchAvailabilityBefore": "released",
+      "batchAvailabilityAfter": "released",
+      "cleanBefore": 2,
+      "cleanAfter": 4,
+      "cleanDelta": 2,
+      "notEvaluableBefore": 4,
+      "notEvaluableAfter": 3,
+      "notEvaluableDelta": -1
+    },
+    {
+      "iso": "2027-02-05",
+      "hour": 23,
+      "gender": 1,
+      "lunar": "29/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "calendarCertainty": "COMPUTED",
+      "e4bStatus": "APPROXIMATE_SOLAR_TERM_WINDOW",
+      "batchAvailabilityBefore": "released",
+      "batchAvailabilityAfter": "released",
+      "cleanBefore": 3,
+      "cleanAfter": 4,
+      "cleanDelta": 1,
+      "notEvaluableBefore": 6,
+      "notEvaluableAfter": 4,
+      "notEvaluableDelta": -2
+    },
+    {
+      "iso": "2027-02-05",
+      "hour": 23,
+      "gender": -1,
+      "lunar": "29/12/2026",
+      "canChiYear": "Bính Ngọ",
+      "calendarCertainty": "COMPUTED",
+      "e4bStatus": "APPROXIMATE_SOLAR_TERM_WINDOW",
+      "batchAvailabilityBefore": "released",
+      "batchAvailabilityAfter": "released",
+      "cleanBefore": 3,
+      "cleanAfter": 4,
+      "cleanDelta": 1,
+      "notEvaluableBefore": 7,
+      "notEvaluableAfter": 5,
+      "notEvaluableDelta": -2
+    },
+    {
+      "iso": "2027-02-06",
+      "hour": 0,
+      "gender": 1,
+      "lunar": "1/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "calendarCertainty": "COMPUTED",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "batchAvailabilityBefore": "released",
+      "batchAvailabilityAfter": "released",
+      "cleanBefore": 1,
+      "cleanAfter": 1,
+      "cleanDelta": 0,
+      "notEvaluableBefore": 9,
+      "notEvaluableAfter": 5,
+      "notEvaluableDelta": -4
+    },
+    {
+      "iso": "2027-02-06",
+      "hour": 0,
+      "gender": -1,
+      "lunar": "1/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "calendarCertainty": "COMPUTED",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "batchAvailabilityBefore": "released",
+      "batchAvailabilityAfter": "released",
+      "cleanBefore": 1,
+      "cleanAfter": 1,
+      "cleanDelta": 0,
+      "notEvaluableBefore": 9,
+      "notEvaluableAfter": 5,
+      "notEvaluableDelta": -4
+    },
+    {
+      "iso": "2027-02-06",
+      "hour": 1,
+      "gender": 1,
+      "lunar": "1/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "calendarCertainty": "COMPUTED",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "batchAvailabilityBefore": "released",
+      "batchAvailabilityAfter": "released",
+      "cleanBefore": 1,
+      "cleanAfter": 2,
+      "cleanDelta": 1,
+      "notEvaluableBefore": 7,
+      "notEvaluableAfter": 7,
+      "notEvaluableDelta": 0
+    },
+    {
+      "iso": "2027-02-06",
+      "hour": 1,
+      "gender": -1,
+      "lunar": "1/1/2027",
+      "canChiYear": "Đinh Mùi",
+      "calendarCertainty": "COMPUTED",
+      "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+      "batchAvailabilityBefore": "not_evaluable",
+      "batchAvailabilityAfter": "not_evaluable",
+      "cleanBefore": 0,
+      "cleanAfter": 0,
+      "cleanDelta": 0,
+      "notEvaluableBefore": 8,
+      "notEvaluableAfter": 9,
+      "notEvaluableDelta": 1
+    }
+  ],
+  "topUnknownCellsByDistinctGroupBefore": [
+    {
+      "cell": "thien_co|tai_bach",
+      "distinctGroupsAffected": 36
+    },
+    {
+      "cell": "tham_lang|huynh_de",
+      "distinctGroupsAffected": 34
+    },
+    {
+      "cell": "tu_vi|phu_the",
+      "distinctGroupsAffected": 34
+    },
+    {
+      "cell": "vu_khuc|tat_ach",
+      "distinctGroupsAffected": 34
+    },
+    {
+      "cell": "thien_dong|thien_di",
+      "distinctGroupsAffected": 33
+    },
+    {
+      "cell": "tu_vi|huynh_de",
+      "distinctGroupsAffected": 33
+    },
+    {
+      "cell": "thai_duong|thien_di",
+      "distinctGroupsAffected": 30
+    },
+    {
+      "cell": "that_sat|tu_tuc",
+      "distinctGroupsAffected": 30
+    },
+    {
+      "cell": "thien_tuong|tai_bach",
+      "distinctGroupsAffected": 30
+    },
+    {
+      "cell": "thai_duong|tai_bach",
+      "distinctGroupsAffected": 28
+    },
+    {
+      "cell": "thien_co|thien_di",
+      "distinctGroupsAffected": 28
+    },
+    {
+      "cell": "thien_luong|tai_bach",
+      "distinctGroupsAffected": 28
+    },
+    {
+      "cell": "pha_quan|tat_ach",
+      "distinctGroupsAffected": 27
+    },
+    {
+      "cell": "thien_tuong|thien_di",
+      "distinctGroupsAffected": 27
+    },
+    {
+      "cell": "tu_vi|tai_bach",
+      "distinctGroupsAffected": 27
+    },
+    {
+      "cell": "cu_mon|tai_bach",
+      "distinctGroupsAffected": 26
+    },
+    {
+      "cell": "cu_mon|tat_ach",
+      "distinctGroupsAffected": 26
+    },
+    {
+      "cell": "tham_lang|dien_trach",
+      "distinctGroupsAffected": 26
+    },
+    {
+      "cell": "tham_lang|phu_the",
+      "distinctGroupsAffected": 26
+    },
+    {
+      "cell": "thien_co|tat_ach",
+      "distinctGroupsAffected": 26
+    },
+    {
+      "cell": "thien_luong|thien_di",
+      "distinctGroupsAffected": 26
+    },
+    {
+      "cell": "thien_phu|tu_tuc",
+      "distinctGroupsAffected": 26
+    },
+    {
+      "cell": "thai_duong|no_boc",
+      "distinctGroupsAffected": 25
+    },
+    {
+      "cell": "thien_tuong|tat_ach",
+      "distinctGroupsAffected": 25
+    },
+    {
+      "cell": "cu_mon|thien_di",
+      "distinctGroupsAffected": 24
+    },
+    {
+      "cell": "pha_quan|tai_bach",
+      "distinctGroupsAffected": 24
+    },
+    {
+      "cell": "thien_dong|tai_bach",
+      "distinctGroupsAffected": 24
+    },
+    {
+      "cell": "thien_luong|huynh_de",
+      "distinctGroupsAffected": 24
+    },
+    {
+      "cell": "thien_phu|huynh_de",
+      "distinctGroupsAffected": 24
+    },
+    {
+      "cell": "thien_tuong|phu_the",
+      "distinctGroupsAffected": 24
+    }
+  ],
+  "topUnknownCellsByDistinctGroupAfter": [
+    {
+      "cell": "that_sat|tu_tuc",
+      "distinctGroupsAffected": 30
+    },
+    {
+      "cell": "tham_lang|huynh_de",
+      "distinctGroupsAffected": 28
+    },
+    {
+      "cell": "thai_duong|tai_bach",
+      "distinctGroupsAffected": 26
+    },
+    {
+      "cell": "thai_duong|no_boc",
+      "distinctGroupsAffected": 25
+    },
+    {
+      "cell": "tu_vi|huynh_de",
+      "distinctGroupsAffected": 25
+    },
+    {
+      "cell": "cu_mon|thien_di",
+      "distinctGroupsAffected": 24
+    },
+    {
+      "cell": "pha_quan|tai_bach",
+      "distinctGroupsAffected": 22
+    },
+    {
+      "cell": "thien_phu|tu_tuc",
+      "distinctGroupsAffected": 22
+    },
+    {
+      "cell": "tham_lang|tai_bach",
+      "distinctGroupsAffected": 21
+    },
+    {
+      "cell": "thai_duong|tat_ach",
+      "distinctGroupsAffected": 20
+    },
+    {
+      "cell": "thien_phu|dien_trach",
+      "distinctGroupsAffected": 20
+    },
+    {
+      "cell": "thien_luong|thien_di",
+      "distinctGroupsAffected": 19
+    },
+    {
+      "cell": "cu_mon|phu_the",
+      "distinctGroupsAffected": 18
+    },
+    {
+      "cell": "tham_lang|dien_trach",
+      "distinctGroupsAffected": 18
+    },
+    {
+      "cell": "that_sat|menh",
+      "distinctGroupsAffected": 18
+    },
+    {
+      "cell": "thien_phu|huynh_de",
+      "distinctGroupsAffected": 18
+    },
+    {
+      "cell": "thai_am|tai_bach",
+      "distinctGroupsAffected": 17
+    },
+    {
+      "cell": "thien_luong|tai_bach",
+      "distinctGroupsAffected": 17
+    },
+    {
+      "cell": "cu_mon|tat_ach",
+      "distinctGroupsAffected": 16
+    },
+    {
+      "cell": "tham_lang|phu_the",
+      "distinctGroupsAffected": 16
+    },
+    {
+      "cell": "thien_co|quan_loc",
+      "distinctGroupsAffected": 16
+    },
+    {
+      "cell": "thien_co|thien_di",
+      "distinctGroupsAffected": 16
+    },
+    {
+      "cell": "thien_luong|huynh_de",
+      "distinctGroupsAffected": 16
+    },
+    {
+      "cell": "tu_vi|tai_bach",
+      "distinctGroupsAffected": 16
+    },
+    {
+      "cell": "vu_khuc|tat_ach",
+      "distinctGroupsAffected": 16
+    },
+    {
+      "cell": "thai_duong|thien_di",
+      "distinctGroupsAffected": 15
+    },
+    {
+      "cell": "that_sat|phu_the",
+      "distinctGroupsAffected": 15
+    },
+    {
+      "cell": "thien_tuong|quan_loc",
+      "distinctGroupsAffected": 15
+    },
+    {
+      "cell": "tu_vi|phu_the",
+      "distinctGroupsAffected": 15
+    },
+    {
+      "cell": "cu_mon|dien_trach",
+      "distinctGroupsAffected": 14
+    }
+  ],
+  "concreteChartExamplesBothSidesOfTet": {
+    "preTetBinhNgo": [
+      {
+        "exampleRole": "EMPTY_TO_FIRST_HIT",
+        "sideOfTet": "PRE_TET_BINH_NGO",
+        "input": {
+          "year": 2027,
+          "month": 2,
+          "day": 2,
+          "hour": 13,
+          "gender": -1
+        },
+        "iso": "2027-02-02",
+        "lunarDate": "26/12/2026",
+        "canChiYear": "Bính Ngọ",
+        "hourBranchName": "Mùi",
+        "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+        "groupKey": "ec98187ea4a5e3abfb2bd4ccd3004984d92267a861e171678a6a3b04f3963da1|lateTy:0",
+        "before": {
+          "clean": 0,
+          "cleanExplicit": 0,
+          "unresolvedPeers": 0,
+          "notEvaluable": 5,
+          "cleanPalaceCount": 0,
+          "isEmptyChart": true
+        },
+        "after": {
+          "clean": 3,
+          "cleanExplicit": 3,
+          "unresolvedPeers": 0,
+          "notEvaluable": 5,
+          "cleanPalaceCount": 3,
+          "isEmptyChart": false
+        },
+        "delta": {
+          "clean": 3,
+          "cleanExplicit": 3,
+          "unresolvedPeers": 0,
+          "notEvaluable": 0,
+          "cleanPalaceCount": 3
+        },
+        "liveCleanReadingsCount": 3,
+        "liveCleanReadings": [
+          {
+            "starId": "thien_co",
+            "palaceId": "dien_trach",
+            "servedUnitIds": [
+              "P2:thien_co:dien_trach:3"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "unfavourable",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Điền Trạch, mục sao Thiên Cơ ghi tiếp cho cặp Thiên Cơ đồng cung Cự Môn rằng nếu đóng tại cung Dậu thì không giữ được sản nghiệp tổ tiên, cơ ngơi ban đầu lớn nhưng về sau thu nhỏ dần.",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Cơ đồng cung với sao Cự Môn tại cung Điền Trạch và cung Điền Trạch đóng đúng tại địa chi Dậu.",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Điền Trạch, mục sao Thiên Cơ."
+              }
+            ]
+          },
+          {
+            "starId": "thai_am",
+            "palaceId": "phu_mau",
+            "servedUnitIds": [
+              "P2:thai_am:phu_mau:7"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "favourable",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phụ Mẫu, mục sao Thái Âm ghi khi Thái Âm đồng cung với Thái Dương mà không gặp Tứ Sát thì chủ tượng cha mẹ song toàn.",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Thái Âm và sao Thái Dương cùng tọa thủ tại cung Phụ Mẫu (hai sao này chỉ đồng cung ở Sửu hoặc Mùi theo cách an sao truyền thống) và không có Tứ Sát, Địa Không hay Địa Kiếp tại bản cung.",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phụ Mẫu (lời tổng luận đầu chương và mục sao Thái Âm)."
+              }
+            ]
+          },
+          {
+            "starId": "tham_lang",
+            "palaceId": "phuc_duc",
+            "servedUnitIds": [
+              "P2:tham_lang:phuc_duc:4"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "unfavourable",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Phúc Đức, mục sao Tham Lang mở đầu ghi khi Tham Lang đứng đơn thủ thì chủ về lao tâm suy nghĩ, tinh thần hay bận lòng, khó được thanh thản yên ổn.",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Tham Lang đứng đơn thủ (không có chính tinh khác đồng cung) tại cung Phúc Đức.",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Phúc Đức, mục sao Tham Lang."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "exampleRole": "MULTI_PALACE_GAIN",
+        "sideOfTet": "PRE_TET_BINH_NGO",
+        "input": {
+          "year": 2027,
+          "month": 2,
+          "day": 4,
+          "hour": 21,
+          "gender": 1
+        },
+        "iso": "2027-02-04",
+        "lunarDate": "28/12/2026",
+        "canChiYear": "Bính Ngọ",
+        "hourBranchName": "Hợi",
+        "e4bStatus": "APPROXIMATE_SOLAR_TERM_WINDOW",
+        "groupKey": "e3b92e1ab42e56c96bcd1915873e7a80aced6eb27ad5c6095f98f7adf7407786|lateTy:0",
+        "before": {
+          "clean": 1,
+          "cleanExplicit": 1,
+          "unresolvedPeers": 0,
+          "notEvaluable": 8,
+          "cleanPalaceCount": 1,
+          "isEmptyChart": false
+        },
+        "after": {
+          "clean": 6,
+          "cleanExplicit": 6,
+          "unresolvedPeers": 0,
+          "notEvaluable": 2,
+          "cleanPalaceCount": 4,
+          "isEmptyChart": false
+        },
+        "delta": {
+          "clean": 5,
+          "cleanExplicit": 5,
+          "unresolvedPeers": 0,
+          "notEvaluable": -6,
+          "cleanPalaceCount": 3
+        },
+        "liveCleanReadingsCount": 6,
+        "liveCleanReadings": [
+          {
+            "starId": "tu_vi",
+            "palaceId": "huynh_de",
+            "servedUnitIds": [
+              "P2:tu_vi:huynh_de:4"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "neutral",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Huynh Đệ, mục sao Tử Vi ghi khi Tử Vi đồng cung với Phá Quân thì cũng ước lệ tượng có ba anh chị em, hoặc có trường hợp anh chị em khác dòng.",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Tử Vi và sao Phá Quân cùng tọa thủ tại cung Huynh Đệ (hai sao này chỉ đồng cung ở Sửu hoặc Mùi theo cách an sao truyền thống).",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Huynh Đệ, mục sao Tử Vi."
+              }
+            ]
+          },
+          {
+            "starId": "vu_khuc",
+            "palaceId": "tat_ach",
+            "servedUnitIds": [
+              "P2:vu_khuc:tat_ach:3"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "unfavourable",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tật Ách, mục sao Vũ Khúc ghi khi Vũ Khúc đồng cung với Thất Sát thì sách cổ luận chủ về chứng huyết tật (tật bệnh liên quan đến khí huyết theo thuật ngữ truyền thống).",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Vũ Khúc và sao Thất Sát cùng tọa thủ tại cung Tật Ách (hai sao này chỉ đồng cung ở Mão hoặc Dậu theo cách an sao truyền thống).",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tật Ách, mục sao Vũ Khúc."
+              }
+            ]
+          },
+          {
+            "starId": "thien_dong",
+            "palaceId": "thien_di",
+            "servedUnitIds": [
+              "P2:thien_dong:thien_di:4"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "favourable",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Thiên Di, mục sao Thiên Đồng ghi khi Thiên Đồng đồng cung với Thiên Lương thì ra ngoài giao tiếp thường được bậc quý nhân quý mến, nâng đỡ.",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Đồng và sao Thiên Lương cùng tọa thủ tại cung Thiên Di (hai sao này chỉ đồng cung ở Dần hoặc Thân theo cách an sao truyền thống).",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Thiên Di, mục sao Thiên Đồng."
+              }
+            ]
+          },
+          {
+            "starId": "thien_tuong",
+            "palaceId": "no_boc",
+            "servedUnitIds": [
+              "P2:thien_tuong:no_boc:2"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "mixed",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Nô Bộc, mục sao Thiên Tướng mở đầu ghi khi Thiên Tướng đứng đơn thủ thì buổi đầu khó nhờ cậy thuộc cấp hay người giúp việc, đến hậu vận mới chiêu tụ được người phụ tá phù hợp.",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Tướng đứng đơn thủ (không có chính tinh khác đồng cung) tại cung Nô Bộc.",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Nô Bộc, mục sao Thiên Tướng."
+              }
+            ]
+          },
+          {
+            "starId": "thien_luong",
+            "palaceId": "thien_di",
+            "servedUnitIds": [
+              "P2:thien_luong:thien_di:2"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "favourable",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Thiên Di, mục sao Thiên Lương ghi khi Thiên Lương đồng cung với Thiên Đồng thì ra ngoài có phúc phần dày dặn, gặp nhiều may mắn thuận lợi.",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Lương và sao Thiên Đồng cùng tọa thủ tại cung Thiên Di (hai sao này chỉ đồng cung ở Dần hoặc Thân theo cách an sao truyền thống).",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Thiên Di, mục sao Thiên Lương."
+              }
+            ]
+          },
+          {
+            "starId": "pha_quan",
+            "palaceId": "huynh_de",
+            "servedUnitIds": [
+              "P2:pha_quan:huynh_de:1"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "neutral",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, mục sao Phá Quân ghi câu “Tử Vi đồng nhị nhân”. Theo nghĩa chữ, Phá Quân đồng cung với Tử Vi tại cung Huynh Đệ thì sách luận là có hai anh chị em.",
+                "conditionVi": "Phá Quân và Tử Vi cùng đồng cung tại cung Huynh Đệ (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Chỉ điều kiện đồng cung hai sao này được mã hóa ở vế áp dụng; độ sáng và vị trí chi cung không được thêm vào vế điều kiện.",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ, mục Phá Quân, mục Tử Vi và các mục phụ tinh liên quan)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "postTetDinhMui": [
+      {
+        "exampleRole": "EMPTY_TO_FIRST_HIT",
+        "sideOfTet": "POST_TET_DINH_MUI",
+        "input": {
+          "year": 2027,
+          "month": 2,
+          "day": 8,
+          "hour": 0,
+          "gender": 1
+        },
+        "iso": "2027-02-08",
+        "lunarDate": "3/1/2027",
+        "canChiYear": "Đinh Mùi",
+        "hourBranchName": "Tí",
+        "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+        "groupKey": "cf7e459f13fdcb42660f98464060ab2c0ec437aa861f5363ae28f5947510e966|lateTy:0",
+        "before": {
+          "clean": 0,
+          "cleanExplicit": 0,
+          "unresolvedPeers": 0,
+          "notEvaluable": 9,
+          "cleanPalaceCount": 0,
+          "isEmptyChart": true
+        },
+        "after": {
+          "clean": 2,
+          "cleanExplicit": 2,
+          "unresolvedPeers": 0,
+          "notEvaluable": 4,
+          "cleanPalaceCount": 1,
+          "isEmptyChart": false
+        },
+        "delta": {
+          "clean": 2,
+          "cleanExplicit": 2,
+          "unresolvedPeers": 0,
+          "notEvaluable": -5,
+          "cleanPalaceCount": 1
+        },
+        "liveCleanReadingsCount": 2,
+        "liveCleanReadings": [
+          {
+            "starId": "thien_dong",
+            "palaceId": "thien_di",
+            "servedUnitIds": [
+              "P2:thien_dong:thien_di:4"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "favourable",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Thiên Di, mục sao Thiên Đồng ghi khi Thiên Đồng đồng cung với Thiên Lương thì ra ngoài giao tiếp thường được bậc quý nhân quý mến, nâng đỡ.",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Đồng và sao Thiên Lương cùng tọa thủ tại cung Thiên Di (hai sao này chỉ đồng cung ở Dần hoặc Thân theo cách an sao truyền thống).",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Thiên Di, mục sao Thiên Đồng."
+              }
+            ]
+          },
+          {
+            "starId": "thien_luong",
+            "palaceId": "thien_di",
+            "servedUnitIds": [
+              "P2:thien_luong:thien_di:2"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "favourable",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Thiên Di, mục sao Thiên Lương ghi khi Thiên Lương đồng cung với Thiên Đồng thì ra ngoài có phúc phần dày dặn, gặp nhiều may mắn thuận lợi.",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Thiên Lương và sao Thiên Đồng cùng tọa thủ tại cung Thiên Di (hai sao này chỉ đồng cung ở Dần hoặc Thân theo cách an sao truyền thống).",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Thiên Di, mục sao Thiên Lương."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "exampleRole": "MULTI_PALACE_GAIN",
+        "sideOfTet": "POST_TET_DINH_MUI",
+        "input": {
+          "year": 2027,
+          "month": 2,
+          "day": 7,
+          "hour": 15,
+          "gender": 1
+        },
+        "iso": "2027-02-07",
+        "lunarDate": "2/1/2027",
+        "canChiYear": "Đinh Mùi",
+        "hourBranchName": "Thân",
+        "e4bStatus": "NO_TET_LAP_XUAN_DIVERGENCE",
+        "groupKey": "78b92a29c256d295de59f1e766613a09cc2d78f69bb54002be5b3a8eccce92b6|lateTy:0",
+        "before": {
+          "clean": 2,
+          "cleanExplicit": 1,
+          "unresolvedPeers": 3,
+          "notEvaluable": 6,
+          "cleanPalaceCount": 2,
+          "isEmptyChart": false
+        },
+        "after": {
+          "clean": 5,
+          "cleanExplicit": 4,
+          "unresolvedPeers": 1,
+          "notEvaluable": 5,
+          "cleanPalaceCount": 4,
+          "isEmptyChart": false
+        },
+        "delta": {
+          "clean": 3,
+          "cleanExplicit": 3,
+          "unresolvedPeers": -2,
+          "notEvaluable": -1,
+          "cleanPalaceCount": 2
+        },
+        "liveCleanReadingsCount": 5,
+        "liveCleanReadings": [
+          {
+            "starId": "tu_vi",
+            "palaceId": "tai_bach",
+            "servedUnitIds": [
+              "P2:tu_vi:tai_bach:1"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "favourable",
+                "formationName": null,
+                "leadParagraphVi": "Toàn Thư luận Tử Vi ở cung Tài Bạch: đồng cung Thiên Phủ thì “phú túc chung thân bảo thủ”, tức tiền của giàu đủ trọn đời và giữ gìn được của cải.",
+                "conditionVi": "Tử Vi và Thiên Phủ phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Dần hoặc Thân). Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Tử Vi."
+              }
+            ]
+          },
+          {
+            "starId": "liem_trinh",
+            "palaceId": "menh",
+            "servedUnitIds": [
+              "P3:formation:tai_du_tu_cuu:1"
+            ],
+            "interpretations": [
+              {
+                "regime": "formation_peer",
+                "polarity": "unfavourable",
+                "formationName": "Tài Dữ Tù Cừu",
+                "leadParagraphVi": "Theo mục Định Bần Tiện Cục trong Tử Vi Đẩu Số Toàn Thư, khi Vũ Khúc và Liêm Trinh chia nhau tọa thủ tại cung Mệnh và cung Thân thì thành cách Tài Dữ Tù Cừu, được xếp vào nhóm bần tiện cục theo phân loại cổ văn.",
+                "conditionVi": "Cách này áp dụng khi Vũ Khúc tọa thủ tại cung Mệnh và Liêm Trinh tọa thủ tại cung Thân, hoặc ngược lại Liêm Trinh tọa thủ tại cung Mệnh và Vũ Khúc tọa thủ tại cung Thân. Theo phép an sao trên lá số, Vũ Khúc và Liêm Trinh luôn cách nhau đúng bốn cung (nằm trong tam hợp) nên không bao giờ đồng cung trong một cung đơn lẻ, mà chỉ cùng thủ hai cung Thân và Mệnh.",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản cổ văn, mục Định Bần Tiện Cục, mục Tài Dữ Tù Cừu)."
+              }
+            ]
+          },
+          {
+            "starId": "thien_phu",
+            "palaceId": "tai_bach",
+            "servedUnitIds": [
+              "P2:thien_phu:tai_bach:1"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "favourable",
+                "formationName": null,
+                "leadParagraphVi": "Toàn Thư luận Thiên Phủ ở cung Tài Bạch: đồng cung Tử Vi thì “cự tích”, tức tích tụ được của cải lớn.",
+                "conditionVi": "Thiên Phủ và Tử Vi phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Dần hoặc Thân). Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Thiên Phủ."
+              }
+            ]
+          },
+          {
+            "starId": "cu_mon",
+            "palaceId": "huynh_de",
+            "servedUnitIds": [
+              "P2:cu_mon:huynh_de:3"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "unfavourable",
+                "formationName": null,
+                "leadParagraphVi": "Tử Vi Đẩu Số Toàn Thư, phần luận cung Huynh Đệ, mục sao Cự Môn ghi khi Cự Môn đứng đơn thủ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đồng cung thì chủ về cảnh cô đơn, hình khắc trong tình cảm anh chị em.",
+                "conditionVi": "Lời này chỉ áp dụng khi sao Cự Môn đứng đơn thủ (không có chính tinh khác đồng cung) tại cung Huynh Đệ và tại bản cung xuất hiện ít nhất một trong sáu sát tinh gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp.",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Huynh Đệ, mục sao Cự Môn."
+              }
+            ]
+          },
+          {
+            "starId": "that_sat",
+            "palaceId": "phuc_duc",
+            "servedUnitIds": [
+              "P2:that_sat:phuc_duc:1"
+            ],
+            "interpretations": [
+              {
+                "regime": "explicit_rule",
+                "polarity": "favourable",
+                "formationName": null,
+                "leadParagraphVi": "Theo sách ghi, Thất Sát ở cung Phúc Đức mà nhập miếu thì “hưởng phúc”: được an hưởng phúc. Cùng mục ấy, sách ghi điều ngược lại: Thất Sát ở vị trí hãm mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì “lao tâm phí lực”, nhọc lòng tốn sức. Sách còn ghi một câu bất lợi riêng cho người nữ: “nữ nhân đơn cư Phúc Đức, tắc tất vi xướng tỳ”. Đây là cách nói khắc nghiệt của sách cổ về người nữ mà cung Phúc Đức “đơn cư”; câu này được nêu nguyên văn, không làm nhẹ đi, và là quan niệm đạo đức của sách cổ, không phải nhận định về một người thật.",
+                "conditionVi": "Thất Sát là chính tinh duy nhất ở cung Phúc Đức và ở vị trí nhập miếu. Các dòng vị trí của Thất Sát trong phần cung Mệnh ghi “Dần Thân cung nhập miếu” và “Thìn Tuất cung nhập miếu”, nên khi Thất Sát đứng một mình, cung Dần, Thân, Thìn và Tuất là nhập miếu. Khi Thất Sát đồng cung Vũ Khúc, Liêm Trinh hay Tử Vi, mục này có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Sách không giới hạn câu nhập miếu cho người nam; lời luận chỉ được đưa ra cho lá số người nam vì câu về người nữ nêu dưới đây chưa được xác định, đó là cách làm của dự án, không phải điều kiện sách ghi. Lời luận nói về phúc phận theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+                "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thất Sát trong phần cung Phúc Đức; độ sáng theo các dòng vị trí của Thất Sát trong phần cung Mệnh."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "deterministicDigest": "446a1650dc5b37eea34f382c67e566fdf85f04f8c077a103e7c8c23effe2f7fc"
+}

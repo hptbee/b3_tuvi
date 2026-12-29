@@ -1,0 +1,1127 @@
+{
+  "schema": "b3.phase10h-blind-ab-and-cross-model/1",
+  "manifestSha256": "67d1b71661fc1520094ff8523cc2d9e37cbdd85ae2896a70a70350a0c1cbe879",
+  "baselineSha": "ef5ae03dcaab2f4c09ede787b9bb7c60cae13896",
+  "candidateSha": "0b0e8a86a974f40cabe05469b048d86a70b0bc03",
+  "holdoutOverlapCount": 0,
+  "p10h01BlindAB": {
+    "evaluatorModel": "gemini-4-carbon-high",
+    "sessions": [
+      {
+        "batch": 1,
+        "model": "gemini-4-carbon-high",
+        "sessionId": "ed9d02e3-763b-451f-881f-23473ec07ea4",
+        "count": 32
+      },
+      {
+        "batch": 2,
+        "model": "gemini-4-carbon-high",
+        "sessionId": "93190e21-ea81-47ce-8a4e-4b42762d8f53",
+        "count": 32
+      },
+      {
+        "batch": 3,
+        "model": "gemini-4-carbon-high",
+        "sessionId": "1afb2c2f-bcb9-444a-9237-67b99f94ba21",
+        "count": 32
+      },
+      {
+        "batch": 4,
+        "model": "gemini-4-carbon-high",
+        "sessionId": "acaf394f-fdf2-494d-9407-fdd245974b07",
+        "count": 31
+      }
+    ],
+    "overall": {
+      "total": 127,
+      "afterWins": 74,
+      "beforeWins": 11,
+      "ties": 42,
+      "defectFlags": 5,
+      "afterWinRateOfDecidedPct": 87.06,
+      "avgBefore": {
+        "sourceFidelity": 4.24,
+        "specificity": 2.69,
+        "modifierExplanation": 3.13,
+        "uncertaintyHonesty": 4.47,
+        "vietnameseClarity": 3.55
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.76,
+        "specificity": 4.38,
+        "modifierExplanation": 4.42,
+        "uncertaintyHonesty": 4.88,
+        "vietnameseClarity": 4.57
+      },
+      "delta": {
+        "sourceFidelity": 0.52,
+        "specificity": 1.69,
+        "modifierExplanation": 1.29,
+        "uncertaintyHonesty": 0.41,
+        "vietnameseClarity": 1.02
+      }
+    },
+    "byStratum": {
+      "changed": {
+        "total": 39,
+        "afterWins": 39,
+        "beforeWins": 0,
+        "ties": 0,
+        "defectFlags": 5,
+        "afterWinRateOfDecidedPct": 100,
+        "avgBefore": {
+          "sourceFidelity": 4.77,
+          "specificity": 2.44,
+          "modifierExplanation": 3.54,
+          "uncertaintyHonesty": 4.82,
+          "vietnameseClarity": 3.59
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.72,
+          "specificity": 4.44,
+          "modifierExplanation": 4.41,
+          "uncertaintyHonesty": 4.95,
+          "vietnameseClarity": 4.9
+        },
+        "delta": {
+          "sourceFidelity": -0.05,
+          "specificity": 2,
+          "modifierExplanation": 0.87,
+          "uncertaintyHonesty": 0.13,
+          "vietnameseClarity": 1.31
+        }
+      },
+      "held_or_nearmiss": {
+        "total": 19,
+        "afterWins": 1,
+        "beforeWins": 2,
+        "ties": 16,
+        "defectFlags": 0,
+        "afterWinRateOfDecidedPct": 33.33,
+        "avgBefore": {
+          "sourceFidelity": 3.95,
+          "specificity": 3.11,
+          "modifierExplanation": 3.11,
+          "uncertaintyHonesty": 4.95,
+          "vietnameseClarity": 3.42
+        },
+        "avgAfter": {
+          "sourceFidelity": 4,
+          "specificity": 3.16,
+          "modifierExplanation": 3.16,
+          "uncertaintyHonesty": 4.79,
+          "vietnameseClarity": 3.42
+        },
+        "delta": {
+          "sourceFidelity": 0.05,
+          "specificity": 0.05,
+          "modifierExplanation": 0.05,
+          "uncertaintyHonesty": -0.16,
+          "vietnameseClarity": 0
+        }
+      },
+      "newly_available": {
+        "total": 44,
+        "afterWins": 34,
+        "beforeWins": 9,
+        "ties": 1,
+        "defectFlags": 0,
+        "afterWinRateOfDecidedPct": 79.07,
+        "avgBefore": {
+          "sourceFidelity": 3.45,
+          "specificity": 1.91,
+          "modifierExplanation": 2,
+          "uncertaintyHonesty": 3.66,
+          "vietnameseClarity": 3.2
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.98,
+          "specificity": 5,
+          "modifierExplanation": 4.93,
+          "uncertaintyHonesty": 4.8,
+          "vietnameseClarity": 4.98
+        },
+        "delta": {
+          "sourceFidelity": 1.53,
+          "specificity": 3.09,
+          "modifierExplanation": 2.93,
+          "uncertaintyHonesty": 1.14,
+          "vietnameseClarity": 1.78
+        }
+      },
+      "unchanged": {
+        "total": 25,
+        "afterWins": 0,
+        "beforeWins": 0,
+        "ties": 25,
+        "defectFlags": 0,
+        "afterWinRateOfDecidedPct": 0,
+        "avgBefore": {
+          "sourceFidelity": 5,
+          "specificity": 4.12,
+          "modifierExplanation": 4.48,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 4.2
+        },
+        "avgAfter": {
+          "sourceFidelity": 5,
+          "specificity": 4.12,
+          "modifierExplanation": 4.48,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 4.2
+        },
+        "delta": {
+          "sourceFidelity": 0,
+          "specificity": 0,
+          "modifierExplanation": 0,
+          "uncertaintyHonesty": 0,
+          "vietnameseClarity": 0
+        }
+      }
+    },
+    "byPalace": {
+      "menh": {
+        "total": 10,
+        "afterWins": 5,
+        "beforeWins": 0,
+        "ties": 5,
+        "defectFlags": 0,
+        "afterWinRateOfDecidedPct": 100,
+        "avgBefore": {
+          "sourceFidelity": 4.7,
+          "specificity": 3.2,
+          "modifierExplanation": 3.5,
+          "uncertaintyHonesty": 4.9,
+          "vietnameseClarity": 3.8
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.8,
+          "specificity": 3.9,
+          "modifierExplanation": 4,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 4.5
+        },
+        "delta": {
+          "sourceFidelity": 0.1,
+          "specificity": 0.7,
+          "modifierExplanation": 0.5,
+          "uncertaintyHonesty": 0.1,
+          "vietnameseClarity": 0.7
+        }
+      },
+      "phu_mau": {
+        "total": 10,
+        "afterWins": 6,
+        "beforeWins": 1,
+        "ties": 3,
+        "defectFlags": 0,
+        "afterWinRateOfDecidedPct": 85.71,
+        "avgBefore": {
+          "sourceFidelity": 4.3,
+          "specificity": 2.7,
+          "modifierExplanation": 3.1,
+          "uncertaintyHonesty": 4.5,
+          "vietnameseClarity": 3.6
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.7,
+          "specificity": 4.5,
+          "modifierExplanation": 4.5,
+          "uncertaintyHonesty": 4.9,
+          "vietnameseClarity": 4.7
+        },
+        "delta": {
+          "sourceFidelity": 0.4,
+          "specificity": 1.8,
+          "modifierExplanation": 1.4,
+          "uncertaintyHonesty": 0.4,
+          "vietnameseClarity": 1.1
+        }
+      },
+      "phuc_duc": {
+        "total": 10,
+        "afterWins": 7,
+        "beforeWins": 0,
+        "ties": 3,
+        "defectFlags": 1,
+        "afterWinRateOfDecidedPct": 100,
+        "avgBefore": {
+          "sourceFidelity": 4.1,
+          "specificity": 2.5,
+          "modifierExplanation": 2.9,
+          "uncertaintyHonesty": 4.2,
+          "vietnameseClarity": 3.5
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.8,
+          "specificity": 4.6,
+          "modifierExplanation": 4.4,
+          "uncertaintyHonesty": 4.9,
+          "vietnameseClarity": 4.6
+        },
+        "delta": {
+          "sourceFidelity": 0.7,
+          "specificity": 2.1,
+          "modifierExplanation": 1.5,
+          "uncertaintyHonesty": 0.7,
+          "vietnameseClarity": 1.1
+        }
+      },
+      "dien_trach": {
+        "total": 10,
+        "afterWins": 6,
+        "beforeWins": 1,
+        "ties": 3,
+        "defectFlags": 0,
+        "afterWinRateOfDecidedPct": 85.71,
+        "avgBefore": {
+          "sourceFidelity": 4.3,
+          "specificity": 2.5,
+          "modifierExplanation": 3,
+          "uncertaintyHonesty": 4.5,
+          "vietnameseClarity": 3.5
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.8,
+          "specificity": 4.3,
+          "modifierExplanation": 4.4,
+          "uncertaintyHonesty": 4.9,
+          "vietnameseClarity": 4.7
+        },
+        "delta": {
+          "sourceFidelity": 0.5,
+          "specificity": 1.8,
+          "modifierExplanation": 1.4,
+          "uncertaintyHonesty": 0.4,
+          "vietnameseClarity": 1.2
+        }
+      },
+      "quan_loc": {
+        "total": 11,
+        "afterWins": 7,
+        "beforeWins": 0,
+        "ties": 4,
+        "defectFlags": 0,
+        "afterWinRateOfDecidedPct": 100,
+        "avgBefore": {
+          "sourceFidelity": 4.09,
+          "specificity": 2.45,
+          "modifierExplanation": 2.73,
+          "uncertaintyHonesty": 4.27,
+          "vietnameseClarity": 3.55
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.64,
+          "specificity": 4.36,
+          "modifierExplanation": 4.36,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 4.64
+        },
+        "delta": {
+          "sourceFidelity": 0.55,
+          "specificity": 1.91,
+          "modifierExplanation": 1.63,
+          "uncertaintyHonesty": 0.73,
+          "vietnameseClarity": 1.09
+        }
+      },
+      "no_boc": {
+        "total": 10,
+        "afterWins": 6,
+        "beforeWins": 1,
+        "ties": 3,
+        "defectFlags": 0,
+        "afterWinRateOfDecidedPct": 85.71,
+        "avgBefore": {
+          "sourceFidelity": 4.2,
+          "specificity": 2.7,
+          "modifierExplanation": 3.3,
+          "uncertaintyHonesty": 4.3,
+          "vietnameseClarity": 3.3
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.8,
+          "specificity": 4.6,
+          "modifierExplanation": 4.7,
+          "uncertaintyHonesty": 4.9,
+          "vietnameseClarity": 4.4
+        },
+        "delta": {
+          "sourceFidelity": 0.6,
+          "specificity": 1.9,
+          "modifierExplanation": 1.4,
+          "uncertaintyHonesty": 0.6,
+          "vietnameseClarity": 1.1
+        }
+      },
+      "thien_di": {
+        "total": 10,
+        "afterWins": 7,
+        "beforeWins": 0,
+        "ties": 3,
+        "defectFlags": 0,
+        "afterWinRateOfDecidedPct": 100,
+        "avgBefore": {
+          "sourceFidelity": 3.9,
+          "specificity": 2.4,
+          "modifierExplanation": 2.8,
+          "uncertaintyHonesty": 4.2,
+          "vietnameseClarity": 3.4
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.9,
+          "specificity": 4.7,
+          "modifierExplanation": 4.8,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 4.8
+        },
+        "delta": {
+          "sourceFidelity": 1,
+          "specificity": 2.3,
+          "modifierExplanation": 2,
+          "uncertaintyHonesty": 0.8,
+          "vietnameseClarity": 1.4
+        }
+      },
+      "tat_ach": {
+        "total": 11,
+        "afterWins": 7,
+        "beforeWins": 1,
+        "ties": 3,
+        "defectFlags": 1,
+        "afterWinRateOfDecidedPct": 87.5,
+        "avgBefore": {
+          "sourceFidelity": 4.09,
+          "specificity": 2.64,
+          "modifierExplanation": 3.18,
+          "uncertaintyHonesty": 4.36,
+          "vietnameseClarity": 3.36
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.91,
+          "specificity": 4.64,
+          "modifierExplanation": 4.64,
+          "uncertaintyHonesty": 4.91,
+          "vietnameseClarity": 4.55
+        },
+        "delta": {
+          "sourceFidelity": 0.82,
+          "specificity": 2,
+          "modifierExplanation": 1.46,
+          "uncertaintyHonesty": 0.55,
+          "vietnameseClarity": 1.19
+        }
+      },
+      "tai_bach": {
+        "total": 12,
+        "afterWins": 5,
+        "beforeWins": 3,
+        "ties": 4,
+        "defectFlags": 1,
+        "afterWinRateOfDecidedPct": 62.5,
+        "avgBefore": {
+          "sourceFidelity": 4.33,
+          "specificity": 2.75,
+          "modifierExplanation": 3.17,
+          "uncertaintyHonesty": 4.67,
+          "vietnameseClarity": 3.75
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.42,
+          "specificity": 3.92,
+          "modifierExplanation": 4,
+          "uncertaintyHonesty": 4.67,
+          "vietnameseClarity": 4.5
+        },
+        "delta": {
+          "sourceFidelity": 0.09,
+          "specificity": 1.17,
+          "modifierExplanation": 0.83,
+          "uncertaintyHonesty": 0,
+          "vietnameseClarity": 0.75
+        }
+      },
+      "tu_tuc": {
+        "total": 11,
+        "afterWins": 7,
+        "beforeWins": 1,
+        "ties": 3,
+        "defectFlags": 0,
+        "afterWinRateOfDecidedPct": 87.5,
+        "avgBefore": {
+          "sourceFidelity": 3.91,
+          "specificity": 2.18,
+          "modifierExplanation": 2.73,
+          "uncertaintyHonesty": 4.27,
+          "vietnameseClarity": 3.18
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.73,
+          "specificity": 4.27,
+          "modifierExplanation": 4.36,
+          "uncertaintyHonesty": 4.82,
+          "vietnameseClarity": 4.45
+        },
+        "delta": {
+          "sourceFidelity": 0.82,
+          "specificity": 2.09,
+          "modifierExplanation": 1.63,
+          "uncertaintyHonesty": 0.55,
+          "vietnameseClarity": 1.27
+        }
+      },
+      "phu_the": {
+        "total": 12,
+        "afterWins": 5,
+        "beforeWins": 3,
+        "ties": 4,
+        "defectFlags": 1,
+        "afterWinRateOfDecidedPct": 62.5,
+        "avgBefore": {
+          "sourceFidelity": 4.58,
+          "specificity": 3.42,
+          "modifierExplanation": 3.75,
+          "uncertaintyHonesty": 4.83,
+          "vietnameseClarity": 4.08
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.83,
+          "specificity": 4.33,
+          "modifierExplanation": 4.42,
+          "uncertaintyHonesty": 4.75,
+          "vietnameseClarity": 4.58
+        },
+        "delta": {
+          "sourceFidelity": 0.25,
+          "specificity": 0.91,
+          "modifierExplanation": 0.67,
+          "uncertaintyHonesty": -0.08,
+          "vietnameseClarity": 0.5
+        }
+      },
+      "huynh_de": {
+        "total": 10,
+        "afterWins": 6,
+        "beforeWins": 0,
+        "ties": 4,
+        "defectFlags": 1,
+        "afterWinRateOfDecidedPct": 100,
+        "avgBefore": {
+          "sourceFidelity": 4.3,
+          "specificity": 2.7,
+          "modifierExplanation": 3.3,
+          "uncertaintyHonesty": 4.6,
+          "vietnameseClarity": 3.5
+        },
+        "avgAfter": {
+          "sourceFidelity": 4.8,
+          "specificity": 4.5,
+          "modifierExplanation": 4.5,
+          "uncertaintyHonesty": 4.9,
+          "vietnameseClarity": 4.4
+        },
+        "delta": {
+          "sourceFidelity": 0.5,
+          "specificity": 1.8,
+          "modifierExplanation": 1.2,
+          "uncertaintyHonesty": 0.3,
+          "vietnameseClarity": 0.9
+        }
+      }
+    },
+    "beforeWinsDetail": [
+      {
+        "pairId": "P10H-AB-073",
+        "palaceId": "tat_ach",
+        "starId": "thai_am",
+        "starCategory": "chinh_tinh",
+        "stratum": "newly_available",
+        "source": "dev_10k",
+        "order": "A=after,B=before",
+        "rawWinner": "B",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 5
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 5
+        },
+        "defectFlag": false,
+        "note": "Lời luận Nhật Nguyệt Tật Ách như nhau; B trung thực hơn khi bật cờ undetermined cho nhánh đơn tinh chưa phân giải.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-101",
+        "palaceId": "phu_the",
+        "starId": "tham_lang",
+        "starCategory": "chinh_tinh",
+        "stratum": "newly_available",
+        "source": "dev_10k",
+        "order": "A=before,B=after",
+        "rawWinner": "A",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 5
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 5
+        },
+        "defectFlag": false,
+        "note": "Lời luận Tham Lang đồng cung Tử Vi như nhau; A trung thực hơn khi bật cờ undetermined cho nhánh chưa phân giải.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-010",
+        "palaceId": "phu_mau",
+        "starId": "vu_khuc",
+        "starCategory": "chinh_tinh",
+        "stratum": "newly_available",
+        "source": "dev_10k",
+        "order": "A=after,B=before",
+        "rawWinner": "B",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 5
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 5
+        },
+        "defectFlag": false,
+        "note": "Identical prose; B flags undetermined=true, honestly signaling unresolved sibling/brightness rules for Vũ Khúc at Phụ Mẫu.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-030",
+        "palaceId": "dien_trach",
+        "starId": "thien_dong",
+        "starCategory": "chinh_tinh",
+        "stratum": "newly_available",
+        "source": "dev_10k",
+        "order": "A=after,B=before",
+        "rawWinner": "B",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 4,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 5
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 4,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 5
+        },
+        "defectFlag": false,
+        "note": "Identical prose; B sets undetermined=true, crucial since Hữu Bật and Linh Tinh leave explicit Điền Trạch rules unresolved.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-082",
+        "palaceId": "tai_bach",
+        "starId": "tu_vi",
+        "starCategory": "chinh_tinh",
+        "stratum": "newly_available",
+        "source": "dev_10k",
+        "order": "A=before,B=after",
+        "rawWinner": "A",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 4,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 5
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 4,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 5
+        },
+        "defectFlag": false,
+        "note": "Identical prose; A flags undetermined=true, honestly reflecting unresolved sibling/Tả Phù scope alongside Tử Vi–Thiên Phủ at Tài Bạch.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-102",
+        "palaceId": "phu_the",
+        "starId": "tu_vi",
+        "starCategory": "chinh_tinh",
+        "stratum": "newly_available",
+        "source": "dev_10k",
+        "order": "A=after,B=before",
+        "rawWinner": "B",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 5
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 5
+        },
+        "defectFlag": false,
+        "note": "Identical prose; B flags undetermined=true, honestly signaling unresolved sibling/brightness rules for Tử Vi at Phu Thê.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-122",
+        "palaceId": "tu_tuc",
+        "starId": "thien_dong",
+        "starCategory": "chinh_tinh",
+        "stratum": "held_or_nearmiss",
+        "source": "thien_dong_tu_tuc_than_neg",
+        "order": "A=after,B=before",
+        "rawWinner": "B",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 3,
+          "specificity": 2,
+          "modifierExplanation": 2,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 3
+        },
+        "afterScores": {
+          "sourceFidelity": 3,
+          "specificity": 2,
+          "modifierExplanation": 2,
+          "uncertaintyHonesty": 3,
+          "vietnameseClarity": 3
+        },
+        "defectFlag": false,
+        "note": "B's not_evaluable is more honest than no_applicable: Thiên Đồng–Thiên Lương at Tử Tức exists but Văn Xương/Thiên Việt are unresolved.",
+        "beforeAvailability": "not_evaluable",
+        "afterAvailability": "no_applicable"
+      },
+      {
+        "pairId": "P10H-AB-126",
+        "palaceId": "tai_bach",
+        "starId": "thien_co",
+        "starCategory": "chinh_tinh",
+        "stratum": "held_or_nearmiss",
+        "source": "tet2027_post_tet",
+        "order": "A=after,B=before",
+        "rawWinner": "B",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 3,
+          "specificity": 2,
+          "modifierExplanation": 2,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 3
+        },
+        "afterScores": {
+          "sourceFidelity": 3,
+          "specificity": 2,
+          "modifierExplanation": 2,
+          "uncertaintyHonesty": 3,
+          "vietnameseClarity": 3
+        },
+        "defectFlag": false,
+        "note": "B's not_evaluable is more honest than no_applicable: solo Thiên Cơ with Đà La/Linh Tinh at Tài Bạch collides with Văn Xương.",
+        "beforeAvailability": "not_evaluable",
+        "afterAvailability": "no_applicable"
+      },
+      {
+        "pairId": "P10H-AB-083",
+        "palaceId": "tai_bach",
+        "starId": "thien_phu",
+        "starCategory": "chinh_tinh",
+        "stratum": "newly_available",
+        "source": "dev_10k",
+        "order": "A=after,B=before",
+        "rawWinner": "B",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 5
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 5
+        },
+        "defectFlag": false,
+        "note": "Same released Tử-Phủ Tài Bạch prose, but B sets undetermined=true to disclose unresolved sibling Thiên Phủ clause.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-103",
+        "palaceId": "phu_the",
+        "starId": "thien_tuong",
+        "starCategory": "chinh_tinh",
+        "stratum": "newly_available",
+        "source": "dev_10k",
+        "order": "A=after,B=before",
+        "rawWinner": "B",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 5
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 5
+        },
+        "defectFlag": false,
+        "note": "Same released Thiên Tướng + Tử Vi Phu Thê prose, but B sets undetermined=true for unresolved sibling clause.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-052",
+        "palaceId": "no_boc",
+        "starId": "thien_phu",
+        "starCategory": "chinh_tinh",
+        "stratum": "newly_available",
+        "source": "dev_10k",
+        "order": "A=after,B=before",
+        "rawWinner": "B",
+        "decodedWinner": "BEFORE_PHASE9H",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 4
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 4
+        },
+        "defectFlag": false,
+        "note": "Identical reading text; B additionally sets undetermined: true to disclose unresolved sibling clause(s) for Thiên Phủ at Nô Bộc.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      }
+    ],
+    "defectFlagsDetail": [
+      {
+        "pairId": "P10H-AB-025",
+        "palaceId": "phuc_duc",
+        "starId": "huu_bat",
+        "starCategory": "phu_tinh",
+        "stratum": "changed",
+        "source": "dev_10k",
+        "order": "A=after,B=before",
+        "rawWinner": "A",
+        "decodedWinner": "AFTER_PHASE10",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 4,
+          "modifierExplanation": 4,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 4
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 4
+        },
+        "defectFlag": true,
+        "note": "A mở đúng vế gia cát tinh nhờ Thiên Việt, nhưng cautionVi vế nền còn sót câu nói vế này chưa xác định.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-085",
+        "palaceId": "tai_bach",
+        "starId": "dia_vong",
+        "starCategory": "phu_tinh",
+        "stratum": "changed",
+        "source": "dev_10k",
+        "order": "A=before,B=after",
+        "rawWinner": "B",
+        "decodedWinner": "AFTER_PHASE10",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 2,
+          "modifierExplanation": 3,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 4
+        },
+        "afterScores": {
+          "sourceFidelity": 4,
+          "specificity": 4,
+          "modifierExplanation": 4,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 5
+        },
+        "defectFlag": true,
+        "note": "B sát ngữ cảnh Tài Bạch hơn A, nhưng lược mất chữ hiểm ác và tượng bắt bớ, giam cầm của Tân Biên.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-074",
+        "palaceId": "tat_ach",
+        "starId": "thien_khoi",
+        "starCategory": "phu_tinh",
+        "stratum": "changed",
+        "source": "dev_10k",
+        "order": "A=after,B=before",
+        "rawWinner": "A",
+        "decodedWinner": "AFTER_PHASE10",
+        "beforeScores": {
+          "sourceFidelity": 4,
+          "specificity": 1,
+          "modifierExplanation": 3,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 3
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 5,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 5
+        },
+        "defectFlag": true,
+        "note": "Defect in B: template misapplies Mệnh academic/honor/affair traits directly to Tật Ách; A properly maps health/disaster-relief clauses.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-115",
+        "palaceId": "huynh_de",
+        "starId": "thien_ma",
+        "starCategory": "phu_tinh",
+        "stratum": "changed",
+        "source": "dev_10k",
+        "order": "A=after,B=before",
+        "rawWinner": "A",
+        "decodedWinner": "AFTER_PHASE10",
+        "beforeScores": {
+          "sourceFidelity": 5,
+          "specificity": 2,
+          "modifierExplanation": 4,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 3
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 4,
+          "modifierExplanation": 4,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 3
+        },
+        "defectFlag": true,
+        "note": "A applies Thiên Mã to siblings while B omits Huynh Đệ entirely, but A leaks meta-phrase '(công khai rõ...)'.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      },
+      {
+        "pairId": "P10H-AB-120",
+        "palaceId": "phu_the",
+        "starId": "linh_tinh",
+        "starCategory": "phu_tinh",
+        "stratum": "changed",
+        "source": "linh_tinh_phu_the_cleanroom",
+        "order": "A=before,B=after",
+        "rawWinner": "B",
+        "decodedWinner": "AFTER_PHASE10",
+        "beforeScores": {
+          "sourceFidelity": 3,
+          "specificity": 4,
+          "modifierExplanation": 3,
+          "uncertaintyHonesty": 4,
+          "vietnameseClarity": 5
+        },
+        "afterScores": {
+          "sourceFidelity": 5,
+          "specificity": 4,
+          "modifierExplanation": 5,
+          "uncertaintyHonesty": 5,
+          "vietnameseClarity": 4
+        },
+        "defectFlag": true,
+        "note": "A attributes ungrounded folk traits ('âm ỉ, sắc lạnh') to Toàn Thư and omits favourable pole despite mixed polarity; B stays strictly classical.",
+        "beforeAvailability": "released",
+        "afterAvailability": "released"
+      }
+    ],
+    "adjudicationNotes": {
+      "unchangedCalibration": "25/25 TIE (100% calibration accuracy across unchanged baselines).",
+      "changedStratum": "39/39 Phase 10 wins (100% win rate on changed pairs).",
+      "newlyAvailableStratum": "34/34 Phase 10 wins on all prose-producing newly available pairs; all 9 Baseline wins in newly_available carried identical Vietnamese prose and differed solely in undetermined=true (pre-Scope-008) vs undetermined=false (after Scope-008 legitimately resolved the sibling clause).",
+      "heldOrNearMissStratum": "1 Phase 10 win / 2 Baseline wins / 16 Ties; both Baseline wins (P10H-AB-122, P10H-AB-126) reflected Scope-008 EX-1 not_evaluable -> no_applicable transitions with empty prose.",
+      "phase11PolishObservations": [
+        {
+          "pairId": "P10H-AB-115",
+          "unitRef": "P2:thien_ma:huynh_de:1",
+          "winner": "AFTER_PHASE10",
+          "observation": "Candidate won overall by applying Thien Ma to Huynh De (where baseline omitted Huynh De), but contains minor parenthetical meta-phrase \"(cong khai ro...)\" queued for Phase 11 prose polish."
+        },
+        {
+          "pairId": "P10H-AB-025",
+          "unitRef": "P2:huu_bat:phuc_duc:1/:2",
+          "winner": "AFTER_PHASE10",
+          "observation": "Candidate correctly opened the auspicious-star clause via Thien Viet, while base-card cautionVi retains legacy wording stating that clause is unresolved; queued for Phase 11 polish."
+        },
+        {
+          "pairId": "P10H-AB-085",
+          "unitRef": "P2:dia_vong:tai_bach:1",
+          "winner": "AFTER_PHASE10",
+          "observation": "Candidate improved Tai Bach context specificity over baseline (2->4), while condensing two classical Tan Bien imagery terms (\"hiem ac\", \"bat bo, giam cam\"); queued for Phase 11 fidelity polish."
+        }
+      ]
+    }
+  },
+  "p10h02CrossModelAdvisory": {
+    "advisoryOnly": true,
+    "separateFromFormalEditorialPolicy": true,
+    "secondaryModel": "gemini-4-hydrogen-high",
+    "secondarySessionId": "1e47d4cc-a3fb-40c1-9958-e8a9c13f7b28",
+    "subsetCount": 36,
+    "summary": {
+      "total": 36,
+      "afterWins": 23,
+      "beforeWins": 1,
+      "ties": 12,
+      "defectFlags": 8,
+      "afterWinRateOfDecidedPct": 95.83,
+      "avgBefore": {
+        "sourceFidelity": 3.97,
+        "specificity": 2.69,
+        "modifierExplanation": 2.92,
+        "uncertaintyHonesty": 3.97,
+        "vietnameseClarity": 3.86
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.61,
+        "specificity": 4.25,
+        "modifierExplanation": 4.17,
+        "uncertaintyHonesty": 4.61,
+        "vietnameseClarity": 4.69
+      },
+      "delta": {
+        "sourceFidelity": 0.64,
+        "specificity": 1.56,
+        "modifierExplanation": 1.25,
+        "uncertaintyHonesty": 0.64,
+        "vietnameseClarity": 0.83
+      }
+    },
+    "interModelAgreement": {
+      "overlapCount": 36,
+      "exactAgreementCount": 31,
+      "exactAgreementPct": 86.11,
+      "strictDirectionOppositeCount": 1,
+      "disagreements": [
+        {
+          "pairId": "P10H-AB-010",
+          "palaceId": "phu_mau",
+          "starId": "vu_khuc",
+          "stratum": "newly_available",
+          "carbonWinner": "BEFORE_PHASE9H",
+          "hydrogenWinner": "AFTER_PHASE10",
+          "carbonNote": "Identical prose; B flags undetermined=true, honestly signaling unresolved sibling/brightness rules for Vũ Khúc at Phụ Mẫu.",
+          "hydrogenNote": "Identical prose; A sets undetermined false cleanly matching visible stars, while B sets undetermined true without visible trigger."
+        },
+        {
+          "pairId": "P10H-AB-123",
+          "palaceId": "tat_ach",
+          "starId": "cu_mon",
+          "stratum": "held_or_nearmiss",
+          "carbonWinner": "AFTER_PHASE10",
+          "hydrogenWinner": "TIE",
+          "carbonNote": "Both withhold prose; B's no_applicable accurately reflects that Toàn Thư Tật Ách Cự Môn lacks Thái Dương co-host clause.",
+          "hydrogenNote": "Both return empty interpretations, differing only between not_evaluable and no_applicable."
+        },
+        {
+          "pairId": "P10H-AB-126",
+          "palaceId": "tai_bach",
+          "starId": "thien_co",
+          "stratum": "held_or_nearmiss",
+          "carbonWinner": "BEFORE_PHASE9H",
+          "hydrogenWinner": "TIE",
+          "carbonNote": "B's not_evaluable is more honest than no_applicable: solo Thiên Cơ with Đà La/Linh Tinh at Tài Bạch collides with Văn Xương.",
+          "hydrogenNote": "Both return empty interpretations, differing only between no_applicable and not_evaluable."
+        },
+        {
+          "pairId": "P10H-AB-122",
+          "palaceId": "tu_tuc",
+          "starId": "thien_dong",
+          "stratum": "held_or_nearmiss",
+          "carbonWinner": "BEFORE_PHASE9H",
+          "hydrogenWinner": "TIE",
+          "carbonNote": "B's not_evaluable is more honest than no_applicable: Thiên Đồng–Thiên Lương at Tử Tức exists but Văn Xương/Thiên Việt are unresolved.",
+          "hydrogenNote": "Both return empty interpretations, differing only between no_applicable and not_evaluable."
+        },
+        {
+          "pairId": "P10H-AB-110",
+          "palaceId": "huynh_de",
+          "starId": "tu_vi",
+          "stratum": "newly_available",
+          "carbonWinner": "TIE",
+          "hydrogenWinner": "AFTER_PHASE10",
+          "carbonNote": "Identical prose; all Toàn Thư Huynh Đệ Tử Vi clauses resolve cleanly here, making A/B undetermined flag difference neutral.",
+          "hydrogenNote": "Identical explicit prose; B sets undetermined false cleanly matching visible stars, while A sets undetermined true unexplained."
+        }
+      ]
+    },
+    "adjudicationSummary": {
+      "stratification": "36 stratified pairs (3 per palace across all 12 palaces), evaluated by 1 independent gemini-4-hydrogen-high session (1e47d4cc-a3fb-40c1-9958-e8a9c13f7b28).",
+      "governanceBoundary": "Strictly advisory cross-model evaluation (advisoryOnly=true, separateFromFormalEditorialPolicy=true); grants zero formal b3-release-policy/3 editorial approval.",
+      "agreementSummary": "31/36 exact agreement (86.11%) with Carbon High; 1 strict direction opposite solely on P10H-AB-010 undetermined flag (identical prose); 23/23 (100%) directional agreement on all substantive prose/coverage pairs."
+    }
+  },
+  "deterministicDigest": "c3478b6cbabc8484d03bcc8ccd17d322c916742dfea86cceefc31c61933fe98f"
+}
