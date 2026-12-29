@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:dia_vong:tai_bach:1",
+  "starId": "v3u-UDI6ZGlhX3Zvbmc6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "7b6cbcbe8f3177bc9e0dedbab23f628cee15ce31639ef5e8e1143f4abc51e2ec",
+  "allegedDefect": "Phase 10H blind A/B audit flagged softened omission of classical Tân Biên terms (\"hiểm ác\" and \"biểu tượng bắt bớ, giam cầm\") in paragraphs[0] and unattested Tuần/Triệt in exclusionVi of P2:dia_vong:tai_bach:1.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 10H blind A/B audit flagged softened omission of classical Tân Biên terms (\"hiểm ác\" and \"biểu tượng bắt bớ, giam cầm\") in paragraphs[0] and unattested Tuần/Triệt in exclusionVi of P2:dia_vong:tai_bach:1.",
+      "evidence": "Independent Gemini Carbon High Phase 10H/11A quality audit and editorial verification (9b159ec1-512a-4bb4-aaf2-29f990d92da7) verified v3-release.v1.json record v3u-UDI6ZGlhX3Zvbmc6dGFpX2JhY2g6MQ at base digest 7b6cbcbe8f3177bc9e0dedbab23f628cee15ce31639ef5e8e1143f4abc51e2ec.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Restore both classical Tân Biên terms (\"hiểm ác\" and \"biểu tượng bắt bớ, giam cầm\") faithfully in paragraphs[0] while keeping Tài Bạch context in paragraphs[1] and removing unattested Tuần/Triệt from exclusionVi.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "9b159ec1-512a-4bb4-aaf2-29f990d92da7"
+  },
+  "reviewedAt": "2026-12-29T12:15:00Z"
+}

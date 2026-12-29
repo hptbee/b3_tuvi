@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
+import {MAJOR_COMPLETION_COHORTS,MAJOR_CT13_EXPLICIT_UNIT_IDS,tokenOf,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
 const root=new URL('../../',import.meta.url);
 const fixture=JSON.parse(fs.readFileSync(new URL('test/fixtures/five-major-cells/quan-tai.engine-cast.json',new URL('../',import.meta.url)),'utf8'));
 const artifact=JSON.parse(fs.readFileSync(new URL('backend/src/knowledge/v3Release/v3-release.v1.json',root),'utf8'));
@@ -26,8 +27,24 @@ function verify(data){
  }
 }
 test('exact source scope and real ENGINE_CAST cohost positive/host-present negative controls',()=>verify(fixture));
+// Legitimately governed MAJOR_CT13_EXPLICIT units released independently of this structural fixture
+// (P2:vu_khuc:quan_loc:2 in Phase 9C-K1; P2:thai_am:tai_bach:6 in Phase 10E-M2).
+const GOVERNED_EXPLICIT_BY_CELL=new Map([
+ ['vu_khuc:quan_loc:tham_lang','P2:vu_khuc:quan_loc:2'],
+ ['thai_am:tai_bach:thien_dong','P2:thai_am:tai_bach:6']
+]);
 test('structural matches do not create canonical units or public readings',()=>{
- for(const cell of fixture.cells)assert.deepEqual(artifact.candidates.filter(c=>c.publicContent?.starId===cell.starId&&c.publicContent?.palace===cell.palaceId&&(c.publicContent?.cohostStarIds??[]).includes(cell.cohost)),[]);
+ assert.equal(fixture.publication,'NOT_REGISTERED');
+ assert.equal(fixture.scope,'STRUCTURAL_ONLY_NOT_INTERPRETATION_APPLICABILITY');
+ assert.equal(MAJOR_COMPLETION_COHORTS.some(c=>c.cohort.includes('quan-tai.engine-cast')||c.units.includes('quan-tai.engine-cast')),false);
+ for(const cell of fixture.cells){
+  const matches=artifact.candidates.filter(c=>c.publicContent?.starId===cell.starId&&c.publicContent?.palace===cell.palaceId&&(c.publicContent?.cohostStarIds??[]).includes(cell.cohost));
+  const expectedUnitId=GOVERNED_EXPLICIT_BY_CELL.get(`${cell.starId}:${cell.palaceId}:${cell.cohost}`);
+  assert.ok(expectedUnitId&&MAJOR_CT13_EXPLICIT_UNIT_IDS.includes(expectedUnitId));
+  assert.deepEqual(matches.map(c=>unitIdOf(c.candidateId)),[expectedUnitId]);
+  assert.equal(matches[0].candidateId,tokenOf(expectedUnitId));
+  assert.equal(matches[0].publication,'released');
+ }
  assert.equal(castLocalChart(fixture.uncertainInput).calendar.certainty,'BOUNDARY_UNCERTAIN');
 });
 test('source identity, scope, fabricated placements and release promotion are rejected',()=>{
