@@ -55,7 +55,9 @@ it('committed release: matching chart renders mixed source-bound text; changing 
     expect(screen.queryByRole('region', {name: regionName})).not.toBeInTheDocument();
     await clickStar(view);
     await waitFor(() => expect(requests.some(r => r.input.day === 10)).toBe(true));
-    await screen.findByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
+    // Phase 10E-M2 (#1188) added P2:thien_tuong:quan_loc:10 which evaluates fail-closed
+    // not_evaluable on this solo Thiên Tướng chart; the co-host biên di reading remains absent.
+    await screen.findByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.');
     expect(view.container.textContent).not.toMatch(/biên di|biên viễn/);
     view.unmount();
 });
