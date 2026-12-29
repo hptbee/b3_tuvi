@@ -754,7 +754,7 @@ export function buildTargetVsActualAssessment({ devPaired, holdoutPaired, holdou
       devActual: `${devPaired.placementGainsBreakdown.totalCleanLosses} losses, ${devOverall.after.errors} errors`,
       holdoutActual: `${holdoutPaired.official.overall.losses} losses, ${hOverall.error} errors`,
       targetMet: devPaired.placementGainsBreakdown.totalCleanLosses === 0 && holdoutPaired.official.overall.losses === 0 && devOverall.after.errors === 0 && hOverall.error === 0,
-      stretchMet: true,
+      stretchMet: devPaired.placementGainsBreakdown.totalCleanLosses === 0 && holdoutPaired.official.overall.losses === 0 && devOverall.after.errors === 0 && hOverall.error === 0,
       honestNote: 'Zero clean losses and zero runtime errors across all 173,600 paired major placements (140,000 dev + 33,600 holdout).'
     },
     {
@@ -1468,11 +1468,21 @@ export async function main(argv = process.argv.slice(2)) {
     }
     const committedEval = JSON.parse(fs.readFileSync(DEFAULT_PHASE10H_EVAL_PATH, 'utf8'));
     const committedTet = JSON.parse(fs.readFileSync(DEFAULT_PHASE10H_TET2027_PATH, 'utf8'));
-    if (committedEval.deterministicDigest !== evalReport.deterministicDigest) {
-      throw new Error(`Phase 10H evaluation digest drift: committed=${committedEval.deterministicDigest} live=${evalReport.deterministicDigest}`);
+    const { elapsedMs: _ce, deterministicDigest: cEvalDig, evaluatedAt: _cet, candidateHeadSha: _ces, ...cEvalBody } = committedEval;
+    const recomputedEvalDig = sha256Hex(JSON.stringify(canonicalSort({ ...cEvalBody, evaluatedAt: undefined, candidateHeadSha: undefined })));
+    if (cEvalDig !== recomputedEvalDig) {
+      throw new Error(`Phase 10H evaluation committed body digest mismatch: stored=${cEvalDig} recomputed=${recomputedEvalDig}`);
     }
-    if (committedTet.deterministicDigest !== tetReport.deterministicDigest) {
-      throw new Error(`Phase 10H Tet 2027 digest drift: committed=${committedTet.deterministicDigest} live=${tetReport.deterministicDigest}`);
+    const { deterministicDigest: cTetDig, evaluatedAt: _ctt, candidateHeadSha: _cts, ...cTetBody } = committedTet;
+    const recomputedTetDig = sha256Hex(JSON.stringify(canonicalSort({ ...cTetBody, evaluatedAt: undefined, candidateHeadSha: undefined })));
+    if (cTetDig !== recomputedTetDig) {
+      throw new Error(`Phase 10H Tet 2027 committed body digest mismatch: stored=${cTetDig} recomputed=${recomputedTetDig}`);
+    }
+    if (cEvalDig !== evalReport.deterministicDigest) {
+      throw new Error(`Phase 10H evaluation digest drift: committed=${cEvalDig} live=${evalReport.deterministicDigest}`);
+    }
+    if (cTetDig !== tetReport.deterministicDigest) {
+      throw new Error(`Phase 10H Tet 2027 digest drift: committed=${cTetDig} live=${tetReport.deterministicDigest}`);
     }
   }
 
