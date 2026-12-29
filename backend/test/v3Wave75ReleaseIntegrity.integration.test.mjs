@@ -567,12 +567,12 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1465/1465 released V3 units serve on real ENGINE_CAST charts (withheld 9/9 unserved; 0/9 WITHHELD served)', () => {
+test('full 1464/1464 released V3 units serve on real ENGINE_CAST charts (withheld 10/10 unserved; 0/10 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1465);
-    assert.equal(releasedCandidates.length, 1465);
-    assert.equal(withheldCandidates.length, 9);
+    assert.equal(defaultV3Release.releasedCount(), 1464);
+    assert.equal(releasedCandidates.length, 1464);
+    assert.equal(withheldCandidates.length, 10);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);
@@ -650,7 +650,7 @@ test('full 1465/1465 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1454, `expected 1454 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1453, `expected 1453 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses

@@ -167,7 +167,7 @@ test('P9H-01: blind A/B evaluation satisfies >=120 pairs, >=10/palace, 0 critica
 });
 
 test('P9H-03: canonical V3 release inventory, 8 withheld holds, and AUTHORITY_V2 pin stay preserved', () => {
-  assert.equal(defaultV3Release.releasedCount(), 1465);
+  assert.equal(defaultV3Release.releasedCount(), 1464);
   assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
 
   const ledger = JSON.parse(
@@ -190,8 +190,8 @@ test('P9H-03: canonical V3 release inventory, 8 withheld holds, and AUTHORITY_V2
   assert.equal(candidates.length, 1474);
   const released = candidates.filter((u) => u.publication === 'released');
   const withheld = candidates.filter((u) => u.publication === 'withheld');
-  assert.equal(released.length, 1465);
-  assert.equal(withheld.length, 9);
+  assert.equal(released.length, 1464);
+  assert.equal(withheld.length, 10);
 
   const decodeId = (id) => Buffer.from(String(id || '').replace(/^v3u-/, ''), 'base64url').toString('utf8');
   assert.ok(withheld.some((u) => decodeId(u.candidateId) === 'P3:formation:tai_loc_giap_ma:1'));

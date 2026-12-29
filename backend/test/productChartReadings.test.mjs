@@ -55,8 +55,8 @@ test('synthetic approved P2 records produce real chart-scoped source paragraphs,
  const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,1344); // +20 W12-1/W12-3/W13-1 +14 P8B +21 P9C-K1 +46 P9C-K2 +7 P9D/9E-04 +48 P10E-M1/10F servedUnder records
  // When all records are synthetically approved, P2:cu_mon:tu_tuc:2 retires P2:cu_mon:tu_tuc:1 (OD-CU-MON-TU-TUC-RETIRE-01).
  const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);
- assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[['P2:cu_mon:tu_tuc:1',['SUPERSEDED_BY_CU_MON_TU_TUC_2']]]);
- assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared-policyBlocked.filter(r=>unitIdOf(r.starId)!=='P2:thien_tuong:tu_tuc:1').length);const h=await host(t,runtime);
+ assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[['P2:cu_mon:tu_tuc:1',['SUPERSEDED_BY_CU_MON_TU_TUC_2']],['P2:thien_phu:phu_the:2',['MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK']]]);
+ assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared-policyBlocked.filter(r=>!['P2:thien_tuong:tu_tuc:1','P2:thien_phu:phu_the:2'].includes(unitIdOf(r.starId))).length);const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');
   for(const p of body.palaces)for(const reading of p.readings){

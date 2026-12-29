@@ -205,6 +205,21 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 major
       assert.equal(rejReport.reviewedDigest, digest);
       continue;
     }
+    if (unitId === 'P2:thien_phu:phu_the:2') {
+      assert.equal(cand.publication, 'withheld', `${unitId} must stay WITHHELD subtractively under MAJOR_LEVELC_OVERLAP_HELD`);
+      assert.equal(Object.hasOwn(cand, 'publicContent'), false);
+      const heldFile = path.join(reviewsDir, `${tok}-${digest.slice(0, 12)}.json`);
+      assert.ok(fs.existsSync(heldFile), `approved AI review report missing for ${unitId}`);
+      const heldRaw = fs.readFileSync(heldFile, 'utf8');
+      assert.equal(heldRaw.includes('\r\n'), false, `${unitId} review report must be LF-only`);
+      assert.equal(LEAK_RE.test(heldRaw), false, `${unitId} review report leaked local host path`);
+      const heldReport = JSON.parse(heldRaw);
+      assert.equal(heldReport.decision, 'approved');
+      assert.equal(heldReport.profileId, 'carbon-high-editorial');
+      assert.equal(heldReport.model, 'gemini-4-carbon-high');
+      assert.equal(heldReport.reviewedDigest, digest);
+      continue;
+    }
     assert.equal(cand.publication, 'released', `${unitId} must be RELEASED`);
     assert.equal(cand.contentDigest, digest, `${unitId} contentDigest must match pinned digest`);
     const pkt = PACKET_RECORDS.get(unitId);
@@ -253,13 +268,9 @@ test('168/168 live Major cell closure: 160 explicit + 8 clean-room derived = 168
     else explicitMajorCells.add(cell);
   }
 
-  assert.equal(explicitMajorCells.size, 161, '161 explicit major cells must be released (thien_phu:phu_the upgraded by P2:thien_phu:phu_the:2)');
+  assert.equal(explicitMajorCells.size, 160, '160 explicit major cells must be released');
   assert.equal(derivedMajorCells.size, 8, '8 clean-room derived major cells must be released');
   for (const cell of derivedMajorCells) {
-    if (cell === 'thien_phu:phu_the') {
-      assert.equal(explicitMajorCells.has(cell), true, 'thien_phu:phu_the now upgraded by explicit P2:thien_phu:phu_the:2');
-      continue;
-    }
     assert.equal(explicitMajorCells.has(cell), false, `derived cell ${cell} must not overlap explicit major cell`);
   }
 
@@ -517,20 +528,12 @@ test('live HTTP POST /api/released-interpretations/v3 serves all 13 released Maj
 
     const trace = defaultV3Release.interpretIdentified(pos, sel);
     assert.equal(trace.response.availability, 'released', `defaultV3Release must serve ${w.unitId}`);
-    if (w.unitId === 'P2:thien_phu:phu_the:1') {
-      // Phase 10E-M2 explicit P2:thien_phu:phu_the:2 supersedes derived P2:thien_phu:phu_the:1 on solo Thiên Phủ charts (explicit_rule > derived_rule)
-      assert.ok(trace.served.some((row) => row.unitId === 'P2:thien_phu:phu_the:2'), 'expected explicit upgrade P2:thien_phu:phu_the:2');
-      const body = await postV3(pos, sel);
-      assert.equal(body.availability, 'released', `HTTP availability released expected for ${w.unitId}`);
-      assert.equal(body.interpretations.length, 1);
-      assert.equal(body.interpretations[0].regime, undefined, 'explicit upgrade P2:thien_phu:phu_the:2 must not carry regime=derived_rule');
-    } else {
-      assert.ok(trace.served.some((row) => row.unitId === w.unitId), `expected live served unit ${w.unitId}`);
-      const body = await postV3(pos, sel);
-      assert.equal(body.availability, 'released', `HTTP availability released expected for ${w.unitId}`);
-      assert.equal(body.interpretations.length, 1);
-      assert.equal(body.interpretations[0].regime, 'derived_rule', `HTTP ${w.unitId} must carry regime=derived_rule`);
-    }
+    assert.ok(trace.served.some((row) => row.unitId === w.unitId), `expected live served unit ${w.unitId}`);
+
+    const body = await postV3(pos, sel);
+    assert.equal(body.availability, 'released', `HTTP availability released expected for ${w.unitId}`);
+    assert.equal(body.interpretations.length, 1);
+    assert.equal(body.interpretations[0].regime, 'derived_rule', `HTTP ${w.unitId} must carry regime=derived_rule`);
 
     const negBody = await postV3(neg, sel);
     assert.equal(negBody.availability, 'no_applicable', `HTTP negative expected no_applicable for ${w.unitId}`);

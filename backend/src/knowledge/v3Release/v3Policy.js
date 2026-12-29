@@ -3,7 +3,7 @@ import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson,splitStrictJsonTopLevelArray} from '../stars/starReleaseGates.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,P3_FORMATION_UNIT_IDS,V3_LEVELC_POLARITY_CORRECTIONS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,splitCellSiblingsOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
 import {SUPPORTING_LEVELC_DEFINITIONS} from './supportingLevelCCohorts.js';
-import {MAJOR_COMPLETION_DEFINITIONS} from './majorCompletionCohorts.js';
+import {MAJOR_COMPLETION_DEFINITIONS,MAJOR_LEVELC_DERIVED_UNIT_IDS} from './majorCompletionCohorts.js';
 import {qaFindingsFor} from './v3Revisions.js';
 import {sectionNoticeProblem,j2_604NoticeProblem} from './sectionScopeNotices.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
@@ -406,6 +406,7 @@ export const SPLIT_SIBLING_NOT_RELEASED='TIER1_SPLIT_SIBLING_NOT_RELEASED';
 export const RIGHTS_WORDING_SERVED='V3_PUBLIC_RIGHTS_WORDING';
 export const QA_FINDING_OPEN='V3_QA_FINDING_OPEN';
 export const CU_MON_TU_TUC_RETIRED='SUPERSEDED_BY_CU_MON_TU_TUC_2';
+export const MAJOR_LEVELC_OVERLAP_HELD='MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK';
 /**
  * Atomic pair release: a unit whose same-chart pair is read from two entries (Thất Sát + Liêm Trinh in Quan Lộc) is eligible only while
  * its peer is eligible at the peer's current digest too. Otherwise it is withheld with an additional reason; both-withheld records are unchanged.
@@ -434,7 +435,24 @@ function evaluate(args){
  // OD-CU-MON-TU-TUC-RETIRE-01: atomic subtractive retirement of P2:cu_mon:tu_tuc:1 once P2:cu_mon:tu_tuc:2 is eligible.
  const pairedById=new Map(paired.map(r=>[r.starId,r]));
  const cm1Token=tokenOf('P2:cu_mon:tu_tuc:1'),cm2Eligible=pairedById.get(tokenOf('P2:cu_mon:tu_tuc:2'))?.eligible===true;
- const records=cm2Eligible?paired.map(r=>r.starId===cm1Token&&r.eligible?{...r,eligible:false,reasons:[...r.reasons,CU_MON_TU_TUC_RETIRED]}:r):paired;
+ const cmRetired=cm2Eligible?paired.map(r=>r.starId===cm1Token&&r.eligible?{...r,eligible:false,reasons:[...r.reasons,CU_MON_TU_TUC_RETIRED]}:r):paired;
+ // MDC-LEVELC-MAJOR/1 invariant 2 (purely subtractive, fail closed): while an MDC-LEVELC-MAJOR/1 derived major record
+ // is eligible for a (starId, palace) cell, hold any eligible non-derived star-placement record targeting that same cell.
+ const majorDerivedTokens=new Set(MAJOR_LEVELC_DERIVED_UNIT_IDS.map(tokenOf));
+ const activeMajorDerivedCells=new Set();
+ for(const r of cmRetired){
+  if(!r.eligible||!majorDerivedTokens.has(r.starId))continue;
+  const pc=packet?.get(r.starId)?.publicContent;
+  if(pc?.starId&&pc?.palace)activeMajorDerivedCells.add(`${pc.starId}:${pc.palace}`);
+ }
+ const records=activeMajorDerivedCells.size?cmRetired.map(r=>{
+  if(!r.eligible||majorDerivedTokens.has(r.starId)||P3_FORMATION_UNIT_SET.has(unitIdOf(r.starId)))return r;
+  const pc=packet?.get(r.starId)?.publicContent;
+  if(pc?.starId&&pc?.palace&&activeMajorDerivedCells.has(`${pc.starId}:${pc.palace}`)){
+   return {...r,eligible:false,reasons:[...r.reasons,MAJOR_LEVELC_OVERLAP_HELD]};
+  }
+  return r;
+ }):cmRetired;
  return {...out,records,eligibleStarIds:records.filter(r=>r.eligible).map(r=>r.starId),eligibleRecordKeys:records.filter(r=>r.eligible).map(r=>r.recordKey)};
 }
 export const v3AiReleaseEvaluator=Object.freeze({...baseEvaluator,evaluate});

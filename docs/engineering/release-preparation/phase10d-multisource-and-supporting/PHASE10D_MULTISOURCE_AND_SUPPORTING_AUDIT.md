@@ -1,7 +1,7 @@
 # Phase 10D/10E Classical Multi-Source Inventory, Supporting-Star Explicit Audit & Tier-B `LEVEL_C` Report
 
-- **Baseline commit:** `origin/main` = `a3d4d4a0279637c8d51fdcf6974c92420e3e0969`
-- **Worktree / branch:** `anti1/p10e-sup-rev83`
+- **Baseline commit:** `origin/main` = `f9bf21322e8b7caf8975c8d7852c742a386902db`
+- **Worktree / branch:** `anti1/p10e-m2-sup-rev83`
 - **Authority posture:** `74` active domain-contract keys (`2` `AUTHORITY_V1` + `72` `AUTHORITY_V2` across `genesis` + `scope-001..008`); **`0` new authority keys** introduced.
 
 ---
@@ -58,11 +58,11 @@ No `docs/knowledge/sources/` directory exists on `origin/main`; canonical source
 
 ## 3. `P10E-02` — Tier-1 Pure-`J2` Lục Cát Explicit Cohort (`9` Units) & Exclusions
 
-### 3.1 Authored & Wired `V3_SUPPORTING_TOAN_THU_EXPLICIT_P10E_REGISTRATIONS` (`9` Units / `6` `PURE_EXPLICIT_NO_LC` Cells)
+### 3.1 Authored & Wired `V3_SUPPORTING_TOAN_THU_EXPLICIT_P10E_REGISTRATIONS` (`9` Units / `7` `PURE_EXPLICIT_NO_LC` Cells: `ta_phu:tai_bach`, `huu_bat:tai_bach`, `huu_bat:phuc_duc`, `van_xuong:thien_di`, `van_khuc:thien_di`, `ta_phu:thien_di`, `huu_bat:thien_di`)
 - **Research packet:** `docs/knowledge/research/v3-p2-supporting-p10e-j2-explicit/units.json` (LF SHA-256 `2d0bc7656846f3813f88436b096a245ccb5bb4bd8fbc4ece31b4fd0633b07829`)
 - **Authored cohort:** `docs/engineering/release-preparation/supporting-p10e-j2-explicit/candidates.authored.json` (LF SHA-256 `8c44fbf898dcbdaf3143c7ecdd0f717e2e4472053352a6bf90fef0ab34b87d3d`)
 - **Registry pins:** `backend/src/knowledge/semantics/interpretationV3/supporting-p10e-j2-explicit-registry-pins.v1.json`
-- **Registration status:** Registered `WITHHELD` pending independent Carbon High editorial review (zero edits to `v3-release.v1.json`, `ai-release-ledger.json`, or `ai-reviews/`).
+- **Registration status:** `RELEASED` (`9/9` approved by independent `Gemini Carbon (High)` editorial reviews, recorded in `ai-release-ledger.json` & `ai-reviews/`, and wired in `v3-release.v1.json`).
 - **Live `ENGINE_CAST` reachability (`3,456` real cast charts: years `1984..1995`, months `1..12`, days `1, 15`, hours `0..22` step `2`):** **`9/9` reachable (`0` dead units)**, `0` prose-hygiene offenders, `0` raw Hán in public fields, `0` new authority keys.
 
 | `unitId` | `J2` Line & Limb | Polarity | `contentDigest` | Live `ENGINE_CAST` Hits (`3,456` charts) | First Witness |
@@ -97,9 +97,9 @@ No `docs/knowledge/sources/` directory exists on `origin/main`; canonical source
 
 ---
 
-## 5. `P10E-05` — Staged `REVISIONS-83.staged.json` (`35` Clean-Room Tier-B `LEVEL_C` Upgrades)
+## 5. `P10E-05` — Committed `REVISIONS-83.json` (`35` Clean-Room Tier-B `LEVEL_C` Upgrades)
 
-- **Artifact:** `docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-83.staged.json` (`V3-QA-1297..1331`, LF-only; `v3Revisions.js` untouched pending editorial review & integration).
+- **Artifact:** `docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-83.json` (`V3-QA-1297..1331`, LF-only; `35/35` approved by independent `Gemini Carbon (High)` editorial review, with `35` `b3.v3-qa-finding/1` reports registered and SHA-256 pinned in `backend/src/knowledge/v3Release/v3Revisions.js`).
 - **Clean-room & regression compliance:** `100%` sourced from released `supporting-star-release.v1.json` + `supporting-general-basis-79.txt` + `palaceCatalog.js`; `0` invented `Tuần`/`Triệt` (`Triệt` appears solely on `thien_ma` where explicitly attested); `0` unattested `hành Hỏa` on `thien_hinh`; all `12` `thien_khoi`/`thien_viet` cards preserve joint `"Khôi"` + `"Việt"` attribution and Qing vs Ming 2-character divergence with zero forbidden external glosses (`/ngọc đường|dương quý nhân|âm quý nhân/i`); `tu_tuc` and `phu_mau` preserve verbatim `OD-H5-SCOPE-01` `relationNoticeVi` and `J2-601`/`J2-604`/`J2-818` citations.
 
 | Star Family | Upgraded Cards | QA Finding Range | Revision Target | Max Served Words (`<= 599`) | Pairs `Dice >= 0.70` Touching Upgraded Cards | Max Pairwise `Dice` Touching Upgraded Cards |

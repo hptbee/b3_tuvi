@@ -95,7 +95,7 @@ test('live V3 inventory binds exact 8 withheld IDs and exact 28 public P3 identi
     const releasedP3Token = tokenOf(PHASE4_RELEASED_P3_FORMATION_FIXTURES[0].unitId);
     const releasedP3Index = candidates.findIndex((c) => c.candidateId === releasedP3Token);
     const expectedL6 = { catalog63Summary: { totalCatalogEntries: 63, releasedCount: 28 }, declarativeSpecCount: 27 };
-    assert.equal(held.length, 9);
+    assert.equal(held.length, 10);
     assert.ok(releasedP3Index >= 0);
     assert.equal(checkWithheld(candidates.toReversed()), true, 'order is not identity');
     assert.equal(checkLiveL6CatalogInventory(expectedL6, candidates), true);
@@ -136,7 +136,7 @@ test('1. buildPhase4GoldenChartCorpus and runPhase4GoldenAdversarialSuite pass a
     assert.equal(corpus.twelveOrbits.length, 12);
     assert.equal(corpus.tenStems.length, 10);
     assert.equal(corpus.releasedP3FormationsCount, 28);
-    assert.equal(corpus.v3ReleaseSummary.withheldUnitsCount, 9);
+    assert.equal(corpus.v3ReleaseSummary.withheldUnitsCount, 10);
 
     assert.equal(corpus.status, 'INERT');
     assert.equal(corpus.publication, 'WITHHELD');
@@ -181,7 +181,7 @@ test('1. buildPhase4GoldenChartCorpus and runPhase4GoldenAdversarialSuite pass a
 
     const d02 = run1.resultsByDimension.D02_P3_FORMATIONS_AND_SCOPE006_READINESS;
     assert.equal(d02.checks.exact19WithheldCandidatesAbsentFromCorpus, true);
-    assert.equal(d02.metrics.withheldCheckedCount, 9);
+    assert.equal(d02.metrics.withheldCheckedCount, 10);
 
     // Determinism on subset & full run
     const subset1 = runPhase4GoldenAdversarialSuite({ dimensions: ['D01_SIXTY_TINH_HE_12_ORBITS', 'D07_TU_HOA_PHI_TINH_CROSS_SCHOOL_ISOLATION'] });
@@ -368,7 +368,7 @@ test('3. Live HTTP/runtime isolation with defaultV3Release serves all 26 release
     const liveInventory = inspectPhase4V3Inventory(v3Disk.candidates);
     assert.equal(liveInventory.exactWithheldInventory, true);
     const withheldIds = liveInventory.withheldCandidateIds;
-    assert.equal(withheldIds.length, 9);
+    assert.equal(withheldIds.length, 10);
 
     const app = createApp({ v3Release: defaultV3Release, publicRateLimit: { maxRequests: 300 } });
     const server = app.listen(0, '127.0.0.1');

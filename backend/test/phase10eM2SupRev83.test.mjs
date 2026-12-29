@@ -1,12 +1,18 @@
-// Phase 10E-M2 (55 major units: 54 released + 1 honestly rejected P2:cu_mon:tat_ach:2),
+// Phase 10E-M2 (55 major units: 53 released + 1 honestly rejected P2:cu_mon:tat_ach:2 + 1 subtractively held P2:thien_phu:phu_the:2),
 // Phase 10E-02 (9 pure-J2 Lục Cát supporting explicit units), and REVISIONS-83 (35 Tier-B Level-C revisions)
-// live release, negative-control, zero-overlap partition, withholding, and guard verification suite.
+// live release, negative-control, zero-overlap partition, withholding, derived_fallback F1 guard, and domain-guard verification suite.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
+import {
+  defaultV3Release,
+  createV3Interpreter,
+  loadPublishedDomainAuthority,
+  V3_DOMAIN_AUTHORITY_BASE,
+  V3_DOMAIN_AUTHORITY_V2_BASE,
+} from '../src/knowledge/v3Release/v3Runtime.js';
 import { MAJOR_COMPLETION_COHORTS } from '../src/knowledge/v3Release/majorCompletionCohorts.js';
 import {
   SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS,
@@ -17,6 +23,9 @@ import {
   PRIVATE_PUBLIC_TEXT,
   PUBLIC_MARKUP_CONTROL,
 } from '../src/knowledge/v3Release/v3Content.js';
+import { MAJOR_LEVELC_OVERLAP_HELD } from '../src/knowledge/v3Release/v3Policy.js';
+import { V3_LIBRARY, readV3Inputs } from '../scripts/buildV3Release.mjs';
+import { v3AiReleaseEvaluator } from '../src/knowledge/v3Release/v3Policy.js';
 import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { personalPredictionHits } from '../src/knowledge/semantics/personalPrediction.js';
 import { textRegressionReasons } from '../src/knowledge/stars/aiReleasePolicy.js';
@@ -32,7 +41,7 @@ const LEDGER_BY_ID = new Map(LEDGER_DOC.entries.map((e) => [e.starId, e]));
 
 const M2_COHORT = MAJOR_COMPLETION_COHORTS.find((c) => c.cohortId === 'major-p10e-m2-60-units');
 
-const EXPECTED_WITHHELD_9 = Object.freeze([
+const EXPECTED_WITHHELD_10 = Object.freeze([
   'P2M3:pha_quan:menh:04a',
   'P2M3:pha_quan:menh:05',
   'P2M3:pha_quan:menh:07',
@@ -41,10 +50,11 @@ const EXPECTED_WITHHELD_9 = Object.freeze([
   'P2:cu_mon:tu_tuc:1',
   'P2:loc_ton:dien_trach:1',
   'P3:formation:tai_loc_giap_ma:1',
+  'P2:thien_phu:phu_the:2',
   'P2:cu_mon:tat_ach:2',
 ]);
 
-test('1: canonical release counts (1474/1465/9), P2:cu_mon:tat_ach:2 strictly withheld/rejected, and all 8 pre-existing withheld records preserved', () => {
+test('1: canonical release counts (1474/1464/10), P2:cu_mon:tat_ach:2 rejected/withheld, P2:thien_phu:phu_the:2 subtractively held, and all 8 pre-existing withheld records preserved', () => {
   assert.ok(M2_COHORT, 'major-p10e-m2-60-units cohort must be registered');
   assert.equal(M2_COHORT.unitIds.length, 55);
   assert.equal(SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS.length, 9);
@@ -53,14 +63,14 @@ test('1: canonical release counts (1474/1465/9), P2:cu_mon:tat_ach:2 strictly wi
   assert.equal(RELEASE_DOC.candidates.length, 1474);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1465);
-  assert.equal(withheld.length, 9);
+  assert.equal(released.length, 1464);
+  assert.equal(withheld.length, 10);
   assert.equal(LEDGER_DOC.entries.length, 1474);
-  assert.equal(defaultV3Release.releasedCount(), 1465);
+  assert.equal(defaultV3Release.releasedCount(), 1464);
 
-  // Exact 9 withheld set (8 pre-existing + 1 rejected P2:cu_mon:tat_ach:2) with ZERO publicContent
+  // Exact 10 withheld set (8 pre-existing + P2:thien_phu:phu_the:2 + P2:cu_mon:tat_ach:2) with ZERO publicContent
   const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();
-  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_9].sort());
+  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_10].sort());
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);
   }
@@ -211,4 +221,94 @@ test('4: REVISIONS-83 (35 Tier-B Level-C revisions) preserves thien_ma, thien_hi
   }
 
   assert.equal(starCounts.thien_ma + starCounts.thien_hinh + starCounts.thien_khoi + starCounts.thien_viet, 35);
+});
+
+test('5: F1 regression — P2:thien_phu:phu_the:2 stays strictly withheld (MAJOR_LEVELC_OVERLAP_HELD) while P2:thien_phu:phu_the:1 serves cleanly as derived_rule', () => {
+  const tp2Token = tokenOf('P2:thien_phu:phu_the:2');
+  const tp2Cand = CANDIDATES_BY_ID.get(tp2Token);
+  assert.equal(tp2Cand?.publication, 'withheld', 'P2:thien_phu:phu_the:2 must be withheld');
+  assert.equal(Object.hasOwn(tp2Cand, 'publicContent'), false, 'withheld P2:thien_phu:phu_the:2 must carry zero publicContent');
+
+  // Verify subtractive policy reason directly from v3AiReleaseEvaluator
+  const inputs = readV3Inputs(V3_LIBRARY, root);
+  const evalRec = v3AiReleaseEvaluator.evaluate(inputs).records.find((r) => r.starId === tp2Token);
+  assert.equal(evalRec.eligible, false);
+  assert.deepEqual(evalRec.reasons, [MAJOR_LEVELC_OVERLAP_HELD]);
+
+  // Verify on both 6-malefic (1975-01-09 h=14) and non-malefic (1975-01-03 h=2) thien_phu:phu_the charts:
+  // P2:thien_phu:phu_the:2 never serves and P2:thien_phu:phu_the:1 serves cleanly with regime='derived_rule'.
+  for (const input of [
+    { year: 1975, month: 1, day: 9, hour: 14, gender: 1 },
+    { year: 1975, month: 1, day: 3, hour: 2, gender: 1 },
+  ]) {
+    const tr = defaultV3Release.interpretIdentified(input, { starId: 'thien_phu', palaceId: 'phu_the' });
+    assert.equal(tr.response.availability, 'released');
+    assert.equal(tr.served.some((s) => s.unitId === 'P2:thien_phu:phu_the:2'), false, 'withheld :2 must never serve');
+    assert.equal(tr.undetermined.some((u) => u.unitId === 'P2:thien_phu:phu_the:2'), false, 'withheld :2 must never enter runtime');
+    assert.deepEqual(tr.served.map((s) => s.unitId), ['P2:thien_phu:phu_the:1']);
+    assert.equal(tr.response.interpretations.length, 1);
+    assert.equal(tr.response.interpretations[0].regime, 'derived_rule');
+  }
+});
+
+test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 cell returns no_applicable and never leaks derived_fallback even when levelC2Active === true', () => {
+  const capLive = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
+  const tp1Cand = CANDIDATES_BY_ID.get(tokenOf('P2:thien_phu:phu_the:1'));
+  assert.ok(tp1Cand && tp1Cand.publication === 'released');
+
+  // Build synthetic released explicit + MDC-LEVELC-MAJOR/1 derived records sharing (thien_phu, phu_the)
+  const syntheticExplicit = structuredClone(tp1Cand);
+  syntheticExplicit.candidateId = tokenOf('P2:thien_phu:phu_the:2');
+  delete syntheticExplicit.servedUnder;
+  syntheticExplicit.publicContent.paragraphs = ['SYNTHETIC EXPLICIT RECORD'];
+
+  const syntheticDerived = structuredClone(tp1Cand);
+  syntheticDerived.servedUnder = {
+    decisions: ['MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01'],
+  };
+  // Confirm syntheticDerived is MDC-LEVELC-MAJOR/1 (NOT MDC-LEVELC/2)
+  assert.ok(syntheticDerived.servedUnder.decisions.includes('MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01'));
+  assert.equal(syntheticDerived.servedUnder.decisions.some((d) => d.startsWith('MDC-LEVELC/2#')), false);
+
+  const evalOrder = [];
+  const syntheticExecutor = (_chart, unitId) => {
+    evalOrder.push(unitId);
+    if (unitId === 'P2:thien_phu:phu_the:2') {
+      return {
+        unitId,
+        result: 'DOES_NOT_APPLY',
+        conventions: [],
+      };
+    }
+    if (unitId === 'P2:thien_phu:phu_the:1') {
+      return {
+        unitId,
+        result: 'APPLIES_UNDER_CONVENTION',
+        conventions: [],
+        domainContracts: {
+          authorityMode: 'OWNER_ADOPTED_V2',
+          adopted: true,
+          simulated: false,
+          lifted: true,
+          flags: [],
+          reasons: [],
+          decisions: ['MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01'],
+        },
+      };
+    }
+    throw new Error(`unexpected unitId ${unitId}`);
+  };
+
+  const interp = createV3Interpreter([syntheticExplicit, syntheticDerived], {
+    root,
+    executorFactory: () => syntheticExecutor,
+    capability: capLive,
+  });
+
+  // Real chart with thien_phu in phu_the: explicit returns DOES_NOT_APPLY + fallbackEligible=true while levelC2Active=true;
+  // v3Runtime MUST return no_applicable and MUST NEVER leak the MDC-LEVELC-MAJOR/1 record as derived_fallback.
+  const out = interp.interpret({ year: 1975, month: 1, day: 3, hour: 2, gender: 1, name: '' }, { starId: 'thien_phu', palaceId: 'phu_the' });
+  assert.deepEqual(evalOrder, ['P2:thien_phu:phu_the:2'], 'explicit record evaluated, MDC-LEVELC-MAJOR/1 derived record never invoked as derived_fallback');
+  assert.equal(out.availability, 'no_applicable', 'must return no_applicable and never leak MDC-LEVELC-MAJOR/1 as derived_fallback');
+  assert.deepEqual(out.interpretations, []);
 });
