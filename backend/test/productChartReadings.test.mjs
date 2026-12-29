@@ -52,7 +52,7 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Cu Mon at
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
  // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
  // eleven records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
- const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,1388); // +20 W12-1/W12-3/W13-1 +14 P8B +21 P9C-K1 +46 P9C-K2 +7 P9D/9E-04 +48 P10E-M1/10F +64 P10E-M2/10E-02 +44 P11C servedUnder records
+ const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,1430); // +20 W12-1/W12-3/W13-1 +14 P8B +21 P9C-K1 +46 P9C-K2 +7 P9D/9E-04 +48 P10E-M1/10F +64 P10E-M2/10E-02 +44 P11C +42 P11B servedUnder records
  // When all records are synthetically approved, P2:cu_mon:tu_tuc:2 retires P2:cu_mon:tu_tuc:1 (OD-CU-MON-TU-TUC-RETIRE-01).
  const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);
  assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[['P2:cu_mon:tu_tuc:1',['SUPERSEDED_BY_CU_MON_TU_TUC_2']],['P2:thien_phu:phu_the:2',['MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK']]]);

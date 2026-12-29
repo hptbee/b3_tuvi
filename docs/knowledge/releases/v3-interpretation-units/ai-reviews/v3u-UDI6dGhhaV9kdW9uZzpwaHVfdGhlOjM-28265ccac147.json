@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjM",
+  "reviewedDigest": "28265ccac147ab1e2a6db24895826093ff4e77e4aae524fd757886a3d1faef6c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T12:53:34Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "J2:580 / sourceExplanationVi",
+          "text": "sourceExplanationVi asserts categorically as established paleographic fact 'bản chép điện tử in chữ “phản” trước Không Kiếp là lỗi tự dạng thường thấy của chữ “cập” (và/cùng với)' without any authenticated print witness, directly violating committed research record KRB3-PT-DUONG (knowledge-first-batch-3/knowledge-records.json: 'Chuỗi 有此四殺，反空劫 ở dòng 580 không được sửa hoặc diễn dịch chắc chắn')."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "conditionAst / exclusionAst / conditionVi / exclusionVi",
+          "text": "Thái Dương and Cự Môn only co-host at Dần or Thân, where Địa Không (11 - h mod 12, 0-indexed from Tý) and Địa Kiếp (11 + h mod 12) are mathematically guaranteed to occupy opposite palaces (Dần <-> Thân at hours Mão and Dậu). Consequently, 100% of charts with Địa Không or Địa Kiếp in Phu Thê at Dần/Thân simultaneously place its partner in opposite palace Quan Lộc and trigger exclusionAst.items[1] (opposite malefic -> UNRESOLVED), making dia_khong and dia_kiep dead positive disjuncts (0 reachable APPLIES charts) and falsifying conditionVi/exclusionVi's claim that Địa Không or Địa Kiếp activates this reading without self-blocking."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "J2:580 / sourceExplanationVi",
+          "text": "Omits disclosure that the pinned uncollated witness literally reads '有此四殺，反空劫定克' whose segmentation and conjunctive/contrastive vs disjunctive relationship between '此四殺' and '反空劫' remain open pending original print collation (KRB3-PT-DUONG)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thai_duong:phu_the:3 on conditional_applicability (HIGH), source_fidelity (MEDIUM), and disputes_and_gaps (MEDIUM) because Địa Không and Địa Kiếp at Dần/Thân always place their partner in the opposite palace (triggering exclusionAst UNRESOLVED on 100% of Không/Kiếp charts, falsifying conditionVi/exclusionVi) and sourceExplanationVi asserts an unverified emendation of J2:580 '反空劫' -> '及空劫' as settled fact.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://516ecc13-822c-4a82-bb23-6405168126b3 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c92fbc7ccd9d1d2b8563343d23464c04feea579c4ef7752bb24c95649c949cf8; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

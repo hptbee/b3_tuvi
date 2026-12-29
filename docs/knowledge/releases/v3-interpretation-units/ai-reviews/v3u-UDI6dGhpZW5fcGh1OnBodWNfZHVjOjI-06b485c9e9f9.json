@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjI",
+  "reviewedDigest": "06b485c9e9f9642ed40e72fb5c72a6209cf35e8cfa795757c3d036001857b06a",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T12:54:14Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_phu:phuc_duc:2",
+          "text": "Verified directly against cited Tử Vi Đẩu Số Toàn Thư (Juan 2) clause and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_phu:phuc_duc:2: faithful J2:798 mixed-polarity reading for Thiên Phủ + Vũ Khúc at Tý/Ngọ preserving early hardship and mid/late-life peace, exact 1:1 host-palace AST-to-prose parity including P2-HAO, L-10 five-table Hóa Kỵ, and 6-star Phúc Đức CO-1 holds, neutral J2:794 reciprocal notice, Rule G caution, clean Vietnamese, and UNRESOLVED source/rights disclosures.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://204a7015-9be2-4f5b-b9dd-c645bdfe45b2 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=5bfbd3e833cbcff122ebf0d7ec25bf1fa544dcc0df53ca5301de7bc3306ae7c3; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

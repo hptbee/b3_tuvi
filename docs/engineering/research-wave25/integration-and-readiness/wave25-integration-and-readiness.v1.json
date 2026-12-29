@@ -71,19 +71,19 @@
         "nonGatingObservationalBenchmark": true,
         "defaultOffSummary": {
           "chartCount": 7,
-          "totalMs": 2238.663,
-          "avgMsPerChart": 319.809,
-          "minMs": 279.085,
-          "maxMs": 355.706
+          "totalMs": 3328.271,
+          "avgMsPerChart": 475.467,
+          "minMs": 458.582,
+          "maxMs": 523.752
         },
         "allOptInSummary": {
           "chartCount": 7,
-          "totalMs": 7103.625,
-          "avgMsPerChart": 1014.804,
-          "minMs": 771.898,
-          "maxMs": 1473.732
+          "totalMs": 10419.988,
+          "avgMsPerChart": 1488.57,
+          "minMs": 1136.913,
+          "maxMs": 2016.31
         },
-        "heapDeltaBytesObserved": 391724760,
+        "heapDeltaBytesObserved": 382192312,
         "environment": {
           "nodeVersion": "v22.23.2",
           "platform": "win32",
@@ -136,14 +136,14 @@
             "caseId": "W12-C06-1990-LEAP-DAYS-1-TO-14",
             "chartDigest": "705f1bd36e7bbc12477b6143d05fc5c40b5bbdf32e3d012a8e69d18f14c46dca",
             "defaultOffResultDigest": "ba160d6b07f2c4e13c32ecb6c98440205869b8024e7ae989f5cccc515d65f1f6",
-            "allOptInResultDigest": "bacf7d516dfc3d1cd89ac1d5a6de390b4507d0ea1ad5c4f8bf3355693d3b21a2",
+            "allOptInResultDigest": "6031cc5c978a7a7bb147cd7b901d23a1d5d4f0eac38eabf1c2003e679e2deeb6",
             "layer1DigestInvariant": true
           },
           {
             "caseId": "W12-C07-PRE-TET-BOUNDARY-VIEW",
             "chartDigest": "a514725accff5e955c86da8b965b820105063630dd12ba7981669415809816a1",
             "defaultOffResultDigest": "da28c2e1d26271e674e14b951e262cc62e29e9a4b2f033218297bb2b5b0cb29d",
-            "allOptInResultDigest": "3981582403e7ef46024b10e1903ee7430ae2ecd317b08132d8d15c155fdf4a1c",
+            "allOptInResultDigest": "f690b5600dc4b7d548370fff0b8e2fb2de99bda577800cbc14d90724d7974692",
             "layer1DigestInvariant": true
           }
         ]
@@ -154,8 +154,8 @@
       "driftAnalysis": {
         "semanticDigestsUnchangedAcrossCohort": true,
         "m6m7ProvenanceReportDriftedAfterAnti1SrcEdits": false,
-        "committedWave12ReportDigest": "9cf017f002125137244338e35bc7ba57dfdd2edbd80d89f95108050225762e8f",
-        "recomputedWave12ReportDigest": "9cf017f002125137244338e35bc7ba57dfdd2edbd80d89f95108050225762e8f",
+        "committedWave12ReportDigest": "b84195fb714abb7bac82ed7f254dac0d9be304c6a09d8eb709eedd28b3e444fd",
+        "recomputedWave12ReportDigest": "b84195fb714abb7bac82ed7f254dac0d9be304c6a09d8eb709eedd28b3e444fd",
         "committedWave12SoftwareLfSha256": null,
         "recomputedWave12SoftwareLfSha256": null,
         "reason": "fingerprint.js hashes backend/src/** plus 4 manifest/script extras (never frontend/src/**), while m6m7-private-consistency/build-and-verify.mjs leaves software.lfSha256 null because it does not invoke fingerprint.js directly; Anti 1 PR #1018 already refreshed m6m7-consistency-report.v1.json to 4a422de8... (0 drift on main), whereas backend/test/anti3Wave24IntegrationAndQa.test.mjs:171 still pins the pre-#1018 #986 digest b6fc7454...",
@@ -274,5 +274,5 @@
       "passed": true
     }
   },
-  "artifactSha256": "55fe271f11e15d3ab99da86f9602d5f3f03f6a954dc06298cc022a6912322ad7"
+  "artifactSha256": "a27382c4a1e1387056db4646accf6c5a6418d109f9d6e375cee1ce99def56924"
 }

@@ -411,6 +411,20 @@ function collectSeedInputs() {
         { year: 1971, month: 11, day: 4, hour: 6, gender: 1 }, // P2:tham_lang:tai_bach:3
         { year: 1972, month: 8, day: 25, hour: 6, gender: -1 }, // P2:tu_vi:phu_the:5
         { year: 1973, month: 8, day: 1, hour: 20, gender: 1 }, // P2:thien_tuong:tai_bach:4
+        // Phase 11B (major-p11b-p4 rare 4-zone-clean & specific branch witnesses)
+        { year: 1981, month: 7, day: 11, hour: 12, gender: 1 }, // P2:liem_trinh:thien_di:4
+        { year: 1985, month: 8, day: 13, hour: 4, gender: 1 }, // P2:liem_trinh:thien_di:3 + P2:thien_tuong:tai_bach:6
+        { year: 1971, month: 5, day: 9, hour: 16, gender: 1 }, // P2:liem_trinh:tai_bach:5
+        { year: 1971, month: 3, day: 27, hour: 18, gender: 1 }, // P2:pha_quan:tai_bach:6
+        { year: 1971, month: 2, day: 15, hour: 6, gender: 1 }, // P2:vu_khuc:quan_loc:3
+        { year: 1971, month: 8, day: 21, hour: 20, gender: 1 }, // P2:liem_trinh:phu_the:5
+        { year: 1970, month: 11, day: 21, hour: 6, gender: 1 }, // P2:tu_vi:quan_loc:4
+        { year: 1970, month: 4, day: 21, hour: 8, gender: 1 }, // P2:liem_trinh:phu_the:4
+        { year: 1970, month: 11, day: 9, hour: 18, gender: 1 }, // P2:pha_quan:quan_loc:7 + P2:tham_lang:tai_bach:5
+        { year: 1970, month: 5, day: 15, hour: 18, gender: 1 }, // P2:tu_vi:phu_the:6
+        { year: 1970, month: 3, day: 3, hour: 20, gender: 1 }, // P2:thien_phu:phuc_duc:2
+        { year: 1970, month: 11, day: 3, hour: 18, gender: 1 }, // P2:vu_khuc:tai_bach:6
+        { year: 1970, month: 5, day: 27, hour: 18, gender: 1 }, // P2:tham_lang:phu_the:4
     ]) addInput(input);
     return [...unique.values()];
 }
@@ -568,12 +582,12 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1506/1506 released V3 units serve on real ENGINE_CAST charts (withheld 12/12 unserved; 0/12 WITHHELD served)', () => {
+test('full 1539/1539 released V3 units serve on real ENGINE_CAST charts (withheld 21/21 unserved; 0/21 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1506);
-    assert.equal(releasedCandidates.length, 1506);
-    assert.equal(withheldCandidates.length, 12);
+    assert.equal(defaultV3Release.releasedCount(), 1539);
+    assert.equal(releasedCandidates.length, 1539);
+    assert.equal(withheldCandidates.length, 21);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);
@@ -651,7 +665,7 @@ test('full 1506/1506 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1495, `expected 1495 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1528, `expected 1528 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses

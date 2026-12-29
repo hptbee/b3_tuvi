@@ -701,6 +701,15 @@ const PHASE5D_WITHHELD_UNIT_IDS = Object.freeze([
     'P2:cu_mon:tat_ach:2',
     'P2:loc_ton:tu_tuc:2',
     'P2:linh_tinh:phuc_duc:3',
+    'P2:liem_trinh:tai_bach:4',
+    'P2:liem_trinh:tai_bach:6',
+    'P2:thien_co:quan_loc:5',
+    'P2:cu_mon:quan_loc:5',
+    'P2:thai_duong:phu_the:3',
+    'P2:thien_phu:phuc_duc:3',
+    'P2:thai_duong:phuc_duc:6',
+    'P2:cu_mon:phuc_duc:4',
+    'P2:thien_co:phuc_duc:4',
 ]);
 const EXPECTED_WITHHELD_TOKENS = new Set(PHASE5D_WITHHELD_UNIT_IDS.map(tokenOf));
 const EXPECTED_RELEASED_P3_TOKENS = new Set(PHASE4_RELEASED_P3_FORMATION_FIXTURES.map(({ unitId }) => tokenOf(unitId)));

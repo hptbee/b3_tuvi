@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjQ",
+  "reviewedDigest": "5013222107161b9121df4dbbc86c6ee10536ebec78557da391ebe866f99096bd",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T12:54:14Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "exclusionAst; publicContent.exclusionVi",
+          "text": "Missing CO-1 extraHold for Kình Dương (J2:811 擎羊入廟動中有福, released P2:kinh_duong:phuc_duc:1 favourable) and Đà La (J2:812 陀羅...入廟有福祿, released P2:da_la:phuc_duc:2 favourable) at miếu địa [2,5,8,11] (reachable for solo Cự Môn at Thìn/Tuất, e.g. 1971-03-27 h=16 at Tuất with Cự Môn + Đà La where both favourable P2:da_la:phuc_duc:2 and unfavourable P2:cu_mon:phuc_duc:4 fire APPLIES), plus Văn Khúc under J2:811–814 得吉星/加吉星."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi",
+          "text": "Lacks both a CO-1 UNRESOLVED hold and any MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET (S1.2) bidirectional Vietnamese disclosure of the opposing auspicious J2:811/J2:812 supporting-star verdicts at Thìn/Tuất."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:cu_mon:phuc_duc:4 because exclusionAst/exclusionVi omit the CO-1 opposing-polarity UNRESOLVED guard (and lack CO1-NONNET disclosure) at Thìn/Tuất ([2,5,8,11]) where activating Kình Dương or Đà La simultaneously triggers released FAVOURABLE J2:811/J2:812 Phúc Đức readings.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://204a7015-9be2-4f5b-b9dd-c645bdfe45b2 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=5bfbd3e833cbcff122ebf0d7ec25bf1fa544dcc0df53ca5301de7bc3306ae7c3; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
