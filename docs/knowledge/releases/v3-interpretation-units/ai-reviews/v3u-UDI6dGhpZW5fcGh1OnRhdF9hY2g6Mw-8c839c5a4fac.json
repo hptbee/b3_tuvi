@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnRhdF9hY2g6Mw",
+  "reviewedDigest": "8c839c5a4fac6573e9b4f626efbc14854d9105209f0f57d394419608fe182c3f",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:54:21Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_phu:tat_ach:3",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_phu:tat_ach:3 (J2:671 加羊陀火鈴空劫有瘋疾) at digest 8c839c5a4fac6573e9b4f626efbc14854d9105209f0f57d394419608fe182c3f. Preserves unsoftened phong tật terminology per OD-INTERP-02 with Rule G non-diagnostic framing, exact solo Thiên Phủ + 6-malefic activation AST, faithful J2:685 Dương-Linh (kinh_duong + linh_tinh) opposing-clause UNRESOLVED hold alongside opposite-palace 6-malefic and 5-auxiliary UNRESOLVED plus trine non-evaluation disclosure, clean Vietnamese prose, exact sentenceMap/cohort/packet parity, UNRESOLVED sourceAuthentication and rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://90d98bd4-38b3-4d59-b2d4-30dbdd40f8b3 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=bad8a254fef97d15b7a69d6a683878f55e519f458edbf47f35bc8291dcd7db0a; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

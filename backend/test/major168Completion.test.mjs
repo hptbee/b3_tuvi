@@ -164,9 +164,9 @@ const DERIVED_WITNESSES = Object.freeze([
 ]);
 
 test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 major-completion units are RELEASED with digest-bound carbon-high-editorial receipts and zero host-path leaks', () => {
-  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 139);
+  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 194);
   assert.equal(MAJOR_LEVELC_DERIVED_UNIT_IDS.length, 8);
-  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 147);
+  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 202);
 
   const byId = new Map(RAW_RELEASE.candidates.map((c) => [c.candidateId, c]));
   const reviewsDir = path.join(root, 'docs/knowledge/releases/v3-interpretation-units/ai-reviews');
@@ -194,6 +194,32 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 major
     const digest = remediatedReleasedDigests[unitId] ?? MAJOR_COMPLETION_CONTENT_DIGESTS[unitId];
     const cand = byId.get(tok);
     assert.ok(cand, `${unitId} (${tok}) must exist in v3-release.v1.json`);
+    if (unitId === 'P2:cu_mon:tat_ach:2') {
+      assert.equal(cand.publication, 'withheld', `${unitId} was genuinely rejected in Phase 10E-M2 and must stay WITHHELD`);
+      assert.equal(Object.hasOwn(cand, 'publicContent'), false);
+      const rejFile = path.join(reviewsDir, `${tok}-${digest.slice(0, 12)}.json`);
+      assert.ok(fs.existsSync(rejFile), `rejected AI review report missing for ${unitId}`);
+      const rejReport = JSON.parse(fs.readFileSync(rejFile, 'utf8'));
+      assert.equal(rejReport.decision, 'rejected');
+      assert.equal(rejReport.profileId, 'carbon-high-editorial');
+      assert.equal(rejReport.reviewedDigest, digest);
+      continue;
+    }
+    if (unitId === 'P2:thien_phu:phu_the:2') {
+      assert.equal(cand.publication, 'withheld', `${unitId} must stay WITHHELD subtractively under MAJOR_LEVELC_OVERLAP_HELD`);
+      assert.equal(Object.hasOwn(cand, 'publicContent'), false);
+      const heldFile = path.join(reviewsDir, `${tok}-${digest.slice(0, 12)}.json`);
+      assert.ok(fs.existsSync(heldFile), `approved AI review report missing for ${unitId}`);
+      const heldRaw = fs.readFileSync(heldFile, 'utf8');
+      assert.equal(heldRaw.includes('\r\n'), false, `${unitId} review report must be LF-only`);
+      assert.equal(LEAK_RE.test(heldRaw), false, `${unitId} review report leaked local host path`);
+      const heldReport = JSON.parse(heldRaw);
+      assert.equal(heldReport.decision, 'approved');
+      assert.equal(heldReport.profileId, 'carbon-high-editorial');
+      assert.equal(heldReport.model, 'gemini-4-carbon-high');
+      assert.equal(heldReport.reviewedDigest, digest);
+      continue;
+    }
     assert.equal(cand.publication, 'released', `${unitId} must be RELEASED`);
     assert.equal(cand.contentDigest, digest, `${unitId} contentDigest must match pinned digest`);
     const pkt = PACKET_RECORDS.get(unitId);

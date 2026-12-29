@@ -697,6 +697,8 @@ const PHASE5D_WITHHELD_UNIT_IDS = Object.freeze([
     'P2:cu_mon:tu_tuc:1',
     'P2:loc_ton:dien_trach:1',
     PHASE4_WITHHELD_FORMATION_CONTROL.unitId,
+    'P2:thien_phu:phu_the:2',
+    'P2:cu_mon:tat_ach:2',
 ]);
 const EXPECTED_WITHHELD_TOKENS = new Set(PHASE5D_WITHHELD_UNIT_IDS.map(tokenOf));
 const EXPECTED_RELEASED_P3_TOKENS = new Set(PHASE4_RELEASED_P3_FORMATION_FIXTURES.map(({ unitId }) => tokenOf(unitId)));

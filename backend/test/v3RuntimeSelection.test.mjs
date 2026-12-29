@@ -145,8 +145,8 @@ test('star absent from the selected palace is no_applicable for both 1 and 2 mat
  emptyShape(one,'no_applicable');emptyShape(two,'no_applicable');assert.equal(JSON.stringify(one),JSON.stringify(two));assert.equal(calls,0);
 });
 
-test('defaultV3Release with current strict clock reports 1402 released, ready status, and empty boot diagnostics',()=>{
- assert.equal(defaultV3Release.releasedCount(),1402);
+test('defaultV3Release with current strict clock reports 1464 released, ready status, and empty boot diagnostics',()=>{
+ assert.equal(defaultV3Release.releasedCount(),1464);
  assert.equal(defaultV3Release.readinessStatus(),'ready');
  assert.deepEqual(defaultV3Release.bootDiagnostics(),[]);
  assert.equal(Object.isFrozen(defaultV3Release.bootDiagnostics()),true);

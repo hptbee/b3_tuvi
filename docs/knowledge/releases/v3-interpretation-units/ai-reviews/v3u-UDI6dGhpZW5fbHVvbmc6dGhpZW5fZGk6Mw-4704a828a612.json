@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dGhpZW5fZGk6Mw",
+  "reviewedDigest": "4704a828a612a1c1a1a003f60bfa2d6ae66815c8d7619fda0ef2ba4bab9d7da2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:42:38Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_luong:thien_di:3",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_luong:thien_di:3 (digest 4704a828a612...). Independently verified against derived-juan2.txt J2:699 (天機同藝術途中走), reciprocal J2:689 (天梁同出外稱意), units.json (d84f35e2...), candidates.authored.json (0bd30278...), and majorCompletionCohorts.js. Faithful mixed polarity preserving both specialized craft (藝術) and itinerant travel (途中走), exact Thìn/Tuất co-location and 6-malefic/5-star CO-1 gates, reciprocal non-netting disclosure, clean Vietnamese, and UNRESOLVED source/rights statuses all pass.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://eb2994b3-76ab-47ac-9667-4d662a4241a7 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c469832dbdf8dc8c9a432e771f8aa46398288cf0aca24573436a8975354bf9eb; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

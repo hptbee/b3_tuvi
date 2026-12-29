@@ -73,6 +73,9 @@ export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f'
 export const V3_DOMAIN_AUTHORITY_V2_BASE='a4d1dd919f99771bd0484d9f01517e79edc9de9e';
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC/2#OD-SUP-FALLBACK-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
+// MDC-LEVELC/2 authorizes derived_fallback strictly for supporting-star Level-C records, never MDC-LEVELC-MAJOR/1.
+const SUPPORTING_FALLBACK_DERIVED_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC/2#OD-SUP-FALLBACK-01']);
+const MAJOR_DERIVED_DECISION_KEY='MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01';
 const LEVELC2_DECISION_KEYS=Object.freeze([
  'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
  'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01',
@@ -388,6 +391,7 @@ export function createV3Interpreter(records,options={}){
    };
    const isCleanFallbackNeg=(actual)=>Boolean(!(actual?.domainContracts?.flags?.length)&&!(actual?.domainContracts?.reasons?.length));
    const isLevelC2Record=r=>Boolean(r.servedUnder?.decisions?.some(d=>LEVELC2_DECISION_KEYS.includes(d)));
+   const isSupportingFallbackDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>SUPPORTING_FALLBACK_DERIVED_KEYS.has(d)))&&!r.servedUnder?.decisions?.includes(MAJOR_DERIVED_DECISION_KEY);
    const items=[];let undetermined=false;
    const servedEntries=[];
    const evalFormationRecord=(released,idx,runFn,prepared)=>{
@@ -450,13 +454,14 @@ export function createV3Interpreter(records,options={}){
     }else{
      const explicitResults=[];
      for(const {r,idx} of explicitIndexed)explicitResults.push(evalStandardRecord(r,idx,run,prepared,'derived_rule'));
+     const derivedFallbackIndexed=derivedIndexed.filter(({r})=>isSupportingFallbackDerivedRecord(r));
      const canTriggerDerivedFallback=levelC2Active
-      &&derivedIndexed.length>0
+      &&derivedFallbackIndexed.length>0
       &&explicitResults.length===explicitIndexed.length
       &&explicitResults.length>0
       &&explicitResults.every(res=>res.conventionFree===true&&res.result==='DOES_NOT_APPLY'&&res.fallbackEligible===true);
      if(canTriggerDerivedFallback){
-      for(const {r,idx} of derivedIndexed)evalStandardRecord(r,idx,run,prepared,'derived_fallback');
+      for(const {r,idx} of derivedFallbackIndexed)evalStandardRecord(r,idx,run,prepared,'derived_fallback');
      }
      for(const {r,idx} of formationIndexed){
       if(r.servedUnder)evalFormationRecord(r,idx,run,prepared);

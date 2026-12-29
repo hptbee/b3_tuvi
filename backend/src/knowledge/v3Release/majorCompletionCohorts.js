@@ -1676,6 +1676,571 @@ export const MAJOR_COMPLETION_COHORTS = freeze([
       "P2:thai_duong:tai_bach:3": "d9b5e1a9a21936b0308bb2832cd8d3dcc3a33bfed2bf20e93c62e2a4f120fcc2",
       "P2:that_sat:tu_tuc:3": "f600563711c2181cac5cd113cfb4c199674b4f2bdb058e41c725153d0c543d1f"
     }
+  },
+  {
+    "cohortId": "major-p10e-m2-60-units",
+    "cohort": "docs/engineering/release-preparation/major-p10e-m2-60-units/candidates.authored.json",
+    "units": "docs/knowledge/research/v3-p2-major-p10e-m2/units.json",
+    "sourceFamily": "MAJOR_CT13_EXPLICIT",
+    "unitIds": [
+      "P2:thien_phu:huynh_de:2",
+      "P2:tham_lang:phuc_duc:4",
+      "P2:cu_mon:phuc_duc:3",
+      "P2:thai_duong:phuc_duc:5",
+      "P2:thien_luong:quan_loc:4",
+      "P2:that_sat:phu_the:4",
+      "P2:vu_khuc:tai_bach:5",
+      "P2:thien_tuong:no_boc:2",
+      "P2:thien_tuong:no_boc:3",
+      "P2:thien_phu:dien_trach:2",
+      "P2:thien_phu:dien_trach:3",
+      "P2:tu_vi:dien_trach:2",
+      "P2:thai_am:no_boc:3",
+      "P2:thien_co:huynh_de:2",
+      "P2:cu_mon:huynh_de:2",
+      "P2:cu_mon:huynh_de:3",
+      "P2:thien_tuong:huynh_de:2",
+      "P2:pha_quan:huynh_de:4",
+      "P2:thien_co:tat_ach:2",
+      "P2:thien_co:thien_di:2",
+      "P2:thien_luong:thien_di:3",
+      "P2:cu_mon:dien_trach:6",
+      "P2:thien_dong:tu_tuc:2",
+      "P2:thien_co:dien_trach:2",
+      "P2:thien_co:dien_trach:3",
+      "P2:pha_quan:phu_mau:2",
+      "P2:thien_phu:quan_loc:5",
+      "P2:thien_tuong:quan_loc:10",
+      "P2:thien_phu:tai_bach:4",
+      "P2:thien_phu:tai_bach:5",
+      "P2:tu_vi:tai_bach:6",
+      "P2:thai_am:tai_bach:5",
+      "P2:thai_am:tai_bach:6",
+      "P2:thien_tuong:tai_bach:5",
+      "P2:thien_phu:phu_the:2",
+      "P2:thien_dong:phu_the:4",
+      "P2:thien_dong:phu_the:5",
+      "P2:liem_trinh:phu_the:3",
+      "P2:thien_co:phu_the:3",
+      "P2:vu_khuc:phu_the:3",
+      "P2:vu_khuc:phu_the:4",
+      "P2:vu_khuc:phu_the:5",
+      "P2:thien_phu:tat_ach:2",
+      "P2:thien_phu:tat_ach:3",
+      "P2:thien_luong:tu_tuc:2",
+      "P2:thai_am:phu_mau:8",
+      "P2:thien_tuong:thien_di:2",
+      "P2:tu_vi:no_boc:2",
+      "P2:tu_vi:no_boc:3",
+      "P2:pha_quan:no_boc:2",
+      "P2:thien_co:no_boc:2",
+      "P2:thien_co:tat_ach:3",
+      "P2:cu_mon:tat_ach:2",
+      "P2:thien_luong:dien_trach:3",
+      "P2:thien_co:thien_di:3"
+    ],
+    "cohortSha256": "0bd302785696a8a26b0f0175204171f94e283ce570c1771a9993697b8884911e",
+    "unitsSha256": "d84f35e2809bc4396fe6f3876bdb9fd239d5a62d38ae0bc13eec308da5ab76ab",
+    "publicIdentities": {
+      "P2:thien_phu:huynh_de:2": [
+        "thien_phu",
+        "huynh_de",
+        [],
+        "unfavourable"
+      ],
+      "P2:tham_lang:phuc_duc:4": [
+        "tham_lang",
+        "phuc_duc",
+        [],
+        "unfavourable"
+      ],
+      "P2:cu_mon:phuc_duc:3": [
+        "cu_mon",
+        "phuc_duc",
+        [
+          "thai_duong"
+        ],
+        "mixed"
+      ],
+      "P2:thai_duong:phuc_duc:5": [
+        "thai_duong",
+        "phuc_duc",
+        [
+          "cu_mon"
+        ],
+        "unfavourable"
+      ],
+      "P2:thien_luong:quan_loc:4": [
+        "thien_luong",
+        "quan_loc",
+        [],
+        "neutral"
+      ],
+      "P2:that_sat:phu_the:4": [
+        "that_sat",
+        "phu_the",
+        [],
+        "unfavourable"
+      ],
+      "P2:vu_khuc:tai_bach:5": [
+        "vu_khuc",
+        "tai_bach",
+        [],
+        "favourable"
+      ],
+      "P2:thien_tuong:no_boc:2": [
+        "thien_tuong",
+        "no_boc",
+        [],
+        "mixed"
+      ],
+      "P2:thien_tuong:no_boc:3": [
+        "thien_tuong",
+        "no_boc",
+        [
+          "liem_trinh"
+        ],
+        "mixed"
+      ],
+      "P2:thien_phu:dien_trach:2": [
+        "thien_phu",
+        "dien_trach",
+        [
+          "tu_vi"
+        ],
+        "favourable"
+      ],
+      "P2:thien_phu:dien_trach:3": [
+        "thien_phu",
+        "dien_trach",
+        [],
+        "unfavourable"
+      ],
+      "P2:tu_vi:dien_trach:2": [
+        "tu_vi",
+        "dien_trach",
+        [],
+        "mixed"
+      ],
+      "P2:thai_am:no_boc:3": [
+        "thai_am",
+        "no_boc",
+        [
+          "thai_duong"
+        ],
+        "favourable"
+      ],
+      "P2:thien_co:huynh_de:2": [
+        "thien_co",
+        "huynh_de",
+        [
+          "cu_mon"
+        ],
+        "neutral"
+      ],
+      "P2:cu_mon:huynh_de:2": [
+        "cu_mon",
+        "huynh_de",
+        [
+          "thien_co"
+        ],
+        "unfavourable"
+      ],
+      "P2:cu_mon:huynh_de:3": [
+        "cu_mon",
+        "huynh_de",
+        [],
+        "unfavourable"
+      ],
+      "P2:thien_tuong:huynh_de:2": [
+        "thien_tuong",
+        "huynh_de",
+        [],
+        "unfavourable"
+      ],
+      "P2:pha_quan:huynh_de:4": [
+        "pha_quan",
+        "huynh_de",
+        [],
+        "neutral"
+      ],
+      "P2:thien_co:tat_ach:2": [
+        "thien_co",
+        "tat_ach",
+        [
+          "cu_mon"
+        ],
+        "unfavourable"
+      ],
+      "P2:thien_co:thien_di:2": [
+        "thien_co",
+        "thien_di",
+        [
+          "thien_luong"
+        ],
+        "favourable"
+      ],
+      "P2:thien_luong:thien_di:3": [
+        "thien_luong",
+        "thien_di",
+        [
+          "thien_co"
+        ],
+        "mixed"
+      ],
+      "P2:cu_mon:dien_trach:6": [
+        "cu_mon",
+        "dien_trach",
+        [],
+        "unfavourable"
+      ],
+      "P2:thien_dong:tu_tuc:2": [
+        "thien_dong",
+        "tu_tuc",
+        [
+          "thien_luong"
+        ],
+        "favourable"
+      ],
+      "P2:thien_co:dien_trach:2": [
+        "thien_co",
+        "dien_trach",
+        [
+          "cu_mon"
+        ],
+        "favourable"
+      ],
+      "P2:thien_co:dien_trach:3": [
+        "thien_co",
+        "dien_trach",
+        [
+          "cu_mon"
+        ],
+        "unfavourable"
+      ],
+      "P2:pha_quan:phu_mau:2": [
+        "pha_quan",
+        "phu_mau",
+        [
+          "vu_khuc"
+        ],
+        "unfavourable"
+      ],
+      "P2:thien_phu:quan_loc:5": [
+        "thien_phu",
+        "quan_loc",
+        [],
+        "neutral"
+      ],
+      "P2:thien_tuong:quan_loc:10": [
+        "thien_tuong",
+        "quan_loc",
+        [],
+        "unfavourable"
+      ],
+      "P2:thien_phu:tai_bach:4": [
+        "thien_phu",
+        "tai_bach",
+        [
+          "vu_khuc"
+        ],
+        "favourable"
+      ],
+      "P2:thien_phu:tai_bach:5": [
+        "thien_phu",
+        "tai_bach",
+        [],
+        "mixed"
+      ],
+      "P2:tu_vi:tai_bach:6": [
+        "tu_vi",
+        "tai_bach",
+        [],
+        "unfavourable"
+      ],
+      "P2:thai_am:tai_bach:5": [
+        "thai_am",
+        "tai_bach",
+        [
+          "thai_duong"
+        ],
+        "mixed"
+      ],
+      "P2:thai_am:tai_bach:6": [
+        "thai_am",
+        "tai_bach",
+        [
+          "thien_dong"
+        ],
+        "favourable"
+      ],
+      "P2:thien_tuong:tai_bach:5": [
+        "thien_tuong",
+        "tai_bach",
+        [
+          "vu_khuc"
+        ],
+        "mixed"
+      ],
+      "P2:thien_phu:phu_the:2": [
+        "thien_phu",
+        "phu_the",
+        [],
+        "mixed"
+      ],
+      "P2:thien_dong:phu_the:4": [
+        "thien_dong",
+        "phu_the",
+        [
+          "cu_mon"
+        ],
+        "unfavourable"
+      ],
+      "P2:thien_dong:phu_the:5": [
+        "thien_dong",
+        "phu_the",
+        [],
+        "unfavourable"
+      ],
+      "P2:liem_trinh:phu_the:3": [
+        "liem_trinh",
+        "phu_the",
+        [],
+        "unfavourable"
+      ],
+      "P2:thien_co:phu_the:3": [
+        "thien_co",
+        "phu_the",
+        [],
+        "mixed"
+      ],
+      "P2:vu_khuc:phu_the:3": [
+        "vu_khuc",
+        "phu_the",
+        [],
+        "mixed"
+      ],
+      "P2:vu_khuc:phu_the:4": [
+        "vu_khuc",
+        "phu_the",
+        [],
+        "favourable"
+      ],
+      "P2:vu_khuc:phu_the:5": [
+        "vu_khuc",
+        "phu_the",
+        [],
+        "unfavourable"
+      ],
+      "P2:thien_phu:tat_ach:2": [
+        "thien_phu",
+        "tat_ach",
+        [
+          "tu_vi"
+        ],
+        "favourable"
+      ],
+      "P2:thien_phu:tat_ach:3": [
+        "thien_phu",
+        "tat_ach",
+        [],
+        "unfavourable"
+      ],
+      "P2:thien_luong:tu_tuc:2": [
+        "thien_luong",
+        "tu_tuc",
+        [],
+        "neutral"
+      ],
+      "P2:thai_am:phu_mau:8": [
+        "thai_am",
+        "phu_mau",
+        [],
+        "unfavourable"
+      ],
+      "P2:thien_tuong:thien_di:2": [
+        "thien_tuong",
+        "thien_di",
+        [
+          "vu_khuc"
+        ],
+        "favourable"
+      ],
+      "P2:tu_vi:no_boc:2": [
+        "tu_vi",
+        "no_boc",
+        [
+          "pha_quan"
+        ],
+        "mixed"
+      ],
+      "P2:tu_vi:no_boc:3": [
+        "tu_vi",
+        "no_boc",
+        [],
+        "unfavourable"
+      ],
+      "P2:pha_quan:no_boc:2": [
+        "pha_quan",
+        "no_boc",
+        [
+          "tu_vi"
+        ],
+        "favourable"
+      ],
+      "P2:thien_co:no_boc:2": [
+        "thien_co",
+        "no_boc",
+        [
+          "thai_am"
+        ],
+        "unfavourable"
+      ],
+      "P2:thien_co:tat_ach:3": [
+        "thien_co",
+        "tat_ach",
+        [
+          "thai_am"
+        ],
+        "unfavourable"
+      ],
+      "P2:cu_mon:tat_ach:2": [
+        "cu_mon",
+        "tat_ach",
+        [
+          "thai_duong"
+        ],
+        "unfavourable"
+      ],
+      "P2:thien_luong:dien_trach:3": [
+        "thien_luong",
+        "dien_trach",
+        [],
+        "favourable"
+      ],
+      "P2:thien_co:thien_di:3": [
+        "thien_co",
+        "thien_di",
+        [
+          "thai_am"
+        ],
+        "favourable"
+      ]
+    },
+    "definitions": {
+      "P2:thien_phu:huynh_de:2": "2c0e921f035aeef59e1afae8b1065586d90d481661b0679e3427e62f58c24636",
+      "P2:tham_lang:phuc_duc:4": "042d787b44434fd628b69a8bb86d76f231e2ed308e234633303b8805600d9563",
+      "P2:cu_mon:phuc_duc:3": "334138e760e7cec8bc04a3ad166949fe65765261b9a7810c6b191b972cbade55",
+      "P2:thai_duong:phuc_duc:5": "a89d642f66f5a4d1d8a268960e497f0b2e1d4a723671e5936aa1385d92fb77cb",
+      "P2:thien_luong:quan_loc:4": "4671237c3602e15af385f67cc57f612bfffe72f97a5a8ff62ff1b92166cd3c51",
+      "P2:that_sat:phu_the:4": "407e77c4baaebe4861f6036316a86e6b07db91e5654d7940a120efd9da4b2ca2",
+      "P2:vu_khuc:tai_bach:5": "6963d36c0ea1d92d6960cbf082de108a5c14f0adfecc366012c58a1f6be742b3",
+      "P2:thien_tuong:no_boc:2": "6cc777dc833088838dec3928b615f5d1259bf714ba3ac36aab01aacc7591ed61",
+      "P2:thien_tuong:no_boc:3": "5ad1e466298cabfb9a43612885b24c965a9b74ff0b23fe0a9647abc2b3a6b2b4",
+      "P2:thien_phu:dien_trach:2": "9591583eac2510820b9f26a8d909d5eb40a8cfcd94a3d4aef614bfee889d35db",
+      "P2:thien_phu:dien_trach:3": "ab90cf4fcb2e8e0c7881bbaa5cc84a50c39db506c4392147be84fcd13b9fd59b",
+      "P2:tu_vi:dien_trach:2": "8df736147f1c1678eeae6c1e8798650e99e30f81c1481467cc20d5b64be7bec0",
+      "P2:thai_am:no_boc:3": "33856c8a5deacbb4bd78b052235389bcb87ec4350cbc184a6778b9e2127eed3b",
+      "P2:thien_co:huynh_de:2": "b58bc6e8179c77d8a0e18d87de7c353379a54615a8133a6214a27217bed68321",
+      "P2:cu_mon:huynh_de:2": "e5be1f0387eff057a78e6b2d67dbc52b38a3d87911ce68a80226fac72843e5c0",
+      "P2:cu_mon:huynh_de:3": "47a3730ebf7c58639b5290861462d0c190f794bda5eb12e07b5bb418a5fac340",
+      "P2:thien_tuong:huynh_de:2": "b5be8fb230ca255dfaccf1ad979f1a5b734a4abff3862c3ebeb87808d680c37a",
+      "P2:pha_quan:huynh_de:4": "6abc5faca238f221d791f283476422f4cac2efe1e992a6555b31b5fa17765e9a",
+      "P2:thien_co:tat_ach:2": "472291558c2b7975a17db1cd4f7afe7eb6706d00e44cceeb761ff8601b22c219",
+      "P2:thien_co:thien_di:2": "05b97c319438fb254a07b1d39c60686591f4f12dab94aaf89cabb578fb4e1f63",
+      "P2:thien_luong:thien_di:3": "2184b76cf92f951e66397aabc459a9afc56d64857789e642b622132d644084b4",
+      "P2:cu_mon:dien_trach:6": "e684e8c60c7626abd7ef9fa60e4377cca664c6f502c1c93c3e99d0a9ef028649",
+      "P2:thien_dong:tu_tuc:2": "172b918bdd6d16196ceaf10cd45633ed4fae4b3571412d3e9be130af2e529ef2",
+      "P2:thien_co:dien_trach:2": "fe63d0becf0de230a5d9eedceaeb661594270600e8f7be9d5075e2760026ecab",
+      "P2:thien_co:dien_trach:3": "0c0b6b6e4e9f48c0b03fc94066826d1cda13e991b4d601b04d1669c2808d4fd5",
+      "P2:pha_quan:phu_mau:2": "ab43051001e6418358123cd625f598f4317ea71cf9343835b5c485f30f3ba341",
+      "P2:thien_phu:quan_loc:5": "4858d2d80390d6af7b9f61bd42bcdf43aa4e5f49e14b0ded6d843846112d2b9a",
+      "P2:thien_tuong:quan_loc:10": "c2823cd43c3169cf8de81ec5396ad6d69370e7896a11d166bfbbf7ff2bdc8440",
+      "P2:thien_phu:tai_bach:4": "448eb524bcddee15b5e64289026b6c32ff5fc31ceec1fc0cb4e1dd05447003b1",
+      "P2:thien_phu:tai_bach:5": "c2b6d9b0b02e8e41d974222fc1562a2f9f16ace967fc6aa9a8ce6bc1c3a6022b",
+      "P2:tu_vi:tai_bach:6": "11e6164afc904f28400edfcc29c7fa70b72b50f7b75cb8eff95598355e5bfd03",
+      "P2:thai_am:tai_bach:5": "734410ae79fe623f548396c9181f2d5b92e0e52f76a42fce11fcb94f058c0192",
+      "P2:thai_am:tai_bach:6": "bb2bc129432ba737cf9e4f19d38e7e4b017d6c6ac5745325e15500474286179a",
+      "P2:thien_tuong:tai_bach:5": "3115ce41cf70118f3856322ef826b5225f776eb3d57ea0ae2453e74cf76ee094",
+      "P2:thien_phu:phu_the:2": "bc90645805cdab454ada32ffb594bafd4a95a05694b24ecce33b7371aea6bffe",
+      "P2:thien_dong:phu_the:4": "d0aa7d866254c4fb0a74ef96344a79ffa1c1e020b88dceaa5e269a2b88a31552",
+      "P2:thien_dong:phu_the:5": "6c262829d05272f29ff51f4df29ebbbe67b9a5713072b7c205d486fe937ed04b",
+      "P2:liem_trinh:phu_the:3": "7a87bc0ce92cfbb8f44d552c223f008786decd8bc8790bdb55aef6d0c722984b",
+      "P2:thien_co:phu_the:3": "dbbe7c7c6200181b451ebcf03c0c97aa448e16f8cc3792fbc018cf13cc314d73",
+      "P2:vu_khuc:phu_the:3": "07fe77c54a99093a3c7b4d4addb0094dfd2e61d56e288e1d45f8c4644ddc7e04",
+      "P2:vu_khuc:phu_the:4": "dd30a2f3724fbdc510c7099540cce87cb8cf2198c5fe877380e4540a5028a7ec",
+      "P2:vu_khuc:phu_the:5": "0ee8914069e9638cd98233461064f25cde92e07266778ff8e29decd0ac7d9a67",
+      "P2:thien_phu:tat_ach:2": "5c9d03a4a252554a2974e76199750e3429dfdb53682bd129bf94e940d716405f",
+      "P2:thien_phu:tat_ach:3": "1ec5bb25262d945390d9314ecf7d74f155518e8311db69cd2f93db15cfd27b1a",
+      "P2:thien_luong:tu_tuc:2": "d8eb22dc8c9afe41a7de4540d6fb6cd1bd29516a9de8a0c33a2a7464de2b646b",
+      "P2:thai_am:phu_mau:8": "a100aafac26f1cd8a78cffa2b47e508044b9706404c40db0496378b371f71c6b",
+      "P2:thien_tuong:thien_di:2": "2931990679302325d4e2a9347bc4063c8cda6e63e88b25c2a6f2acaab9c6b680",
+      "P2:tu_vi:no_boc:2": "4120e491fcacc383aa1324ef40a4b124c59a729d3ee168079a6204779ee0ed7a",
+      "P2:tu_vi:no_boc:3": "bc6be4235803cf1a1b56dd75ca8363d653d898310362c9aa03bf01aa394bc382",
+      "P2:pha_quan:no_boc:2": "398f6653e7f60c4113463e53fcdab05170d51d3735e1adf824509606e21bcd93",
+      "P2:thien_co:no_boc:2": "b52f252a0e06455c33544750da887fd5dbf87844056cf1574b250378b3db8d2d",
+      "P2:thien_co:tat_ach:3": "6d9032572e90b8c3583c63e1ed72700fa96568eabdf11b65a633176832099569",
+      "P2:cu_mon:tat_ach:2": "2730a33060bd041a9970066538423825373ad9444ea740b106d940e318640b30",
+      "P2:thien_luong:dien_trach:3": "9cd9d1f0df315247023a742f1e9cead78b0d40234a1d7e26d883e9c79f5b63ca",
+      "P2:thien_co:thien_di:3": "3ac3275d459be209760e00ecc22499026271838079f2da90b67c5fac8ed19c04"
+    },
+    "contentDigests": {
+      "P2:thien_phu:huynh_de:2": "afbafc1d4a9dee4c362284a7403bd537b02f7f3d69f8807d9559ef3aae1e9790",
+      "P2:tham_lang:phuc_duc:4": "a0e3c27789ad1801caf89791017001e990276bd0027f227ee07889dda9868ffc",
+      "P2:cu_mon:phuc_duc:3": "a593c05545266c9a757dee02772a2fceb54f17c7bf6689e7b4f6dfc983b50bc5",
+      "P2:thai_duong:phuc_duc:5": "33414d35c906924d65f2b99aad7c7009e7c922cce8c7e55846743e72cf7a83d4",
+      "P2:thien_luong:quan_loc:4": "0c5d1a92ff42af38a7097171970d47f4b82c333768f51bfaae90de6fe6bfea3e",
+      "P2:that_sat:phu_the:4": "78522cb077d6c41f932a57d95e7be32edfcc3d4ab28e77c4d5631b91785bb1cb",
+      "P2:vu_khuc:tai_bach:5": "f0aafafc12dcb95da80abe0b2f0880598dcef5f06ba8e2953aea75131d7445dd",
+      "P2:thien_tuong:no_boc:2": "ee99ffb72d2701ea35b550c0fbe22273fe8a1cf34425cd358ea15f5830471da4",
+      "P2:thien_tuong:no_boc:3": "40e80e0f848c59318fe9d4650b92b8a7f2f9b8629194112de4e894135029b05c",
+      "P2:thien_phu:dien_trach:2": "de0a345e9192e3e882eaf65f9ab93fbbbad08917cb95ed2c10501ea40483fcb2",
+      "P2:thien_phu:dien_trach:3": "3e01cd63546a81af5668333e93e8c0b42a1da30dbfaa0b6fc544529e17794291",
+      "P2:tu_vi:dien_trach:2": "2efc844efcb42ddd048764af8964d835e829b52e2d978f9fa5f7be482ea48411",
+      "P2:thai_am:no_boc:3": "9b6b8b58a49b55d75dafcdd8f0c9e844b94c845a455e303f170e483da0c760a2",
+      "P2:thien_co:huynh_de:2": "e8a1a0d0cb9200c30dee96381ee40c99892f20f34665bb54264588475d051659",
+      "P2:cu_mon:huynh_de:2": "d3122ac15d65577803c679cc492c699824a99c5859994dc6d99db2c49b36615d",
+      "P2:cu_mon:huynh_de:3": "fbd32c6868862c15e72f5bb42002604006702da2c844e0d3b44f2bc5c9dcd562",
+      "P2:thien_tuong:huynh_de:2": "63e6aa3e54084e40c505df7e5609fdd3f9c3aace069c31288397d915c2aab04d",
+      "P2:pha_quan:huynh_de:4": "d83728aa690dccfaf4032fcd01c3d76abe0e4a24e77dd297be7c882d390301e7",
+      "P2:thien_co:tat_ach:2": "20a8bcfade2c076521476b607a5157e7acfe94327c8c474c16335b140b3ee503",
+      "P2:thien_co:thien_di:2": "37e25f042bf87e746d47e47025937734ebf2e30e1ecfdadb331a6f0c9e468aa3",
+      "P2:thien_luong:thien_di:3": "4704a828a612a1c1a1a003f60bfa2d6ae66815c8d7619fda0ef2ba4bab9d7da2",
+      "P2:cu_mon:dien_trach:6": "f09351b696a74efb4571133e345e8be6eab0f0ed067493dbf5330fe7285321d0",
+      "P2:thien_dong:tu_tuc:2": "2f70e6b1b82291026521c17c18dac49eaad0af23fbb2dff33aad52d3977594d9",
+      "P2:thien_co:dien_trach:2": "3b0762f876025968057a5f7b372d65dd64af2ef0be43593e089e3377253435f0",
+      "P2:thien_co:dien_trach:3": "e1af205c7bf35fd418639a0fd6858c66373ebe80eed0cbc4b70a6c5947853e8a",
+      "P2:pha_quan:phu_mau:2": "85b9d7221524e18554ee80dc1cdc3982e19ae4b852f9eeb974a519253196a55a",
+      "P2:thien_phu:quan_loc:5": "8a505b0ec5ae763f3a09350a25c8423370a1f1e8eb82ef3b0f5dae45bfb724bd",
+      "P2:thien_tuong:quan_loc:10": "5654de9bf56fc58abb05cebe26a91221ddbd747f4d663ab28305afa8c83cded1",
+      "P2:thien_phu:tai_bach:4": "c8d3a5744565aacdbc9215a385ca7f0f854e147787058a4fa809c796fded0847",
+      "P2:thien_phu:tai_bach:5": "dd56fbfe887432909a291c4addca712e182e9a9bb0989f4e107492e1fdbbd10e",
+      "P2:tu_vi:tai_bach:6": "4e401605efebe544edc09e66e4c72767dcd9b5052491772d0e04e2e71288b8d1",
+      "P2:thai_am:tai_bach:5": "4cf6c4563af2f96c45edb2aa2b07ed698e5313fcbbf6c5e92178305679913b21",
+      "P2:thai_am:tai_bach:6": "6cc372591af443f83d304799c15869f6b889d10d82fa2f8b59bf230643b9da71",
+      "P2:thien_tuong:tai_bach:5": "4e1d28f70c46b652dcd910839f8c0869461b34af55fc4283f27b528639e3428a",
+      "P2:thien_phu:phu_the:2": "5f4754dbb974d57c56584c39cc784027669a16349ca7ba63abb94f6abe94b545",
+      "P2:thien_dong:phu_the:4": "fc5c1a9c19cc074d74bf3342a8582532a96613e40f033d2f18f442fdfca0b068",
+      "P2:thien_dong:phu_the:5": "a22045ba1a5bf1a530215e7c47f8474a5adc486d2df7e24045fbfa79dac65411",
+      "P2:liem_trinh:phu_the:3": "8a8237bcfe0f0de881d1885fc837ebf7736f5f1cfb5a426fbc918bfaa9dc970f",
+      "P2:thien_co:phu_the:3": "d9c06503a3fcf6d020d9c781349d144a4a70b4983e204587b0f62bbfc2030b4f",
+      "P2:vu_khuc:phu_the:3": "c2ce6608a7256825ab0242c6a11c802782cd60c3e17cb15c8913523cb16a8896",
+      "P2:vu_khuc:phu_the:4": "d296992ee45390499b139895b74e288831dcb9e5f1bb1dff64ff4be94dd75dfa",
+      "P2:vu_khuc:phu_the:5": "ab52ae0ba7b0516552757cc0c2d7b7d4eb65fa3f6d767aedce28608dcad5688c",
+      "P2:thien_phu:tat_ach:2": "d596e856afc8253d6d26330173e22c79448d775a22d88d72f5cb1a08722b51a8",
+      "P2:thien_phu:tat_ach:3": "8c839c5a4fac6573e9b4f626efbc14854d9105209f0f57d394419608fe182c3f",
+      "P2:thien_luong:tu_tuc:2": "79ff18c6e0a6484f69a5dfb4c72f0f68e8d7ef96ff6263ed8bb6b47bf4db5cbb",
+      "P2:thai_am:phu_mau:8": "7c9baae979165a017a0131c033160341b0aef69b276f7e9dab0065c93a79399a",
+      "P2:thien_tuong:thien_di:2": "17debdc6ba81615864d22d61a8626073b4f63521dbff155a99c7c9aeb0d82e5c",
+      "P2:tu_vi:no_boc:2": "5a455bbc0bc1b22517c6207548dbdcfe5733a6a886f1441fe7d6db657585a80c",
+      "P2:tu_vi:no_boc:3": "2a8a6dcd5a9632af61718557a5c1953b1ba5a0d17e30bb844d7d478fd5ef8d07",
+      "P2:pha_quan:no_boc:2": "b27d38e2d4ec785297d1b0cd8e0948bba9dca6519370896e91886db4e85d075b",
+      "P2:thien_co:no_boc:2": "c44327daee2026152b253a644bba062a74928c0b47084dce2959d60bb7cf1453",
+      "P2:thien_co:tat_ach:3": "21a836978d60888ad4c8484eeea0cf9b92b25d2aec6c5eabfc5c93a53fe3c29b",
+      "P2:cu_mon:tat_ach:2": "4710e8e54568354cfe90598a85827b08332c5b549630c27d51f7cfcc775de298",
+      "P2:thien_luong:dien_trach:3": "642547b7643119bfdd6dc49934ff37da9c8a162ac09e325b9cd6d65e6a89b446",
+      "P2:thien_co:thien_di:3": "2286a501af15ffd2a1a32d2e300a5ddef657687ab1016fe4696b95dac21adddd"
+    }
   }
 ]);
 export const MAJOR_CT13_EXPLICIT_UNIT_IDS = Object.freeze(MAJOR_COMPLETION_COHORTS.filter((c) => c.sourceFamily === 'MAJOR_CT13_EXPLICIT').flatMap((c) => c.unitIds));

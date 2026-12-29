@@ -224,7 +224,7 @@ test('4: positive vs countervailing evidence preservation with zero numeric nett
 
     const r2 = auditM6M7ConsistencyOnChart(crossPalaceCase.input, { viewDate: crossPalaceCase.viewDate });
     assert.equal(r2.ok, true);
-    assert.equal(r2.countervailingAudit.polarityCounts.favourable, 27);
+    assert.equal(r2.countervailingAudit.polarityCounts.favourable, 29);
     assert.equal(r2.countervailingAudit.polarityCounts.unfavourable, 23);
     assert.equal(r2.countervailingAudit.polarityCounts.mixed, 27);
     assert.equal(r2.countervailingAudit.adversePreservation.totalAdverseUnits, 50);
@@ -232,7 +232,7 @@ test('4: positive vs countervailing evidence preservation with zero numeric nett
     assert.equal(r2.countervailingAudit.countervailingCoverage.privateCountervailingRemediated, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.sharedRuntimeCountervailingSynced, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.palaceLevelGroupCount, 11);
-    assert.equal(r2.countervailingAudit.countervailingCoverage.chartWideCountervailing.countervailingPairs.length, 1350);
+    assert.equal(r2.countervailingAudit.countervailingCoverage.chartWideCountervailing.countervailingPairs.length, 1450);
     assert.ok(r2.countervailingAudit.countervailingCoverage.nonMenhTptcCountervailingPalaces.length > 0);
     assert.equal(r2.privateGapCodes.length, 0);
     assert.equal(r2.anti1SharedRuntimeGapCodes.length, 0);

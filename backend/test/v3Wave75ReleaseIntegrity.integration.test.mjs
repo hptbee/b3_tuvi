@@ -369,6 +369,19 @@ function collectSeedInputs() {
         { year: 1970, month: 3, day: 13, hour: 2, gender: 1 }, // P2:liem_trinh:tu_tuc:6 + P2:tham_lang:tu_tuc:2
         { year: 1970, month: 3, day: 13, hour: 22, gender: 1 }, // P2:cu_mon:phu_the:4
         { year: 1970, month: 4, day: 7, hour: 4, gender: -1 }, // P2:thien_co:tai_bach:3
+        // Phase 10E-M2 (54 released major units; remaining 13 not hit by earlier seeds)
+        { year: 1970, month: 1, day: 28, hour: 14, gender: 1 }, // P2:thien_co:dien_trach:3
+        { year: 1970, month: 2, day: 13, hour: 14, gender: -1 }, // P2:thien_co:tat_ach:3
+        { year: 1970, month: 4, day: 7, hour: 0, gender: 1 }, // P2:thien_phu:tai_bach:4
+        { year: 1970, month: 4, day: 16, hour: 8, gender: 1 }, // P2:vu_khuc:phu_the:3
+        { year: 1970, month: 4, day: 19, hour: 22, gender: 1 }, // P2:thien_dong:tu_tuc:2
+        { year: 1970, month: 5, day: 1, hour: 0, gender: 1 }, // P2:liem_trinh:phu_the:3
+        { year: 1970, month: 6, day: 19, hour: 4, gender: 1 }, // P2:thai_am:tai_bach:6
+        { year: 1971, month: 4, day: 1, hour: 22, gender: 1 }, // P2:thai_am:tai_bach:5
+        { year: 1971, month: 4, day: 28, hour: 18, gender: 1 }, // P2:thien_co:tat_ach:2
+        { year: 1971, month: 5, day: 1, hour: 2, gender: 1 }, // P2:cu_mon:huynh_de:2 + P2:thien_co:huynh_de:2
+        { year: 1971, month: 5, day: 1, hour: 10, gender: 1 }, // P2:thien_tuong:tai_bach:5
+        { year: 1971, month: 6, day: 1, hour: 18, gender: 1 }, // P2:thien_dong:phu_the:4
         { year: 1970, month: 4, day: 7, hour: 20, gender: -1 }, // P2:tham_lang:huynh_de:3 + P2:tham_lang:huynh_de:4
         { year: 1970, month: 4, day: 16, hour: 20, gender: 1 }, // P2:tu_vi:phu_the:3
         { year: 1970, month: 4, day: 19, hour: 2, gender: -1 }, // P2:pha_quan:tai_bach:4
@@ -554,12 +567,12 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1402/1402 released V3 units serve on real ENGINE_CAST charts (withheld 8/8 unserved; 0/8 WITHHELD served)', () => {
+test('full 1464/1464 released V3 units serve on real ENGINE_CAST charts (withheld 10/10 unserved; 0/10 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1402);
-    assert.equal(releasedCandidates.length, 1402);
-    assert.equal(withheldCandidates.length, 8);
+    assert.equal(defaultV3Release.releasedCount(), 1464);
+    assert.equal(releasedCandidates.length, 1464);
+    assert.equal(withheldCandidates.length, 10);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);
@@ -637,7 +650,7 @@ test('full 1402/1402 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1391, `expected 1391 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1453, `expected 1453 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6cXVhbl9sb2M6NA",
+  "reviewedDigest": "0c5d1a92ff42af38a7097171970d47f4b82c333768f51bfaae90de6fe6bfea3e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:47:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_luong:quan_loc:4",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_luong:quan_loc:4 (digest 0c5d1a92ff42...). Independently verified against derived-juan2.txt lines 752 (加羊陀火鈴空劫平), 760 (擎羊入廟最利武職), and 762 (火星晚年功名遂心), units.json (d84f35e2...), candidates.authored.json (0bd30278...), and majorCompletionCohorts.js across all 7 b3-ai-editorial-rubric/1 dimensions and Q1-Q8: accurate neutral polarity reflecting 平, exact 1:1 AST-to-prose parity for solo Thiên Lương + same-palace six malefics, opposite-malefic and five CO-1 supporting-star UNRESOLVED holds plus Quan Lộc malefic holds (Kình Dương at Sửu/Thìn/Mùi/Tuất [2,5,8,11] per J2:760 and Hỏa Tinh per J2:762), Rule G caution, clean Vietnamese, and truthful UNRESOLVED source/rights disclosures.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://767de67d-71f4-40ec-8b54-df0224aad4de (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=9ccda14a21fc06bed8dd765eaf54a6b9a495dbae923eb75228e8699f31e519e4; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

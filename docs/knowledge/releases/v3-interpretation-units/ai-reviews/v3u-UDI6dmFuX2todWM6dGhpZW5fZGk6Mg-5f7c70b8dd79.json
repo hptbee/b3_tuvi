@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6Mg",
+  "reviewedDigest": "5f7c70b8dd794790c5bc8d20dbc0b9f9ae61bfef3d4d106e63fbb01434da63ae",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:20:58Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:van_khuc:thien_di:2",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all seven b3-ai-editorial-rubric/1 dimensions and Q1-Q8 checks (zero findings). Public prose traces strictly to derived-juan2.txt:703 (Limb 2 加吉星得財 in 遷移宮) with unhedged favourable strength ('khi gia thêm cát tinh thì ra ngoài thu được tiền tài', zero 'có thể' hedge in paragraphs[0]) and exact four-malefic tail scope (羊陀火鈴, without inflating to Không/Kiếp). conditionVi and exclusionVi map 1:1 to conditionAst (star_present van_khuc + supset_ji verb=gia mode=condition over the 6 self-excluded core SUP-JI stars) and exclusionAst (supctx_zone_tail verb=gia over Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) and faithfully reflect classifyApplicability(condition, exclusion): host four-malefic non-applicability, condition-side SUP-JI UNRESOLVED (5 wider-arm stars at Thiên Di or 6 core stars at opposite Mệnh) vs condition NO_MATCH -> DOES_NOT_APPLY (even when opposite Mệnh holds four malefics), exclusion-side opposite-Mệnh four-malefic UNRESOLVED when Thiên Di is clean of four malefics and condition is not NO_MATCH, and tam hợp (Phúc Đức, Phu Thê) non-activation/non-exclusion disclosure. Parallel coexistence with P2:van_khuc:thien_di:1, separation from P2:van_khuc:thien_di:3, Rule G caution, clean Vietnamese register, canonical unverified-source disclosure, UNRESOLVED authentication/rights, and exact digest/servedUnder bindings (MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI) are all verified.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://53373807-ef5e-4632-9c3e-64c8ac3b43f6 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=6257a83422dceb5d92f4eb4f64b6f5720f647ad7936864ac550de6eb9ae85429; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

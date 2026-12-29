@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cGh1X3RoZTo0",
+  "reviewedDigest": "78522cb077d6c41f932a57d95e7be32edfcc3d4ab28e77c4d5631b91785bb1cb",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:47:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:that_sat:phu_the:4",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:that_sat:phu_the:4 (digest 78522cb077d6...). Independently verified against derived-juan2.txt line 590 (加羊陀火鈴空劫克三妻) and Phu Thê supporting entries (lines 592-598), units.json (d84f35e2...), candidates.authored.json (0bd30278...), and majorCompletionCohorts.js across all 7 b3-ai-editorial-rubric/1 dimensions and Q1-Q8: full unsoftened OD-INTERP-02 adverse marital-affliction strength attributed faithfully to the classical text while strictly satisfying Rule G non-certainty framing, exact 1:1 AST-to-prose parity for solo Thất Sát + same-palace six malefics and seven Phu Thê CO-1 supporting-star holds, clean Vietnamese, and truthful UNRESOLVED source/rights disclosures.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://767de67d-71f4-40ec-8b54-df0224aad4de (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=9ccda14a21fc06bed8dd765eaf54a6b9a495dbae923eb75228e8699f31e519e4; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
