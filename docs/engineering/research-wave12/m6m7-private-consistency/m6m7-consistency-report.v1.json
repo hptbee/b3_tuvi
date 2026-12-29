@@ -24,10 +24,10 @@
   },
   "liveV3Artifact": {
     "artifactPath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-    "artifactLfSha256": "649e562073307c8c8ad3e1fa41e5ffdae7cebdcd0e63cb5e546d6f49b402d4a5",
-    "totalRegisteredCandidates": 1474,
-    "releasedCount": 1464,
-    "withheldCount": 10,
+    "artifactLfSha256": "db3bc5da2bcf750bb24a8fb92185528cbfccf2dbe13c32b918866ecf7318456d",
+    "totalRegisteredCandidates": 1518,
+    "releasedCount": 1506,
+    "withheldCount": 12,
     "distinctReleasedCellCount": 1096,
     "liveActiveDecisionCount": 74,
     "liveActiveDecisions": [
@@ -118,7 +118,7 @@
     "sampleCaseId": "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
     "unifiedEvidenceSchema": "b3.private-unified-evidence/2",
     "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
-    "resultDigest": "3f22df1b59c41af1dbb55ec886d56f39896b26dc6fcc3fe537565fc7f4d99855",
+    "resultDigest": "84f1311c5f06e9533e9aae31c8b1bb0b007d5f239aabb77aac8da59f2c565b69",
     "claimCounts": {
       "M3": 640,
       "M3_ARCHIVE": 25,
@@ -143,7 +143,7 @@
     "cohortSize": 7,
     "allInvariantsPassed": true,
     "totalInvariantViolations": 0,
-    "distinctServedUnitCount": 357,
+    "distinctServedUnitCount": 363,
     "distinctServedPalaceCount": 12,
     "allAdverseUnitsPreserved": true,
     "allHoldsPreserved": true,
@@ -161,7 +161,7 @@
     "gapFrequency": {},
     "distinctGapCodesFound": []
   },
-  "cohortAuditDigest": "42a05186cc8706ff9da7d1df3f06d085cb07192aa911443b5f32506c332689bd",
+  "cohortAuditDigest": "426d5d7f43336acd52712d523d2067ff88cfb0c7b40889b912ff49b29879951e",
   "gapCatalog": [
     {
       "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
@@ -253,10 +253,10 @@
       "label": "Same-palace countervailing + supporting/major co-host + Nham disputed stem",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "df3dfd983cf712392b52a9f0174021593f8c63f0dd57e5e25db5df15f817c031",
+      "auditDigest": "36ce69239a227dde3cc0a3ad79721c3c338eeeae703c9dbaff3847929fd4bab4",
       "chartDigest": "c202061cff0160c0bec10988a384bf4890b803f1ce4dd28d51aa84d6d496c71a",
-      "synthesisDigest": "d7447949da485a0e6ca53e808916bb585f283c419b330e845f8e928208c12bb5",
-      "bridgeDigest": "8d02159266225fc4f5fdc5c41997157689913dc7a661b2b387eff5792841ac8d",
+      "synthesisDigest": "0b10f45185ed8cfa8bc06d505f2435a82161c6fff879e3e8b9a7c5bb7e576482",
+      "bridgeDigest": "860231163fcb50ca4c9ddc8e95f861d6c39e5080623548f905e8454046cf2436",
       "input": {
         "day": 15,
         "month": 8,
@@ -269,17 +269,17 @@
         "month": 6,
         "year": 2026
       },
-      "servedUnitCount": 76,
+      "servedUnitCount": 77,
       "polarityCounts": {
         "favourable": 28,
-        "unfavourable": 15,
+        "unfavourable": 16,
         "mixed": 32,
         "neutral": 1,
         "unknown": 0
       },
       "adversePreserved": true,
-      "palaceCountervailingGroupCount": 7,
-      "chartWideCountervailingPairCount": 1316,
+      "palaceCountervailingGroupCount": 8,
+      "chartWideCountervailingPairCount": 1344,
       "d2HoldPreserved": true,
       "d4HoldPreserved": true,
       "d5HoldPreserved": true,
@@ -348,10 +348,10 @@
       "label": "Cross-palace countervailing (8 served units) + Menh VCD + non-Menh TPTC countervailing",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "3af4e93f0a1d19cd09b519fe653dd48283814b1a83fc95e074b56a214dbbf95d",
+      "auditDigest": "55328a9d14c6f761f6a37e1d4267618944ffdafc2621eb668dc568fc040472ef",
       "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
-      "synthesisDigest": "b27d4959467dc41b59830425d0d4cc96dd5544c45c7f0f45730fc8df6494dde1",
-      "bridgeDigest": "c8feb8e5af2de1f4452b19eaa636a2b7acb52b4d89389c5a841b6cc1a207981d",
+      "synthesisDigest": "f634870f8fbd80fb5a51f47aa68fbcd1ce920f656a2ad99fb2c4890f2ace4795",
+      "bridgeDigest": "43a584e4429dc428f1a9aa59936254d2082214b23bf5366fcf3e37b5cb915866",
       "input": {
         "day": 3,
         "month": 11,
@@ -364,17 +364,17 @@
         "month": 6,
         "year": 2026
       },
-      "servedUnitCount": 80,
+      "servedUnitCount": 81,
       "polarityCounts": {
         "favourable": 29,
         "unfavourable": 23,
-        "mixed": 27,
+        "mixed": 28,
         "neutral": 1,
         "unknown": 0
       },
       "adversePreserved": true,
       "palaceCountervailingGroupCount": 11,
-      "chartWideCountervailingPairCount": 1450,
+      "chartWideCountervailingPairCount": 1479,
       "d2HoldPreserved": true,
       "d4HoldPreserved": true,
       "d5HoldPreserved": true,
@@ -443,10 +443,10 @@
       "label": "Menh and Than co-located in same palace with released readings",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "0dc489d814260648105db0c9e13ba3cf7ebb39c554eb946e690dfdd111b8da57",
+      "auditDigest": "44f6a6adab379a392bb120eb8edc09415eb37bd23e709165f85b5e556a6abba6",
       "chartDigest": "899e98964306d0a96455ef93377e62eee18dfacec45444e69c39cd61e322484a",
       "synthesisDigest": "2417b86716b3a48034d4dba8d350e10b620d2c3683f816bf0bffacabbd577303",
-      "bridgeDigest": "76ddeea3b0ae3cb4fb23d231b0c9c3f0e3a40e72949939659b3e0d4f8fe8478d",
+      "bridgeDigest": "1edf178c799f0d18ab1137ce9b001832deb48dc5dc74c178ad967c7fca30b675",
       "input": {
         "day": 15,
         "month": 11,
@@ -538,10 +538,10 @@
       "label": "Full Phuc-Tai-Quan triad covered (3/3 triad palaces with released units)",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "7ab4fd2359b107f15d7411ea64800e7fea959bd20ee217e4844d03456e3ce4ff",
+      "auditDigest": "f216531fbbbad95ee3c2ef4d3c6b344a800f469661643134f0b3ab6cce7894ad",
       "chartDigest": "cef03144a0ab95748713069d074cca3831c70e0ae2712969d7d0257c1936eb1a",
-      "synthesisDigest": "92f36e2193e75e0a78d238e99fc6b8644b0a98d4b91d099e93a8a717b426addb",
-      "bridgeDigest": "2376ed2b8829089de20dd8e27ce6b4abf4d4b5988c782eb9c7e4be4f19189b89",
+      "synthesisDigest": "282d471bcc8c269e28812bceeede6f47a327728f04f2048eb4b03795b9d5f73a",
+      "bridgeDigest": "9ec038796f50f5399691836acce29ae48bf65376b502c1abdfe9227f3f1e0590",
       "input": {
         "day": 15,
         "month": 11,
@@ -554,17 +554,17 @@
         "month": 6,
         "year": 2026
       },
-      "servedUnitCount": 79,
+      "servedUnitCount": 80,
       "polarityCounts": {
         "favourable": 29,
         "unfavourable": 21,
-        "mixed": 28,
+        "mixed": 29,
         "neutral": 1,
         "unknown": 0
       },
       "adversePreserved": true,
       "palaceCountervailingGroupCount": 10,
-      "chartWideCountervailingPairCount": 1421,
+      "chartWideCountervailingPairCount": 1450,
       "d2HoldPreserved": true,
       "d4HoldPreserved": true,
       "d5HoldPreserved": true,
@@ -633,10 +633,10 @@
       "label": "1984 UTC+7 vs UTC+8 sensitive calendar window",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "dfa17259006e24ebbec5edc855ee3a5a58ee465d5957c1cd972e39467a46b2ce",
+      "auditDigest": "316ff4f3227a73d99477384b47c44949ae0d352692e8d3802d37769a892620c0",
       "chartDigest": "f8ceee1b750b8e46914fb8a8dc694f58f8f8753e9cdc9e3ca719b37d97f67931",
-      "synthesisDigest": "36a9342ce56f53bcd8720bcc1e4c79fda5f8354096eefff32ee8c794b5991ea4",
-      "bridgeDigest": "22f1591a1263616ca46df9a7731c59a83d11bc89c835e7cd07d5c12adcb11b0b",
+      "synthesisDigest": "8259b91992c12836ad6bab5ead90d0a74ddfbacc44e7e82aa6f3aa7c473e8068",
+      "bridgeDigest": "026c53fca3748a22da0ab7b632c4e879b717dbe571f863bf44568bf81f20edac",
       "input": {
         "day": 10,
         "month": 6,
@@ -649,17 +649,17 @@
         "month": 6,
         "year": 2026
       },
-      "servedUnitCount": 79,
+      "servedUnitCount": 81,
       "polarityCounts": {
-        "favourable": 33,
-        "unfavourable": 17,
+        "favourable": 34,
+        "unfavourable": 18,
         "mixed": 28,
         "neutral": 1,
         "unknown": 0
       },
       "adversePreserved": true,
       "palaceCountervailingGroupCount": 8,
-      "chartWideCountervailingPairCount": 1485,
+      "chartWideCountervailingPairCount": 1564,
       "d2HoldPreserved": true,
       "d4HoldPreserved": true,
       "d5HoldPreserved": true,
@@ -728,10 +728,10 @@
       "label": "1990 leap month day 3 (DV-1 blocked window) + 4 VCD palaces + Canh disputed stem",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "0e7b4b6c86f81f103a570a8f4e3ab11e9fd24b795ee9d912dc037b10b645119d",
+      "auditDigest": "cf50af531d523a68fccaa0ac5235c6295af0890b4a7b7a8764fe1c70aca21673",
       "chartDigest": "705f1bd36e7bbc12477b6143d05fc5c40b5bbdf32e3d012a8e69d18f14c46dca",
       "synthesisDigest": "57f59ee2e9f10858b4af0c8c54c364d4859565648d8584ec563dec476075d5e0",
-      "bridgeDigest": "b44fa34ae7e9a05879fcf0dd9f6131e6eba3fe7d35279fd41a4258cfa5c9fab4",
+      "bridgeDigest": "58390a68fa732e8f230d4ea4af468cc3b3916c1532b4ff5ab24e42499e68e327",
       "input": {
         "day": 25,
         "month": 6,
@@ -823,10 +823,10 @@
       "label": "Pre-Tet boundary viewDate (2026-02-16 lunar 2025 At Ty vs 2026-02-17 Binh Ngo)",
       "ok": true,
       "status": "AUDITED_CLEAN",
-      "auditDigest": "99a6c335cb13d57849c813793e32f982af4006365e434bf9afdb2a8d18f0be70",
+      "auditDigest": "12e2c83ab0e12bc9b083ade50bcfc472ba63042574cfc4e20c8320d97109078c",
       "chartDigest": "a514725accff5e955c86da8b965b820105063630dd12ba7981669415809816a1",
-      "synthesisDigest": "e174b3f34129a912c3cf99615814b41a449b88f941bad3349305b5371e4fb3c8",
-      "bridgeDigest": "4f12b548322becf283deba6c3e0bf9820f25ec02ebb74c92d312911f1416ae1b",
+      "synthesisDigest": "7a2a989915221bdf77977a062b69a9dbfd7df318d36418ba9378fc42cad64548",
+      "bridgeDigest": "b2ba9a72fb1b148e496a521593d1be1037f537f5cf953308c8263af35228e9d2",
       "input": {
         "day": 7,
         "month": 6,
@@ -839,17 +839,17 @@
         "month": 2,
         "year": 2026
       },
-      "servedUnitCount": 78,
+      "servedUnitCount": 80,
       "polarityCounts": {
         "favourable": 28,
-        "unfavourable": 20,
+        "unfavourable": 22,
         "mixed": 28,
         "neutral": 2,
         "unknown": 0
       },
       "adversePreserved": true,
       "palaceCountervailingGroupCount": 9,
-      "chartWideCountervailingPairCount": 1344,
+      "chartWideCountervailingPairCount": 1400,
       "d2HoldPreserved": true,
       "d4HoldPreserved": true,
       "d5HoldPreserved": true,
@@ -914,5 +914,5 @@
       "invariantViolations": []
     }
   ],
-  "reportDigest": "4ec1ba48c7407dc98a40ae04c9270f7b9401bd2e27a4aa0283a79cd168cdf0ce"
+  "reportDigest": "9cf017f002125137244338e35bc7ba57dfdd2edbd80d89f95108050225762e8f"
 }

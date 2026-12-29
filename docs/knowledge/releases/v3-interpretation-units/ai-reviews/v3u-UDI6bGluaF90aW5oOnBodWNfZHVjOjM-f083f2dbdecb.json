@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGluaF90aW5oOnBodWNfZHVjOjM",
+  "reviewedDigest": "f083f2dbdecb45b10ec7d7e76a69fb6061797564bd17c8d5abda87ce3bd69b25",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T12:41:47Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "units.json P2:linh_tinh:phuc_duc:3 condition",
+          "text": "Missing entryExtraStars: ['thien_ma'] causes opposing-polarity collision with :2 on VCD Phúc Đức + Linh Tinh + Thiên Mã charts."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected due to a live opposing-polarity same-clause collision with P2:linh_tinh:phuc_duc:2 on Linh Tinh + Thiên Mã Vô Chính Diệu Phúc Đức charts (HIGH, conditional_applicability) and factually false total-separation assertions (MEDIUM, unsupported_assertions).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://cc33003d-4d91-4bd2-8c16-c159d5f967db (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=1399cc707e244bdafd428c949ef2dfa8a48e60c8cb69ceaa8faaebdc4595c006; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

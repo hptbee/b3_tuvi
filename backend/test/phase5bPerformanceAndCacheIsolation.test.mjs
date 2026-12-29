@@ -230,7 +230,7 @@ test('defaultV3Release lazy synchronous facade skips eager module-eval work and 
     const firstCallMs = performance.now() - tFirstCall0;
     assert.equal(count instanceof Promise, false, 'releasedCount() must be synchronous, not a Promise');
     assert.equal(typeof count, 'number');
-    assert.equal(count, 1464);
+    assert.equal(count, 1506);
     assert.equal(lazyMod.defaultV3Release.readinessStatus(), 'ready');
 
     // Fresh subprocess proof: cold ESM import completes without running createV3ReleaseRuntime, then sync call returns 1464.
@@ -249,7 +249,7 @@ test('defaultV3Release lazy synchronous facade skips eager module-eval work and 
     ], { encoding: 'utf8' }));
     assert.equal(probe.isFrozen, true);
     assert.equal(probe.isPromise, false);
-    assert.equal(probe.count, 1464);
+    assert.equal(probe.count, 1506);
     assert.equal(probe.readiness, 'ready');
     assert.ok(probe.importMs < 5000, `fresh subprocess import of v3Runtime.js exceeded 5000ms: ${Math.round(probe.importMs)}ms`);
     assert.ok(probe.firstCallMs > probe.importMs, `expected lazy initialization cost on first call (${Math.round(probe.firstCallMs)}ms) rather than import (${Math.round(probe.importMs)}ms)`);

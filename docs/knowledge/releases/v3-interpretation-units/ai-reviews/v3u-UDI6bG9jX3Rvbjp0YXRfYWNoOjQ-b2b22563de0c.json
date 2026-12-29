@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjQ",
+  "reviewedDigest": "b2b22563de0ced1583e6d551d016f94db0d4773d257cd212e58bf37780ba971b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T13:24:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:loc_ton:tat_ach:4",
+          "text": "Verified directly against cited Tử Vi Đẩu Số Toàn Thư (Juan 2) clause and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all seven b3-ai-editorial-rubric/1 dimensions (0 blocking or advisory findings). Faithfully renders J2:682 limb 加空劫玫暗疾延生 under MDC-SUPCTX/1#SUP-ZONE, preserving both 'ám tật' and 'diên sinh' while transparently flagging the dubious transcription token 'mai' before 'ám tật' without silent emendation or raw Hán characters. exclusionVi and relationNoticeVi match the exact AST and runtime co-display behavior with P2:loc_ton:tat_ach:1, :2, and :3 across 3,456 server-cast charts: disjoint from :2; co-displays with :1 iff both Tật Ách and opposite palace Phụ Mẫu lack the 7 JI-B' stars and Tật Ách lacks Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; and accurately distinguishes :1 EXCLUDED vs :1 UNRESOLVED (noting that when Hỏa Tinh and Linh Tinh are absent, only :4 displays). Served wordCount=582 (<=599), 0 raw Hán characters, 0 internal IDs, 0 Rule G certainty claims, accurate unfavourable polarity, and canonical unverified-source disclosure.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e886161e-0684-4088-ad61-b56ea6076363 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0ed44dda5a09dae51016a5c3ccb2916196bac108750f6ce274e024a6447ea2f0; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
