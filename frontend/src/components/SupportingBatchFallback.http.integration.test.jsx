@@ -62,7 +62,9 @@ function start(mode) {
 }
 afterEach(()=>{cleanup();vi.unstubAllGlobals();paths.length=0;});
 const cases=[
- ['female Tướng Quân','tuong_quan',{year:1985,month:3,day:10,hour:16,gender:-1},'P2:tuong_quan:menh:1'],
+ // Updated in Phase 9H: prior 1985-03-10 16h F chart now has legitimate Phase 9 released major readings;
+ // 1980-01-13 04h F preserves the exact COMPUTED + canonical not_evaluable batch counterexample.
+ ['female Tướng Quân','tuong_quan',{year:1980,month:1,day:13,hour:4,gender:-1},'P2:tuong_quan:menh:1'],
  ['male Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:1},'P2:luu_ha:menh:1'],
  ['female Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:-1},'P2:luu_ha:menh:2']
 ];

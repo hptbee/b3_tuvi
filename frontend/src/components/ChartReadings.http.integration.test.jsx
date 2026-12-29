@@ -441,16 +441,36 @@ it.each(failClosedRuntimeCases)('fail-closed released unit %s: runtime never ser
  const reading=batch.palaces.find(p=>p.palaceId===palaceId)?.readings.find(r=>r.selection.starId===starId);
  if(reading){for(const paragraph of heldCandidate.publicContent.paragraphs)expect(JSON.stringify(reading)).not.toContain(paragraph);}
 },20000);
-it.each(supportingCases)('supporting %s: the batch has no supporting selection; the single-selection route serves the released unit',async(label,input,id,starId,palaceId)=>{
+it.each(supportingCases)('supporting %s: the batch has no standalone supporting selection; the single-selection route serves the released unit',async(label,input,id,starId,palaceId)=>{
  const post=async(path,body)=>{const response=await remote(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});expect(response.status).toBe(200);return response.json();};
+ const releasedCellContents=artifact.candidates.filter(c=>c.publication==='released'&&c.publicContent.starId===starId&&c.publicContent.palace===palaceId).map(c=>({...c.publicContent,applicability:'APPLIES',provenance:c.provenance}));
+ const releasedFormationPeers=artifact.candidates.filter(c=>c.publication==='released'&&Buffer.from(c.candidateId.slice(4),'base64url').toString().startsWith('P3:formation:'));
+ const assertAllowedSupportingItem=servedItem=>{
+  if(servedItem.regime==='formation_peer'){
+   const matched=releasedFormationPeers.find(c=>
+    c.publicContent.formationName===servedItem.formationName&&
+    c.publicContent.attributionVi===servedItem.attributionVi&&
+    JSON.stringify(c.publicContent.paragraphs)===JSON.stringify(servedItem.paragraphs)&&
+    JSON.stringify(c.provenance)===JSON.stringify(servedItem.provenance)
+   );
+   expect(matched,`unreleased or unexpected formation_peer: ${servedItem.formationId}`).toBeDefined();
+   return;
+  }
+  expect(releasedCellContents).toContainEqual(servedItem);
+ };
  const batch=await post('/api/released-interpretations/v3/chart',{input});
- expect(batch.palaces.flatMap(p=>p.readings).some(r=>r.selection.starId===starId)).toBe(false);
+ // Phase 9E-04 (#1179): v3ChartReadings.js includes a supporting star in /v3/chart ONLY when a released
+ // P3 formation peer anchors on it (e.g. P3:formation:ta_huu_dong_cung:1 on huu_bat at menh).
+ const batchStarReadings=batch.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId===starId);
+ for(const reading of batchStarReadings){
+  expect(reading.interpretations.some(item=>item.regime==='formation_peer')).toBe(true);
+  for(const item of reading.interpretations)assertAllowedSupportingItem(item);
+ }
  const single=await post('/api/released-interpretations/v3',{input,selection:{starId,palaceId}});
  const candidate=artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(id).toString('base64url'));
  expect(single.availability).toBe('released');
  expect(single.interpretations).toContainEqual({...candidate.publicContent,applicability:'APPLIES',provenance:candidate.provenance});
- const releasedCellContents=artifact.candidates.filter(c=>c.publication==='released'&&c.publicContent.starId===starId&&c.publicContent.palace===palaceId).map(c=>({...c.publicContent,applicability:'APPLIES',provenance:c.provenance}));
- for(const servedItem of single.interpretations)expect(releasedCellContents).toContainEqual(servedItem);
+ for(const servedItem of single.interpretations)assertAllowedSupportingItem(servedItem);
  expect(JSON.stringify(single)).not.toMatch(/P2M3:|M3:|P2:|CSI|v3u-|ai-reviews|docs\/|contentDigest|reviewer|\p{Script=Han}/u);
 },20000);
 // Post-release corrections (REVISIONS-15): the corrected text is served on real charts, the defective text is not.
