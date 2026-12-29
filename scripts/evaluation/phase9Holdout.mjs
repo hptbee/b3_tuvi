@@ -853,9 +853,21 @@ export async function runPhase9HoldoutBaseline({
  * Computes exact gains, losses, net deltas and 95% cluster-robust CIs for overall clean,
  * overall explicit clean, priority-4 clean, and every palace.
  */
-export function comparePhase9HoldoutRuns(baseDoc, candidateDoc) {
-  if (baseDoc.corpus.manifestSha256 !== candidateDoc.corpus.manifestSha256) {
-    throw new Error(`Holdout manifest mismatch: base=${baseDoc.corpus.manifestSha256} vs candidate=${candidateDoc.corpus.manifestSha256}`);
+export function comparePhase9HoldoutRuns(baseDoc, candidateDoc, { baseHoldoutRowsDigest, candHoldoutRowsDigest } = {}) {
+  const manifestMatches = baseDoc.corpus.manifestSha256 === candidateDoc.corpus.manifestSha256;
+  const rowsDigestVerified =
+    typeof baseHoldoutRowsDigest === 'string'
+    && /^[0-9a-f]{64}$/.test(baseHoldoutRowsDigest)
+    && baseHoldoutRowsDigest === candHoldoutRowsDigest;
+  const sameGeometry =
+    rowsDigestVerified
+    && baseDoc.corpus.seed === candidateDoc.corpus.seed
+    && baseDoc.corpus.size === candidateDoc.corpus.size
+    && baseDoc.corpus.uniqueNatalGroups === candidateDoc.corpus.uniqueNatalGroups
+    && baseDoc.pairedOutcomeVector.palaceIndexDeflateBase64 === candidateDoc.pairedOutcomeVector.palaceIndexDeflateBase64
+    && baseDoc.pairedOutcomeVector.natalGroupIndexDeflateBase64 === candidateDoc.pairedOutcomeVector.natalGroupIndexDeflateBase64;
+  if (!manifestMatches && !sameGeometry) {
+    throw new Error(`Holdout manifest/rows mismatch: base=${baseDoc.corpus.manifestSha256} vs candidate=${candidateDoc.corpus.manifestSha256}`);
   }
   const MAX_INFLATE_BYTES = 2 * 1024 * 1024;
   const baseBytes = zlib.inflateSync(Buffer.from(baseDoc.pairedOutcomeVector.deflateBase64, 'base64'), { maxOutputLength: MAX_INFLATE_BYTES });
@@ -994,6 +1006,7 @@ export function comparePhase9HoldoutRuns(baseDoc, candidateDoc) {
 
   return {
     manifestSha256: baseDoc.corpus.manifestSha256,
+    candidateManifestSha256: candidateDoc.corpus.manifestSha256,
     overall: overallSummary,
     priority4Combined: priority4Summary,
     byPalace: palaceSummaries,

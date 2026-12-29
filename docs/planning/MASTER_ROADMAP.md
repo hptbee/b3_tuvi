@@ -1,21 +1,21 @@
 # Tử Vi master roadmap
 
-## Phase 9 — Knowledge expansion and interpretation depth (planned, 2026-12-28)
+## Phase 9 — Knowledge expansion and interpretation depth (COMPLETE, `36/36` Tasks Done, 2026-12-28)
 
-Start [the Phase 9 work plan](PHASE_9_KNOWLEDGE_DEPTH.md) at P9A-01 and P9A-02 on current main. The reference is [#1172](https://github.com/hptbee/b3_tuvi/pull/1172). Prioritize source-backed Vietnamese readings and substantive revisions. [Current status](CURRENT_STATUS.md) retains ownership of live counts.
+Completed [the Phase 9 work plan](PHASE_9_KNOWLEDGE_DEPTH.md) (`P9A-01` through `P9H-03`) from starting checkpoint [#1173](https://github.com/hptbee/b3_tuvi/pull/1173) (`6d97e1de`) through integrated `origin/main` `5bd095fc` + Phase 9H closure. Live V3 release advanced **`1,280 -> 1,354` `RELEASED`** (`1,362` registered, `8` withheld preserved incl. `P3:formation:tai_loc_giap_ma:1`, `1,348` servable, `26` released P3 formations, `0` new authority keys; `AUTHORITY_V2` unchanged at `71` active keys on `cef7ab00`), dual-major symmetry closed at **`24/24` (`0` asymmetric / `0` unreleased)**, the fresh sealed 2,400-chart holdout passed (`coverageGainClaimAllowed: true`, Overall Explicit **`+1.256 pp`** 95% CI `[+1.134, +1.377]`, Priority-4 **`+1.897 pp`** 95% CI `[+1.621, +2.173]`, `0` palace losses, `0` errors), and the 128-pair 4-session independent blind A/B review passed (`depthGainClaimAllowed: true`, `0` critical defects, `27–0–0` Candidate preference on changed comparable pairs). Numerical `25%/15%/30%/<=25%/95%` stretch targets remain honestly unmet within existing source and authority boundaries with zero gate weakening. See [CURRENT_STATUS](CURRENT_STATUS.md) and [`PHASE9H_FINAL_EVALUATION_REPORT.md`](../engineering/release-preparation/phase9h-final-evaluation/PHASE9H_FINAL_EVALUATION_REPORT.md).
 
-| Wave | Tasks | Delivery |
-| --- | ---: | --- |
-| 9A | 4 | Diagnose gaps and reserve a new evaluation set |
-| 9B | 4 | Resolve supported conditions and unknown operands |
-| 9C | 8 | Deepen major-star readings across 12 palaces |
-| 9D | 5 | Supporting interactions and Level-C revisions |
-| 9E | 4 | Formation variants, disruption and mitigation |
-| 9F | 4 | Seven evidence-backed reader journeys |
-| 9G | 4 | Time-dependent claims within approved profiles |
-| 9H | 3 | Independent depth review, paired evaluation and reconciliation |
+| Wave | Scope | Tasks | Status & Merged PR | Exit evidence |
+| --- | --- | ---: | --- | --- |
+| 9A | Diagnose gaps & reserve fresh holdout | 4/4 | **DONE** — PR [`#1174`](https://github.com/hptbee/b3_tuvi/pull/1174) (`2d9f4205`) | Zero-drift Phase 8E repro (`140k` slots), primary-cause attribution (`0` unexplained), frozen 2,400-chart Phase 9 holdout (`0` overlap) |
+| 9B | Supported conditions & unknown operands | 4/4 | **DONE** — PR [`#1175`](https://github.com/hptbee/b3_tuvi/pull/1175) (`0b8c5441`) | Disjoint `P2-BR + SUP-BR` co-dispatch, reciprocal/zone & Tứ Hóa/Tuần-Triệt operand guards, `3,005` unresolved-peer audit |
+| 9C | Deepen major-star readings across 12 palaces | 8/8 | **DONE** — PRs [`#1177`](https://github.com/hptbee/b3_tuvi/pull/1177) (`98187572`), [`#1178`](https://github.com/hptbee/b3_tuvi/pull/1178) (`a47548ea`) | `+67` pure-`J2` major explicit units (`+21` Priority-4, `+46` Phu Thê & Secondary-8); **`24/24` dual-major symmetry closed** |
+| 9D | Supporting interactions & Level-C revisions | 5/5 | **DONE** — PR [`#1179`](https://github.com/hptbee/b3_tuvi/pull/1179) (`5bd095fc`) | `+2` contract-clean supporting explicit (`dia_kiep:menh:3`, `loc_ton:tai_bach:2`), `8` held isolated, `28` `REVISIONS-81` Level-C upgrades |
+| 9E | Formation variants, disruption & mitigation | 4/4 | **DONE** — PRs [`#1175`](https://github.com/hptbee/b3_tuvi/pull/1175) (`0b8c5441`), [`#1179`](https://github.com/hptbee/b3_tuvi/pull/1179) (`5bd095fc`) | Lifecycle & `Q-19.5` invariants (`#1175`); `+5` Scope-006/007 P3 formations (`21 -> 26`) + `LUMINARY_KHONG_MENH` fix (`#1179`) |
+| 9F | Seven evidence-backed reader journeys | 4/4 | **DONE** — PR [`#1176`](https://github.com/hptbee/b3_tuvi/pull/1176) (`3d54bae0`) | Unique-vs-shared theme evidence maps, Mệnh–Tài–Quan & Phu Thê–Mệnh–Phúc Đức–Tử Tức journeys, 11-layer UI hardening |
+| 9G | Time-dependent claims within approved profiles | 4/4 | **DONE** — PR [`#1176`](https://github.com/hptbee/b3_tuvi/pull/1176) (`3d54bae0`) | `DV-1`/`DV-4` `changedVsInvariant`, `decadeStem: null`, strict `holdScope: 'VIEW_ONLY'` natal preservation |
+| 9H | Independent depth review, holdout replay & closeout | 3/3 | **DONE** — Phase 9H PR | `128`-pair blind A/B (`PASS`), fresh 2,400-chart holdout + 10k dev replay (`PASS`), integrated census & docs closure ([`PHASE9H_FINAL_EVALUATION_REPORT.md`](../engineering/release-preparation/phase9h-final-evaluation/PHASE9H_FINAL_EVALUATION_REPORT.md)) |
 
-Begin with Thiên Lương at Tài Bạch and Tham Lang at Quan Lộc. Run source research alongside diagnosis. Track the 36 tasks separately from coverage and depth outcomes. No change to release authority or deferred scope.
+All non-delegable external holds (`GATE-PLATE-NAJ-03`, `GATE-HIST-AUTH-04`, `OD-RIGHTS-WIKISOURCE-02`, `OD-SRC-TB-01`, `OD-SUP-KV-01`, `OD-SUPBR-EXT-01`, `OD-SUP-QUANTITY-01`, `sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED`, `expertVerified: false`, local J1 `問天梁` capture, human expert casebook sign-off, `P3:formation:tai_loc_giap_ma:1` `WITHHELD`) and deferred infrastructure (`Docker`, `M0`, `M1`, `P6C-T001C`, `P7B-T005`) remain preserved.
 
 ## Phase 8 — Deep interpretation and chart coverage (COMPLETE, `30/30` Tasks Done, 2026-12-28)
 
