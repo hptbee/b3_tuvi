@@ -417,6 +417,46 @@
   outline-offset: 2px;
 }
 
+.hub-control-label input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--target-min, 44px);
+  padding: 0 .75rem;
+  border: 1px solid var(--line-strong, #958870);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface, #fffdf9);
+  color: var(--ink, #243e43);
+  font-size: .95rem;
+  box-sizing: border-box;
+}
+
+.hub-control-label input:focus-visible {
+  outline: 3px solid var(--focus, #1f4535);
+  outline-offset: 2px;
+}
+
+.hub-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hub-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-meta, .875rem);
+}
+
+.hub-table-wrap th,
+.hub-table-wrap td {
+  padding: .45rem .6rem;
+  border: 1px solid var(--line, #e0d8c7);
+  text-align: left;
+  vertical-align: top;
+}
+
 .hub-two-regime-grid,
 .hub-tuhoa-profiles {
   display: grid;
@@ -872,6 +912,27 @@
   cursor: not-allowed;
 }
 
+.hub-journeys-section {
+  margin: var(--space-4, 1rem) 0;
+}
+
+.hub-journey-block {
+  margin-bottom: var(--space-4, 1rem);
+}
+
+.hub-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3, .75rem);
+  margin-top: var(--space-2, .5rem);
+}
+
+.hub-theme-temporal-status {
+  font-size: var(--text-meta, .875rem);
+  color: var(--ink-soft, #3f4c45);
+  margin: var(--space-1, .25rem) 0 var(--space-2, .5rem);
+}
+
 @media (max-width: 640px) {
   .hub-body {
     padding: var(--space-3, .75rem);
@@ -894,8 +955,14 @@
   .hub-star-chip {
     flex: 0 0 auto;
   }
+  .hub-layer-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
   .hub-themes-grid,
   .hub-two-regime-grid,
+  .hub-tuhoa-profiles,
+  .hub-journey-grid,
   .hub-period-status-grid,
   .hub-facts-grid,
   .hub-axes-grid,
@@ -909,27 +976,6 @@
   .hub-layer-step-pos {
     text-align: center;
   }
-}
-
-.hub-journeys-section {
-  margin: var(--space-4, 1rem) 0;
-}
-
-.hub-journey-block {
-  margin-bottom: var(--space-4, 1rem);
-}
-
-.hub-journey-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--space-3, .75rem);
-  margin-top: var(--space-2, .5rem);
-}
-
-.hub-theme-temporal-status {
-  font-size: var(--text-meta, .875rem);
-  color: var(--ink-soft, #3f4c45);
-  margin: var(--space-1, .25rem) 0 var(--space-2, .5rem);
 }
 
 @media print {
@@ -953,6 +999,9 @@
   .hub-layer-panel {
     border: 0;
     padding: 2mm 0;
+  }
+  .hub-table-wrap {
+    overflow: visible;
   }
   .epistemic-badge,
   .hub-lifecycle-badge,
