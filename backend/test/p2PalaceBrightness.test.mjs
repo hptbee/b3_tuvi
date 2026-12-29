@@ -71,8 +71,8 @@ test('MDC-P2BR/1: only the one-off v2 owner record exists (OD-D1D6-P2-02, #606);
         '77007cff8a4465b34e863a0d296c10d5c60df397e9c4ec803126e5a5bcfdda51']);
     const runtime = readRepo('backend/src/knowledge/v3Release/v3Runtime.js');
     assert.match(runtime, /V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f'/);
-    // The v2 base was moved by a separate reviewed PR to the #1066 merge (carrying Scope-005).
-    assert.match(runtime, /V3_DOMAIN_AUTHORITY_V2_BASE='cef7ab004cc4688c225f8e1d76e8c8da6d89ff17'/);
+    // The v2 base was moved by a separate reviewed PR to the #1184 merge (carrying Scope-008).
+    assert.match(runtime, /V3_DOMAIN_AUTHORITY_V2_BASE='a4d1dd919f99771bd0484d9f01517e79edc9de9e'/);
     for (const p of ['docs/planning/adoption/P2-BR.adoption.json', 'docs/planning/adoption/P2-BR.ai-delegated.json',
         'docs/planning/adoption/v2/P2-BR.ai-delegated.v2.json']) assert.throws(() => readRepo(p), /ENOENT/, p);
     const record = readRepo('docs/planning/adoption/v2/P2-BR.adoption.v2.json');

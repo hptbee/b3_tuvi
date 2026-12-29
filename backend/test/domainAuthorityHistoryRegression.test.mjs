@@ -21,7 +21,8 @@ const UNADOPTED_SCOPE004_AND_005_AT_BASE=Object.freeze([
  'MDC-P2-HAO/1','MDC-COSTAR/1','MDC-SUPBR-EXT/1','MDC-SPEC-AUX-VAR/1','MDC-LEVELC/1',
  'MDC-D2P3/1','MDC-D5/1','MDC-SUPCTX-S4/1','MDC-CT13/1','MDC-LEVELC-MAJOR/1','MDC-D4-ENTAIL/1','MDC-D3-TUHOA/1','MDC-TINHHE-DERIVED/1',
  'MDC-LEVELC/2','MDC-SCOPE006-FORM/2','MDC-D4-SUMMARY/1','MDC-D5-MENH-STRUCT/1','MDC-D7-ASSESS/1',
- 'MDC-BR-COMPLETE/1','MDC-SCOPE007-FORM/1'
+ 'MDC-BR-COMPLETE/1','MDC-SCOPE007-FORM/1',
+ 'MDC-P2-SCOPE1/1','MDC-P2-EX1/1','MDC-CO1-NONNET/1'
 ]);
 
 test('accepted ancestry with rewritten record and pin history grants no active public domain decision',()=>{
@@ -40,7 +41,7 @@ test('accepted ancestry with rewritten record and pin history grants no active p
  assert.deepEqual(inspectAuthority(loaded.capability).decisions,[]);
  const allExpectedAtBase=[...HISTORICAL_REWRITTEN_AT_BASE,...UNADOPTED_MAJOR_AND_TEMPORAL_AT_BASE,...UNADOPTED_SUPPORTING_AT_BASE,...UNADOPTED_SCOPE004_AND_005_AT_BASE];
  assert.deepEqual(Object.keys(loaded.report.contracts),CONTRACTS.map(c=>c.id),'loaded report contracts must match CONTRACTS registry order');
- assert.deepEqual(Object.keys(loaded.report.contracts).sort(),[...allExpectedAtBase].sort(),'all five historical rewritten contracts, four unadopted major/temporal contracts, four unadopted supporting contracts, and twenty unadopted Scope-004/005/006/007 contracts must be present');
+ assert.deepEqual(Object.keys(loaded.report.contracts).sort(),[...allExpectedAtBase].sort(),'all five historical rewritten contracts, four unadopted major/temporal contracts, four unadopted supporting contracts, and twenty-three unadopted Scope-004/005/006/007/008 contracts must be present');
  const unadoptedAtBase=new Set([...UNADOPTED_MAJOR_AND_TEMPORAL_AT_BASE,...UNADOPTED_SUPPORTING_AT_BASE,...UNADOPTED_SCOPE004_AND_005_AT_BASE]);
  for(const [id,contract] of Object.entries(loaded.report.contracts)){
   assert.equal(contract.adopted,false,`${id} must remain unadopted`);

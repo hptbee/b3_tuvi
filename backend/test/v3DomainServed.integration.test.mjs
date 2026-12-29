@@ -45,7 +45,7 @@ const capability = loadPublishedDomainAuthority(root);
 const v1Capability = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
 const V2_DECISIONS = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-10',
     ...['P2-HAO', 'P2-J2-604', 'P2-JI', 'P2-KIAN', 'P2-KONG', 'P2-RECIPROCAL', 'P2-SHA', 'P2-SISHA', 'P2-XIANGSHENG-ZHI'].map(d => `MDC-P2SETS/1#${d}`),
-    // one-off MDC-P2BR/1 (#606), MDC-SUPCTX/1 S1-S3 (#854), Tier-1 OD-SUP-TIER1-01 (#1027), Scope-004 (#1052), Scope-005 (#1066), Scope-006 (#1150), and Scope-007 (#1157, active at cef7ab00)
+    // one-off MDC-P2BR/1 (#606), MDC-SUPCTX/1 S1-S3 (#854), Tier-1 OD-SUP-TIER1-01 (#1027), Scope-004 (#1052), Scope-005 (#1066), Scope-006 (#1150), Scope-007 (#1157), and Scope-008 (#1184, active at a4d1dd91)
     ...['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'].map(d => `MDC-P2BR/1#${d}`),
     ...['SUP-EX1', 'SUP-SOLO', 'SUP-ZONE'].map(d => `MDC-SUPCTX/1#${d}`),
     'MDC-SUPBR/1#SUP-BR',
@@ -66,7 +66,8 @@ const V2_DECISIONS = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-1
     'MDC-SCOPE006-FORM/2#S6-D2P3-EXT', 'MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE', 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
     'MDC-SCOPE006-FORM/2#S6-D1-MENH', 'MDC-SCOPE006-FORM/2#S6-D3-NATAL', 'MDC-SCOPE006-FORM/2#S6-SP01-KONG', 'MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET',
     'MDC-D4-SUMMARY/1#D4-SUMMARY-V1', 'MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1', 'MDC-D7-ASSESS/1#D7-ASSESS-V1',
-    'MDC-BR-COMPLETE/1#BR-MV-PAIR', 'MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62'];
+    'MDC-BR-COMPLETE/1#BR-MV-PAIR', 'MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62',
+    'MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG', 'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL', 'MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET'];
 const inputs = readV3Inputs();
 const packet = JSON.parse(inputs.packet);
 const synthetic = () => {
@@ -75,7 +76,7 @@ const synthetic = () => {
     return {texts, artifactText: JSON.stringify(artifact)};
 };
 
-test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 69 AUTHORITY_V2 ones; every failure is a null capability', () => {
+test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 72 AUTHORITY_V2 ones; every failure is a null capability', () => {
     const report = inspectAuthority(v1Capability);
     assert.equal(report.mode, 'OWNER_ADOPTION');
     assert.equal(report.adopted, true);
@@ -242,21 +243,46 @@ test('gateway clauses: only an exact owner lift is served; every other row on a 
     assert.equal(run({...good, result: 'DOES_NOT_APPLY', domainContracts: {...meta, lifted: false}}).availability, 'no_applicable');
 });
 
-test('identity: undeclared released records give byte-identical rows with and without the owner capability on every declared witness cast', () => {
-    const plain = createPublishedP2Executor(root), owned = createPublishedP2Executor(root, {capability});
+test('identity: undeclared released records give byte-identical rows under V1-only and never lift under combined Scope-008 capability (only negative SCOPE-1/EX-1 settlement permitted)', () => {
+    const plain = createPublishedP2Executor(root), v1Owned = createPublishedP2Executor(root, {capability: v1Capability}), owned = createPublishedP2Executor(root, {capability});
     const released = JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8')).candidates.filter(c => c.publication === 'released');
-    let compared = 0;
+    const ALLOWED_NEG_RESULTS = new Set(['DOES_NOT_APPLY', 'EXCLUDED']);
+    const ALLOWED_NEG_CONVENTIONS = new Set(['SCOPE-1', 'EX-1']);
+    const ALLOWED_NEG_KEYS = new Set(['MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG', 'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL']);
+    let compared = 0, scope008Settled = 0;
     for (const id of DECLARED) for (const w of witnesses(id)) {
         const chart = normalizedChartOf({...w.cast, name: ''});
         for (const c of released) {
             const unitId = Buffer.from(c.candidateId.slice(4), 'base64url').toString();
-            assert.deepEqual(owned(chart, unitId, 'COMPUTED'), plain(chart, unitId, 'COMPUTED'), `${unitId} on ${id} ${w.id}`);
+            const plainRow = plain(chart, unitId, 'COMPUTED');
+            const v1Row = v1Owned(chart, unitId, 'COMPUTED');
+            const ownedRow = owned(chart, unitId, 'COMPUTED');
+            assert.deepEqual(v1Row, plainRow, `v1-only ${unitId} on ${id} ${w.id}`);
+            const settlement = ownedRow?.domainContracts?.details?.p2ConventionSettlement;
+            if (settlement) {
+                // Scope-008 negative-only settlement on undeclared non-Menh P2 units: never lifts APPLIES/UNRESOLVED, only clears SCOPE-1/EX-1 on DOES_NOT_APPLY/EXCLUDED
+                assert.ok(ALLOWED_NEG_RESULTS.has(plainRow.result), `${unitId} plain result must be negative`);
+                assert.equal(ownedRow.result, plainRow.result, `${unitId} result must not change`);
+                assert.equal(ownedRow.domainContracts.lifted, false, `${unitId} must never lift undeclared unit`);
+                assert.ok(Array.isArray(settlement.cleared) && settlement.cleared.length > 0, `${unitId} cleared conventions non-empty`);
+                assert.ok(settlement.cleared.every(cv => ALLOWED_NEG_CONVENTIONS.has(cv)), `${unitId} only SCOPE-1/EX-1 cleared`);
+                assert.ok(Array.isArray(settlement.keys) && settlement.keys.length > 0 && settlement.keys.every(k => ALLOWED_NEG_KEYS.has(k)), `${unitId} only Scope-008 neg keys`);
+                const clearedSet = new Set(settlement.cleared);
+                assert.deepEqual(ownedRow.conventions, plainRow.conventions.filter(cv => !clearedSet.has(cv)), `${unitId} remaining conventions exact`);
+                const {domainContracts: _dc, conventions: _oc, ...ownedRest} = ownedRow;
+                const {conventions: _pc, ...plainRest} = plainRow;
+                assert.deepEqual(ownedRest, plainRest, `${unitId} all other fields byte-identical`);
+                scope008Settled++;
+            } else {
+                assert.deepEqual(ownedRow, plainRow, `${unitId} on ${id} ${w.id}`);
+            }
             compared++;
         }
         // underDecision without a capability fails closed.
         assert.equal(plain(chart, id, 'COMPUTED', {underDecision: true}), null);
     }
     assert.ok(compared > 400);
+    assert.ok(scope008Settled > 0, 'at least one undeclared non-Menh witness settles under Scope-008');
 });
 
 test('committed runtime: every AUTHORITY_V2-cited released record is served exactly on its APPLIES engine-cast witnesses at the reviewed v2 base, never with the lane off', () => {

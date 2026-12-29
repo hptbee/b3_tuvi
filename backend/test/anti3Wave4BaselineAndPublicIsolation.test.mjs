@@ -277,7 +277,8 @@ const COHORT_FIXTURES = Object.freeze([
         calcDigest: '1c38312231ac42905f9f86f0d022d09fe8f432dbb67235e0f02605a7ef2a5bbc',
         selections: Object.freeze([
             { starId: 'vu_khuc', palaceId: 'thien_di', availability: 'no_applicable', served: [], undetermined: [], responseDigest: '283313d63711b530acc970753a9547d592a648dfbda0d4b20c7bd3448bd7af68' },
-            { starId: 'thien_tuong', palaceId: 'thien_di', availability: 'not_evaluable', served: [], undetermined: ['P2:thien_tuong:thien_di:1'], responseDigest: '608fc34945962d9a8059ebdc738cd7ab1d3c993552c603b8a0b9b61a44c60d5c' },
+            // Scope-008 (MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG): P2:thien_tuong:thien_di:1 listed-pair DOES_NOT_APPLY settles SCOPE-1 -> no_applicable
+            { starId: 'thien_tuong', palaceId: 'thien_di', availability: 'no_applicable', served: [], undetermined: [], responseDigest: '26ca35eb548c3ff2df14aff76e231c46244ad7fd464e88aed5186a9f79d3fca8' },
             { starId: 'tu_vi', palaceId: 'phu_the', availability: 'not_evaluable', served: [], undetermined: ['P2:tu_vi:phu_the:1'], responseDigest: 'fcc5cfdd54fb7d07006b5744725ed981bf698b76ef9f0292e02d65ab58b6f0c0' },
         ]),
     },
@@ -290,7 +291,8 @@ const COHORT_FIXTURES = Object.freeze([
         calcDigest: '1c38312231ac42905f9f86f0d022d09fe8f432dbb67235e0f02605a7ef2a5bbc',
         selections: Object.freeze([
             { starId: 'da_la', palaceId: 'tat_ach', availability: 'released', served: ['P2:da_la:tat_ach:1'], undetermined: [], responseDigest: '759326f8684ebed213ef0a8e6e28de91bfde7cea96e3dabaf31eab828cdaa5b0' },
-            { starId: 'thien_tuong', palaceId: 'thien_di', availability: 'not_evaluable', served: [], undetermined: ['P2:thien_tuong:thien_di:1'], responseDigest: '608fc34945962d9a8059ebdc738cd7ab1d3c993552c603b8a0b9b61a44c60d5c' },
+            // Scope-008 (MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG): P2:thien_tuong:thien_di:1 listed-pair DOES_NOT_APPLY settles SCOPE-1 -> no_applicable
+            { starId: 'thien_tuong', palaceId: 'thien_di', availability: 'no_applicable', served: [], undetermined: [], responseDigest: '26ca35eb548c3ff2df14aff76e231c46244ad7fd464e88aed5186a9f79d3fca8' },
         ]),
     },
     {
@@ -302,7 +304,8 @@ const COHORT_FIXTURES = Object.freeze([
         calcDigest: '1c38312231ac42905f9f86f0d022d09fe8f432dbb67235e0f02605a7ef2a5bbc',
         selections: Object.freeze([
             { starId: 'thien_tuong', palaceId: 'thien_di', availability: 'released', served: ['P2:thien_tuong:thien_di:1'], undetermined: [], responseDigest: 'a22ccf02d556edb47c645aed0d087c044e105c0acdbd5c908e63a8c5b8ed50da' },
-            { starId: 'thien_co', palaceId: 'dien_trach', availability: 'not_evaluable', served: [], undetermined: ['P2:thien_co:dien_trach:1'], responseDigest: '89da18637ae4b680903e6411ce0b4958480965fe6672ebedf13c2211ba9c3f58' },
+            // Scope-008 (MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG): P2:thien_co:dien_trach:1 listed-pair DOES_NOT_APPLY settles SCOPE-1 -> no_applicable
+            { starId: 'thien_co', palaceId: 'dien_trach', availability: 'no_applicable', served: [], undetermined: [], responseDigest: 'c0e17a7265a6e0e231970045abfeae08e64fead2e41bd82731cb5edbe490b6df' },
             { starId: 'tu_vi', palaceId: 'quan_loc', availability: 'no_applicable', served: [], undetermined: [], responseDigest: '239e23503ddd0c40706562643c914cbea0c958329b174fe0526345c0fa687da0' },
         ]),
     },
@@ -381,7 +384,7 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
     assert.equal(v3Released.length, 1354);
     assert.equal(v3Withheld.length, 8);
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
     // Full non-shallow repo authorizes all 1354 released records; shallow/Git-less repo fails closed to the 123 undeclared records.
     const activeIds = defaultV3Release.activeDecisionIds();
     assert.equal(defaultV3Release.releasedCount(), activeIds === null ? 123 : 1354);
@@ -449,8 +452,10 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
         assert.equal(pinsV2.length, 24);
     } else if (pinsV2.length === 29) {
         assert.equal(pinsV2.length, 29);
-    } else {
+    } else if (pinsV2.length === 31) {
         assert.equal(pinsV2.length, 31);
+    } else {
+        assert.equal(pinsV2.length, 34);
     }
 });
 
