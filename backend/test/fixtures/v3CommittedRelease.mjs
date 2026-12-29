@@ -1521,7 +1521,7 @@ export const V3_COMMITTED_V2_CITED = Object.freeze(["v3u-TTM6bWVuaDp0aGFpX2R1b25
     'v3u-UDM6Zm9ybWF0aW9uOnRhX2h1dV9kb25nX2N1bmc6MQ', 'v3u-UDM6Zm9ybWF0aW9uOmFtX2xvYzox', 'v3u-UDM6Zm9ybWF0aW9uOm1pbmhfY2hhdV94dWF0X2hhaTox', 'v3u-UDM6Zm9ybWF0aW9uOm5ndXlldF9sYW5nX3RoaWVuX21vbjox', 'v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X3RhdF9hY2hfbWVuaDox', 'v3u-UDI6ZGlhX2tpZXA6bWVuaDoz', 'v3u-UDI6bG9jX3Rvbjp0YWlfYmFjaDoy',
     // Phase 10F (PR #1187): 2 Scope-006 Quan Lộc P3 formations (46 Phase 10E-M1 major units already included via MAJOR_COMPLETION_UNIT_IDS):
     'v3u-UDM6Zm9ybWF0aW9uOm1pbmhfY2hhdV94dWF0X2hhaV9xdWFuX2xvYzox', 'v3u-UDM6Zm9ybWF0aW9uOm5ndXlldF9sYW5nX3RoaWVuX21vbl9xdWFuX2xvYzox',
-    // Phase 10E-02 (PR #1188): 9 pure-J2 Lục Cát supporting explicit units (54/55 Phase 10E-M2 major units included via MAJOR_COMPLETION_UNIT_IDS; P2:cu_mon:tat_ach:2 rejected/withheld):
+    // Phase 10E-02 (PR #1188): 9 pure-J2 Lục Cát supporting explicit units (53/55 Phase 10E-M2 major units included via MAJOR_COMPLETION_UNIT_IDS; P2:cu_mon:tat_ach:2 rejected/withheld, P2:thien_phu:phu_the:2 held under MAJOR_LEVELC_OVERLAP_HELD):
     'v3u-UDI6dGFfcGh1OnRhaV9iYWNoOjM', 'v3u-UDI6aHV1X2JhdDp0YWlfYmFjaDoz', 'v3u-UDI6aHV1X2JhdDpwaHVjX2R1Yzoy', 'v3u-UDI6aHV1X2JhdDpwaHVjX2R1Yzoz', 'v3u-UDI6dmFuX3h1b25nOnRoaWVuX2RpOjI', 'v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6Mg', 'v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6Mw', 'v3u-UDI6dGFfcGh1OnRoaWVuX2RpOjI', 'v3u-UDI6aHV1X2JhdDp0aGllbl9kaToy']);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
