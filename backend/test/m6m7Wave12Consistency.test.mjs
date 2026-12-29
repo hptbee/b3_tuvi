@@ -211,11 +211,11 @@ test('4: positive vs countervailing evidence preservation with zero numeric nett
     const r1 = auditM6M7ConsistencyOnChart(samePalaceCase.input, { viewDate: samePalaceCase.viewDate });
     assert.equal(r1.ok, true);
     assert.equal(r1.countervailingAudit.ok, true);
-    // Synced to the canonical 1,236-unit release counts (237 -> 1,236 transition; matches m6m7-consistency-report.v1.json).
-    assert.equal(r1.countervailingAudit.countervailingCoverage.palaceLevelGroupCount, 7);
+    // Synced to the canonical 1,506-unit release counts (matches m6m7-consistency-report.v1.json).
+    assert.equal(r1.countervailingAudit.countervailingCoverage.palaceLevelGroupCount, 8);
     assert.deepEqual(
         r1.countervailingAudit.countervailingCoverage.palaceLevelFunctionIds,
-        ['menh', 'quan_loc', 'no_boc', 'thien_di', 'tai_bach', 'phu_the', 'huynh_de'],
+        ['menh', 'phu_mau', 'quan_loc', 'no_boc', 'thien_di', 'tai_bach', 'phu_the', 'huynh_de'],
     );
     assert.equal(r1.countervailingAudit.adversePreservation.allAdverseUnitsPreserved, true);
     assert.equal(r1.countervailingAudit.adversePreservation.droppedAdverseUnitIds.length, 0);
@@ -226,13 +226,13 @@ test('4: positive vs countervailing evidence preservation with zero numeric nett
     assert.equal(r2.ok, true);
     assert.equal(r2.countervailingAudit.polarityCounts.favourable, 29);
     assert.equal(r2.countervailingAudit.polarityCounts.unfavourable, 23);
-    assert.equal(r2.countervailingAudit.polarityCounts.mixed, 27);
-    assert.equal(r2.countervailingAudit.adversePreservation.totalAdverseUnits, 50);
+    assert.equal(r2.countervailingAudit.polarityCounts.mixed, 28);
+    assert.equal(r2.countervailingAudit.adversePreservation.totalAdverseUnits, 51);
     assert.equal(r2.countervailingAudit.adversePreservation.allAdverseUnitsPreserved, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.privateCountervailingRemediated, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.sharedRuntimeCountervailingSynced, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.palaceLevelGroupCount, 11);
-    assert.equal(r2.countervailingAudit.countervailingCoverage.chartWideCountervailing.countervailingPairs.length, 1450);
+    assert.equal(r2.countervailingAudit.countervailingCoverage.chartWideCountervailing.countervailingPairs.length, 1479);
     assert.ok(r2.countervailingAudit.countervailingCoverage.nonMenhTptcCountervailingPalaces.length > 0);
     assert.equal(r2.privateGapCodes.length, 0);
     assert.equal(r2.anti1SharedRuntimeGapCodes.length, 0);

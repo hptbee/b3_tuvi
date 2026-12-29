@@ -71,6 +71,8 @@ export const explicitS004SupportingInputs = Object.freeze([
     ['P2:huu_bat:menh:2', birth(20, 11, 1971, 20, 1)],
     ['P2:huu_bat:menh:3', birth(8, 3, 1970, 12, 1)],
     ['P2:ta_phu:no_boc:2', birth(2, 1, 1970, 6, 1)],
+    // Phase 11C: overrides stale unreleased wave9 draft witness for P2:loc_ton:dien_trach:3 (now released 會吉星承祖業榮昌)
+    ['P2:loc_ton:dien_trach:3', birth(12, 4, 1970, 22, 1)],
 ]);
 
 export function supportingPublishedWitnesses(artifact, wave9) {

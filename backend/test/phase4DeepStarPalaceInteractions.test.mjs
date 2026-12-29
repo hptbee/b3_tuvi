@@ -437,7 +437,7 @@ test('10. Cross-palace anti-repetition gate across 1,347 released readings and d
         }
     }
 
-    assert.equal(releasedCount, 1464);
+    assert.equal(releasedCount, 1506);
     assert.deepEqual(crossPalaceRepeats, []);
     assert.equal(derivedVerifiedCount, 8 + 839);
 });

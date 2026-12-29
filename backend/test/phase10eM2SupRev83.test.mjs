@@ -41,7 +41,7 @@ const LEDGER_BY_ID = new Map(LEDGER_DOC.entries.map((e) => [e.starId, e]));
 
 const M2_COHORT = MAJOR_COMPLETION_COHORTS.find((c) => c.cohortId === 'major-p10e-m2-60-units');
 
-const EXPECTED_WITHHELD_10 = Object.freeze([
+const EXPECTED_WITHHELD_12 = Object.freeze([
   'P2M3:pha_quan:menh:04a',
   'P2M3:pha_quan:menh:05',
   'P2M3:pha_quan:menh:07',
@@ -52,25 +52,27 @@ const EXPECTED_WITHHELD_10 = Object.freeze([
   'P3:formation:tai_loc_giap_ma:1',
   'P2:thien_phu:phu_the:2',
   'P2:cu_mon:tat_ach:2',
+  'P2:loc_ton:tu_tuc:2',
+  'P2:linh_tinh:phuc_duc:3',
 ]);
 
-test('1: canonical release counts (1474/1464/10), P2:cu_mon:tat_ach:2 rejected/withheld, P2:thien_phu:phu_the:2 subtractively held, and all 8 pre-existing withheld records preserved', () => {
+test('1: canonical release counts (1518/1506/12), P2:cu_mon:tat_ach:2 rejected/withheld, P2:thien_phu:phu_the:2 subtractively held, and all pre-existing withheld records preserved', () => {
   assert.ok(M2_COHORT, 'major-p10e-m2-60-units cohort must be registered');
   assert.equal(M2_COHORT.unitIds.length, 55);
   assert.equal(SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS.length, 9);
   assert.equal(REV83_DOC.revisions.length, 35);
 
-  assert.equal(RELEASE_DOC.candidates.length, 1474);
+  assert.equal(RELEASE_DOC.candidates.length, 1518);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1464);
-  assert.equal(withheld.length, 10);
-  assert.equal(LEDGER_DOC.entries.length, 1474);
-  assert.equal(defaultV3Release.releasedCount(), 1464);
+  assert.equal(released.length, 1506);
+  assert.equal(withheld.length, 12);
+  assert.equal(LEDGER_DOC.entries.length, 1518);
+  assert.equal(defaultV3Release.releasedCount(), 1506);
 
-  // Exact 10 withheld set (8 pre-existing + P2:thien_phu:phu_the:2 + P2:cu_mon:tat_ach:2) with ZERO publicContent
+  // Exact 12 withheld set with ZERO publicContent
   const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();
-  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_10].sort());
+  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_12].sort());
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);
   }

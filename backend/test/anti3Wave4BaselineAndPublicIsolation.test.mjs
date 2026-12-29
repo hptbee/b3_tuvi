@@ -380,14 +380,14 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
     const v3Artifact = JSON.parse(readFileSync(join(BACKEND_DIR, 'src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
     const v3Released = v3Artifact.candidates.filter((c) => c.publication === 'released');
     const v3Withheld = v3Artifact.candidates.filter((c) => c.publication === 'withheld');
-    assert.equal(v3Artifact.candidates.length, 1474);
-    assert.equal(v3Released.length, 1464);
-    assert.equal(v3Withheld.length, 10);
+    assert.equal(v3Artifact.candidates.length, 1518);
+    assert.equal(v3Released.length, 1506);
+    assert.equal(v3Withheld.length, 12);
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
     assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
-    // Full non-shallow repo authorizes all 1464 released records; shallow/Git-less repo fails closed to the 123 undeclared records.
+    // Full non-shallow repo authorizes all 1506 released records; shallow/Git-less repo fails closed to the 123 undeclared records.
     const activeIds = defaultV3Release.activeDecisionIds();
-    assert.equal(defaultV3Release.releasedCount(), activeIds === null ? 123 : 1464);
+    assert.equal(defaultV3Release.releasedCount(), activeIds === null ? 123 : 1506);
 
     const starArtifact = JSON.parse(readFileSync(join(BACKEND_DIR, 'src/knowledge/stars/star-release.v2.json'), 'utf8'));
     assert.equal(starArtifact.stars.length, 14);

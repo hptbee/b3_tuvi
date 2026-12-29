@@ -424,11 +424,12 @@ it('covers every actually released record with a literal real-chart rendering wi
  for(const id of [...witnessed,...failClosedRuntimeCases.map(row=>row[0])]){
   expect(releasedIds.has('v3u-'+Buffer.from(id).toString('base64url')),id).toBe(true);
  }
- // 10 canonical withheld units: 5 P2M3 pha_quan menh historical,
+ // 12 canonical withheld units: 5 P2M3 pha_quan menh historical,
  // retired P2:cu_mon:tu_tuc:1 (superseded by :2), supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION),
  // P3:formation:tai_loc_giap_ma:1 (held on bare 祿 ambiguity),
- // plus P2:thien_phu:phu_the:2 (subtractively held MAJOR_LEVELC_OVERLAP_HELD) and P2:cu_mon:tat_ach:2 (rejected in P10E-M2 #1188).
- const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1','P2:thien_phu:phu_the:2','P2:cu_mon:tat_ach:2'];
+ // P2:thien_phu:phu_the:2 (subtractively held MAJOR_LEVELC_OVERLAP_HELD), P2:cu_mon:tat_ach:2 (rejected in P10E-M2 #1188),
+ // plus P2:loc_ton:tu_tuc:2 and P2:linh_tinh:phuc_duc:3 (honestly AI_REJECTED in Phase 11C #1191).
+ const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1','P2:thien_phu:phu_the:2','P2:cu_mon:tat_ach:2','P2:loc_ton:tu_tuc:2','P2:linh_tinh:phuc_duc:3'];
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
  expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
 });
