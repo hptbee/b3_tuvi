@@ -1,0 +1,58 @@
+{
+  "id": "P2-EX1.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-29/p2-ex1-decisions.v1.json",
+    "specSha256": "78d84607505c219222b91e76617d7cb70f0c6f4c0d70b79b526e7c619c0df9f6",
+    "decisionId": "P2-EX1-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-29/DECISION_CONTRACT_P2_EX1_V1.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL"
+    ],
+    "leftUnresolved": [
+      "sourceAuthentication and rights stay UNRESOLVED; expertVerified stays false",
+      "Competing-count ENTRY_LEVEL unit P2:cu_mon:tu_tuc:2 (J2:617) remains excluded and fail-closed; P2:cu_mon:tu_tuc:1 remains WITHHELD",
+      "Unknown/unapproved tail operands (D-04 Thien Khong, RU.UNDEFINED_SET, unapproved brightness, disputed Tu Hoa) and M3 Menh P2M3:vu_khuc:menh:04a remain untouched"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-29",
+    "date": "2026-12-29",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "Ok ủy quyền luôn cho Carbon High xử lý Scope-008 như Scope-006 và 007 đi, cập nhật lại prompt để Anti 1 chạy liên tục ko cần dừng chờ mình duyệt nha",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "a08c8096374f153ff",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-29/PHASE10-SCOPE008-BATCH1.primary-analysis.md",
+      "sha256": "08a7c3666391d81ca2536309c45d30ffb866dfb741897b2467f6dceaa6b48dbd"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a6facc98296324262",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-29/PHASE10-SCOPE008-BATCH1.adversarial-review.md",
+      "sha256": "d85b3d0a46031677abf25b27ef5c15ce6892e251e373e4fe9b3c83baa934d199"
+    }
+  },
+  "leadSelection": {
+    "by": "Anti1 Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OWNER-DELEGATION-2026-12-29 on 2026-12-29",
+    "option": "Adopt MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL conservative non-Menh J2:553-847 ENTRY_LEVEL adverse-tail EXCLUDED settlement (PAIR_LEVEL/NO_TAIL only) with F-B1-03 ENTRY_LEVEL dual-alternative exclusion and F-B1-05 per-profile L-10 convention union.",
+    "rationale": "Primary analysis a08c8096374f153ff and independent adversarial review a6facc98296324262 verified all 135 EX-1 units, tightening the runtime predicate to reject any unit carrying an ENTRY_LEVEL EX-1 alternative (wholly excluding P2:cu_mon:tu_tuc:2), unioning conventions across L-10 profiles, preserving UNRESOLVED operands and co-occurring conventions, and keeping result EXCLUDED so MDC-LEVELC/2 derived_fallback remains blocked. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "e9fd2253b23e7d9e137795a7c4a97482696814b2",
+  "recordedAt": "2026-12-29T03:22:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

@@ -319,6 +319,27 @@ export const SCOPE007_FORM_DECISION_SPEC = deepFreeze({
 });
 export const SCOPE007_FORM_STATEMENT_IDS = Object.freeze(['S1']);
 
+export const P2_SCOPE1_DECISION_SPEC = deepFreeze({
+    id: 'P2-SCOPE1-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-29/p2-scope1-decisions.v1.json',
+    sha256: '61bd699138069b382d6bb17e69a2e8e6f1a9e9e06589e7947a9c1c37ab0e15b6',
+});
+export const P2_SCOPE1_STATEMENT_IDS = Object.freeze(['S1']);
+
+export const P2_EX1_DECISION_SPEC = deepFreeze({
+    id: 'P2-EX1-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-29/p2-ex1-decisions.v1.json',
+    sha256: '78d84607505c219222b91e76617d7cb70f0c6f4c0d70b79b526e7c619c0df9f6',
+});
+export const P2_EX1_STATEMENT_IDS = Object.freeze(['S1']);
+
+export const CO1_NONNET_DECISION_SPEC = deepFreeze({
+    id: 'CO1-NONNET-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-29/co1-nonnet-decisions.v1.json',
+    sha256: 'c8b9a7e6b572158c00134d35ed3e42c0abc383e68874de44860c0981320221f6',
+});
+export const CO1_NONNET_STATEMENT_IDS = Object.freeze(['S1']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -480,6 +501,16 @@ export const CONTRACTS = deepFreeze([
     contract('MDC-SCOPE007-FORM', 1, 'SCOPE007-FORM-DFR/1', 'SCOPE007-FORM', 'docs/planning/adoption/contracts-2026-12-27/DECISION_CONTRACT_SCOPE007_FORM_V1.md', '8744ad3b626d6386f4d88c6c3dbaf46704805626b4305380a3ba0e7fac683ba6', [
         { id: 'S7-DINGGUI08-CW62', statements: ['S1'], requires: [], title: 'Additive single-condition W3-DISP-22-DINGGUI_08_V2 ([thien_ma, thien_tuong]@menh AND loc_ton@(menh+1), PHASE5B_MING_W1, quantifier all, offset 1, hoa_loc removed) under separate contract prefix MDC-SCOPE007-FORM/1.' },
     ], { spec: SCOPE007_FORM_DECISION_SPEC, statementIds: SCOPE007_FORM_STATEMENT_IDS }),
+    // Phase 10B Scope-008 additive contracts (MDC-P2-SCOPE1/1, MDC-P2-EX1/1, MDC-CO1-NONNET/1).
+    contract('MDC-P2-SCOPE1', 1, 'P2-SCOPE1-DFR/1', 'P2-SCOPE1', 'docs/planning/adoption/contracts-2026-12-29/DECISION_CONTRACT_P2_SCOPE1_V1.md', '5299c97c914b4ece017c1f09708023feb6be6215126bbe991e7c1e8e7d5fd27b', [
+        { id: 'P2-SCOPE1-LISTED-PAIR-NEG', statements: ['S1'], requires: [], title: 'Capability-gated non-Menh J2:553-847 listed-pair negative settlement (DOES_NOT_APPLY only) clearing decisive SCOPE-1 ADD alternatives on complete COMPUTED charts while preserving all 35 NM-S1-B unlisted co-hosts as UNRESOLVED, Menh V1 isolation (MDC-D8A/1#D8A-SOLO), positive servedUnder meta.decisions, and 0 derived_fallback activations.' },
+    ], { spec: P2_SCOPE1_DECISION_SPEC, statementIds: P2_SCOPE1_STATEMENT_IDS }),
+    contract('MDC-P2-EX1', 1, 'P2-EX1-DFR/1', 'P2-EX1', 'docs/planning/adoption/contracts-2026-12-29/DECISION_CONTRACT_P2_EX1_V1.md', '7c37aec729fa3b6950805c5a1236e3fcf6a31235709f222892e33e5b95dc00ff', [
+        { id: 'P2-EX1-ENTRY-TAIL-EXCL', statements: ['S1'], requires: [], title: 'Capability-gated non-Menh J2:553-847 ENTRY_LEVEL adverse-tail EXCLUDED settlement (PAIR_LEVEL/NO_TAIL only; wholly excluding ENTRY_LEVEL-alternative competing-count units such as P2:cu_mon:tu_tuc:2) with per-profile L-10 convention union, 0 manufactured APPLIES, and preserved MDC-LEVELC/2 EXCLUDED fallback block.' },
+    ], { spec: P2_EX1_DECISION_SPEC, statementIds: P2_EX1_STATEMENT_IDS }),
+    contract('MDC-CO1-NONNET', 1, 'CO1-NONNET-DFR/1', 'CO1-NONNET', 'docs/planning/adoption/contracts-2026-12-29/DECISION_CONTRACT_CO1_NONNET_V1.md', '90d4af25717eafd8157d1f3ef883bf54f9202691592e817e398d401f0664503e', [
+        { id: 'CO1-OPPOSING-NONNET', statements: ['S1'], requires: [], title: 'Additive 11-palace non-Menh J2 bidirectional non-netting channel (netting:false, scoring:NONE, winner:null, order-invariant, solo/co-host/opposite strictly separated) with zero in-place waiver of the 162 frozen single-star CO-1 units, mandatory top-level exclusionSourceLines verification, clean-slate ordinal + atomic retirement anti-peer-shift discipline, and fresh b3-release-policy/3 editorial review.' },
+    ], { spec: CO1_NONNET_DECISION_SPEC, statementIds: CO1_NONNET_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -565,6 +596,9 @@ export const DK = Object.freeze({
     OD_SUP_FALLBACK_NEGCTRL_01: 'MDC-LEVELC/2#OD-SUP-FALLBACK-NEGCTRL-01',
     BR_MV_PAIR: 'MDC-BR-COMPLETE/1#BR-MV-PAIR',
     S7_DINGGUI08_CW62: 'MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62',
+    P2_SCOPE1_LISTED_PAIR_NEG: 'MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG',
+    P2_EX1_ENTRY_TAIL_EXCL: 'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL',
+    CO1_OPPOSING_NONNET: 'MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET',
 });
 
 export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([
@@ -609,6 +643,8 @@ export const P2_REACHABLE_DECISION_KEYS = Object.freeze([DK.L10, ...CONTRACTS.fi
 export const P2_CO_DISPATCH_REACHABLE_DECISION_KEYS = Object.freeze([...P2_REACHABLE_DECISION_KEYS, DK.SUP_BR].sort());
 /** Additive Quan Lộc r2 allowlist authorizing MDC-CT13/1#CO1-REPORT-BOTH strictly for side-by-side non-netting co-host disclosure (P2:liem_trinh:quan_loc:1 r2). */
 export const QUAN_LOC_R2_REACHABLE_DECISION_KEYS = Object.freeze([...P2_REACHABLE_DECISION_KEYS, DK.CO1_REPORT_BOTH].sort());
+/** Additive 11-palace CO1-NONNET allowlist authorizing MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET for future clean-slate ordinal :N units (never mutating P2_REACHABLE_DECISION_KEYS). */
+export const P2_CO1_NONNET_REACHABLE_DECISION_KEYS = Object.freeze([...QUAN_LOC_R2_REACHABLE_DECISION_KEYS, DK.CO1_OPPOSING_NONNET].sort());
 /** Spec bound by a contract's records (M3 contracts: DECISION_SPEC). */
 export const specOf = (contract) => contract?.spec ?? DECISION_SPEC;
 

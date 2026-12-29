@@ -2448,7 +2448,8 @@ export const V3_V2_SCOPE_EXTENSIONS=Object.freeze([
  Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json',sha256:'ab644e26b2bba0fdaea088432b09e0a0327f9b30b68f5e573dd015acb9d514d5'}),
  Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json',sha256:'7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577'}),
  Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json',sha256:'a5f8362242c57d8e37bb97bda5eb5990d3111736db4565c5d0bcada427009bf9'}),
- Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json',sha256:'453d81bcdaadcefd46782526f622a330464bb790ca52c8555401905b8878b50d'})]);
+ Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json',sha256:'453d81bcdaadcefd46782526f622a330464bb790ca52c8555401905b8878b50d'}),
+ Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-008.json',sha256:'192942cf22789a28618114e292705ce22dcb7b0b09ec956b8edb110252693021'})]);
 /**
  * Genesis scopes followed by each pinned extension with its exact bytes, in order; the first invalid extension ends the chain.
  * This mirror deliberately validates LESS than authorityV2.js parseV2ScopeExtension / effectiveV2Scope: it checks only the pinned bytes,

@@ -52,6 +52,12 @@ export const DELEGATION_INSTRUCTIONS = Object.freeze([Object.freeze({
     channel: 'chat with Antigravity session',
     ownerLogin: BOOTSTRAP_OWNER,
     verbatim: 'dùng Carbon high để quyết định thay owner nha',
+}), Object.freeze({
+    id: 'OWNER-DELEGATION-2026-12-29',
+    date: '2026-12-29',
+    channel: 'chat with Antigravity session',
+    ownerLogin: BOOTSTRAP_OWNER,
+    verbatim: 'Ok ủy quyền luôn cho Carbon High xử lý Scope-008 như Scope-006 và 007 đi, cập nhật lại prompt để Anti 1 chạy liên tục ko cần dừng chờ mình duyệt nha',
 })]);
 
 export const DELEGATED_KEYS = Object.freeze(['id', 'schema', 'decisionKind', 'status', 'decisionRef', 'statementsSelected', 'scope', 'delegation',

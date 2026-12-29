@@ -26,7 +26,8 @@ import { inspectAuthority, activeDecisions, authorityMode, simulationExtras, COM
 import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO, P2BR_DN_PALACES, CT13_DN_PALACES } from '../domainContracts/contracts.js';
 import { loadM3Units, m3UnitViewFromRaw } from '../domainContracts/m3Units.js';
 import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
-import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass } from '../domainContracts/d8Conventions.js';
+import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass, altName } from '../domainContracts/d8Conventions.js';
+import { DEFAULT_SCHOOL } from '../../../engine/schoolProfile.js';
 import { createD1Hook, createProfileNotBoundHook, evaluateSeatLabel, d1Disputes, D1_CONTRACT, P2BR_CONTRACT, p2BrightnessDisputes, isJ2BoundUnit } from '../domainContracts/d1Brightness.js';
 import { createD3Hook, hoaSlotsUsed, hoaGuardReasons, profileCells, profilePinsProblem, profileSetIdentity, lexicalGuardKinds, runtimeCastingProblem, D3_CONTRACT } from '../domainContracts/d3TuHoa.js';
 import { evaluateSupBrLeaf, loadSupportingBrightnessProfile, SUPBR_CONTRACT, SUPBR_CONTRACT_STARS } from '../domainContracts/supBr.js';
@@ -149,6 +150,69 @@ const MAJOR_STAR_SET = Object.freeze(new Set([
     'tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu',
     'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'thien_luong', 'that_sat', 'pha_quan',
 ]));
+const NON_MENH_PALACE_SET = Object.freeze(new Set([
+    'huynh_de', 'phu_the', 'tu_tuc', 'tai_bach', 'tat_ach',
+    'thien_di', 'no_boc', 'quan_loc', 'dien_trach', 'phuc_duc', 'phu_mau',
+]));
+const SCOPE1_CLEAR_ALTS = Object.freeze(new Set(['ADD', 'SOLO_GATE_REMOVE']));
+const EX1_CLEAR_ALTS = Object.freeze(new Set(['PAIR_LEVEL', 'NO_TAIL']));
+
+/**
+ * Capability-gated Scope-008 negative/exclusion convention settlement (MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG and
+ * MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL). Pure; never manufactures APPLIES and never mutates meta.decisions on POSITIVE runs.
+ * Enforces F-B1-03 (wholly excludes units carrying any ENTRY_LEVEL EX-1 alternative such as P2:cu_mon:tu_tuc:2),
+ * F-B1-04 (isJ2BoundUnit + DEFAULT_SCHOOL.id + MAJOR_STAR_SET + NON_MENH_PALACE_SET + !m3.units), and F-B1-05.
+ */
+export function applyScope008P2NegSettle(unit, core, ctx, meta = null) {
+    const scope1Active = ctx?.active?.has(DK.P2_SCOPE1_LISTED_PAIR_NEG) === true;
+    const ex1Active = ctx?.active?.has(DK.P2_EX1_ENTRY_TAIL_EXCL) === true;
+    if (!scope1Active && !ex1Active) return { core, cleared: [], keys: [] };
+    const hostStarId = unit?.anchors?.stars?.find((s) => s.role === 'host')?.starId ?? null;
+    const targetPalaceId = unit?.anchors?.palace?.functionPalaceId ?? null;
+    if (!unit || !isJ2BoundUnit(unit) || ctx.chartRef?.schoolId !== DEFAULT_SCHOOL.id
+        || !MAJOR_STAR_SET.has(hostStarId) || !NON_MENH_PALACE_SET.has(targetPalaceId)
+        || ctx.m3?.units?.has(unit.unitId)
+        || ctx.calendarCertainty !== 'COMPUTED' || ctx.inventory?.complete !== true) {
+        return { core, cleared: [], keys: [] };
+    }
+    const coreLeafReasons = core?.domainOverlay ? p2PendingLeafReasons(core) : [];
+    if ((core?.errors?.length ?? 0) > 0 || (core?.unresolved?.length ?? 0) > 0
+        || coreLeafReasons.length > 0 || (meta?.reasons?.length ?? 0) > 0 || (meta?.flags?.length ?? 0) > 0) {
+        return { core, cleared: [], keys: [] };
+    }
+    const convs = Array.isArray(core.conventions) ? core.conventions : [];
+    const altChecks = Array.isArray(core.alternativeChecks) ? core.alternativeChecks : [];
+    const uncompAlts = Array.isArray(core.uncomputableAlternatives) ? core.uncomputableAlternatives : [];
+    const cleared = [];
+    const keys = [];
+    if (scope1Active && core.result === 'DOES_NOT_APPLY' && convs.includes('SCOPE-1')) {
+        const brokenScope1 = uncompAlts.some((u) => u.convention === 'SCOPE-1' && u.alternativeMissing !== true);
+        const decisiveScope1 = altChecks.filter((c) => c.convention === 'SCOPE-1' && c.decisive === true);
+        if (!brokenScope1 && decisiveScope1.length > 0
+            && decisiveScope1.every((c) => c.side === 'condition' && SCOPE1_CLEAR_ALTS.has(altName(c.alternative)))) {
+            cleared.push('SCOPE-1');
+            keys.push(DK.P2_SCOPE1_LISTED_PAIR_NEG);
+        }
+    }
+    if (ex1Active && core.result === 'EXCLUDED' && convs.includes('EX-1')) {
+        const brokenEx1 = uncompAlts.some((u) => u.convention === 'EX-1' && u.alternativeMissing !== true);
+        const allEx1 = altChecks.filter((c) => c.convention === 'EX-1');
+        const hasEntryLevelAlt = allEx1.some((c) => altName(c.alternative) === 'ENTRY_LEVEL');
+        const decisiveEx1 = allEx1.filter((c) => c.decisive === true);
+        if (!brokenEx1 && !hasEntryLevelAlt && decisiveEx1.length > 0
+            && decisiveEx1.every((c) => c.side === 'exclusion' && EX1_CLEAR_ALTS.has(altName(c.alternative)))) {
+            cleared.push('EX-1');
+            keys.push(DK.P2_EX1_ENTRY_TAIL_EXCL);
+        }
+    }
+    if (!cleared.length) return { core, cleared: [], keys: [] };
+    const clearedSet = new Set(cleared);
+    return {
+        core: { ...core, conventions: convs.filter((c) => !clearedSet.has(c)) },
+        cleared: cleared.sort(),
+        keys: keys.sort(),
+    };
+}
 const SUPBR_STAR_SET = Object.freeze(new Set(SUPBR_CONTRACT_STARS));
 
 function hasExactMvPairLeaf(tree, { excludeThaiDuongPalaces = null, majorOnly = false } = {}) {
@@ -846,18 +910,19 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const leafHook = compose(brHook, supSetHook, supGrpHook, supCtxHook);
     const pinProblem = pending.includes(DK.L10) && slots.length ? profilePinsProblem() : null;
     const l10 = pending.includes(DK.L10) && slots.length > 0 && !pinProblem;
-    let base, merge = null, hoaGuards = [];
+    let base, merge = null, hoaGuards = [], d3UniqueRuns = null;
     if (l10) {
         const lexical = lexicalGuardKinds(unit.statement.clause);
         const guards = { huaX: info.hoaLexicalAlternative === true, generic: lexical.generic, temporal: lexical.temporal, temporalSlots: lexical.temporalSlots };
         hoaGuards = hoaGuardReasons(unit, guards);
-        const { runs } = evalD3Profiles({
+        const { runs, uniqueRuns } = evalD3Profiles({
             slots,
             natalStem: ctx.natalStem,
             canDedupe: ctx.canDedupeD3 === true,
             makeHook: (p) => compose(createD3Hook(p, { layer: 'NATAL', guards }), leafHook),
             evaluateHook: (h) => overlay(h),
         });
+        d3UniqueRuns = uniqueRuns;
         merge = mergeProfiles(runs, ctx.natalStem, slots);
         base = merge.merged;
     } else base = overlay(leafHook);
@@ -894,6 +959,25 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     if (d1Rows.length) meta.attribution = { leaves: d1Rows.map((r) => ({ side: r.side, path: r.path, state: r.contract.state, ...r.contract.attribution })) };
     if (merge?.agree) meta.attribution = { ...(meta.attribution ?? {}), tuHoa: { profiles: D3_PROFILE_ORDER, rule: D3_CONTRACT, ...profileSetIdentity() } };
     meta.lifted = true; meta.liftedFrom = base.domainOverlay.authorityError.code;
+    if (!POSITIVE.has(base.result) && (active.has(DK.P2_SCOPE1_LISTED_PAIR_NEG) || active.has(DK.P2_EX1_ENTRY_TAIL_EXCL))) {
+        if (l10 && Array.isArray(d3UniqueRuns) && d3UniqueRuns.length) {
+            const settledRuns = d3UniqueRuns.map((r) => applyScope008P2NegSettle(unit, r, ctx, meta));
+            const mergedConventions = [...new Set(settledRuns.flatMap((s) => s.core.conventions ?? []))].sort();
+            const mergedSet = new Set(mergedConventions);
+            const cleared = [...new Set(settledRuns.flatMap((s) => s.cleared))].filter((c) => !mergedSet.has(c)).sort();
+            base = { ...base, conventions: mergedConventions };
+            if (cleared.length) {
+                const keys = cleared.map((c) => (c === 'SCOPE-1' ? DK.P2_SCOPE1_LISTED_PAIR_NEG : DK.P2_EX1_ENTRY_TAIL_EXCL)).sort();
+                meta.details.p2ConventionSettlement = { cleared, keys };
+            }
+        } else {
+            const settled = applyScope008P2NegSettle(unit, base, ctx, meta);
+            if (settled.cleared.length) {
+                base = settled.core;
+                meta.details.p2ConventionSettlement = { cleared: settled.cleared, keys: settled.keys };
+            }
+        }
+    }
     return { ...strip(base), result: POSITIVE.has(base.result) ? 'APPLIES_UNDER_CONVENTION' : base.result, domainContracts: meta };
 }
 
@@ -937,6 +1021,7 @@ function evaluateUnderCapability(handles, chartHandle, capability, options) {
         inventory: mainStarInventory(chartInfo.chart),
         castingProblem: (() => { let memo; return () => (memo === undefined ? (memo = runtimeCastingProblem(chartInfo.natal)) : memo); })(),
     };
+    const p2NegSettleOnly = options !== null && typeof options === 'object' && options.p2NegSettleOnly === true;
     return channel.evaluateBatchWithIntrinsic(handles, chartHandle, (handle) => {
         const info = inspectPreparedP2Unit(handle);
         const rawSourceArchive = info?.unit?.unitId === 'M3:menh:that_sat:09a' ? preparedP2Data(handle)?.sourceArchive : null;
@@ -944,8 +1029,29 @@ function evaluateUnderCapability(handles, chartHandle, capability, options) {
             && info?.unit?.provenance?.unitDigest === ISOLATED_THAT_SAT_09A_UNIT_DIGEST
             && reviewedDigest(rawSourceArchive) === ISOLATED_THAT_SAT_09A_UNIT_DIGEST;
         const view = info ? (isIsolated09a ? m3UnitViewFromRaw(rawSourceArchive, 'W2B') : m3.units.get(info.unit.unitId)) : null;
+        if (p2NegSettleOnly) {
+            const base = evaluateV3Applicability(handle, chartHandle);
+            if (!info?.pendingDecisions?.length && !view && info?.unit && (active.has(DK.P2_SCOPE1_LISTED_PAIR_NEG) || active.has(DK.P2_EX1_ENTRY_TAIL_EXCL))) {
+                const settled = applyScope008P2NegSettle(info.unit, base, ctx, null);
+                if (settled.cleared.length) {
+                    const meta = metaOf(ctx, { details: { p2ConventionSettlement: { cleared: settled.cleared, keys: settled.keys } } });
+                    return { ...settled.core, domainContracts: meta };
+                }
+            }
+            return base;
+        }
         if (info?.pendingDecisions?.length) return p2Intrinsic(handle, info, ctx); // palace-family unit waiting on decision keys (checked first)
-        if (!view) return evaluateV3Applicability(handle, chartHandle); // legacy P2 / Ref001 / P3 / P4 / READY palace units: untouched
+        if (!view) {
+            const base = evaluateV3Applicability(handle, chartHandle);
+            if (info?.unit && (active.has(DK.P2_SCOPE1_LISTED_PAIR_NEG) || active.has(DK.P2_EX1_ENTRY_TAIL_EXCL))) {
+                const settled = applyScope008P2NegSettle(info.unit, base, ctx, null);
+                if (settled.cleared.length) {
+                    const meta = metaOf(ctx, { details: { p2ConventionSettlement: { cleared: settled.cleared, keys: settled.keys } } });
+                    return { ...settled.core, domainContracts: meta };
+                }
+            }
+            return base;
+        }
         return m3Intrinsic(handle, view, info, ctx);
     }, capability);
 }
