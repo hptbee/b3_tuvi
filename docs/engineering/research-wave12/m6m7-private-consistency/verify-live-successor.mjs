@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildWave12ConsistencyReport, REPORT_PATH } from './build-and-verify.mjs';
 
 export const HISTORICAL_DIGEST = 'b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7';
-export const REFRESHED_DIGEST = 'b84195fb714abb7bac82ed7f254dac0d9be304c6a09d8eb709eedd28b3e444fd';
+export const REFRESHED_DIGEST = '395be95ec6387725560f1d769ccee6ad6e1788c717d5564aa9c718f62fb964ef';
 export const HISTORICAL_REPORT_PATH = fileURLToPath(new URL('./m6m7-consistency-report.pr986.snapshot.json', import.meta.url));
 const canonical = value => Array.isArray(value) ? value.map(canonical)
     : value !== null && typeof value === 'object'
@@ -29,6 +29,7 @@ export const W12_C06_POST_P9C_K1_SYNTHESIS_DIGEST = 'f0cf8a35233d985d9f728085f2a
 export const W12_C06_POST_P10E_M2_SYNTHESIS_DIGEST = '85eb3138f96a7d8e40585375059cdbe8bb391c308f09f1fb66cde7440825d83f';
 export const W12_C06_POST_P11A_REV84_SYNTHESIS_DIGEST = '57f59ee2e9f10858b4af0c8c54c364d4859565648d8584ec563dec476075d5e0';
 export const W12_C06_POST_P11B_SYNTHESIS_DIGEST = '24b8ec3adf37a12a494a2b765b5127274347db38131890cbe4b8160321443a63';
+export const W12_C06_POST_P12A_REV85_SYNTHESIS_DIGEST = '7f79fcf0a4dc13e9a813ad12ce4954d4902a7977373554695782e28ca8e16ed6';
 const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
 
 // The original PR #986 snapshot and refreshed report are authenticated separately.
@@ -81,6 +82,7 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
                         || caseRest.synthesisDigest === W12_C06_POST_P10E_M2_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_P11A_REV84_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_P11B_SYNTHESIS_DIGEST
+                        || caseRest.synthesisDigest === W12_C06_POST_P12A_REV85_SYNTHESIS_DIGEST
                     )
                 ) {
                     return { ...caseRest, synthesisDigest: W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST };

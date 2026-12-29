@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_phu:phuc_duc:1",
+  "starId": "v3u-UDI6dGhhaV9waHU6cGh1Y19kdWM6MQ",
+  "reviewedDigest": "8cbc6e21311a2277b9284c07d94d43e758276af7e613051c9a8159a0814e2f2f",
+  "allegedDefect": "Phase 12A Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:thai_phu:phuc_duc:1 (thai_phu at phuc_duc): base template shares pairwise Dice >= 0.80 across palaces and carries unattested Tuần/Triệt in exclusionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 12A Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:thai_phu:phuc_duc:1 (thai_phu at phuc_duc): base template shares pairwise Dice >= 0.80 across palaces and carries unattested Tuần/Triệt in exclusionVi.",
+      "evidence": "Independent Gemini Carbon High Phase 12A quality audit and editorial verification (0b5dcaa8-f290-4062-8449-477d94eecf67) verified v3-release.v1.json record v3u-UDI6dGhhaV9waHU6cGh1Y19kdWM6MQ at base digest 8cbc6e21311a2277b9284c07d94d43e758276af7e613051c9a8159a0814e2f2f.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a clean-room text-only post_release_correction differentiating thai_phu at phuc_duc concretely within the released general star basis without unattested Tuần/Triệt so within-family Dice stays strictly < 0.50 within <= 599 served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "0b5dcaa8-f290-4062-8449-477d94eecf67"
+  },
+  "reviewedAt": "2026-12-29T15:55:00Z"
+}
