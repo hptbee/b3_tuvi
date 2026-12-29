@@ -425,6 +425,31 @@ function collectSeedInputs() {
         { year: 1970, month: 3, day: 3, hour: 20, gender: 1 }, // P2:thien_phu:phuc_duc:2
         { year: 1970, month: 11, day: 3, hour: 18, gender: 1 }, // P2:vu_khuc:tai_bach:6
         { year: 1970, month: 5, day: 27, hour: 18, gender: 1 }, // P2:tham_lang:phu_the:4
+        // Phase 12B (major-p12b-j2-expansion witnesses outside default grid)
+        { year: 1974, month: 7, day: 5, hour: 8, gender: 1 }, // P2:thien_phu:tai_bach:6
+        { year: 1980, month: 4, day: 15, hour: 4, gender: 1 }, // P2:tu_vi:quan_loc:5
+        { year: 1971, month: 12, day: 9, hour: 18, gender: 1 }, // P2:liem_trinh:phu_mau:3
+        { year: 1976, month: 6, day: 15, hour: 10, gender: 1 }, // P2:vu_khuc:phuc_duc:3
+        { year: 1976, month: 7, day: 15, hour: 20, gender: 1 }, // P2:thai_am:tai_bach:7
+        { year: 1977, month: 2, day: 15, hour: 8, gender: 1 }, // P2:thai_duong:tai_bach:4
+        { year: 1976, month: 3, day: 15, hour: 18, gender: 1 }, // P2:thien_co:tu_tuc:8
+        { year: 1976, month: 10, day: 15, hour: 0, gender: 1 }, // P2:tham_lang:tu_tuc:3
+        { year: 1976, month: 11, day: 15, hour: 12, gender: 1 }, // P2:that_sat:no_boc:2
+        { year: 1974, month: 4, day: 15, hour: 4, gender: 1 }, // P2:tu_vi:phuc_duc:4
+        { year: 1974, month: 12, day: 15, hour: 16, gender: 1 }, // P2:liem_trinh:phuc_duc:6
+        { year: 1974, month: 2, day: 15, hour: 22, gender: 1 }, // P2:that_sat:phuc_duc:2
+        { year: 1974, month: 3, day: 15, hour: 20, gender: 1 }, // P2:thai_duong:dien_trach:2
+        { year: 1974, month: 11, day: 15, hour: 4, gender: 1 }, // P2:thien_tuong:tat_ach:2
+        { year: 1970, month: 4, day: 15, hour: 16, gender: 1 }, // P2:liem_trinh:phuc_duc:7
+        { year: 1972, month: 2, day: 15, hour: 14, gender: 1 }, // P2:tu_vi:thien_di:3
+        { year: 1970, month: 6, day: 15, hour: 12, gender: 1 }, // P2:thien_co:phuc_duc:6
+        { year: 1971, month: 6, day: 15, hour: 2, gender: 1 }, // P2:thien_dong:phuc_duc:4
+        { year: 1971, month: 11, day: 15, hour: 0, gender: 1 }, // P2:tu_vi:dien_trach:3
+        { year: 1972, month: 9, day: 15, hour: 6, gender: 1 }, // P2:pha_quan:dien_trach:2
+        { year: 1970, month: 2, day: 15, hour: 14, gender: 1 }, // P2:thien_phu:phuc_duc:4
+        { year: 1971, month: 4, day: 15, hour: 22, gender: 1 }, // P2:vu_khuc:phuc_duc:4
+        { year: 1971, month: 1, day: 15, hour: 16, gender: 1 }, // P2:thien_co:huynh_de:3
+        { year: 1973, month: 10, day: 15, hour: 22, gender: 1 }, // P2:thai_duong:tu_tuc:2
     ]) addInput(input);
     return [...unique.values()];
 }
@@ -582,11 +607,11 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1539/1539 released V3 units serve on real ENGINE_CAST charts (withheld 21/21 unserved; 0/21 WITHHELD served)', () => {
+test('full 1587/1587 released V3 units serve on real ENGINE_CAST charts (withheld 21/21 unserved; 0/21 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1539);
-    assert.equal(releasedCandidates.length, 1539);
+    assert.equal(defaultV3Release.releasedCount(), 1587);
+    assert.equal(releasedCandidates.length, 1587);
     assert.equal(withheldCandidates.length, 21);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
@@ -665,7 +690,7 @@ test('full 1539/1539 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1528, `expected 1528 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1576, `expected 1576 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses

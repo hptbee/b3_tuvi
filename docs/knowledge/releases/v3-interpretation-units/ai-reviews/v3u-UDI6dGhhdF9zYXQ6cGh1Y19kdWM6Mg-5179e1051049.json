@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6Mg",
+  "reviewedDigest": "5179e1051049cc367ef1481f7dde0e9973f8d3aa554d72071e274766c05d5dc2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T16:40:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:that_sat:phuc_duc:2",
+          "text": "Verified directly against cited Tử Vi Đẩu Số Toàn Thư (Juan 2) clause and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:that_sat:phuc_duc:2 (314w <= 599w) across all 7 rubric dimensions: faithful to J2:803–804 (紫微同先勞後逸，末年方如意遂心) preserving mixed early-toil/late-fulfillment polarity and clean scope separation from the adjacent female solo clause, exact Tỵ/Hợi co-host geometry, 1:1 AST-to-prose parity (6-malefic exclusion, opposite-palace 6-malefic UNRESOLVED guard, 7-auspicious-star UNRESOLVED guard), and accurate J2:790 absence-of-reciprocal note; 0 raw Hán, 0 internal IDs, 0 Rule G violations, UNRESOLVED source/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://13c8f654-f74e-48c5-bc68-62d7d920abdd (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=e60c8c64280d5daa59024efac9523cf6ce754784807103b7ee43002ade9e80e7; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

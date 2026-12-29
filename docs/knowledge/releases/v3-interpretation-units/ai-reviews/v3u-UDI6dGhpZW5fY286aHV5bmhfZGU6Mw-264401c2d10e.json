@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286aHV5bmhfZGU6Mw",
+  "reviewedDigest": "264401c2d10e6a07db09364b1f086d04b974f3e63ba0b7fab7b6cd09804ee860",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T16:40:32Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_co:huynh_de:3",
+          "text": "Verified directly against cited Tử Vi Đẩu Số Toàn Thư (Juan 2) clause and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 dimensions: faithfully renders J2:555 Thiên Lương đồng nhị nhân at Huynh Đệ (neutral, Thìn/Tuất co-host geometry exact), maintains 1:1 AST-to-prose parity across the 6-malefic host exclusion, opposite-palace malefic UNRESOLVED hold, and 5-star J2 Huynh Đệ supporting-star CO-1 UNRESOLVED hold, discloses reciprocal J2:565 without netting, cites J2-555 and J2-565 in sentenceMap, and satisfies Rule G and UNRESOLVED provenance/rights hygiene (299w <= 599w).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1ffe6229-49e9-40a4-a704-f502cedc3c4b (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=4e3b72d12e55948468a76a265cc18b2f4e1364ee969ddb268cc82cc1a4950063; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

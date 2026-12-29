@@ -103,19 +103,19 @@ const P11B_POSITIVE_WITNESSES = Object.freeze([
   { unitId: 'P2:thien_phu:phuc_duc:2', pos: { year: 1970, month: 3, day: 3, hour: 20, gender: 1 } },
 ]);
 
-test('1: canonical release counts (1560/1539/21), 33/42 P11B released, 9/42 honestly AI_REJECTED/WITHHELD, and zero new AUTHORITY_V2 keys', () => {
+test('1: canonical release counts (1608/1587/21), 33/42 P11B released, 9/42 honestly AI_REJECTED/WITHHELD, and zero new AUTHORITY_V2 keys', () => {
   assert.ok(P11B_COHORT, 'major-p11b-p4 cohort must be registered');
   assert.equal(P11B_COHORT.unitIds.length, 42);
   assert.equal(P11B_RELEASED_IDS.length, 33);
   assert.equal(P11B_WITHHELD_IDS.length, 9);
 
-  assert.equal(RELEASE_DOC.candidates.length, 1560);
+  assert.equal(RELEASE_DOC.candidates.length, 1608);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1539);
+  assert.equal(released.length, 1587);
   assert.equal(withheld.length, 21);
-  assert.equal(LEDGER_DOC.entries.length, 1560);
-  assert.equal(defaultV3Release.releasedCount(), 1539);
+  assert.equal(LEDGER_DOC.entries.length, 1608);
+  assert.equal(defaultV3Release.releasedCount(), 1587);
 
   // Exact 21 withheld IDs with ZERO publicContent
   const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();
@@ -235,12 +235,12 @@ test('2: all 33/33 released P11B units serve live on real ENGINE_CAST charts, P2
 test('3: strict V3 prose hygiene passes globally with 0 offenders and exact stratum totals after Phase 11B', () => {
   const result = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(result.ok, true);
-  assert.equal(result.counts.released, 1539);
+  assert.equal(result.counts.released, 1587);
   assert.equal(result.counts.withheld, 21);
   assert.equal(result.counts.offendingUnits, 0);
-  assert.equal(result.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 439);
+  assert.equal(result.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
   assert.equal(result.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, 225);
   assert.equal(result.metrics.disclosureToBodyRatio.strata.LEVEL_C.count, 847);
   assert.equal(result.metrics.disclosureToBodyRatio.strata.FORMATION.count, 28);
-  assert.equal(439 + 225 + 847 + 28, 1539);
+  assert.equal(487 + 225 + 847 + 28, 1587);
 });
