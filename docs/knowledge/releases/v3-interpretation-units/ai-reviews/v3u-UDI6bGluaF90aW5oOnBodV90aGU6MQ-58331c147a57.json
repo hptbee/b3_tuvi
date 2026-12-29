@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGluaF90aW5oOnBodV90aGU6MQ",
+  "reviewedDigest": "58331c147a57d3c277ad6bce6623afc97b52717a4f1bc09be3cd0e80f40ec2f3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:37:45Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:linh_tinh:phu_the:1",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved remediated REVISIONS-82 rev 3 P2:linh_tinh:phu_the:1 (digest 58331c147a57...). Independently verified against REVISIONS-82.staged.json, supporting-star-release.v1.json (linh_tinh, digest 9d0b566f...), supporting-general-basis-79.txt, v3-p2-supporting-levelc-rem-1/units.json, and MDC-LEVELC/1#OD-SUP-DERIVED-01. Strict clean-room fidelity verified: exact recorded traits (tính độc, hình thần phá tướng, tức diện mạo có tì vết, nhưng cũng gan dạ, xuất chúng), exact favourable modifiers (tuổi Dần/Ngọ/Tuất, cung Vượng, nhập Miếu gặp Tham Lang/Vũ Khúc, hội Tử Vi/Thiên Phủ/Tả Phù/Hữu Bật, Tứ sát gặp cát tinh) and unsoftened unfavourable modifiers (đất hãm hình thương/yểu chiết/ly tổ with non-predictive framing, Tứ sát gặp hung tinh là điều kỵ thành xấu, Kình Dương gặp Hỏa Tinh/Linh Tinh hạ cách), zero Tuần/Triệt, zero unattested star lists, zero uncited J2:597/598 mentions, concise 548-word card (max cross-palace Dice 0.330 < 0.8), Rule G caution, and UNRESOLVED sourceAuthentication/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://14432927-244a-4131-b299-d4d04c0b226d (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c431700a48bbf3218144600728b68cde2c2965543ebce005b8b12298d02c712e; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

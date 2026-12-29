@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1X3RoZTo0",
+  "reviewedDigest": "186bd2fd1d5f7d7ce0deb3212e2ea00389240f52943409d212c195678f1a03a8",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:35:58Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_tuong:phu_the:4",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. Independently verified P2:thien_tuong:phu_the:4 (digest 186bd2fd1d5f) against derived-juan2.txt J2:588 (clause 廉貞同入廟免刑), Thiên Tướng J2:314-319 brightness table (confirming Thiên Tướng 入廟 with Liêm Trinh at Tý/Ngọ), Liêm Trinh J2:583 (confirming no reciprocal Thiên Tướng clause), and MDC-P2BR/1#P2-BR. Matches AST 1:1 for thien_tuong+liem_trinh at phu_the with thien_tuong grade M, separates J2 brightness evaluation from Tân Biên chart display (BR-ATTRIBUTION/1), aligns 6-malefic exclusion, opposite-malefic and 7-star Phu Thê CO-1 UNRESOLVED gates, and trine non-evaluation, passes Rule-G and prose hygiene, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1bd7dee3-97e5-476b-b552-b41bb1d430cd (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=6f530b4534506dc24a42f59492469a7f5fe33c282673a00815ff9e864a77f793; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -177,6 +177,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "1c7fb77f82343d9a7bc25a3fb1aab4cb95417552044b87c3f599d9c6a9d2aab8",
  "a423499670e03d591db0df9007d732399c879e29a685943a940ed8310eba53f9",
  "adf8dd004d25b4c195f1d0d9fe9f5aa8797a493cf318bdc376ed5f78c3df87b0",
+ // Phase 10F Priority-4 Quan Lộc Scope-006 Category-B P3 formations (2 units: minh_chau_xuat_hai_quan_loc, nguyet_lang_thien_mon_quan_loc).
+ "5431043ad8e378ddaf911f49b7dd97849c89823355bd9ebf0c3a9b1ef15957c2",
+ "e85d6a394718f64414527df6df2c9f828e62c63b71f5acca70556ae28b9831d6",
  // Phase C2 Wave EXP-1 explicit pure-J2 supporting contextual upgrade units unlocked under Scope-004 (9 registered atomic units / 5 cells).
  "5d31b0ccd2bf4f8a4860f1b90c2991558ad5ca0a6141d37c52cecce599384404","5d0ec88007e103c905816ed0bc7e5cb457d486cfef15cf874a8066d13df50f6d","2a2338e0502c59c2674700e6f3ca7fd5b370aaea27c89762f6a0eadbf68a9302","f7cdff33364ac4f760da873ae00a6474e0633ad702d084c21e2c517c0290e8be","228f727630d0f0466c447f4e790e60e9265a0206494287f9d71f1298e0a5d10b","bd434dab4be02810fcaa5c994823c8c89424cb8deb55155158b7304b74ef9751","cf6ab3e2a393b3fbb5247e9833a9a0317daac1af7970c135734982fbbe2cfbb2","3ee36bd1a41bc3c99d7d8c9a0be3102439ad63245c314350361221137f7046bd","6b5689b005a00b465f2ca0569509d624ab5ff37ae243cc4d1a5badf85d080c79",
  // Phase B1-B2 Major-Star Completion cohorts (MDC-CT13/1 explicit + MDC-LEVELC-MAJOR/1 clean-room derived), table-driven via majorCompletionCohorts.js.
@@ -216,7 +219,9 @@ const P3_FORMATION_DEFINITION_DIGESTS=Object.freeze({
  'P3:formation:am_loc:1':'21c6f26c122365b4ea306871bd76958ee5236af111fdc9e299c882bc3d658ea6',
  'P3:formation:minh_chau_xuat_hai:1':'b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b',
  'P3:formation:nguyet_lang_thien_mon:1':'7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de',
- 'P3:formation:nhat_nguyet_tat_ach_menh:1':'55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a'
+ 'P3:formation:nhat_nguyet_tat_ach_menh:1':'55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a',
+ 'P3:formation:minh_chau_xuat_hai_quan_loc:1':'b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b',
+ 'P3:formation:nguyet_lang_thien_mon_quan_loc:1':'7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de'
 });
 const P3_D2_BASE_DECISIONS=Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT']);
 const P3_D2P3_DECISIONS=Object.freeze([...P3_D2_BASE_DECISIONS,'MDC-D2P3/1#D2P-3']);
@@ -247,7 +252,9 @@ const P3_FORMATION_REQUIRED_DECISIONS_BY_UNIT=Object.freeze({
  'P3:formation:am_loc:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-D3/1#L-10']),
  'P3:formation:minh_chau_xuat_hai:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),
  'P3:formation:nguyet_lang_thien_mon:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),
- 'P3:formation:nhat_nguyet_tat_ach_menh:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG'])
+ 'P3:formation:nhat_nguyet_tat_ach_menh:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),
+ 'P3:formation:minh_chau_xuat_hai_quan_loc:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),
+ 'P3:formation:nguyet_lang_thien_mon_quan_loc:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG'])
 });
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
 const FROZEN_RECORD_PROBLEM=new WeakMap();

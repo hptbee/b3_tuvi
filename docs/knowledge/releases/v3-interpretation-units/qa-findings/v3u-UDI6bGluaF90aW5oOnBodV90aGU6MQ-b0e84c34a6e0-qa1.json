@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:linh_tinh:phu_the:1",
+  "starId": "v3u-UDI6bGluaF90aW5oOnBodV90aGU6MQ",
+  "reviewedDigest": "b0e84c34a6e01da4b7ddfe4a87dfed42acaa41e5b4b2380ffea0534cf36ea60a",
+  "allegedDefect": "Phase 9H blind A/B review (P9H-AB-105) flagged explanation_of_modifiers=1/2 on P2:linh_tinh:phu_the:1; base Level-C card omits exact recorded Linh Tinh general-profile traits and modifiers from supporting-star-release.v1.json.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 9H blind A/B review (P9H-AB-105) flagged explanation_of_modifiers=1/2 on P2:linh_tinh:phu_the:1; base Level-C card omits exact recorded Linh Tinh general-profile traits and modifiers from supporting-star-release.v1.json.",
+      "evidence": "Independent Gemini Carbon High Phase 9H blind A/B review session 7f3595fa-a4c4-419b-99a0-0d21a16eea10 (P9H-AB-105) evaluated v3-release.v1.json record v3u-UDI6bGluaF90aW5oOnBodV90aGU6MQ at digest b0e84c34a6e01da4b7ddfe4a87dfed42acaa41e5b4b2380ffea0534cf36ea60a against supporting-star-release.v1.json.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a clean-room text-only post_release_correction restoring exact recorded Linh Tinh traits and favourable/unfavourable modifiers from supporting-star-release.v1.json within <= 599 words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "7f3595fa-a4c4-419b-99a0-0d21a16eea10"
+  },
+  "reviewedAt": "2026-12-28T18:50:21Z"
+}

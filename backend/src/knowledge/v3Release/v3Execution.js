@@ -131,7 +131,7 @@ const P3_FORMATION_SPECS=Object.freeze({
  'P3:formation:nhat_nguyet_tat_ach:1':Object.freeze({
   tier:'TIER_3_SCOPE006_W1EXT',definitionId:'W3-GATED-03-COMBO_45',formationId:'combo_45',
   definitionDigestV1:'55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a',
-  anchorPalaceId:'tat_ach',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
+  anchorPalaceId:'tat_ach',requireAnchorPalaceMatch:'LUMINARY_KHONG_TAT_ACH',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
   requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),cohort:'docs/engineering/release-preparation/p3-formations-w12/nhat-nguyet-tat-ach/candidate.authored.json',primarySourceId:'W1-TONGYUAN-D-152',passageDigest:'2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9',requiredSuffixes:Object.freeze(['S6-D2P8-OPS','S6-SP01-KONG'])
  }),
  'P3:formation:khoi_viet_giap_menh:1':Object.freeze({
@@ -211,6 +211,18 @@ const P3_FORMATION_SPECS=Object.freeze({
   definitionDigestV1:'55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a',
   anchorPalaceId:'menh',requireAnchorPalaceMatch:'LUMINARY_KHONG_MENH',researchDecision:'AI_ACCEPTED',formulaComparison:'MATCH',
   requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),cohort:'docs/engineering/release-preparation/p3-formations-p9e4/nhat-nguyet-tat-ach-menh/candidate.authored.json',primarySourceId:'W1-TONGYUAN-D-152',passageDigest:'2f89f00ee302d22689028c7d9c6916de11e3943af541cf36e67ed51a290fa4f9',requiredSuffixes:Object.freeze(['S6-D2P8-OPS','S6-SP01-KONG'])
+ }),
+ 'P3:formation:minh_chau_xuat_hai_quan_loc:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_TB',definitionId:'FD-P3-06',formationId:'combo_06',
+  definitionDigestV1:'b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b',
+  anchorPalaceId:'quan_loc',requireAnchorPalaceMatch:'THAI_AM_TY_QUAN_LOC',researchDecision:'AI_ACCEPTED',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),requiredSuffixes:Object.freeze(['S6-D2P3-EXT','S6-D2P7-PREFACE','S6-D2P8-OPS','S6-SP01-KONG'])
+ }),
+ 'P3:formation:nguyet_lang_thien_mon_quan_loc:1':Object.freeze({
+  tier:'TIER_3_SCOPE006_TB',definitionId:'FD-04',formationId:'combo_09',
+  definitionDigestV1:'7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de',
+  anchorPalaceId:'quan_loc',requireAnchorPalaceMatch:'THAI_AM_HOI_QUAN_LOC',researchDecision:'AI_ACCEPTED',
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),requiredSuffixes:Object.freeze(['S6-D2P7-PREFACE','S6-D2P8-OPS','S6-SP01-KONG'])
  })
 });
 const REF001_EXECUTED_SET=new Set(REF001_EXECUTED_IDS);
@@ -577,14 +589,21 @@ export function createPublishedP2Executor(root,{capability=null}={}){
     }
     if(effectiveStatus==='APPLIES'&&spec.requireAnchorPalaceMatch){
      const menh=fChart.palaces?.find(p=>p.functionId==='menh');
+     const quanLoc=fChart.palaces?.find(p=>p.functionId==='quan_loc');
+     const tatAch=fChart.palaces?.find(p=>p.functionId==='tat_ach');
      if(spec.requireAnchorPalaceMatch==='THAI_AM_TY'){
       if(!(menh?.branchId===1&&menh.stars?.some(s=>s.starId==='thai_am')))effectiveStatus='DOES_NOT_APPLY';
      }else if(spec.requireAnchorPalaceMatch==='THAI_AM_HOI'){
       if(!(menh?.branchId===12&&menh.stars?.some(s=>s.starId==='thai_am')))effectiveStatus='DOES_NOT_APPLY';
-     }else if(spec.requireAnchorPalaceMatch==='LUMINARY_KHONG_MENH'){
-      const hasLum=Boolean(menh?.stars?.some(s=>s.starId==='thai_duong'||s.starId==='thai_am'));
-      const hasDiaKhong=Boolean(menh?.stars?.some(s=>s.starId==='dia_khong'));
-      const hasTuanTriet=menh?.isTuan===true||menh?.isTriet===true;
+     }else if(spec.requireAnchorPalaceMatch==='THAI_AM_TY_QUAN_LOC'){
+      if(!(quanLoc?.branchId===1&&quanLoc.stars?.some(s=>s.starId==='thai_am')))effectiveStatus='DOES_NOT_APPLY';
+     }else if(spec.requireAnchorPalaceMatch==='THAI_AM_HOI_QUAN_LOC'){
+      if(!(quanLoc?.branchId===12&&quanLoc.stars?.some(s=>s.starId==='thai_am')))effectiveStatus='DOES_NOT_APPLY';
+     }else if(spec.requireAnchorPalaceMatch==='LUMINARY_KHONG_MENH'||spec.requireAnchorPalaceMatch==='LUMINARY_KHONG_TAT_ACH'){
+      const anchor=spec.requireAnchorPalaceMatch==='LUMINARY_KHONG_MENH'?menh:tatAch;
+      const hasLum=Boolean(anchor?.stars?.some(s=>s.starId==='thai_duong'||s.starId==='thai_am'));
+      const hasDiaKhong=Boolean(anchor?.stars?.some(s=>s.starId==='dia_khong'));
+      const hasTuanTriet=anchor?.isTuan===true||anchor?.isTriet===true;
       if(!hasLum)effectiveStatus='DOES_NOT_APPLY';
       else if(!hasDiaKhong&&!markersKnown)effectiveStatus='UNRESOLVED';
       else if(!hasDiaKhong&&!hasTuanTriet)effectiveStatus='DOES_NOT_APPLY';

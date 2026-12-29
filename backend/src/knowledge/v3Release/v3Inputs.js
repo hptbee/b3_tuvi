@@ -3161,6 +3161,42 @@ export const V3_P3_FORMATION_REGISTRATIONS=Object.freeze([
   ...D2_ADOPTION_V2_PIN,
   ...SCOPE006_ADOPTION_V2_PIN,
   requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG'])
+ }),
+ Object.freeze({
+  cohortId:'p3-p10f-minh-chau-xuat-hai-quan-loc',
+  cohort:'docs/engineering/release-preparation/p3-formations/candidates-phase10f/minh-chau-xuat-hai-quan-loc/candidate.authored.json',
+  cohortSha256:'cc9d4b8a38fadc7dced46ef4d8861a193d30ea560f1776d106d96422c183e501',
+  unitId:'P3:formation:minh_chau_xuat_hai_quan_loc:1',
+  candidateId:'RF-P10F-combo_06-quan-loc',
+  definitionId:'FD-P3-06',
+  formationId:'combo_06',
+  formationName:'Minh Châu Xuất Hải (Nhánh Cung Quan Lộc)',
+  definitionDigestV1:'b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b',
+  passageDigest:'80539f3dfae40951f28fbd662d63b2d0966d05a6eb1dcb4b07ad03af25d4c5e2',
+  primarySourceId:'TB-QUY-CUC-19-2-12',
+  comparativeWitnessIds:Object.freeze([]),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  ...SCOPE006_ADOPTION_V2_PIN,
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG'])
+ }),
+ Object.freeze({
+  cohortId:'p3-p10f-nguyet-lang-thien-mon-quan-loc',
+  cohort:'docs/engineering/release-preparation/p3-formations/candidates-phase10f/nguyet-lang-thien-mon-quan-loc/candidate.authored.json',
+  cohortSha256:'bd6ba47da15b9decf1f88668f39225b9e1a8b26a9ac9ff302b561e1efa629f10',
+  unitId:'P3:formation:nguyet_lang_thien_mon_quan_loc:1',
+  candidateId:'RF-P10F-combo_09-quan-loc',
+  definitionId:'FD-04',
+  formationId:'combo_09',
+  formationName:'Nguyệt Lãng Thiên Môn (Nhánh Cung Quan Lộc)',
+  definitionDigestV1:'7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de',
+  passageDigest:'950bae3902afe40ca2d65daff0e20bab3fdd0e8fe9667a4804f84d45c276ee3e',
+  primarySourceId:'TB-QUY-CUC-19-2-11',
+  comparativeWitnessIds:Object.freeze([]),
+  forbiddenSourceIds:Object.freeze([]),
+  ...D2_ADOPTION_V2_PIN,
+  ...SCOPE006_ADOPTION_V2_PIN,
+  requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG'])
  })
 ]);
 export function deriveP3FormationRecords(read){

@@ -1,0 +1,163 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p10f-nguyet-lang-thien-mon-quan-loc",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 10F Scope-006 Category-B Priority-4 formation release-preparation package for FD-04 (combo_09, Nguyệt Lãng Thiên Môn — Quan Lộc anchor).",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-04",
+    "formationId": "combo_09",
+    "formationName": "Nguyệt Lãng Thiên Môn (Nhánh Cung Quan Lộc)",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de",
+    "tier": "TIER_3_SCOPE006_TB"
+  },
+  "sources": [
+    {
+      "id": "TB-QUY-CUC-19-2-11",
+      "path": "docs/knowledge/reviews/nguyet-lang-thien-mon/span.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "sha256": "950bae3902afe40ca2d65daff0e20bab3fdd0e8fe9667a4804f84d45c276ee3e",
+      "fullFileSha256": "a6c82656bf92dbaf80efc9112d184cf35b732c5be3a939d3f0d1f243abb10db2",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "19.2.11. Nguyệt Lãng Thiên Môn\nCung Mệnh hay Quan Lộc an tại Hợi có Nguyệt tọa thủ (Hợi thuộc quẻ Kiền là biểu tượng của Trời nên gọi là Thiên Môn).\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+      "role": "primary Tân Biên span (Quý cục 19.2.11 và Phụ luận 19.5: Nguyệt Lãng Thiên Môn)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P10F-combo_09-quan-loc",
+      "unitId": "P3:formation:nguyet_lang_thien_mon_quan_loc:1",
+      "definitionId": "FD-04",
+      "formationId": "combo_09",
+      "formationName": "Nguyệt Lãng Thiên Môn (Nhánh Cung Quan Lộc)",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_am",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "THAI_AM_AT_QUAN_LOC_HOI"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de",
+      "passageDigest": "950bae3902afe40ca2d65daff0e20bab3fdd0e8fe9667a4804f84d45c276ee3e",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-tb-combo-09-nguyet-lang-thien-mon-quan-loc-vi/1-p10f",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Quý cục, cách Nguyệt Lãng Thiên Môn), khi cung Quan Lộc an tại Hợi có Thái Âm tọa thủ thì nhập quý cách. Địa chi Hợi thuộc quẻ Kiền là biểu tượng của Trời nên gọi là Thiên Môn, mang hình tượng vầng trăng trong sáng tỏ rạng giữa cửa trời soi sáng cho cung sự nghiệp."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng riêng cho nhánh cung Quan Lộc: cung Quan Lộc an đúng địa chi Hợi và có chính tinh Thái Âm tọa thủ ngay tại cung Quan Lộc (tách biệt với nhánh cung Mệnh tại Hợi).",
+        "exclusionVi": "Phần Phụ luận nêu quý cục rất cần xa lánh Tuần, Triệt, sát tinh và bại tinh để tránh chiết giảm vẻ tốt đẹp, đồng thời rất cần Khoa Quyền Lộc hội hợp mới được toàn mỹ. Các yếu tố phụ luận này được tách riêng ở tầng trạng thái bổ trợ và không tự động phủ định kết quả khớp cấu trúc lõi.",
+        "cautionVi": "Đây là quý cục truyền thống trong Tử Vi Đẩu Số Tân Biên được bảo toàn đúng nguyên nghĩa, không phải lời khẳng định chắc chắn về địa vị, chức vụ hay sự nghiệp của cá nhân.",
+        "detailVi": "Trong hệ thống quý cục của Tân Biên, Nguyệt Lãng Thiên Môn nêu rõ cung Mệnh hay Quan Lộc an tại Hợi có Thái Âm tọa thủ (biểu tượng cửa trời Thiên Môn). Bản diễn giải bám sát riêng nhánh cung Quan Lộc tại Hợi có Thái Âm tọa thủ, đồng thời giữ nguyên lời dặn của Phụ luận về Tuần, Triệt, sát tinh, bại tinh và Khoa Quyền Lộc.",
+        "relationNoticeVi": "Lời luận cách cục này gắn riêng với sao Thái Âm tại cung Quan Lộc và đứng độc lập song song với các lời luận đơn tinh của Thái Âm tại Quan Lộc; hệ thống không chấm điểm và không cộng trừ cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Quý cục, cách Nguyệt Lãng Thiên Môn — nhánh cung Quan Lộc và Phụ luận).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "9aa9edb98cacfa1a8618e8e1100463aa7ef929eb572afc9cbd407af8c0505dc8",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-11"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "8957797566e492f256c70437514420418e5e0943d3d8a70a39dbdeac6c0c9b29",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-11",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "fb6ffa3ae9d654acfdd86272f7a28a3ab70224e739051e5ff465b7c3922292ec",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-11",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "fa122877c70fd47bd4610345c2b77be8ac8b657b6e7c1dbe8c4d5cc75fc6a774",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-11",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "fb441fe116dde643d630ba3ded8fbfc2d161182427c4fa42bffcc9dedad939e7",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-11"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "6dd959ff428053a1454e40f484539bbab3a35cdb20578e18e8aafdea5a0e3359",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-11",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "494515c421d5365d07cff2515dc3693c414a9cf80bece7f45b4595628e6c9e89",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-11"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6547cbf00bcae5c7b7ddf7faadc1ded02e8dc289a9e5a094828823e33cc019ce",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-11",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

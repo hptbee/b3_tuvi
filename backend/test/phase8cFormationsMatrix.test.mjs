@@ -236,10 +236,10 @@ const WAVE12_WITNESS_SPECS = Object.freeze([
     },
 ]);
 
-test('P8C-01: 27/27 registered P3 formations map cleanly across source span, detector digest, presentation lifecycle metadata, and release/ledger status (tai_loc_giap_ma:1 held)', () => {
+test('P8C-01: 29/29 registered P3 formations map cleanly across source span, detector digest, presentation lifecycle metadata, and release/ledger status (tai_loc_giap_ma:1 held)', () => {
     assert.ok(liveCap, 'live Scope-005/006/007 authority must load');
-    assert.equal(P3_FORMATION_UNIT_IDS.length, 27);
-    assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 27);
+    assert.equal(P3_FORMATION_UNIT_IDS.length, 29);
+    assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 29);
     assert.equal(FORMATION_LIFECYCLE_METADATA_23.length, 23);
     assert.equal(FORMATION_LIFECYCLE_METADATA_W1_7.length, 7);
     assert.equal(FORMATION_LIFECYCLE_METADATA_PHASE5C_12.length, 12);
@@ -316,7 +316,7 @@ test('P8C-01: 27/27 registered P3 formations map cleanly across source span, det
         }
     }
 
-    assert.equal(releasedCount, 26);
+    assert.equal(releasedCount, 28);
     assert.equal(withheldCount, 1);
 
     // Verify all 7 newly wired W12 metadata entries carry governance locks & exact disk passage digests

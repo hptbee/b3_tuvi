@@ -346,7 +346,9 @@ export const P3_FORMATION_UNIT_IDS=Object.freeze([
  'P3:formation:am_loc:1',
  'P3:formation:minh_chau_xuat_hai:1',
  'P3:formation:nguyet_lang_thien_mon:1',
- 'P3:formation:nhat_nguyet_tat_ach_menh:1'
+ 'P3:formation:nhat_nguyet_tat_ach_menh:1',
+ 'P3:formation:minh_chau_xuat_hai_quan_loc:1',
+ 'P3:formation:nguyet_lang_thien_mon_quan_loc:1'
 ]);
 export const P3_FORMATION_PEER_STARS=Object.freeze({
  'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze(['tham_lang','liem_trinh']),
@@ -375,7 +377,9 @@ export const P3_FORMATION_PEER_STARS=Object.freeze({
  'P3:formation:am_loc:1':Object.freeze(['loc_ton','hoa_loc',...P3_MAJOR_STAR_PEERS]),
  'P3:formation:minh_chau_xuat_hai:1':Object.freeze(['thai_am']),
  'P3:formation:nguyet_lang_thien_mon:1':Object.freeze(['thai_am']),
- 'P3:formation:nhat_nguyet_tat_ach_menh:1':Object.freeze(['thai_duong','thai_am'])
+ 'P3:formation:nhat_nguyet_tat_ach_menh:1':Object.freeze(['thai_duong','thai_am']),
+ 'P3:formation:minh_chau_xuat_hai_quan_loc:1':Object.freeze(['thai_am']),
+ 'P3:formation:nguyet_lang_thien_mon_quan_loc:1':Object.freeze(['thai_am'])
 });
 // Clean-slate additive r2 Phá Quân × Mệnh successor units (P2M3:pha_quan:menh:25..29), keeping historical :04a/:05/:07/:12/:14 untouched and WITHHELD.
 export const PHA_QUAN_MENH_R2_UNIT_IDS=Object.freeze(['25','26','27','28','29'].map(n=>`P2M3:pha_quan:menh:${n}`));
@@ -621,7 +625,9 @@ const PUBLIC_FORMATION_IDENTITIES=Object.freeze({
  'P3:formation:am_loc:1':['loc_ton','menh',[],'favourable','Minh Lộc Ám Lộc'],
  'P3:formation:minh_chau_xuat_hai:1':['thai_am','menh',[],'favourable','Minh Châu Xuất Hải'],
  'P3:formation:nguyet_lang_thien_mon:1':['thai_am','menh',[],'favourable','Nguyệt Lãng Thiên Môn'],
- 'P3:formation:nhat_nguyet_tat_ach_menh:1':['thai_duong','menh',['thai_am'],'unfavourable','Nhật Nguyệt Tật Ách (Nhánh Cung Mệnh)']
+ 'P3:formation:nhat_nguyet_tat_ach_menh:1':['thai_duong','menh',['thai_am'],'unfavourable','Nhật Nguyệt Tật Ách (Nhánh Cung Mệnh)'],
+ 'P3:formation:minh_chau_xuat_hai_quan_loc:1':['thai_am','quan_loc',[],'favourable','Minh Châu Xuất Hải (Nhánh Cung Quan Lộc)'],
+ 'P3:formation:nguyet_lang_thien_mon_quan_loc:1':['thai_am','quan_loc',[],'favourable','Nguyệt Lãng Thiên Môn (Nhánh Cung Quan Lộc)']
 });
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);

@@ -1,0 +1,163 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p10f-minh-chau-xuat-hai-quan-loc",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 10F Scope-006 Category-B Priority-4 formation release-preparation package for FD-P3-06 (combo_06, Minh Châu Xuất Hải — Quan Lộc anchor).",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-P3-06",
+    "formationId": "combo_06",
+    "formationName": "Minh Châu Xuất Hải (Nhánh Cung Quan Lộc)",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b",
+    "tier": "TIER_3_SCOPE006_TB"
+  },
+  "sources": [
+    {
+      "id": "TB-QUY-CUC-19-2-12",
+      "path": "docs/knowledge/passages/minh-chau-xuat-hai/span.txt",
+      "startLine": 1,
+      "endLine": 7,
+      "sha256": "80539f3dfae40951f28fbd662d63b2d0966d05a6eb1dcb4b07ad03af25d4c5e2",
+      "fullFileSha256": "15dbfb7e3321decdbfd132c750aa34a5a50ea438598b8e0943ced70b8f9adb7d",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "19.2.12. Minh Châu Xuất Hải\nCoi Qúy cục 19.2.13. dưới đây.\n19.2.13. Nguyệt Sinh Thương Hải\nCung Mệnh hay Quan Lộc an tại Tý, có Nguyệt tọa thủ (Tý thuộc que Khảm là biểu tượng của nước, của biển cá, nên gọi là Thương hải).\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+      "role": "primary Tân Biên span (Quý cục 19.2.12–19.2.13 và Phụ luận 19.5: Minh Châu Xuất Hải / Nguyệt Sinh Thương Hải)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P10F-combo_06-quan-loc",
+      "unitId": "P3:formation:minh_chau_xuat_hai_quan_loc:1",
+      "definitionId": "FD-P3-06",
+      "formationId": "combo_06",
+      "formationName": "Minh Châu Xuất Hải (Nhánh Cung Quan Lộc)",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_am",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "THAI_AM_AT_QUAN_LOC_TY"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b",
+      "passageDigest": "80539f3dfae40951f28fbd662d63b2d0966d05a6eb1dcb4b07ad03af25d4c5e2",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-tb-combo-06-minh-chau-xuat-hai-quan-loc-vi/1-p10f",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Quý cục, dẫn chiếu Minh Châu Xuất Hải sang Nguyệt Sinh Thương Hải), khi cung Quan Lộc an tại Tý có Thái Âm tọa thủ thì nhập quý cách. Địa chi Tý thuộc quẻ Khảm tượng trưng cho nước và biển lớn, gợi hình tượng vầng trăng sáng sinh từ biển cả (Thương hải) chiếu rạng cho đường công danh, sự nghiệp."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng riêng cho nhánh cung Quan Lộc: cung Quan Lộc an đúng địa chi Tý và có chính tinh Thái Âm tọa thủ ngay tại cung Quan Lộc (tách biệt với nhánh cung Mệnh tại Tý).",
+        "exclusionVi": "Phần Phụ luận nêu quý cục rất cần xa lánh Tuần, Triệt, sát tinh và bại tinh để tránh bị chiết giảm vẻ tốt đẹp, đồng thời rất cần Khoa Quyền Lộc hội hợp mới được toàn mỹ. Các yếu tố chiết giảm và tăng cường này được ghi nhận theo trục trạng thái bổ trợ mà không tự động xóa bỏ điều kiện lõi của cách cục.",
+        "cautionVi": "Đây là quý cục cổ truyền trong Tử Vi Đẩu Số Tân Biên được giữ nguyên sắc thái văn bản nguồn, không phải lời khẳng định chắc chắn về chức vụ, địa vị hay thành tựu nghề nghiệp của cá nhân.",
+        "detailVi": "Tân Biên ghi mục Minh Châu Xuất Hải dẫn chiếu sang Nguyệt Sinh Thương Hải với điều kiện cung Mệnh hay Quan Lộc an tại Tý có Thái Âm tọa thủ. Bản diễn giải tách riêng nhánh tọa thủ tại cung Quan Lộc (không gắn sang chính tinh đồng cung) và giữ nguyên lời dặn của Phụ luận về Tuần, Triệt, sát tinh, bại tinh cùng Khoa Quyền Lộc.",
+        "relationNoticeVi": "Lời luận cách cục này gắn riêng với sao Thái Âm tại cung Quan Lộc và đứng độc lập song song với các lời luận đơn tinh của Thái Âm hay chính tinh đồng cung tại Quan Lộc; hệ thống không chấm điểm và không gộp triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Quý cục, cách Minh Châu Xuất Hải — nhánh cung Quan Lộc và Phụ luận).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "74e8d434a081a9abdf5f8977a65dad8828409195aa57eff6377e1a0d6aadf569",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-12"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "b56c5da5e0d0107d54a9a13c471bc51a57d2d510e2c25dc86467c845174a1206",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-12",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d01727eab6c37fa29205b4634a9c8a09a3bcc231daddae31a9c08347eeb74364",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-12",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "fe21e6b459c653a7ea8148072828cc516b13ace1867c08164b4feb2f6690aeea",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-12",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "858c84bc102d4642c0eba4db5a6a1b2ff68133f13e78df0a61b4fc17847b1a40",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-12"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "28941793dedffda8c189fba12057df2f62472336a8ef1981965a391d070a89ab",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-12",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "bfb9d21ba9a6206f69561f4c9b47dbc7374058bf042453bb8c3127a9775f1c3d",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-12"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6547cbf00bcae5c7b7ddf7faadc1ded02e8dc289a9e5a094828823e33cc019ce",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-12",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOm1pbmhfY2hhdV94dWF0X2hhaV9xdWFuX2xvYzox",
+  "reviewedDigest": "c1ce4aa1f9a01f70928c27190275f0c9b3ea3ba7b71d3b6c0550fec06c1a1e5c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T04:59:24Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P3:formation:minh_chau_xuat_hai_quan_loc:1",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved: faithfully paraphrases Tân Biên Quý cục 19.2.12–19.2.13 (Minh Châu Xuất Hải cross-referenced to Nguyệt Sinh Thương Hải) strictly scoped to the Quan Lộc at Tý with Thái Âm seated branch (`THAI_AM_TY_QUAN_LOC`) without attaching to co-residing major stars. Transparently discloses Phụ luận 19.5 diminishing qualifiers (Tuần, Triệt, sát tinh, bại tinh) and Khoa–Quyền–Lộc completeness enhancers as supplementary lifecycle axes, with clean non-deterministic Vietnamese prose and canonical UNRESOLVED provenance disclosure.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://efd72c6c-4cc6-4a16-b11d-97f50b997a17 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=ca407791aa6072fa7f7f31ca555429dcb5a5171b097a0379ee241d732ff3ac13; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

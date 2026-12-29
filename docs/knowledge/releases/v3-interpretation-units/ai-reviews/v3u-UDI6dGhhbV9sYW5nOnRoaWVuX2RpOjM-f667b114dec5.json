@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnRoaWVuX2RpOjM",
+  "reviewedDigest": "f667b114dec50d4b904d53ce27ca698b7a053eb394ac9cbee81a142a8f50f174",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T06:34:12Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:tham_lang:thien_di:3",
+          "text": "Verified directly against cited classical source passages, research dossier, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition and definition.exclusion."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:tham_lang:thien_di:3 (digest f667b114dec5...). Verified directly against derived-juan2.txt J2:696 and units.json (136b23bd...). Faithfully renders J2:696 solo Tham Lang at Thiên Di (host_stars exact) at mixed polarity preserving both toil abroad and sudden financial gain in bustling places, with exact 1:1 AST-to-prose parity across the 6-malefic plus Đại Hao/Tiểu Hao host exclusion (disclosing MDC-P2SETS/1#P2-HAO disjunctive HAO-A, non-Phá Quân identity, HAO-B Đại Hao-only alternative, unsoftened J2:696 military-pillage lưu niên temporal boundary, and open Hao-sát tail), opposite-palace 6-malefic UNRESOLVED arm (explicitly noting Đại Hao/Tiểu Hao and the 5 auxiliaries are host-only), 5-star Thiên Di CO-1 UNRESOLVED arm, trine non-evaluation, Rule G compliance, clean Vietnamese with zero raw Han, and UNRESOLVED sourceAuthentication/rights posture.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e013ebc1-17e1-4774-988e-8ab258623dd4 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=b99c0bc7c25b0f68cd585d639f299f2f03739ee36ccc0593c47c5e7ca14cb3b0; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

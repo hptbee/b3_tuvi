@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_luong:phuc_duc:1",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1Y19kdWM6MQ",
+  "reviewedDigest": "3e54023d3ba8d31e2dc90e319fe393d9c406d51122c8d90e83134110269476f7",
+  "allegedDefect": "Phase 9H blind A/B review (P9H-AB-027) flagged chart_specificity=1/2 and explanation_of_modifiers=1/2 on P2:thien_luong:phuc_duc:1 alongside dense parenthetical prose.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 9H blind A/B review (P9H-AB-027) flagged chart_specificity=1/2 and explanation_of_modifiers=1/2 on P2:thien_luong:phuc_duc:1 alongside dense parenthetical prose.",
+      "evidence": "Independent Gemini Carbon High Phase 9H blind A/B review session a364c1ac-2cbe-4bd0-ab23-3f8e17346f8e (P9H-AB-027) and Phase 10E editorial verification session efd72c6c-4cc6-4a16-b11d-97f50b997a17 inspected v3-release.v1.json record v3u-UDI6dGhpZW5fbHVvbmc6cGh1Y19kdWM6MQ at digest 3e54023d3ba8d31e2dc90e319fe393d9c406d51122c8d90e83134110269476f7.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction tightening parenthetical prose into clear idiomatic Vietnamese while preserving truthful absent-entry disclosure, MDC-LEVELC-MAJOR/1 traits, and fallen-malefic caution.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "a364c1ac-2cbe-4bd0-ab23-3f8e17346f8e"
+  },
+  "reviewedAt": "2026-12-28T18:50:18Z"
+}
