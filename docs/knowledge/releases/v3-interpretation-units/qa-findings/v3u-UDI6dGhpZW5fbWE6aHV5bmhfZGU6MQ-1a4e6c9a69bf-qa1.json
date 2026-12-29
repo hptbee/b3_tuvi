@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_ma:huynh_de:1",
+  "starId": "v3u-UDI6dGhpZW5fbWE6aHV5bmhfZGU6MQ",
+  "reviewedDigest": "1a4e6c9a69bf2aa018ca82efc91c65f5d9cfb424b44af992d2427bd23dec8a6f",
+  "allegedDefect": "Phase 10H blind A/B audit flagged awkward meta-phrase \"(công khai rõ sự phân biệt giữa Lộc Tồn và Hóa Lộc)\" in paragraphs[1] of P2:thien_ma:huynh_de:1.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 10H blind A/B audit flagged awkward meta-phrase \"(công khai rõ sự phân biệt giữa Lộc Tồn và Hóa Lộc)\" in paragraphs[1] of P2:thien_ma:huynh_de:1.",
+      "evidence": "Independent Gemini Carbon High Phase 10H/11A quality audit and editorial verification (9b159ec1-512a-4bb4-aaf2-29f990d92da7) verified v3-release.v1.json record v3u-UDI6dGhpZW5fbWE6aHV5bmhfZGU6MQ at base digest 1a4e6c9a69bf2aa018ca82efc91c65f5d9cfb424b44af992d2427bd23dec8a6f.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Replace the awkward meta-phrase in paragraphs[1] with natural classical-reader wording aligned with P2:thien_ma:menh:1.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "9b159ec1-512a-4bb4-aaf2-29f990d92da7"
+  },
+  "reviewedAt": "2026-12-29T12:15:00Z"
+}

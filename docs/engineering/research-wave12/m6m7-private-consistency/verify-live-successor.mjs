@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildWave12ConsistencyReport, REPORT_PATH } from './build-and-verify.mjs';
 
 export const HISTORICAL_DIGEST = 'b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7';
-export const REFRESHED_DIGEST = 'be610b897408f5525dc77f20577d22a0c4a45bebde7960b2908225e06c8ceb1a';
+export const REFRESHED_DIGEST = '4ec1ba48c7407dc98a40ae04c9270f7b9401bd2e27a4aa0283a79cd168cdf0ce';
 export const HISTORICAL_REPORT_PATH = fileURLToPath(new URL('./m6m7-consistency-report.pr986.snapshot.json', import.meta.url));
 const canonical = value => Array.isArray(value) ? value.map(canonical)
     : value !== null && typeof value === 'object'
@@ -27,6 +27,7 @@ export const W12_C06_POST_P6E_T001_SYNTHESIS_DIGEST = 'f83880ac9260a004a674687cd
 export const W12_C06_POST_W13_SYNTHESIS_DIGEST = '3e69b5465c9fd2a6af56251f57df36b9afad3679dfe23457c71a2e26c1a776a1';
 export const W12_C06_POST_P9C_K1_SYNTHESIS_DIGEST = 'f0cf8a35233d985d9f728085f2a3082b86ad29a4e2d8c76dddf3f255b6062b0f';
 export const W12_C06_POST_P10E_M2_SYNTHESIS_DIGEST = '85eb3138f96a7d8e40585375059cdbe8bb391c308f09f1fb66cde7440825d83f';
+export const W12_C06_POST_P11A_REV84_SYNTHESIS_DIGEST = '57f59ee2e9f10858b4af0c8c54c364d4859565648d8584ec563dec476075d5e0';
 const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
 
 // The original PR #986 snapshot and refreshed report are authenticated separately.
@@ -77,6 +78,7 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
                         || caseRest.synthesisDigest === W12_C06_POST_W13_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_P9C_K1_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_P10E_M2_SYNTHESIS_DIGEST
+                        || caseRest.synthesisDigest === W12_C06_POST_P11A_REV84_SYNTHESIS_DIGEST
                     )
                 ) {
                     return { ...caseRest, synthesisDigest: W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST };

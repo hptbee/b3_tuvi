@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:tang_mon:tai_bach:1",
+  "starId": "v3u-UDI6dGFuZ19tb246dGFpX2JhY2g6MQ",
+  "reviewedDigest": "1cad6dd7c6d223c0dd5aa892b4648caae2c8d2490bfa91a3b356162c64bd654a",
+  "allegedDefect": "Phase 11A Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:tang_mon:tai_bach:1 (tang_mon at tai_bach): base template shares pairwise Dice >= 0.80 across palaces and carries unattested Tuần/Triệt in exclusionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 11A Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:tang_mon:tai_bach:1 (tang_mon at tai_bach): base template shares pairwise Dice >= 0.80 across palaces and carries unattested Tuần/Triệt in exclusionVi.",
+      "evidence": "Independent Gemini Carbon High Phase 10H/11A quality audit and editorial verification (9b159ec1-512a-4bb4-aaf2-29f990d92da7) verified v3-release.v1.json record v3u-UDI6dGFuZ19tb246dGFpX2JhY2g6MQ at base digest 1cad6dd7c6d223c0dd5aa892b4648caae2c8d2490bfa91a3b356162c64bd654a.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a clean-room text-only post_release_correction differentiating tang_mon at tai_bach concretely within the released general star basis without unattested Tuần/Triệt so within-family Dice stays strictly < 0.70 within <= 599 served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "9b159ec1-512a-4bb4-aaf2-29f990d92da7"
+  },
+  "reviewedAt": "2026-12-29T12:15:00Z"
+}

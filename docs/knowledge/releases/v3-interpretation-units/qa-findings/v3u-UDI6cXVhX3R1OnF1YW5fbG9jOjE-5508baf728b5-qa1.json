@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:qua_tu:quan_loc:1",
+  "starId": "v3u-UDI6cXVhX3R1OnF1YW5fbG9jOjE",
+  "reviewedDigest": "5508baf728b52f7624c72ec8543c95ae4e49726a50aa5e0b4af7be08ea7d65b2",
+  "allegedDefect": "Phase 11A Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:qua_tu:quan_loc:1 (qua_tu at quan_loc): base template shares pairwise Dice >= 0.80 across palaces and carries unattested Tuần/Triệt in exclusionVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 11A Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:qua_tu:quan_loc:1 (qua_tu at quan_loc): base template shares pairwise Dice >= 0.80 across palaces and carries unattested Tuần/Triệt in exclusionVi.",
+      "evidence": "Independent Gemini Carbon High Phase 10H/11A quality audit and editorial verification (d9ce75ed-cd5d-41a2-866e-f3566e139555) verified v3-release.v1.json record v3u-UDI6cXVhX3R1OnF1YW5fbG9jOjE at base digest 5508baf728b52f7624c72ec8543c95ae4e49726a50aa5e0b4af7be08ea7d65b2.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a clean-room text-only post_release_correction differentiating qua_tu at quan_loc concretely within the released general star basis without unattested Tuần/Triệt so within-family Dice stays strictly < 0.70 within <= 599 served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "d9ce75ed-cd5d-41a2-866e-f3566e139555"
+  },
+  "reviewedAt": "2026-12-29T12:15:00Z"
+}
