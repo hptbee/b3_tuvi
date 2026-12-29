@@ -63,20 +63,22 @@ const EXPECTED_WITHHELD_21 = Object.freeze([
   'P2:thai_duong:phuc_duc:6',
   'P2:cu_mon:phuc_duc:4',
   'P2:thien_co:phuc_duc:4',
+  'P2:van_khuc:tai_bach:3',
+  'P2:van_khuc:tai_bach:4',
 ]);
 
-test('1: canonical release counts (1608/1587/21), 42/44 P11C released, 2/44 honestly AI_REJECTED/WITHHELD, and zero new AUTHORITY_V2 keys', () => {
+test('1: canonical release counts (1616/1593/23), 42/44 P11C released, 2/44 honestly AI_REJECTED/WITHHELD, and zero new AUTHORITY_V2 keys', () => {
   assert.equal(SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS.length, 44);
   assert.equal(P11C_RELEASED_IDS.length, 42);
   assert.equal(P11C_WITHHELD_IDS.length, 2);
 
-  assert.equal(RELEASE_DOC.candidates.length, 1608);
+  assert.equal(RELEASE_DOC.candidates.length, 1616);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1587);
-  assert.equal(withheld.length, 21);
-  assert.equal(LEDGER_DOC.entries.length, 1608);
-  assert.equal(defaultV3Release.releasedCount(), 1587);
+  assert.equal(released.length, 1593);
+  assert.equal(withheld.length, 23);
+  assert.equal(LEDGER_DOC.entries.length, 1616);
+  assert.equal(defaultV3Release.releasedCount(), 1593);
 
   // Exact 21 withheld IDs with ZERO publicContent
   const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();
@@ -194,6 +196,6 @@ test('2: all 42/42 released P11C units serve live on real ENGINE_CAST charts, 2/
 test('3: strict V3 prose hygiene passes globally with 0 offenders after Phase 11C', () => {
   const result = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(result.ok, true);
-  assert.equal(result.counts.released, 1587);
+  assert.equal(result.counts.released, 1593);
   assert.equal(result.counts.offendingUnits, 0);
 });

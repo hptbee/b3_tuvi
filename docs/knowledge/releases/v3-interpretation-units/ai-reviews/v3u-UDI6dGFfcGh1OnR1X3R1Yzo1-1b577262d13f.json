@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1OnR1X3R1Yzo1",
+  "reviewedDigest": "1b577262d13fc5bb1d33b0dad31a1bdebead441d078dd61fef8b05955fc8b3ea",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T17:44:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:ta_phu:tu_tuc:5",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with condition/exclusion AST and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "PASS across all 7 editorial dimensions (source_fidelity, conditional_applicability, disputes_and_gaps, polarity_preservation, vietnamese_editorial_quality, non_certainty_rule_g, provenance_and_rights_disclosure). Verified against derived-juan2.txt:L623 (...見破殺羊陀火鈴空劫止二人，有也不成器), MDC-SUPCTX/1#SUP-ZONE, MDC-COSTAR/1#OD-SUP-VERB-HAO-01, released sibling P2:ta_phu:tu_tuc:3, sectionScopeNotices.js, and live createV3Interpreter. Narrowed conditionAst tailStars strictly to the 6 unambiguous Lục Sát with exclusionAst: null, removing any explicit Phá Quân/Thất Sát claim and transparently disclosing across paragraphs/conditionVi/exclusionVi/sourceExplanationVi that Phá Sát remains unencoded/unresolved consistently with :3; accurately states opposite-palace Điền Trạch UNRESOLVED and non-activating trine semantics. Preserves unfavourable polarity (chỉ hai con, có cũng khó thành khí), Rule G warning framing, verbatim SECTION_SCOPE_NOTICES.tu_tuc.text and J2_604_NOTICE.text, canonical OD-REL-04 disclosure, UNRESOLVED source/rights, zero raw Hán, zero internal IDs, wordCount <= 599, and 100% disjointness from :3 and :4.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://4dcbb865-1536-4a89-9b93-a9b7ef82f514 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=eefbc6f6923341d77444a0f592d5f70924380e87e4fdd65328d30c707e563667; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

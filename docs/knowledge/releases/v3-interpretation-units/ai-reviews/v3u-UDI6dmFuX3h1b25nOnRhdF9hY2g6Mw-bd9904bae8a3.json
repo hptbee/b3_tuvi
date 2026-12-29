@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnRhdF9hY2g6Mw",
+  "reviewedDigest": "bd9904bae8a32390febf90927dd08990df2e7637b94ddea0083156ba1013a49c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-29T17:44:40Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:van_xuong:tat_ach:3",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with condition/exclusion AST and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "PASS across all 7 editorial dimensions (source_fidelity, conditional_applicability, disputes_and_gaps, polarity_preservation, vietnamese_editorial_quality, non_certainty_rule_g, provenance_and_rights_disclosure). Verified against derived-juan2.txt:L678 (...同諸吉星一生無災), SUPPORTING_DECISION_CONTRACT_COSTAR.md (MDC-COSTAR/1#OD-COSTAR-PAIRING-01 & #OD-SUP-VERB-HAO-01 with SUP-COSTAR.ai-delegated.v2.json SHA and DECISION-RECORD:SUP-COSTAR in sentenceMap), MDC-SUPCTX/1 (#SUP-EX1, #SUP-ZONE), MDC-SUPSET/1#SUP-JI, released siblings :1/:2, and live createV3Interpreter. 1:1 AST-to-prose parity for self-excluded 6-star JI-B' co-occupancy at Tật Ách + 6-malefic exclusion, condition-precedence qualification for opposite-palace Phụ Mẫu malefic UNRESOLVED (only when Tật Ách auspicious condition is satisfied or unresolved), wider-arm/opposite-palace auspicious UNRESOLVED, exact trine non-activation/non-exclusion wording ('không kích hoạt hay loại trừ'), verified birth-hour parity invariant for Địa Không/Địa Kiếp vs Văn Xương, and live-verified rare VCD Văn Xương + Thiên Mã co-display with :1. Preserves favourable polarity paired with Rule G symbolic caution, canonical OD-REL-04 disclosure, UNRESOLVED source/rights, zero raw Hán, zero internal IDs, wordCount <= 599.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://4dcbb865-1536-4a89-9b93-a9b7ef82f514 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=eefbc6f6923341d77444a0f592d5f70924380e87e4fdd65328d30c707e563667; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

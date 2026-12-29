@@ -54,7 +54,7 @@ const EXPECTED_NORMALIZE_CHART_SHA256 = '403af468b1f152f1b5689e4955852788b26895c
 const HISTORICAL_WAVE16_V3_RELEASE_LF_SHA256 = 'ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421';
 const HISTORICAL_PR968_MAIN_SHA = '08e1a05ee135646a977c67fa5675e7d0e131824f';
 const EXPECTED_V3_RELEASE_LF_SHA256 = 'd5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e';
-const LIVE_V3_RELEASE_LF_SHA256 = 'efa6a8615f9c151affa2f6401d9437f9e5c504cc4d7ce50cefd2e10f3cbded11';
+const LIVE_V3_RELEASE_LF_SHA256 = 'eabbe5bdcecc7a7ae395eb17a0ce0b9db79832a795e0d43a7acddf05102baed5';
 const BASELINE_WAVE15_MAIN_SHA = '3455a3672e571b9e18ffac226bb292e1a1b15724';
 
 const lf = (s) => String(s).replaceAll('\r\n', '\n');
@@ -106,15 +106,15 @@ test('1: verify-anti1-calendar-patch.mjs reports ALREADY_APPLIED cleanly while p
     });
     assert.equal(sha256Lf(pr968V3Raw), EXPECTED_V3_RELEASE_LF_SHA256);
 
-    // Live v3-release.v1.json invariant on disk (1,608 registered = 1,587 RELEASED + 21 WITHHELD)
+    // Live v3-release.v1.json invariant on disk (1,608 registered = 1,587 RELEASED + 23 WITHHELD)
     const v3Raw = fs.readFileSync(path.join(REPO_ROOT, v3RelPath), 'utf8');
     assert.equal(v3Raw.includes('\r'), false, 'Live v3-release.v1.json must remain LF-only');
     assert.equal(sha256Lf(v3Raw), LIVE_V3_RELEASE_LF_SHA256);
     const liveV3 = JSON.parse(v3Raw);
-    assert.equal(liveV3.candidates.length, 1608);
-    assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 1587);
-    assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, 21);
-    assert.equal(defaultV3Release.releasedCount(), 1587);
+    assert.equal(liveV3.candidates.length, 1616);
+    assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 1593);
+    assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, 23);
+    assert.equal(defaultV3Release.releasedCount(), 1593);
 });
 
 test('2: castLocalChart propagates normalizedChart.calendar certainty across 2117-02-01, 1967-07-07, 1990 leap months, late-Ti, and COMPUTED charts while keeping chartDigest bit-identical', () => {

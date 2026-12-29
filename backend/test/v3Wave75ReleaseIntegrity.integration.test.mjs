@@ -450,6 +450,13 @@ function collectSeedInputs() {
         { year: 1971, month: 4, day: 15, hour: 22, gender: 1 }, // P2:vu_khuc:phuc_duc:4
         { year: 1971, month: 1, day: 15, hour: 16, gender: 1 }, // P2:thien_co:huynh_de:3
         { year: 1973, month: 10, day: 15, hour: 22, gender: 1 }, // P2:thai_duong:tu_tuc:2
+        // Phase 12C (W3-W1-COMBO_58 + supporting-p12c-j2-tail positive witnesses)
+        { year: 1971, month: 10, day: 19, hour: 2, gender: 1 }, // P3:formation:kinh_da_giap_menh:1
+        { year: 1972, month: 6, day: 24, hour: 14, gender: 1 }, // P2:ta_phu:tu_tuc:4
+        { year: 1970, month: 2, day: 18, hour: 14, gender: 1 }, // P2:ta_phu:tu_tuc:5
+        { year: 1970, month: 2, day: 6, hour: 6, gender: 1 }, // P2:loc_ton:tu_tuc:3
+        { year: 1970, month: 3, day: 8, hour: 4, gender: 1 }, // P2:van_xuong:tat_ach:3
+        { year: 1991, month: 2, day: 3, hour: 18, gender: 1 }, // P2:linh_tinh:phuc_duc:4
     ]) addInput(input);
     return [...unique.values()];
 }
@@ -607,12 +614,12 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1587/1587 released V3 units serve on real ENGINE_CAST charts (withheld 21/21 unserved; 0/21 WITHHELD served)', () => {
+test('full 1593/1593 released V3 units serve on real ENGINE_CAST charts (withheld 23/23 unserved; 0/23 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1587);
-    assert.equal(releasedCandidates.length, 1587);
-    assert.equal(withheldCandidates.length, 21);
+    assert.equal(defaultV3Release.releasedCount(), 1593);
+    assert.equal(releasedCandidates.length, 1593);
+    assert.equal(withheldCandidates.length, 23);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);
@@ -690,7 +697,7 @@ test('full 1587/1587 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1576, `expected 1576 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 1582, `expected 1582 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses

@@ -229,15 +229,17 @@ const EXPECTED_WITHHELD_8 = Object.freeze([
   'P2:thai_duong:phuc_duc:6',
   'P2:cu_mon:phuc_duc:4',
   'P2:thien_co:phuc_duc:4',
+  'P2:van_khuc:tai_bach:3',
+  'P2:van_khuc:tai_bach:4',
 ]);
 
 test('1: all 14 major-p8b-depth-14 units are RELEASED in v3-release.v1.json & ai-release-ledger.json with digest-bound carbon-high-editorial receipts and clean prose hygiene', () => {
   assert.equal(P8B_COHORT.unitIds.length, 14);
   assert.deepEqual(P8B_CASES.map((c) => c.unitId), [...P8B_COHORT.unitIds]);
-  assert.equal(RELEASE_DOC.candidates.length, 1608);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1587);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, 21);
-  assert.equal(LEDGER_DOC.entries.length, 1608);
+  assert.equal(RELEASE_DOC.candidates.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1593);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, 23);
+  assert.equal(LEDGER_DOC.entries.length, 1616);
 
   const reviewsDir = path.join(root, 'docs/knowledge/releases/v3-interpretation-units/ai-reviews');
   const HAN_RE = /\p{Script=Han}/u;
@@ -385,7 +387,7 @@ test('3: plain-Vietnamese P2-HAO & MDC-D3/1#L-10 disclosures on thai_am:phu_the:
 });
 
 test('4: live HTTP POST /api/released-interpretations/v3 serves all 14 new P8B units cleanly and fails closed on uncertain calendar', async (t) => {
-  assert.equal(defaultV3Release.releasedCount(), 1587);
+  assert.equal(defaultV3Release.releasedCount(), 1593);
   const server = createApp({ v3Release: defaultV3Release, publicRateLimit: { maxRequests: 200 } }).listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));
   t.after(async () => {
@@ -431,14 +433,14 @@ test('4: live HTTP POST /api/released-interpretations/v3 serves all 14 new P8B u
 test('5: prose hygiene stratum counts (MAJ_EXP=353, SUP_EXP=174, LEVEL_C=847, FORMATION=28, offenders=0) and P8B-07 8/8 WITHHELD reconciliation', () => {
   const hygiene = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(hygiene.ok, true);
-  assert.equal(hygiene.counts.released, 1587);
-  assert.equal(hygiene.counts.withheld, 21);
+  assert.equal(hygiene.counts.released, 1593);
+  assert.equal(hygiene.counts.withheld, 23);
   assert.equal(hygiene.counts.offendingUnits, 0);
   assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
-  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, 225);
+  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, 230);
   assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.LEVEL_C.count, 847);
-  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.FORMATION.count, 28);
-  assert.equal(487 + 225 + 847 + 28, 1587);
+  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.FORMATION.count, 29);
+  assert.equal(487 + 230 + 847 + 29, 1593);
 
   // P8B-07: exact 8 WITHHELD records remain withheld, stripped of publicContent/provenance, and unserved
   const withheldCandidates = RELEASE_DOC.candidates.filter((c) => c.publication !== 'released');

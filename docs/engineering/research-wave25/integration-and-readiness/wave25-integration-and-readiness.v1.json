@@ -71,19 +71,19 @@
         "nonGatingObservationalBenchmark": true,
         "defaultOffSummary": {
           "chartCount": 7,
-          "totalMs": 2564.612,
-          "avgMsPerChart": 366.373,
-          "minMs": 199.969,
-          "maxMs": 624.429
+          "totalMs": 2436.769,
+          "avgMsPerChart": 348.11,
+          "minMs": 331.778,
+          "maxMs": 356.783
         },
         "allOptInSummary": {
           "chartCount": 7,
-          "totalMs": 7502.5,
-          "avgMsPerChart": 1071.786,
-          "minMs": 572.607,
-          "maxMs": 1721.868
+          "totalMs": 8026.226,
+          "avgMsPerChart": 1146.604,
+          "minMs": 912.26,
+          "maxMs": 1481.277
         },
-        "heapDeltaBytesObserved": 392634304,
+        "heapDeltaBytesObserved": 404438928,
         "environment": {
           "nodeVersion": "v22.23.2",
           "platform": "win32",
@@ -129,7 +129,7 @@
             "caseId": "W12-C05-1984-UTC-SENSITIVE-WINDOW",
             "chartDigest": "f8ceee1b750b8e46914fb8a8dc694f58f8f8753e9cdc9e3ca719b37d97f67931",
             "defaultOffResultDigest": "68a460355734af0d0443201eb5ed76b3b1e3625690cdc0aa39a32daf074046d2",
-            "allOptInResultDigest": "1d551ba63c012805de18faf1634131745b7aec9979e5f7cc597ae96073ce4ccd",
+            "allOptInResultDigest": "b7191e7a7b3ce27f3a4eb61508afa62580b4f328bfbd2886437028c50555a41b",
             "layer1DigestInvariant": true
           },
           {
@@ -154,8 +154,8 @@
       "driftAnalysis": {
         "semanticDigestsUnchangedAcrossCohort": true,
         "m6m7ProvenanceReportDriftedAfterAnti1SrcEdits": false,
-        "committedWave12ReportDigest": "8285036cb5588b969f4886c66762f607f7ee849512fbb7e5e182a3232450cf6f",
-        "recomputedWave12ReportDigest": "8285036cb5588b969f4886c66762f607f7ee849512fbb7e5e182a3232450cf6f",
+        "committedWave12ReportDigest": "e7d377283acdd4b3649a372c28859de9a7fb0f9703eff351f9d5d544dcb0b264",
+        "recomputedWave12ReportDigest": "e7d377283acdd4b3649a372c28859de9a7fb0f9703eff351f9d5d544dcb0b264",
         "committedWave12SoftwareLfSha256": null,
         "recomputedWave12SoftwareLfSha256": null,
         "reason": "fingerprint.js hashes backend/src/** plus 4 manifest/script extras (never frontend/src/**), while m6m7-private-consistency/build-and-verify.mjs leaves software.lfSha256 null because it does not invoke fingerprint.js directly; Anti 1 PR #1018 already refreshed m6m7-consistency-report.v1.json to 4a422de8... (0 drift on main), whereas backend/test/anti3Wave24IntegrationAndQa.test.mjs:171 still pins the pre-#1018 #986 digest b6fc7454...",
@@ -274,5 +274,5 @@
       "passed": true
     }
   },
-  "artifactSha256": "a9476d5dcb11380bc51c2c0c04faf67bc0cdef7a805db43f099ead76d8e56666"
+  "artifactSha256": "6c27f63044ce577017a755031b192ef3eb4ef89c8ce7d9ffe7eac9e0547bf909"
 }

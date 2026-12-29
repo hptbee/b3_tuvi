@@ -675,6 +675,16 @@ export const PHASE4_RELEASED_P3_FORMATION_FIXTURES = deepFreeze([
         negativeInput: { year: 2027, month: 1, day: 30, hour: 13, gender: 1 },
         negativeStarId: 'thai_am',
     },
+    {
+        unitId: 'P3:formation:kinh_da_giap_menh:1',
+        formationName: 'Kình Đà Giáp Mệnh',
+        palaceId: 'menh',
+        polarity: 'unfavourable',
+        positiveInput: { year: 1971, month: 10, day: 19, hour: 2, gender: 1 },
+        positiveStarId: 'loc_ton',
+        negativeInput: { year: 1970, month: 1, day: 1, hour: 12, gender: 1 },
+        negativeStarId: 'loc_ton',
+    },
 ]);
 
 export const PHASE4_WITHHELD_FORMATION_CONTROL = deepFreeze({
@@ -710,6 +720,8 @@ const PHASE5D_WITHHELD_UNIT_IDS = Object.freeze([
     'P2:thai_duong:phuc_duc:6',
     'P2:cu_mon:phuc_duc:4',
     'P2:thien_co:phuc_duc:4',
+    'P2:van_khuc:tai_bach:3',
+    'P2:van_khuc:tai_bach:4',
 ]);
 const EXPECTED_WITHHELD_TOKENS = new Set(PHASE5D_WITHHELD_UNIT_IDS.map(tokenOf));
 const EXPECTED_RELEASED_P3_TOKENS = new Set(PHASE4_RELEASED_P3_FORMATION_FIXTURES.map(({ unitId }) => tokenOf(unitId)));

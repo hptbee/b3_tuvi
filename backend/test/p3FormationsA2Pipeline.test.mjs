@@ -307,7 +307,7 @@ test('N1 fix: applyD2Policy accepts exact bound fullDefinition for D2P-3 Tier-1 
 });
 
 test('Phase A2 canonical release: 9 eligible formations + FD-P3-28 (10 total) are RELEASED, tai_loc_giap_ma:1 stays honestly WITHHELD (AI_NO_DECISION), zero leaks/Han, and OD-INTERP-01/02 chuyên quyền preserved', () => {
-    assert.equal(P3_FORMATION_UNIT_IDS.length, 29, '29-formation public pipeline (FD-P3-28 + 9 released Phase A2 + 11 Wave 12.1 pure Ming W1 + 5 Phase 9E-04 Scope-006/007 + 2 Phase 10F quan_loc + 1 honestly withheld)');
+    assert.equal(P3_FORMATION_UNIT_IDS.length, 30, '30-formation public pipeline (FD-P3-28 + 9 released Phase A2 + 11 Wave 12.1 pure Ming W1 + 5 Phase 9E-04 Scope-006/007 + 2 Phase 10F quan_loc + 1 Phase 12C W3-W1-COMBO_58 + 1 honestly withheld)');
     const realInputs = readV3Inputs(V3_LIBRARY, ROOT);
     assert.equal(realInputs.revisionProblem, null);
     const { artifact, evaluation } = deriveV3Release(realInputs);

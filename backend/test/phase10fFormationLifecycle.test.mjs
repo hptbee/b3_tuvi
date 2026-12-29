@@ -63,12 +63,12 @@ assert.ok(AUTHORITY, 'Expected live domain authority capability');
 const EXEC = createPublishedP2Executor(ROOT, { capability: AUTHORITY });
 const RELEASE_DOC = JSON.parse(readLf('backend/src/knowledge/v3Release/v3-release.v1.json'));
 
-test('P10F-01: all 29 registered P3 formations (27 existing + 2 new quan_loc) align across registries, lifecycle metadata, dynamic engine, and strict prose hygiene', () => {
-  assert.equal(P3_FORMATION_UNIT_IDS.length, 29);
-  assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 29);
+test('P10F-01: all 30 registered P3 formations (29 existing + 1 Phase 12C W3-W1-COMBO_58) align across registries, lifecycle metadata, dynamic engine, and strict prose hygiene', () => {
+  assert.equal(P3_FORMATION_UNIT_IDS.length, 30);
+  assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 30);
 
   const records = deriveP3FormationRecords(readLf);
-  assert.equal(records.length, 29);
+  assert.equal(records.length, 30);
 
   const sampleChart = cast(1970, 1, 16, 2, 1);
   const sampleHandle = prep(sampleChart);
