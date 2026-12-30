@@ -9,7 +9,7 @@ const withheld=()=>({availability:'withheld',interpretation:null,method:'NONE'})
 const emptySupportingSummary=()=>({
  releasedCount:0,explicitCount:0,derivedCount:0,
  favourableCount:0,unfavourableCount:0,mixedOrNeutralCount:0,
- notEvaluableCount:0,stars:[]
+ notEvaluableCount:0,stars:[],explicitStars:[]
 });
 const response=(availability,palaces=PALACE_FUNCTION_ORDER.map(palaceId=>({palaceId,readings:[],supportingSummary:emptySupportingSummary()})))=>freeze({
  schema:CHART_READINGS_SCHEMA,availability,palaces,formations:withheld(),synthesis:withheld()
@@ -101,17 +101,27 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
      const individualItems=(item.interpretations??[]).filter(r=>r?.regime!=='formation_peer');
      if(!individualItems.length)continue;
      const regimes=[];
+     let starExplicitCount=0;
+     const explicitPolarities=[];
      for(const r of individualItems){
       supportingSummary.releasedCount+=1;
       const reg=r?.regime==='derived_rule'||r?.regime==='derived_fallback'?r.regime:'explicit_rule';
       if(reg==='derived_rule'||reg==='derived_fallback')supportingSummary.derivedCount+=1;
-      else supportingSummary.explicitCount+=1;
+      else{
+       supportingSummary.explicitCount+=1;
+       starExplicitCount+=1;
+       const pol=r?.polarity==='favourable'||r?.polarity==='unfavourable'||r?.polarity==='mixed'||r?.polarity==='neutral'?r.polarity:'neutral';
+       if(!explicitPolarities.includes(pol))explicitPolarities.push(pol);
+      }
       if(!regimes.includes(reg))regimes.push(reg);
       if(r?.polarity==='favourable')supportingSummary.favourableCount+=1;
       else if(r?.polarity==='unfavourable')supportingSummary.unfavourableCount+=1;
       else supportingSummary.mixedOrNeutralCount+=1;
      }
      supportingSummary.stars.push({starId:star.starId,releasedCount:individualItems.length,regimes});
+     if(starExplicitCount>0){
+      supportingSummary.explicitStars.push({starId:star.starId,releasedCount:starExplicitCount,polarities:explicitPolarities});
+     }
     }
    }
    return {palaceId,readings,supportingSummary};

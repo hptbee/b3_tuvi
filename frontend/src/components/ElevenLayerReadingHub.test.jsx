@@ -1083,12 +1083,13 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
     expect(chips).toHaveLength(dualMajors.length);
     expect(chips[0]).toHaveAttribute('aria-pressed', 'true');
 
-    // Click second co-host star chip -> switches reading to derived_rule and syncs combobox
+    // Click second co-host star chip -> switches reading to derived_rule and keeps single chip control (no redundant select)
     await user.click(chips[1]);
     expect(chips[1]).toHaveAttribute('aria-pressed', 'true');
+    expect(chips[0]).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByText('SYN_DERIVED_COHOST_SECOND')).toBeVisible();
     expect(container.querySelector('.hub-layer-panel').textContent).toContain('Suy dẫn có kiểm soát');
-    expect(screen.getByRole('combobox', { name: new RegExp(`Chọn chính tinh tại cung`) })).toHaveValue(secondStar.key);
+    expect(screen.queryByRole('combobox', { name: new RegExp(`Chọn chính tinh tại cung`) })).not.toBeInTheDocument();
 
     // Interaction summary card renders co-hosting & VCD/Tam Phương context without opening general knowledge
     expect(screen.getByRole('region', { name: new RegExp(`Tương tác tại cung`) })).toBeVisible();
@@ -1102,6 +1103,7 @@ describe('WS-I — Product Integration, 4-Axis Lifecycle, Palace Interactions, T
       expect(screen.getByRole('heading', { level: 3, name: /Tầng 4: Phụ Tinh/ })).toHaveFocus();
       const supGroup = screen.getByRole('group', { name: new RegExp(`Chuyển nhanh phụ tinh tại cung`) });
       const supButtons = within(supGroup).getAllByRole('button');
+      expect(screen.queryByRole('combobox', { name: new RegExp(`Chọn phụ tinh tại cung`) })).not.toBeInTheDocument();
       if (supButtons.length > 1) {
         await user.click(supButtons[1]);
         expect(supButtons[1]).toHaveAttribute('aria-pressed', 'true');
@@ -3423,5 +3425,130 @@ describe('W6 P6E-T003 — Enrich Layers 2–5 (Mệnh–Thân–Cục, Nhị h�
     } finally {
       Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, writable: true, value: originalScroll });
     }
+  });
+
+  it('Phase 13H/13K: surfaces Layer 2 Mệnh/Thân jumps, Layer 5 clickable Nhất Lục 1–6 / Khí số vị 1–9 geometry & evidence pills, and 6 cross-palace journeys in Layer 11 with zero axe violations', async () => {
+    const user = userEvent.setup();
+    const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+    const chart = mapChart(chartData);
+    const baseReadings = makeReleasedResource(chartData);
+    const chartReadings = {
+      ...baseReadings,
+      palaces: baseReadings.palaces.map((p) => (
+        p.palaceId === 'menh'
+          ? {
+            ...p,
+            supportingSummary: {
+              releasedCount: 1,
+              explicitCount: 1,
+              derivedCount: 0,
+              favourableCount: 1,
+              unfavourableCount: 0,
+              mixedOrNeutralCount: 0,
+              notEvaluableCount: 0,
+              stars: [{ starId: 'loc_ton', releasedCount: 1, regimes: ['explicit_rule'] }],
+              explicitStars: [{ starId: 'loc_ton', releasedCount: 1, polarities: ['favourable'] }],
+            },
+            readings: [
+              ...p.readings,
+              {
+                selection: { starId: 'ta_phu', palaceId: 'menh' },
+                availability: 'released',
+                undetermined: false,
+                interpretations: [{
+                  starId: 'ta_phu',
+                  palace: 'menh',
+                  regime: 'formation_peer',
+                  formationId: 'combo-36',
+                  formationName: 'Tả Hữu Đồng Cung',
+                  polarity: 'favourable',
+                  paragraphs: ['Cách cục kiểm thử trên trục Mệnh.'],
+                  conditionVi: 'Điều kiện cách cục kiểm thử.',
+                  exclusionVi: 'Loại trừ kiểm thử.',
+                  cautionVi: 'Lưu ý kiểm thử.',
+                  attributionVi: 'Tử Vi Đẩu Số Tân Biên',
+                  sourceDisclosureVi: 'Nguồn sách cổ kiểm thử.',
+                  provenance: { noteVi: 'Nguồn sách cổ kiểm thử.' },
+                  applicability: 'APPLIES',
+                }],
+              },
+            ],
+          }
+          : p
+      )),
+    };
+
+    const { container } = render(
+      <ElevenLayerReadingHub chartData={chartData} userInfo={birth} chartReadings={chartReadings} />,
+    );
+    const layerTabs = within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getAllByRole('tab');
+
+    // Layer 2: direct Mệnh & Thân Layer 3 jumps (preserving non-age-30 guard)
+    await user.click(layerTabs[1]);
+    const menhJumpBtn = screen.getByRole('button', { name: /Đọc cung Mệnh \(Tầng 3\)/ });
+    expect(menhJumpBtn).toBeVisible();
+    await user.click(menhJumpBtn);
+    expect(screen.getByRole('heading', { level: 3, name: /Tầng 3: Chính Tinh/ })).toBeVisible();
+
+    // Layer 5: clickable Nhất Lục 1–6 & Khí số vị 1–9 rows + released-evidence status pills
+    await user.click(layerTabs[4]);
+    const layer5 = container.querySelector('.hub-layer-panel');
+    expect(layer5.textContent).toContain('Nhất Lục 1–6 (Nhất Lục cộng tông)');
+    expect(layer5.textContent).toContain('Khí số vị 1–9');
+    expect(layer5.querySelectorAll('.hub-geo-jump-chip').length).toBeGreaterThanOrEqual(8);
+    expect(layer5.querySelectorAll('.hub-evidence-pill').length).toBeGreaterThanOrEqual(8);
+    expect((await axe.run(container, AXE_OPTIONS)).violations).toEqual([]);
+
+    // Click a Layer 5 jump chip -> navigates to Layer 3
+    const nhatLucBtn = within(layer5).getByRole('button', { name: /Nhất Lục 1–6 chiều đi/ });
+    await user.click(nhatLucBtn);
+    expect(screen.getByRole('heading', { level: 3, name: /Tầng 3: Chính Tinh/ })).toBeVisible();
+
+    // Layer 11: all 6 cross-palace journeys + Nhất Lục 1–6 / Khí số vị 1–9 links + Journey 2 formation pill + Layer 7 jump
+    const summary = buildControlledSummaryModel(chart, chartReadings, 'nam_phai', [], chartData.calendar, chartData.lunarInfo, birth);
+    expect(summary.journeys.crossPalaceList).toHaveLength(6);
+    expect(summary.journeys.crossPalaceList.map((j) => j.id)).toEqual([
+      'menh_than',
+      'menh_tai_quan_thien_di',
+      'phu_the_phuc_duc',
+      'tai_bach_dien_trach',
+      'quan_loc_thien_di',
+      'tu_tuc_phuc_duc',
+    ]);
+    for (const j of summary.journeys.crossPalaceList) {
+      expect(j.scoring).toBe('NONE');
+      expect(j.netting).toBe(false);
+      expect(j.winner).toBeNull();
+      expect(j.palaces.filter((p) => p.functionId === 'tu_tuc').length).toBeLessThanOrEqual(1);
+    }
+    expect(summary.journeys.tuTucPhucDuc.palaces.filter((p) => p.functionId === 'tu_tuc')).toHaveLength(1);
+    expect(summary.crossPalaceStructuralLinks.nhatLuc16Pairs.map((p) => `${p.fromFunctionId}:${p.toFunctionId}`)).toEqual([
+      'tai_bach:dien_trach',
+      'phuc_duc:tu_tuc',
+      'menh:tat_ach',
+    ]);
+    expect(summary.crossPalaceStructuralLinks.khiSoVi19Pairs.map((p) => `${p.fromFunctionId}:${p.toFunctionId}`)).toEqual([
+      'phu_the:phuc_duc',
+      'menh:quan_loc',
+    ]);
+
+    await user.click(layerTabs[10]);
+    const layer11 = container.querySelector('.hub-layer-panel');
+    expect(layer11.textContent).toContain('Liên hệ hình học Nhất Lục 1–6 & Khí số vị 1–9');
+    expect(layer11.textContent).toContain('Hành trình Mệnh – Thân');
+    expect(layer11.textContent).toContain('Hành trình Mệnh – Tài Bạch – Quan Lộc – Thiên Di');
+    expect(layer11.textContent).toContain('Hành trình Phu Thê – Phúc Đức');
+    expect(layer11.textContent).toContain('Hành trình Tài Bạch – Điền Trạch');
+    expect(layer11.textContent).toContain('Hành trình Quan Lộc – Thiên Di');
+    expect(layer11.textContent).toContain('Hành trình Tử Tức – Phúc Đức');
+    expect(layer11.textContent).toContain('Tả Hữu Đồng Cung');
+    expect(layer11.textContent).not.toMatch(RAW_INTERNAL_ID_RX);
+    expect(layer11.textContent).not.toMatch(PRIVATE_PUBLIC_TEXT);
+    expect((await axe.run(container, AXE_OPTIONS)).violations).toEqual([]);
+
+    // Jump from Journey 2 formation bar to Layer 7
+    const toLayer7 = within(layer11).getByRole('button', { name: 'Mở Tầng 7: Cách cục' });
+    await user.click(toLayer7);
+    expect(screen.getByRole('heading', { level: 3, name: /Tầng 7: Cách Cục/ })).toBeVisible();
   });
 });

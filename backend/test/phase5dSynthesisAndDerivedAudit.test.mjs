@@ -23,7 +23,7 @@ import {
     hasConsistentM6SynthesisGovernance,
 } from '../src/interpretation/releasedSynthesis.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
-import { getReleasedP3FormationCatalog, evaluateTrustedReleasedFormationsOnChart, getCachedFormationEvaluator } from '../src/interpretation/releasedSynthesisSections.js';
+import { getReleasedP3FormationCatalog, getReleasedP3FormationUnitsCatalog, evaluateTrustedReleasedFormationsOnChart, getCachedFormationEvaluator } from '../src/interpretation/releasedSynthesisSections.js';
 import { evaluateSixPairedAxesV26, evaluateTenLevelControlledSynthesis } from '../private/integrationHub/multiLevelSynthesisV26.js';
 import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 import {
@@ -928,7 +928,8 @@ test('F6.1-3 & F6.1-5: W3-PURE-* released formations evaluate cleanly and pass M
     }).releasedEditorialEnvelope.releasedSynthesis;
     assert.equal(w1Syn.wholeChart.formationLinkage.status, 'EVALUATED');
     const releasedDefIds = Object.keys(w1Catalog);
-    assert.equal(releasedDefIds.length, 10, 'All 10 released P3 formations must be in catalog');
+    assert.equal(releasedDefIds.length, 26, 'All 26 distinct released P3 formation definitions must be in catalog');
+    assert.equal(Object.keys(getReleasedP3FormationUnitsCatalog()).length, 29, 'All 29 released P3 formation units must be in unit catalog');
     for (const defId of releasedDefIds) {
         assert.ok(
             w1Syn.wholeChart.formationLinkage.items.some((it) => it.definitionId === defId),

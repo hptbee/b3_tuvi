@@ -14,6 +14,7 @@ import {
   buildStarSystemSummary,
   buildTemporalDisplayModel,
   buildTuHoaAndFlyingSummary,
+  computePalaceEvidenceDetailByFnId,
   getPalaceGeometry,
   isCalendarBoundaryUncertain,
   majorStarsOf,
@@ -327,8 +328,12 @@ function ElevenLayerReadingHub({
   const supportingSummaryByStarId = new Map(
     (activePalaceSupportingSummary?.stars || []).map((entry) => [entry.starId, entry]),
   );
+  const supportingExplicitByStarId = new Map(
+    (activePalaceSupportingSummary?.explicitStars || []).map((entry) => [entry.starId, entry]),
+  );
 
   const palaceCoverageByFnId = computePalaceCoverageByFnId(chartReadings, { calendarUncertain, readingsStatus });
+  const palaceEvidenceByFnId = computePalaceEvidenceDetailByFnId(chartReadings, { calendarUncertain, chartWideUncertain, readingsStatus });
   const activePalaceCoverage = activeFnId ? palaceCoverageByFnId.get(activeFnId) || null : null;
   const activePalaceReleasedCount = activePalaceCoverage?.totalCount ?? 0;
 
@@ -517,6 +522,7 @@ function ElevenLayerReadingHub({
               menhThanCucModel={menhThanCucModel}
               menhPalace={menhPalace}
               thanPalace={thanPalace}
+              onNavigateLayer={navigateToLayer}
             />
           )}
 
@@ -553,6 +559,7 @@ function ElevenLayerReadingHub({
               activeSupportingStar={activeSupportingStar}
               calendarUncertain={calendarUncertain}
               supportingSummaryByStarId={supportingSummaryByStarId}
+              supportingExplicitByStarId={supportingExplicitByStarId}
               committedChart={committedChart}
               userInfo={userInfo}
               chartReadings={chartReadings}
@@ -569,6 +576,11 @@ function ElevenLayerReadingHub({
               palacePicker={palacePicker}
               geometry={geometry}
               menhThanCucModel={menhThanCucModel}
+              palaceEvidenceByFnId={palaceEvidenceByFnId}
+              readingsStatus={readingsStatus}
+              calendarUncertain={calendarUncertain}
+              chartWideUncertain={chartWideUncertain}
+              onNavigateLayer={navigateToLayer}
             />
           )}
 

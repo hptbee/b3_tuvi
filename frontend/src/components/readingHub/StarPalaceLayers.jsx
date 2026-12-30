@@ -289,21 +289,6 @@ export function Layer3ChinhTinhPanel({
           </div>
         </div>
       )}
-      {palaceMajors.length > 1 && (
-        <div className="hub-layer-controls">
-          <label className="hub-control-label">
-            Chọn chính tinh tại cung {palaceTitle(activePalace)}
-            <select
-              value={activeMajorStar?.key ?? ''}
-              onChange={(e) => onSelectMajorKey(e.target.value)}
-            >
-              {palaceMajors.map((s) => (
-                <option key={s.key} value={s.key}>{s.name}</option>
-              ))}
-            </select>
-          </label>
-        </div>
-      )}
       {!activeMajorStar ? (
         <p className="hub-neutral-box" role="status">
           Cung {palaceTitle(activePalace)} hiện không có chính tinh tọa thủ (Vô Chính Diệu). Hệ thống không tự mượn lời luận của sao đối cung để điền vào đây.
@@ -378,6 +363,7 @@ export function Layer4PhuTinhPanel({
   activeSupportingStar,
   calendarUncertain,
   supportingSummaryByStarId,
+  supportingExplicitByStarId = null,
   committedChart,
   userInfo,
   chartReadings,
@@ -387,6 +373,12 @@ export function Layer4PhuTinhPanel({
   onSupportingResolved,
   onNavigateLayer,
 }) {
+  const polarityShortVi = (pol) => (
+    pol === 'favourable' ? 'Cát'
+      : pol === 'unfavourable' ? 'Hung'
+        : pol === 'mixed' ? 'Hỗn hợp'
+          : 'Trung tính'
+  );
   return (
     <div className="hub-layer-content">
       {palacePicker}
@@ -415,9 +407,14 @@ export function Layer4PhuTinhPanel({
                 : bucket === 'adverse'
                   ? 'Sát/Bại'
                   : 'Khác';
-              const supMeta = !calendarUncertain ? supportingSummaryByStarId.get(contextualStarId(s)) : null;
+              const starId = contextualStarId(s);
+              const supMeta = !calendarUncertain ? supportingSummaryByStarId.get(starId) : null;
+              const expMeta = !calendarUncertain ? supportingExplicitByStarId?.get(starId) : null;
+              const polText = expMeta?.polarities?.length
+                ? ` (${expMeta.polarities.map(polarityShortVi).join('/')})`
+                : '';
               const supStatusTag = supMeta
-                ? (supMeta.regimes.includes('explicit_rule') ? ' · Sách cổ' : ' · Suy dẫn')
+                ? (supMeta.regimes.includes('explicit_rule') ? ` · Sách cổ${polText}` : ' · Suy dẫn')
                 : '';
               return (
                 <button
@@ -433,21 +430,6 @@ export function Layer4PhuTinhPanel({
               );
             })}
           </div>
-        </div>
-      )}
-      {palaceSupportings.length > 0 && (
-        <div className="hub-layer-controls">
-          <label className="hub-control-label">
-            Chọn phụ tinh tại cung {palaceTitle(activePalace)}
-            <select
-              value={activeSupportingStar?.key ?? ''}
-              onChange={(e) => onSelectSupportingKey(e.target.value)}
-            >
-              {palaceSupportings.map((s) => (
-                <option key={s.key} value={s.key}>{s.name}</option>
-              ))}
-            </select>
-          </label>
         </div>
       )}
       <SupportingStarContextualPanel

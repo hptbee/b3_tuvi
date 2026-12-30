@@ -4,8 +4,11 @@ import {normalizeV3PublicInterpretations} from './v3PublicInterpretations.js';
 const PALACES=Object.keys(PALACE_LABELS);
 const MAJOR_STAR_IDS=new Set(['tu_vi','thien_phu','thai_duong','vu_khuc','thien_dong','liem_trinh','thai_am','tham_lang','cu_mon','thien_tuong','thien_co','thien_luong','that_sat','pha_quan']);
 const SUPPORTING_SUMMARY_KEYS=['releasedCount','explicitCount','derivedCount','favourableCount','unfavourableCount','mixedOrNeutralCount','notEvaluableCount','stars'];
+const SUPPORTING_SUMMARY_KEYS_WITH_EXPLICIT=[...SUPPORTING_SUMMARY_KEYS,'explicitStars'];
 const SUPPORTING_STAR_KEYS=['starId','releasedCount','regimes'];
+const SUPPORTING_EXPLICIT_STAR_KEYS=['starId','releasedCount','polarities'];
 const SUPPORTING_REGIMES=new Set(['explicit_rule','derived_rule','derived_fallback']);
+const SUPPORTING_POLARITIES=new Set(['favourable','unfavourable','mixed','neutral']);
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const nonNegInt=(v,max=256)=>Number.isInteger(v)&&v>=0&&v<=max;
 function snapshotChartPayload(input){
@@ -43,13 +46,15 @@ function snapshotChartPayload(input){
 }
 function normalizeSupportingSummary(summary){
  if(summary===undefined)return null;
- if(!exact(summary,SUPPORTING_SUMMARY_KEYS))throw Error();
- const {releasedCount,explicitCount,derivedCount,favourableCount,unfavourableCount,mixedOrNeutralCount,notEvaluableCount,stars}=summary;
+ const hasExplicitStars=Object.hasOwn(summary??{},'explicitStars');
+ const validKeys=hasExplicitStars?exact(summary,SUPPORTING_SUMMARY_KEYS_WITH_EXPLICIT):exact(summary,SUPPORTING_SUMMARY_KEYS);
+ if(!validKeys)throw Error();
+ const {releasedCount,explicitCount,derivedCount,favourableCount,unfavourableCount,mixedOrNeutralCount,notEvaluableCount,stars,explicitStars}=summary;
  if(!nonNegInt(releasedCount)||!nonNegInt(explicitCount)||!nonNegInt(derivedCount)
   ||!nonNegInt(favourableCount)||!nonNegInt(unfavourableCount)||!nonNegInt(mixedOrNeutralCount)
   ||!nonNegInt(notEvaluableCount)||!Array.isArray(stars)||stars.length>64)throw Error();
  if(explicitCount+derivedCount!==releasedCount||favourableCount+unfavourableCount+mixedOrNeutralCount!==releasedCount)throw Error();
- const seen=new Set();let starUnits=0;
+ const seen=new Set();const starById=new Map();let starUnits=0;
  const normalizedStars=stars.map(entry=>{
   if(!exact(entry,SUPPORTING_STAR_KEYS)||typeof entry.starId!=='string'||!Object.hasOwn(CONTEXT_STAR_NAMES,entry.starId)
    ||MAJOR_STAR_IDS.has(entry.starId)
@@ -58,13 +63,34 @@ function normalizeSupportingSummary(summary){
    ||!entry.regimes.every(r=>typeof r==='string'&&SUPPORTING_REGIMES.has(r))
    ||new Set(entry.regimes).size!==entry.regimes.length)throw Error();
   seen.add(entry.starId);starUnits+=entry.releasedCount;
-  return Object.freeze({starId:entry.starId,releasedCount:entry.releasedCount,regimes:Object.freeze([...entry.regimes])});
+  const frozenEntry=Object.freeze({starId:entry.starId,releasedCount:entry.releasedCount,regimes:Object.freeze([...entry.regimes])});
+  starById.set(entry.starId,frozenEntry);
+  return frozenEntry;
  });
  if(starUnits!==releasedCount)throw Error();
+ let normalizedExplicitStars;
+ if(hasExplicitStars){
+  if(!Array.isArray(explicitStars)||explicitStars.length>64)throw Error();
+  const seenExp=new Set();let expUnits=0;
+  normalizedExplicitStars=explicitStars.map(entry=>{
+   if(!exact(entry,SUPPORTING_EXPLICIT_STAR_KEYS)||typeof entry.starId!=='string'||!Object.hasOwn(CONTEXT_STAR_NAMES,entry.starId)
+    ||MAJOR_STAR_IDS.has(entry.starId)||seenExp.has(entry.starId)
+    ||!Number.isInteger(entry.releasedCount)||entry.releasedCount<1||entry.releasedCount>16
+    ||!Array.isArray(entry.polarities)||entry.polarities.length<1||entry.polarities.length>4
+    ||!entry.polarities.every(pol=>typeof pol==='string'&&SUPPORTING_POLARITIES.has(pol))
+    ||new Set(entry.polarities).size!==entry.polarities.length)throw Error();
+   const parent=starById.get(entry.starId);
+   if(!parent||!parent.regimes.includes('explicit_rule')||entry.releasedCount>parent.releasedCount)throw Error();
+   seenExp.add(entry.starId);expUnits+=entry.releasedCount;
+   return Object.freeze({starId:entry.starId,releasedCount:entry.releasedCount,polarities:Object.freeze([...entry.polarities])});
+  });
+  if(expUnits!==explicitCount)throw Error();
+ }
  return Object.freeze({
   releasedCount,explicitCount,derivedCount,
   favourableCount,unfavourableCount,mixedOrNeutralCount,
-  notEvaluableCount,stars:Object.freeze(normalizedStars)
+  notEvaluableCount,stars:Object.freeze(normalizedStars),
+  ...(hasExplicitStars?{explicitStars:Object.freeze(normalizedExplicitStars)}:{})
  });
 }
 export function normalizeChartReadings(rawValue){

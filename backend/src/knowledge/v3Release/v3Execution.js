@@ -233,6 +233,18 @@ const P3_FORMATION_SPECS=Object.freeze({
   requiredDecisions:Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D1-MENH','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-D3/1#L-10']),cohort:'docs/engineering/release-preparation/p3-formations-w12/kinh-da-giap-menh/candidate.authored.json',primarySourceId:'W1-SHISI-B-26-30',passageDigest:'f89951e7c107142f30daa6778836b2c64da6bdfeb3ba5e977234c8c380f94bad',requiredSuffixes:Object.freeze(['S6-D2P7-PREFACE','S6-D2P8-OPS','S6-D1-MENH','S6-D3-NATAL'])
  })
 });
+export const P3_FORMATION_BINDINGS=Object.freeze(Object.assign(
+ Object.create(null),
+ Object.fromEntries(Object.entries(P3_FORMATION_SPECS).map(([unitId,spec])=>[
+  unitId,
+  Object.freeze({
+   definitionId:spec.definitionId,
+   formationId:spec.formationId,
+   anchorPalaceId:spec.anchorPalaceId,
+   tier:spec.tier
+  })
+ ]))
+));
 const REF001_EXECUTED_SET=new Set(REF001_EXECUTED_IDS);
 const WAVE_UNIT_SET=new Set(WAVE_UNIT_IDS);
 const PALACE_FAMILY_UNIT_SET=new Set(PALACE_FAMILY_UNIT_IDS);

@@ -148,7 +148,7 @@ const DISPUTED_NATAL_TU_HOA_META = Object.freeze({
 });
 
 // Directed 1-6 (Nhất Lục cộng tông) & 1-9 (Khí số vị) maps matching backend shared structural geometry.
-const NHAT_LUC_1_6 = Object.freeze({
+export const NHAT_LUC_1_6 = Object.freeze({
   menh: 'tat_ach',
   phu_mau: 'tai_bach',
   phuc_duc: 'tu_tuc',
@@ -163,7 +163,7 @@ const NHAT_LUC_1_6 = Object.freeze({
   huynh_de: 'thien_di',
 });
 
-const KHI_SO_VI_1_9 = Object.freeze({
+export const KHI_SO_VI_1_9 = Object.freeze({
   menh: 'quan_loc',
   huynh_de: 'dien_trach',
   phu_the: 'phuc_duc',
@@ -177,6 +177,14 @@ const KHI_SO_VI_1_9 = Object.freeze({
   phuc_duc: 'thien_di',
   phu_mau: 'no_boc',
 });
+
+const NHAT_LUC_1_6_INCOMING = Object.freeze(
+  Object.fromEntries(Object.entries(NHAT_LUC_1_6).map(([from, to]) => [to, from])),
+);
+
+const KHI_SO_VI_1_9_INCOMING = Object.freeze(
+  Object.fromEntries(Object.entries(KHI_SO_VI_1_9).map(([from, to]) => [to, from])),
+);
 
 const UNVARIANTED_SECONDARY_PALACES = Object.freeze(new Set(['phu_mau', 'no_boc', 'huynh_de']));
 const PRIORITIZED_SYSTEM_PALACES = Object.freeze(new Set(['menh', 'quan_loc', 'tai_bach', 'phuc_duc', 'phu_the', 'thien_di']));
@@ -807,6 +815,73 @@ export function computePalaceCoverageByFnId(chartReadings, {
   return map;
 }
 
+/**
+ * Per-function-palace released-evidence status breakdown for structural geometry views (Layer 5 / Layer 11).
+ * Keeps `computePalaceCoverageByFnId` return shape untouched while exposing explicit vs derived vs unresolved status.
+ */
+export function computePalaceEvidenceDetailByFnId(chartReadings, {
+  calendarUncertain = false,
+  chartWideUncertain = false,
+  readingsStatus = chartReadings?.status ?? 'idle',
+} = {}) {
+  const map = new Map();
+  if (calendarUncertain || chartWideUncertain || readingsStatus !== 'available' || !Array.isArray(chartReadings?.palaces)) {
+    return map;
+  }
+  for (const p of chartReadings.palaces) {
+    if (!p || typeof p.palaceId !== 'string') continue;
+    const sup = p.supportingSummary || null;
+    const supStarIds = new Set((sup?.stars || []).map((s) => s?.starId).filter(Boolean));
+    const seenFormations = new Set();
+    let explicitCount = sup?.explicitCount ?? 0;
+    let derivedCount = sup?.derivedCount ?? 0;
+    let formationCount = 0;
+    let hasNotEvaluable = (sup?.notEvaluableCount ?? 0) > 0;
+    for (const r of Array.isArray(p.readings) ? p.readings : []) {
+      if (r?.availability === 'not_evaluable') hasNotEvaluable = true;
+      if (r?.availability !== 'released') continue;
+      for (const it of Array.isArray(r.interpretations) ? r.interpretations : []) {
+        if (!it) continue;
+        if (it.regime === 'formation_peer') {
+          const key = formationPeerDedupeKey(p.palaceId, it, `${it.starId}:${formationCount}`);
+          if (seenFormations.has(key)) continue;
+          seenFormations.add(key);
+          formationCount += 1;
+        } else if (!supStarIds.has(it.starId)) {
+          if (it.regime === 'derived_rule' || it.regime === 'derived_fallback') derivedCount += 1;
+          else explicitCount += 1;
+        }
+      }
+    }
+    const totalCount = explicitCount + derivedCount + formationCount;
+    let statusKind = 'none';
+    let statusLabelVi = 'Chưa phát hành';
+    if (explicitCount > 0) {
+      statusKind = 'explicit';
+      statusLabelVi = derivedCount > 0 ? `Sách cổ (${explicitCount}) · Suy dẫn (${derivedCount})` : `Sách cổ (${explicitCount})`;
+    } else if (derivedCount > 0) {
+      statusKind = 'derived';
+      statusLabelVi = `Suy dẫn (${derivedCount})`;
+    } else if (formationCount > 0) {
+      statusKind = 'explicit';
+      statusLabelVi = `Cách cục (${formationCount})`;
+    } else if (hasNotEvaluable) {
+      statusKind = 'unresolved';
+      statusLabelVi = 'Chưa xác định';
+    }
+    map.set(p.palaceId, {
+      explicitCount,
+      derivedCount,
+      formationCount,
+      totalCount,
+      hasNotEvaluable,
+      statusKind,
+      statusLabelVi,
+    });
+  }
+  return map;
+}
+
 export const isCalendarYearUncertain = isCalendarBoundaryUncertain;
 
 const CANONICAL_FORMATION_ID_RX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -926,13 +1001,30 @@ export function getPalaceGeometry(chart, palacePos, analysis) {
       tuanTriet: describePalaceTuanTriet(p),
     };
   };
+  const self = describe(pos);
+  const describeByFn = (fnId) => {
+    if (!fnId) return null;
+    const target = palaceByFunctionId(chart, fnId);
+    return target ? describe(target.id) : null;
+  };
+  const selfFnId = self?.functionId ?? null;
+  const nhatLuc16 = selfFnId ? describeByFn(NHAT_LUC_1_6[selfFnId]) : null;
+  const nhatLuc16Incoming = selfFnId ? describeByFn(NHAT_LUC_1_6_INCOMING[selfFnId]) : null;
+  const khiSoVi19 = selfFnId ? describeByFn(KHI_SO_VI_1_9[selfFnId]) : null;
+  const khiSoVi19Incoming = selfFnId ? describeByFn(KHI_SO_VI_1_9_INCOMING[selfFnId]) : null;
   return {
-    self: describe(pos),
+    self,
     tamHop: tamHopIds.map(describe).filter(Boolean),
     xungChieu: describe(xungChieuId),
     giap: giapIds.map(describe).filter(Boolean),
     nhiHop: describe(nhiHopId),
-    nhiHopNoteVi: 'Nhị hợp (Lục hợp địa chi) là quan hệ địa chi đối xứng theo từng cặp (Tí–Sửu, Dần–Hợi, Mão–Tuất, Thìn–Dậu, Tị–Thân, Ngọ–Mùi), khác với quan hệ cung chức có hướng 1–6 (Nhất Lục cộng tông) thuộc góc nhìn Bắc Phái ở Tầng 9.',
+    nhatLuc16,
+    nhatLuc16Incoming,
+    khiSoVi19,
+    khiSoVi19Incoming,
+    nhiHopNoteVi: 'Nhị hợp (Lục hợp địa chi) là quan hệ địa chi đối xứng theo từng cặp (Tí–Sửu, Dần–Hợi, Mão–Tuất, Thìn–Dậu, Tị–Thân, Ngọ–Mùi), khác với quan hệ cung chức có hướng 1–6 (Nhất Lục cộng tông).',
+    nhatLucNoteVi: 'Nhất Lục 1–6 (Nhất Lục cộng tông) là quan hệ cung chức có hướng (+5 vị trí theo vòng cung chức, ví dụ Tài bạch → Điền trạch, Phúc đức → Tử tức, Mệnh → Tật ách); chỉ ghi nhận liên kết cấu trúc hình học, không gán nhân quả hay cộng trừ cát hung.',
+    khiSoViNoteVi: 'Khí số vị 1–9 là quan hệ cung chức có hướng (vị trí thứ 9 trên vòng cung chức, ví dụ Phu thê → Phúc đức, Mệnh → Quan lộc); chỉ ghi nhận cấu trúc đồng bộ, không thay thế luận giải tại từng cung.',
   };
 }
 
@@ -2731,6 +2823,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
   );
   const readingsUncertain = calendarUncertain || chartWideUncertain;
   const byPalaceStats = new Map();
+  const releasedFormationsByPalace = new Map();
   if (!readingsUncertain && readingsStatus === 'available' && Array.isArray(chartReadings.palaces)) {
     for (const p of chartReadings.palaces) {
       let palaceHasReleased = false;
@@ -2753,6 +2846,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
       const sup = p.supportingSummary || null;
       const summarizedSupportingStarIds = new Set((sup?.stars || []).map((s) => s.starId));
       const seenFormationsInPalace = new Set();
+      const palaceFormations = [];
 
       for (const r of p.readings || []) {
         if (r.availability === 'not_evaluable') {
@@ -2777,6 +2871,16 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
             releasedFormationCount += 1;
             stats.releasedCount += 1;
             stats.formationCount += 1;
+            const label = (typeof item.formationName === 'string' && item.formationName.trim())
+              ? item.formationName.trim()
+              : (CONTEXT_STAR_NAMES[item.starId] || 'Cách cục đã phát hành');
+            palaceFormations.push({
+              key: formKey,
+              palaceId: p.palaceId,
+              palaceLabel: PALACE_LABELS[p.palaceId] || p.palaceId,
+              name: label,
+              polarity: item.polarity || 'neutral',
+            });
           } else {
             // Avoid double-counting a supporting star already tallied in palace.supportingSummary.
             if (summarizedSupportingStarIds.has(item.starId)) continue;
@@ -2840,6 +2944,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
 
       if (palaceHasReleased) releasedPalaceCount += 1;
       byPalaceStats.set(p.palaceId, stats);
+      if (palaceFormations.length > 0) releasedFormationsByPalace.set(p.palaceId, palaceFormations);
     }
   }
 
@@ -3467,7 +3572,162 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     : 0;
   const uniqueCitedUnitCount = readingsReady ? releasedUnitCount : 0;
 
+  const menhTptcMatchedFormations = readingsReady
+    ? ['menh', 'tai_bach', 'quan_loc', 'thien_di'].flatMap((fnId) => releasedFormationsByPalace.get(fnId) || [])
+    : [];
+  const buildCrossPalacePair = (id, relationTagVi, fromFnId, toFnId) => {
+    const fromCard = describePalaceContrast(fromFnId);
+    const toCard = describePalaceContrast(toFnId);
+    return {
+      id,
+      relationTagVi,
+      fromFunctionId: fromFnId,
+      toFunctionId: toFnId,
+      from: fromCard,
+      to: toCard,
+      scoring: 'NONE',
+      netting: false,
+      winner: null,
+      causalRelation: 'NOT_ASSERTED',
+    };
+  };
+  const crossPalaceStructuralLinks = {
+    nhatLuc16Pairs: [
+      buildCrossPalacePair('nl16_tai_dien', 'Nhất Lục 1–6', 'tai_bach', 'dien_trach'),
+      buildCrossPalacePair('nl16_phuc_tu', 'Nhất Lục 1–6', 'phuc_duc', 'tu_tuc'),
+      buildCrossPalacePair('nl16_menh_tat', 'Nhất Lục 1–6', 'menh', 'tat_ach'),
+    ],
+    khiSoVi19Pairs: [
+      buildCrossPalacePair('ksv19_phu_phuc', 'Khí số vị 1–9', 'phu_the', 'phuc_duc'),
+      buildCrossPalacePair('ksv19_menh_quan', 'Khí số vị 1–9', 'menh', 'quan_loc'),
+    ],
+    noteVi: 'Các cặp Nhất Lục 1–6 và Khí số vị 1–9 thể hiện quan hệ hình học cung chức; mọi nhận định đã phát hành vẫn giữ độc lập theo từng cung, không cộng trừ cát hung và không suy đoán nhân quả ngoài sách cổ.',
+    scoring: 'NONE',
+    netting: false,
+    winner: null,
+  };
+
+  const menhThanPalaces = thanFnId && thanFnId !== 'menh'
+    ? [
+      { ...describePalaceContrast('menh'), roleLabelVi: 'Cung Mệnh nguyên cục', targetLayerId: 'chinh_tinh' },
+      { ...describePalaceContrast(thanFnId), roleLabelVi: `Lớp phủ Thân cư ${PALACE_LABELS[thanFnId] || thanFnId}`, targetLayerId: 'chinh_tinh' },
+    ]
+    : [
+      { ...describePalaceContrast('menh'), roleLabelVi: thanPalace?.isMenh ? 'Mệnh – Thân đồng cung' : 'Cung Mệnh nguyên cục', targetLayerId: 'chinh_tinh' },
+    ];
+  const menhThanJourney = {
+    id: 'menh_than',
+    titleVi: 'Hành trình Mệnh – Thân',
+    geometryTagsVi: [
+      thanPalace?.isMenh ? 'Mệnh – Thân đồng cung' : `Song song Mệnh & Thân cư ${thanPalace ? palaceTitle(thanPalace) : 'chưa xác định'}`,
+      'Không áp đặt mốc 30 tuổi',
+    ],
+    noteVi: 'Đối chiếu song song chứng cứ đã phát hành của cung Mệnh và cung có lớp phủ Thân (không áp đặt mốc cứng 30 tuổi; Mệnh Chủ / Thân Chủ là thuộc tính cấp lá số, không phải sao tọa thủ).',
+    governsIsNeverOccupies: true,
+    noAge30Cutoff: true,
+    coLocatedWithMenh: Boolean(thanPalace?.isMenh),
+    palaces: menhThanPalaces,
+    scoring: 'NONE',
+    netting: false,
+    winner: null,
+    causalRelation: 'NOT_ASSERTED',
+  };
+  const menhTaiQuanThienDiJourney = {
+    id: 'menh_tai_quan_thien_di',
+    titleVi: 'Hành trình Mệnh – Tài Bạch – Quan Lộc – Thiên Di',
+    geometryTagsVi: ['Tam Phương Tứ Chính của Mệnh', 'Sách cổ & Suy dẫn tách bạch'],
+    noteVi: 'Đủ 4 cung trục Mệnh – Tài – Quan – Di kèm số mục sách cổ / suy dẫn độc lập và danh sách cách cục đã phát hành khớp trên khung này; không cộng trừ cát hung.',
+    palaces: [
+      { ...describePalaceContrast('menh'), roleLabelVi: 'Bản cung Mệnh', targetLayerId: 'chinh_tinh' },
+      { ...describePalaceContrast('tai_bach'), roleLabelVi: 'Tam hợp Tài bạch', targetLayerId: 'chinh_tinh' },
+      { ...describePalaceContrast('quan_loc'), roleLabelVi: 'Tam hợp Quan lộc', targetLayerId: 'chinh_tinh' },
+      { ...describePalaceContrast('thien_di'), roleLabelVi: 'Xung chiếu Thiên di', targetLayerId: 'chinh_tinh' },
+    ],
+    matchedReleasedFormations: menhTptcMatchedFormations,
+    targetFormationLayerId: 'cach_cuc',
+    scoring: 'NONE',
+    netting: false,
+    winner: null,
+    causalRelation: 'NOT_ASSERTED',
+  };
+  const phuThePhucDucJourney = {
+    id: 'phu_the_phuc_duc',
+    titleVi: 'Hành trình Phu Thê – Phúc Đức',
+    geometryTagsVi: ['Khí số vị 1–9 (Phu thê → Phúc đức)', 'Tam Hợp (Phu thê – Phúc đức – Thiên di)'],
+    noteVi: 'Đối chiếu song song Phu thê và Phúc đức theo quan hệ Khí số vị 1–9 và Tam Hợp; giữ nguyên số mục Cát và Hung song hành, tuyệt đối không triệt tiêu.',
+    palaces: [
+      { ...describePalaceContrast('phu_the'), roleLabelVi: 'Trọng tâm Phu thê', targetLayerId: 'chinh_tinh' },
+      { ...describePalaceContrast('phuc_duc'), roleLabelVi: 'Khí số vị 1–9 & Tam hợp', targetLayerId: 'chinh_tinh' },
+    ],
+    scoring: 'NONE',
+    netting: false,
+    winner: null,
+    causalRelation: 'NOT_ASSERTED',
+  };
+  const taiBachDienTrachJourney = {
+    id: 'tai_bach_dien_trach',
+    titleVi: 'Hành trình Tài Bạch – Điền Trạch',
+    geometryTagsVi: ['Nhất Lục 1–6 (Tài bạch → Điền trạch)', 'Liên kết đối cung Phúc đức'],
+    noteVi: 'Trục lưu giữ tài sản theo hình học Nhất Lục 1–6 giữa Tài bạch và Điền trạch, kèm đối chiếu cấu trúc đối cung Phúc đức; không suy đoán định lượng giàu nghèo.',
+    palaces: [
+      { ...describePalaceContrast('tai_bach'), roleLabelVi: 'Cung Tài bạch (1–6)', targetLayerId: 'chinh_tinh' },
+      { ...describePalaceContrast('dien_trach'), roleLabelVi: 'Cung Điền trạch (1–6)', targetLayerId: 'chinh_tinh' },
+    ],
+    oppositeStructuralLink: {
+      ...describePalaceContrast('phuc_duc'),
+      roleLabelVi: 'Đối cung của Tài bạch (tham chiếu cấu trúc)',
+      targetLayerId: 'chinh_tinh',
+    },
+    scoring: 'NONE',
+    netting: false,
+    winner: null,
+    causalRelation: 'NOT_ASSERTED',
+  };
+  const quanLocThienDiJourney = {
+    id: 'quan_loc_thien_di',
+    titleVi: 'Hành trình Quan Lộc – Thiên Di',
+    geometryTagsVi: ['Trục Công danh & Di chuyển', 'Nội khung Tam Phương Tứ Chính Mệnh'],
+    noteVi: 'Đối chiếu cung Quan lộc và cung Thiên di trong cùng khung Tam Phương Tứ Chính của Mệnh; mỗi cung giữ nguyên chứng cứ độc lập, không kéo nhận định chéo.',
+    palaces: [
+      { ...describePalaceContrast('quan_loc'), roleLabelVi: 'Tam hợp Mệnh · Công việc', targetLayerId: 'chinh_tinh' },
+      { ...describePalaceContrast('thien_di'), roleLabelVi: 'Xung chiếu Mệnh · Xuất ngoại', targetLayerId: 'chinh_tinh' },
+    ],
+    scoring: 'NONE',
+    netting: false,
+    winner: null,
+    causalRelation: 'NOT_ASSERTED',
+  };
+  const tuTucPhucDucJourney = {
+    id: 'tu_tuc_phuc_duc',
+    titleVi: 'Hành trình Tử Tức – Phúc Đức',
+    geometryTagsVi: ['Nhất Lục 1–6 (Phúc đức → Tử tức)', 'Giữ giới hạn không khẳng định sinh sản'],
+    noteVi: 'Đối chiếu trục Nhất Lục 1–6 giữa Tử tức (xuất hiện đúng 1 lần) và Phúc đức; tuân thủ nghiêm giới hạn sách cổ không kết luận chắc chắn về số con hay sinh sản.',
+    nonCertaintyBoundaryNoticeVi: 'Nguyên tắc biên giới sinh sản: chỉ nêu nội dung nguồn cho sao tại cung tương ứng, tuyệt đối không khẳng định số con hay khả năng sinh sản chắc chắn.',
+    palaces: [
+      { ...describePalaceContrast('tu_tuc'), roleLabelVi: 'Cung Tử tức (1–6 · xuất hiện duy nhất)', targetLayerId: 'chinh_tinh' },
+      { ...describePalaceContrast('phuc_duc'), roleLabelVi: 'Cung Phúc đức (1–6)', targetLayerId: 'chinh_tinh' },
+    ],
+    scoring: 'NONE',
+    netting: false,
+    winner: null,
+    causalRelation: 'NOT_ASSERTED',
+  };
+
   const journeys = {
+    menhThan: menhThanJourney,
+    menhTaiQuanThienDi: menhTaiQuanThienDiJourney,
+    phuThePhucDuc: phuThePhucDucJourney,
+    taiBachDienTrach: taiBachDienTrachJourney,
+    quanLocThienDi: quanLocThienDiJourney,
+    tuTucPhucDuc: tuTucPhucDucJourney,
+    crossPalaceList: [
+      menhThanJourney,
+      menhTaiQuanThienDiJourney,
+      phuThePhucDucJourney,
+      taiBachDienTrachJourney,
+      quanLocThienDiJourney,
+      tuTucPhucDucJourney,
+    ],
     menhTaiQuan: {
       id: 'menh_tai_quan',
       titleVi: 'Hành trình Mệnh – Tài Bạch – Quan Lộc',
@@ -3519,6 +3779,7 @@ export function buildControlledSummaryModel(chart, chartReadings, schoolViewId =
     axes,
     standaloneTatAchAxis,
     axes6Plus1,
+    crossPalaceStructuralLinks,
     tatAchAxisPreserved: true,
     thanOverlay: thanPalace
       ? {

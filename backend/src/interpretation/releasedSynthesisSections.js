@@ -29,7 +29,14 @@ import { loadFormationSources } from '../knowledge/semantics/formationsV3/source
 import { evaluateFormationBatch, FORMATION_DEFINITIONS_V1 } from '../knowledge/semantics/formationsV3/evaluate.js';
 import { TRUSTED_FORMATION_DEFINITIONS, TRUSTED_FORMATION_CONVENTIONS } from '../knowledge/semantics/formationsV3/catalogV1.js';
 import { FORMATION_DEFINITIONS_W1_PURE_7, loadW1FormationSources, evaluateW1Formation } from '../knowledge/semantics/formationsV3/catalogW1.js';
+import {
+    FORMATION_DEFINITIONS_W1_EXT_33,
+    FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+    FORMATION_DEFINITIONS_SCOPE007_MING_W1,
+    evaluateW1ExtFormation,
+} from '../knowledge/semantics/formationsV3/catalogW1Ext.js';
 import { tokenOf } from '../knowledge/v3Release/v3Content.js';
+import { P3_FORMATION_BINDINGS } from '../knowledge/v3Release/v3Execution.js';
 import { SHARED_DECLARATIVE_PHASE_SPECS, evaluateDynamicFormationLifecycle } from '../knowledge/semantics/formationsV3/lifecycleEngine.js';
 import { evaluateSharedTinhHe60Deep, UNVARIANTED_SECONDARY_PALACES } from '../knowledge/semantics/starSystems60/sharedTinhHeRuntime.js';
 import { evaluateSharedTuHoaPhiTinh, findDatedEventProblems } from '../knowledge/semantics/tuHoaPhiTinh/sharedTuHoaPhiTinhRuntime.js';
@@ -430,33 +437,32 @@ export function buildPhucTaiQuanLinkage(byFn) {
 
 // ---- formationsV3 structural linkage ------------------------------------------------------------------------------
 const FORMATION_DEFINITIONS_BY_ID = new Map(FORMATION_DEFINITIONS_V1.map((d) => [d.definitionId, d]));
-const ALL_TRUSTED_FORMATION_DEFS = Object.freeze([...TRUSTED_FORMATION_DEFINITIONS, ...FORMATION_DEFINITIONS_W1_PURE_7]);
+const ALL_W1_EXT_FORMATION_DEFS = Object.freeze([
+    ...FORMATION_DEFINITIONS_W1_EXT_33,
+    ...FORMATION_DEFINITIONS_PHASE5B_MING_W1,
+    ...FORMATION_DEFINITIONS_SCOPE007_MING_W1,
+]);
+const ALL_TRUSTED_FORMATION_DEFS = Object.freeze([
+    ...TRUSTED_FORMATION_DEFINITIONS,
+    ...FORMATION_DEFINITIONS_W1_PURE_7,
+    ...ALL_W1_EXT_FORMATION_DEFS,
+]);
 export const TRUSTED_FORMATION_DEFINITIONS_BY_ID = Object.freeze(
     Object.assign(Object.create(null), Object.fromEntries(ALL_TRUSTED_FORMATION_DEFS.map((d) => [d.definitionId, d]))),
 );
 const SHA256_HEX_RE = /^[a-f0-9]{64}$/i;
-const CANONICAL_P3_FORMATION_BINDINGS = Object.freeze({
-    'P3:formation:phiem_thuy_dao_hoa:1': Object.freeze({ definitionId: 'FD-P3-28', formationId: 'combo_28' }),
-    'P3:formation:cu_nhat_dong_cung:1': Object.freeze({ definitionId: 'FD-V07A', formationId: 'combo_07' }),
-    'P3:formation:tham_vu_dong_hanh:1': Object.freeze({ definitionId: 'FD-V12A', formationId: 'combo_12' }),
-    'P3:formation:nhat_le_trung_thien:1': Object.freeze({ definitionId: 'FD-V55A', formationId: 'combo_55' }),
-    'P3:formation:phu_bat_giap_menh:1': Object.freeze({ definitionId: 'W3-PURE-01-PATTERNS-19', formationId: 'patterns-19' }),
-    'P3:formation:xuong_khuc_giap_menh:1': Object.freeze({ definitionId: 'W3-PURE-02-PATTERNS-20', formationId: 'patterns-20' }),
-    'P3:formation:nguyet_sinh_thuong_hai:1': Object.freeze({ definitionId: 'W3-PURE-03-DINGGUI-04', formationId: 'dinggui-04' }),
-    'P3:formation:phu_bat_cung_chu:1': Object.freeze({ definitionId: 'W3-PURE-04-DINGGUI-05', formationId: 'dinggui-05' }),
-    'P3:formation:vu_khuc_thu_vien:1': Object.freeze({ definitionId: 'W3-PURE-05-DINGGUI-18', formationId: 'dinggui-18' }),
-    'P3:formation:tai_loc_giap_ma:1': Object.freeze({ definitionId: 'W3-PURE-06-DINGFU-03', formationId: 'dingfu-03' }),
-    'P3:formation:nhat_nguyet_chieu_bich:1': Object.freeze({ definitionId: 'W3-PURE-07-DINGFU-05', formationId: 'dingfu-05' }),
-});
+const CANONICAL_P3_FORMATION_BINDINGS = P3_FORMATION_BINDINGS;
 let cachedReleasedP3FormationCatalog = null;
-/**
- * Independently trusted released P3 formation catalog derived from the canonical V3 release artifact
- * (`backend/src/knowledge/v3Release/v3-release.v1.json`) and trusted formation definitions (`catalogV1` + `catalogW1`).
- * Never reads private experimental modules. Fails closed to an empty frozen lookup object if the canonical artifact is unreadable.
- */
-export function getReleasedP3FormationCatalog() {
-    if (cachedReleasedP3FormationCatalog) return cachedReleasedP3FormationCatalog;
-    const byDefinitionId = Object.create(null);
+let cachedReleasedP3FormationUnitsCatalog = null;
+function loadReleasedP3FormationCatalogs() {
+    if (cachedReleasedP3FormationCatalog && cachedReleasedP3FormationUnitsCatalog) {
+        return {
+            byDefinitionId: cachedReleasedP3FormationCatalog,
+            byUnitId: cachedReleasedP3FormationUnitsCatalog,
+        };
+    }
+    const unitsByDef = new Map();
+    const byUnitId = Object.create(null);
     try {
         const raw = JSON.parse(readFileSync(new URL('../knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8'));
         const candidates = Array.isArray(raw?.candidates) ? raw.candidates : [];
@@ -471,34 +477,77 @@ export function getReleasedP3FormationCatalog() {
             if (typeof candidate.contentDigest !== 'string' || !SHA256_HEX_RE.test(candidate.contentDigest)) continue;
             const attributionVi = candidate.publicContent?.attributionVi;
             if (typeof attributionVi !== 'string' || !attributionVi.length) continue;
-            byDefinitionId[binding.definitionId] = Object.freeze({
+            const unitRecord = Object.freeze({
                 unitId,
                 candidateId: candidate.candidateId,
                 definitionId: binding.definitionId,
                 formationId: binding.formationId,
+                anchorPalaceId: binding.anchorPalaceId ?? null,
                 contentDigest: candidate.contentDigest,
                 sourceAttribution: attributionVi,
                 publication: 'released',
             });
+            byUnitId[unitId] = unitRecord;
+            let list = unitsByDef.get(binding.definitionId);
+            if (!list) {
+                list = [];
+                unitsByDef.set(binding.definitionId, list);
+            }
+            list.push(unitRecord);
         }
     } catch {
-        // Fail closed: empty catalog if canonical release artifact cannot be loaded.
+        // Fail closed: empty catalogs if canonical release artifact cannot be loaded.
+    }
+    const byDefinitionId = Object.create(null);
+    for (const [definitionId, unitList] of unitsByDef.entries()) {
+        const primary = unitList[0];
+        byDefinitionId[definitionId] = Object.freeze({
+            ...primary,
+            units: Object.freeze([...unitList]),
+        });
     }
     cachedReleasedP3FormationCatalog = Object.freeze(byDefinitionId);
-    return cachedReleasedP3FormationCatalog;
+    cachedReleasedP3FormationUnitsCatalog = Object.freeze(byUnitId);
+    return {
+        byDefinitionId: cachedReleasedP3FormationCatalog,
+        byUnitId: cachedReleasedP3FormationUnitsCatalog,
+    };
 }
-export function matchTrustedReleasedFormation({ formationId, definitionId, contentDigest, sourceAttribution } = {}) {
+/**
+ * Independently trusted released P3 formation catalog derived from the canonical V3 release artifact
+ * (`backend/src/knowledge/v3Release/v3-release.v1.json`) and canonical `v3Execution.js` bindings across
+ * `catalogV1` + `catalogW1` + `catalogW1Ext` (all released P3 formation definitions, excluding WITHHELD records).
+ * Never reads private experimental modules. Fails closed to an empty frozen lookup object if the canonical artifact is unreadable.
+ */
+export function getReleasedP3FormationCatalog() {
+    return loadReleasedP3FormationCatalogs().byDefinitionId;
+}
+/**
+ * Unit-keyed released P3 formation catalog (1 entry per released `P3:formation:*` unitId, preserving
+ * anchor-palace-specific sibling units that share a structural `definitionId`). Strictly excludes WITHHELD records.
+ */
+export function getReleasedP3FormationUnitsCatalog() {
+    return loadReleasedP3FormationCatalogs().byUnitId;
+}
+export function matchTrustedReleasedFormation({ formationId, definitionId, contentDigest, sourceAttribution, unitId } = {}) {
     if (typeof definitionId !== 'string' || !definitionId.length) return null;
     if (typeof formationId !== 'string' || !formationId.length) return null;
     if (typeof contentDigest !== 'string' || !SHA256_HEX_RE.test(contentDigest)) return null;
     if (typeof sourceAttribution !== 'string' || !sourceAttribution.length) return null;
     const catalog = getReleasedP3FormationCatalog();
-    const trusted = Object.hasOwn(catalog, definitionId) ? catalog[definitionId] : null;
-    if (!trusted) return null;
-    if (formationId !== trusted.formationId) return null;
-    if (contentDigest !== trusted.contentDigest) return null;
-    if (sourceAttribution !== trusted.sourceAttribution) return null;
-    return trusted;
+    const trustedEntry = Object.hasOwn(catalog, definitionId) ? catalog[definitionId] : null;
+    if (!trustedEntry) return null;
+    const candidates = Array.isArray(trustedEntry.units) && trustedEntry.units.length > 0
+        ? trustedEntry.units
+        : [trustedEntry];
+    for (const candidate of candidates) {
+        if (formationId !== candidate.formationId) continue;
+        if (contentDigest !== candidate.contentDigest) continue;
+        if (sourceAttribution !== candidate.sourceAttribution) continue;
+        if (typeof unitId === 'string' && unitId.length > 0 && unitId !== candidate.unitId) continue;
+        return candidate;
+    }
+    return null;
 }
 const LIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION', 'UNRESOLVED', 'CONTESTED']);
 const D2_REQUIRED_KEYS = Object.freeze(['MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-UNIT']);
@@ -507,16 +556,20 @@ let trustedFormationSources = null;
 let w1FormationSources = null;
 const TRUSTED_V1V2_DEF_IDS = new Set(TRUSTED_FORMATION_DEFINITIONS.map((d) => d.definitionId));
 const TRUSTED_W1_DEF_IDS = new Set(FORMATION_DEFINITIONS_W1_PURE_7.map((d) => d.definitionId));
+const TRUSTED_W1_EXT_DEF_IDS = new Set(ALL_W1_EXT_FORMATION_DEFS.map((d) => d.definitionId));
 function mapTrustedFormationResult(r) {
     const def = TRUSTED_FORMATION_DEFINITIONS_BY_ID[r.definitionId] ?? FORMATION_DEFINITIONS_BY_ID.get(r.definitionId);
+    const matchedAnchors = Array.isArray(r.matchedAnchors)
+        ? [...r.matchedAnchors]
+        : (r.status === 'APPLIES' ? [...(def?.anchors ?? [])] : []);
     return {
         definitionId: r.definitionId,
         formationId: r.formationId ?? def?.formationId ?? null,
         name: def?.name ?? null,
-        usage: r.usage ?? def?.usage ?? null,
+        usage: r.usage ?? def?.usage ?? (def?.cohort ? 'source_bound' : null),
         status: r.status,
         anchors: [...(def?.anchors ?? [])],
-        matchedAnchors: [...(r.matchedAnchors ?? [])],
+        matchedAnchors,
         reasonCodes: [...(r.reasonCodes ?? [])],
     };
 }
@@ -526,6 +579,7 @@ export function evaluateTrustedReleasedFormationsOnChart(chart, definitionIds) {
     if (validIds.length === 0) return { status: 'NOT_EVALUABLE', results: [] };
     const v1v2Ids = validIds.filter((id) => TRUSTED_V1V2_DEF_IDS.has(id));
     const w1Ids = validIds.filter((id) => TRUSTED_W1_DEF_IDS.has(id));
+    const w1ExtIds = validIds.filter((id) => TRUSTED_W1_EXT_DEF_IDS.has(id));
     const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
     if (!prepared.valid) return { status: 'NOT_EVALUABLE', results: [] };
     const byId = new Map();
@@ -547,6 +601,13 @@ export function evaluateTrustedReleasedFormationsOnChart(chart, definitionIds) {
             byId.set(id, mapTrustedFormationResult(r));
         }
     }
+    if (w1ExtIds.length > 0) {
+        for (const id of w1ExtIds) {
+            const r = evaluateW1ExtFormation(id, prepared.handle);
+            if (!r || r.status === 'NOT_EVALUABLE') return { status: 'NOT_EVALUABLE', results: [] };
+            byId.set(id, mapTrustedFormationResult(r));
+        }
+    }
     return {
         status: 'EVALUATED',
         results: validIds.map((id) => byId.get(id)).filter(Boolean),
@@ -561,6 +622,7 @@ const cached = (chart) => {
         ...releasedIds.filter((id) => TRUSTED_V1V2_DEF_IDS.has(id)),
     ])];
     const w1Ids = releasedIds.filter((id) => TRUSTED_W1_DEF_IDS.has(id));
+    const w1ExtIds = releasedIds.filter((id) => TRUSTED_W1_EXT_DEF_IDS.has(id));
     if (!trustedFormationSources) trustedFormationSources = loadFormationSources(REPO_ROOT, TRUSTED_FORMATION_DEFINITIONS);
     const batch = evaluateFormationBatch(v1v2Ids, prepared.handle, {
         definitions: TRUSTED_FORMATION_DEFINITIONS,
@@ -575,6 +637,15 @@ const cached = (chart) => {
             const r = evaluateW1Formation(id, prepared.handle, { sources: w1FormationSources });
             if (!r || r.status === 'NOT_EVALUABLE') {
                 return { status: 'NOT_EVALUABLE', reasonCodes: ['W1_FORMATION_EVAL_FAILED'], results: [] };
+            }
+            results.push(mapTrustedFormationResult(r));
+        }
+    }
+    if (w1ExtIds.length > 0) {
+        for (const id of w1ExtIds) {
+            const r = evaluateW1ExtFormation(id, prepared.handle);
+            if (!r || r.status === 'NOT_EVALUABLE') {
+                return { status: 'NOT_EVALUABLE', reasonCodes: ['W1_EXT_FORMATION_EVAL_FAILED'], results: [] };
             }
             results.push(mapTrustedFormationResult(r));
         }
