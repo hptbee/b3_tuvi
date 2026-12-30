@@ -111,8 +111,8 @@ test('(f) delegated record is inactive without a trusted base, when absent from 
     assert.ok(!TRUSTED_ADOPTION_RECORD_SHA256.includes(sha(text)));
 });
 
-test('the registered delegations are the Owner instructions quoted verbatim (2026-11-09, 2026-12-06, 2026-12-07, and 2026-12-27, chat channels) and no others', () => {
-    assert.equal(DELEGATION_INSTRUCTIONS.length, 4);
+test('the registered delegations are the Owner instructions quoted verbatim (2026-11-09, 2026-12-06, 2026-12-07, 2026-12-27, 2026-12-29, and 2026-12-30, chat channels) and no others', () => {
+    assert.equal(DELEGATION_INSTRUCTIONS.length, 6);
     assert.equal(REG.date, '2026-11-09');
     assert.equal(REG.channel, 'chat with Claude Code session');
     assert.match(REG.verbatim, /^Complete the QA and coverage work autonomously\. .* do not repeatedly ask me for approval\.$/);
@@ -135,6 +135,19 @@ test('the registered delegations are the Owner instructions quoted verbatim (202
     assert.equal(reg4.channel, 'chat with Antigravity session');
     assert.equal(reg4.ownerLogin, 'hptbee');
     assert.equal(reg4.verbatim, 'dùng Carbon high để quyết định thay owner nha');
+    const reg5 = DELEGATION_INSTRUCTIONS[4];
+    assert.equal(reg5.id, 'OWNER-DELEGATION-2026-12-29');
+    assert.equal(reg5.date, '2026-12-29');
+    assert.equal(reg5.channel, 'chat with Antigravity session');
+    assert.equal(reg5.ownerLogin, 'hptbee');
+    assert.equal(reg5.verbatim, 'Ok ủy quyền luôn cho Carbon High xử lý Scope-008 như Scope-006 và 007 đi, cập nhật lại prompt để Anti 1 chạy liên tục ko cần dừng chờ mình duyệt nha');
+    const reg6 = DELEGATION_INSTRUCTIONS[5];
+    assert.equal(reg6.id, 'OWNER-DELEGATION-2026-12-30');
+    assert.equal(reg6.date, '2026-12-30');
+    assert.equal(reg6.channel, 'chat with Antigravity session');
+    assert.equal(reg6.ownerLogin, 'hptbee');
+    assert.match(reg6.verbatim, /^The owner explicitly authorizes Anti 1 to execute Phase 13/);
+    assert.match(reg6.verbatim, /- Scope-009\./);
 });
 
 // ---- (f) through the REAL trusted-base adapter on an isolated synthetic Git history ---------------------------------------------

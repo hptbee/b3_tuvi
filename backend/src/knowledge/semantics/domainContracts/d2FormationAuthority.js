@@ -343,7 +343,7 @@ function hasV2ActiveDecision(authority, key) {
  */
 export function isScope009FormationAuthorized(definition, authority = null, ctx = {}) {
     const defDigest = canonicalDefDigest(definition);
-    if (!defDigest || !isStr(definition?.definitionId) || definition.usage !== 'source_bound') return false;
+    if (!defDigest || !isStr(definition?.definitionId) || (definition.usage !== undefined && definition.usage !== 'source_bound')) return false;
     const profile = Object.hasOwn(SCOPE009_DEFINITION_PROFILES, definition.definitionId)
         ? SCOPE009_DEFINITION_PROFILES[definition.definitionId]
         : null;

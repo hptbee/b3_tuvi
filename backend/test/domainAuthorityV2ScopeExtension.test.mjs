@@ -35,6 +35,7 @@ const EXT5_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json';
 const EXT6_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json';
 const EXT7_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json';
 const EXT8_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-008.json';
+const EXT9_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-009.json';
 const extension = (patch = {}) => JSON.stringify({ schema: V2_SCOPE_EXTENSION_SCHEMA, lane: 'AUTHORITY_V2', purpose: 'SYNTHETIC test extension only',
     extendsGenesisSha256: V2_GENESIS_SHA256,
     ownerInstruction: { decisionId: 'SYNTHETIC-OD', url: 'https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-1', verbatim: 'SYNTHETIC', recordedBy: 'synthetic fixture' },
@@ -51,6 +52,7 @@ test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPC
         { path: EXT6_PATH, sha256: 'a5f8362242c57d8e37bb97bda5eb5990d3111736db4565c5d0bcada427009bf9' },
         { path: EXT7_PATH, sha256: '453d81bcdaadcefd46782526f622a330464bb790ca52c8555401905b8878b50d' },
         { path: EXT8_PATH, sha256: '192942cf22789a28618114e292705ce22dcb7b0b09ec956b8edb110252693021' },
+        { path: EXT9_PATH, sha256: 'cfe4d98fc76427ac30ff4e6e0967413b97e69ab946ebf47fb0171f6aae4c670b' },
     ]);
     assert.deepEqual(V3_V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })));
     const text = readFileSync(join(root, EXT_PATH), 'utf8');
@@ -187,6 +189,30 @@ test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPC
         assert.equal(r.report.contracts[cid].adopted, false, cid);
     }
     assert.equal(r.report.scopeExtensions[7].active, false);
+    const text9 = readFileSync(join(root, EXT9_PATH), 'utf8');
+    assert.equal(hash(text9), V2_SCOPE_EXTENSIONS[8].sha256);
+    const ext9 = parseV2ScopeExtension(text9, hash(text9), [
+        ...PRIOR, 'MDC-P2BR/1', 'MDC-SUPCTX/1', 'MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1',
+        'MDC-P2-HAO/1', 'MDC-COSTAR/1', 'MDC-SUPBR-EXT/1', 'MDC-SPEC-AUX-VAR/1', 'MDC-D2/1', 'MDC-D4/1', 'MDC-D7/1', 'MDC-LEVELC/1',
+        'MDC-D2P3/1', 'MDC-D5/1', 'MDC-SUPCTX-S4/1', 'MDC-CT13/1', 'MDC-LEVELC-MAJOR/1', 'MDC-D4-ENTAIL/1', 'MDC-D3-TUHOA/1', 'MDC-TINHHE-DERIVED/1',
+        'MDC-LEVELC/2', 'MDC-SCOPE006-FORM/2', 'MDC-D4-SUMMARY/1', 'MDC-D5-MENH-STRUCT/1', 'MDC-D7-ASSESS/1',
+        'MDC-BR-COMPLETE/1', 'MDC-SCOPE007-FORM/1',
+        'MDC-P2-SCOPE1/1', 'MDC-P2-EX1/1', 'MDC-CO1-NONNET/1',
+    ]);
+    assert.ok(ext9);
+    assert.equal(ext9.ownerInstruction.decisionId, 'OD-DEL-CARBON-PHASE13-01');
+    assert.equal(ext9.ownerInstruction.url, 'https://github.com/hptbee/b3_tuvi/issues/1149#issuecomment-8207144479');
+    assert.deepEqual(ext9.contracts, [
+        { contractId: 'MDC-SCOPE009-FORM/1', decisions: ['S9-HOIHOP-TPTC', 'S9-PREFACE-BREAKERS', 'S9-BARE-LOC-TON', 'S9-MULTI-SCHOOL-CONTESTED', 'S9-COMBO19-MENH-ANCHOR'] },
+        { contractId: 'MDC-LEVELC-MAJOR/2', decisions: ['OD-MAJ-FALLBACK-01', 'OD-MAJ-FALLBACK-PEER-01', 'OD-MAJ-FALLBACK-CLEANROOM-01', 'OD-MAJ-FALLBACK-NEGCTRL-01'] },
+        { contractId: 'MDC-MENH-RULE-E-NONNET/1', decisions: ['OD-MENH-RULE-E-NONNET-01'] },
+        { contractId: 'MDC-P2BR-DN-EXT/1', decisions: ['OD-P2BR-DN-TY-NGO-3PAL-01'] },
+        { contractId: 'MDC-CT13-06-J1-SUP/1', decisions: ['OD-J1-IZTRO-SUP-EXCERPTS-01'] },
+    ]);
+    for (const cid of ['MDC-SCOPE009-FORM/1', 'MDC-LEVELC-MAJOR/2', 'MDC-MENH-RULE-E-NONNET/1', 'MDC-P2BR-DN-EXT/1', 'MDC-CT13-06-J1-SUP/1']) {
+        assert.equal(r.report.contracts[cid].adopted, false, cid);
+    }
+    assert.equal(r.report.scopeExtensions[8].active, false);
 });
 
 test('parseV2ScopeExtension: exact pinned bytes, genesis link, owner-instruction URL and add-only contracts', () => {

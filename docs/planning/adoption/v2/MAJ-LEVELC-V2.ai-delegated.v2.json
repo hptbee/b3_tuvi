@@ -1,0 +1,64 @@
+{
+  "id": "MAJ-LEVELC-V2.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-30/levelc-major-decisions.v2.json",
+    "specSha256": "6e485d426a3d4dc61a3b8da2ed231a391b161dd16ff2f9c94b1edacfe9a1455d",
+    "decisionId": "MAJ-LEVELC-DFR/2",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-30/DECISION_CONTRACT_LEVELC_MAJOR_V2.md"
+  },
+  "statementsSelected": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01",
+      "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01",
+      "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-NEGCTRL-01",
+      "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-PEER-01"
+    ],
+    "leftUnresolved": [
+      "sourceAuthentication and rights stay UNRESOLVED; expertVerified stays false",
+      "Unrevised major Level-C :1 cards still carrying frozen pre-fallback digests or absence-claim prose remain ineligible to lift MAJOR_LEVELC_OVERLAP_HELD; P2:thien_phu:phu_the:2 stays WITHHELD across PR A and Base-Move PR B",
+      "EXCLUDED, undetermined (including EX-1/CO-1), CONTESTED, UNRESOLVED, and not_evaluable outcomes unconditionally block derived_fallback; all 9 non-delegable external holds stay fail-closed"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-30",
+    "date": "2026-12-30",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The owner explicitly authorizes Anti 1 to execute Phase 13\ncontinuously without waiting for routine owner confirmation.\n\nContinue using Gemini Carbon High as the delegated domain\ndecision reviewer, following the established Scope-006,\nScope-007 and Scope-008 governance processes.\n\nThis delegation applies to:\n\n- Scope-009.\n- Additional Phase 13 domain decision scopes when necessary.\n- Interpretation methodology.\n- Evidence-backed source reconciliation.\n- Conflicting domain-rule analysis.\n- Formation eligibility.\n- Supporting-star applicability.\n- Brightness applicability where supported.\n- Cross-palace interpretation methodology.\n- Editorial decisions.\n- Withheld candidate reconsideration.\n- Domain ambiguity resolution within delegated boundaries.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "a778130b6f994671a",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-30/PHASE13-SCOPE009-CONTRACTS.primary-analysis.md",
+      "sha256": "f04b6cac13a0a643903caa112f48b880b1a39ae8f105778b89bd88f65db23131"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a474f78c0e8d4e9b5",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-30/PHASE13-SCOPE009-CONTRACTS.adversarial-review.md",
+      "sha256": "971ea039a889d1b35be494ebde769fae5d8cd80320a931d701d730c85f4bd1f5"
+    }
+  },
+  "leadSelection": {
+    "by": "Anti1 Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OWNER-DELEGATION-2026-12-30 on 2026-12-30",
+    "option": "Adopt MDC-LEVELC-MAJOR/2 (#OD-MAJ-FALLBACK-01, #OD-MAJ-FALLBACK-PEER-01, #OD-MAJ-FALLBACK-CLEANROOM-01, #OD-MAJ-FALLBACK-NEGCTRL-01) with two-layer gating: pure zero-I/O v3Policy.js per-cell :1 complement-revision gate and v3Runtime.js 4-key AUTHORITY_V2 majLevelC2Active gate.",
+    "rationale": "Primary analysis a778130b6f994671a and independent adversarial review a474f78c0e8d4e9b5 preserved pure zero-I/O v3Policy.js release evaluation so Base-Move PR B keeps claimedReleasedDelta === 0, required scanning all servedTexts for absence claims, and aligned all 9 backend consumers while blocking derived_fallback on EXCLUDED/undetermined/CONTESTED/UNRESOLVED outcomes. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "896e75511fd21a9242bb45ee1e787dc72f53504a",
+  "recordedAt": "2026-12-30T02:16:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

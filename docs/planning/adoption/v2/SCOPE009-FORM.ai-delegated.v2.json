@@ -1,0 +1,66 @@
+{
+  "id": "SCOPE009-FORM.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-30/scope009-form-decisions.v1.json",
+    "specSha256": "085655baa09c0a95f9a5ee89dc3ab2226bac3a6455ac72f6a4310501adfbd4ea",
+    "decisionId": "SCOPE009-FORM-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-30/DECISION_CONTRACT_SCOPE009_FORM_V1.md"
+  },
+  "statementsSelected": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON",
+      "MDC-SCOPE009-FORM/1#S9-COMBO19-MENH-ANCHOR",
+      "MDC-SCOPE009-FORM/1#S9-HOIHOP-TPTC",
+      "MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED",
+      "MDC-SCOPE009-FORM/1#S9-PREFACE-BREAKERS"
+    ],
+    "leftUnresolved": [
+      "sourceAuthentication and rights stay UNRESOLVED; expertVerified stays false",
+      "FD-01 (combo_01), FD-P3-27 (combo_27), W3-GATED-04-DINGGUI-01 (dinggui-01), FD-P3-25 (combo_25), and W3-DISP-24-DINGFU_02 (dingfu-02) remain strictly fail-closed UNRESOLVED/CONTESTED/WITHHELD (zero 7-star fabrication; zero FD-01_V2 from span.txt)",
+      "quan_loc branches of FD-V05A (combo_05) and FD-V38B (combo_38) stay WITHHELD; CONV-CHIEU-ZONE, CONV-HOP-CHIEU-ZONE, D-5 borrowing, and all 9 non-delegable external holds (Q-BR-01a, DN_BOUNDARY_OPEN, OD-SUPBR-EXT-01, OD-SUP-KV-01, OD-SUP-QUANTITY-01, B3-ADJ-v1-016, GATE-PLATE-NAJ-03, OD-RIGHTS-WIKISOURCE-02, OD-SRC-TB-01) stay fail-closed"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-30",
+    "date": "2026-12-30",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The owner explicitly authorizes Anti 1 to execute Phase 13\ncontinuously without waiting for routine owner confirmation.\n\nContinue using Gemini Carbon High as the delegated domain\ndecision reviewer, following the established Scope-006,\nScope-007 and Scope-008 governance processes.\n\nThis delegation applies to:\n\n- Scope-009.\n- Additional Phase 13 domain decision scopes when necessary.\n- Interpretation methodology.\n- Evidence-backed source reconciliation.\n- Conflicting domain-rule analysis.\n- Formation eligibility.\n- Supporting-star applicability.\n- Brightness applicability where supported.\n- Cross-palace interpretation methodology.\n- Editorial decisions.\n- Withheld candidate reconsideration.\n- Domain ambiguity resolution within delegated boundaries.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "a94b4b309a691d957",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-30/PHASE13-SCOPE009-FORM.primary-analysis.md",
+      "sha256": "8f5b14c171fd8ba75641684d750d125bfe1b5bb0f95935a1207fd6e911470e40"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "ae188a6e09205c6aa",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-30/PHASE13-SCOPE009-FORM.adversarial-review.md",
+      "sha256": "cc27756855c87aedc564718c9253fb423703d29922da00224569a87a7ae41158"
+    }
+  },
+  "leadSelection": {
+    "by": "Anti1 Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OWNER-DELEGATION-2026-12-30 on 2026-12-30",
+    "option": "Adopt MDC-SCOPE009-FORM/1 (#S9-HOIHOP-TPTC, #S9-PREFACE-BREAKERS, #S9-BARE-LOC-TON, #S9-MULTI-SCHOOL-CONTESTED, #S9-COMBO19-MENH-ANCHOR) with all 6 adversarial corrections (A-CORR-01..06), authorizing strictly 8 unlockable Category-C formations in additive SCOPE009_DEFINITION_PROFILES while keeping SCOPE006_DEFINITION_PROFILES (29) untouched and holding 5 definitions fail-closed.",
+    "rationale": "Primary analysis a94b4b309a691d957 and independent adversarial review ae188a6e09205c6aa verified all 13 remaining Category-C formations against primary sources, ASTs, and live engine casts, confirming 0/518,400 tam_hop vs tam_phuong_tu_chinh divergence on FD-06, Hoa Loc flank separation on dingfu-03, mandatory SEC-03 + D-5 non-occupancy synthesis guards on menh-VCD-only FD-V05A/FD-V38B, and fail-closed holds on FD-01, FD-P3-27, W3-GATED-04-DINGGUI-01, FD-P3-25, and W3-DISP-24-DINGFU_02. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "896e75511fd21a9242bb45ee1e787dc72f53504a",
+  "recordedAt": "2026-12-30T02:16:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}
