@@ -414,6 +414,37 @@ export const SPLIT_SIBLING_NOT_RELEASED='TIER1_SPLIT_SIBLING_NOT_RELEASED';
 export const RIGHTS_WORDING_SERVED='V3_PUBLIC_RIGHTS_WORDING';
 export const QA_FINDING_OPEN='V3_QA_FINDING_OPEN';
 export const CU_MON_TU_TUC_RETIRED='SUPERSEDED_BY_CU_MON_TU_TUC_2';
+export const CO1_NONNET_SUCCESSOR_RETIRED='SUPERSEDED_BY_CO1_NONNET_SUCCESSOR';
+export const RETIRED_BY_SUCCESSOR=Object.freeze({
+ // OD-CU-MON-TU-TUC-RETIRE-01 (preserved verbatim)
+ 'P2:cu_mon:tu_tuc:1':'P2:cu_mon:tu_tuc:2',
+ // Phase 13C-1 (major-p13c1-co1-nonnet): 24 active clean-slate CO1-NONNET successors atomically retiring frozen legacy units
+ // (P2:cu_mon:quan_loc:7 stays AI_REJECTED/WITHHELD; legacy P2:cu_mon:quan_loc:6 stays active until P2:cu_mon:quan_loc:8 in 13C-2)
+ 'P2:tham_lang:tai_bach:2':'P2:tham_lang:tai_bach:6',
+ 'P2:cu_mon:phu_the:1':'P2:cu_mon:phu_the:6',
+ 'P2:thai_am:quan_loc:2':'P2:thai_am:quan_loc:4',
+ 'P2:thai_am:quan_loc:1':'P2:thai_am:quan_loc:5',
+ 'P2:thai_am:tai_bach:3':'P2:thai_am:tai_bach:8',
+ 'P2:thien_phu:tai_bach:2':'P2:thien_phu:tai_bach:7',
+ 'P2:thien_phu:tai_bach:5':'P2:thien_phu:tai_bach:8',
+ 'P2:thien_dong:tai_bach:1':'P2:thien_dong:tai_bach:5',
+ 'P2:cu_mon:tai_bach:1':'P2:cu_mon:tai_bach:6',
+ 'P2:thien_co:tai_bach:1':'P2:thien_co:tai_bach:5',
+ 'P2:thien_co:tai_bach:4':'P2:thien_co:tai_bach:6',
+ 'P2:thai_am:phu_the:3':'P2:thai_am:phu_the:4',
+ 'P2:tham_lang:phu_the:1':'P2:tham_lang:phu_the:5',
+ 'P2:thien_tuong:quan_loc:10':'P2:thien_tuong:quan_loc:12',
+ 'P2:liem_trinh:phu_the:1':'P2:liem_trinh:phu_the:6',
+ 'P2:that_sat:phu_the:1':'P2:that_sat:phu_the:5',
+ 'P2:that_sat:phu_the:3':'P2:that_sat:phu_the:6',
+ 'P2:thien_tuong:phu_the:5':'P2:thien_tuong:phu_the:6',
+ 'P2:thien_luong:quan_loc:4':'P2:thien_luong:quan_loc:5',
+ 'P2:pha_quan:phu_the:4':'P2:pha_quan:phu_the:6',
+ 'P2:pha_quan:tai_bach:1':'P2:pha_quan:tai_bach:8',
+ 'P2:that_sat:quan_loc:1':'P2:that_sat:quan_loc:4',
+ 'P2:thien_tuong:tai_bach:6':'P2:thien_tuong:tai_bach:7',
+ 'P2:vu_khuc:phu_the:1':'P2:vu_khuc:phu_the:6',
+});
 export const MAJOR_LEVELC_OVERLAP_HELD='MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK';
 /**
  * Atomic pair release: a unit whose same-chart pair is read from two entries (Thất Sát + Liêm Trinh in Quan Lộc) is eligible only while
@@ -440,10 +471,21 @@ function evaluate(args){
   if(siblings&&siblings.some(s=>s!==uId&&!byId.get(tokenOf(s))?.eligible))return {...r,eligible:false,reasons:[...r.reasons,SPLIT_SIBLING_NOT_RELEASED]};
   return r;
  });
- // OD-CU-MON-TU-TUC-RETIRE-01: atomic subtractive retirement of P2:cu_mon:tu_tuc:1 once P2:cu_mon:tu_tuc:2 is eligible.
+ // Purely subtractive atomic retirement: each legacy unit in RETIRED_BY_SUCCESSOR is withheld IF AND ONLY IF its clean-slate
+ // successor is eligible. Preserves OD-CU-MON-TU-TUC-RETIRE-01 (SUPERSEDED_BY_CU_MON_TU_TUC_2) verbatim.
  const pairedById=new Map(paired.map(r=>[r.starId,r]));
- const cm1Token=tokenOf('P2:cu_mon:tu_tuc:1'),cm2Eligible=pairedById.get(tokenOf('P2:cu_mon:tu_tuc:2'))?.eligible===true;
- const cmRetired=cm2Eligible?paired.map(r=>r.starId===cm1Token&&r.eligible?{...r,eligible:false,reasons:[...r.reasons,CU_MON_TU_TUC_RETIRED]}:r):paired;
+ const retiredByToken=new Map(Object.entries(RETIRED_BY_SUCCESSOR).map(([legacyId,succId])=>[
+  tokenOf(legacyId),
+  {successorToken:tokenOf(succId),reason:legacyId==='P2:cu_mon:tu_tuc:1'?CU_MON_TU_TUC_RETIRED:CO1_NONNET_SUCCESSOR_RETIRED},
+ ]));
+ const cmRetired=paired.map(r=>{
+  if(!r.eligible)return r;
+  const spec=retiredByToken.get(r.starId);
+  if(spec&&pairedById.get(spec.successorToken)?.eligible===true){
+   return {...r,eligible:false,reasons:[...r.reasons,spec.reason]};
+  }
+  return r;
+ });
  // MDC-LEVELC-MAJOR/1 invariant 2 (purely subtractive, fail closed): while an MDC-LEVELC-MAJOR/1 derived major record
  // is eligible for a (starId, palace) cell, hold any eligible non-derived star-placement record targeting that same cell.
  const majorDerivedTokens=new Set(MAJOR_LEVELC_DERIVED_UNIT_IDS.map(tokenOf));
