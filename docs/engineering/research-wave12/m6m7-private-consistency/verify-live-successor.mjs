@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildWave12ConsistencyReport, REPORT_PATH } from './build-and-verify.mjs';
 
 export const HISTORICAL_DIGEST = 'b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7';
-export const REFRESHED_DIGEST = '7bc3be3407061bedddc8313c942d952cb6a70072e7a93d6bcdf8ebfc752d7c6f';
+export const REFRESHED_DIGEST = '802e65a3fd36377a21957a4a806916e79d3fc55db8b5f944204eb7f855b8e456';
 export const HISTORICAL_REPORT_PATH = fileURLToPath(new URL('./m6m7-consistency-report.pr986.snapshot.json', import.meta.url));
 const canonical = value => Array.isArray(value) ? value.map(canonical)
     : value !== null && typeof value === 'object'
@@ -32,6 +32,7 @@ export const W12_C06_POST_P11B_SYNTHESIS_DIGEST = '24b8ec3adf37a12a494a2b765b512
 export const W12_C06_POST_P12A_REV85_SYNTHESIS_DIGEST = '7f79fcf0a4dc13e9a813ad12ce4954d4902a7977373554695782e28ca8e16ed6';
 export const W12_C06_POST_P12B_SYNTHESIS_DIGEST = '2b0143bfe756135b8f8fb614542108aaf412ff247b3068a14e9b045406ababbb';
 export const W12_C06_POST_P13H_SYNTHESIS_DIGEST = '91d34f56a7fec6622175dbbd57347180b6a213ae34afc7a1c7bf36955a9d88e3';
+export const W12_C06_POST_P13I_REV86_SYNTHESIS_DIGEST = '8698d5ca1e24e64999f42a15306fba1d277c1f5a6f6beefd8805d1cd2ffc5173';
 const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
 
 // The original PR #986 snapshot and refreshed report are authenticated separately.
@@ -87,6 +88,7 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
                         || caseRest.synthesisDigest === W12_C06_POST_P12A_REV85_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_P12B_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_P13H_SYNTHESIS_DIGEST
+                        || caseRest.synthesisDigest === W12_C06_POST_P13I_REV86_SYNTHESIS_DIGEST
                     )
                 ) {
                     return { ...caseRest, synthesisDigest: W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST };

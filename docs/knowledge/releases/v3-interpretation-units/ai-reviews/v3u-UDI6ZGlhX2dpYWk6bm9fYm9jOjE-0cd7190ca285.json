@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGlhX2dpYWk6bm9fYm9jOjE",
+  "reviewedDigest": "0cd7190ca2853737515d9e27f737149367a130eda996a766484c544707da1aca",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-30T01:50:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:dia_giai:no_boc:1",
+          "text": "Verified directly against cited classical source passages, released supporting-star profile, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved REVISIONS-86 V3-QA-1484 P2:dia_giai:no_boc:1. Approved across all 7 dimensions: controlled Level-C projection of Địa Giải onto no_boc binds hành Thổ to Địa Giải and preserves the combined Thiên Giải–Địa Giải Tân Biên scope without splitting unattested traits, and removes unattested Tuần/Triệt (312 editorial words <= 599).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://8518ad91-3314-4f95-8cdb-1ce1e0f4b70b (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=8acf1050dbdaf02bf597a065b199907b5ac4dd6241b507a41e3711aef31fbc65; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
