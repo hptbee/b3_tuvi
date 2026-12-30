@@ -162,13 +162,15 @@ const P2SETS_SISHA=Object.freeze({decision:'MDC-P2SETS/1#P2-SISHA',adoptionRecor
 const P2SETS_J2_604=Object.freeze({decision:'MDC-P2SETS/1#P2-J2-604',adoptionRecord:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const P2SETS_JI=Object.freeze({decision:'MDC-P2SETS/1#P2-JI',adoptionRecord:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const P2SETS_KIAN=Object.freeze({decision:'MDC-P2SETS/1#P2-KIAN',adoptionRecord:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const P2SETS_SHA=Object.freeze({decision:'MDC-P2SETS/1#P2-SHA',adoptionRecord:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const P2BR_BR=Object.freeze({decision:'MDC-P2BR/1#P2-BR',adoptionRecord:'docs/planning/adoption/v2/P2-BR.adoption.v2.json',pinsPath:ADOPTION_PINS_V2});
 const CT13_01=Object.freeze({decision:'MDC-CT13/1#OD-CT13-01',adoptionRecord:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const CT13_02=Object.freeze({decision:'MDC-CT13/1#OD-CT13-02',adoptionRecord:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const CT13_04=Object.freeze({decision:'MDC-CT13/1#OD-CT13-04',adoptionRecord:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const CT13_CO1_REPORT_BOTH=Object.freeze({decision:'MDC-CT13/1#CO1-REPORT-BOTH',adoptionRecord:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
+const CO1_NONNET_OPPOSING=Object.freeze({decision:'MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET',adoptionRecord:'docs/planning/adoption/v2/CO1-NONNET.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
 const MAJ_LEVELC_DERIVED=Object.freeze({decision:'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01',adoptionRecord:'docs/planning/adoption/v2/MAJ-LEVELC.ai-delegated.v2.json',pinsPath:ADOPTION_PINS_V2});
-export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG,'D-1 (SCH.BRIGHTNESS)':D1_BRIGHTNESS,'MDC-D1-D6/1#DN-COMBINED':D1_DN_COMBINED,'MDC-BR-COMPLETE/1#BR-MV-PAIR':BR_MV_PAIR,'MDC-SUPCTX/1#SUP-EX1':SUPCTX_EX1,'MDC-SUPCTX/1#SUP-ZONE':SUPCTX_ZONE,'MDC-SUPCTX/1#SUP-SOLO':SUPCTX_SOLO,'MDC-SUPCTX-S4/1#SUP-XIANGSHENG':SUPCTX_S4_XIANGSHENG,'MDC-SUPCTX-S4/1#PRE553-MENH':SUPCTX_S4_PRE553,'MDC-SUPBR/1#SUP-BR':SUPBR_BR,'MDC-SUPSET/1#SUP-JI':SUPSET_JI,'MDC-SUPSET/1#SUP-SISHA':SUPSET_SISHA,'MDC-SUPSET/1#SUP-SHA':SUPSET_SHA,'MDC-SUPGRP/1#SUP-GRP':SUPGRP_GRP,'MDC-P2-HAO/1#OD-P2-HAO-01':P2_HAO_OD,'MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05':P2_HAO_ID05,'MDC-COSTAR/1#OD-COSTAR-PAIRING-01':COSTAR_PAIRING,'MDC-COSTAR/1#OD-P3-COSTARS':COSTAR_P3,'MDC-COSTAR/1#OD-Q1-COSTAR-01':COSTAR_Q1,'MDC-COSTAR/1#OD-SUP-VERB-HAO-01':COSTAR_VERB_HAO,'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT':COSTAR_GEO_DK,'MDC-COSTAR/1#OD-SUP-THAN-01':COSTAR_THAN,'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01':SUPBR_EXT_OD,'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01':SPEC_AUX_VAR_OD,'MDC-LEVELC/1#OD-SUP-DERIVED-01':SUP_LEVELC_DERIVED,'MDC-D3/1#L-10':D3_L10,'MDC-P2SETS/1#P2-HAO':P2SETS_HAO,'MDC-P2SETS/1#P2-KONG':P2SETS_KONG,'MDC-P2SETS/1#P2-SISHA':P2SETS_SISHA,'MDC-P2SETS/1#P2-J2-604':P2SETS_J2_604,'MDC-P2SETS/1#P2-JI':P2SETS_JI,'MDC-P2SETS/1#P2-KIAN':P2SETS_KIAN,'MDC-P2BR/1#P2-BR':P2BR_BR,'MDC-CT13/1#OD-CT13-01':CT13_01,'MDC-CT13/1#OD-CT13-02':CT13_02,'MDC-CT13/1#OD-CT13-04':CT13_04,'MDC-CT13/1#CO1-REPORT-BOTH':CT13_CO1_REPORT_BOTH,'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01':MAJ_LEVELC_DERIVED});
+export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG,'D-1 (SCH.BRIGHTNESS)':D1_BRIGHTNESS,'MDC-D1-D6/1#DN-COMBINED':D1_DN_COMBINED,'MDC-BR-COMPLETE/1#BR-MV-PAIR':BR_MV_PAIR,'MDC-SUPCTX/1#SUP-EX1':SUPCTX_EX1,'MDC-SUPCTX/1#SUP-ZONE':SUPCTX_ZONE,'MDC-SUPCTX/1#SUP-SOLO':SUPCTX_SOLO,'MDC-SUPCTX-S4/1#SUP-XIANGSHENG':SUPCTX_S4_XIANGSHENG,'MDC-SUPCTX-S4/1#PRE553-MENH':SUPCTX_S4_PRE553,'MDC-SUPBR/1#SUP-BR':SUPBR_BR,'MDC-SUPSET/1#SUP-JI':SUPSET_JI,'MDC-SUPSET/1#SUP-SISHA':SUPSET_SISHA,'MDC-SUPSET/1#SUP-SHA':SUPSET_SHA,'MDC-SUPGRP/1#SUP-GRP':SUPGRP_GRP,'MDC-P2-HAO/1#OD-P2-HAO-01':P2_HAO_OD,'MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05':P2_HAO_ID05,'MDC-COSTAR/1#OD-COSTAR-PAIRING-01':COSTAR_PAIRING,'MDC-COSTAR/1#OD-P3-COSTARS':COSTAR_P3,'MDC-COSTAR/1#OD-Q1-COSTAR-01':COSTAR_Q1,'MDC-COSTAR/1#OD-SUP-VERB-HAO-01':COSTAR_VERB_HAO,'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT':COSTAR_GEO_DK,'MDC-COSTAR/1#OD-SUP-THAN-01':COSTAR_THAN,'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01':SUPBR_EXT_OD,'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01':SPEC_AUX_VAR_OD,'MDC-LEVELC/1#OD-SUP-DERIVED-01':SUP_LEVELC_DERIVED,'MDC-D3/1#L-10':D3_L10,'MDC-P2SETS/1#P2-HAO':P2SETS_HAO,'MDC-P2SETS/1#P2-KONG':P2SETS_KONG,'MDC-P2SETS/1#P2-SISHA':P2SETS_SISHA,'MDC-P2SETS/1#P2-J2-604':P2SETS_J2_604,'MDC-P2SETS/1#P2-JI':P2SETS_JI,'MDC-P2SETS/1#P2-KIAN':P2SETS_KIAN,'MDC-P2SETS/1#P2-SHA':P2SETS_SHA,'MDC-P2BR/1#P2-BR':P2BR_BR,'MDC-CT13/1#OD-CT13-01':CT13_01,'MDC-CT13/1#OD-CT13-02':CT13_02,'MDC-CT13/1#OD-CT13-04':CT13_04,'MDC-CT13/1#CO1-REPORT-BOTH':CT13_CO1_REPORT_BOTH,'MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET':CO1_NONNET_OPPOSING,'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01':MAJ_LEVELC_DERIVED});
 const hasExactMvBrightnessLeaf=n=>Array.isArray(n)?n.some(hasExactMvBrightnessLeaf):!!(n&&typeof n==='object'&&((n.op==='brightness'&&Array.isArray(n.grades)&&n.grades.length===2&&n.grades[0]==='M'&&n.grades[1]==='V')||Object.values(n).some(v=>v&&typeof v==='object'&&hasExactMvBrightnessLeaf(v))));
 export function servedUnderOf(read,c,u,sources){
  const d=c.servedUnder,map=u.blockers.map(b=>V3_DECISION_FOR_BLOCKER[b]);
@@ -1595,9 +1597,11 @@ const MAJOR_CT13_SHARED_REFS=Object.freeze({
  'DECISION-RECORD:CT13':Object.freeze({path:'docs/planning/adoption/v2/CT13.ai-delegated.v2.json',role:'ai_delegated_decision_record'}),
  'DECISION-RECORD:M3-D3':Object.freeze({path:'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json',role:'ai_delegated_decision_record'}),
  'DECISION-RECORD:P2-BR':Object.freeze({path:'docs/planning/adoption/v2/P2-BR.adoption.v2.json',role:'owner_adoption_record'}),
- 'DECISION-RECORD:P2-SETS':Object.freeze({path:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',role:'ai_delegated_decision_record'})
+ 'DECISION-RECORD:P2-SETS':Object.freeze({path:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',role:'ai_delegated_decision_record'}),
+ 'DECISION-RECORD:CO1-NONNET':Object.freeze({path:'docs/planning/adoption/v2/CO1-NONNET.ai-delegated.v2.json',role:'ai_delegated_decision_record'}),
+ 'DECISION-RECORD:BR-COMPLETE':Object.freeze({path:'docs/planning/adoption/v2/BR-COMPLETE.ai-delegated.v2.json',role:'ai_delegated_decision_record'})
 });
-const MAJOR_CT13_DECISION_REF=b=>b.startsWith('MDC-CT13/1#')?'DECISION-RECORD:CT13':b.startsWith('MDC-D3/1#')?'DECISION-RECORD:M3-D3':b.startsWith('MDC-P2BR/1#')?'DECISION-RECORD:P2-BR':b.startsWith('MDC-P2SETS/1#')?'DECISION-RECORD:P2-SETS':null;
+const MAJOR_CT13_DECISION_REF=b=>b.startsWith('MDC-CT13/1#')?'DECISION-RECORD:CT13':b.startsWith('MDC-D3/1#')?'DECISION-RECORD:M3-D3':b.startsWith('MDC-P2BR/1#')?'DECISION-RECORD:P2-BR':b.startsWith('MDC-P2SETS/1#')?'DECISION-RECORD:P2-SETS':b==='MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET'?'DECISION-RECORD:CO1-NONNET':b==='MDC-BR-COMPLETE/1#BR-MV-PAIR'?'DECISION-RECORD:BR-COMPLETE':null;
 export function verifyMajorCt13ExplicitCandidate(read,u,c,refs,cohortSources,pin=null){
  const f=fail=>{throw Error('V3_MAJOR_CT13_'+fail);};
  const j2=V3_TOAN_THU_J2_SOURCE;
@@ -1610,6 +1614,12 @@ export function verifyMajorCt13ExplicitCandidate(read,u,c,refs,cohortSources,pin
  const decIds=[...new Set(u.blockers.map(MAJOR_CT13_DECISION_REF))];
  for(const id of ['MAJOR-CT13-UNITS',...decIds])if(!refs.some(r=>r.id===id))f('SOURCE_SCOPE');
  if(!refs.some(r=>r.id===`J2-${u.locator.line}`&&r.startLine===u.locator.line&&r.endLine===u.locator.line&&r.sha256===u.locator.lfLineSha256))f('SOURCE_CLAUSE');
+ if(u.blockers.includes('MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET')){
+  if(!Array.isArray(u.exclusionSourceLines)||!u.exclusionSourceLines.length)f('CO1_EXCLUSION_LINES');
+  for(const exRef of u.exclusionSourceLines){
+   if(!refs.some(r=>r.id===`J2-${exRef.line}`&&r.startLine===exRef.line&&r.endLine===exRef.line&&r.sha256===exRef.lfLineSha256))f('CO1_EXCLUSION_SOURCE');
+  }
+ }
  if(u.palace==='tu_tuc'&&(!refs.some(r=>r.id==='J2-601')||!refs.some(r=>r.id==='J2-604')))f('TU_TUC_NOTICE');
  for(const r of refs){
   if(r.id==='MAJOR-CT13-UNITS'){if(r.hashMethod!=='FULL_FILE_BYTES'||r.path!==pin.units||r.sha256!==pin.unitsSha256||r.role!=='source_units')f('SOURCE_SCOPE');continue;}
