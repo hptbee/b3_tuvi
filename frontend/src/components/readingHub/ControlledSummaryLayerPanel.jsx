@@ -159,16 +159,185 @@ export function Layer11TongHopPanel({
         )}
       </ul>
 
+      {controlledSummary.crossPalaceStructuralLinks && (
+        <section className="hub-cross-links-section" aria-label="Liên hệ hình học Nhất Lục 1–6 và Khí số vị 1–9">
+          <h4>Liên hệ hình học Nhất Lục 1–6 &amp; Khí số vị 1–9</h4>
+          <p className="hub-muted">{controlledSummary.crossPalaceStructuralLinks.noteVi}</p>
+          <ul className="hub-axes-grid">
+            {[
+              ...controlledSummary.crossPalaceStructuralLinks.nhatLuc16Pairs,
+              ...controlledSummary.crossPalaceStructuralLinks.khiSoVi19Pairs,
+            ].map((pair) => (
+              <li key={pair.id} className="hub-axis-item">
+                <strong>{pair.relationTagVi}: {pair.from.title} → {pair.to.title}</strong>
+                <span>
+                  {pair.from.majors.join(', ') || 'VCD'}
+                  {' → '}
+                  {pair.to.majors.join(', ') || 'VCD'}
+                </span>
+                <div className="hub-inline-actions">
+                  {pair.from.palacePos && (
+                    <button
+                      type="button"
+                      className="secondary-button hub-jump-btn"
+                      onClick={() => onNavigateLayer('chinh_tinh', pair.from.palacePos)}
+                    >
+                      Mở {pair.from.title} ({pair.relationTagVi})
+                    </button>
+                  )}
+                  {pair.to.palacePos && (
+                    <button
+                      type="button"
+                      className="secondary-button hub-jump-btn"
+                      onClick={() => onNavigateLayer('chinh_tinh', pair.to.palacePos)}
+                    >
+                      Mở {pair.to.title} ({pair.relationTagVi})
+                    </button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {controlledSummary.journeys && (
         <section className="hub-journeys-section" aria-label="Hành trình đối chiếu từng cung">
-          <h4>Hành trình đối chiếu trọng tâm theo từng cung (không kéo nhận định chéo cung)</h4>
-          {[controlledSummary.journeys.menhTaiQuan, controlledSummary.journeys.phuTheFamily].filter(Boolean).map((journey) => (
-            <div key={journey.id} className="hub-journey-block">
-              <h5>{journey.titleVi}</h5>
-              <p className="hub-muted">{journey.noteVi}</p>
+          <h4>6 hành trình đối chiếu chéo cung có căn cứ (không kéo nhận định, không chấm điểm)</h4>
+          {(controlledSummary.journeys.crossPalaceList || [controlledSummary.journeys.menhTaiQuan, controlledSummary.journeys.phuTheFamily])
+            .filter(Boolean)
+            .map((journey) => (
+              <div key={journey.id} className="hub-journey-block">
+                <div className="hub-theme-head">
+                  <h5>{journey.titleVi}</h5>
+                  {Array.isArray(journey.geometryTagsVi) && journey.geometryTagsVi.length > 0 && (
+                    <div className="hub-inline-meta">
+                      {journey.geometryTagsVi.map((tag) => (
+                        <span key={tag} className="hub-school-pill">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <p className="hub-muted">{journey.noteVi}</p>
+                {journey.nonCertaintyBoundaryNoticeVi && (
+                  <p className="hub-muted"><strong>Lưu ý giới hạn:</strong> {journey.nonCertaintyBoundaryNoticeVi}</p>
+                )}
+                {canShowCounts && Array.isArray(journey.matchedReleasedFormations) && (
+                  <div className="hub-journey-formations">
+                    {journey.matchedReleasedFormations.length > 0 ? (
+                      <div className="hub-inline-meta">
+                        <strong>Cách cục đã phát hành trên trục này:</strong>
+                        {journey.matchedReleasedFormations.map((f) => (
+                          <span key={f.key} className="hub-formation-peer-pill">
+                            {f.name} ({f.palaceLabel})
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="hub-muted">Chưa có cách cục đã phát hành khớp trực tiếp trên 4 cung Mệnh – Tài – Quan – Di.</span>
+                    )}
+                    {journey.targetFormationLayerId && (
+                      <button
+                        type="button"
+                        className="secondary-button hub-jump-btn"
+                        onClick={() => onNavigateLayer(journey.targetFormationLayerId, null)}
+                      >
+                        Mở Tầng 7: Cách cục
+                      </button>
+                    )}
+                  </div>
+                )}
+                <div className="hub-journey-grid">
+                  {journey.palaces.map((card) => {
+                    const isPrimaryTptcJourney = journey.id === 'menh_tai_quan_thien_di';
+                    const buttonLabel = isPrimaryTptcJourney
+                      ? `Xem cung ${card.title}`
+                      : `Xem cung ${card.title} (${journey.titleVi.replace(/^Hành trình\s+/u, '')})`;
+                    return (
+                      <article key={`${journey.id}:${card.functionId}`} className="hub-card hub-journey-card">
+                        <div className="hub-theme-head">
+                          <strong>
+                            Cung {card.title}
+                            {card.branchName ? ` (${card.branchName})` : ''}
+                          </strong>
+                          {card.roleLabelVi && <span className="hub-muted">{card.roleLabelVi}</span>}
+                        </div>
+                        <p>
+                          <strong>Chính tinh:</strong> {card.majors.length ? card.majors.join(', ') : 'Vô Chính Diệu'}
+                        </p>
+                        {card.catTinh.length > 0 && (
+                          <p className="hub-muted"><strong>Cát tinh bản cung:</strong> {card.catTinh.join(', ')}</p>
+                        )}
+                        {card.satTinh.length > 0 && (
+                          <p className="hub-muted"><strong>Sát tinh bản cung:</strong> {card.satTinh.join(', ')}</p>
+                        )}
+                        {card.tuanTriet.length > 0 && (
+                          <p className="hub-muted"><strong>Tuần / Triệt:</strong> {card.tuanTriet.join(' · ')}</p>
+                        )}
+                        {card.unanimousTuHoa.length > 0 && (
+                          <p className="hub-muted"><strong>Tứ Hóa đồng thuận:</strong> {card.unanimousTuHoa.join(', ')}</p>
+                        )}
+                        {canShowCounts && card.releasedStats && (
+                          <p className="hub-muted">
+                            <strong>Phân loại chứng cứ:</strong>{' '}
+                            {card.releasedStats.explicitCount} sách cổ · {card.releasedStats.derivedCount} suy dẫn
+                            {' · '}
+                            Cát: {card.releasedStats.favourableCount} · Hung: {card.releasedStats.unfavourableCount}
+                            {card.releasedStats.mixedOrNeutralCount > 0 ? ` · Trung tính/Hỗn hợp: ${card.releasedStats.mixedOrNeutralCount}` : ''}
+                          </p>
+                        )}
+                        {canShowCounts && card.evidenceStateLabelVi && (
+                          <p className="hub-muted"><strong>Trạng thái chứng cứ:</strong> {card.evidenceStateLabelVi}</p>
+                        )}
+                        <button
+                          type="button"
+                          className="secondary-button hub-jump-btn"
+                          disabled={!card.palacePos}
+                          aria-label={buttonLabel}
+                          onClick={() => card.palacePos && onNavigateLayer(card.targetLayerId, card.palacePos)}
+                        >
+                          Xem cung {card.title}
+                        </button>
+                      </article>
+                    );
+                  })}
+                </div>
+                {journey.oppositeStructuralLink && (
+                  <p className="hub-muted hub-journey-opposite-link">
+                    <strong>Đối cung cấu trúc:</strong>{' '}
+                    Cung {journey.oppositeStructuralLink.title}
+                    {journey.oppositeStructuralLink.branchName ? ` (${journey.oppositeStructuralLink.branchName})` : ''}
+                    {' — '}
+                    {journey.oppositeStructuralLink.majors.length
+                      ? journey.oppositeStructuralLink.majors.join(', ')
+                      : 'Vô Chính Diệu'}
+                    {canShowCounts && journey.oppositeStructuralLink.evidenceStateLabelVi
+                      ? ` · ${journey.oppositeStructuralLink.evidenceStateLabelVi}`
+                      : ''}
+                    {journey.oppositeStructuralLink.palacePos && (
+                      <>
+                        {' '}
+                        <button
+                          type="button"
+                          className="secondary-button hub-jump-btn"
+                          aria-label={`Xem đối cung ${journey.oppositeStructuralLink.title} (${journey.titleVi.replace(/^Hành trình\s+/u, '')})`}
+                          onClick={() => onNavigateLayer(journey.oppositeStructuralLink.targetLayerId, journey.oppositeStructuralLink.palacePos)}
+                        >
+                          Xem cung {journey.oppositeStructuralLink.title}
+                        </button>
+                      </>
+                    )}
+                  </p>
+                )}
+              </div>
+            ))}
+          {controlledSummary.journeys.phuTheFamily && (
+            <details className="hub-details">
+              <summary>{controlledSummary.journeys.phuTheFamily.titleVi}</summary>
+              <p className="hub-muted">{controlledSummary.journeys.phuTheFamily.noteVi}</p>
               <div className="hub-journey-grid">
-                {journey.palaces.map((card) => (
-                  <article key={card.functionId} className="hub-card hub-journey-card">
+                {controlledSummary.journeys.phuTheFamily.palaces.map((card) => (
+                  <article key={`family:${card.functionId}`} className="hub-card hub-journey-card">
                     <div className="hub-theme-head">
                       <strong>
                         Cung {card.title}
@@ -179,18 +348,6 @@ export function Layer11TongHopPanel({
                     <p>
                       <strong>Chính tinh:</strong> {card.majors.length ? card.majors.join(', ') : 'Vô Chính Diệu'}
                     </p>
-                    {card.catTinh.length > 0 && (
-                      <p className="hub-muted"><strong>Cát tinh bản cung:</strong> {card.catTinh.join(', ')}</p>
-                    )}
-                    {card.satTinh.length > 0 && (
-                      <p className="hub-muted"><strong>Sát tinh bản cung:</strong> {card.satTinh.join(', ')}</p>
-                    )}
-                    {card.tuanTriet.length > 0 && (
-                      <p className="hub-muted"><strong>Tuần / Triệt:</strong> {card.tuanTriet.join(' · ')}</p>
-                    )}
-                    {card.unanimousTuHoa.length > 0 && (
-                      <p className="hub-muted"><strong>Tứ Hóa đồng thuận:</strong> {card.unanimousTuHoa.join(', ')}</p>
-                    )}
                     {canShowCounts && card.evidenceStateLabelVi && (
                       <p className="hub-muted"><strong>Trạng thái chứng cứ:</strong> {card.evidenceStateLabelVi}</p>
                     )}
@@ -198,6 +355,7 @@ export function Layer11TongHopPanel({
                       type="button"
                       className="secondary-button hub-jump-btn"
                       disabled={!card.palacePos}
+                      aria-label={`Xem cung ${card.title} (Nhóm 4 cung Gia đạo)`}
                       onClick={() => card.palacePos && onNavigateLayer(card.targetLayerId, card.palacePos)}
                     >
                       Xem cung {card.title}
@@ -205,8 +363,8 @@ export function Layer11TongHopPanel({
                   </article>
                 ))}
               </div>
-            </div>
-          ))}
+            </details>
+          )}
         </section>
       )}
 

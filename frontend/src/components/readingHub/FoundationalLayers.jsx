@@ -78,7 +78,7 @@ export function Layer1LaSoPanel({
   );
 }
 
-export function Layer2MenhThanCucPanel({ menhThanCucModel, menhPalace, thanPalace }) {
+export function Layer2MenhThanCucPanel({ menhThanCucModel, menhPalace, thanPalace, onNavigateLayer = null }) {
   return (
     <div className="hub-layer-content">
       <p className="hub-lead">
@@ -132,6 +132,15 @@ export function Layer2MenhThanCucPanel({ menhThanCucModel, menhPalace, thanPalac
               <div className="hub-inline-meta">
                 <span>{menhPalace ? (majorStarsOf(menhPalace).map((s) => s.name).join(', ') || 'Vô Chính Diệu') : 'Chưa xác định'}</span>
                 <TuanTrietMarkerPills tuanTriet={menhThanCucModel.menhTuanTriet} />
+                {typeof onNavigateLayer === 'function' && menhPalace?.id && (
+                  <button
+                    type="button"
+                    className="secondary-button hub-jump-btn"
+                    onClick={() => onNavigateLayer('chinh_tinh', menhPalace.id)}
+                  >
+                    Đọc cung Mệnh (Tầng 3)
+                  </button>
+                )}
               </div>
             </dd>
           </div>
@@ -145,6 +154,17 @@ export function Layer2MenhThanCucPanel({ menhThanCucModel, menhPalace, thanPalac
                     : 'Chưa xác định'}
                 </span>
                 <TuanTrietMarkerPills tuanTriet={menhThanCucModel.thanTuanTriet} />
+                {typeof onNavigateLayer === 'function' && thanPalace?.id && (
+                  <button
+                    type="button"
+                    className="secondary-button hub-jump-btn"
+                    onClick={() => onNavigateLayer('chinh_tinh', thanPalace.id)}
+                  >
+                    {thanPalace.isMenh
+                      ? 'Đọc Mệnh–Thân đồng cung (Tầng 3)'
+                      : `Đọc Thân cư ${palaceTitle(thanPalace)} (Tầng 3)`}
+                  </button>
+                )}
               </div>
             </dd>
           </div>

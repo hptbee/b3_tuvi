@@ -71,19 +71,19 @@
         "nonGatingObservationalBenchmark": true,
         "defaultOffSummary": {
           "chartCount": 7,
-          "totalMs": 2436.769,
-          "avgMsPerChart": 348.11,
-          "minMs": 331.778,
-          "maxMs": 356.783
+          "totalMs": 2815.222,
+          "avgMsPerChart": 402.175,
+          "minMs": 299.272,
+          "maxMs": 486.857
         },
         "allOptInSummary": {
           "chartCount": 7,
-          "totalMs": 8026.226,
-          "avgMsPerChart": 1146.604,
-          "minMs": 912.26,
-          "maxMs": 1481.277
+          "totalMs": 9848.194,
+          "avgMsPerChart": 1406.885,
+          "minMs": 926.912,
+          "maxMs": 1893.047
         },
-        "heapDeltaBytesObserved": 404438928,
+        "heapDeltaBytesObserved": 384893032,
         "environment": {
           "nodeVersion": "v22.23.2",
           "platform": "win32",
@@ -154,8 +154,8 @@
       "driftAnalysis": {
         "semanticDigestsUnchangedAcrossCohort": true,
         "m6m7ProvenanceReportDriftedAfterAnti1SrcEdits": false,
-        "committedWave12ReportDigest": "e7d377283acdd4b3649a372c28859de9a7fb0f9703eff351f9d5d544dcb0b264",
-        "recomputedWave12ReportDigest": "e7d377283acdd4b3649a372c28859de9a7fb0f9703eff351f9d5d544dcb0b264",
+        "committedWave12ReportDigest": "7bc3be3407061bedddc8313c942d952cb6a70072e7a93d6bcdf8ebfc752d7c6f",
+        "recomputedWave12ReportDigest": "7bc3be3407061bedddc8313c942d952cb6a70072e7a93d6bcdf8ebfc752d7c6f",
         "committedWave12SoftwareLfSha256": null,
         "recomputedWave12SoftwareLfSha256": null,
         "reason": "fingerprint.js hashes backend/src/** plus 4 manifest/script extras (never frontend/src/**), while m6m7-private-consistency/build-and-verify.mjs leaves software.lfSha256 null because it does not invoke fingerprint.js directly; Anti 1 PR #1018 already refreshed m6m7-consistency-report.v1.json to 4a422de8... (0 drift on main), whereas backend/test/anti3Wave24IntegrationAndQa.test.mjs:171 still pins the pre-#1018 #986 digest b6fc7454...",
@@ -274,5 +274,5 @@
       "passed": true
     }
   },
-  "artifactSha256": "6c27f63044ce577017a755031b192ef3eb4ef89c8ce7d9ffe7eac9e0547bf909"
+  "artifactSha256": "8e4e18783b5448952ba1d75517f1ac33b7c56e0da5e1e848b823e5c6d561c6f6"
 }
