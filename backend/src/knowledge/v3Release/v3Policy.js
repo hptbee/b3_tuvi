@@ -444,6 +444,27 @@ export const RETIRED_BY_SUCCESSOR=Object.freeze({
  'P2:that_sat:quan_loc:1':'P2:that_sat:quan_loc:4',
  'P2:thien_tuong:tai_bach:6':'P2:thien_tuong:tai_bach:7',
  'P2:vu_khuc:phu_the:1':'P2:vu_khuc:phu_the:6',
+ // Phase 13C-2 (major-p13c2-co1-nonnet): 20 clean-slate CO1-NONNET successors atomically retiring frozen legacy units
+ 'P2:pha_quan:tat_ach:1':'P2:pha_quan:tat_ach:2',
+ 'P2:tham_lang:dien_trach:1':'P2:tham_lang:dien_trach:5',
+ 'P2:that_sat:tat_ach:1':'P2:that_sat:tat_ach:2',
+ 'P2:thien_tuong:tat_ach:1':'P2:thien_tuong:tat_ach:3',
+ 'P2:cu_mon:tat_ach:1':'P2:cu_mon:tat_ach:4',
+ 'P2:that_sat:huynh_de:1':'P2:that_sat:huynh_de:2',
+ 'P2:thien_co:dien_trach:1':'P2:thien_co:dien_trach:6',
+ 'P2:thai_am:tat_ach:1':'P2:thai_am:tat_ach:2',
+ 'P2:that_sat:no_boc:1':'P2:that_sat:no_boc:3',
+ 'P2:thien_phu:huynh_de:1':'P2:thien_phu:huynh_de:4',
+ 'P2:liem_trinh:tat_ach:1':'P2:liem_trinh:tat_ach:2',
+ 'P2:thien_tuong:huynh_de:1':'P2:thien_tuong:huynh_de:4',
+ 'P2:thien_phu:no_boc:1':'P2:thien_phu:no_boc:3',
+ 'P2:thien_dong:no_boc:4':'P2:thien_dong:no_boc:5',
+ 'P2:thien_dong:tat_ach:1':'P2:thien_dong:tat_ach:3',
+ 'P2:cu_mon:dien_trach:6':'P2:cu_mon:dien_trach:8',
+ 'P2:thien_tuong:no_boc:2':'P2:thien_tuong:no_boc:4',
+ 'P2:thien_co:tat_ach:1':'P2:thien_co:tat_ach:4',
+ 'P2:tham_lang:huynh_de:1':'P2:tham_lang:huynh_de:5',
+ 'P2:cu_mon:quan_loc:6':'P2:cu_mon:quan_loc:8',
 });
 export const MAJOR_LEVELC_OVERLAP_HELD='MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK';
 /**
