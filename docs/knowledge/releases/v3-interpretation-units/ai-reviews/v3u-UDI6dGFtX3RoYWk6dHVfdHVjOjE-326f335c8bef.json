@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFtX3RoYWk6dHVfdHVjOjE",
+  "reviewedDigest": "326f335c8bef9d5cfd9e768642fc7143dfb88689625eddb01fd6562589d5da38",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-30T07:33:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:tam_thai:tu_tuc:1",
+          "text": "Verified directly against cited classical source passages, released supporting-star profile, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved REVISIONS-88 V3-QA-1572 P2:tam_thai:tu_tuc:1. Approved across all 7 dimensions: controlled Level-C projection of Tam Thai onto tu_tuc binds hành Thủy to Tam Thai, preserves the combined Tam Thai–Bát Tọa entry scope without splitting unattested traits or mentioning Tân Biên, notes the truncated-text gap, and removes unattested Tuần/Triệt (587 served words <= 599).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://c5746837-fa9c-4f8c-819a-a9c9cb569a60 (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=16e30bbe24ec242299523bd53091420706ccc600bf29b445388d783e32bb489d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

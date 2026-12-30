@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildWave12ConsistencyReport, REPORT_PATH } from './build-and-verify.mjs';
 
 export const HISTORICAL_DIGEST = 'b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7';
-export const REFRESHED_DIGEST = '00bfc9d4906e33c87875a06e880ab0f0eae30d699d5dfefee6f9784760f9e78c';
+export const REFRESHED_DIGEST = '948e94303b5aff2f202c3e64605f6e83986e08aa8a53c37474bc399670caf0ce';
 export const HISTORICAL_REPORT_PATH = fileURLToPath(new URL('./m6m7-consistency-report.pr986.snapshot.json', import.meta.url));
 const canonical = value => Array.isArray(value) ? value.map(canonical)
     : value !== null && typeof value === 'object'
@@ -34,6 +34,7 @@ export const W12_C06_POST_P12B_SYNTHESIS_DIGEST = '2b0143bfe756135b8f8fb61454210
 export const W12_C06_POST_P13H_SYNTHESIS_DIGEST = '91d34f56a7fec6622175dbbd57347180b6a213ae34afc7a1c7bf36955a9d88e3';
 export const W12_C06_POST_P13I_REV86_SYNTHESIS_DIGEST = '8698d5ca1e24e64999f42a15306fba1d277c1f5a6f6beefd8805d1cd2ffc5173';
 export const W12_C06_POST_P13I_REV87_SYNTHESIS_DIGEST = 'ec8d9f3ed87cd9d287f29f2079b1de140177cf1875d2c1ac6c88ddd2168e2e3c';
+export const W12_C06_POST_P13I_REV88_SYNTHESIS_DIGEST = '600d357a3fcf94a3b57ac73e56ddfd80d8f76bd7e4c03c8abaa7dc3a05c66174';
 const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
 
 // The original PR #986 snapshot and refreshed report are authenticated separately.
@@ -91,6 +92,7 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
                         || caseRest.synthesisDigest === W12_C06_POST_P13H_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_P13I_REV86_SYNTHESIS_DIGEST
                         || caseRest.synthesisDigest === W12_C06_POST_P13I_REV87_SYNTHESIS_DIGEST
+                        || caseRest.synthesisDigest === W12_C06_POST_P13I_REV88_SYNTHESIS_DIGEST
                     )
                 ) {
                     return { ...caseRest, synthesisDigest: W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST };
