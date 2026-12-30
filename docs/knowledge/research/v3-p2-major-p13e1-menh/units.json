@@ -1,0 +1,4631 @@
+{
+  "schema": "b3.major-completion-p2-source-units/1",
+  "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+  "method": "EXPLICIT_CT13_PURE_J2",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "witnessFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "independentOfJ2": null
+  },
+  "units": [
+    {
+      "unitId": "P2:thien_co:menh:1",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_co",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 148,
+        "lfLineSha256": "5d82d6a4a16a48b54d69fffce7f61292f238c72b2ce5dbeb05a328e1f47b794e"
+      },
+      "clause": "子午宮入廟，丁己癸甲庚壬生人財官格",
+      "gloss": "Thiên Cơ đơn thủ tại cung Mệnh ở Tý hoặc Ngọ, người sinh năm can Đinh, Kỷ, Quý, Giáp, Canh, Nhâm: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_co"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              1,
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ",
+              "Quý",
+              "Giáp",
+              "Canh",
+              "Nhâm"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-01 P2:thien_co:menh:1, J2:148). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:menh:2",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_co",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "cu_mon",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 149,
+        "lfLineSha256": "b8dcce0045eea346452c3b20fe1e81c60aacc9f4bb2ceeac2710f3370aeaa6fc"
+      },
+      "clause": "卯酉宮旺地與巨門同度，乙辛戊癸生人財官格",
+      "gloss": "Thiên Cơ đồng cung Cự Môn tại cung Mệnh ở Mão hoặc Dậu, người sinh năm can Ất, Tân, Mậu, Quý: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_co",
+              "cu_mon"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Tân",
+              "Mậu",
+              "Quý"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-02 P2:thien_co:menh:2, J2:149). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:menh:3",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_co",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thai_am",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 150,
+        "lfLineSha256": "52eb6f1ccc3fe9179ebe1f6e189d02b2bbf3111b5f11395b765618897467d76a"
+      },
+      "clause": "寅申宮得地與太陰同度，丁己癸甲庚壬生人財官格",
+      "gloss": "Thiên Cơ đồng cung Thái Âm tại cung Mệnh ở Dần hoặc Thân, người sinh năm can Đinh, Kỷ, Quý, Giáp, Canh, Nhâm: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_co",
+              "thai_am"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ",
+              "Quý",
+              "Giáp",
+              "Canh",
+              "Nhâm"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-03 P2:thien_co:menh:3, J2:150). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:menh:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_co",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 151,
+        "lfLineSha256": "176be2a7f8c2007d7f23e3aad4c005b354b4b0a36b18544d49a3e473524d1157"
+      },
+      "clause": "巳亥宮和平，丙壬戊生人合局不耐久",
+      "gloss": "Thiên Cơ đơn thủ tại cung Mệnh ở Tỵ hoặc Hợi, người sinh năm can Bính, Nhâm, Mậu: sách cổ luận hợp cục nhưng không bền lâu.",
+      "valence": "MIXED",
+      "domains": [
+        "FATE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_co"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              6,
+              12
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Bính",
+              "Nhâm",
+              "Mậu"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-04 P2:thien_co:menh:4, J2:151). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:menh:5",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_co",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thien_luong",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 152,
+        "lfLineSha256": "eeb175c5673432bc6ddbb1fdbeb1197e1b276b7ad3a94f948b6af98d657a5c42"
+      },
+      "clause": "辰戌宮利益與天梁同度，壬庚丁生人為福",
+      "gloss": "Thiên Cơ đồng cung Thiên Lương tại cung Mệnh ở Thìn hoặc Tuất, người sinh năm can Nhâm, Canh, Đinh: sách cổ luận chủ hưởng phúc.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_co",
+              "thien_luong"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              5,
+              11
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Nhâm",
+              "Canh",
+              "Đinh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-05 P2:thien_co:menh:5, J2:152). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_co:menh:6",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_co",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 153,
+        "lfLineSha256": "244f24b75f22d67c9adb5d269f729d7bf59c7fd1f8cb47dc9589310fe35becd8"
+      },
+      "clause": "丑未宮陷地，丙戊丁壬生人財官格",
+      "gloss": "Thiên Cơ đơn thủ tại cung Mệnh ở Sửu hoặc Mùi, người sinh năm can Bính, Mậu, Đinh, Nhâm: sách cổ vẫn luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_co"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              2,
+              8
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Bính",
+              "Mậu",
+              "Đinh",
+              "Nhâm"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-06 P2:thien_co:menh:6, J2:153). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_dong:menh:1",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_dong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thai_am",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 202,
+        "lfLineSha256": "17b38d771a33f46c796ed777b85f569f3974b8742d8a086f21db5a493fe2e064"
+      },
+      "clause": "子宮旺地午宮陷，丁己癸辛生人財官格",
+      "gloss": "Thiên Đồng đồng cung Thái Âm tại cung Mệnh ở Tý hoặc Ngọ, người sinh năm can Đinh, Kỷ, Quý, Tân: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_dong",
+              "thai_am"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              1,
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ",
+              "Quý",
+              "Tân"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-07 P2:thien_dong:menh:1, J2:202). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_dong:menh:2",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_dong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 203,
+        "lfLineSha256": "78f6d56ee34ccfdcb3659c53affc8af206e87f675195a5c8393b36c7e49977e7"
+      },
+      "clause": "卯酉宮和平，乙丙辛生人財官格",
+      "gloss": "Thiên Đồng đơn thủ tại cung Mệnh ở Mão hoặc Dậu, người sinh năm can Ất, Bính, Tân: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_dong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Bính",
+              "Tân"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-08 P2:thien_dong:menh:2, J2:203). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_dong:menh:3",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_dong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thien_luong",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 204,
+        "lfLineSha256": "94a808a203c458742b17d150104b0951c9c2fa74cabbfcc5c101bebe0394a681"
+      },
+      "clause": "寅宮利申宮旺，與天梁同度，乙甲丁生人福厚",
+      "gloss": "Thiên Đồng đồng cung Thiên Lương tại cung Mệnh ở Dần hoặc Thân, người sinh năm can Ất, Giáp, Đinh: sách cổ luận phúc hậu.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_dong",
+              "thien_luong"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Giáp",
+              "Đinh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-09 P2:thien_dong:menh:3, J2:204). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_dong:menh:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_dong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 205,
+        "lfLineSha256": "66c9a1177fccfbc444ec7e11d06ce21fd2817388ba48e865d6d1e25e84799017"
+      },
+      "clause": "巳亥宮入廟，壬丙戊生人財官格",
+      "gloss": "Thiên Đồng đơn thủ tại cung Mệnh ở Tỵ hoặc Hợi, người sinh năm can Nhâm, Bính, Mậu: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_dong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              6,
+              12
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Nhâm",
+              "Bính",
+              "Mậu"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-10 P2:thien_dong:menh:4, J2:205). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_dong:menh:5",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_dong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 206,
+        "lfLineSha256": "35a3af7a98842ec216268cd5e56c04876d66199d79ef8f37838fb244420df50a"
+      },
+      "clause": "辰戌宮和平，丙丁生人利達",
+      "gloss": "Thiên Đồng đơn thủ tại cung Mệnh ở Thìn hoặc Tuất, người sinh năm can Bính, Đinh: sách cổ luận chủ lợi đạt.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "STATUS",
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_dong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              5,
+              11
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Bính",
+              "Đinh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-11 P2:thien_dong:menh:5, J2:206). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_dong:menh:6",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_dong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 206,
+        "lfLineSha256": "35a3af7a98842ec216268cd5e56c04876d66199d79ef8f37838fb244420df50a"
+      },
+      "clause": "庚癸生人福不耐久",
+      "gloss": "Thiên Đồng đơn thủ tại cung Mệnh ở Thìn hoặc Tuất, người sinh năm can Canh, Quý: sách cổ luận phúc không bền lâu.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FORTUNE",
+        "FATE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_dong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              5,
+              11
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Canh",
+              "Quý"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-12 P2:thien_dong:menh:6, J2:206). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_dong:menh:7",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_dong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "cu_mon",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 207,
+        "lfLineSha256": "24e73b5bbc191861e76d43a70addce547df8bdc63ca98a4da446c55a0d5c71fa"
+      },
+      "clause": "丑未宮不得地，與巨門同度，乙壬甲辛庚生人財官格",
+      "gloss": "Thiên Đồng đồng cung Cự Môn tại cung Mệnh ở Sửu hoặc Mùi, người sinh năm can Ất, Nhâm, Giáp, Tân, Canh: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_dong",
+              "cu_mon"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              2,
+              8
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Nhâm",
+              "Giáp",
+              "Tân",
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-13 P2:thien_dong:menh:7, J2:207). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tham_lang:menh:1",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tham_lang",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 273,
+        "lfLineSha256": "28be167259475367b7da7c54926b7dbc2f2101e5cebea6e2005ba3427fc26e2b"
+      },
+      "clause": "子午宮旺地，丁己生人福厚",
+      "gloss": "Tham Lang đơn thủ tại cung Mệnh ở Tý hoặc Ngọ, người sinh năm can Đinh, Kỷ: sách cổ luận phúc hậu.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tham_lang"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              1,
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-14 P2:tham_lang:menh:1, J2:273). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tham_lang:menh:2",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tham_lang",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "tu_vi",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 274,
+        "lfLineSha256": "50b84e67786db0519ce91567ee585ff91b3aa5380e15e4070bf257fd63b6ce23"
+      },
+      "clause": "卯酉宮利益，與紫微同度，見火星貴，乙辛己生人宜之，財官格",
+      "gloss": "Tham Lang đồng cung Tử Vi và gặp Hỏa Tinh tại cung Mệnh ở Mão hoặc Dậu, người sinh năm can Ất, Tân, Kỷ: sách cổ luận chủ quý, hợp cách và thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "tham_lang",
+              "tu_vi"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Tân",
+              "Kỷ"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[3]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-15 P2:tham_lang:menh:2, J2:274). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tham_lang:menh:3",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tham_lang",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 275,
+        "lfLineSha256": "2c020b5a978dbf09940938d04f91d20e4072a532a904149e58e98833d419d9af"
+      },
+      "clause": "寅申宮和平，庚生人財官格",
+      "gloss": "Tham Lang đơn thủ tại cung Mệnh ở Dần hoặc Thân, người sinh năm can Canh: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tham_lang"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-16 P2:tham_lang:menh:3, J2:275). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tham_lang:menh:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tham_lang",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "liem_trinh",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 276,
+        "lfLineSha256": "8f5856c7807e0d22066bf7e98671b15d5597aad4650433b09abbbd9fd3b48c83"
+      },
+      "clause": "巳亥宮陷地，與廉貞同度，丙戊壬生人為福不耐久",
+      "gloss": "Tham Lang đồng cung Liêm Trinh tại cung Mệnh ở Tỵ hoặc Hợi, người sinh năm can Bính, Mậu, Nhâm: sách cổ luận có phúc nhưng không bền lâu.",
+      "valence": "MIXED",
+      "domains": [
+        "FORTUNE",
+        "FATE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "tham_lang",
+              "liem_trinh"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              6,
+              12
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Bính",
+              "Mậu",
+              "Nhâm"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-17 P2:tham_lang:menh:4, J2:276). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tham_lang:menh:5",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tham_lang",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 277,
+        "lfLineSha256": "66b80bef4755796bcacb5a152607591fad60da9cd0798878a2840121ac2cfed3"
+      },
+      "clause": "辰戌宮入廟，戊己生人財官格",
+      "gloss": "Tham Lang đơn thủ tại cung Mệnh ở Thìn hoặc Tuất, người sinh năm can Mậu, Kỷ: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tham_lang"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              5,
+              11
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Mậu",
+              "Kỷ"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-18 P2:tham_lang:menh:5, J2:277). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tham_lang:menh:6",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tham_lang",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "vu_khuc",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 278,
+        "lfLineSha256": "b6d230e17c6adf95244ea5388b1ab963f41da69ca3f3edd8a1423ee3fff2e4cd"
+      },
+      "clause": "丑未宮入廟，與武曲同度，見火星，戊己庚生人貴格",
+      "gloss": "Tham Lang đồng cung Vũ Khúc và gặp Hỏa Tinh tại cung Mệnh ở Sửu hoặc Mùi, người sinh năm can Mậu, Kỷ, Canh: sách cổ luận thuộc quý cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "tham_lang",
+              "vu_khuc"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              2,
+              8
+            ]
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Mậu",
+              "Kỷ",
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[3]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-19 P2:tham_lang:menh:6, J2:278). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:menh:1",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "that_sat",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 350,
+        "lfLineSha256": "f38e364cc3129fc6e84d9f653e24291365b40eefe64f0aa88e8618457528e3af"
+      },
+      "clause": "子午宮旺地，丁己甲生人財官格",
+      "gloss": "Thất Sát đơn thủ tại cung Mệnh ở Tý hoặc Ngọ, người sinh năm can Đinh, Kỷ, Giáp: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "that_sat"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              1,
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ",
+              "Giáp"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-20 P2:that_sat:menh:1, J2:350). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:menh:2",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "that_sat",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "vu_khuc",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 351,
+        "lfLineSha256": "93647ca553fd97793a321ba8faef271e0339919f66c9c14a0622013b5e85ff2e"
+      },
+      "clause": "卯酉宮旺地，與武曲同度，乙辛生人福厚財官格",
+      "gloss": "Thất Sát đồng cung Vũ Khúc tại cung Mệnh ở Mão hoặc Dậu, người sinh năm can Ất, Tân: sách cổ luận phúc hậu và thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "FORTUNE",
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "that_sat",
+              "vu_khuc"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Tân"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-21 P2:that_sat:menh:2, J2:351). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:menh:3",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "that_sat",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 354,
+        "lfLineSha256": "7d03650c79c3d02ef89fb23300a1fdb62216c6dca3260f04195f87238dfb2f45"
+      },
+      "clause": "寅申宮入廟，甲庚丁己生人財官格",
+      "gloss": "Thất Sát đơn thủ tại cung Mệnh ở Dần hoặc Thân, người sinh năm can Giáp, Canh, Đinh, Kỷ: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "that_sat"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Giáp",
+              "Canh",
+              "Đinh",
+              "Kỷ"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-22 P2:that_sat:menh:3, J2:354). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:menh:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "that_sat",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "tu_vi",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 355,
+        "lfLineSha256": "296d740c9173e07e080b382b3c7f39bcc79ed4489c62b48afbfb94f08e63ac3e"
+      },
+      "clause": "巳亥宮和平，與紫微同度，丙戊壬生人財官格",
+      "gloss": "Thất Sát đồng cung Tử Vi tại cung Mệnh ở Tỵ hoặc Hợi, người sinh năm can Bính, Mậu, Nhâm: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "that_sat",
+              "tu_vi"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              6,
+              12
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Bính",
+              "Mậu",
+              "Nhâm"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-23 P2:that_sat:menh:4, J2:355). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tu_vi:menh:1",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tu_vi",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 128,
+        "lfLineSha256": "49e032f32cd73246757f309734be96b28a67ba78de5fa7bb437287f1753dfa64"
+      },
+      "clause": "子宮喜丁己庚生人貴格",
+      "gloss": "Tử Vi đơn thủ tại cung Mệnh ở Tý, người sinh năm can Đinh, Kỷ, Canh: sách cổ luận ưa hợp và thuộc quý cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              1
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ",
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-24 P2:tu_vi:menh:1, J2:128). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tu_vi:menh:2",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tu_vi",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 129,
+        "lfLineSha256": "8382016711d71a6a1e32ec1186b312ba7c1791423f43ba5f17f59308be1b7355"
+      },
+      "clause": "午宮入廟喜甲丁己生人財官格",
+      "gloss": "Tử Vi đơn thủ tại cung Mệnh ở Ngọ, người sinh năm can Giáp, Đinh, Kỷ: sách cổ luận ưa hợp và thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Giáp",
+              "Đinh",
+              "Kỷ"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-25 P2:tu_vi:menh:2, J2:129). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tu_vi:menh:3",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tu_vi",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 129,
+        "lfLineSha256": "8382016711d71a6a1e32ec1186b312ba7c1791423f43ba5f17f59308be1b7355"
+      },
+      "clause": "丙戊生人成敗帶疾",
+      "gloss": "Tử Vi đơn thủ tại cung Mệnh ở Ngọ, người sinh năm can Bính, Mậu: sách cổ luận thành bại xen kẽ và theo quan niệm truyền thống mang dấu hiệu tật ách.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FATE",
+        "HEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Bính",
+              "Mậu"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-26 P2:tu_vi:menh:3, J2:129). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tu_vi:menh:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tu_vi",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "tham_lang",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 130,
+        "lfLineSha256": "83059ae6c3e284cab690756c2373dfa55ba335a441aed28fdf29a34341d6d3d4"
+      },
+      "clause": "卯酉宮貪狼同度，乙辛甲庚生人貴不耐久",
+      "gloss": "Tử Vi đồng cung Tham Lang tại cung Mệnh ở Mão hoặc Dậu, người sinh năm can Ất, Tân, Giáp, Canh: sách cổ luận có quý nhưng không bền lâu.",
+      "valence": "MIXED",
+      "domains": [
+        "STATUS",
+        "FATE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "tu_vi",
+              "tham_lang"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Tân",
+              "Giáp",
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-27 P2:tu_vi:menh:4, J2:130). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tu_vi:menh:5",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tu_vi",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thien_phu",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 131,
+        "lfLineSha256": "bac55edd89eafeee9c39131ffbdb97285c4f22bf88c095ff1ca960d91a2bd8c4"
+      },
+      "clause": "寅申宮旺地與天府同度，甲庚丁己生人財官格",
+      "gloss": "Tử Vi đồng cung Thiên Phủ tại cung Mệnh ở Dần hoặc Thân, người sinh năm can Giáp, Canh, Đinh, Kỷ: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "tu_vi",
+              "thien_phu"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Giáp",
+              "Canh",
+              "Đinh",
+              "Kỷ"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-28 P2:tu_vi:menh:5, J2:131). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tu_vi:menh:6",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tu_vi",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "that_sat",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 132,
+        "lfLineSha256": "a006c16435f87b836cb320213fd081bf9b90d7b3f6207b559ddf07bf4049a4f9"
+      },
+      "clause": "巳亥宮旺地與七殺同度，乙戊生人財官格",
+      "gloss": "Tử Vi đồng cung Thất Sát tại cung Mệnh ở Tỵ hoặc Hợi, người sinh năm can Ất, Mậu: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "tu_vi",
+              "that_sat"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              6,
+              12
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Mậu"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-29 P2:tu_vi:menh:6, J2:132). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tu_vi:menh:7",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tu_vi",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thien_tuong",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 133,
+        "lfLineSha256": "8b8b18dbad091258a85b53cd8ab19d360f49c0ff1736016ae193e1c1e236a1b6"
+      },
+      "clause": "辰戌宮得地與天相同度，乙己甲庚癸生人財官格",
+      "gloss": "Tử Vi đồng cung Thiên Tướng tại cung Mệnh ở Thìn hoặc Tuất, người sinh năm can Ất, Kỷ, Giáp, Canh, Quý: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "tu_vi",
+              "thien_tuong"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              5,
+              11
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Kỷ",
+              "Giáp",
+              "Canh",
+              "Quý"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-30 P2:tu_vi:menh:7, J2:133). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:tu_vi:menh:8",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "tu_vi",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "pha_quan",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 134,
+        "lfLineSha256": "0c16c88a57e7e85abaec1911cb648f98965d874fa54432b43df5a30f78f99b91"
+      },
+      "clause": "丑未宮入廟與破軍同度，乙己甲庚丁壬生人財官格",
+      "gloss": "Tử Vi đồng cung Phá Quân tại cung Mệnh ở Sửu hoặc Mùi, người sinh năm can Ất, Kỷ, Giáp, Canh, Đinh, Nhâm: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "tu_vi",
+              "pha_quan"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              2,
+              8
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Kỷ",
+              "Giáp",
+              "Canh",
+              "Đinh",
+              "Nhâm"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-31 P2:tu_vi:menh:8, J2:134). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:1",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "liem_trinh",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thien_tuong",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 220,
+        "lfLineSha256": "b95849cbf7b586bc4d331f9bbda8bb6f53ce52cb320d698700794ada8320c0ed"
+      },
+      "clause": "子午宮和平，與天相同度，丁己甲生人財官格",
+      "gloss": "Liêm Trinh đồng cung Thiên Tướng tại cung Mệnh ở Tý hoặc Ngọ, người sinh năm can Đinh, Kỷ, Giáp: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "liem_trinh",
+              "thien_tuong"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              1,
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ",
+              "Giáp"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-32 P2:liem_trinh:menh:1, J2:220). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:2",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "liem_trinh",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "pha_quan",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 221,
+        "lfLineSha256": "e88409f526da72155d4a494ee04262a7d89916c0c4b8c20dea01ddabd67b1d49"
+      },
+      "clause": "卯酉宮和平，與破軍同度，乙辛癸生人吉",
+      "gloss": "Liêm Trinh đồng cung Phá Quân tại cung Mệnh ở Mão hoặc Dậu, người sinh năm can Ất, Tân, Quý: sách cổ luận cát lợi.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "liem_trinh",
+              "pha_quan"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Tân",
+              "Quý"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-33 P2:liem_trinh:menh:2, J2:221). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:3",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "liem_trinh",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 222,
+        "lfLineSha256": "3bdc792026c128091741688c2988e9cea577638b5a56bb57f96f4a85d9c7d3e5"
+      },
+      "clause": "寅宮和平，甲庚己生人貴格",
+      "gloss": "Liêm Trinh đơn thủ tại cung Mệnh ở Dần, người sinh năm can Giáp, Canh, Kỷ: sách cổ luận thuộc quý cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "liem_trinh"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Giáp",
+              "Canh",
+              "Kỷ"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-34 P2:liem_trinh:menh:3, J2:222). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "liem_trinh",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 222,
+        "lfLineSha256": "3bdc792026c128091741688c2988e9cea577638b5a56bb57f96f4a85d9c7d3e5"
+      },
+      "clause": "申宮入廟甲庚戊生人貴格，丙生人次之",
+      "gloss": "Liêm Trinh đơn thủ tại cung Mệnh ở Thân, người sinh năm can Giáp, Canh, Mậu thuộc quý cách và người sinh năm can Bính xếp bậc kế tiếp.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "liem_trinh"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              9
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Giáp",
+              "Canh",
+              "Mậu",
+              "Bính"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-35 P2:liem_trinh:menh:4, J2:222). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:5",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "liem_trinh",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "tham_lang",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 223,
+        "lfLineSha256": "f15742839c121335ced7a86dce17c25538898201f0e89abbbb5feec861b5d0bb"
+      },
+      "clause": "巳亥宮陷地，甲己丙戊生人福不耐久",
+      "gloss": "Liêm Trinh đồng cung Tham Lang tại cung Mệnh ở Tỵ hoặc Hợi, người sinh năm can Giáp, Kỷ, Bính, Mậu: sách cổ luận phúc không bền lâu.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FORTUNE",
+        "FATE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "liem_trinh",
+              "tham_lang"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              6,
+              12
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Giáp",
+              "Kỷ",
+              "Bính",
+              "Mậu"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-36 P2:liem_trinh:menh:5, J2:223). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:6",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "liem_trinh",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thien_phu",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 224,
+        "lfLineSha256": "f737dde50b5b7e03a5ee51620c5a969c5f256c3cbc0d39ce866b55b7c065ff76"
+      },
+      "clause": "辰戌宮利益，與天府同度，甲庚生人財官格",
+      "gloss": "Liêm Trinh đồng cung Thiên Phủ tại cung Mệnh ở Thìn hoặc Tuất, người sinh năm can Giáp, Canh: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "liem_trinh",
+              "thien_phu"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              5,
+              11
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Giáp",
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-37 P2:liem_trinh:menh:6, J2:224). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:1",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_tuong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "liem_trinh",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 314,
+        "lfLineSha256": "85f9d8ba76e9b7d6cd2191cb5f63ada201848a637f03e7f2877d3553f263c14a"
+      },
+      "clause": "子午宮入廟，與廉貞同度，丁己癸甲生人財官格",
+      "gloss": "Thiên Tướng đồng cung Liêm Trinh tại cung Mệnh ở Tý hoặc Ngọ, người sinh năm can Đinh, Kỷ, Quý, Giáp: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_tuong",
+              "liem_trinh"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              1,
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ",
+              "Quý",
+              "Giáp"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-38 P2:thien_tuong:menh:1, J2:314). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:2",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_tuong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 315,
+        "lfLineSha256": "4bd295e9bd158b87410c6038bfddbf3b851e043378da4a8082a2197099f93da6"
+      },
+      "clause": "卯酉宮陷地，乙辛生人吉",
+      "gloss": "Thiên Tướng đơn thủ tại cung Mệnh ở Mão hoặc Dậu, người sinh năm can Ất, Tân: sách cổ vẫn luận cát lợi.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_tuong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Tân"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-39 P2:thien_tuong:menh:2, J2:315). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:3",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_tuong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 315,
+        "lfLineSha256": "4bd295e9bd158b87410c6038bfddbf3b851e043378da4a8082a2197099f93da6"
+      },
+      "clause": "甲庚生人主困",
+      "gloss": "Thiên Tướng đơn thủ tại cung Mệnh ở Mão hoặc Dậu, người sinh năm can Giáp, Canh: sách cổ luận chủ khốn khó, trắc trở.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FATE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_tuong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Giáp",
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-40 P2:thien_tuong:menh:3, J2:315). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_tuong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "tu_vi",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 316,
+        "lfLineSha256": "861970807dc26a6d8d5f68417f4e0a05d160a4aa2199dd18e704b14f18b47cb5"
+      },
+      "clause": "辰戌宮得地，與紫微同度，財官格",
+      "gloss": "Thiên Tướng đồng cung Tử Vi tại cung Mệnh ở Thìn hoặc Tuất: sách cổ luận thuộc tài quan cách (không giới hạn thiên can năm sinh).",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_tuong",
+              "tu_vi"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              5,
+              11
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-41 P2:thien_tuong:menh:4, J2:316). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:5",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_tuong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "vu_khuc",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 318,
+        "lfLineSha256": "88b68f9516c00aa33efa1bab9f6f8525aca2eb9d8e87de639d7f7f1932a1337f"
+      },
+      "clause": "寅申宮入廟，與武曲同度，丁甲庚生人財官格",
+      "gloss": "Thiên Tướng đồng cung Vũ Khúc tại cung Mệnh ở Dần hoặc Thân, người sinh năm can Đinh, Giáp, Canh: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_tuong",
+              "vu_khuc"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Giáp",
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-42 P2:thien_tuong:menh:5, J2:318). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:6",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_tuong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 319,
+        "lfLineSha256": "57244c6f98fe57b4e076001d20dd4ad71dab5afaa321648b505c19211a056c2f"
+      },
+      "clause": "巳亥宮得地，丙戊壬生人為福",
+      "gloss": "Thiên Tướng đơn thủ tại cung Mệnh ở Tỵ hoặc Hợi, người sinh năm can Bính, Mậu, Nhâm: sách cổ luận chủ hưởng phúc.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "FORTUNE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_tuong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              6,
+              12
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Bính",
+              "Mậu",
+              "Nhâm"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-43 P2:thien_tuong:menh:6, J2:319). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_luong:menh:1",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_luong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 334,
+        "lfLineSha256": "a6520529369d378073c29462ea320354da1718af8f9283918a33826f8ec93210"
+      },
+      "clause": "子午宮入廟，丁己癸生人福厚財格",
+      "gloss": "Thiên Lương đơn thủ tại cung Mệnh ở Tý hoặc Ngọ, người sinh năm can Đinh, Kỷ, Quý: sách cổ luận phúc hậu và thuộc tài cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "FORTUNE",
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_luong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              1,
+              7
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ",
+              "Quý"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-44 P2:thien_luong:menh:1, J2:334). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_luong:menh:2",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_luong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thai_duong",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 335,
+        "lfLineSha256": "497e5a0ee1c3f34dcdacdb8c6757122e147ed9267675fbed0248b07ac0b36e46"
+      },
+      "clause": "卯宮入廟酉宮得地，與太陽同度，乙壬辛生人財官格",
+      "gloss": "Thiên Lương đồng cung Thái Dương tại cung Mệnh ở Mão hoặc Dậu, người sinh năm can Ất, Nhâm, Tân: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_luong",
+              "thai_duong"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              4,
+              10
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Ất",
+              "Nhâm",
+              "Tân"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-45 P2:thien_luong:menh:2, J2:335). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_luong:menh:3",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_luong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thien_co",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 336,
+        "lfLineSha256": "c1cb4cdb99544cc02960aa2df45f3466bff8952db7215ac457aa0c01d5cf2ba2"
+      },
+      "clause": "辰戌宮入廟，與天機同度，丁己壬庚生人財官格",
+      "gloss": "Thiên Lương đồng cung Thiên Cơ tại cung Mệnh ở Thìn hoặc Tuất, người sinh năm can Đinh, Kỷ, Nhâm, Canh: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_luong",
+              "thien_co"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              5,
+              11
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ",
+              "Nhâm",
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-46 P2:thien_luong:menh:3, J2:336). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_luong:menh:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_luong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_STATEMENT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 337,
+        "lfLineSha256": "3a538f2706742c1799ed14e406029871dbfa0978a2110e6348309803dfa5645d"
+      },
+      "clause": "丑未宮入廟，壬乙生人財官格",
+      "gloss": "Thiên Lương đơn thủ tại cung Mệnh ở Sửu hoặc Mùi, người sinh năm can Nhâm, Ất: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "thien_luong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              2,
+              8
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Nhâm",
+              "Ất"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-47 P2:thien_luong:menh:4, J2:337). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    },
+    {
+      "unitId": "P2:thien_luong:menh:5",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thien_luong",
+      "palace": "menh",
+      "supporting": false,
+      "cohostStarId": "thien_dong",
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 338,
+        "lfLineSha256": "5cc110a81f67600d6769b3a9d8b5305f2b8d9d1f4375506f048d21fe9629c162"
+      },
+      "clause": "寅宮入廟申宮陷地，與天同同度，丁己甲庚生人財官格",
+      "gloss": "Thiên Lương đồng cung Thiên Đồng tại cung Mệnh ở Dần hoặc Thân, người sinh năm can Đinh, Kỷ, Giáp, Canh: sách cổ luận thuộc tài quan cách.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH",
+        "OFFICE"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "menh",
+            "starIds": [
+              "thien_luong",
+              "thien_dong"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Đinh",
+              "Kỷ",
+              "Giáp",
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Phase 13E-1 pure-J2 Menh major-star unit (E1-48 P2:thien_luong:menh:5, J2:338). Uses active MDC-CT13/1#OD-CT13-02 only; zero brightness leaves, zero new domain decisions.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13/1#OD-CT13-02"
+      ]
+    }
+  ]
+}
