@@ -340,6 +340,42 @@ export const CO1_NONNET_DECISION_SPEC = deepFreeze({
 });
 export const CO1_NONNET_STATEMENT_IDS = Object.freeze(['S1']);
 
+// Phase 13B Scope-009 additive decision specs (INERT until AUTHORITY_V2.scope-009.json + pins + base move).
+export const SCOPE009_FORM_DECISION_SPEC = deepFreeze({
+    id: 'SCOPE009-FORM-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-30/scope009-form-decisions.v1.json',
+    sha256: '085655baa09c0a95f9a5ee89dc3ab2226bac3a6455ac72f6a4310501adfbd4ea',
+});
+export const SCOPE009_FORM_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4', 'S5']);
+
+export const MAJ_LEVELC_V2_DECISION_SPEC = deepFreeze({
+    id: 'MAJ-LEVELC-DFR/2',
+    path: 'docs/planning/adoption/contracts-2026-12-30/levelc-major-decisions.v2.json',
+    sha256: '6e485d426a3d4dc61a3b8da2ed231a391b161dd16ff2f9c94b1edacfe9a1455d',
+});
+export const MAJ_LEVELC_V2_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4']);
+
+export const MENH_RULE_E_NONNET_DECISION_SPEC = deepFreeze({
+    id: 'MENH-RULE-E-NONNET-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-30/menh-rule-e-nonnet-decisions.v1.json',
+    sha256: '94945fb17fa9426d2b1a0d7579910d17f531b4697b04f44039bb9fd6c3ac3401',
+});
+export const MENH_RULE_E_NONNET_STATEMENT_IDS = Object.freeze(['S1']);
+
+export const P2BR_DN_EXT_DECISION_SPEC = deepFreeze({
+    id: 'P2BR-DN-EXT-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-30/p2br-dn-ext-decisions.v1.json',
+    sha256: 'de402d7a5220f9362c59223206e595793a80e178c490824be78f738961e346f6',
+});
+export const P2BR_DN_EXT_STATEMENT_IDS = Object.freeze(['S1']);
+
+export const CT13_06_J1_SUP_DECISION_SPEC = deepFreeze({
+    id: 'CT13-06-J1-SUP-DFR/1',
+    path: 'docs/planning/adoption/contracts-2026-12-30/ct13-06-j1-sup-decisions.v1.json',
+    sha256: '9e3d81b37c26100792abf2b9e31a402160ffd4d499e25d431740dbeefddcee2d',
+});
+export const CT13_06_J1_SUP_STATEMENT_IDS = Object.freeze(['S1']);
+
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
         { id: 'D8-REG', statements: ['S1', 'S2'], requires: [], title: 'D8-A for the 11 named p1 registry entries (PVE not adopted)', ids: D8_REG_IDS },
@@ -511,6 +547,29 @@ export const CONTRACTS = deepFreeze([
     contract('MDC-CO1-NONNET', 1, 'CO1-NONNET-DFR/1', 'CO1-NONNET', 'docs/planning/adoption/contracts-2026-12-29/DECISION_CONTRACT_CO1_NONNET_V1.md', '90d4af25717eafd8157d1f3ef883bf54f9202691592e817e398d401f0664503e', [
         { id: 'CO1-OPPOSING-NONNET', statements: ['S1'], requires: [], title: 'Additive 11-palace non-Menh J2 bidirectional non-netting channel (netting:false, scoring:NONE, winner:null, order-invariant, solo/co-host/opposite strictly separated) with zero in-place waiver of the 162 frozen single-star CO-1 units, mandatory top-level exclusionSourceLines verification, clean-slate ordinal + atomic retirement anti-peer-shift discipline, and fresh b3-release-policy/3 editorial review.' },
     ], { spec: CO1_NONNET_DECISION_SPEC, statementIds: CO1_NONNET_STATEMENT_IDS }),
+    // Phase 13B Scope-009 additive contracts (INERT in Commit 1: not yet in AUTHORITY_V2.scope-009.json or adoptionPins.v2.json).
+    contract('MDC-SCOPE009-FORM', 1, 'SCOPE009-FORM-DFR/1', 'SCOPE009-FORM', 'docs/planning/adoption/contracts-2026-12-30/DECISION_CONTRACT_SCOPE009_FORM_V1.md', '39e801abe0282dab202e024e4fc091cd1ee338a184fc5502b9efc947f193cd49', [
+        { id: 'S9-HOIHOP-TPTC', statements: ['S1'], requires: [], title: 'Bind CONV-HOI-HOP-ZONE = tam_phuong_tu_chinh strictly for FD-06 (combo_03) and FD-P3-27 (combo_27, held UNRESOLVED on MANY_BAD); keep CONV-CHIEU-ZONE and CONV-HOP-CHIEU-ZONE permanently UNAPPROVED.' },
+        { id: 'S9-PREFACE-BREAKERS', statements: ['S2'], requires: [], title: 'Classify W3-DISP-24-DINGFU_02 companion auspicious caveat as non-gating while keeping breaking and defining undefined_set leaves fail-closed UNRESOLVED/WITHHELD on FD-01, FD-P3-27, and W3-GATED-04-DINGGUI-01 (zero 7-star fabrication; zero FD-01_V2 from span.txt).' },
+        { id: 'S9-BARE-LOC-TON', statements: ['S3'], requires: [], title: 'Authorize Ming W1 bare Loc = loc_ton solely for W3-PURE-06-DINGFU-03 (tai_loc_giap_ma:1, held until Wave 13G editorial review) with Hoa Loc competing-reading disclosure; keep Tan Bien FD-P3-25 CONTESTED/UNRESOLVED/WITHHELD (winner: null).' },
+        { id: 'S9-MULTI-SCHOOL-CONTESTED', statements: ['S4'], requires: [], title: 'Authorize bounded multi-school disclosure & S6-D2P3-EXT tie-break (winner: null, netting: false) for W3-GATED-01-COMBO_15, W3-DISP-23-DINGGUI_25, FD-V11A, and menh-VCD-only FD-V05A & FD-V38B (gated on SEC-03 + A-CORR-04; quan_loc WITHHELD); keep W3-DISP-24-DINGFU_02 CONTESTED/WITHHELD.' },
+        { id: 'S9-COMBO19-MENH-ANCHOR', statements: ['S5'], requires: [], title: 'Authorize bounded target: menh anchor for FD-P3-19 (combo_19 Loc Ma Giao Tri) with mandatory q3-t1-ma.txt (3.30. Thien Ma) omission and non-netting companion-breaker disclosure.' },
+    ], { spec: SCOPE009_FORM_DECISION_SPEC, statementIds: SCOPE009_FORM_STATEMENT_IDS }),
+    contract('MDC-LEVELC-MAJOR', 2, 'MAJ-LEVELC-DFR/2', 'MAJ-LEVELC-V2', 'docs/planning/adoption/contracts-2026-12-30/DECISION_CONTRACT_LEVELC_MAJOR_V2.md', 'b48af9bd194f3f6e80d883677c0fbd946cdc810c51e1b59a553dc7a2f85b8612', [
+        { id: 'OD-MAJ-FALLBACK-01', statements: ['S1'], requires: [], title: 'Controlled major derived_fallback strictly when all 4 MDC-LEVELC-MAJOR/2 keys are active in AUTHORITY_V2 and explicitResults.length > 0 && explicitResults.every(r => r.conventionFree === true && r.result === DOES_NOT_APPLY), typed regime derived_fallback (explicitRulePresent: false).' },
+        { id: 'OD-MAJ-FALLBACK-PEER-01', statements: ['S2'], requires: ['OD-MAJ-FALLBACK-01'], title: 'Preserve formation_peer non-suppression and align all 9 backend regime consumers so major derived_fallback never enters explicitCellKeys.' },
+        { id: 'OD-MAJ-FALLBACK-CLEANROOM-01', statements: ['S3'], requires: ['OD-MAJ-FALLBACK-01'], title: 'Keep v3Policy.js pure/zero-I/O and lift MAJOR_LEVELC_OVERLAP_HELD strictly per cell once :1 moves off all 8 frozen pre-fallback digests onto an AI-reviewed concise complement revision (< 600 words, zero absence-claim match across all servedTexts).' },
+        { id: 'OD-MAJ-FALLBACK-NEGCTRL-01', statements: ['S4'], requires: ['OD-MAJ-FALLBACK-01'], title: 'Unconditionally block major derived_fallback on EXCLUDED, undetermined (EX-1/CO-1), CONTESTED, UNRESOLVED, or not_evaluable; preserve truthful no_applicable / not_evaluable responses.' },
+    ], { spec: MAJ_LEVELC_V2_DECISION_SPEC, statementIds: MAJ_LEVELC_V2_STATEMENT_IDS }),
+    contract('MDC-MENH-RULE-E-NONNET', 1, 'MENH-RULE-E-NONNET-DFR/1', 'MENH-RULE-E-NONNET', 'docs/planning/adoption/contracts-2026-12-30/DECISION_CONTRACT_MENH_RULE_E_NONNET_V1.md', '0ca13df4274ddac4b804879e2129dacc56f659512dc102a7f93ed78ff019fcb8', [
+        { id: 'OD-MENH-RULE-E-NONNET-01', statements: ['S1'], requires: [], title: 'Non-netting side-by-side serving (netting: false, scoring: NONE, winner: null) of Menh STAR_PLACEMENT CONTESTED units strictly under 5 invariants (I1)-(I5) with transitive CO_RELEASED_PEERS_REQUIRED closure (zero dual-disclosure bypass for unreleased peers); P2M3:pha_quan:menh:25 and OD-PP-1 rejected units stay fail-closed.' },
+    ], { spec: MENH_RULE_E_NONNET_DECISION_SPEC, statementIds: MENH_RULE_E_NONNET_STATEMENT_IDS }),
+    contract('MDC-P2BR-DN-EXT', 1, 'P2BR-DN-EXT-DFR/1', 'P2BR-DN-EXT', 'docs/planning/adoption/contracts-2026-12-30/DECISION_CONTRACT_P2BR_DN_EXT_V1.md', '75325a1c6990b552a714d6b9ae9d3fa73e0ed5824d813f6647601329469c5e9b', [
+        { id: 'OD-P2BR-DN-TY-NGO-3PAL-01', statements: ['S1'], requires: [], title: 'Extend unaltered DN-AGREE/1 (Ty/Ngo hours only; 0 change to 10 intermediate hours DN_BOUNDARY_OPEN) + combinedThaiDuongLeaf strictly to {phu_the, dien_trach, phu_mau}, explicitly excluding quan_loc, forbidding [M]->[M,V] inflation, and requiring MDC-P2-SCOPE1 separation + verbatim SECTION_SCOPE_NOTICES.phu_mau + J2:818 non-evaluation disclosure.' },
+    ], { spec: P2BR_DN_EXT_DECISION_SPEC, statementIds: P2BR_DN_EXT_STATEMENT_IDS }),
+    contract('MDC-CT13-06-J1-SUP', 1, 'CT13-06-J1-SUP-DFR/1', 'CT13-06-J1-SUP', 'docs/planning/adoption/contracts-2026-12-30/DECISION_CONTRACT_CT13_06_J1_SUP_V1.md', '398f360de1a7f8f9f226f43b9dca0b4f9d249d76e6ddba2c4e407d409d52e67c', [
+        { id: 'OD-J1-IZTRO-SUP-EXCERPTS-01', statements: ['S1'], requires: [], title: 'Authorize P2 natal supporting-star explicit units strictly for 5 verified clean clause groups (7 per-star units) from committed MIT iztro@2f00e2ab qa-assistants-excerpt.txt and juan1-fawei-excerpt.txt with TPTC guards, CO_HOST_ONLY bounds, and mandatory same-PR complement revisions on dia_khong/dia_kiep:phuc_duc:1; keep j1-contract-proposal.v1.json byte-identical/INERT.' },
+    ], { spec: CT13_06_J1_SUP_DECISION_SPEC, statementIds: CT13_06_J1_SUP_STATEMENT_IDS }),
 ]);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
@@ -599,6 +658,18 @@ export const DK = Object.freeze({
     P2_SCOPE1_LISTED_PAIR_NEG: 'MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG',
     P2_EX1_ENTRY_TAIL_EXCL: 'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL',
     CO1_OPPOSING_NONNET: 'MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET',
+    S9_HOIHOP_TPTC: 'MDC-SCOPE009-FORM/1#S9-HOIHOP-TPTC',
+    S9_PREFACE_BREAKERS: 'MDC-SCOPE009-FORM/1#S9-PREFACE-BREAKERS',
+    S9_BARE_LOC_TON: 'MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON',
+    S9_MULTI_SCHOOL_CONTESTED: 'MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED',
+    S9_COMBO19_MENH_ANCHOR: 'MDC-SCOPE009-FORM/1#S9-COMBO19-MENH-ANCHOR',
+    OD_MAJ_FALLBACK_01: 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01',
+    OD_MAJ_FALLBACK_PEER_01: 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-PEER-01',
+    OD_MAJ_FALLBACK_CLEANROOM_01: 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01',
+    OD_MAJ_FALLBACK_NEGCTRL_01: 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-NEGCTRL-01',
+    OD_MENH_RULE_E_NONNET_01: 'MDC-MENH-RULE-E-NONNET/1#OD-MENH-RULE-E-NONNET-01',
+    OD_P2BR_DN_TY_NGO_3PAL_01: 'MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01',
+    OD_J1_IZTRO_SUP_EXCERPTS_01: 'MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01',
 });
 
 export const SUPPORTING_REACHABLE_DECISION_KEYS = Object.freeze([
@@ -645,6 +716,15 @@ export const P2_CO_DISPATCH_REACHABLE_DECISION_KEYS = Object.freeze([...P2_REACH
 export const QUAN_LOC_R2_REACHABLE_DECISION_KEYS = Object.freeze([...P2_REACHABLE_DECISION_KEYS, DK.CO1_REPORT_BOTH].sort());
 /** Additive 11-palace CO1-NONNET allowlist authorizing MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET for future clean-slate ordinal :N units (never mutating P2_REACHABLE_DECISION_KEYS). */
 export const P2_CO1_NONNET_REACHABLE_DECISION_KEYS = Object.freeze([...QUAN_LOC_R2_REACHABLE_DECISION_KEYS, DK.CO1_OPPOSING_NONNET].sort());
+/**
+ * Palaces added strictly by MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01 (Ty/Ngo Thai Duong day/night brightness extension;
+ * quan_loc explicitly excluded). P2BR_DN_PALACES, CT13_DN_PALACES, and P2_REACHABLE_DECISION_KEYS stay frozen.
+ */
+export const P2BR_DN_EXT_PALACES = Object.freeze(['phu_the', 'dien_trach', 'phu_mau']);
+/** Additive 3-palace P2BR-DN-EXT allowlist (never mutating frozen P2_REACHABLE_DECISION_KEYS). */
+export const P2BR_DN_EXT_REACHABLE_DECISION_KEYS = Object.freeze([...P2_REACHABLE_DECISION_KEYS, DK.OD_P2BR_DN_TY_NGO_3PAL_01].sort());
+/** Additive supporting-star J1 excerpt allowlist (never mutating frozen SUPPORTING_REACHABLE_DECISION_KEYS or P2_REACHABLE_DECISION_KEYS). */
+export const J1_SUP_REACHABLE_DECISION_KEYS = Object.freeze([...SUPPORTING_REACHABLE_DECISION_KEYS, DK.OD_J1_IZTRO_SUP_EXCERPTS_01].sort());
 /** Spec bound by a contract's records (M3 contracts: DECISION_SPEC). */
 export const specOf = (contract) => contract?.spec ?? DECISION_SPEC;
 

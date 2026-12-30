@@ -1,0 +1,40 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "MENH-RULE-E-NONNET-DFR/1",
+  "contract": "MDC-MENH-RULE-E-NONNET/1",
+  "adoptionName": "MENH-RULE-E-NONNET",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "about": "Narrow non-netting side-by-side runtime serving contract for Menh (palace === 'menh') STAR_PLACEMENT units returning CONTESTED under cross-wave Rule E, strictly enforcing 5 fail-closed invariants (I1)-(I5) including transitive CO_RELEASED_PEERS_REQUIRED closure (zero dual-disclosure-only bypass for unreleased opposing peers), preserving P2M3:pha_quan:menh:25 fail-closed (0/518,400 unlockable under DSP-64/D8A-SOLO), Menh MDC-D8A/1#D8A-SOLO isolation, and OD-PP-1 permanent WITHHELD units (pha_quan:menh:{04a,05,07,12,14}).",
+  "decisions": [
+    {
+      "id": "OD-MENH-RULE-E-NONNET-01",
+      "statement": "S1",
+      "decisionKey": "MDC-MENH-RULE-E-NONNET/1#OD-MENH-RULE-E-NONNET-01",
+      "requires": [],
+      "title": "Authorize non-netting side-by-side serving (netting: false, scoring: NONE, winner: null) of Menh STAR_PLACEMENT units with result === CONTESTED strictly when all 5 invariants (I1)-(I5) hold: active AUTHORITY_V2 capability passed uniformly to WAVE_UNIT_SET and PHA_QUAN_MENH_R2_UNIT_IDS; intrinsic self-eligibility with zero open conventions/flags/reasons and exact servedUnder match; zero UNRESOLVED/NOT_EVALUABLE/unproven EXTERNAL_ABSENCE_GUARD LIVE_PEERs; transitive closure requiring EVERY positive LIVE_PEER to be simultaneously RELEASED, runtime-authorized, intrinsically clean, and free of peer drag (CO_RELEASED_PEERS_REQUIRED, zero dual-disclosure bypass); and unaltered per-unit polarity. Keeps P2M3:pha_quan:menh:25 and OD-PP-1 rejected units fail-closed.",
+      "strictInvariants": {
+        "palaceScope": [
+          "menh"
+        ],
+        "netting": false,
+        "scoring": "NONE",
+        "winner": null,
+        "peerClosurePolicy": "CO_RELEASED_PEERS_REQUIRED",
+        "dualDisclosureOnlyBypassAllowed": false,
+        "phaQuanMenh25FailClosed": true,
+        "odPp1RejectedUnitsPreservedWithheld": [
+          "P2M3:pha_quan:menh:04a",
+          "P2M3:pha_quan:menh:05",
+          "P2M3:pha_quan:menh:07",
+          "P2M3:pha_quan:menh:12",
+          "P2M3:pha_quan:menh:14"
+        ],
+        "menhD8aSoloIsolationPreserved": true
+      }
+    }
+  ]
+}

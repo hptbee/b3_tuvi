@@ -56,6 +56,15 @@ export const SCOPE006_V1_KEYS = Object.freeze(SCOPE006_KEY_SUFFIXES.map((s) => `
 export const SCOPE006_V2_KEYS = Object.freeze(SCOPE006_KEY_SUFFIXES.map((s) => `MDC-SCOPE006-FORM/2#${s}`));
 export const SCOPE006_STAGED_KEYS = Object.freeze([...SCOPE006_V1_KEYS, ...SCOPE006_V2_KEYS]);
 
+export const SCOPE009_KEY_SUFFIXES = Object.freeze([
+    'S9-HOIHOP-TPTC',
+    'S9-PREFACE-BREAKERS',
+    'S9-BARE-LOC-TON',
+    'S9-MULTI-SCHOOL-CONTESTED',
+    'S9-COMBO19-MENH-ANCHOR',
+]);
+export const SCOPE009_STAGED_KEYS = Object.freeze(SCOPE009_KEY_SUFFIXES.map((s) => `MDC-SCOPE009-FORM/1#${s}`));
+
 export const D2D4D7_KEYS = deepFreeze({ D2: [DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT], D4: [DK.D4_A], D7: [DK.D7_LN1] });
 const STAGED_KEYS = Object.freeze([
     ...Object.values(D2D4D7_KEYS).flat(),
@@ -67,6 +76,7 @@ const STAGED_KEYS = Object.freeze([
     DK.D7_ASSESS_V1,
     ...SCOPE006_STAGED_KEYS,
     DK.S7_DINGGUI08_CW62,
+    ...SCOPE009_STAGED_KEYS,
 ]);
 
 /**

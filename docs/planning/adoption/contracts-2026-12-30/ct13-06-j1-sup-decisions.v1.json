@@ -1,0 +1,101 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "CT13-06-J1-SUP-DFR/1",
+  "contract": "MDC-CT13-06-J1-SUP/1",
+  "adoptionName": "CT13-06-J1-SUP",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "immutableProposalPreservedInert": {
+    "path": "docs/engineering/release-preparation/phase5d1-ws4-j1-contracts/j1-contract-proposal.v1.json",
+    "sha256": "ccf638735ed7e5e12eec6dafc58f923a15c8f42dec902fb46efecc2e49ca9c2f",
+    "contractId": "MDC-CT13-06-J1/1",
+    "status": "INERT_UNMODIFIED"
+  },
+  "about": "Distinct supporting-star-only contract (MDC-CT13-06-J1-SUP/1, keeping j1-contract-proposal.v1.json MDC-CT13-06-J1/1 byte-identical and INERT with 0 major-star or absent J1 問天梁 authority) authorizing strictly 5 verified clean clause groups (7 per-star supporting units) from the two locally committed MIT-pinned iztro@2f00e2ab Juan 1 excerpts (qa-assistants-excerpt.txt and juan1-fawei-excerpt.txt), with mandatory contrary-tail TPTC guards, conservative CO_HOST_ONLY same_palace encoding, mandatory same-PR REVISIONS-n complement upgrades stripping absence claims from P2:dia_khong:phuc_duc:1 and P2:dia_kiep:phuc_duc:1, and strict UNRESOLVED holds on 羊陀守疾厄, 紫府祿權, 紫府吉星同垣, 歌曰, 左右會於紫府, 紅鸞差逢貪宿, 玄媼三宮, and 刑殺守子宮.",
+  "decisions": [
+    {
+      "id": "OD-J1-IZTRO-SUP-EXCERPTS-01",
+      "statement": "S1",
+      "decisionKey": "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01",
+      "requires": [],
+      "title": "Authorize P2 natal supporting-star (category !== chinh_tinh) explicit units strictly for the 5 verified clean clause groups (7 per-star units) from committed MIT iztro@2f00e2ab qa-assistants-excerpt.txt (e86b5411...) and juan1-fawei-excerpt.txt (d77f1e93...) with TPTC contrary-tail guards, CO_HOST_ONLY same_palace bounds, GR-01 thien_khong disclosure, and mandatory same-PR complement revisions on P2:dia_khong:phuc_duc:1 & P2:dia_kiep:phuc_duc:1; keep j1-contract-proposal.v1.json byte-identical/INERT and hold all 7 rejected/ambiguous clause groups UNRESOLVED.",
+      "authorizedSources": [
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-9/qa-assistants-excerpt.txt",
+          "sha256": "e86b5411a65688e22d39d9a81d92a7427b081ba9f12899f3eb6c33f6d1247661"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+          "sha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf"
+        }
+      ],
+      "authorizedCleanClauseGroups": [
+        {
+          "id": "J1-SUP-01",
+          "source": "qa-assistants-excerpt.txt:3",
+          "starIds": [
+            "ta_phu"
+          ],
+          "palaceId": "menh",
+          "unitCount": 1,
+          "mandatoryGuard": "not(any_in_zone('tam_phuong_tu_chinh', 'menh', ['hoa_tinh', 'linh_tinh', 'hoa_ky'])); excludes 旺地封贈 (OD-SUPBR-EXT-01)"
+        },
+        {
+          "id": "J1-SUP-02",
+          "source": "qa-assistants-excerpt.txt:6",
+          "starIds": [
+            "huu_bat"
+          ],
+          "palaceId": "menh",
+          "unitCount": 1,
+          "mandatoryGuard": "not(any_in_zone('tam_phuong_tu_chinh', 'menh', ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'hoa_ky']))"
+        },
+        {
+          "id": "J1-SUP-03",
+          "source": "qa-assistants-excerpt.txt:6",
+          "starIds": [
+            "huu_bat"
+          ],
+          "palaceId": "menh",
+          "gender": -1,
+          "unitCount": 1,
+          "mandatoryGuard": "gender === -1 AND not(any_in_zone('tam_phuong_tu_chinh', 'menh', ['hoa_ky']))"
+        },
+        {
+          "id": "J1-SUP-04",
+          "source": "juan1-fawei-excerpt.txt:17",
+          "starIds": [
+            "hoa_tinh",
+            "linh_tinh"
+          ],
+          "palaceId": "thien_di",
+          "unitCount": 2,
+          "mandatoryGuard": "CO_HOST_ONLY same_palace('thien_di', ['hoa_tinh', 'linh_tinh']); polarity unfavourable (OD-INTERP-02)"
+        },
+        {
+          "id": "J1-SUP-05",
+          "source": "juan1-fawei-excerpt.txt:20",
+          "starIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "palaceId": "phuc_duc",
+          "unitCount": 2,
+          "mandatoryGuard": "CO_HOST_ONLY same_palace('phuc_duc', ['dia_khong', 'dia_kiep']); GR-01 thien_khong disclosure; mandatory same-PR REVISIONS-n complement upgrade stripping absence claims on P2:dia_khong:phuc_duc:1 and P2:dia_kiep:phuc_duc:1"
+        }
+      ],
+      "heldUnresolvedClauses": [
+        "juan1-fawei:17 Limb 1 羊陀守疾厄 (dist=2, OPEN:YANG_TUO_FAWEI_QUANTIFIER)",
+        "qa-assistants:3 紫府祿權若得三合沖照 (OPEN:QUYEN_LOC_IDENTITY + OPEN:SAN_HE_CHONG_ZHAO_ZONE)",
+        "qa-assistants:6 紫府吉星同垣 (OD-SUP-QUANTITY-01 + appositive/conjunctive ambiguity)",
+        "qa-assistants:8-11 joint 歌曰 (失君為無用, 若在紫微位, 定二婚/兩妻成 vs J2:595, 若與廉貞並, 喜居日月側)",
+        "juan1-fawei:7 左右會於紫府 & juan1-fawei:13 紅鸞差逢貪宿 (unspecified palace/locus/operator)",
+        "玄媼三宮 / 刑殺守子宮 / 相貌加刑殺 (MDC-SPEC-AUX-VAR/1)",
+        "旺地 / 閑位 / 陷地 (OD-SUPBR-EXT-01), 刑囚, standalone 沖破, D-7 行限/流年, Rule G child-sex, 守身命->Thân (MDC-COSTAR/1), and absent J1 問天梁 major cells"
+      ]
+    }
+  ]
+}
