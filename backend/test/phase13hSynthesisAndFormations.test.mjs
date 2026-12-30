@@ -57,7 +57,7 @@ test('P13H-01: all 29/29 released P3:formation:* units are bound in releasedSynt
     assert.equal(P3_FORMATION_UNIT_IDS.length, 30);
     assert.equal(releasedP3UnitIds.length, 29);
     assert.deepEqual(withheldP3UnitIds, ['P3:formation:tai_loc_giap_ma:1']);
-    assert.equal(Object.keys(P3_FORMATION_BINDINGS).length, 30);
+    assert.equal(Object.keys(P3_FORMATION_BINDINGS).length, 37);
 
     const byDef = getReleasedP3FormationCatalog();
     const byUnit = getReleasedP3FormationUnitsCatalog();

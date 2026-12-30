@@ -1,0 +1,220 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p13g-thach-trung-an-ngoc",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 13G Scope-009 clean-room pure Ming W1 formation release-preparation package for W3-GATED-01-COMBO_15 (combo_15, Thạch Trung Ẩn Ngọc — Mệnh anchor). Zero Tân Biên text, zero internal tokens.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-GATED-01-COMBO_15",
+    "formationId": "combo_15",
+    "formationName": "Thạch Trung Ẩn Ngọc",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+    "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
+    "tier": "TIER_4_SCOPE009_W1EXT"
+  },
+  "sources": [
+    {
+      "id": "W1-SHISI-A-90-92",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "startLine": 90,
+      "endLine": 92,
+      "sha256": "26a631c3d11dd465a14ff3d6f69c6065013372952446154e721cb84444fb8aa2",
+      "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "6 論石中隱玉格命在子午逢巨門是也\n7 詩　巨門子午二宮逢　身命逢之必貴榮\n8 曰　更得三方科祿拱　石中隱玉是豐隆",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Nhất Thập Tứ Đẳng Quyết, Thạch Trung Ẩn Ngọc)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-TONGYUAN-E-77",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "startLine": 77,
+      "endLine": 77,
+      "sha256": "c21ad49589545fad4c9e9e105266b2f45520a7860807a6bd97120ffd1e629de8",
+      "fullFileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "7 巨門子午科權祿石中隱玉福興隆〔冨丑[?]貴辛癸人上格丁[己/巳]次之丙戊主困〕",
+      "role": "comparative W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Đồng Nguyên phú: Cự Môn Tý Ngọ Khoa Quyền Lộc, Tân Quý thượng cách, Đinh Kỷ thứ chi, Bính Mậu chủ khốn)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "SCOPE009-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE009-FORM.ai-delegated.v2.json",
+      "sha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-009 AI-delegated adoption record for MDC-SCOPE009-FORM/1"
+    },
+    {
+      "id": "M3-D3-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+      "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live AI-delegated adoption record for MDC-D3/1#L-10 (5-profile unanimity)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P13G-W1-combo_15",
+      "unitId": "P3:formation:thach_trung_an_ngoc:1",
+      "definitionId": "W3-GATED-01-COMBO_15",
+      "formationId": "combo_15",
+      "formationName": "Thạch Trung Ẩn Ngọc",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "cu_mon",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "CU_MON_AT_MENH_TY_NGO_WITH_TAM_HOA"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
+      "passageDigest": "26a631c3d11dd465a14ff3d6f69c6065013372952446154e721cb84444fb8aa2",
+      "comparativeWitnesses": [
+        "W1-TONGYUAN-E-77"
+      ],
+      "editorialVersion": "p3-p13g-w1-combo-15-thach-trung-an-ngoc-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-D3-NATAL",
+          "MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED",
+          "MDC-D3/1#L-10"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "scope006AdoptionRecordSha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+        "scope009AdoptionRecordSha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb",
+        "m3D3AdoptionRecordSha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư bản Minh (Nhất Thập Tứ Đẳng Quyết và Đồng Nguyên phú), khi cung Mệnh an tại Tý hoặc Ngọ có Cự Môn tọa thủ và được ít nhất một trong ba sao Hóa Khoa, Hóa Quyền hoặc Hóa Lộc hội chiếu trong tam hợp thì thành cách Thạch Trung Ẩn Ngọc, luận chủ về quý hiển, phúc hậu và phong túc. Lời chú cổ văn phân định thêm người tuổi Tân, Quý là thượng cách, tuổi Đinh, Kỷ ở bậc thứ kế, còn tuổi Bính, Mậu chủ về khốn đốn."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng cho nhánh cung Mệnh: cung Mệnh an tại địa chi Tý hoặc Ngọ có Cự Môn tọa thủ, trong tam hợp cung Mệnh có ít nhất một sao Hóa Khoa, Hóa Quyền hoặc Hóa Lộc bản mệnh (xác định theo đồng thuận cả năm bảng Tứ Hóa), đồng thời người sinh không thuộc năm can Bính hoặc Mậu. Khi can năm sinh có vị trí sao Hóa chưa thống nhất giữa năm bảng Tứ Hóa mà không có sao Hóa đồng thuận khác đáp ứng, cách cục giữ trạng thái chưa xác định.",
+        "exclusionVi": "Theo lời chú bản Minh, người sinh năm can Bính hoặc Mậu chủ khốn nên bị loại khỏi thế cát cách này. Một số sách đời sau thêm điều kiện kiêng Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hoặc Hóa Kỵ nhưng đoạn cổ văn bản Minh được dẫn không ghi thành luật loại trừ nên hệ thống không tự thêm bộ lọc sát tinh ngoài nguồn.",
+        "cautionVi": "Đây là cách cục cổ truyền theo Tử Vi Đẩu Số Toàn Thư bản Minh, không phải lời khẳng định hay dự báo chắc chắn về công danh, tài sản hay mức độ thành đạt của cá nhân.",
+        "detailVi": "Bài thơ trong Nhất Thập Tứ Đẳng Quyết nhắc cả cung Thân và cung Mệnh cùng hai sao Khoa, Lộc trong tam phương, còn câu phú Đồng Nguyên nêu đủ bộ Khoa, Quyền, Lộc kèm phân hạng can năm sinh Tân Quý, Đinh Kỷ và ngoại lệ Bính Mậu chủ khốn. Bản diễn giải giới hạn chặt vào nhánh cung Mệnh để tránh nhầm với lá số chỉ có Cự Môn tại cung Thân, đồng thời giữ minh bạch sự khác nhau giữa bài thơ chỉ kể Khoa Lộc với lời chú kể đủ Khoa Quyền Lộc. Nội dung thuần nguồn bản Minh.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với Cự Môn tại cung Mệnh và hiển thị song song độc lập với các lời luận đơn tinh của Cự Môn cùng các sao đồng cung hoặc tam hợp; hệ thống không cộng trừ điểm số và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc Minh, Nhất Thập Tứ Đẳng Quyết và Đồng Nguyên phú, cách Thạch Trung Ẩn Ngọc).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi bản Minh; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6ecc444f99194c24bbcdfe2e10abd7a8949e90f6d3881370c480e74493786aee",
+          "sourceIds": [
+            "W1-SHISI-A-90-92"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "aae8e3dd0c245823998ab2b957bd65540762c8cdbce1001589f558044bc0628d",
+          "sourceIds": [
+            "W1-SHISI-A-90-92",
+            "W1-EXEC-SPECS",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE009-ADOPTION-V2",
+            "M3-D3-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "a888876057eb86c75ad6195b98d053aa7f540f2213b3766f5af426276b4d1d9c",
+          "sourceIds": [
+            "W1-SHISI-A-90-92",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "b242eb0c860a27900a541a4ac81683a44041770fa41cd1980eff70ddffbfbce5",
+          "sourceIds": [
+            "W1-SHISI-A-90-92",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "70f6a9e22a943029d805f89f8a9154773d6ca0cd5d8e8b576456f617108112ac",
+          "sourceIds": [
+            "W1-SHISI-A-90-92",
+            "W1-TONGYUAN-E-77",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ddb9ac1b7c35689d11b2a676945688e41a7068f3a04e41544986cb2762f285c5",
+          "sourceIds": [
+            "W1-SHISI-A-90-92",
+            "W1-TONGYUAN-E-77",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "4388a330417790e7ea840ec1004a818099bac43f871cbad561666533ab0b384a",
+          "sourceIds": [
+            "W1-SHISI-A-90-92"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "4add8e4e83fc0fe29b807b0c3f9a5c6eff5ea27ab3e1f164bab2f26b4a7aa39c",
+          "sourceIds": [
+            "W1-SHISI-A-90-92",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

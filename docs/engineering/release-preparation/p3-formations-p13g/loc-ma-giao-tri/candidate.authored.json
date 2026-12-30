@@ -1,0 +1,198 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p13g-loc-ma-giao-tri",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 13G Scope-009 clean-room formation release-preparation package for FD-P3-19 (combo_19, Lộc Mã Giao Trì — Mệnh anchor). Zero internal tokens; includes q3-t1-ma.txt palace-omission disclosure and non-netting companion breakers disclosure.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-P3-19",
+    "formationId": "combo_19",
+    "formationName": "Lộc Mã Giao Trì",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
+    "tier": "TIER_4_SCOPE009_TB"
+  },
+  "sources": [
+    {
+      "id": "TB-PHU-GIAI-42",
+      "path": "docs/knowledge/passages/loc-ma-giao-tri/span.txt",
+      "startLine": 1,
+      "endLine": 1,
+      "sha256": "b9db6f04daeb0cc649911650b17e991665d7eb7659fb4942b9ea9ecd0c90a044",
+      "fullFileSha256": "8ee083038ed73f679945d4044e9ea325e50187ad493e86ebe71c60f17d8deb14",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Lộc Tồn xung chiếu (Lộc, Mã giao trì - Lộc, Mã gặp nhau): mau mắn, vui vẻ, mọi sự hành thông, tài, quan song mỹ.",
+      "role": "primary Tân Biên span (mục Thiên Mã: Lộc Tồn xung chiếu — Lộc Mã giao trì)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "T1-Q3-MA-1-27",
+      "path": "docs/knowledge/research/v3-f01-source-closure/evidence/q3-t1-ma.txt",
+      "sha256": "0c12cce3095a168f98d33040d33dabae6b41502b32c3f3fd4e2592e88d483ac1",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "committed T1 §3.30 Thiên Mã companion evidence span (source omission & companion breakers)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "SCOPE009-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE009-FORM.ai-delegated.v2.json",
+      "sha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-009 AI-delegated adoption record for MDC-SCOPE009-FORM/1"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P13G-combo_19",
+      "unitId": "P3:formation:loc_ma_giao_tri:1",
+      "definitionId": "FD-P3-19",
+      "formationId": "combo_19",
+      "formationName": "Lộc Mã Giao Trì",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thien_ma",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "loc_ton"
+        ],
+        "cohostMode": "THIEN_MA_AT_MENH_OPPOSITE_LOC_TON"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
+      "passageDigest": "b9db6f04daeb0cc649911650b17e991665d7eb7659fb4942b9ea9ecd0c90a044",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-p13g-tb-combo-19-loc-ma-giao-tri-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE009-FORM/1#S9-COMBO19-MENH-ANCHOR"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "scope006AdoptionRecordSha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+        "scope009AdoptionRecordSha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục sao Thiên Mã), khi Thiên Mã tọa thủ tại cung Mệnh và có Lộc Tồn ở cung đối diện (Thiên Di) xung chiếu thì thành cách Lộc Mã Giao Trì (Lộc và Mã gặp nhau), luận chủ về mau mắn, vui vẻ, mọi sự hanh thông, tài lộc và quan lộc đều tốt đẹp."
+        ],
+        "conditionVi": "Áp dụng khi Thiên Mã tọa thủ ngay tại cung Mệnh và Lộc Tồn tọa thủ tại cung Thiên Di (đối cung xung chiếu vào Mệnh). Nguyên văn mục sao Thiên Mã không ghi đích danh tên cung chức năng, nên đơn vị này được giới hạn có kiểm soát vào nhánh cung Mệnh theo quy ước đã thông qua, tách biệt với thế Lộc Tồn đồng cung Thiên Mã (Chiết Tiễn Mã) và không thay thế Lộc Tồn bằng Hóa Lộc.",
+        "exclusionVi": "Câu định nghĩa Lộc Mã Giao Trì không nêu điều kiện loại trừ trực tiếp, nhưng ngay trong cùng mục sao Thiên Mã có chép các thế bất lợi đi kèm như Tử Mã (Thiên Mã gặp Tuần hoặc Triệt), Phù Thi Mã (đồng cung Thiên Hình) và Cùng Đồ Mã (Thiên Mã đóng tại Hợi). Khi các yếu tố này đồng thời xuất hiện trên lá số, hệ thống ghi nhận trạng thái phá cách bổ trợ song song mà không cộng trừ điểm số hay xóa bỏ lời luận gốc.",
+        "cautionVi": "Đây là lời luận cổ truyền về khí tượng hanh thông tài quan trong Tử Vi Đẩu Số Tân Biên, không phải lời khẳng định hay bảo đảm chắc chắn về tài chính, sự nghiệp hay may mắn của cá nhân.",
+        "detailVi": "Trong mục Thiên Mã của Tân Biên, thế Lộc Tồn xung chiếu được định danh riêng là Lộc Mã Giao Trì, đặt cạnh thế Lộc Tồn đồng cung là Chiết Tiễn Mã và các thế phá cách như Tử Mã, Phù Thi Mã, Cùng Đồ Mã. Vì văn bản không ghi cụ thể cung chức năng cho dòng Lộc Mã Giao Trì, hệ thống chỉ áp dụng cho trường hợp Thiên Mã tại cung Mệnh gặp Lộc Tồn xung chiếu từ Thiên Di, đồng thời công khai nguyên trạng phạm vi giới hạn này cùng các thế phá cách đi kèm khi cùng hiện diện.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với Thiên Mã tại cung Mệnh và hiển thị song song độc lập với các lời luận đơn tinh đã phát hành của Thiên Mã, chính tinh tại Mệnh và Lộc Tồn tại Thiên Di; hệ thống không chấm điểm và không triệt tiêu cát hung kể cả khi có lưu ý Tử Mã, Phù Thi Mã hay Cùng Đồ Mã.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục sao Thiên Mã, cách Lộc Mã Giao Trì).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "44b3ac387fd957bdb4095f3dc16fc177119a614e487babcadd60e0b51a935703",
+          "sourceIds": [
+            "TB-PHU-GIAI-42"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a22f329772e13f12489c49c871a997d2d2d450f667cda645b6e47b7ff2d904df",
+          "sourceIds": [
+            "TB-PHU-GIAI-42",
+            "T1-Q3-MA-1-27",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "e60e73f720c5ef8dbb172019a00ee4ce9df8563f2097e66c7ec1e827f29430f7",
+          "sourceIds": [
+            "TB-PHU-GIAI-42",
+            "T1-Q3-MA-1-27",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "b9fb4e73f5031e9b0a7329e8f08875a31779fb7111986e644e799c5d2c99adfa",
+          "sourceIds": [
+            "TB-PHU-GIAI-42",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7f8968e934b2842bc00b9b8a8cf7cccdcfa9c406babb47b4dcb4a15a81d163dc",
+          "sourceIds": [
+            "TB-PHU-GIAI-42",
+            "T1-Q3-MA-1-27",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "8b865c259b0888f7c76d9dc0696ab142c54c1f1830cb709022324671559732d2",
+          "sourceIds": [
+            "TB-PHU-GIAI-42",
+            "T1-Q3-MA-1-27",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "b18cf9e2a22dedad3803f6898c0d556678e0616e3cbc6dcc03a8ea30537ffcf3",
+          "sourceIds": [
+            "TB-PHU-GIAI-42"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6547cbf00bcae5c7b7ddf7faadc1ded02e8dc289a9e5a094828823e33cc019ce",
+          "sourceIds": [
+            "TB-PHU-GIAI-42",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

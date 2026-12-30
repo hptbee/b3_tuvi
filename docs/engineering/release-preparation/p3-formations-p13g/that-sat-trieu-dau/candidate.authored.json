@@ -1,0 +1,191 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p13g-that-sat-trieu-dau",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 13G Scope-009 clean-room formation release-preparation package for FD-V11A (combo_11, Thất Sát Triều Đẩu — Mệnh anchor). WITHHELD and INERT until independent Gemini Carbon (High) editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-V11A",
+    "formationId": "combo_11",
+    "formationName": "Thất Sát Triều Đẩu",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
+    "tier": "TIER_4_SCOPE009_TB"
+  },
+  "sources": [
+    {
+      "id": "TB-QUY-CUC-19-2-8",
+      "path": "docs/knowledge/passages/that-sat-trieu-dau/span.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "sha256": "d12a6735c86037ff271cea98193769dbd9f405f398e459b281e126c8ef0f84ee",
+      "fullFileSha256": "10854d5d06bb786cf649d41002d2c5db16144424ae833b7a22387512b3aa819a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "19.2.8. Thất Sát Triều Đấu\nCung Mệnh hay Quan Lộc an tại Dần, Thân có Sát tọa thủ và có Tử, Phủ (đồng cung) xung chiếu.\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+      "role": "primary Tân Biên span (Quý cục 19.2.8 và Phụ luận 19.5: Thất Sát Triều Đẩu)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "SCOPE009-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE009-FORM.ai-delegated.v2.json",
+      "sha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-009 AI-delegated adoption record for MDC-SCOPE009-FORM/1"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P13G-combo_11",
+      "unitId": "P3:formation:that_sat_trieu_dau:1",
+      "definitionId": "FD-V11A",
+      "formationId": "combo_11",
+      "formationName": "Thất Sát Triều Đẩu",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "that_sat",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "tu_vi",
+          "thien_phu"
+        ],
+        "cohostMode": "THAT_SAT_AT_MENH_DAN_THAN_OPPOSITE_TU_PHU"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
+      "passageDigest": "d12a6735c86037ff271cea98193769dbd9f405f398e459b281e126c8ef0f84ee",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-p13g-tb-combo-11-that-sat-trieu-dau-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-SP01-KONG",
+          "MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "scope006AdoptionRecordSha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+        "scope009AdoptionRecordSha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Quý cục, Thất Sát Triều Đẩu), khi cung Mệnh an tại Dần hoặc Thân có chính tinh Thất Sát tọa thủ và được bộ Tử Vi, Thiên Phủ đồng cung ở cung đối diện (Thiên Di) xung chiếu thì nhập quý cách Thất Sát Triều Đẩu."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng cho nhánh cung Mệnh: cung Mệnh an đúng tại địa chi Dần hoặc Thân, có Thất Sát tọa thủ ngay tại cung Mệnh, đồng thời cung đối diện (Thiên Di) có cả Tử Vi và Thiên Phủ đồng cung xung chiếu, và lá số đã tính đủ vị trí Tuần, Triệt để kiểm tra ngữ cảnh phụ luận. Nếu thế sao này chỉ thỏa tại cung Quan Lộc mà không thỏa tại Mệnh thì đơn vị cung Mệnh không kích hoạt.",
+        "exclusionVi": "Phần Phụ luận nêu quý cục rất cần xa lánh Tuần, Triệt, sát tinh và bại tinh để tránh bị chiết giảm vẻ tốt đẹp, đồng thời rất cần Khoa Quyền Lộc hội hợp mới được toàn mỹ. Các yếu tố chiết giảm và tăng cường này được ghi nhận ở tầng lưu ý phụ trợ, không tự động loại trừ cấu trúc lõi của cách cục.",
+        "cautionVi": "Đây là quý cục cổ truyền trong Tử Vi Đẩu Số Tân Biên được giữ nguyên sắc thái văn bản nguồn, không phải lời khẳng định chắc chắn về quyền lực, địa vị hay thành tựu của cá nhân.",
+        "detailVi": "Tân Biên xếp Thất Sát tọa thủ tại Dần hoặc Thân gặp Tử Vi và Thiên Phủ đồng cung xung chiếu vào nhóm quý cục, còn một số trường phái cổ khác phân biệt thêm thế tại Dần, Thân với thế tại Tý, Ngọ (Ngưỡng Đẩu) hoặc bàn mở rộng vai trò sao phụ trợ. Đơn vị này tuân thủ đúng câu định nghĩa tại Dần, Thân của đoạn nguồn đã đối chiếu, tách riêng nhánh cung Mệnh với nhánh cung Quan Lộc và giữ nguyên lưu ý chiết giảm khi gặp Tuần, Triệt, sát tinh hay bại tinh.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với Thất Sát tại cung Mệnh và hiển thị song song độc lập với các lời luận đơn tinh đã phát hành của Thất Sát tại Mệnh cũng như Tử Vi, Thiên Phủ tại Thiên Di; hệ thống không chấm điểm và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Quý cục, cách Thất Sát Triều Đẩu và Phụ luận).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6667e8b531a33a8b5fc3a21471c0b9bb0ab23b576c2324dbca5fa081af0e27cc",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-8"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "becb1cfd869b19aef16ec54b684814145713fc0aeb52cd47d6b5ca3445012edb",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-8",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "69dfebe940b9c78427adfb416326d2bca06126095d0c7c850df963a11ef16394",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-8",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "1de1639d3a38dbe1529759bccc0febde08afed0f61b0d562a9302e1478d068a9",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-8",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "444fca7aade8ac22a01968cc9cafbfa183ebdc0ba78a9c1ce5cdb741e131de77",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-8",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e7a7a91f637bb1d5ae9423af5797c47c2331f1e0828f7a347376f27111bdb0ec",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-8",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "99d051a1c7f5f278f96157c0f7683959cd6c70172a0d39dfa92d5312bba60f86",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-8"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6547cbf00bcae5c7b7ddf7faadc1ded02e8dc289a9e5a094828823e33cc019ce",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-8",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

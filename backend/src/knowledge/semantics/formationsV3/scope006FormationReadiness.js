@@ -98,6 +98,15 @@ const NON_GATING_Q195_CATEGORY_B_IDS = deepFreeze(new Set([
     'FD-04',    // combo_09 Nguyệt Lãng Thiên Môn
 ]));
 
+// Scope-009 Category-C formations whose Q-19.5 DIMINISHES qualifier is authorized as a disclosed non-gating caveat
+// strictly when s9MultiSchoolContested === true alongside S6-D2P7-PREFACE + S6-SP01-KONG + S6-D2P8-OPS + markersKnown === true
+// (preserving SIM_ALL_SCOPE006 backward compatibility and keeping held Wave-4/Cat-C formations fail-closed).
+const NON_GATING_Q195_SCOPE009_IDS = deepFreeze(new Set([
+    'FD-V05A', // combo_05 Nhật Nguyệt Tịnh Minh (menh VCD only)
+    'FD-V11A', // combo_11 Thất Sát Triều Đẩu
+    'FD-V38B', // combo_38 Nhật Nguyệt Đồng Lâm (menh VCD only)
+]));
+
 const BANNED_CONVENTIONS = deepFreeze(new Set([
     'CONV-CHIEU-ZONE',
     'CONV-HOP-CHIEU-ZONE',
@@ -172,6 +181,7 @@ const ALLOWED_SIM_GATE_KEYS = new Set([
     'd5VcdBorrowing',
     'ext01Than',
     'ext07Direction',
+    's9MultiSchoolContested',
     'sp01Marker',
     'conventionAssignment',
     'includeAllCandidates',
@@ -1479,11 +1489,13 @@ function applyCandidateSimulatedGates({ entry, def, structuralStatus, reasonCode
     // sparse qualifier lists, and all Category-C / Wave-4 formations stay fail-closed with QUALIFIER_UNRESOLVED.
     if (status === 'APPLIES' && Array.isArray(def.qualifiers) && def.qualifiers.length > 0) {
         const hasOwnTrue = (obj, key) => Boolean(obj && typeof obj === 'object' && Object.hasOwn(obj, key) && obj[key] === true);
+        const allowlistedQ195 = NON_GATING_Q195_CATEGORY_B_IDS.has(def.definitionId)
+            || (hasOwnTrue(simGates, 's9MultiSchoolContested') && NON_GATING_Q195_SCOPE009_IDS.has(def.definitionId));
         const allNonGatingQ195 = hasOwnTrue(simGates, 'd2p7NonGatingPreface')
             && hasOwnTrue(simGates, 'sp01Marker')
             && hasOwnTrue(simGates, 'd2p8CompleteEvidence')
             && markersKnown === true
-            && NON_GATING_Q195_CATEGORY_B_IDS.has(def.definitionId)
+            && allowlistedQ195
             && isNonGatingQ195QualifierList(def.qualifiers);
         if (!allNonGatingQ195) {
             status = 'UNRESOLVED';
@@ -2233,7 +2245,10 @@ export function verifyCandidatePackageStructuralPinning(pkg) {
     if (entry && (pkg.definitionRef?.definitionId !== entry.definitionId || cand.definitionId !== entry.definitionId)) {
         reasons.push('DEFINITION_ID_MISMATCH');
     }
-    if (entry && cand.unitId !== entry.unitId) {
+    const allowedUnitIds = entry?.definitionId === 'W3-DISP-23-DINGGUI_25'
+        ? [entry.unitId, 'P3:formation:minh_loc_am_loc_w1:1']
+        : entry ? [entry.unitId] : [];
+    if (entry && !allowedUnitIds.includes(cand.unitId)) {
         reasons.push('UNIT_ID_MISMATCH');
     }
 

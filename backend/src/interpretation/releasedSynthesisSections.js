@@ -2443,7 +2443,12 @@ function buildD4TraceableSummaryFromData(rawOpts) {
             axisIds: [...(axesByPalace.get(palaceId) ?? [])],
         };
 
-        if (item.hostCategory === 'chinh_tinh') {
+        if (basis.ruleBasis === 'formation_peer') {
+            supportingEvidence.push({
+                ...baseRef,
+                summaryLabelVi: `Cung ${palaceVi}: cách cục liên đới — ${polLabel}.`,
+            });
+        } else if (item.hostCategory === 'chinh_tinh') {
             primaryStructuralThemes.push({
                 ...baseRef,
                 summaryLabelVi: `Cung ${palaceVi}: chính tinh tọa thủ — ${polLabel}.`,
