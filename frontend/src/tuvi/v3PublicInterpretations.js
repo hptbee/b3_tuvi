@@ -5,10 +5,12 @@ import { normalizePublicProvenance } from './publicProvenance.js';
 import { isSafePublicText } from './publicTextGuard.js';
 const fields=['starId','palace','cohostStarIds','polarity','paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi','applicability','provenance'];
 const peerPolicyFields=['precedence','netting','suppression','polarityRead'];
+const nonNettingFields=['netting','scoring','winner'];
 const lifecycleFields=['thanhCach','phaCach','bienCach','cuuGiai'];
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const plain=v=>isSafePublicText(v,4000);
 const validPeerPolicy=p=>exact(p,peerPolicyFields)&&p.precedence==='NONE'&&p.netting===false&&p.suppression===false&&p.polarityRead===false;
+const validNonNetting=n=>exact(n,nonNettingFields)&&n.netting===false&&n.scoring==='NONE'&&n.winner===null;
 const validFormationId=v=>typeof v==='string'&&v.length<=64&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)&&plain(v);
 const validLifecycle=l=>exact(l,lifecycleFields)&&['SOURCE_BACKED','UNRESOLVED'].includes(l.thanhCach)&&['UNRESOLVED','QUALIFIER_HELD','DISPUTED_HELD'].includes(l.phaCach)&&l.bienCach==='UNRESOLVED'&&['UNRESOLVED','GATED_HELD'].includes(l.cuuGiai);
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
@@ -46,7 +48,13 @@ export function normalizeV3PublicInterpretations(payload,selection){
     &&c.regime==='formation_peer'&&plain(c.formationName)&&validPeerPolicy(c.peerPolicy)
     &&(!hasFormationId||validFormationId(c.formationId))
     &&(!hasLifecycle||validLifecycle(c.lifecycle));
-   const validKeys=exact(c,fields)||(exact(c,[...fields,'regime'])&&['explicit_rule','derived_rule','derived_fallback'].includes(c.regime))||isFormationPeer;
+   const hasRegime=Object.hasOwn(c,'regime');
+   const hasNonNetting=Object.hasOwn(c,'nonNetting');
+   const standardKeys=[...fields,...(hasRegime?['regime']:[]),...(hasNonNetting?['nonNetting']:[])];
+   const isStandard=exact(c,standardKeys)
+    &&(!hasRegime||['explicit_rule','derived_rule','derived_fallback'].includes(c.regime))
+    &&(!hasNonNetting||validNonNetting(c.nonNetting));
+   const validKeys=isStandard||isFormationPeer;
    if(!validKeys||c.starId!==selection.starId||c.palace!==selection.palaceId||c.applicability!=='APPLIES'
     ||!['favourable','unfavourable','mixed','neutral'].includes(c.polarity)||!Array.isArray(c.cohostStarIds)||new Set(c.cohostStarIds).size!==c.cohostStarIds.length
     ||c.cohostStarIds.some(id=>id===c.starId||!Object.hasOwn(CONTEXT_STAR_NAMES,id))||!Array.isArray(c.paragraphs)||!c.paragraphs.length||c.paragraphs.length>8||!c.paragraphs.every(plain)
