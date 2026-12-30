@@ -53,6 +53,9 @@ freeze(toanThuExplicitP12cRem3Pins);
 // Controlled Level-C derived supporting-star contextual cohorts (MDC-LEVELC/1#OD-SUP-DERIVED-01; sourceKind SUPPORTING_LEVEL_C_DERIVED).
 const levelCPins=JSON.parse(readFileSync(new URL('./supporting-levelc-context-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(levelCPins);
+// Phase 13F bounded local MIT iztro J1 supporting excerpts (MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01; sourceKind TOAN_THU_J1_SUP).
+const p13fJ1SupPins=JSON.parse(readFileSync(new URL('./supporting-p13f-j1-sup-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(p13fJ1SupPins);
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const fail=code=>{throw Error(code);};
 // The compiled source family a descriptor must yield: T1 descriptors never accept a Toàn Thư unit, and the reverse.
@@ -63,6 +66,7 @@ const expectedFamily=descriptor=>{
  const kind=[...kinds][0];
  if(kind==='T1'&&!isToanThuPin(descriptor))return 'SUPPORTING_T1';
  if(kind==='TOAN_THU_J2'&&isToanThuPin(descriptor))return 'SUPPORTING_TOAN_THU';
+ if(kind==='TOAN_THU_J1_SUP'&&descriptor===p13fJ1SupPins&&descriptor.families.every(f=>f.sourceKind==='TOAN_THU_J1_SUP'))return 'SUPPORTING_TOAN_THU_J1_SUP';
  if(kind==='SUPPORTING_LEVEL_C_DERIVED'&&!isToanThuPin(descriptor)&&descriptor.families.every(f=>f.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'))return 'SUPPORTING_LEVEL_C_DERIVED';
  return fail('SUPPORTING_CONTEXT_SOURCE_FAMILY');
 };
@@ -149,6 +153,8 @@ export const loadSupportingToanThuExplicitP12cRem3Sources=root=>loadSources(root
 export const loadP2SupportingToanThuExplicitP12cRem3Context=root=>loadPrepared(root,toanThuExplicitP12cRem3Pins);
 export const loadSupportingLevelCSources=root=>loadSources(root,levelCPins);
 export const loadP2SupportingLevelCContext=root=>loadPrepared(root,levelCPins);
+export const loadSupportingP13fJ1SupSources=root=>loadSources(root,p13fJ1SupPins);
+export const loadP2SupportingP13fJ1SupContext=root=>loadPrepared(root,p13fJ1SupPins);
 function prepareSources(sources,relations,known,family){
  const handles=[],inventory=[];
  for(const {packet,context} of sources.contexts)for(const raw of packet.units){
@@ -173,7 +179,7 @@ function loadPrepared(root,descriptor){
  * have no peer edges or touching cell disputes. Any new dependency needs a reviewed closure adapter. */
 export function verifySupportingPublishedClosure(relations,rawUnits){
  const ids=new Set(rawUnits.map(u=>u.unitId));
- const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins,toanThu3CPins,toanThuSupCtxW7Pins,toanThuTier1W26Pins,toanThuExplicitS004Pins,toanThuExplicitExp1Pins,toanThuExplicitExp23Pins,toanThuExplicitExp4Pins,toanThuExplicitP9dPins,toanThuExplicitP10ePins,toanThuExplicitP11cPins,toanThuExplicitP12cPins,toanThuExplicitP12cRem3Pins,levelCPins].find(d=>{
+ const descriptor=[pins,khongPins,tueTuongPins,luuPhaPins,phaToaiR2Pins,kiepSatPins,toanThu3Pins,toanThu3BPins,toanThu3CPins,toanThuSupCtxW7Pins,toanThuTier1W26Pins,toanThuExplicitS004Pins,toanThuExplicitExp1Pins,toanThuExplicitExp23Pins,toanThuExplicitExp4Pins,toanThuExplicitP9dPins,toanThuExplicitP10ePins,toanThuExplicitP11cPins,toanThuExplicitP12cPins,toanThuExplicitP12cRem3Pins,levelCPins,p13fJ1SupPins].find(d=>{
   const expected=d.families.flatMap(f=>Object.keys(f.units));
   return ids.size===rawUnits.length&&expected.length===ids.size&&expected.every(id=>ids.has(id));
  });
@@ -213,3 +219,4 @@ export const loadPublishedP2SupportingToanThuExplicitP11cContext=root=>loadPubli
 export const loadPublishedP2SupportingToanThuExplicitP12cContext=root=>loadPublishedPrepared(root,toanThuExplicitP12cPins);
 export const loadPublishedP2SupportingToanThuExplicitP12cRem3Context=root=>loadPublishedPrepared(root,toanThuExplicitP12cRem3Pins);
 export const loadPublishedP2SupportingLevelCContext=root=>loadPublishedPrepared(root,levelCPins);
+export const loadPublishedP2SupportingP13fJ1SupContext=root=>loadPublishedPrepared(root,p13fJ1SupPins);

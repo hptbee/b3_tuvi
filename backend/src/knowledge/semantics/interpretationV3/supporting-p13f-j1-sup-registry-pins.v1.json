@@ -1,0 +1,73 @@
+{
+  "schema": "b3.supporting-p2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/qa-assistants-units.json": "bbb81086eb0ba3cfc1694c8d2ebe85c1d74836b2ccd6884bf74adb0c5ced8333",
+    "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/juan1-fawei-units.json": "6761048b0699b6b99220abe8eb11a51f13510bbe68c9d0b63b9c854ea276e920",
+    "docs/knowledge/research/knowledge-first-batch-9/qa-assistants-excerpt.txt": "e86b5411a65688e22d39d9a81d92a7427b081ba9f12899f3eb6c33f6d1247661",
+    "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  "families": [
+    {
+      "id": "supporting-p13f-j1-sup-qa-assistants",
+      "sourceKind": "TOAN_THU_J1_SUP",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/qa-assistants-units.json",
+      "stars": [
+        "ta_phu",
+        "huu_bat"
+      ],
+      "palaces": [
+        "menh"
+      ],
+      "cells": [
+        "ta_phu:menh",
+        "huu_bat:menh"
+      ],
+      "source": "cac78b8ac4425ab242447267a02f90bf6227e4dc540d0a734af7b7aaeb4a1492",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "packet": "c784ad4bf04bb79e5fad6a6993baf222dc2293d166fc82bc1370dbd4326a985b",
+      "units": {
+        "P2:ta_phu:menh:5": "48bc853bc4a998191e69570adbdf69dc999d405b06071890b1e13412d7badc48",
+        "P2:huu_bat:menh:4": "06cbdddd74bd4893aafd01da8673e0cf9b906a8ba6787e7c273a43655979237a",
+        "P2:huu_bat:menh:5": "c3dee0ff0a759a04b2e8b0f2f050f81c8ed4141ddb5050624a7fa285f0bc36c7"
+      }
+    },
+    {
+      "id": "supporting-p13f-j1-sup-juan1-fawei",
+      "sourceKind": "TOAN_THU_J1_SUP",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/juan1-fawei-units.json",
+      "stars": [
+        "hoa_tinh",
+        "linh_tinh",
+        "dia_khong",
+        "dia_kiep"
+      ],
+      "palaces": [
+        "thien_di",
+        "phuc_duc"
+      ],
+      "cells": [
+        "hoa_tinh:thien_di",
+        "linh_tinh:thien_di",
+        "dia_khong:phuc_duc",
+        "dia_kiep:phuc_duc"
+      ],
+      "source": "9a31f7811094dc44cd4d783801396b382976adb0a9bf83f5f79cf36644e965bf",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "packet": "ab9b933bd6708492fff76192f0430ab5c3edb72ac867ec807561e67193b36740",
+      "units": {
+        "P2:hoa_tinh:thien_di:4": "34d4f5cb3aed77de4398483b6a9863035b5f45b25a670f000d9c579b2d84e191",
+        "P2:linh_tinh:thien_di:3": "2600af7369dbdbdcd4e641eac4e3cfad73aef1941bae89773b6068a08c5c12e3",
+        "P2:dia_khong:phuc_duc:2": "1f97b868219d2d84d8a89628e5fb6c6380a1364f05395b131d13c137e7c2a058",
+        "P2:dia_kiep:phuc_duc:2": "44cb73c3934953ad64cc636de339f96780be1d43efbb1659073388ef6cdcce7e"
+      }
+    }
+  ]
+}

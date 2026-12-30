@@ -22,6 +22,7 @@ import {
     classifyMajorContextualRuleBasis,
     getDerivedMajorCellDescriptor,
     isDerivedMajorCell,
+    isDerivedMajorRecord,
 } from './derivedMajorBasis.js';
 import {
     SUPPORTING_LEVELC_COHORTS,
@@ -743,6 +744,7 @@ function validateAndParseOptions(rawOptions) {
             const uid = typeof c.unitId === 'string' ? c.unitId : null;
             const isDerived = Boolean(
                 (uid && (DERIVED_MAJOR_UNIT_SET.has(uid) || SUPPORTING_LEVELC_UNIT_SET.has(uid)))
+                || isDerivedMajorRecord({ unitId: uid, candidateId: typeof c.candidateId === 'string' ? c.candidateId : null, servedUnder: c.servedUnder ?? null })
                 || c.regime === 'derived_rule'
                 || c.regime === 'derived_fallback'
                 || c.explicitRulePresent === false

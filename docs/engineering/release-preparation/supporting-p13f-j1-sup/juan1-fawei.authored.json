@@ -1,0 +1,483 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "supporting-p13f-j1-sup-juan1-fawei",
+  "about": "Phase 13F clean MIT iztro J1 Fawei supporting explicit cohort (4 units: hoa_tinh/linh_tinh@thien_di, dia_khong/dia_kiep@phuc_duc) under MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01. WITHHELD pending independent Carbon High editorial review.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/juan1-fawei-units.json",
+    "sha256": "6761048b0699b6b99220abe8eb11a51f13510bbe68c9d0b63b9c854ea276e920"
+  },
+  "sources": [
+    {
+      "id": "DECISION-RECORD:CT13-06-J1-SUP",
+      "path": "docs/planning/adoption/v2/CT13-06-J1-SUP.ai-delegated.v2.json",
+      "sha256": "5fa8492efaefcf1413cd8f1987f95118a0628484c3b50708d861fc6f334267ff",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    },
+    {
+      "id": "J1-SUP-FAWEI-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/juan1-fawei-units.json",
+      "sha256": "6761048b0699b6b99220abe8eb11a51f13510bbe68c9d0b63b9c854ea276e920",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "J1-FAWEI-L17-CLAUSE",
+      "path": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+      "startLine": 17,
+      "endLine": 17,
+      "sha256": "dbd93f8de8880f6076ce2a806e56c0148483b4cbdea1cb1d1317084ff186d023",
+      "fullFileSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "羊陀守疾厄，眼目昏肓。火鈴到遷移，長途寂寞。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-j1-fawei",
+      "editionId": "iztro-juan1-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J1_IZTRO_SUP_EXCERPT"
+    },
+    {
+      "id": "J1-FAWEI-L20-CLAUSE",
+      "path": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+      "startLine": 20,
+      "endLine": 20,
+      "sha256": "9ade3bd295dc4a78494cec844a36faf95256f33b47f3ddde604d0bf599eab423",
+      "fullFileSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "福德遇空劫，奔走無力。相貌加刑殺，刑克難免。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-j1-fawei",
+      "editionId": "iztro-juan1-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J1_IZTRO_SUP_EXCERPT"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:hoa_tinh:thien_di:4",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "hoa_tinh",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [
+          "linh_tinh"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-p13f-j1-sup-juan1-fawei.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 1, bài Đẩu Số Phát Vi Luận ghi câu “Hỏa Linh đáo Thiên Di, trường đồ tịch mịch”: khi Hỏa Tinh và Linh Tinh cùng đóng tại cung Thiên Di, sách cổ luận việc đi xa, bôn ba trên đường dài dễ rơi vào cảnh quạnh quẽ, cô đơn."
+        ],
+        "conditionVi": "Áp dụng chặt chẽ theo phạm vi đồng cung khi cả Hỏa Tinh và Linh Tinh cùng tọa thủ ngay tại cung Thiên Di trên lá số gốc. Không mở rộng sang trường hợp chỉ có một sao đơn thủ hoặc hai sao chỉ chiếu hội từ cung khác.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo cát tinh hội chiếu hay Tứ Hóa; cần đọc kết hợp cùng chính tinh và các sao khác tại cung Thiên Di cũng như toàn lá số.",
+        "cautionVi": "Lời luận giữ nguyên sắc thái bất lợi về sự quạnh quẽ, cô đơn khi đi xa theo đúng cổ văn, không giảm nhẹ hay cộng trừ với các lời luận thuận lợi khác. Đây là tham khảo truyền thống, không phải khẳng định hay dự đoán chắc chắn.",
+        "detailVi": "Câu này thuộc vế thứ hai của một câu đối trong Đẩu Số Phát Vi Luận quyển 1; vế đầu cùng dòng nói về Kình Dương và Đà La ở cung Tật Ách được giữ nguyên trạng thái chưa mã hóa vì hai sao Dương – Đà không bao giờ đồng cung.",
+        "relationNoticeVi": "Chỉ áp dụng khi Hỏa Tinh đồng cung Linh Tinh tại cung Thiên Di; không đồng nhất chiếu hội với tọa thủ bản cung và không triệt tiêu các luận giải khác tại cung Thiên Di.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 1, Đẩu Số Phát Vi Luận (câu Hỏa Linh vào cung Thiên Di).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 1, đoạn trích bản chép iztro); áp dụng điều kiện đồng cung chặt chẽ cho cặp Hỏa Tinh – Linh Tinh; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "85242f43400168930bb34a15aad537419067b07bcb85a2aeace15bd1a7015245",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7cc69e7d38520ae4028e3048b56f5724c4ae795f2965e4c3b4d6d6a761d2fff6",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9b5636f5f7270a72fe707e4621a6fc0c168a1053db1753f6a7dd6d8718c35e81",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "b8b56ee149674df8b708dc42f05b770220f0233efd3ca135908a1d674c92c846",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "275a490d9f334eeb0d46f3fa06b9d28979fd431ca06a08b6b936d166cb15cd64",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "c64cd1c944d9f65f326b9471064429f118d3964fa4452939e34d1f68a085b056",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "bd64bcc77f6cd632f9c0ca5ef05f87e7949e71082b8bbc5043f771218d925e2a",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8ebb6e61dec825f5552227ca7afd18dc2a37a04e5411b3d48fb04dc2724f0de2",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01"
+        ],
+        "adoptionRecordSha256": "5fa8492efaefcf1413cd8f1987f95118a0628484c3b50708d861fc6f334267ff"
+      }
+    },
+    {
+      "unitId": "P2:linh_tinh:thien_di:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "linh_tinh",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [
+          "hoa_tinh"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-p13f-j1-sup-juan1-fawei.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 1, bài Đẩu Số Phát Vi Luận ghi câu “Hỏa Linh đáo Thiên Di, trường đồ tịch mịch”: khi Linh Tinh và Hỏa Tinh cùng đóng tại cung Thiên Di, sách cổ luận việc đi xa, bôn ba trên đường dài dễ rơi vào cảnh quạnh quẽ, cô đơn."
+        ],
+        "conditionVi": "Áp dụng chặt chẽ theo phạm vi đồng cung khi cả Linh Tinh và Hỏa Tinh cùng tọa thủ ngay tại cung Thiên Di trên lá số gốc. Không mở rộng sang trường hợp chỉ có một sao đơn thủ hoặc hai sao chỉ chiếu hội từ cung khác.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo cát tinh hội chiếu hay Tứ Hóa; cần đọc kết hợp cùng chính tinh và các sao khác tại cung Thiên Di cũng như toàn lá số.",
+        "cautionVi": "Lời luận giữ nguyên sắc thái bất lợi về sự quạnh quẽ, cô đơn khi đi xa theo đúng cổ văn, không giảm nhẹ hay cộng trừ với các lời luận thuận lợi khác. Đây là tham khảo truyền thống, không phải khẳng định hay dự đoán chắc chắn.",
+        "detailVi": "Đây là mục đối xứng neo trên sao Linh Tinh cho cùng câu Đẩu Số Phát Vi Luận quyển 1 với cặp Hỏa Tinh – Linh Tinh đồng cung Thiên Di; vế đầu cùng dòng về Kình Dương – Đà La ở cung Tật Ách giữ trạng thái chưa mã hóa.",
+        "relationNoticeVi": "Chỉ áp dụng khi Linh Tinh đồng cung Hỏa Tinh tại cung Thiên Di; không đồng nhất chiếu hội với tọa thủ bản cung và không triệt tiêu các luận giải khác tại cung Thiên Di.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 1, Đẩu Số Phát Vi Luận (câu Hỏa Linh vào cung Thiên Di).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 1, đoạn trích bản chép iztro); áp dụng điều kiện đồng cung chặt chẽ cho cặp Hỏa Tinh – Linh Tinh; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "584d973887330295900d60a1806fcc56e34cc869fc32ae92ea2617d7208f80d7",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "6daafbaa2f958a30e81dd0b9dad6c0dba90591a7680fa3d49727da0c94ec1d76",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9b5636f5f7270a72fe707e4621a6fc0c168a1053db1753f6a7dd6d8718c35e81",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "b8b56ee149674df8b708dc42f05b770220f0233efd3ca135908a1d674c92c846",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f78ea5d5d3c21bdfbd336956add4ea43318ae3504a2fd0b23a05d6d7ec05e690",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "3f84978e335c07c8f9064c1a0f36f1664965ed9de189ca9b904d6652a5516685",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "bd64bcc77f6cd632f9c0ca5ef05f87e7949e71082b8bbc5043f771218d925e2a",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8ebb6e61dec825f5552227ca7afd18dc2a37a04e5411b3d48fb04dc2724f0de2",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L17-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01"
+        ],
+        "adoptionRecordSha256": "5fa8492efaefcf1413cd8f1987f95118a0628484c3b50708d861fc6f334267ff"
+      }
+    },
+    {
+      "unitId": "P2:dia_khong:phuc_duc:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-p13f-j1-sup-juan1-fawei.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 1, bài Đẩu Số Phát Vi Luận ghi câu “Phúc Đức ngộ Không Kiếp, bôn tẩu vô lực”: khi cung Phúc Đức gặp cặp Địa Không và Địa Kiếp đồng cung, sách cổ luận là bôn ba vất vả mà kém sức lực, khó an nhàn hưởng phúc."
+        ],
+        "conditionVi": "Áp dụng chặt chẽ theo phạm vi đồng cung khi cả Địa Không và Địa Kiếp cùng tọa thủ ngay tại cung Phúc Đức trên lá số gốc. Không mở rộng sang trường hợp chỉ có một sao đơn thủ hoặc hai sao chỉ chiếu hội từ cung khác.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo cát tinh hội chiếu hay Tứ Hóa; cần đọc kết hợp với chính tinh và toàn cục cung Phúc Đức.",
+        "cautionVi": "Lời luận giữ nguyên sắc thái bất lợi về sự bôn ba mà kém sức lực theo đúng nguyên văn sách cổ, không làm nhẹ hay cộng trừ. Lưu ý về định danh sao giữa các truyền bản: câu này mã hóa cặp Địa Không và Địa Kiếp an theo giờ sinh (khởi Hợi đếm nghịch và thuận), tách biệt hoàn toàn với sao Thiên Không an theo địa chi năm sinh đứng trước Thái Tuế và không đồng nhất hai sao này. Chỉ mang tính tham khảo truyền thống, không phải kết luận chắc chắn.",
+        "detailVi": "Câu này thuộc vế đầu của một câu đối trong Đẩu Số Phát Vi Luận quyển 1; vế sau cùng dòng nhắc tới cung Tướng Mạo và hình sát thuộc phạm vi chưa mã hóa tự động. Khi chỉ có một mình Địa Không tại cung Phúc Đức mà không đồng cung Địa Kiếp, câu đồng cung này không áp dụng.",
+        "relationNoticeVi": "Chỉ áp dụng khi Địa Không đồng cung Địa Kiếp tại cung Phúc Đức; không đánh đồng Địa Không với Thiên Không và không coi sao ở cung khác chiếu hội là tọa thủ bản cung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 1, Đẩu Số Phát Vi Luận (câu Phúc Đức gặp Không Kiếp).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 1, đoạn trích bản chép iztro); áp dụng điều kiện đồng cung chặt chẽ cho cặp Địa Không – Địa Kiếp (tách biệt Thiên Không); bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b66aba937adc0977c2ee35346fbaed729f3489d9cde88ba864b49e90f13bf7f9",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "0252b6233eefb6edddc1c0eedd5a3df953fd863b755488111f3fa9020934762e",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "8f1aa060be31101155fdc4ac68bc01934e58540b09459fd5017f0bdffa40bb33",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e5d574de186cb1e6bd95c9274d3855fb4e6b185c3a0a0d65dc4c7e2a927d19e7",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8876865f8f6b66b3cdf0cd9424a42f7a7a190b9cef2b6ef8e617ce62309930c4",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "579c1bce9a42db37fdd60797c9f4fb04eecd191346dcc334090d395b0e5f6607",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "c83b822089387b8bf92209fbeb062be926827051dd4a4f8b2696df237c8bd432",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "0d5ac6286f1ace4b81dbb326b68b6276b42451fc03b733b04beff688d2455023",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01"
+        ],
+        "adoptionRecordSha256": "5fa8492efaefcf1413cd8f1987f95118a0628484c3b50708d861fc6f334267ff"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:phuc_duc:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-p13f-j1-sup-juan1-fawei.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 1, bài Đẩu Số Phát Vi Luận ghi câu “Phúc Đức ngộ Không Kiếp, bôn tẩu vô lực”: khi cung Phúc Đức gặp cặp Địa Kiếp và Địa Không đồng cung, sách cổ luận là bôn ba vất vả mà kém sức lực, khó an nhàn hưởng phúc."
+        ],
+        "conditionVi": "Áp dụng chặt chẽ theo phạm vi đồng cung khi cả Địa Kiếp và Địa Không cùng tọa thủ ngay tại cung Phúc Đức trên lá số gốc. Không mở rộng sang trường hợp chỉ có một sao đơn thủ hoặc hai sao chỉ chiếu hội từ cung khác.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo cát tinh hội chiếu hay Tứ Hóa; cần đọc kết hợp với chính tinh và toàn cục cung Phúc Đức.",
+        "cautionVi": "Lời luận giữ nguyên sắc thái bất lợi về sự bôn ba mà kém sức lực theo đúng nguyên văn sách cổ, không làm nhẹ hay cộng trừ. Lưu ý về định danh sao giữa các truyền bản: câu này mã hóa cặp Địa Kiếp và Địa Không an theo giờ sinh (khởi Hợi đếm thuận và nghịch), tách biệt hoàn toàn với sao Thiên Không an theo địa chi năm sinh đứng trước Thái Tuế và không đồng nhất hai sao này. Chỉ mang tính tham khảo truyền thống, không phải kết luận chắc chắn.",
+        "detailVi": "Đây là mục đối xứng neo trên sao Địa Kiếp cho cùng câu Đẩu Số Phát Vi Luận quyển 1 về cặp Không – Kiếp đồng cung Phúc Đức; vế sau cùng dòng về cung Tướng Mạo và hình sát giữ trạng thái chưa mã hóa. Khi chỉ có một mình Địa Kiếp tại cung Phúc Đức mà không đồng cung Địa Không, câu đồng cung này không áp dụng.",
+        "relationNoticeVi": "Chỉ áp dụng khi Địa Kiếp đồng cung Địa Không tại cung Phúc Đức; không đánh đồng Địa Không với Thiên Không và không coi sao ở cung khác chiếu hội là tọa thủ bản cung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 1, Đẩu Số Phát Vi Luận (câu Phúc Đức gặp Không Kiếp).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 1, đoạn trích bản chép iztro); áp dụng điều kiện đồng cung chặt chẽ cho cặp Địa Không – Địa Kiếp (tách biệt Thiên Không); bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e29fa0a175320e2fe909976581d63b9d265e90058851aaa884b98e2a57d40462",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7f1283bc1a22d89c1f9318ae28a96dc520df860189700841f389e5c210de5ed8",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "8f1aa060be31101155fdc4ac68bc01934e58540b09459fd5017f0bdffa40bb33",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "dd197cfcd40c99236ec28145f89148b3ba9fa3c65fb8dc17f595047c895b45e4",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8833a9a518c0530168c37a57b2610bdd0abb0a33202ec0558c5260cab9d44bfb",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "760082537f23c5abfe06fee7333a937523ea948555020b5befcd39c981891373",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "c83b822089387b8bf92209fbeb062be926827051dd4a4f8b2696df237c8bd432",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "0d5ac6286f1ace4b81dbb326b68b6276b42451fc03b733b04beff688d2455023",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "J1-FAWEI-L20-CLAUSE",
+            "J1-SUP-FAWEI-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01"
+        ],
+        "adoptionRecordSha256": "5fa8492efaefcf1413cd8f1987f95118a0628484c3b50708d861fc6f334267ff"
+      }
+    }
+  ]
+}

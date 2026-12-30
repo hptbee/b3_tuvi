@@ -72,7 +72,7 @@ export const RULE_CODES = Object.freeze([
     'RULE_G_CERTAINTY'
 ]);
 
-export const LEVEL_C_PATTERN = /không ghi mục riêng trực tiếp|chưa có diễn giải sách cổ riêng|không ghi câu luận trực tiếp|không có câu luận riêng|không có mục riêng|chưa tìm thấy câu luận|chưa có lời luận trực tiếp/iu;
+export const LEVEL_C_PATTERN = /không ghi mục riêng trực tiếp|chưa có diễn giải sách cổ riêng|chưa có mục riêng(?: được)? phát hành|không ghi câu luận trực tiếp|không ghi câu luận riêng|không có câu luận riêng|không có mục riêng|chưa tìm thấy câu luận|chưa có lời luận trực tiếp/iu;
 export const PLACEHOLDER_CONDITION_PATTERN = /^(?:n\/a|none|tbd|todo|null|undefined|[-—–_.]+|không có|chưa có)$/iu;
 export const CROSS_PALACE_DICE_THRESHOLD = 0.8;
 
