@@ -69,13 +69,11 @@ export function parseV2Genesis(text) {
 // immutable file at V2_SCOPE_EXTENSION_PATH_RE whose LF sha256 is pinned HERE, in code, by a reviewed change. It only ADDS contracts that
 // neither the genesis nor an earlier extension declares; it never widens or narrows an existing scope and never activates anything: a
 // contract it adds still needs its own pinned, accepted v2 record. It must cite the owner instruction that authorizes the scope.
-// FOUR one-off extensions are pinned: AUTHORITY_V2.scope-001 (MDC-P2BR/1, OD-D1D6-P2-02,
-// https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379, active at d539bf6e), AUTHORITY_V2.scope-002 (MDC-SUPCTX/1,
-// OD-SUPCTX-W7-01, https://github.com/hptbee/b3_tuvi/pull/852#issuecomment-7063630057, active at 048371b3), AUTHORITY_V2.scope-003
-// (MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPGRP/1, OD-SUP-TIER1-01, https://github.com/hptbee/b3_tuvi/issues/1026#issuecomment-7418239685, active at 84b94e33), and AUTHORITY_V2.scope-004
-// (MDC-P2-HAO/1, MDC-COSTAR/1, MDC-SUPBR-EXT/1, MDC-SPEC-AUX-VAR/1, MDC-D2/1, MDC-D4/1, MDC-D7/1, MDC-LEVELC/1, OD-DOM-CLUSTERS-94-01, https://github.com/hptbee/b3_tuvi/issues/1048#issuecomment-7455652225, active at e66d483b); the reusable mechanism
-// itself stays PROPOSED, so another extension needs a new owner decision on the mechanism, not only on its contract. An extension that
-// is absent, edited, not on the trusted base or out of order contributes NOTHING and closes no other contract (it is reported, never global).
+// NINE add-only scope extensions are pinned in order: AUTHORITY_V2.scope-001..scope-009 (OD-D1D6-P2-02, OD-SUPCTX-W7-01,
+// OD-SUP-TIER1-01, OD-DOM-CLUSTERS-94-01, OD-DOM-PHASE3-SCOPE005-01, OD-DEL-CARBON-PHASE6C-7B-01, OD-DOM-W11-SCOPE007-01,
+// OD-DEL-CARBON-PHASE10-01, and OD-DEL-CARBON-PHASE13-01); the reusable mechanism itself stays PROPOSED, so another extension
+// needs a new owner decision on the mechanism, not only on its contract. An extension that is absent, edited, not on the trusted
+// base or out of order contributes NOTHING and closes no other contract (it is reported, never global).
 export const V2_SCOPE_EXTENSION_SCHEMA = 'b3.domain-authority-v2-scope-extension/1';
 export const V2_SCOPE_EXTENSION_PATH_RE = /^docs\/planning\/adoption\/v2\/AUTHORITY_V2\.scope-[0-9]{3}\.json$/;
 /** Code-pinned extensions, in order: [{ path, sha256 }]. Only a reviewed change that carries an owner instruction may append one. */

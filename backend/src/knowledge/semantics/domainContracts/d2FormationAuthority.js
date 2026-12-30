@@ -338,8 +338,9 @@ function hasV2ActiveDecision(authority, key) {
 /**
  * Authorization check for additive Scope-009 formations (strictly the 8 unlockable profiles in SCOPE009_DEFINITION_PROFILES).
  * Requires exact canonicalDefDigest match, source_bound usage, ALL required AUTHORITY_V2 staged keys (plus MDC-D3/1#L-10 in V2
- * lane where requiresL10 is true), and all fail-closed invariants (banned conventions, undefined_set breakers, markersKnown for
- * SP01 profiles, and menh-only anchor enforcement on FD-V05A & FD-V38B). Never unlocks any of the 5 held fail-closed definitions.
+ * lane where requiresL10 is true), and all fail-closed invariants (plain non-Proxy ctx, banned conventions, undefined_set breakers,
+ * markersKnown for SP01 profiles, explicit menh anchor AND SEC-03 VCD-Mệnh guard verification on FD-V05A & FD-V38B).
+ * Never unlocks any of the 5 held fail-closed definitions.
  */
 export function isScope009FormationAuthorized(definition, authority = null, ctx = {}) {
     const defDigest = canonicalDefDigest(definition);
@@ -348,16 +349,23 @@ export function isScope009FormationAuthorized(definition, authority = null, ctx 
         ? SCOPE009_DEFINITION_PROFILES[definition.definitionId]
         : null;
     if (!profile || defDigest !== profile.definitionDigestV1) return false;
+    if (opsOf(definition).size === 0) return false;
 
-    const safeCtx = ctx && typeof ctx === 'object' ? ctx : {};
-    if (safeCtx.usage !== undefined && safeCtx.usage !== 'source_bound') return false;
-    if (safeCtx.hasBreakingOrBeneficUndefinedSet === true) return false;
-    if (safeCtx.brContest === true || safeCtx.nonMenhBrightness === true || safeCtx.isD5TuTuc === true) return false;
-    if (Array.isArray(safeCtx.conventions) && safeCtx.conventions.some((c) => SCOPE006_BANNED_CONVENTIONS.includes(c))) {
-        return false;
+    if (ctx === null || typeof ctx !== 'object' || types.isProxy(ctx) || Array.isArray(ctx)) return false;
+    const ctxProto = Object.getPrototypeOf(ctx);
+    if (ctxProto !== Object.prototype && ctxProto !== null) return false;
+    if (hasProxyOrAccessorDeep(ctx)) return false;
+
+    if (ctx.usage !== undefined && ctx.usage !== 'source_bound') return false;
+    if (ctx.hasBreakingOrBeneficUndefinedSet === true) return false;
+    if (ctx.brContest === true || ctx.nonMenhBrightness === true || ctx.isD5TuTuc === true) return false;
+    if (ctx.conventions !== undefined) {
+        if (!Array.isArray(ctx.conventions)) return false;
+        if (ctx.conventions.some((c) => !isStr(c) || SCOPE006_BANNED_CONVENTIONS.includes(c))) return false;
     }
-    if (profile.requiresMarkersKnown && safeCtx.markersKnown !== true) return false;
-    if (profile.menhOnly && safeCtx.anchorPalaceId !== undefined && safeCtx.anchorPalaceId !== 'menh') return false;
+    if (profile.requiresMarkersKnown && ctx.markersKnown !== true) return false;
+    if (profile.menhOnly && ctx.anchorPalaceId !== 'menh') return false;
+    if (profile.requiresSec03VcdMenhGuard && ctx.sec03VcdMenhGuardVerified !== true) return false;
 
     const activeKeys = v2ActiveStagedKeys(authority);
     if (!profile.requiredAuthorityKeys.every((k) => activeKeys.has(k))) return false;

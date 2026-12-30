@@ -42,7 +42,7 @@ const extension = (patch = {}) => JSON.stringify({ schema: V2_SCOPE_EXTENSION_SC
     contracts: [{ contractId: 'MDC-P2BR/1', decisions: ['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'] }], ...patch }, null, 2) + '\n';
 const PRIOR = GENESIS.contracts.map((c) => c.contractId);
 
-test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPCTX/1 (OD-SUPCTX-W7-01), Tier-1 (OD-SUP-TIER1-01), Scope-004 (OD-DOM-CLUSTERS-94-01), and Scope-005 (OD-DOM-PHASE3-SCOPE005-01) extensions are pinned; both pin lists agree; bytes match', () => {
+test('repository state: exactly the nine add-only AUTHORITY_V2 scope extensions (scope-001 through scope-009) are pinned; both pin lists agree; bytes match', () => {
     assert.deepEqual(V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), [
         { path: EXT_PATH, sha256: 'e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089' },
         { path: EXT2_PATH, sha256: 'b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295' },

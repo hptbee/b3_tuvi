@@ -204,15 +204,21 @@ test('Candidate Scope-009 Commit 2 base: validates all 5 contracts (0 problems),
 
         const okCtx = {
             markersKnown: true,
-            anchorPalaceId: profile.menhOnly ? 'menh' : undefined,
+            ...(profile.menhOnly ? { anchorPalaceId: 'menh' } : {}),
+            ...(profile.requiresSec03VcdMenhGuard ? { sec03VcdMenhGuardVerified: true } : {}),
         };
         assert.equal(isScope009FormationAuthorized(def, combined, okCtx), true, `${defId} must authorize under Scope-009`);
         assert.equal(isScope009FormationAuthorized(def, liveBaseCap, okCtx), false, `${defId} must stay closed on a4d1dd91`);
         assert.equal(isScope009FormationAuthorized(def, simCap, okCtx), false, `${defId} must stay closed on simulated cap`);
         assert.equal(isScope009FormationAuthorized(def, null, okCtx), false, `${defId} must stay closed on null`);
         assert.equal(isScope009FormationAuthorized({ ...def, usage: 'experimental' }, combined, okCtx), false, `${defId} non-source_bound rejected`);
+        assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, usage: 'capture_bound' }), false, `${defId} ctx.usage capture_bound rejected`);
         assert.equal(isScope009FormationAuthorized({ ...def, formationId: 'tampered' }, combined, okCtx), false, `${defId} tampered digest rejected`);
-        assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, conventions: ['CONV-CHIEU-ZONE'] }), false, `${defId} banned convention rejected`);
+        assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, conventions: ['CONV-CHIEU-ZONE'] }), false, `${defId} banned convention CONV-CHIEU-ZONE rejected`);
+        assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, conventions: ['CONV-HOP-CHIEU-ZONE'] }), false, `${defId} banned convention CONV-HOP-CHIEU-ZONE rejected`);
+        assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, conventions: new Set(['CONV-CHIEU-ZONE']) }), false, `${defId} non-array conventions Set rejected`);
+        assert.equal(isScope009FormationAuthorized(def, combined, new Proxy(okCtx, {})), false, `${defId} Proxy ctx rejected`);
+        assert.equal(isScope009FormationAuthorized(def, combined, []), false, `${defId} Array ctx rejected`);
         assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, hasBreakingOrBeneficUndefinedSet: true }), false, `${defId} undefined_set breaker rejected`);
 
         if (profile.requiresMarkersKnown) {
@@ -220,6 +226,11 @@ test('Candidate Scope-009 Commit 2 base: validates all 5 contracts (0 problems),
         }
         if (profile.menhOnly) {
             assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, anchorPalaceId: 'quan_loc' }), false, `${defId} quan_loc must stay WITHHELD`);
+            assert.equal(isScope009FormationAuthorized(def, combined, { markersKnown: true, sec03VcdMenhGuardVerified: true }), false, `${defId} omitted anchorPalaceId must fail closed`);
+        }
+        if (profile.requiresSec03VcdMenhGuard) {
+            assert.equal(isScope009FormationAuthorized(def, combined, { markersKnown: true, anchorPalaceId: 'menh' }), false, `${defId} omitted sec03VcdMenhGuardVerified must fail closed`);
+            assert.equal(isScope009FormationAuthorized(def, combined, { markersKnown: true, anchorPalaceId: 'menh', sec03VcdMenhGuardVerified: false }), false, `${defId} false sec03VcdMenhGuardVerified must fail closed`);
         }
         // SCOPE006_DEFINITION_PROFILES and isScope006CapabilityAuthorized remain untouched (returning false for Category-C)
         assert.equal(
