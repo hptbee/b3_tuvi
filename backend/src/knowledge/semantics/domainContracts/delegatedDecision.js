@@ -58,6 +58,14 @@ export const DELEGATION_INSTRUCTIONS = Object.freeze([Object.freeze({
     channel: 'chat with Antigravity session',
     ownerLogin: BOOTSTRAP_OWNER,
     verbatim: 'Ok ủy quyền luôn cho Carbon High xử lý Scope-008 như Scope-006 và 007 đi, cập nhật lại prompt để Anti 1 chạy liên tục ko cần dừng chờ mình duyệt nha',
+}), Object.freeze({
+    // OD-DEL-CARBON-PHASE13-01.decision.md (LF SHA-256 6f6ce596cfabe0bcbde85e9e6357f808099a2f3cd3a40b1fccaae33e5c3e0516),
+    // relayed on https://github.com/hptbee/b3_tuvi/issues/1149#issuecomment-8207144479
+    id: 'OWNER-DELEGATION-2026-12-30',
+    date: '2026-12-30',
+    channel: 'chat with Antigravity session',
+    ownerLogin: BOOTSTRAP_OWNER,
+    verbatim: 'The owner explicitly authorizes Anti 1 to execute Phase 13\ncontinuously without waiting for routine owner confirmation.\n\nContinue using Gemini Carbon High as the delegated domain\ndecision reviewer, following the established Scope-006,\nScope-007 and Scope-008 governance processes.\n\nThis delegation applies to:\n\n- Scope-009.\n- Additional Phase 13 domain decision scopes when necessary.\n- Interpretation methodology.\n- Evidence-backed source reconciliation.\n- Conflicting domain-rule analysis.\n- Formation eligibility.\n- Supporting-star applicability.\n- Brightness applicability where supported.\n- Cross-palace interpretation methodology.\n- Editorial decisions.\n- Withheld candidate reconsideration.\n- Domain ambiguity resolution within delegated boundaries.',
 })]);
 
 export const DELEGATED_KEYS = Object.freeze(['id', 'schema', 'decisionKind', 'status', 'decisionRef', 'statementsSelected', 'scope', 'delegation',

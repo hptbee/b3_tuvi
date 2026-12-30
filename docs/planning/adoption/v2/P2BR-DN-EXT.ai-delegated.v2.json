@@ -1,0 +1,58 @@
+{
+  "id": "P2BR-DN-EXT.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/contracts-2026-12-30/p2br-dn-ext-decisions.v1.json",
+    "specSha256": "de402d7a5220f9362c59223206e595793a80e178c490824be78f738961e346f6",
+    "decisionId": "P2BR-DN-EXT-DFR/1",
+    "reviewedContract": "docs/planning/adoption/contracts-2026-12-30/DECISION_CONTRACT_P2BR_DN_EXT_V1.md"
+  },
+  "statementsSelected": [
+    "S1"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01"
+    ],
+    "leftUnresolved": [
+      "sourceAuthentication and rights stay UNRESOLVED; expertVerified stays false",
+      "All 10 intermediate birth hours (2..6, 8..12) remain strictly UNRESOLVED under DN_BOUNDARY_OPEN; quan_loc (J2:740 single-letter [M]) is explicitly excluded and [M] -> [M,V] inflation is forbidden",
+      "Single-letter 入廟 [M] limbs on dien_trach (J2:768 Limb 1) and phu_mau (J2:822 Limb 1) plus the cross-palace two-luminary J2:818 反背 preamble remain UNRESOLVED/unevaluated"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-12-30",
+    "date": "2026-12-30",
+    "channel": "chat with Antigravity session",
+    "ownerLogin": "hptbee",
+    "verbatim": "The owner explicitly authorizes Anti 1 to execute Phase 13\ncontinuously without waiting for routine owner confirmation.\n\nContinue using Gemini Carbon High as the delegated domain\ndecision reviewer, following the established Scope-006,\nScope-007 and Scope-008 governance processes.\n\nThis delegation applies to:\n\n- Scope-009.\n- Additional Phase 13 domain decision scopes when necessary.\n- Interpretation methodology.\n- Evidence-backed source reconciliation.\n- Conflicting domain-rule analysis.\n- Formation eligibility.\n- Supporting-star applicability.\n- Brightness applicability where supported.\n- Cross-palace interpretation methodology.\n- Editorial decisions.\n- Withheld candidate reconsideration.\n- Domain ambiguity resolution within delegated boundaries.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "a778130b6f994671a",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-30/PHASE13-SCOPE009-CONTRACTS.primary-analysis.md",
+      "sha256": "f04b6cac13a0a643903caa112f48b880b1a39ae8f105778b89bd88f65db23131"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a474f78c0e8d4e9b5",
+      "model": "gemini-4-carbon-high",
+      "path": "docs/planning/adoption/records-2026-12-30/PHASE13-SCOPE009-CONTRACTS.adversarial-review.md",
+      "sha256": "971ea039a889d1b35be494ebde769fae5d8cd80320a931d701d730c85f4bd1f5"
+    }
+  },
+  "leadSelection": {
+    "by": "Anti1 Main Orchestrator (AI campaign coordinator, not a human reviewer), under Owner delegation OWNER-DELEGATION-2026-12-30 on 2026-12-30",
+    "option": "Adopt MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01 extending unaltered DN-AGREE/1 (Ty/Ngo hours only) + combinedThaiDuongLeaf strictly to the 3 non-Menh palaces {phu_the, dien_trach, phu_mau}, explicitly excluding quan_loc.",
+    "rationale": "Primary analysis a778130b6f994671a and independent adversarial review a474f78c0e8d4e9b5 verified J2:740 quan_loc single-letter 入廟 [M] is 0/144 MATCH dead under combinedThaiDuongLeaf, mandating the strict 3-palace boundary, zero change to the 10 intermediate DN_BOUNDARY_OPEN hours, MDC-P2-SCOPE1 solo-vs-cohost separation, and verbatim SECTION_SCOPE_NOTICES.phu_mau + J2:818 disclosure. Adopts 0 automatic V3 releases."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "896e75511fd21a9242bb45ee1e787dc72f53504a",
+  "recordedAt": "2026-12-30T02:16:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

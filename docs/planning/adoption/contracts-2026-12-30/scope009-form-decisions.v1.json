@@ -1,0 +1,263 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "SCOPE009-FORM-DFR/1",
+  "contract": "MDC-SCOPE009-FORM/1",
+  "adoptionName": "SCOPE009-FORM",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "immutableBaselinePreserved": [
+    {
+      "path": "docs/planning/adoption/contracts-2026-12-16/DECISION_CONTRACT_SCOPE006_FORM_V2.md",
+      "sha256": "18746265917af831da157b3ed1dbb6795b3b0787b46b5bc113844100d9c86d77"
+    },
+    {
+      "path": "docs/planning/adoption/contracts-2026-12-16/scope006-formation-decisions.v2.json",
+      "sha256": "cce01a6fd020122075f06984544d1a746deb62bef7ebe86d0d91eb394ccd5aba"
+    },
+    {
+      "path": "docs/planning/adoption/contracts-2026-12-27/DECISION_CONTRACT_SCOPE007_FORM_V1.md",
+      "sha256": "8744ad3b626d6386f4d88c6c3dbaf46704805626b4305380a3ba0e7fac683ba6"
+    },
+    {
+      "path": "docs/planning/adoption/contracts-2026-12-27/scope007-form-decisions.v1.json",
+      "sha256": "0099e05da4cd08b4a693aa21aed74d461e87a9d1fb0fbf3e26a71c0910ee1519"
+    }
+  ],
+  "about": "Additive separate-prefix formation contract (never re-declaring MDC-SCOPE006-FORM/2 or MDC-SCOPE007-FORM/1 and never creating MDC-SCOPE006-FORM/3) reconciling paired Carbon High PRIMARY_ANALYSIS (a94b4b309a691d957) and INDEPENDENT_ADVERSARIAL_REVIEW (ae188a6e09205c6aa) with all 6 adversarial corrections (A-CORR-01..06): strictly 8 unlockable Category-C formations in additive SCOPE009_DEFINITION_PROFILES + isScope009FormationAuthorized while keeping SCOPE006_DEFINITION_PROFILES (29 entries) and isScope006CapabilityAuthorized untouched and keeping 5 definitions strictly fail-closed UNRESOLVED/CONTESTED/WITHHELD (FD-01, FD-P3-27, W3-GATED-04-DINGGUI-01, FD-P3-25, W3-DISP-24-DINGFU_02).",
+  "decisions": [
+    {
+      "id": "S9-HOIHOP-TPTC",
+      "statement": "S1",
+      "decisionKey": "MDC-SCOPE009-FORM/1#S9-HOIHOP-TPTC",
+      "ownerDecisionRef": "OD-S6-HOIHOP-01",
+      "requires": [],
+      "title": "Bind CONV-HOI-HOP-ZONE = tam_phuong_tu_chinh strictly for FD-06 (combo_03, 0/518,400 divergence vs tam_hop by mod-4 pigeonhole theorem; 2/18 VCD Menh Dan/Than handling per A-CORR-03) and FD-P3-27 (combo_27, which remains fail-closed UNRESOLVED on MANY_BAD under #S9-PREFACE-BREAKERS); keep CONV-CHIEU-ZONE and CONV-HOP-CHIEU-ZONE permanently UNAPPROVED.",
+      "authorizedDefinitions": [
+        {
+          "definitionId": "FD-06",
+          "formationId": "combo_03",
+          "definitionDigestV1": "c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672",
+          "disposition": "ADOPT",
+          "publicUnitId": "P3:formation:co_nguyet_dong_luong:1",
+          "requiredCrossKeys": [
+            "MDC-D2/1#D2-STRUCT",
+            "MDC-D2/1#D2-DIGEST",
+            "MDC-D2/1#D2-UNIT",
+            "MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP"
+          ]
+        }
+      ],
+      "failClosedHeldDefinitions": [
+        {
+          "definitionId": "FD-P3-27",
+          "formationId": "combo_27",
+          "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+          "disposition": "KEEP_FAIL_CLOSED_UNRESOLVED_WITHHELD",
+          "reason": "CONV-HOI-HOP-ZONE resolved, but adverse co-requisite undefined_set MANY_BAD ('nhieu sao xau xa ac doc') remains fail-closed UNRESOLVED under #S9-PREFACE-BREAKERS"
+        }
+      ]
+    },
+    {
+      "id": "S9-PREFACE-BREAKERS",
+      "statement": "S2",
+      "decisionKey": "MDC-SCOPE009-FORM/1#S9-PREFACE-BREAKERS",
+      "ownerDecisionRef": "OD-S6-PREFACE-BREAKERS-01",
+      "requires": [],
+      "title": "Classify companion auspicious amplification caveat (W3-DISP-24-DINGFU_02 w1_tongyuan_H:53) as non-gating while keeping ALL breaking and defining co-requisite undefined_set leaves strictly fail-closed UNRESOLVED/WITHHELD (zero 7-star fabrication; zero FD-01_V2 from tu-phu-dong-cung/span.txt per A-CORR-05) on FD-01, FD-P3-27, and W3-GATED-04-DINGGUI-01; W3-DISP-24-DINGFU_02 stays CONTESTED/WITHHELD under #S9-MULTI-SCHOOL-CONTESTED.",
+      "authorizedDefinitions": [],
+      "failClosedHeldDefinitions": [
+        {
+          "definitionId": "FD-01",
+          "formationId": "combo_01",
+          "definitionDigestV1": "4fba298ee31d1716faa584568f65b85de8f70ff48fcd8f627b64996fe8c9f688",
+          "disposition": "KEEP_FAIL_CLOSED_UNRESOLVED_WITHHELD",
+          "reason": "REVIEW_A breaking undefined_set 'Sat' ('vo Sat') vs REVIEW_B null + FREL-01; span.txt omits any closed Sat star list (A-CORR-05)"
+        },
+        {
+          "definitionId": "FD-P3-27",
+          "formationId": "combo_27",
+          "definitionDigestV1": "a39e3b5bb621b6f1aba0df8c7deb5ebf7f5e890cfb69bc961a6ef869100e9170",
+          "disposition": "KEEP_FAIL_CLOSED_UNRESOLVED_WITHHELD",
+          "reason": "Adverse co-requisite undefined_set MANY_BAD on extreme ai tu dau ha reading"
+        },
+        {
+          "definitionId": "W3-GATED-04-DINGGUI-01",
+          "formationId": "dinggui-01",
+          "definitionDigestV1": "7ea6932d27030915498f5b8f23c040cb7932e9ca157d13263d073c96b20644c0",
+          "disposition": "KEEP_FAIL_CLOSED_UNRESOLVED_WITHHELD",
+          "reason": "Primary w1_dingju_C:35 defines formation via open undefined_set 'cat tinh (吉星)'; zero fabricated 7-star set"
+        }
+      ]
+    },
+    {
+      "id": "S9-BARE-LOC-TON",
+      "statement": "S3",
+      "decisionKey": "MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON",
+      "ownerDecisionRef": "OD-S6-BARE-LOC-01",
+      "requires": [],
+      "title": "Authorize Ming W1 bare Loc = loc_ton solely for W3-PURE-06-DINGFU-03 (P3:formation:tai_loc_giap_ma:1, held WITHHELD on AI_NO_DECISION until Wave 13G fresh b3-release-policy/3 editorial review per A-CORR-06) with mandatory Hoa Loc competing-reading disclosure and verified disk witnesses (POS 1973-02-05 h=6, Hoa Loc flank separation 1973-02-08 h=6 per A-CORR-02); keep Tan Bien FD-P3-25 (combo_25) CONTESTED/UNRESOLVED/WITHHELD (winner: null).",
+      "authorizedDefinitions": [
+        {
+          "definitionId": "W3-PURE-06-DINGFU-03",
+          "formationId": "dingfu-03",
+          "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+          "disposition": "ADOPT",
+          "publicUnitId": "P3:formation:tai_loc_giap_ma:1",
+          "requiredCrossKeys": [
+            "MDC-D2/1#D2-STRUCT",
+            "MDC-D2/1#D2-DIGEST",
+            "MDC-D2/1#D2-UNIT",
+            "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+            "MDC-SCOPE006-FORM/2#S6-D2P8-OPS"
+          ]
+        }
+      ],
+      "failClosedHeldDefinitions": [
+        {
+          "definitionId": "FD-P3-25",
+          "formationId": "combo_25",
+          "definitionDigestV1": "52d2880934f88ea43898294e74f4f9ced2a6ae1a74ec714ed02442c67a2a0c40",
+          "disposition": "KEEP_FAIL_CLOSED_CONTESTED_UNRESOLVED_WITHHELD",
+          "reason": "Tan Bien phu-giai/107 bare Loc R-LOC-TON vs R-HOA-LOC UNRESOLVED_SOURCE_DISAGREEMENT (winner: null; locked outside 38-formation ceiling in AUTHORITY_V2.scope-006.json)"
+        }
+      ]
+    },
+    {
+      "id": "S9-MULTI-SCHOOL-CONTESTED",
+      "statement": "S4",
+      "decisionKey": "MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED",
+      "ownerDecisionRef": "OD-S6-MULTI-SCHOOL-CONTESTED-01",
+      "requires": [],
+      "title": "Authorize bounded multi-school disclosure & S6-D2P3-EXT tie-break (winner: null, netting: false) for W3-GATED-01-COMBO_15 (with THACH_TRUNG_AN_NGOC_MENH guard), W3-DISP-23-DINGGUI_25 (distinct formationName 'Minh Loc Am Loc (Toan Thu)', non-netting with am_loc:1, internal tokens scrubbed), FD-V11A (with THAT_SAT_TRIEU_DAU_MENH guard + optional _quan_loc:1), and menh-VCD-only FD-V05A & FD-V38B (strictly gated on SEC-03 VCD Menh extension + A-CORR-04 D-5 non-occupancy synthesis guard; quan_loc stays WITHHELD); keep W3-DISP-24-DINGFU_02 CONTESTED/WITHHELD (winner: null).",
+      "authorizedDefinitions": [
+        {
+          "definitionId": "W3-GATED-01-COMBO_15",
+          "formationId": "combo_15",
+          "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
+          "disposition": "ADOPT",
+          "publicUnitId": "P3:formation:thach_trung_an_ngoc:1",
+          "anchorPalaceGuard": "THACH_TRUNG_AN_NGOC_MENH",
+          "requiredCrossKeys": [
+            "MDC-D2/1#D2-STRUCT",
+            "MDC-D2/1#D2-DIGEST",
+            "MDC-D2/1#D2-UNIT",
+            "MDC-D3/1#L-10",
+            "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+            "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+            "MDC-SCOPE006-FORM/2#S6-D3-NATAL"
+          ]
+        },
+        {
+          "definitionId": "W3-DISP-23-DINGGUI_25",
+          "formationId": "dinggui-25",
+          "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
+          "disposition": "ADOPT",
+          "publicUnitId": "P3:formation:minh_loc_am_loc_w1:1",
+          "requiredCrossKeys": [
+            "MDC-D2/1#D2-STRUCT",
+            "MDC-D2/1#D2-DIGEST",
+            "MDC-D2/1#D2-UNIT",
+            "MDC-D3/1#L-10",
+            "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+            "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+            "MDC-SCOPE006-FORM/2#S6-D3-NATAL"
+          ]
+        },
+        {
+          "definitionId": "FD-V11A",
+          "formationId": "combo_11",
+          "definitionDigestV1": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
+          "disposition": "ADOPT",
+          "publicUnitId": "P3:formation:that_sat_trieu_dau:1",
+          "anchorPalaceGuard": "THAT_SAT_TRIEU_DAU_MENH",
+          "requiredCrossKeys": [
+            "MDC-D2/1#D2-STRUCT",
+            "MDC-D2/1#D2-DIGEST",
+            "MDC-D2/1#D2-UNIT",
+            "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+            "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+            "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+            "MDC-SCOPE006-FORM/2#S6-SP01-KONG"
+          ]
+        },
+        {
+          "definitionId": "FD-V05A",
+          "formationId": "combo_05",
+          "definitionDigestV1": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
+          "disposition": "ADOPT_MENH_VCD_ONLY_GATED_ON_SEC03",
+          "publicUnitId": "P3:formation:nhat_nguyet_tinh_minh:1",
+          "anchorPalaceGuard": "NHAT_NGUYET_TINH_MINH_MENH",
+          "menhOnly": true,
+          "quanLocWithheld": true,
+          "requiresSec03VcdMenhGuard": true,
+          "requiredCrossKeys": [
+            "MDC-D2/1#D2-STRUCT",
+            "MDC-D2/1#D2-DIGEST",
+            "MDC-D2/1#D2-UNIT",
+            "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+            "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+            "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+            "MDC-SCOPE006-FORM/2#S6-SP01-KONG"
+          ]
+        },
+        {
+          "definitionId": "FD-V38B",
+          "formationId": "combo_38",
+          "definitionDigestV1": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
+          "disposition": "ADOPT_MENH_VCD_ONLY_GATED_ON_SEC03",
+          "publicUnitId": "P3:formation:nhat_nguyet_dong_lam:1",
+          "anchorPalaceGuard": "NHAT_NGUYET_DONG_LAM_MENH",
+          "menhOnly": true,
+          "quanLocWithheld": true,
+          "requiresSec03VcdMenhGuard": true,
+          "requiredCrossKeys": [
+            "MDC-D2/1#D2-STRUCT",
+            "MDC-D2/1#D2-DIGEST",
+            "MDC-D2/1#D2-UNIT",
+            "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+            "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+            "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+            "MDC-SCOPE006-FORM/2#S6-SP01-KONG"
+          ]
+        }
+      ],
+      "failClosedHeldDefinitions": [
+        {
+          "definitionId": "W3-DISP-24-DINGFU_02",
+          "formationId": "dingfu-02",
+          "definitionDigestV1": "923dd2c708917583a3ea3bcafb655c80c82463586b26d9755cca7cd7cce3a7c5",
+          "disposition": "KEEP_FAIL_CLOSED_CONTESTED_WITHHELD",
+          "reason": "Active W1_QUANSHU vs TRUNG_CHAU schoolProfiles evaluate to CONTESTED (SCHOOL_PROFILE_DISAGREEMENT) on Vu Khuc route while unanimity intersection (Thien Phu@Tai Bach Mui) has 0 charts with vu_khuc in menh or tai_bach; never silence TRUNG_CHAU (winner: null)"
+        }
+      ]
+    },
+    {
+      "id": "S9-COMBO19-MENH-ANCHOR",
+      "statement": "S5",
+      "decisionKey": "MDC-SCOPE009-FORM/1#S9-COMBO19-MENH-ANCHOR",
+      "ownerDecisionRef": "OD-S6-COMBO19-ANCHOR-01",
+      "requires": [],
+      "title": "Authorize bounded target: menh anchor for FD-P3-19 (combo_19 Loc Ma Giao Tri) with mandatory q3-t1-ma.txt (3.30. Thien Ma) palace-omission and non-netting companion-breaker (Tu Ma, Phu Thi Ma, Cung Do Ma) disclosure and verified disk witnesses (POS 1974-01-26 h=12, Tu Ma breaker 1974-02-15 h=12 per A-CORR-02).",
+      "authorizedDefinitions": [
+        {
+          "definitionId": "FD-P3-19",
+          "formationId": "combo_19",
+          "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
+          "disposition": "ADOPT",
+          "publicUnitId": "P3:formation:loc_ma_giao_tri:1",
+          "requiredCrossKeys": [
+            "MDC-D2/1#D2-STRUCT",
+            "MDC-D2/1#D2-DIGEST",
+            "MDC-D2/1#D2-UNIT",
+            "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+            "MDC-SCOPE006-FORM/2#S6-D2P8-OPS"
+          ]
+        }
+      ],
+      "failClosedHeldDefinitions": []
+    }
+  ]
+}

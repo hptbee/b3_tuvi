@@ -1,0 +1,51 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "One-off AUTHORITY_V2 scope extension scope-009 adding MDC-SCOPE009-FORM/1 (5 keys), MDC-LEVELC-MAJOR/2 (4 keys), MDC-MENH-RULE-E-NONNET/1 (1 key), MDC-P2BR-DN-EXT/1 (1 key), and MDC-CT13-06-J1-SUP/1 (1 key) atop scope-008 (previousScopeSha256: 192942cf22789a28618114e292705ce22dcb7b0b09ec956b8edb110252693021; reviewedCommit: 896e75511fd21a9242bb45ee1e787dc72f53504a; 12 net-new keys, total active keys after Base-Move PR B = 86 = 2 V1 + 84 V2), authorized under the Owner 2026-12-30 written delegation (OWNER-DELEGATION-2026-12-30 / Issue #1149 comment 8207144479). The generic reusable scope-extension mechanism stays PROPOSED.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-DEL-CARBON-PHASE13-01",
+    "url": "https://github.com/hptbee/b3_tuvi/issues/1149#issuecomment-8207144479",
+    "verbatim": "Owner Campaign Delegation Audit-Trail Record: `AUTHORITY_V2` Scope-009 Authorization (`MDC-SCOPE009-FORM/1`, `MDC-LEVELC-MAJOR/2`, `MDC-MENH-RULE-E-NONNET/1`, `MDC-P2BR-DN-EXT/1`, and `MDC-CT13-06-J1-SUP/1` — 12 net-new globally unique decision keys)\n\nRelay and authorship disclosure (`AGENTS.md`): Posted by Antigravity Single Main Orchestrator (Anti1) as an audit-trail record of the Owner's (`hptbee`) written Antigravity chat instruction on 2026-12-30 (`OWNER-DELEGATION-2026-12-30`, verbatim directive excerpt: \"The owner explicitly authorizes Anti 1 to execute Phase 13 continuously without waiting for routine owner confirmation. Continue using Gemini Carbon High as the delegated domain decision reviewer, following the established Scope-006, Scope-007 and Scope-008 governance processes. This delegation applies to: Scope-009 ...\"). The Owner delegated eligible Scope-009 domain decisions in writing and did NOT personally author individual option selections on GitHub. All specific option dispositions summarized below are AI choices made by Carbon High (`gemini-4-carbon-high`, provider `google`) via paired independent `PRIMARY_ANALYSIS` and `INDEPENDENT_ADVERSARIAL_REVIEW` sessions under `AI_DELEGATED_DOMAIN_DECISION`, NOT Owner-authored option statements. A GitHub comment or merge under shared credentials is an audit trail, not cryptographic proof of human identity.\n\nReviewed pre-adoption baseline commit on `origin/main` and PR A Commit 1:\n- Pre-adoption `origin/main`: `6400db6503a9a2b5ae59748a19b5292aff7e6d5c` (post Phase 13 PRs `#1196`, `#1197`, `#1198`)\n- PR A Commit 1 (`reviewedCommit`): `896e75511fd21a9242bb45ee1e787dc72f53504a`\n- Delegation record: `docs/planning/adoption/OD-DEL-CARBON-PHASE13-01.decision.md` (`instructionId: OWNER-DELEGATION-2026-12-30`, LF SHA-256 `6f6ce596cfabe0bcbde85e9e6357f808099a2f3cd3a40b1fccaae33e5c3e0516`)\n\nPaired independent `gemini-4-carbon-high` review sessions (exact conversation IDs, derived `agentId`s, transcript SHA-256s, and committed LF SHA-256s):\n1. `MDC-SCOPE009-FORM/1` (`5` keys: `#S9-HOIHOP-TPTC`, `#S9-PREFACE-BREAKERS`, `#S9-BARE-LOC-TON`, `#S9-MULTI-SCHOOL-CONTESTED`, `#S9-COMBO19-MENH-ANCHOR`; `8 ADOPT` vs `5 KEEP FAIL-CLOSED`):\n   - Primary Analysis (`conversation://883f7c11-37ac-4192-92a0-9fa1314b8f9a`, `agentId: a94b4b309a691d957`, transcript SHA-256 `f58dbe9c80157c872c33b7824c881fc2a16ab24e61a7592b5d62c62b7cf6d8a5`): `docs/planning/adoption/records-2026-12-30/PHASE13-SCOPE009-FORM.primary-analysis.md` (LF SHA-256 `8f5b14c171fd8ba75641684d750d125bfe1b5bb0f95935a1207fd6e911470e40`)\n   - Adversarial Review (`conversation://0fadbef7-b8da-4d6d-a07d-8d169c2c1357`, `agentId: ae188a6e09205c6aa`, transcript SHA-256 `13dab52f0e77884ffbd992918d87394720d2e7c33ee3380a906e79a569d8d165`): `docs/planning/adoption/records-2026-12-30/PHASE13-SCOPE009-FORM.adversarial-review.md` (LF SHA-256 `cc27756855c87aedc564718c9253fb423703d29922da00224569a87a7ae41158`)\n   - Contract & Spec: `DECISION_CONTRACT_SCOPE009_FORM_V1.md` (`39e801abe0282dab202e024e4fc091cd1ee338a184fc5502b9efc947f193cd49`) + `scope009-form-decisions.v1.json` (`085655baa09c0a95f9a5ee89dc3ab2226bac3a6455ac72f6a4310501adfbd4ea`)\n2. `MDC-LEVELC-MAJOR/2` (`4` keys: `#OD-MAJ-FALLBACK-01`, `#OD-MAJ-FALLBACK-PEER-01`, `#OD-MAJ-FALLBACK-CLEANROOM-01`, `#OD-MAJ-FALLBACK-NEGCTRL-01`), `MDC-MENH-RULE-E-NONNET/1` (`#OD-MENH-RULE-E-NONNET-01`), `MDC-P2BR-DN-EXT/1` (`#OD-P2BR-DN-TY-NGO-3PAL-01`, strict 3-palace set `{phu_the, dien_trach, phu_mau}`), and `MDC-CT13-06-J1-SUP/1` (`#OD-J1-IZTRO-SUP-EXCERPTS-01`, 5 clean supporting clause groups from MIT `iztro`; inert `j1-contract-proposal.v1.json` untouched):\n   - Primary Analysis (`conversation://c756eff2-3076-4385-8741-cb3ea950c74a`, `agentId: a778130b6f994671a`, transcript SHA-256 `56490db83772442a22fa404b52093dd462fb29b6e5ffb7146e06b5d97c207954`): `docs/planning/adoption/records-2026-12-30/PHASE13-SCOPE009-CONTRACTS.primary-analysis.md` (LF SHA-256 `f04b6cac13a0a643903caa112f48b880b1a39ae8f105778b89bd88f65db23131`)\n   - Adversarial Review (`conversation://d8041991-2038-4aa3-9733-00949897e645`, `agentId: a474f78c0e8d4e9b5`, transcript SHA-256 `1ba1bdfe3f561d34465cc0470f831f88bc3fb609a4a09509aaa26f68503d6576`): `docs/planning/adoption/records-2026-12-30/PHASE13-SCOPE009-CONTRACTS.adversarial-review.md` (LF SHA-256 `971ea039a889d1b35be494ebde769fae5d8cd80320a931d701d730c85f4bd1f5`)\n\nNon-delegable boundaries strictly preserved (UNCHANGED / FAIL-CLOSED):\n- `Q-BR-01a` (`OD-D1D6-P2-01a`), `DN_BOUNDARY_OPEN` (10 intermediate hours, `OD-D1D6-P2-01` Q3), `OD-SUPBR-EXT-01`, `OD-SUP-KV-01`, `OD-SUP-QUANTITY-01`, `B3-ADJ-v1-016`, `GATE-PLATE-NAJ-03`, `GATE-HIST-AUTH-04`, `OD-RIGHTS-WIKISOURCE-02`, `OD-SRC-TB-01`, `FD-01` / `FD-P3-27` / `W3-GATED-04-DINGGUI-01` / `FD-P3-25` / `W3-DISP-24-DINGFU_02`, `expertVerified: false`, `sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED`, `claimedReleasedDelta: 0` across both Adoption PR A and Base-Move PR B.\n\n",
+    "recordedBy": "Antigravity orchestrator audit-trail relay of the Owner 2026-12-30 written delegation and Carbon High AI_DELEGATED_DOMAIN_DECISION selections; the GitHub comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-SCOPE009-FORM/1",
+      "decisions": [
+        "S9-HOIHOP-TPTC",
+        "S9-PREFACE-BREAKERS",
+        "S9-BARE-LOC-TON",
+        "S9-MULTI-SCHOOL-CONTESTED",
+        "S9-COMBO19-MENH-ANCHOR"
+      ]
+    },
+    {
+      "contractId": "MDC-LEVELC-MAJOR/2",
+      "decisions": [
+        "OD-MAJ-FALLBACK-01",
+        "OD-MAJ-FALLBACK-PEER-01",
+        "OD-MAJ-FALLBACK-CLEANROOM-01",
+        "OD-MAJ-FALLBACK-NEGCTRL-01"
+      ]
+    },
+    {
+      "contractId": "MDC-MENH-RULE-E-NONNET/1",
+      "decisions": [
+        "OD-MENH-RULE-E-NONNET-01"
+      ]
+    },
+    {
+      "contractId": "MDC-P2BR-DN-EXT/1",
+      "decisions": [
+        "OD-P2BR-DN-TY-NGO-3PAL-01"
+      ]
+    },
+    {
+      "contractId": "MDC-CT13-06-J1-SUP/1",
+      "decisions": [
+        "OD-J1-IZTRO-SUP-EXCERPTS-01"
+      ]
+    }
+  ]
+}

@@ -5,12 +5,14 @@ import { classifyApplicability } from '../interpretationV3/applicability.js';
 import { mergeReadings, capBySource, isPositive, kleeneOr } from '../formationsV3/status.js';
 import { createHash } from 'node:crypto';
 import { types } from 'node:util';
+import { activeDecisions, decisionLanes, DECISION_LANES } from './authority.js';
 import {
     INTERPRETATION_HOLD,
     PUBLICATION,
     SCOPE006_KEY_SUFFIXES,
     SCOPE006_V1_KEYS,
     SCOPE006_V2_KEYS,
+    SCOPE009_STAGED_KEYS,
     v2ActiveStagedKeys,
 } from './d245Contracts.js';
 import { DK } from './contracts.js';
@@ -212,6 +214,163 @@ export function isScope007FormationAuthorized(definition, authority = null) {
     if (!profile || defDigest !== profile.definitionDigestV1) return false;
     const activeKeys = v2ActiveStagedKeys(authority);
     return profile.requiredAuthorityKeys.every((k) => activeKeys.has(k));
+}
+
+/**
+ * Scope-009 additive formation profiles (separate from SCOPE006_DEFINITION_PROFILES which stays frozen at 29 entries and
+ * isScope006CapabilityAuthorized which continues returning false for all Category-C profiles).
+ * Contains STRICTLY the 8 unlockable Category-C formations under MDC-SCOPE009-FORM/1 (reconciled with A-CORR-01..06);
+ * the 5 fail-closed held definitions (FD-01, FD-P3-27, W3-GATED-04-DINGGUI-01, FD-P3-25, W3-DISP-24-DINGFU_02) are
+ * deliberately excluded and always return false from isScope009FormationAuthorized.
+ */
+export const SCOPE009_DECISION_KEYS = SCOPE009_STAGED_KEYS;
+
+export const SCOPE009_FAIL_CLOSED_HELD_IDS = Object.freeze([
+    'FD-01',
+    'FD-P3-27',
+    'W3-GATED-04-DINGGUI-01',
+    'FD-P3-25',
+    'W3-DISP-24-DINGFU_02',
+]);
+
+const SCOPE009_BASE_D2_KEYS = Object.freeze([DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT]);
+
+export const SCOPE009_DEFINITION_PROFILES = deepFreeze({
+    'FD-06': {
+        definitionId: 'FD-06',
+        formationId: 'combo_03',
+        definitionDigestV1: 'c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672',
+        rulingKey: DK.S9_HOIHOP_TPTC,
+        requiredAuthorityKeys: [...SCOPE009_BASE_D2_KEYS, DK.S6_D2P5_HOIHOP, DK.S9_HOIHOP_TPTC],
+        requiresL10: false,
+        requiresMarkersKnown: false,
+        menhOnly: false,
+        requiresSec03VcdMenhGuard: false,
+    },
+    'W3-PURE-06-DINGFU-03': {
+        definitionId: 'W3-PURE-06-DINGFU-03',
+        formationId: 'dingfu-03',
+        definitionDigestV1: '838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8',
+        rulingKey: DK.S9_BARE_LOC_TON,
+        requiredAuthorityKeys: [...SCOPE009_BASE_D2_KEYS, DK.S6_D2P3_EXT, DK.S6_D2P8_OPS, DK.S9_BARE_LOC_TON],
+        requiresL10: false,
+        requiresMarkersKnown: false,
+        menhOnly: false,
+        requiresSec03VcdMenhGuard: false,
+    },
+    'W3-GATED-01-COMBO_15': {
+        definitionId: 'W3-GATED-01-COMBO_15',
+        formationId: 'combo_15',
+        definitionDigestV1: '177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98',
+        rulingKey: DK.S9_MULTI_SCHOOL_CONTESTED,
+        requiredAuthorityKeys: [...SCOPE009_BASE_D2_KEYS, DK.S6_D2P3_EXT, DK.S6_D2P8_OPS, DK.S6_D3_NATAL, DK.S9_MULTI_SCHOOL_CONTESTED],
+        requiresL10: true,
+        requiresMarkersKnown: false,
+        menhOnly: false,
+        requiresSec03VcdMenhGuard: false,
+    },
+    'W3-DISP-23-DINGGUI_25': {
+        definitionId: 'W3-DISP-23-DINGGUI_25',
+        formationId: 'dinggui-25',
+        definitionDigestV1: '3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674',
+        rulingKey: DK.S9_MULTI_SCHOOL_CONTESTED,
+        requiredAuthorityKeys: [...SCOPE009_BASE_D2_KEYS, DK.S6_D2P3_EXT, DK.S6_D2P8_OPS, DK.S6_D3_NATAL, DK.S9_MULTI_SCHOOL_CONTESTED],
+        requiresL10: true,
+        requiresMarkersKnown: false,
+        menhOnly: false,
+        requiresSec03VcdMenhGuard: false,
+    },
+    'FD-V11A': {
+        definitionId: 'FD-V11A',
+        formationId: 'combo_11',
+        definitionDigestV1: 'b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e',
+        rulingKey: DK.S9_MULTI_SCHOOL_CONTESTED,
+        requiredAuthorityKeys: [...SCOPE009_BASE_D2_KEYS, DK.S6_D2P3_EXT, DK.S6_D2P7_PREFACE, DK.S6_D2P8_OPS, DK.S6_SP01_KONG, DK.S9_MULTI_SCHOOL_CONTESTED],
+        requiresL10: false,
+        requiresMarkersKnown: true,
+        menhOnly: false,
+        requiresSec03VcdMenhGuard: false,
+    },
+    'FD-V05A': {
+        definitionId: 'FD-V05A',
+        formationId: 'combo_05',
+        definitionDigestV1: '1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed',
+        rulingKey: DK.S9_MULTI_SCHOOL_CONTESTED,
+        requiredAuthorityKeys: [...SCOPE009_BASE_D2_KEYS, DK.S6_D2P3_EXT, DK.S6_D2P7_PREFACE, DK.S6_D2P8_OPS, DK.S6_SP01_KONG, DK.S9_MULTI_SCHOOL_CONTESTED],
+        requiresL10: false,
+        requiresMarkersKnown: true,
+        menhOnly: true,
+        requiresSec03VcdMenhGuard: true,
+    },
+    'FD-V38B': {
+        definitionId: 'FD-V38B',
+        formationId: 'combo_38',
+        definitionDigestV1: '531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a',
+        rulingKey: DK.S9_MULTI_SCHOOL_CONTESTED,
+        requiredAuthorityKeys: [...SCOPE009_BASE_D2_KEYS, DK.S6_D2P3_EXT, DK.S6_D2P7_PREFACE, DK.S6_D2P8_OPS, DK.S6_SP01_KONG, DK.S9_MULTI_SCHOOL_CONTESTED],
+        requiresL10: false,
+        requiresMarkersKnown: true,
+        menhOnly: true,
+        requiresSec03VcdMenhGuard: true,
+    },
+    'FD-P3-19': {
+        definitionId: 'FD-P3-19',
+        formationId: 'combo_19',
+        definitionDigestV1: 'd41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212',
+        rulingKey: DK.S9_COMBO19_MENH_ANCHOR,
+        requiredAuthorityKeys: [...SCOPE009_BASE_D2_KEYS, DK.S6_D2P3_EXT, DK.S6_D2P8_OPS, DK.S9_COMBO19_MENH_ANCHOR],
+        requiresL10: false,
+        requiresMarkersKnown: false,
+        menhOnly: false,
+        requiresSec03VcdMenhGuard: false,
+    },
+});
+
+function hasV2ActiveDecision(authority, key) {
+    let lanes = null;
+    let keys = new Set();
+    try { lanes = decisionLanes(authority); } catch { lanes = null; }
+    if (!lanes || !Object.hasOwn(lanes, key) || lanes[key] !== DECISION_LANES.V2) return false;
+    try { keys = activeDecisions(authority); } catch { keys = new Set(); }
+    return keys.has(key);
+}
+
+/**
+ * Authorization check for additive Scope-009 formations (strictly the 8 unlockable profiles in SCOPE009_DEFINITION_PROFILES).
+ * Requires exact canonicalDefDigest match, source_bound usage, ALL required AUTHORITY_V2 staged keys (plus MDC-D3/1#L-10 in V2
+ * lane where requiresL10 is true), and all fail-closed invariants (plain non-Proxy ctx, banned conventions, undefined_set breakers,
+ * markersKnown for SP01 profiles, explicit menh anchor AND SEC-03 VCD-Mệnh guard verification on FD-V05A & FD-V38B).
+ * Never unlocks any of the 5 held fail-closed definitions.
+ */
+export function isScope009FormationAuthorized(definition, authority = null, ctx = {}) {
+    const defDigest = canonicalDefDigest(definition);
+    if (!defDigest || !isStr(definition?.definitionId) || (definition.usage !== undefined && definition.usage !== 'source_bound')) return false;
+    const profile = Object.hasOwn(SCOPE009_DEFINITION_PROFILES, definition.definitionId)
+        ? SCOPE009_DEFINITION_PROFILES[definition.definitionId]
+        : null;
+    if (!profile || defDigest !== profile.definitionDigestV1) return false;
+    if (opsOf(definition).size === 0) return false;
+
+    if (ctx === null || typeof ctx !== 'object' || types.isProxy(ctx) || Array.isArray(ctx)) return false;
+    const ctxProto = Object.getPrototypeOf(ctx);
+    if (ctxProto !== Object.prototype && ctxProto !== null) return false;
+    if (hasProxyOrAccessorDeep(ctx)) return false;
+
+    if (ctx.usage !== undefined && ctx.usage !== 'source_bound') return false;
+    if (ctx.hasBreakingOrBeneficUndefinedSet === true) return false;
+    if (ctx.brContest === true || ctx.nonMenhBrightness === true || ctx.isD5TuTuc === true) return false;
+    if (ctx.conventions !== undefined) {
+        if (!Array.isArray(ctx.conventions)) return false;
+        if (ctx.conventions.some((c) => !isStr(c) || SCOPE006_BANNED_CONVENTIONS.includes(c))) return false;
+    }
+    if (profile.requiresMarkersKnown && ctx.markersKnown !== true) return false;
+    if (profile.menhOnly && ctx.anchorPalaceId !== 'menh') return false;
+    if (profile.requiresSec03VcdMenhGuard && ctx.sec03VcdMenhGuardVerified !== true) return false;
+
+    const activeKeys = v2ActiveStagedKeys(authority);
+    if (!profile.requiredAuthorityKeys.every((k) => activeKeys.has(k))) return false;
+    if (profile.requiresL10 && !hasV2ActiveDecision(authority, DK.L10)) return false;
+    return true;
 }
 
 function buildScope006DelegatedAllowlists(contractVersion) {

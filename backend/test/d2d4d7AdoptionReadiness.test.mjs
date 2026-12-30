@@ -84,6 +84,7 @@ test('scope-004 records AI-delegated V2 files & pins for MDC-D2/1, MDC-D4/1, MDC
         'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json',
         'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json',
         'docs/planning/adoption/v2/AUTHORITY_V2.scope-008.json',
+        'docs/planning/adoption/v2/AUTHORITY_V2.scope-009.json',
     ]);
     for (const p of ['docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json', 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json']) {
         const ext = JSON.parse(read(p));
@@ -97,6 +98,7 @@ test('scope-004 records AI-delegated V2 files & pins for MDC-D2/1, MDC-D4/1, MDC
     assert.equal(existsSync(join(root, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json')), true);
     assert.equal(existsSync(join(root, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json')), true);
     assert.equal(existsSync(join(root, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-008.json')), true);
+    assert.equal(existsSync(join(root, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-009.json')), true);
     for (const name of ['D2', 'D4', 'D7']) {
         const staged = read(`${PENDING}/${name}/${name}.adoption.v2.staged.json`);
         assert.equal(pins.includes(lfSha(staged)), false, name);

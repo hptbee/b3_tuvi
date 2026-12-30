@@ -1,0 +1,52 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "P2BR-DN-EXT-DFR/1",
+  "contract": "MDC-P2BR-DN-EXT/1",
+  "adoptionName": "P2BR-DN-EXT",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "about": "Narrow extension of unaltered DN-AGREE/1 (Ty = 1 NIGHT, Ngo = 7 DAY; all 10 intermediate hours 2..6 and 8..12 strictly UNRESOLVED DN_BOUNDARY_OPEN) + COMBINED combinedThaiDuongLeaf (B_DAY = ['廟','旺'], B_NIGHT = ['陷']) strictly to the 3 non-Menh palaces ['phu_the', 'dien_trach', 'phu_mau'], explicitly excluding quan_loc (J2:740 single-letter 入廟 ['M'] yields 0/144 MATCH dead), forbidding ['M'] -> ['M','V'] grade inflation, enforcing MDC-P2-SCOPE1 solo-vs-cohost separation and verbatim SECTION_SCOPE_NOTICES.phu_mau + J2:818 two-luminary non-evaluation disclosure.",
+  "decisions": [
+    {
+      "id": "OD-P2BR-DN-TY-NGO-3PAL-01",
+      "statement": "S1",
+      "decisionKey": "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01",
+      "requires": [],
+      "title": "Extend unaltered DN-AGREE/1 (Ty=1 NIGHT, Ngo=7 DAY; 0 change to 10 intermediate hours DN_BOUNDARY_OPEN) + combinedThaiDuongLeaf strictly to the 3 non-Menh palaces {phu_the, dien_trach, phu_mau}, explicitly excluding quan_loc (0/144 MATCH on J2:740 single-letter ['M']), forbidding ['M'] -> ['M','V'] inflation on J2:740 / J2:768 Limb 1 / J2:822 Limb 1, enforcing MDC-P2-SCOPE1 solo-vs-cohost bounds, verbatim SECTION_SCOPE_NOTICES.phu_mau + J2:818 non-evaluation disclosure, OD-INTERP-02 unsoftened polarity, and Rule G non-deterministic framing.",
+      "strictBoundaryRule": {
+        "allowedPalaces": [
+          "phu_the",
+          "dien_trach",
+          "phu_mau"
+        ],
+        "excludedPalaces": [
+          "quan_loc"
+        ],
+        "allowedHourBranches": [
+          1,
+          7
+        ],
+        "intermediateHoursUnresolved": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "dnBoundaryOpenUnchanged": true,
+        "singleLetterMInflationForbidden": true,
+        "requiresScope1CohostSeparation": true,
+        "requiresPhuMauSectionScopeNotice": true,
+        "requiresJ2818NonEvaluationDisclosure": true
+      }
+    }
+  ]
+}

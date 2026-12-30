@@ -1,0 +1,50 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "MAJ-LEVELC-DFR/2",
+  "contract": "MDC-LEVELC-MAJOR/2",
+  "adoptionName": "MAJ-LEVELC-V2",
+  "supersedes": "MDC-LEVELC-MAJOR/1",
+  "supersedesScope": "OVERLAPPING_MAJOR_CELLS_SUPPRESSION_RULE_ONLY",
+  "status": "PROPOSED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "claimedReleasedDelta": 0,
+  "about": "Narrow controlled derived_fallback contract for the 8 MAJOR_LEVELC_DERIVED_UNIT_IDS cells (mirroring MDC-LEVELC/2) with two-layer gating: (1) pure zero-I/O v3Policy.js per-cell lift of MAJOR_LEVELC_OVERLAP_HELD strictly once that cell's :1 card moves off all 8 frozen pre-fallback digests onto an AI-reviewed concise complement revision (< 600 words) with zero absence-claim match across all servedTexts (including conditionVi and sourceExplanationVi); and (2) v3Runtime.js 4-key AUTHORITY_V2 majLevelC2Active gate serving derived_fallback strictly when explicitResults.length > 0 && explicitResults.every(r => r.conventionFree === true && r.result === 'DOES_NOT_APPLY'). Preserves claimedReleasedDelta === 0 across Adoption PR A and Base-Move PR B.",
+  "decisions": [
+    {
+      "id": "OD-MAJ-FALLBACK-01",
+      "statement": "S1",
+      "decisionKey": "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01",
+      "requires": [],
+      "title": "Authorize runtime derived_fallback serving of an upgraded major Level-C :1 card strictly when all 4 MDC-LEVELC-MAJOR/2 keys are active in AUTHORITY_V2 and explicitResults.length > 0 && explicitResults.every(r => r.conventionFree === true && r.result === 'DOES_NOT_APPLY'), tagged with typed regime: 'derived_fallback' (explicitRulePresent: false); suppress :1 fallback fail-closed on overlapping cells when majLevelC2Active is false."
+    },
+    {
+      "id": "OD-MAJ-FALLBACK-PEER-01",
+      "statement": "S2",
+      "decisionKey": "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-PEER-01",
+      "requires": [
+        "OD-MAJ-FALLBACK-01"
+      ],
+      "title": "Preserve isFormationRecord / formation_peer non-suppression (peerPolicy { precedence: 'NONE', netting: false, suppression: false, polarityRead: false }) and align all backend regime consumers (v3Runtime.js, derivedMajorBasis.js, releasedSynthesisSections.js, temporalNatalOverlay.js, sharedTemporalDisplay.js, deepStarPalaceInteractions.js, supportingExp4Prepared.js, check-v3-reachability.mjs, check-v3-prose-hygiene.mjs) so major derived_fallback never enters explicitCellKeys."
+    },
+    {
+      "id": "OD-MAJ-FALLBACK-CLEANROOM-01",
+      "statement": "S3",
+      "decisionKey": "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01",
+      "requires": [
+        "OD-MAJ-FALLBACK-01"
+      ],
+      "title": "Keep v3Policy.js pure/zero-I/O and lift MAJOR_LEVELC_OVERLAP_HELD strictly per cell only when that cell's :1 record is eligible, moved off all 8 frozen pre-fallback contentDigests, satisfies concise clean-room template (< 600 words, OD-SRC-TB-01 zero Tan Bien prose, OD-INTERP-01/02 polarity preservation, Rule G non-certainty, zero scoring, fresh b3-release-policy/3 review), and has zero absence-claim match across all servedTexts (including conditionVi and sourceExplanationVi)."
+    },
+    {
+      "id": "OD-MAJ-FALLBACK-NEGCTRL-01",
+      "statement": "S4",
+      "decisionKey": "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-NEGCTRL-01",
+      "requires": [
+        "OD-MAJ-FALLBACK-01"
+      ],
+      "title": "Unconditionally exclude derived_fallback whenever any authorized explicit major record on the cell returns EXCLUDED (even convention-free), undetermined (failed execution, null, thrown error, non-empty conventions, EX-1/CO-1), CONTESTED, UNRESOLVED, or not_evaluable; preserve truthful no_applicable or not_evaluable responses."
+    }
+  ]
+}

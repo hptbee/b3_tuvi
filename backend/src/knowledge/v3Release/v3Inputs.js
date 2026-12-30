@@ -2700,9 +2700,7 @@ export const v3V2DelegatedPathFor=id=>`docs/planning/adoption/v2/${contractName(
 const v2GenesisScopes=readRaw=>{const t=lfRead(readRaw,V3_V2_CITATION.genesisPath);if(t===null||sha256Hex(t)!==V3_V2_CITATION.genesisSha256)return null;
  try{const g=parseStrictJson(t);return g.schema==='b3.domain-authority-v2-genesis/1'&&g.lane==='AUTHORITY_V2'&&Array.isArray(g.contracts)?g.contracts:null;}catch{return null;}};
 // Add-only AUTHORITY_V2 scope extensions as pure data; equal to authorityV2.js V2_SCOPE_EXTENSIONS (asserted by
-// domainAuthorityV2ScopeExtension.test.mjs). Four one-off entries: scope-001 for MDC-P2BR/1 (OD-D1D6-P2-02), scope-002 for
-// MDC-SUPCTX/1 (OD-SUPCTX-W7-01), scope-003 for Tier-1 MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPGRP/1 (OD-SUP-TIER1-01), and scope-004
-// for Cluster-94, D2/D4/D7, and Level C (OD-DOM-CLUSTERS-94-01).
+// domainAuthorityV2ScopeExtension.test.mjs). Nine add-only entries: scope-001 through scope-009 (OD-DEL-CARBON-PHASE13-01).
 // This build-time mirror is WEAKER than the runtime check (see v2Scopes below); serving still requires the runtime capability at the accepted base.
 export const V3_V2_SCOPE_EXTENSIONS=Object.freeze([
  Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json',sha256:'e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089'}),
@@ -2712,7 +2710,8 @@ export const V3_V2_SCOPE_EXTENSIONS=Object.freeze([
  Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json',sha256:'7250ac801a3287b660cc5080c5c94d1340ba3190f262f30df81b73c92a271577'}),
  Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-006.json',sha256:'a5f8362242c57d8e37bb97bda5eb5990d3111736db4565c5d0bcada427009bf9'}),
  Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json',sha256:'453d81bcdaadcefd46782526f622a330464bb790ca52c8555401905b8878b50d'}),
- Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-008.json',sha256:'192942cf22789a28618114e292705ce22dcb7b0b09ec956b8edb110252693021'})]);
+ Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-008.json',sha256:'192942cf22789a28618114e292705ce22dcb7b0b09ec956b8edb110252693021'}),
+ Object.freeze({path:'docs/planning/adoption/v2/AUTHORITY_V2.scope-009.json',sha256:'cfe4d98fc76427ac30ff4e6e0967413b97e69ab946ebf47fb0171f6aae4c670b'})]);
 /**
  * Genesis scopes followed by each pinned extension with its exact bytes, in order; the first invalid extension ends the chain.
  * This mirror deliberately validates LESS than authorityV2.js parseV2ScopeExtension / effectiveV2Scope: it checks only the pinned bytes,
