@@ -23,7 +23,8 @@
     "docs/knowledge/research/v3-p2-major-p12b-j2-expansion/units.json": "6cdbf2dc75d8de0f211b09ca9659de91410917d803ec213ee228e2e231cb4c41",
     "docs/knowledge/research/v3-p2-major-p13c1-co1-nonnet/units.json": "f19e682aa0544c4059346e0e776f4e7c4cda35228592b4dca071a9aab81aa523",
     "docs/knowledge/research/v3-p2-major-p13c2-co1-nonnet/units.json": "f7c7ffdf1fa60be2d4929fdbbe3944b43e6561ee85c86fc0a280abba1539ff43",
-    "docs/knowledge/research/v3-p2-major-p13c3-co1-nonnet/units.json": "ba5c0bd3fcfcded48da82b09118d8bba13dcc9ac4efe5757c17cb1a889fd8cfa"
+    "docs/knowledge/research/v3-p2-major-p13c3-co1-nonnet/units.json": "ba5c0bd3fcfcded48da82b09118d8bba13dcc9ac4efe5757c17cb1a889fd8cfa",
+    "docs/knowledge/research/v3-p2-major-p13e1-menh/units.json": "5a168145afb607b08645bee3d16dd9270019d9296c5521bd87928f0d123c793a"
   },
   "families": [
     {
@@ -1157,6 +1158,89 @@
         "P2:thien_dong:phuc_duc:5": "9986567f2bd2c36a5a59e4b53e2b22aa7f2b26f35855748183b7822fa075981b",
         "P2:that_sat:thien_di:9": "78871274de4976bb98187819dad642c8392dae2e9fb9a21369814d4ec80f5f31",
         "P2:tham_lang:phu_mau:2": "cf1f2ce6020e65e40ebdb710d7b1650cf6d84ba17ca483bd4373fc5c9bedeb27"
+      }
+    },
+    {
+      "id": "major-p13e1-menh",
+      "sourceKind": "MAJOR_CT13_EXPLICIT",
+      "packetRef": "docs/knowledge/research/v3-p2-major-p13e1-menh/units.json",
+      "unitsSha256": "5a168145afb607b08645bee3d16dd9270019d9296c5521bd87928f0d123c793a",
+      "stars": [
+        "liem_trinh",
+        "tham_lang",
+        "that_sat",
+        "thien_co",
+        "thien_dong",
+        "thien_luong",
+        "thien_tuong",
+        "tu_vi"
+      ],
+      "palaces": [
+        "menh"
+      ],
+      "cells": [
+        "liem_trinh:menh",
+        "tham_lang:menh",
+        "that_sat:menh",
+        "thien_co:menh",
+        "thien_dong:menh",
+        "thien_luong:menh",
+        "thien_tuong:menh",
+        "tu_vi:menh"
+      ],
+      "packet": "1b8d4c25718d2c1c72e0e1486289e138d558184dc3fdc42c3708c372c8361703",
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_co:menh:1": "5cb953aaea4c80dae26de73cc03f1e25e7290dd42ba485c0f4b67ed523c51422",
+        "P2:thien_co:menh:2": "6957526f15dacd17175cefb3df3b7fb9b2b4f4a303b88a38cd56960bc8a3538b",
+        "P2:thien_co:menh:3": "b79edd3c305ec90879c1e21e252708c9ebc8a04e786d2153186d0c7fa1b20ecc",
+        "P2:thien_co:menh:4": "6ffaa2d52e27bffb8e01f0330c17b17faf54472506b7d26d8d15f172b658ec2f",
+        "P2:thien_co:menh:5": "ed2b268b2c59a749b50cd82d7a0f35af22842d0455b9d5c0bb2aac7466f3facb",
+        "P2:thien_co:menh:6": "a8b6e34b9241290b8988c6ff91d110beda9b75a2b3b3cad18bf8e68b07e88099",
+        "P2:thien_dong:menh:1": "2e7c09b1f990a4a35e145437b8584036cd7191c9842a4d3d902f07464ca779f3",
+        "P2:thien_dong:menh:2": "4c2550700d131382b792853b10b4abe99f2ea14f85048ff56a72a414192d3e59",
+        "P2:thien_dong:menh:3": "586ccf8dbbd1c0cc353dfbf7a9e0820e43069f2f7042ac5909acb2f3bd3ef0db",
+        "P2:thien_dong:menh:4": "1048abd8ea78ff75ac3f0b55acc08255ad4c7720c689b946c1a0e819464402f1",
+        "P2:thien_dong:menh:5": "8158a7b02103c7fe8f1233242435c5523178a06e0fb540c88bd3942c866d042c",
+        "P2:thien_dong:menh:6": "7f3ad2e74b055eaae38570b383ff7246c6dfeb27093d3af95b8f22601d60e18e",
+        "P2:thien_dong:menh:7": "8bf52d30824b8ce28bf0d245045c2cc2cbd00ce45c49d84d15856b3d7bb1a7e7",
+        "P2:tham_lang:menh:1": "56c3dcd722533c8a664a9833d2f0a7d5b47ea7fad398de6176c31c676c3270c6",
+        "P2:tham_lang:menh:2": "568f144fefa0fe1fa35344598ef13ff0cba159566c5ab583c5657354a5d87804",
+        "P2:tham_lang:menh:3": "491214183376ac6627d1f92bef5b96a30553970456cd0001961265e6da86aa74",
+        "P2:tham_lang:menh:4": "130bc2ee3762796f4eb9975fd99d3920e69263c1d35935278483672d1855b68b",
+        "P2:tham_lang:menh:5": "2f1ca774fe895bf310cc5be4a0270242fc84180f6842c21c71ba48aea9c1a1ce",
+        "P2:tham_lang:menh:6": "571337fab27600450eab58a575742e03dae47e95e9f4b724f49f3e82847d0be4",
+        "P2:that_sat:menh:1": "261dd7b654a4a7ecedc4a22a53f0a6972126c686098a9cd6cfd078bd042ee014",
+        "P2:that_sat:menh:2": "550de9b5ff9697b7be7914a355063253a975e22222d630d3552137af4a6362d9",
+        "P2:that_sat:menh:3": "62b2c20991f6391319ea9307cf7b8c1898770b9d4a4a0ebf20049798e8fc364d",
+        "P2:that_sat:menh:4": "18dfadb4c566dbf119d490473d12c1da41cc1709bf83da362fa463d7ea4fb45d",
+        "P2:tu_vi:menh:1": "d9206e861e3f0da80d12fcd652365e20f445911f3f969ec31ebb5204fa71be1c",
+        "P2:tu_vi:menh:2": "77d9f402f24780b3a9806e25959ec9fbd24dcb51d2da5d26bcaf3bb4859f8228",
+        "P2:tu_vi:menh:3": "4881579143faab1da759aad6a0a58e06609bc44051fb2220feff34a40a11b1b1",
+        "P2:tu_vi:menh:4": "291fcb6922a159c5080fb0720c17668894083ea17b2220d025e57140e8529842",
+        "P2:tu_vi:menh:5": "f3195df6de3da0c9433327ff28fa74dcb79ee2e73622fd8bdb4748899f23a7a5",
+        "P2:tu_vi:menh:6": "f1e15c87aa4a23c9d5bceadec20db04b3e266219a8bd97d3598f917707ace63b",
+        "P2:tu_vi:menh:7": "059a3ce84d500f845515cc549312b7e95b06c26aa474eeab566e0c256e6f3e13",
+        "P2:tu_vi:menh:8": "d0b3657936a0e751d97a527889dbffe116db79ada9b2aba156828d8e806a24ed",
+        "P2:liem_trinh:menh:1": "ad83187428b2a0265f96d100a7487b74ecb5d90cc724c67fca04bac8b754a2ec",
+        "P2:liem_trinh:menh:2": "5d716de77e4997c35a613a863e62ede663e76196affa11eaa82d22a381046c54",
+        "P2:liem_trinh:menh:3": "b3f3b7ea0e1f227487e26468c37f368ff80d5f1555146ade225f3e56e5e52c1a",
+        "P2:liem_trinh:menh:4": "33627791f61e9af907911eccd37310495d19be5fb8ad9681bbdc180cac451a89",
+        "P2:liem_trinh:menh:5": "89947852b168738c013b213ef756ff3975253f31c319c68caa9e233a6c679b21",
+        "P2:liem_trinh:menh:6": "a917706a14b581e88e556212f87beae1b2b96e3a057fd57c54014eb565bc855a",
+        "P2:thien_tuong:menh:1": "143b961f962c21510da0f2f14d425f084f4f0f311d2872abe261ef9b5b5be365",
+        "P2:thien_tuong:menh:2": "6299f0ee2dad99ddf5c468e2c6090cf876a63ebaa93fc4f3610ad1895f557e9a",
+        "P2:thien_tuong:menh:3": "5552c69c82d4757b7fed6a24f59af37bda799a8785c71005867bbf363c16a847",
+        "P2:thien_tuong:menh:4": "153109c61c3c1f44f64af0bca378aecaa1e29f6db3d825824aeafdc6bdfbf391",
+        "P2:thien_tuong:menh:5": "f7fd9a58e6f5b82ddccebfc4a8c56e5e5cea8227c39142b8c8618dc80e75ec05",
+        "P2:thien_tuong:menh:6": "6deb45e8cebe7cf2068d327450a7e849e116d276b2df9a2d6cf99a6819f65b70",
+        "P2:thien_luong:menh:1": "360ef0e29de2ce984a4630a565d3c01974b8035acf794ec85e17f2109a46e730",
+        "P2:thien_luong:menh:2": "0fbe241b52699efeed6302da3be90ceaeb5cdeeec7e436487fa1dd6c3403397b",
+        "P2:thien_luong:menh:3": "35d89acb47612c02254bfe32c103a99d3975cdc1d3be136aab77d6935df6c2e0",
+        "P2:thien_luong:menh:4": "5121a50355a92ddbdbd97a5c7a4399984b8600ebbc9ab39645031935fb778720",
+        "P2:thien_luong:menh:5": "c00d57f009879167b0402c3128efbab014591c959b3bd87969de6e4a7ca958e3"
       }
     }
   ]
