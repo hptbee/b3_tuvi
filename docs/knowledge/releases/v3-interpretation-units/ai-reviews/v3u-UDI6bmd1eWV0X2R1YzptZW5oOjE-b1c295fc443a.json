@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bmd1eWV0X2R1YzptZW5oOjE",
+  "reviewedDigest": "b1c295fc443a5686a86dc66f302d69e1fb41b10a84dc1920ecb09e64bc972183",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-30T02:38:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:nguyet_duc:menh:1",
+          "text": "Verified directly against cited classical source passages, released supporting-star profile, and AST/condition contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Full 1:1 parity with definition.condition, definition.exclusion, and open-scope disclosures."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved REVISIONS-87 V3-QA-1515 P2:nguyet_duc:menh:1. Approved across all 7 dimensions: controlled Level-C projection of Nguyệt Đức onto menh binds hành Hỏa to Nguyệt Đức, preserves the combined Thiên Đức–Nguyệt Đức Tân Biên entry scope without splitting unattested traits, retains conditional Đào/Hồng restraint and traditional minor-illness boundary, and removes unattested Tuần/Triệt (386 served words <= 599).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://3d80e8eb-edfb-43e7-9c0b-bc2ab01ecf6d (parent=conversation://19215a48-c883-40e9-a3a5-76b4fc56037c; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=6272882f38e3d89f908b91a6c8be0f88309078bad49fb8febc82beb305da20c4; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
