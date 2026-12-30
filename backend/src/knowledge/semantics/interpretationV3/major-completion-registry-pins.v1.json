@@ -20,7 +20,8 @@
     "docs/knowledge/research/v3-p2-major-p10e-m1/units.json": "136b23bdc9d74b10a1fa57d28f69f9c445590341d582aee6b7868c0d10a355d9",
     "docs/knowledge/research/v3-p2-major-p10e-m2/units.json": "d84f35e2809bc4396fe6f3876bdb9fd239d5a62d38ae0bc13eec308da5ab76ab",
     "docs/knowledge/research/v3-p2-major-p11b-p4/units.json": "6957feb9ba1208e6c0794e267d96169b1b9ad49b4f57bf6f264e8779de2ac9d9",
-    "docs/knowledge/research/v3-p2-major-p12b-j2-expansion/units.json": "6cdbf2dc75d8de0f211b09ca9659de91410917d803ec213ee228e2e231cb4c41"
+    "docs/knowledge/research/v3-p2-major-p12b-j2-expansion/units.json": "6cdbf2dc75d8de0f211b09ca9659de91410917d803ec213ee228e2e231cb4c41",
+    "docs/knowledge/research/v3-p2-major-p13c2-co1-nonnet/units.json": "f7c7ffdf1fa60be2d4929fdbbe3944b43e6561ee85c86fc0a280abba1539ff43"
   },
   "families": [
     {
@@ -928,6 +929,78 @@
         "P2:tu_vi:phu_mau:2": "805d16f1eec1de38fa8c005c45cee632dd8ec261ffce46c35b6afbdb0b8c7333",
         "P2:pha_quan:phu_mau:3": "2ebc0e52110472d2e0dd8b8b260c1c1d1a2b4987cd34e688fadb20c8762a3bd7",
         "P2:liem_trinh:phu_mau:3": "f2b9faab045b12b6c952a2f4bcfa27a92e373f90f3e1b1441563448d919bd16c"
+      }
+    },
+    {
+      "id": "major-p13c2-co1-nonnet",
+      "sourceKind": "MAJOR_CT13_EXPLICIT",
+      "packetRef": "docs/knowledge/research/v3-p2-major-p13c2-co1-nonnet/units.json",
+      "stars": [
+        "cu_mon",
+        "liem_trinh",
+        "pha_quan",
+        "thai_am",
+        "tham_lang",
+        "that_sat",
+        "thien_co",
+        "thien_dong",
+        "thien_phu",
+        "thien_tuong"
+      ],
+      "palaces": [
+        "dien_trach",
+        "huynh_de",
+        "no_boc",
+        "quan_loc",
+        "tat_ach"
+      ],
+      "cells": [
+        "cu_mon:dien_trach",
+        "cu_mon:quan_loc",
+        "cu_mon:tat_ach",
+        "liem_trinh:tat_ach",
+        "pha_quan:tat_ach",
+        "thai_am:tat_ach",
+        "tham_lang:dien_trach",
+        "tham_lang:huynh_de",
+        "that_sat:huynh_de",
+        "that_sat:no_boc",
+        "that_sat:tat_ach",
+        "thien_co:dien_trach",
+        "thien_co:tat_ach",
+        "thien_dong:no_boc",
+        "thien_dong:tat_ach",
+        "thien_phu:huynh_de",
+        "thien_phu:no_boc",
+        "thien_tuong:huynh_de",
+        "thien_tuong:no_boc",
+        "thien_tuong:tat_ach"
+      ],
+      "packet": "f4ab231bfe9281f76a04f121e529674d8d9eaee52bad9f75be2c1fcb737e8257",
+      "source": "321dce5cc38be85d326156ac6a439c2790ebec2c7f66d78f0a1bf78226a3f880",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:pha_quan:tat_ach:2": "8c178543f2f60eeaeb10909950b120d6fe2c8169767f42b6aeb1f2c1759b2cdd",
+        "P2:tham_lang:dien_trach:5": "a8907a240e3dcabab40e8e755b546e01467753233ebe4cbfb3ee8fba4f7e6489",
+        "P2:that_sat:tat_ach:2": "81ca8e7d3f8718fad326524fb00f03bfcd35882f558fa5553bbebd955cafff31",
+        "P2:thien_tuong:tat_ach:3": "2a9b61b602ec44cc87a261f7559dcb1bdb98cc8df4862b99bfea3f2674ba612c",
+        "P2:cu_mon:tat_ach:4": "6ffd5cb39b7a298b1d8ecac285f0adfccadd64c330417f8f80d288cb87208093",
+        "P2:that_sat:huynh_de:2": "665bcc1ec2031f281efab732ceab3a54917c7c6fdf6fda115ebb5ac08a7caf21",
+        "P2:thien_co:dien_trach:6": "18c184aa9fa601ec74b4de6f15728e3b46bc66622426f3875aa633134c8c56c8",
+        "P2:thai_am:tat_ach:2": "445a942bf3c03f4a76501a9fc7bb8bc66b22995103f93a639db50dbdfabd468a",
+        "P2:that_sat:no_boc:3": "47ef707194d049ced9974a0f909f37827beac88335e47caa74095b4201e5c83e",
+        "P2:thien_phu:huynh_de:4": "c849d1898d2cab7325f9138e66c05c5ae0f4b6a502039fc123e3b12c9ce46b0e",
+        "P2:liem_trinh:tat_ach:2": "bf4c2b8d4f0554088cb95a7e79660fb49ab5483800859d2f93d610926239145c",
+        "P2:thien_tuong:huynh_de:4": "e4af7d56facf531e9753f76a7214d68f609a9d40225b2080b53fcf602b9a70fb",
+        "P2:thien_phu:no_boc:3": "496ee157cf78cbb3c6492bd8e2a450bdc01e9fb242e569d655592471cb8a85fe",
+        "P2:thien_dong:no_boc:5": "403f4475a21ab8b51e263532a3fd41e786a7fe8a49107b17af5ad8d0a8b0ce4c",
+        "P2:thien_dong:tat_ach:3": "02c511aad120d654a4b7e2ee76dc958627c188e60febda3c1fc2dfc6f2f42fa6",
+        "P2:cu_mon:dien_trach:8": "deda220af7a80ddf151d32dd0b22aed034869f16ba15eec85dfd8ccf9ec52717",
+        "P2:thien_tuong:no_boc:4": "a5da4cc5396c8bebfc1b610a2900dcecff39b15604a5d3f84c2a22b945695d42",
+        "P2:thien_co:tat_ach:4": "c9776c369a1d60fabad0b29a608ca808aa9888bef846566314105dd413b9f823",
+        "P2:tham_lang:huynh_de:5": "d12097e2fcef18785e999eac50c2d5ccdd96dd0dea9be7f8601ed5e7cf004c2c",
+        "P2:cu_mon:quan_loc:8": "330269d0f2a30afa3c8c8b6bc08db456ecfae799c0c18f25e41efc3d65ba18d5"
       }
     }
   ]

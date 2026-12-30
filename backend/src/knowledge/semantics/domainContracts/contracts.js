@@ -627,6 +627,18 @@ export const MAJOR_COMPLETION_REACHABLE_DECISION_KEYS = Object.freeze([
 ].sort());
 
 /**
+ * Additive allowlist for clean-slate ordinal :N CO1-NONNET Major-Star Completion cohorts, authorizing
+ * already-active MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET, MDC-BR-COMPLETE/1#BR-MV-PAIR, and MDC-P2SETS/1#P2-SHA
+ * without mutating frozen P2_REACHABLE_DECISION_KEYS, P2_CO1_NONNET_REACHABLE_DECISION_KEYS, or MAJOR_COMPLETION_REACHABLE_DECISION_KEYS.
+ */
+export const MAJOR_COMPLETION_CO1_NONNET_REACHABLE_DECISION_KEYS = Object.freeze([
+    ...MAJOR_COMPLETION_REACHABLE_DECISION_KEYS,
+    DK.CO1_OPPOSING_NONNET,
+    DK.BR_MV_PAIR,
+    DK.P2_SHA,
+].sort());
+
+/**
  * Decision keys a P2 palace-family (wave 5) unit may list in `blockers` (with encodeStatus READY_PENDING_DECISION). The D-3 (L-10) key
  * reaches P2 units through its existing hook; every MDC-P2SETS/1 key authorises an explicit member encoding. D-1 (MDC-D1-D6/1#D1) is NOT
  * reachable: the recorded D-1 decision is Menh-scoped and leaves "DK.D1 extension to P2 palace units" UNRESOLVED

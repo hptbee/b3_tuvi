@@ -10,7 +10,7 @@ import { getStarById } from '../../../engine/starCatalog.js';
 import {calculationDependencies} from './calculationDependencies.js';
 import { quanLocR2Family } from './quanLocSuccessors.js';
 import { palaceSuccessorFamily } from './palaceSuccessors.js';
-import { DK, P2_REACHABLE_DECISION_KEYS, QUAN_LOC_R2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
+import { DK, P2_REACHABLE_DECISION_KEYS, QUAN_LOC_R2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_CO1_NONNET_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
 // private Wave1 filesystem loader or research packets, even without calling it.
@@ -392,7 +392,8 @@ export function majorCompletionPendingDecisions(raw){
     const b=raw?.blockers??[];
     if(!Array.isArray(b))fail('MAJOR_COMPLETION_BLOCKERS_INVALID');
     if(raw.encodeStatus!=='READY_PENDING_DECISION')return [];
-    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!MAJOR_COMPLETION_REACHABLE_DECISION_KEYS.includes(k)))fail('MAJOR_COMPLETION_DECISION_BLOCKER_INVALID');
+    const allow=b.includes(DK.CO1_OPPOSING_NONNET)?MAJOR_COMPLETION_CO1_NONNET_REACHABLE_DECISION_KEYS:MAJOR_COMPLETION_REACHABLE_DECISION_KEYS;
+    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!allow.includes(k)))fail('MAJOR_COMPLETION_DECISION_BLOCKER_INVALID');
     return [...b].sort();
 }
 export function validateP2SourceRecord(input){
