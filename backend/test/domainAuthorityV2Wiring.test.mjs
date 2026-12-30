@@ -110,15 +110,15 @@ function candidate() {
     return shared;
 }
 
-// Reviewed AUTHORITY_V2 base: merge of #1184, carrying v2 genesis, records, scope extensions 001..008, and 34-pin adoptionPins.v2.json.
-const REVIEWED_V2_BASE = 'a4d1dd919f99771bd0484d9f01517e79edc9de9e';
+// Reviewed AUTHORITY_V2 base: merge of #1200, carrying v2 genesis, records, scope extensions 001..009, and 39-pin adoptionPins.v2.json.
+const REVIEWED_V2_BASE = '74af4ae876120e995cf869c94bcddac5d2725d35';
 // Previous AUTHORITY_V2 base (#606 merge): carries genesis, P2-BR (scope-001) and earlier 12, before MDC-SUPCTX/1.
 const PREV_V2_BASE = 'd539bf6e1f1c0464b448273265ad5457e93b8864';
 
 test('production pin: V3_DOMAIN_AUTHORITY_V2_BASE is exactly the reviewed SHA and the published loader returns the combined capability', () => {
     assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, REVIEWED_V2_BASE);
     const src = fs.readFileSync(path.join(root, 'backend/src/knowledge/v3Release/v3Runtime.js'), 'utf8');
-    assert.match(src, /^export const V3_DOMAIN_AUTHORITY_V2_BASE='a4d1dd919f99771bd0484d9f01517e79edc9de9e';$/m);
+    assert.match(src, /^export const V3_DOMAIN_AUTHORITY_V2_BASE='74af4ae876120e995cf869c94bcddac5d2725d35';$/m);
     assert.doesNotMatch(src, /process\.env|argv/);
     // The real checkout yields null (Git-less, shallow, base not accepted) or, when v1 opens, the combined capability on the reviewed bases.
     const cap = loadPublishedDomainAuthority(root, Date.now());
@@ -137,7 +137,7 @@ test('production pin: V3_DOMAIN_AUTHORITY_V2_BASE is exactly the reviewed SHA an
     assert.equal(authorityMode(v1Explicit), 'OWNER_ADOPTION');
     assert.ok([...activeDecisions(v1Explicit)].every(V1_ONLY));
     assert.equal(inspectAuthority(v1Explicit).decisionLanes, undefined);
-    assert.deepEqual([...activeDecisions(published)].sort(), [...activeDecisions(v1Explicit), ...V2_WITH_SCOPE008].sort());
+    assert.deepEqual([...activeDecisions(published)].sort(), [...activeDecisions(v1Explicit), ...V2_WITH_SCOPE009].sort());
     // Previous v2 base (#606 merge) carries MDC-P2BR/1 and earlier 12, never MDC-SUPCTX/1; its first parent carries only the first 12.
     assert.deepEqual([...activeDecisions(loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, PREV_V2_BASE))].sort(), [...activeDecisions(v1Explicit), ...V2_EXPECTED].sort());
     const pre606 = execFileSync('git', ['-C', dir, 'rev-parse', `${PREV_V2_BASE}^1`], { encoding: 'utf8' }).trim();

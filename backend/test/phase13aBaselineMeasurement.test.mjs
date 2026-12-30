@@ -166,10 +166,12 @@ test('2: committed Phase 13A baseline artifacts verify LF-only, deterministic di
   assert.equal(baseline.releaseProvenance.inventory.released, 1593);
   assert.equal(baseline.releaseProvenance.inventory.withheld, 23);
   assert.equal(baseline.releaseProvenance.inventory.served, 1587);
+  // Frozen Phase 13A baseline provenance (a4d1dd91 / 74 active keys) vs live post-Scope-009 runtime (74af4ae8 / 86 active keys)
   assert.equal(baseline.releaseProvenance.activeAuthorityKeys, 74);
-  assert.equal(baseline.releaseProvenance.authorityV2Base, V3_DOMAIN_AUTHORITY_V2_BASE);
+  assert.equal(baseline.releaseProvenance.authorityV2Base, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
+  assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '74af4ae876120e995cf869c94bcddac5d2725d35');
   assert.equal(defaultV3Release.releasedCount(), 1593);
-  assert.equal(defaultV3Release.activeDecisionIds().length, 74);
+  assert.equal(defaultV3Release.activeDecisionIds().length, 86);
 
   // Independent canonical digest recomputation
   const { baselineHeadSha: _h, elapsedMs: _e, deterministicDigest: baseDig, ...baseBody } = baseline;

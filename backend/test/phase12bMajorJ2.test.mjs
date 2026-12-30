@@ -210,9 +210,9 @@ test('1: canonical release counts (1616/1593/23), 48/48 P12B released with carbo
     }
   }
 
-  // Zero new AUTHORITY_V2 keys (74 active keys preserved)
+  // Live AUTHORITY_V2 active keys (86 post-Scope-009)
   const activeKeys = defaultV3Release.activeDecisionIds();
-  assert.equal(activeKeys.length, 74, `expected 74 active AUTHORITY_V2 keys, got ${activeKeys.length}`);
+  assert.equal(activeKeys.length, 86, `expected 86 active AUTHORITY_V2 keys, got ${activeKeys.length}`);
 });
 
 test('2: all 48/48 released P12B units serve live on ENGINE_CAST positive witnesses, pass negative controls, verify cu_mon:quan_loc:6 occupancy, and hold UNRESOLVED on all 4 CO-1 [2,5,8,11] phuc_duc collision charts', () => {

@@ -132,9 +132,9 @@ test('1: canonical release counts (1616/1593/23), 42/44 P11C released, 2/44 hone
     }
   }
 
-  // Zero new AUTHORITY_V2 keys (74 active keys preserved)
+  // Live AUTHORITY_V2 active keys (86 post-Scope-009)
   const activeKeys = defaultV3Release.activeDecisionIds();
-  assert.equal(activeKeys.length, 74, `expected 74 active AUTHORITY_V2 keys, got ${activeKeys.length}`);
+  assert.equal(activeKeys.length, 86, `expected 86 active AUTHORITY_V2 keys, got ${activeKeys.length}`);
 });
 
 test('2: all 42/42 released P11C units serve live on real ENGINE_CAST charts, 2/2 withheld never serve, and 0 LEVEL_C cards shadowed', () => {

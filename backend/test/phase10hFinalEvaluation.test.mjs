@@ -217,8 +217,8 @@ test('P10H-01 & P10H-02: blind A/B (127 pairs) and cross-model advisory (36 pair
 
 test('P10H-04: canonical live release inventory (1,539 released), 21 withheld holds, 74 authority keys, and Phase 10H report exist LF-only', () => {
   assert.equal(defaultV3Release.releasedCount(), 1593);
-  assert.equal(defaultV3Release.activeDecisionIds().length, 74);
-  assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
+  assert.equal(defaultV3Release.activeDecisionIds().length, 86);
+  assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '74af4ae876120e995cf869c94bcddac5d2725d35');
 
   const reportRaw = fs.readFileSync(P10H_REPORT_PATH, 'utf8');
   assert.equal(reportRaw.includes('\r'), false, 'PHASE10H_FINAL_EVALUATION_REPORT.md must be LF-only');

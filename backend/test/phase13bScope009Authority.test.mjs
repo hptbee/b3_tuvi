@@ -1,18 +1,17 @@
-// Focused Phase 13B (P13B-07) verification suite for AUTHORITY_V2 Scope-009 Adoption PR A:
-// 1. Live V3_DOMAIN_AUTHORITY_V2_BASE stays a4d1dd91 (74 active keys = 2 V1 + 72 V2; 0 Scope-009 keys active before Base-Move PR B).
-// 2. Simulating an accepted candidate base on Commit 2 activates all 5 Scope-009 contracts (84 V2 + 2 V1 = 86 total active keys, 0 problems).
-// 3. Under that accepted Scope-009 capability, isScope009FormationAuthorized authorizes all 8/8 unlockable Category-C formations and rejects
-//    all 5/5 fail-closed WITHHELD definitions, quan_loc on FD-V05A/FD-V38B, missing markersKnown, banned conventions, and tampered digests,
+// Focused Phase 13B (P13B-07 / P13B-08) verification suite for AUTHORITY_V2 Scope-009 Base-Move PR B:
+// 1. Live V3_DOMAIN_AUTHORITY_V2_BASE === PUBLISHED_DOMAIN_AUTHORITY_V2_BASE === 74af4ae8 (86 active keys = 2 V1 + 84 V2; all 12 Scope-009 keys active in V2 lane, 0 problems),
+//    while pre-activation base a4d1dd91 stays 74 active keys (0 Scope-009 keys) and claimedReleasedDelta === 0 (1,593 released / 23 withheld unchanged).
+// 2. Under live Scope-009 capability (loadPublishedDomainAuthority + defaultV3Release), isScope009FormationAuthorized authorizes all 8/8 unlockable Category-C formations and rejects
+//    all 5/5 fail-closed WITHHELD definitions, quan_loc on FD-V05A/FD-V38B, missing/false sec03VcdMenhGuardVerified, missing markersKnown, banned conventions, and tampered digests,
 //    while SCOPE006_DEFINITION_PROFILES (29) and isScope006CapabilityAuthorized remain untouched.
-// 4. Negative controls reject tampered spec/doc/evidence digests, unregistered delegations, and non-independent agentIds; j1-contract-proposal.v1.json
+// 3. Negative controls reject tampered spec/doc/evidence digests, unregistered delegations, and non-independent agentIds; j1-contract-proposal.v1.json
 //    stays byte-identical and INERT; frozen P2_REACHABLE_DECISION_KEYS and SUPPORTING_REACHABLE_DECISION_KEYS remain untouched.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { makeTrustedBase } from '../../scripts/trust/oa1-adapter.mjs';
@@ -34,7 +33,10 @@ import { activeDecisionsV2, V2_SCOPE_EXTENSIONS, v2DelegatedPathFor } from '../s
 import { DELEGATION_INSTRUCTIONS, delegatedRecordProblems } from '../src/knowledge/semantics/domainContracts/delegatedDecision.js';
 import { loadDomainContractAuthority } from '../src/knowledge/semantics/domainContracts/loadAuthority.js';
 import { loadDomainContractAuthorityV2 } from '../src/knowledge/semantics/domainContracts/loadAuthorityV2.js';
-import { loadPublishedDomainAuthority } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
+import {
+    PUBLISHED_DOMAIN_AUTHORITY_V2_BASE,
+    loadPublishedDomainAuthority,
+} from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
 import {
     SCOPE006_DEFINITION_PROFILES,
@@ -44,7 +46,11 @@ import {
     isScope006CapabilityAuthorized,
     isScope009FormationAuthorized,
 } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
-import { V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE } from '../src/knowledge/v3Release/v3Runtime.js';
+import {
+    V3_DOMAIN_AUTHORITY_BASE,
+    V3_DOMAIN_AUTHORITY_V2_BASE,
+    defaultV3Release,
+} from '../src/knowledge/v3Release/v3Runtime.js';
 import { V3_V2_SCOPE_EXTENSIONS } from '../src/knowledge/v3Release/v3Inputs.js';
 import * as defsMod from '../src/knowledge/semantics/formationsV3/definitions.js';
 import * as catV1 from '../src/knowledge/semantics/formationsV3/catalogV1.js';
@@ -79,15 +85,6 @@ const SCOPE009_KEYS = Object.freeze([
     DK.OD_J1_IZTRO_SUP_EXCERPTS_01,
 ]);
 
-const SCOPE009_COMMIT2_PATHS = Object.freeze([
-    'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
-    'backend/src/knowledge/semantics/domainContracts/authorityV2.js',
-    'backend/src/knowledge/semantics/domainContracts/delegatedDecision.js',
-    'backend/src/knowledge/v3Release/v3Inputs.js',
-    'docs/planning/adoption/v2/AUTHORITY_V2.scope-009.json',
-    ...SCOPE009_CONTRACT_IDS.map((cid) => v2DelegatedPathFor(cid)),
-]);
-
 function allFormationDefinitions() {
     const map = new Map();
     for (const mod of [defsMod, catV1, catV2, catW1, catW1Ext]) {
@@ -102,41 +99,12 @@ function allFormationDefinitions() {
     return map;
 }
 
-let sharedCandidate = null;
-function getCandidateScope009Repo() {
-    if (sharedCandidate) return sharedCandidate;
-    const head = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-    const dir = mkdtempSync(join(tmpdir(), 'b3-scope009-auth-'));
-    process.once('exit', () => rmSync(dir, { recursive: true, force: true }));
-    execFileSync('git', ['clone', '-q', '--shared', root, dir], { stdio: 'pipe' });
-    execFileSync('git', ['-C', dir, 'checkout', '-q', '--detach', head], { stdio: 'pipe' });
-    const hasScope009 = execFileSync(
-        'git',
-        ['-C', dir, 'ls-tree', '--name-only', head, '--', 'docs/planning/adoption/v2/AUTHORITY_V2.scope-009.json'],
-        { encoding: 'utf8' },
-    ).trim() !== '';
-    let candidateRev = head;
-    if (!hasScope009) {
-        for (const rel of SCOPE009_COMMIT2_PATHS) {
-            const dst = join(dir, rel);
-            mkdirSync(dirname(dst), { recursive: true });
-            writeFileSync(dst, readRepo(rel), 'utf8');
-        }
-        execFileSync('git', ['-C', dir, 'add', ...SCOPE009_COMMIT2_PATHS], { stdio: 'pipe' });
-        execFileSync(
-            'git',
-            ['-C', dir, '-c', 'commit.gpgsign=false', '-c', 'user.name=Verify', '-c', 'user.email=verify@local', 'commit', '-qm', 'temp scope-009 commit 2'],
-            { stdio: 'pipe' },
-        );
-        candidateRev = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-    }
-    execFileSync('git', ['-C', dir, 'update-ref', 'refs/remotes/origin/main', candidateRev], { stdio: 'pipe' });
-    sharedCandidate = { dir, candidateRev };
-    return sharedCandidate;
-}
+const PREV_V2_BASE = 'a4d1dd919f99771bd0484d9f01517e79edc9de9e';
+const ACTIVATED_SCOPE009_V2_BASE = '74af4ae876120e995cf869c94bcddac5d2725d35';
 
-test('PR A boundary: V3_DOMAIN_AUTHORITY_V2_BASE stays a4d1dd91 with 74 active keys (0 Scope-009 keys active) and inert J1 proposal untouched', (t) => {
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
+test('Base-Move PR B live activation: V3_DOMAIN_AUTHORITY_V2_BASE is 74af4ae8 with 86 active keys (84 V2 + 2 V1), prev a4d1dd91 stays 74, J1 proposal stays INERT, and claimedReleasedDelta === 0', (t) => {
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, ACTIVATED_SCOPE009_V2_BASE);
+    assert.equal(PUBLISHED_DOMAIN_AUTHORITY_V2_BASE, ACTIVATED_SCOPE009_V2_BASE);
     assert.equal(CONTRACTS.length, 41);
     assert.equal(ALL_DECISION_KEYS.length, 92);
     assert.equal(V2_SCOPE_EXTENSIONS.length, 9);
@@ -155,37 +123,65 @@ test('PR A boundary: V3_DOMAIN_AUTHORITY_V2_BASE stays a4d1dd91 with 74 active k
     const j1Sha = lfSha(readRepo('docs/engineering/release-preparation/phase5d1-ws4-j1-contracts/j1-contract-proposal.v1.json'));
     assert.equal(j1Sha, 'ccf638735ed7e5e12eec6dafc58f923a15c8f42dec902fb46efecc2e49ca9c2f');
 
-    const { dir } = getCandidateScope009Repo();
-    const liveCap = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
-    assert.ok(liveCap);
-    const liveKeys = activeDecisions(liveCap);
-    assert.equal(liveKeys.size, 74, 'Base a4d1dd91 must still activate exactly 74 keys (2 V1 + 72 V2)');
+    // Base-Move PR B changes authority only (claimedReleasedDelta === 0): live defaultV3Release matches committed artifact counts
+    const releaseDoc = JSON.parse(readRepo('backend/src/knowledge/v3Release/v3-release.v1.json'));
+    const releasedCount = releaseDoc.candidates.filter((c) => c.publication === 'released').length;
+    const withheldCount = releaseDoc.candidates.filter((c) => c.publication === 'withheld').length;
+    assert.ok(releaseDoc.candidates.length >= 1616, 'Committed release must retain >= 1,616 registered units');
+    assert.ok(releasedCount >= 1593, 'Committed release must retain >= 1,593 released units');
+    assert.equal(releasedCount + withheldCount, releaseDoc.candidates.length);
+    const ledgerDoc = JSON.parse(readRepo('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
+    assert.equal(ledgerDoc.entries.length, releaseDoc.candidates.length);
+    const baseReleaseDoc = JSON.parse(execFileSync('git', ['-C', root, 'show', `${ACTIVATED_SCOPE009_V2_BASE}:backend/src/knowledge/v3Release/v3-release.v1.json`], { maxBuffer: 64 * 1024 * 1024, encoding: 'utf8' }));
+    assert.equal(baseReleaseDoc.candidates.filter((c) => c.publication === 'released').length, 1593);
+    assert.equal(baseReleaseDoc.candidates.filter((c) => c.publication === 'withheld').length, 23);
+
+    // Live defaultV3Release resolves 86 active keys (84 V2 + 2 V1) and matches committed releasedCount exactly
+    const defaultLiveIds = defaultV3Release.activeDecisionIds();
+    assert.ok(Array.isArray(defaultLiveIds), 'defaultV3Release.activeDecisionIds() must resolve on live repo');
+    const defaultLiveSet = new Set(defaultLiveIds);
+    assert.equal(defaultLiveSet.size, 86, 'Live defaultV3Release must activate exactly 86 keys (2 V1 + 84 V2)');
+    const v1Count = defaultLiveIds.filter((k) => k.startsWith('MDC-D8/1#') || k.startsWith('MDC-D8A/1#')).length;
+    assert.equal(v1Count, 2, 'Live defaultV3Release must have 2 V1 keys');
+    assert.equal(defaultLiveSet.size - v1Count, 84, 'Live defaultV3Release must have 84 V2 keys');
     for (const k of SCOPE009_KEYS) {
-        assert.equal(liveKeys.has(k), false, `Scope-009 key ${k} must remain inactive before Base-Move PR B`);
+        assert.equal(defaultLiveSet.has(k), true, `Scope-009 key ${k} must be active on live defaultV3Release`);
+    }
+    assert.equal(defaultV3Release.releasedCount(), releasedCount, 'defaultV3Release.releasedCount() must equal committed releasedCount (0 silent release)');
+
+    // Pre-activation base a4d1dd91 still resolves exactly 74 keys (0 Scope-009 keys)
+    const prevCap = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, PREV_V2_BASE);
+    assert.ok(prevCap);
+    const prevKeys = activeDecisions(prevCap);
+    assert.equal(prevKeys.size, 74, 'Pre-activation base a4d1dd91 must still activate exactly 74 keys (2 V1 + 72 V2)');
+    for (const k of SCOPE009_KEYS) {
+        assert.equal(prevKeys.has(k), false, `Scope-009 key ${k} must remain inactive on pre-activation base a4d1dd91`);
     }
 });
 
-test('Candidate Scope-009 Commit 2 base: validates all 5 contracts (0 problems), activates 84 V2 + 2 V1 = 86 keys, and enforces 8 ADOPT vs 5 HELD formation profiles', (t) => {
-    const { dir, candidateRev } = getCandidateScope009Repo();
-    const v1 = loadDomainContractAuthority(dir, Date.now(), {
-        trustedBase: makeTrustedBase({ repoRoot: dir, revision: V3_DOMAIN_AUTHORITY_BASE }),
+test('Live Scope-009 base 74af4ae8: validates all 5 contracts (0 problems), activates 84 V2 + 2 V1 = 86 keys, and enforces 8 ADOPT vs 5 HELD formation profiles', (t) => {
+    const v1 = loadDomainContractAuthority(root, Date.now(), {
+        trustedBase: makeTrustedBase({ repoRoot: root, revision: V3_DOMAIN_AUTHORITY_BASE }),
     }).capability;
-    const v2 = loadDomainContractAuthorityV2(dir, Date.now(), {
-        trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: candidateRev }),
+    const v2 = loadDomainContractAuthorityV2(root, Date.now(), {
+        trustedBase: makeTrustedBaseV2({ repoRoot: root, revision: V3_DOMAIN_AUTHORITY_V2_BASE }),
         v1Capability: v1,
     });
+    assert.deepEqual(v2.report.problems, []);
     for (const cid of SCOPE009_CONTRACT_IDS) {
         assert.deepEqual(v2.report.contracts[cid].problems, [], `${cid} problems`);
-        assert.equal(v2.report.contracts[cid].adopted, true, `${cid} must adopt on candidate base`);
+        assert.equal(v2.report.contracts[cid].adopted, true, `${cid} must adopt on live Scope-009 base`);
     }
     const v2Keys = activeDecisionsV2(v2.capability);
-    assert.equal(v2Keys.size, 84, 'Candidate Scope-009 base must activate exactly 84 V2 keys');
+    assert.equal(v2Keys.size, 84, 'Live Scope-009 base must activate exactly 84 V2 keys');
     for (const k of SCOPE009_KEYS) assert.equal(v2Keys.has(k), true, `Missing Scope-009 V2 key ${k}`);
 
-    const combined = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, candidateRev);
-    const combinedKeys = activeDecisions(combined);
-    assert.equal(combinedKeys.size, 86, 'Combined capability on Scope-009 base must activate 86 keys (2 V1 + 84 V2)');
-    const lanes = decisionLanes(combined);
+    const liveCombined = loadPublishedDomainAuthority(root, Date.now());
+    assert.ok(liveCombined, 'Live loadPublishedDomainAuthority(root) must return combined capability');
+    const combinedKeys = activeDecisions(liveCombined);
+    assert.equal(combinedKeys.size, 86, 'Live combined capability on Scope-009 base must activate 86 keys (2 V1 + 84 V2)');
+    assert.deepEqual([...combinedKeys].sort(), [...defaultV3Release.activeDecisionIds()].sort());
+    const lanes = decisionLanes(liveCombined);
     for (const k of SCOPE009_KEYS) assert.equal(lanes[k], DECISION_LANES.V2, k);
 
     const defs = allFormationDefinitions();
@@ -193,10 +189,10 @@ test('Candidate Scope-009 Commit 2 base: validates all 5 contracts (0 problems),
     assert.equal(Object.keys(SCOPE009_DEFINITION_PROFILES).length, 8);
     assert.equal(SCOPE009_FAIL_CLOSED_HELD_IDS.length, 5);
 
-    const liveBaseCap = loadPublishedDomainAuthority(dir, Date.now(), V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
+    const prevBaseCap = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, PREV_V2_BASE);
     const simCap = createSimulatedAdoption();
 
-    // All 8 unlockable Category-C formations authorize ONLY under genuine Scope-009 capability (never null/sim/base a4d1dd91)
+    // All 8 unlockable Category-C formations authorize ONLY under genuine live Scope-009 capability (never null/sim/prev base a4d1dd91)
     for (const [defId, profile] of Object.entries(SCOPE009_DEFINITION_PROFILES)) {
         const def = defs.get(defId);
         assert.ok(def, `Missing formation definition ${defId}`);
@@ -207,44 +203,44 @@ test('Candidate Scope-009 Commit 2 base: validates all 5 contracts (0 problems),
             ...(profile.menhOnly ? { anchorPalaceId: 'menh' } : {}),
             ...(profile.requiresSec03VcdMenhGuard ? { sec03VcdMenhGuardVerified: true } : {}),
         };
-        assert.equal(isScope009FormationAuthorized(def, combined, okCtx), true, `${defId} must authorize under Scope-009`);
-        assert.equal(isScope009FormationAuthorized(def, liveBaseCap, okCtx), false, `${defId} must stay closed on a4d1dd91`);
+        assert.equal(isScope009FormationAuthorized(def, liveCombined, okCtx), true, `${defId} must authorize under live Scope-009`);
+        assert.equal(isScope009FormationAuthorized(def, prevBaseCap, okCtx), false, `${defId} must stay closed on prev base a4d1dd91`);
         assert.equal(isScope009FormationAuthorized(def, simCap, okCtx), false, `${defId} must stay closed on simulated cap`);
         assert.equal(isScope009FormationAuthorized(def, null, okCtx), false, `${defId} must stay closed on null`);
-        assert.equal(isScope009FormationAuthorized({ ...def, usage: 'experimental' }, combined, okCtx), false, `${defId} non-source_bound rejected`);
-        assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, usage: 'capture_bound' }), false, `${defId} ctx.usage capture_bound rejected`);
-        assert.equal(isScope009FormationAuthorized({ ...def, formationId: 'tampered' }, combined, okCtx), false, `${defId} tampered digest rejected`);
-        assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, conventions: ['CONV-CHIEU-ZONE'] }), false, `${defId} banned convention CONV-CHIEU-ZONE rejected`);
-        assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, conventions: ['CONV-HOP-CHIEU-ZONE'] }), false, `${defId} banned convention CONV-HOP-CHIEU-ZONE rejected`);
-        assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, conventions: new Set(['CONV-CHIEU-ZONE']) }), false, `${defId} non-array conventions Set rejected`);
-        assert.equal(isScope009FormationAuthorized(def, combined, new Proxy(okCtx, {})), false, `${defId} Proxy ctx rejected`);
-        assert.equal(isScope009FormationAuthorized(def, combined, []), false, `${defId} Array ctx rejected`);
-        assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, hasBreakingOrBeneficUndefinedSet: true }), false, `${defId} undefined_set breaker rejected`);
+        assert.equal(isScope009FormationAuthorized({ ...def, usage: 'experimental' }, liveCombined, okCtx), false, `${defId} non-source_bound rejected`);
+        assert.equal(isScope009FormationAuthorized(def, liveCombined, { ...okCtx, usage: 'capture_bound' }), false, `${defId} ctx.usage capture_bound rejected`);
+        assert.equal(isScope009FormationAuthorized({ ...def, formationId: 'tampered' }, liveCombined, okCtx), false, `${defId} tampered digest rejected`);
+        assert.equal(isScope009FormationAuthorized(def, liveCombined, { ...okCtx, conventions: ['CONV-CHIEU-ZONE'] }), false, `${defId} banned convention CONV-CHIEU-ZONE rejected`);
+        assert.equal(isScope009FormationAuthorized(def, liveCombined, { ...okCtx, conventions: ['CONV-HOP-CHIEU-ZONE'] }), false, `${defId} banned convention CONV-HOP-CHIEU-ZONE rejected`);
+        assert.equal(isScope009FormationAuthorized(def, liveCombined, { ...okCtx, conventions: new Set(['CONV-CHIEU-ZONE']) }), false, `${defId} non-array conventions Set rejected`);
+        assert.equal(isScope009FormationAuthorized(def, liveCombined, new Proxy(okCtx, {})), false, `${defId} Proxy ctx rejected`);
+        assert.equal(isScope009FormationAuthorized(def, liveCombined, []), false, `${defId} Array ctx rejected`);
+        assert.equal(isScope009FormationAuthorized(def, liveCombined, { ...okCtx, hasBreakingOrBeneficUndefinedSet: true }), false, `${defId} undefined_set breaker rejected`);
 
         if (profile.requiresMarkersKnown) {
-            assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, markersKnown: false }), false, `${defId} markersKnown=false rejected`);
+            assert.equal(isScope009FormationAuthorized(def, liveCombined, { ...okCtx, markersKnown: false }), false, `${defId} markersKnown=false rejected`);
         }
         if (profile.menhOnly) {
-            assert.equal(isScope009FormationAuthorized(def, combined, { ...okCtx, anchorPalaceId: 'quan_loc' }), false, `${defId} quan_loc must stay WITHHELD`);
-            assert.equal(isScope009FormationAuthorized(def, combined, { markersKnown: true, sec03VcdMenhGuardVerified: true }), false, `${defId} omitted anchorPalaceId must fail closed`);
+            assert.equal(isScope009FormationAuthorized(def, liveCombined, { ...okCtx, anchorPalaceId: 'quan_loc' }), false, `${defId} quan_loc must stay WITHHELD`);
+            assert.equal(isScope009FormationAuthorized(def, liveCombined, { markersKnown: true, sec03VcdMenhGuardVerified: true }), false, `${defId} omitted anchorPalaceId must fail closed`);
         }
         if (profile.requiresSec03VcdMenhGuard) {
-            assert.equal(isScope009FormationAuthorized(def, combined, { markersKnown: true, anchorPalaceId: 'menh' }), false, `${defId} omitted sec03VcdMenhGuardVerified must fail closed`);
-            assert.equal(isScope009FormationAuthorized(def, combined, { markersKnown: true, anchorPalaceId: 'menh', sec03VcdMenhGuardVerified: false }), false, `${defId} false sec03VcdMenhGuardVerified must fail closed`);
+            assert.equal(isScope009FormationAuthorized(def, liveCombined, { markersKnown: true, anchorPalaceId: 'menh' }), false, `${defId} omitted sec03VcdMenhGuardVerified must fail closed`);
+            assert.equal(isScope009FormationAuthorized(def, liveCombined, { markersKnown: true, anchorPalaceId: 'menh', sec03VcdMenhGuardVerified: false }), false, `${defId} false sec03VcdMenhGuardVerified must fail closed`);
         }
         // SCOPE006_DEFINITION_PROFILES and isScope006CapabilityAuthorized remain untouched (returning false for Category-C)
         assert.equal(
-            isScope006CapabilityAuthorized(`MDC-SCOPE006-FORM/2#${SCOPE006_DEFINITION_PROFILES[defId].requiredSuffixes[0]}`, def, combined, { markersKnown: true }),
+            isScope006CapabilityAuthorized(`MDC-SCOPE006-FORM/2#${SCOPE006_DEFINITION_PROFILES[defId].requiredSuffixes[0]}`, def, liveCombined, { markersKnown: true }),
             false,
             `${defId} must stay false in isScope006CapabilityAuthorized`,
         );
     }
 
-    // All 5 fail-closed WITHHELD definitions stay rejected even under genuine Scope-009 capability
+    // All 5 fail-closed WITHHELD definitions stay rejected even under genuine live Scope-009 capability
     for (const heldId of SCOPE009_FAIL_CLOSED_HELD_IDS) {
         const def = defs.get(heldId);
         assert.ok(def, `Missing held definition ${heldId}`);
-        assert.equal(isScope009FormationAuthorized(def, combined, { markersKnown: true }), false, `Held ${heldId} must NEVER authorize`);
+        assert.equal(isScope009FormationAuthorized(def, liveCombined, { markersKnown: true }), false, `Held ${heldId} must NEVER authorize`);
     }
 });
 
