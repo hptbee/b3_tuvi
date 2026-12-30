@@ -45,7 +45,7 @@ const capability = loadPublishedDomainAuthority(root);
 const v1Capability = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
 const V2_DECISIONS = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-10',
     ...['P2-HAO', 'P2-J2-604', 'P2-JI', 'P2-KIAN', 'P2-KONG', 'P2-RECIPROCAL', 'P2-SHA', 'P2-SISHA', 'P2-XIANGSHENG-ZHI'].map(d => `MDC-P2SETS/1#${d}`),
-    // one-off MDC-P2BR/1 (#606), MDC-SUPCTX/1 S1-S3 (#854), Tier-1 OD-SUP-TIER1-01 (#1027), Scope-004 (#1052), Scope-005 (#1066), Scope-006 (#1150), Scope-007 (#1157), and Scope-008 (#1184, active at a4d1dd91)
+    // one-off MDC-P2BR/1 (#606), MDC-SUPCTX/1 S1-S3 (#854), Tier-1 OD-SUP-TIER1-01 (#1027), Scope-004 (#1052), Scope-005 (#1066), Scope-006 (#1150), Scope-007 (#1157), Scope-008 (#1184), and Scope-009 (#1200, active at 74af4ae8)
     ...['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'].map(d => `MDC-P2BR/1#${d}`),
     ...['SUP-EX1', 'SUP-SOLO', 'SUP-ZONE'].map(d => `MDC-SUPCTX/1#${d}`),
     'MDC-SUPBR/1#SUP-BR',
@@ -67,7 +67,14 @@ const V2_DECISIONS = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-1
     'MDC-SCOPE006-FORM/2#S6-D1-MENH', 'MDC-SCOPE006-FORM/2#S6-D3-NATAL', 'MDC-SCOPE006-FORM/2#S6-SP01-KONG', 'MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET',
     'MDC-D4-SUMMARY/1#D4-SUMMARY-V1', 'MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1', 'MDC-D7-ASSESS/1#D7-ASSESS-V1',
     'MDC-BR-COMPLETE/1#BR-MV-PAIR', 'MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62',
-    'MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG', 'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL', 'MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET'];
+    'MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG', 'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL', 'MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET',
+    'MDC-SCOPE009-FORM/1#S9-HOIHOP-TPTC', 'MDC-SCOPE009-FORM/1#S9-PREFACE-BREAKERS', 'MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON',
+    'MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED', 'MDC-SCOPE009-FORM/1#S9-COMBO19-MENH-ANCHOR',
+    'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01', 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-PEER-01',
+    'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01', 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-NEGCTRL-01',
+    'MDC-MENH-RULE-E-NONNET/1#OD-MENH-RULE-E-NONNET-01',
+    'MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01',
+    'MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01'];
 const inputs = readV3Inputs();
 const packet = JSON.parse(inputs.packet);
 const synthetic = () => {
@@ -76,7 +83,7 @@ const synthetic = () => {
     return {texts, artifactText: JSON.stringify(artifact)};
 };
 
-test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 72 AUTHORITY_V2 ones; every failure is a null capability', () => {
+test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 84 AUTHORITY_V2 ones; every failure is a null capability', () => {
     const report = inspectAuthority(v1Capability);
     assert.equal(report.mode, 'OWNER_ADOPTION');
     assert.equal(report.adopted, true);

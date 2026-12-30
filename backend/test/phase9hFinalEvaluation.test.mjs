@@ -168,7 +168,7 @@ test('P9H-01: blind A/B evaluation satisfies >=120 pairs, >=10/palace, 0 critica
 
 test('P9H-03: canonical V3 release inventory, 8 withheld holds, and AUTHORITY_V2 pin stay preserved', () => {
   assert.equal(defaultV3Release.releasedCount(), 1593);
-  assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
+  assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '74af4ae876120e995cf869c94bcddac5d2725d35');
 
   const ledger = JSON.parse(
     fs.readFileSync(

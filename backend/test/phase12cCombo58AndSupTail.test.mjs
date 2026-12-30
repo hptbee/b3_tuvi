@@ -126,7 +126,7 @@ test('1: canonical release counts (1616/1593/23), 6/8 P12C released, 2/8 honestl
   assert.equal(withheld.length, 23);
   assert.equal(LEDGER_DOC.entries.length, 1616);
   assert.equal(defaultV3Release.releasedCount(), 1593);
-  assert.equal(defaultV3Release.activeDecisionIds().length, 74);
+  assert.equal(defaultV3Release.activeDecisionIds().length, 86);
 
   const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();
   assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_23].sort());

@@ -93,7 +93,8 @@ test('P10C-05: 168-cell post-Scope-008 JSON artifact digest, LF-only hygiene, ze
   assert.equal(P10C_DOC.schema, 'b3.phase10c-168-cell-post-scope008/1');
   assert.equal(P10C_DOC.devCorpusOnly, true);
   assert.equal(P10C_DOC.sealedHoldoutTouched, false);
-  assert.equal(P10C_DOC.authorityV2Base, V3_DOMAIN_AUTHORITY_V2_BASE);
+  // Frozen Phase 10C historical baseline pin (a4d1dd91 / 74 active keys); live active keys are verified in P10C-03
+  assert.equal(P10C_DOC.authorityV2Base, 'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
   assert.equal(P10C_DOC.activeAuthorityKeysCount, 74);
   assert.equal(P10C_DOC.releasedCount, 1354);
   assert.equal(P10C_DOC.governanceLocks.scoring, 'NONE');
@@ -439,10 +440,10 @@ test('P10C-03: verified brightness (BR-MV-PAIR/P2-BR vs Q-BR-01a/BR-CONTEST), ho
   };
   assert.deepEqual(applyScope008P2NegSettle(j2Sample, coreNeg, otherSchoolCtx, null).cleared, []);
 
-  // Live adopted subset only: must fail closed if authority unavailable; exactly 74 active keys, 0 deferred/rejected keys active
+  // Live adopted subset only: must fail closed if authority unavailable; 86 active keys (post-Scope-009), 0 deferred/rejected keys active
   const liveIds = defaultV3Release.activeDecisionIds();
   assert.ok(Array.isArray(liveIds), 'live defaultV3Release.activeDecisionIds() must be loaded');
-  assert.equal(liveIds.length, 74);
+  assert.equal(liveIds.length, 86);
   for (const forbidden of ['B3-ADJ-v1-016', 'Q-BR-01a', 'DN_BOUNDARY_OPEN', 'MDC-SUPBR-EXT/2']) {
     assert.equal(liveIds.some((k) => k.includes(forbidden)), false, `forbidden key ${forbidden} must stay inactive`);
   }

@@ -112,9 +112,9 @@ function approvedD1Profiles() {
     return { ...all, [D1_PROFILE_PIN.profileId]: copy };
 }
 
-test('Base-Move PR B live activation: V3_DOMAIN_AUTHORITY_V2_BASE is a4d1dd91 (74 active keys: 72 V2 + 2 V1), pre-activation cef7ab00 stays 71, and allowlists stay isolated', () => {
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, ACTIVATED_V2_BASE);
-    assert.equal(PUBLISHED_DOMAIN_AUTHORITY_V2_BASE, ACTIVATED_V2_BASE);
+test('Base-Move PR B live activation: Scope-008 base a4d1dd91 activates 74 keys (72 V2 + 2 V1), pre-activation cef7ab00 stays 71, live V3_DOMAIN_AUTHORITY_V2_BASE stays synchronized with Scope-008 active, and allowlists stay isolated', () => {
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '74af4ae876120e995cf869c94bcddac5d2725d35');
+    assert.equal(PUBLISHED_DOMAIN_AUTHORITY_V2_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
 
     const { capOff, capOn } = getScope008Env();
     const activeOff = activeDecisions(capOff);
@@ -125,14 +125,14 @@ test('Base-Move PR B live activation: V3_DOMAIN_AUTHORITY_V2_BASE is a4d1dd91 (7
     assert.equal(activeOn.size, 74);
     for (const k of SCOPE008_KEYS) assert.equal(activeOn.has(k), true, `${k} must be active on activated base a4d1dd91`);
 
-    // Live defaultV3Release runtime resolves 74 active keys (72 V2 + 2 V1) when full Git repo is present
+    // Live defaultV3Release runtime resolves 86 active keys (84 V2 + 2 V1) when full Git repo is present, preserving all Scope-008 keys
     const liveIds = defaultV3Release.activeDecisionIds();
     if (liveIds !== null) {
         const liveSet = new Set(liveIds);
-        assert.equal(liveSet.size, 74, 'defaultV3Release live runtime must resolve 74 active keys (72 V2 + 2 V1)');
+        assert.equal(liveSet.size, 86, 'defaultV3Release live runtime must resolve 86 active keys (84 V2 + 2 V1)');
         const v1Count = liveIds.filter((k) => k.startsWith('MDC-D8/1#') || k.startsWith('MDC-D8A/1#')).length;
         assert.equal(v1Count, 2, '2 V1 keys active');
-        assert.equal(liveIds.length - v1Count, 72, '72 V2 keys active');
+        assert.equal(liveIds.length - v1Count, 84, '84 V2 keys active');
         for (const k of SCOPE008_KEYS) assert.equal(liveSet.has(k), true, `live defaultV3Release must activate ${k}`);
         // Deferred/rejected groups (B3-ADJ-v1-016, Q-BR-01a, DN_BOUNDARY_OPEN, SUPBR-EXT) must never appear as active keys
         for (const forbiddenKey of ['B3-ADJ-v1-016', 'Q-BR-01a', 'DN_BOUNDARY_OPEN', 'MDC-SUPBR-EXT/2']) {

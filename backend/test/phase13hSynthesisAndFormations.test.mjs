@@ -137,7 +137,7 @@ test('P13H-01: evaluateTrustedReleasedFormationsOnChart, getCachedFormationEvalu
     const all26DefIds = Object.keys(byDef);
     const liveAuthority = getCachedPublishedDomainAuthority();
     assert.ok(liveAuthority);
-    assert.equal(grantedAuthorityKeys(liveAuthority).size, 74, '0 new authority keys (74 active)');
+    assert.equal(grantedAuthorityKeys(liveAuthority).size, 86, 'Live published authority base 74af4ae8 (86 active keys)');
 
     const sampleBirth = { day: 15, month: 8, year: 1982, hour: 16, gender: 1 };
     const sampleChart = normalizedChartCastOf({ ...sampleBirth, name: '' }).chart;

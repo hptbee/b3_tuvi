@@ -172,9 +172,9 @@ test('1: canonical release counts (1616/1593/23), 33/42 P11B released, 9/42 hone
     }
   }
 
-  // Zero new AUTHORITY_V2 keys (74 active keys preserved)
+  // Live AUTHORITY_V2 active keys (86 post-Scope-009)
   const activeKeys = defaultV3Release.activeDecisionIds();
-  assert.equal(activeKeys.length, 74, `expected 74 active AUTHORITY_V2 keys, got ${activeKeys.length}`);
+  assert.equal(activeKeys.length, 86, `expected 86 active AUTHORITY_V2 keys, got ${activeKeys.length}`);
 });
 
 test('2: all 33/33 released P11B units serve live on real ENGINE_CAST charts, P2:cu_mon:tat_ach:3 respects natal hoa_ky controls, and 9/9 withheld never serve', () => {
