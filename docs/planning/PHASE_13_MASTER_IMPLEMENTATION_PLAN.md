@@ -26,7 +26,7 @@ This Master Implementation Plan (`version: 1`) sequences **`72` cleanly decompos
 - **Non-delegable external holds remain locked fail-closed:** `Q-BR-01a`, `DN_BOUNDARY_OPEN` (`10` intermediate Thái Dương hours), `OD-SUPBR-EXT-01`, `OD-SUP-KV-01`, `OD-SUP-QUANTITY-01`, `B3-ADJ-v1-016` (`REJECT`), `GATE-PLATE-NAJ-03`, `GATE-HIST-AUTH-04`, `OD-RIGHTS-WIKISOURCE-02`, `OD-SRC-TB-01`, `sourceAuthentication: UNRESOLVED`, `rights: UNRESOLVED`, `expertVerified: false`, absent local `J1 問天梁`, and human expert casebook verification.
 - **Zero hardcoded Tết 2027 date rules** or relaxed classical AST predicates to manufacture coverage metrics.
 - **Zero numerical scoring, polarity netting, euphemising, or silent school blending** (`OD-INTERP-01/02`, `INV1`–`INV5`).
-- **Zero bulk embedding of `847` `LEVEL_C` cards into `/api/released-interpretations/v3/chart`** (`<= 256 KiB` cap preserved at `v3ChartReadings.js:124`) and **zero whole-card truncation** of `conditionVi`/`exclusionVi`/`cautionVi`/`sourceDisclosureVi`.
+- **Zero bulk embedding of `847` `LEVEL_C` cards into `/api/released-interpretations/v3/chart`** (`<= 256 KiB` cap preserved at `v3ChartReadings.js:131`) and **zero whole-card truncation** of `conditionVi`/`exclusionVi`/`cautionVi`/`sourceDisclosureVi`.
 - **Zero contamination of sealed holdouts (`holdout2.4k`, `holdout3k`)** prior to the single final replay in Wave 13L.
 - **Zero edits to immutable historical artifacts, hash-pinned `contracts-2026-12-13/*`, `FD-P57`, `FD-P58`, `FREL-01`, `OD-PP-1` rejections, or retired base cohorts.**
 - **Zero non-`.test.mjs` files or subdirectories inside `backend/test/**`** (`wave25-test-completeness/verify.mjs`).
@@ -58,7 +58,7 @@ This Master Implementation Plan (`version: 1`) sequences **`72` cleanly decompos
 - INV4: All star, palace, formation, and journey matching uses canonical identity (`starId`, `palaceId`, `formationId`, `unitId`), never prose parsing (`OD-UX-01`).
 - INV5: Never silently blend conflicting classical schools; school disagreements remain visible until explicit Owner adoption.
 - INV6: `conditionVi`, `exclusionVi`, `cautionVi`, and `sourceDisclosureVi` remain visible and uncollapsed (`OD-UX-01`); zero raw Hán or internal codes (`check-v3-prose-hygiene.mjs --strict` `offenders = 0`).
-- INV7: `/api/released-interpretations/v3/chart` stays `<= 256 KiB` fail-closed (`v3ChartReadings.js:124`); zero bulk embedding of `847` `LEVEL_C` cards; zero whole-card truncation.
+- INV7: `/api/released-interpretations/v3/chart` stays `<= 256 KiB` fail-closed (`v3ChartReadings.js:131`); zero bulk embedding of `847` `LEVEL_C` cards; zero whole-card truncation.
 - INV8: Zero birth-date/name PII in server logs, error logs, URL query params, or cross-request caches (`logPrivacy.integration.test.mjs`).
 - INV9: `AUTHORITY_V2` Two-PR discipline (`Adoption PR A -> Base-Move PR B`), `adoptionPins.v2.json` append-only pins, source-span SHA-256 pins, and `b3-release-policy/3` digest binding are never weakened; `0` `req_*` fabrications.
 - INV10: Non-delegable external holds (`Q-BR-01a`, `DN_BOUNDARY_OPEN` 10h, `OD-SUPBR-EXT-01`, `OD-SUP-KV-01`, `OD-SUP-QUANTITY-01`, `B3-ADJ-v1-016`, `GATE-PLATE-NAJ-03`, `GATE-HIST-AUTH-04`, `OD-RIGHTS-WIKISOURCE-02`, `OD-SRC-TB-01`) stay strictly fail-closed.
@@ -1188,7 +1188,7 @@ This Master Implementation Plan (`version: 1`) sequences **`72` cleanly decompos
 #### Wave 13I — `LEVEL_C` Quality & Personalization (`3,132 -> 1,482` High-Dice Pairs, `< 1,500`) (`6` tasks)
 
 ### P13I-01: `REVISIONS-86` (`60` cards: `thien_quan`, `thien_phuc`, `thien_giai`, `dia_giai`, `thien_y` × 12 palaces; Dice `3,132 -> 2,802`)
-- depends_on: [P13G-04]
+- depends_on: [P13G-06]
 - reqs: REQ9, INV1, INV2, INV6, INV9, INV10
 - scope: docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-86.json, docs/knowledge/releases/v3-interpretation-units/ai-reviews/, docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json, backend/src/knowledge/v3Release/v3Revisions.js, backend/src/knowledge/v3Release/v3-release.v1.json
 - watched_paths: backend/src/knowledge/v3Release/supportingLevelCCohorts.js, scripts/release/check-v3-prose-hygiene.mjs
@@ -1199,7 +1199,7 @@ This Master Implementation Plan (`version: 1`) sequences **`72` cleanly decompos
   - AC1: `60/60` cards `<= 599` served words, `0` raw Hán, `0` *Tân Biên* violations (`OD-SRC-TB-01`), `0` invented classical rules, `60/60` independent `gemini-4-carbon-high` approvals in `ai-release-ledger.json`.
   - AC2: `check-v3-prose-hygiene.mjs --strict` confirms `offenders = 0` and `LEVEL_C` Dice `>= 0.80` pairs drop `3,132 -> <= 2,802` (`-330`).
 - verification: node scripts/release/check-v3-prose-hygiene.mjs --strict && node backend/scripts/buildV3Release.mjs --check && node scripts/release/check-star-ledger.mjs
-- Priority: `P0` · Readiness: `READY` · Execution eligibility: `WAITING_PREREQ (P13G-04) | ZERO_NEW_AUTHORITY | SINGLE_WRITER_RELEASE` · Size: `M`
+- Priority: `P0` · Readiness: `READY` · Execution eligibility: `WAITING_PREREQ (P13G-06) | ZERO_NEW_AUTHORITY | SINGLE_WRITER_RELEASE` · Size: `M`
 - Current state: `thien_quan`, `thien_phuc`, `thien_giai`, `dia_giai`, `thien_y` each carry `66` high-Dice pairs (`330` total).
 - Domain gap: `G13-05` (`LEVEL_C` cross-palace repetition).
 - Evidence: `check-v3-prose-hygiene.mjs --strict` (`3,132` pairs / `847` cards) & Phase 12A PR `#1193` precedent.
@@ -1574,7 +1574,7 @@ This Master Implementation Plan (`version: 1`) sequences **`72` cleanly decompos
 - PR & merge evidence: Part of Phase 13L Closure PR (`[Anti1] Phase 13L`).
 
 ### P13L-04: Dedicated Phase 13 Tết Đinh Mùi 2027 final before/after report (`624` inputs / `338` groups + `96` controls)
-- depends_on: [P13L-01]
+- depends_on: [P13L-01, P13D-05]
 - reqs: REQ12, REQ4, INV2, INV11
 - scope: docs/engineering/release-preparation/phase13l-final-evaluation/phase13l-tet2027-final.v1.json, docs/engineering/release-preparation/phase13l-final-evaluation/PHASE13L_TET2027_FINAL_REPORT.md
 - watched_paths: scripts/evaluation/evaluateTet2027Phase13.mjs, docs/planning/PHASE_13_TET_2027_PRIORITY_COHORT.md
@@ -1585,7 +1585,7 @@ This Master Implementation Plan (`version: 1`) sequences **`72` cleanly decompos
   - AC1: Reports `100%` of `624` priority inputs + `96` adjacent controls + `168` legacy window continuity (`0` clean losses across all `8,736` priority slots and `1,344` control slots, `0` runtime errors, `E-4b` & Giao Thừa intact).
   - AC2: Includes verified Vietnamese before/after examples on both sides of Tết (`Bính Ngọ` & `Đinh Mùi`, male + female, plus adjacent control) traced to exact `contentDigest`s.
 - verification: node scripts/evaluation/evaluateTet2027Phase13.mjs --final --check && npm run docs:links
-- Priority: `P0` · Readiness: `READY` · Execution eligibility: `WAITING_PREREQ (P13L-01) | W13L` · Size: `S`
+- Priority: `P0` · Readiness: `READY` · Execution eligibility: `WAITING_PREREQ (P13L-01, P13D-05) | W13L` · Size: `S`
 - Current state: Mid-campaign checkpoint in Wave 13D predates Waves 13E–13K gains on Tết 2027 charts.
 - Domain gap: `G13-06` (final P0 cohort verification).
 - Evidence: `PHASE_13_TET_2027_PRIORITY_COHORT.md`.

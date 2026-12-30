@@ -63,7 +63,7 @@ Wave 13L (`P13L-05`) produces the complete side-by-side table across all four ph
    - `LEVEL_C` high-Dice pairs reduced from `3,132` to **`<= 1,500`** (`REVISIONS-86..90` = `1,482`), `847/847` cards `<= 599` served words, `0` *Tân Biên* violations.
    - **Blind editorial quality spot-check (`P13L-07`):** Independent `gemini-4-carbon-high` blind review on `>= 120` stratified pairs (`>= 10`/palace across all `12` palaces, `0` holdout overlap, including unchanged calibration controls, `CO1-NONNET` unlocks, Cat-C formations, `REVISIONS-86..90` `LEVEL_C`, and cross-palace journeys) achieves **`100%` unchanged-control calibration TIE**, **`>= 80%` decided win rate** on changed/newly-available prose, and **`0` critical policy/doctrinal defects**.
 5. **Public UX, Security, Payload & Accessibility Gate (`P13K` & `P13L-08`):**
-   - `/api/released-interpretations/v3/chart` remains **`<= 256 KiB`** fail-closed (`v3ChartReadings.js:124`) across `100%` of `grid1728` charts with `0` whole-card truncation and `0` PII in logs/caches.
+   - `/api/released-interpretations/v3/chart` remains **`<= 256 KiB`** fail-closed (`v3ChartReadings.js:131`) across `100%` of `grid1728` charts with `0` whole-card truncation and `0` PII in logs/caches.
    - Full non-deferred backend suite (`0` non-deferred failures; packaging-only tests honestly reported `NOT_RUN — Docker DEFERRED`), full frontend Vitest suite + `eslint .` (`0` errors) + `vite build` + `axe-core` (`0` violations) + `npm run docs:links` (`0` broken links) + `b3 guard plan-check` (`exit 0`).
 
 ### 3.2 Stretch Targets (Explicitly Separated — Never Gamed, Never Gate-Blocking)

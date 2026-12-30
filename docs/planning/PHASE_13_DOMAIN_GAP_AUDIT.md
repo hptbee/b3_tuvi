@@ -75,7 +75,7 @@ Inspection of [`backend/src/interpretation/releasedSynthesisSections.js`](../../
 
 ## 4. Complete Census of `23` `WITHHELD` + `6` Released-But-Unservable Units (`G13-02` / Wave 13J)
 
-Every single non-serving unit on `78bac5be` is explicitly accounted for in [Research & Decision Backlog §5](PHASE_13_RESEARCH_AND_DECISION_BACKLOG.md#5-complete-disposition-inventory-23-withheld--6-released-but-unservable-units):
+Every single non-serving unit on `78bac5be` is explicitly accounted for in [Research & Decision Backlog §5](PHASE_13_RESEARCH_AND_DECISION_BACKLOG.md#5-complete-disposition-inventory-23-withheld--6-released-but-unservable-units-wave-13j):
 
 - **`23` `WITHHELD` units (`0` `publicContent`):**
   - `5` permanently superseded/rejected `OD-PP-1` records (`P2M3:pha_quan:menh:{04a,05,07,12,14}`) -> `PERMANENT_WITHHELD_PRESERVED`.
@@ -101,6 +101,6 @@ Each unupgraded 12-palace supporting star family contributes $\binom{12}{2} = 66
 
 ## 6. Reader-Facing Product & Architectural Gaps (`G13-06` / Waves 13H & 13K)
 
-1. **`SUP_EXP` Delivery Latency vs `256 KiB` Cap:** [`v3ChartReadings.js:124`](../../backend/src/knowledge/v3Release/v3ChartReadings.js#L124) enforces a `256 KiB` hard ceiling while current real-chart `/v3/chart` responses average `~31 KiB` (`7.42–50.76 KiB` measured across `1,728` charts). Surfacing `SUP_EXP` readings directly in `v3ChartReadings.js` (or bounded pre-hydrated Layer 4/11 projection with fail-closed byte-budget fallback) eliminates extra click-to-fetch round-trips for explicit supporting readings without ever embedding `847` `LEVEL_C` cards.
+1. **`SUP_EXP` Delivery Latency vs `256 KiB` Cap:** [`v3ChartReadings.js:131`](../../backend/src/knowledge/v3Release/v3ChartReadings.js#L131) enforces a `256 KiB` hard ceiling while current real-chart `/v3/chart` responses average `~31 KiB` (`7.42–50.76 KiB` measured across `1,728` charts). Surfacing `SUP_EXP` readings directly in `v3ChartReadings.js` (or bounded pre-hydrated Layer 4/11 projection with fail-closed byte-budget fallback) eliminates extra click-to-fetch round-trips for explicit supporting readings without ever embedding `847` `LEVEL_C` cards.
 2. **Cross-Palace Synthesis Depth (`P13H-02..05`):** Wire `NHAT_LUC_1_6` (Nhị Hợp 1–6) and `KHI_SO_VI_1_9` (Khí Số Vị 1–9) structural geometry alongside all `6` core cross-palace reader journeys (`Mệnh–Thân`, `Mệnh–Tài–Quan–Di`, `Phu Thê–Phúc Đức`, `Tài Bạch–Điền Trạch`, `Quan Lộc–Thiên Di`, `Tử Tức–Phúc Đức`), align `/api/v3/structural-synthesis` backend/frontend parity, and harden deduplication, contradiction display, and deterministic ordering (`scoring: 'NONE'`, `netting: false`, `winner: null`).
 3. **UI Control Consolidation & Accessibility (`P13K-02..04`):** Deduplicate overlapping `<ChartReadings>` / `<ElevenLayerReadingHub>` views and duplicate palace `<select>` controls (`TuViChart.jsx:198` & `ChartReadings.jsx:415`), add clickable palace-jump navigation & epistemic status badges on Layer 2 (`Mệnh–Thân`) and Layer 5 (`Tam Phương / Nhị Hợp / Giáp Cung`), and prove `0` public/private leaks and `0` `axe-core` violations.
