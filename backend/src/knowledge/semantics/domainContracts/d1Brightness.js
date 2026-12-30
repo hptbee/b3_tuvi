@@ -8,7 +8,7 @@ import {
 } from '../sourceBrightness/sourceBrightness.js';
 import { PROPOSED_CLAUSE_BINDINGS } from '../sourceBrightness/bindings.js';
 import { profileContentSha256 } from '../brightnessProfiles.js';
-import { D1_PROFILE_PIN, BR_CONTEST, D1_DISPUTES, P2BR_DN_PALACES, CT13_DN_PALACES } from './contracts.js';
+import { D1_PROFILE_PIN, BR_CONTEST, D1_DISPUTES, P2BR_DN_PALACES, CT13_DN_PALACES, P2BR_DN_EXT_PALACES } from './contracts.js';
 
 export const D1_CONTRACT = 'MDC-D1-D6/1';
 /** MDC-P2BR/1 (owner decision OD-D1D6-P2-01): the palace hook's contract id on its leaf details. */
@@ -153,7 +153,8 @@ export function createD1Hook({ profiles = null, bindings = adoptedBindings(), dn
         if (p2 && node.target === 'menh') return unresolved('UNRESOLVED', ['MENH_NOT_IN_P2_SCOPE']);
         if (!p2 && node.target !== 'menh') return unresolved('UNRESOLVED', [node.star === 'thai_duong' ? 'DN_GRADE_OPEN' : 'PALACE_BRIGHTNESS_NOT_DECIDED']);
         const ct13Dn = p2 && palaceScope.ct13Dn === true && CT13_DN_PALACES.includes(node.target);
-        const dnActive = p2 ? (palaceScope.dn === true && P2BR_DN_PALACES.includes(node.target)) || ct13Dn : dnCombined;
+        const p2brDnExt = p2 && palaceScope.p2brDnExt === true && P2BR_DN_EXT_PALACES.includes(node.target);
+        const dnActive = p2 ? (palaceScope.dn === true && P2BR_DN_PALACES.includes(node.target)) || ct13Dn || p2brDnExt : dnCombined;
         const pin = profilePinProblem(profiles);
         if (pin) return unresolved('UNRESOLVED', [pin]);
         const profile = profilesOf(profiles)[D1_PROFILE_PIN.profileId];

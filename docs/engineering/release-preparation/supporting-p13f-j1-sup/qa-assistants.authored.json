@@ -1,0 +1,415 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "supporting-p13f-j1-sup-qa-assistants",
+  "about": "Phase 13F clean MIT iztro J1 Q&A Assistants supporting explicit cohort (3 units: ta_phu@menh, huu_bat@menh general & female) under MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01 + MDC-D3/1#L-10. WITHHELD pending independent Carbon High editorial review.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/qa-assistants-units.json",
+    "sha256": "bbb81086eb0ba3cfc1694c8d2ebe85c1d74836b2ccd6884bf74adb0c5ced8333"
+  },
+  "sources": [
+    {
+      "id": "DECISION-RECORD:CT13-06-J1-SUP",
+      "path": "docs/planning/adoption/v2/CT13-06-J1-SUP.ai-delegated.v2.json",
+      "sha256": "5fa8492efaefcf1413cd8f1987f95118a0628484c3b50708d861fc6f334267ff",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    },
+    {
+      "id": "DECISION-RECORD:M3-D3",
+      "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+      "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    },
+    {
+      "id": "J1-SUP-QA-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/qa-assistants-units.json",
+      "sha256": "bbb81086eb0ba3cfc1694c8d2ebe85c1d74836b2ccd6884bf74adb0c5ced8333",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "J1-QA-L3-CLAUSE",
+      "path": "docs/knowledge/research/knowledge-first-batch-9/qa-assistants-excerpt.txt",
+      "startLine": 3,
+      "endLine": 3,
+      "sha256": "761283a2695f41adf5170bc4cbaecf576266510f083906e82600a7e33f425d48",
+      "fullFileSha256": "e86b5411a65688e22d39d9a81d92a7427b081ba9f12899f3eb6c33f6d1247661",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "左輔帝極主宰之星，守身命諸宮降福。主人形貌敦厚慷慨風流。紫府祿權若得三合沖照，主文武大貴。火忌沖破，雖富貴不久。僧道清閑，所以溫重賢曉，旺地封贈。火忌沖破，以中局斷之。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-j1-qa-assistants",
+      "editionId": "iztro-juan1-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J1_IZTRO_SUP_EXCERPT"
+    },
+    {
+      "id": "J1-QA-L6-CLAUSE",
+      "path": "docs/knowledge/research/knowledge-first-batch-9/qa-assistants-excerpt.txt",
+      "startLine": 6,
+      "endLine": 6,
+      "sha256": "645c2a88b00749b29c82ad54a74d25785f698e5fd933097ae73cb75ade04e1a4",
+      "fullFileSha256": "e86b5411a65688e22d39d9a81d92a7427b081ba9f12899f3eb6c33f6d1247661",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼帝極主宰之星，守身命文墨精通。紫府吉星同垣，財官雙美，文武雙全。羊陀火忌沖破，下局斷之。女人賢良有誌，縱四殺沖破，不為下賤，僧道清閑。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-j1-qa-assistants",
+      "editionId": "iztro-juan1-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J1_IZTRO_SUP_EXCERPT"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:ta_phu:menh:5",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-p13f-j1-sup-qa-assistants.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 1, mục hỏi đáp về sao Tả Phù chép Tả Phù là sao chủ tể bậc đế cực, thủ cung Mệnh thì giáng phúc; người mang cách này dung mạo đôn hậu, tính tình khảng khái phong lưu, ôn hòa chững chạc và hiền minh, nếu theo đường xuất gia tăng đạo thì thanh nhàn."
+        ],
+        "conditionVi": "Áp dụng khi sao Tả Phù tọa thủ ngay tại cung Mệnh trên lá số gốc và trong tam phương tứ chính của cung Mệnh không có Hỏa Tinh, Linh Tinh hay Hóa Kỵ (được kiểm tra đồng thuận trên toàn bộ các bảng Tứ Hóa đã đăng ký). Chỉ xét cung Mệnh, không mở rộng sang cung Thân.",
+        "exclusionVi": "Khi Hỏa Tinh, Linh Tinh hoặc Hóa Kỵ xuất hiện trong tam phương tứ chính của cung Mệnh thì lời luận thuần cát này không áp dụng; trường hợp xung phá bởi Hỏa Kỵ mà sách luận là trung cục hay vế giàu sang khó bền thuộc phạm vi vế khác chưa mã hóa tự động.",
+        "cautionVi": "Lời luận chỉ giữ phần thuận lợi khi không gặp Hỏa Tinh, Linh Tinh và Hóa Kỵ trong tam phương tứ chính; không che giấu rằng cùng đoạn cổ văn ghi gặp Hỏa Kỵ xung phá thì tuy phú quý cũng khó lâu dài và xếp bậc trung cục. Chỉ mang tính tham khảo truyền thống, không phải khẳng định chắc chắn.",
+        "detailVi": "Trong cùng đoạn hỏi đáp về Tả Phù ở quyển 1, các vế phụ thuộc tổ hợp Tử Vi, Thiên Phủ cùng Lộc Quyền tam hợp xung chiếu và vế ở đất vượng được phong tặng vẫn giữ trạng thái chưa mã hóa tự động do còn điểm mở về định nghĩa độ sáng phụ tinh và tập sao Lộc Quyền.",
+        "relationNoticeVi": "Chỉ xét Tả Phù tọa thủ tại cung Mệnh khi không có Hỏa Tinh, Linh Tinh và Hóa Kỵ trong tam phương tứ chính; không gộp cung Thân và không coi sao ở cung khác chiếu về là tọa thủ bản cung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 1, mục hỏi đáp về sao Tả Phù (chỉ xét phần thủ cung Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 1, đoạn trích bản chép iztro); áp dụng kiểm tra đồng thuận các bảng Tứ Hóa cho Hóa Kỵ; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "4a01de5881f24a7b98ad64c09a90f7558708ec6caecc30188f277247384d2150",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L3-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "af2c08739678f0cc9015f843e2faa5030858087b48d316ca5958322f04f63936",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L3-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1e9b00bef08b9bf44f379ab2785bdb2f6075946195854f9dea1ce88afd0a9430",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L3-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "449a01681b1f583d3696da4e1c4c933b4c2ed2870847a254ea556a2b621f48f9",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L3-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "32a77e6c7622f26a1adcf5b19b950dde6fccf4d7041652701e38d9e8619e8395",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L3-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4dd565d4dd2aea0b84d1feb1a71d34ba6210585db4ba5df8b3149e0ea99987ed",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L3-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "29264229e5a3170c8557c80d4ed2ceb8e05c00ee2f3276c915f7382529b41807",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L3-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "641148f6645d0000de56f35bf7c33f261dfea263616de4956541d65ae89ee672",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L3-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01",
+          "MDC-D3/1#L-10"
+        ],
+        "adoptionRecordSha256s": [
+          "5fa8492efaefcf1413cd8f1987f95118a0628484c3b50708d861fc6f334267ff",
+          "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:menh:4",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "huu_bat",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-p13f-j1-sup-qa-assistants.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 1, mục hỏi đáp về sao Hữu Bật chép Hữu Bật là sao chủ tể bậc đế cực, thủ cung Mệnh thì tinh thông văn chương bút mực, và với người theo đường xuất gia tăng đạo thì thanh nhàn."
+        ],
+        "conditionVi": "Áp dụng khi sao Hữu Bật tọa thủ ngay tại cung Mệnh trên lá số gốc và trong tam phương tứ chính của cung Mệnh không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hay Hóa Kỵ (Hóa Kỵ được kiểm tra đồng thuận trên toàn bộ các bảng Tứ Hóa đã đăng ký). Chỉ xét cung Mệnh, không mở rộng sang cung Thân.",
+        "exclusionVi": "Khi Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hoặc Hóa Kỵ xuất hiện trong tam phương tứ chính của cung Mệnh thì câu luận thuần cát này không áp dụng; vế đối nghịch ghi gặp Dương Đà Hỏa Kỵ xung phá thì xếp hạ cục được nêu rõ để không che giấu chiều bất lợi.",
+        "cautionVi": "Lời luận chỉ giữ vế thuận lợi khi vắng bóng bốn sát tinh và Hóa Kỵ trong tam phương tứ chính; cùng đoạn sách ghi rõ nếu gặp Dương Đà Hỏa Kỵ xung phá thì luận bậc hạ cục. Đây là tham khảo theo cổ thư, không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Trong cùng đoạn hỏi đáp về Hữu Bật ở quyển 1, vế đồng viên với Tử Vi, Thiên Phủ và cát tinh (tài quan song mỹ, văn võ song toàn) vẫn chưa mã hóa tự động do còn điểm mở về số lượng cát tinh; vế riêng cho nữ mệnh được tách thành một mục riêng.",
+        "relationNoticeVi": "Chỉ xét Hữu Bật tọa thủ tại cung Mệnh khi không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh và Hóa Kỵ trong tam phương tứ chính; không gộp cung Thân và không coi sao chiếu hội là tọa thủ bản cung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 1, mục hỏi đáp về sao Hữu Bật (phần thủ cung Mệnh, dùng chung).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 1, đoạn trích bản chép iztro); áp dụng kiểm tra đồng thuận các bảng Tứ Hóa cho Hóa Kỵ; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "35cd5dd136d0049d92d9d51260076f92124d62da4f962a6271a3513341269b9e",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ab4358f0421ab12e761773aa0f0e7e125d2b4593d581908e35557ed4daad741b",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "79a99747a4fdde4cacff26372da85127ca02f5925cfc8cb780943fc69b269a3e",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "d607efb6226a39059be3f44d991de2155ccc6b0e4148f04202ff2224f55a9bd6",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2332566ae4076f5098b12e365ee58291b48d25363a56bd3e75b60787b46f8817",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ded7aee6dcd2a3192c914acf6fe1336eb1afc8a944e6d745f2f99da8fdc32ea5",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a4c4966832cad0b621de80f15e4a85f739135cbbe2eb42b9ca5aca2c2778d45f",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "641148f6645d0000de56f35bf7c33f261dfea263616de4956541d65ae89ee672",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01",
+          "MDC-D3/1#L-10"
+        ],
+        "adoptionRecordSha256s": [
+          "5fa8492efaefcf1413cd8f1987f95118a0628484c3b50708d861fc6f334267ff",
+          "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:menh:5",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "huu_bat",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-p13f-j1-sup-qa-assistants.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 1, mục hỏi đáp về sao Hữu Bật ghi riêng cho nữ mệnh: phụ nữ có Hữu Bật thủ Mệnh tính tình hiền lương, có chí khí, dẫu gặp tứ sát xung phá cũng không rơi vào cảnh hạ tiện; nếu theo đường xuất gia tăng đạo thì thanh nhàn."
+        ],
+        "conditionVi": "Áp dụng cho nữ mệnh có sao Hữu Bật tọa thủ ngay tại cung Mệnh trên lá số gốc và trong tam phương tứ chính của cung Mệnh không có Hóa Kỵ (được kiểm tra đồng thuận trên toàn bộ các bảng Tứ Hóa đã đăng ký). Chỉ xét cung Mệnh, không mở rộng sang cung Thân.",
+        "exclusionVi": "Không áp dụng cho nam mệnh hoặc khi có Hóa Kỵ xuất hiện trong tam phương tứ chính của cung Mệnh. Theo nguyên văn cổ thư, riêng vế nữ mệnh này vẫn giữ lời luận không rơi vào hạ tiện ngay cả khi có tứ sát Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xung chiếu.",
+        "cautionVi": "Cách nói “không rơi vào hạ tiện” phản ánh bối cảnh xã hội cổ đại trong nguyên văn sách cổ và được giữ nguyên ý nghĩa lịch sử; tuy nhiên cùng đoạn văn cũng ghi vế chung gặp Dương Đà Hỏa Kỵ xung phá thì xếp hạ cục nên cần đọc cùng tổng thể lá số. Chỉ mang tính tham khảo truyền thống, không phải kết luận chắc chắn.",
+        "detailVi": "Mục này tách riêng vế nữ mệnh trong đoạn hỏi đáp Hữu Bật quyển 1; vế chung thủ Mệnh văn mặc tinh thông được đặt ở mục riêng, còn vế đồng viên với Tử Vi, Thiên Phủ và cát tinh giữ trạng thái chưa mã hóa tự động.",
+        "relationNoticeVi": "Chỉ xét nữ mệnh có Hữu Bật tọa thủ tại cung Mệnh khi không có Hóa Kỵ trong tam phương tứ chính; không gộp cung Thân và không xóa bỏ các luận giải bất lợi khác trên lá số.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 1, mục hỏi đáp về sao Hữu Bật (vế riêng cho nữ mệnh tại cung Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 1, đoạn trích bản chép iztro); áp dụng kiểm tra đồng thuận các bảng Tứ Hóa cho Hóa Kỵ; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "f45878fdea18d5e3341b0ad67a905cbe7c3ff39f0c3edea9eb075cb46c989595",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ee8c8541f336ca593ac1ab88c0e4f218653fd71bc9a2d5bf123174f3292b5ba5",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1f5e45f597bbb137d5089ad17f4ecf6489d12f8c54ff920761b33cbf4b93f293",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "acdc054c62164aa11d219a4de9f21dc8b48056aa0334d5b1126f5ee56fbba4fb",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "a4ba460cad9ed3401563e1828acd5d08a40106ada7c64bdafe9d320a796f8aef",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "0d3acea6f42bb9dd00d8b028f28a16cc6e2ceb4828bc65a8d266572b8e19b1d6",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "04ffd5755e73f1f71015314805b3961687d2ce5b3f72566fe17cd0e3ecad72e8",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "641148f6645d0000de56f35bf7c33f261dfea263616de4956541d65ae89ee672",
+          "sourceIds": [
+            "DECISION-RECORD:CT13-06-J1-SUP",
+            "DECISION-RECORD:M3-D3",
+            "J1-QA-L6-CLAUSE",
+            "J1-SUP-QA-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01",
+          "MDC-D3/1#L-10"
+        ],
+        "adoptionRecordSha256s": [
+          "5fa8492efaefcf1413cd8f1987f95118a0628484c3b50708d861fc6f334267ff",
+          "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+  "method": "EXPLICIT_J1_SUP_IZTRO",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "ziwei-quanshu-iztro-j1-fawei",
+    "editionId": "iztro-juan1-2f00e2ab0c80",
+    "path": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+    "fileLfSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+    "witnessFamily": "TOAN_THU_J1_IZTRO_SUP_EXCERPT",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "independentOfJ2": null
+  },
+  "units": [
+    {
+      "unitId": "P2:hoa_tinh:thien_di:4",
+      "source": "SUPPORTING_TOAN_THU_J1_SUP_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "hoa_tinh",
+      "palace": "thien_di",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J1",
+        "path": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+        "line": 17,
+        "endLine": 17,
+        "lfSpanSha256": "dbd93f8de8880f6076ce2a806e56c0148483b4cbdea1cb1d1317084ff186d023"
+      },
+      "clause": "羊陀守疾厄，眼目昏肓。火鈴到遷移，長途寂寞。",
+      "baseSegments": [
+        "羊陀守疾厄，眼目昏肓。火鈴到遷移，長途寂寞。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, Đẩu Số Phát Vi Luận), khi Hỏa Tinh và Linh Tinh cùng vào tọa thủ tại cung Thiên Di thì sách cổ luận hành trình đường xa quạnh quẽ, cô đơn.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "TRAVEL",
+        "WELLBEING"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "thien_di",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "same_palace",
+            "target": "thien_di",
+            "starIds": [
+              "hoa_tinh",
+              "linh_tinh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01"
+      ],
+      "notes": "J1-SUP-04 (juan1-fawei-excerpt.txt line 17 Limb 2, hoa_tinh host) under MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01. Conservative CO_HOST_ONLY (same_palace thien_di [hoa_tinh, linh_tinh]); Limb 1 (羊陀守疾厄) stays held. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:linh_tinh:thien_di:3",
+      "source": "SUPPORTING_TOAN_THU_J1_SUP_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "linh_tinh",
+      "palace": "thien_di",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J1",
+        "path": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+        "line": 17,
+        "endLine": 17,
+        "lfSpanSha256": "dbd93f8de8880f6076ce2a806e56c0148483b4cbdea1cb1d1317084ff186d023"
+      },
+      "clause": "羊陀守疾厄，眼目昏肓。火鈴到遷移，長途寂寞。",
+      "baseSegments": [
+        "羊陀守疾厄，眼目昏肓。火鈴到遷移，長途寂寞。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, Đẩu Số Phát Vi Luận), khi Linh Tinh và Hỏa Tinh cùng vào tọa thủ tại cung Thiên Di thì sách cổ luận hành trình đường xa quạnh quẽ, cô đơn.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "TRAVEL",
+        "WELLBEING"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "thien_di",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "same_palace",
+            "target": "thien_di",
+            "starIds": [
+              "linh_tinh",
+              "hoa_tinh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01"
+      ],
+      "notes": "J1-SUP-04 (juan1-fawei-excerpt.txt line 17 Limb 2, linh_tinh host) under MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01. Conservative CO_HOST_ONLY (same_palace thien_di [linh_tinh, hoa_tinh]); Limb 1 (羊陀守疾厄) stays held. Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_khong:phuc_duc:2",
+      "source": "SUPPORTING_TOAN_THU_J1_SUP_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "dia_khong",
+      "palace": "phuc_duc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J1",
+        "path": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+        "line": 20,
+        "endLine": 20,
+        "lfSpanSha256": "9ade3bd295dc4a78494cec844a36faf95256f33b47f3ddde604d0bf599eab423"
+      },
+      "clause": "福德遇空劫，奔走無力。相貌加刑殺，刑克難免。",
+      "baseSegments": [
+        "福德遇空劫，奔走無力。相貌加刑殺，刑克難免。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, Đẩu Số Phát Vi Luận), khi cung Phúc Đức đồng cung gặp cặp Địa Không và Địa Kiếp thì sách cổ luận là bôn ba vất vả mà kém sức lực.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FORTUNE",
+        "WELLBEING"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phuc_duc",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "same_palace",
+            "target": "phuc_duc",
+            "starIds": [
+              "dia_khong",
+              "dia_kiep"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01"
+      ],
+      "notes": "J1-SUP-05 (juan1-fawei-excerpt.txt line 20 Limb 1, dia_khong host) under MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01. Conservative CO_HOST_ONLY (same_palace phuc_duc [dia_khong, dia_kiep]); carries GR-01 thien_khong school disclosure; paired with mandatory same-PR complement revision on P2:dia_khong:phuc_duc:1. Limb 2 (相貌加刑殺) stays held.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:phuc_duc:2",
+      "source": "SUPPORTING_TOAN_THU_J1_SUP_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "dia_kiep",
+      "palace": "phuc_duc",
+      "supporting": true,
+      "kind": "SOURCE_STATED_CONTEXTUAL",
+      "locator": {
+        "source": "J1",
+        "path": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+        "line": 20,
+        "endLine": 20,
+        "lfSpanSha256": "9ade3bd295dc4a78494cec844a36faf95256f33b47f3ddde604d0bf599eab423"
+      },
+      "clause": "福德遇空劫，奔走無力。相貌加刑殺，刑克難免。",
+      "baseSegments": [
+        "福德遇空劫，奔走無力。相貌加刑殺，刑克難免。"
+      ],
+      "gloss": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, Đẩu Số Phát Vi Luận), khi cung Phúc Đức đồng cung gặp cặp Địa Kiếp và Địa Không thì sách cổ luận là bôn ba vất vả mà kém sức lực.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "FORTUNE",
+        "WELLBEING"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phuc_duc",
+            "starId": "dia_kiep"
+          },
+          {
+            "op": "same_palace",
+            "target": "phuc_duc",
+            "starIds": [
+              "dia_kiep",
+              "dia_khong"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01"
+      ],
+      "notes": "J1-SUP-05 (juan1-fawei-excerpt.txt line 20 Limb 1, dia_kiep host) under MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01. Conservative CO_HOST_ONLY (same_palace phuc_duc [dia_kiep, dia_khong]); carries GR-01 thien_khong school disclosure; paired with mandatory same-PR complement revision on P2:dia_kiep:phuc_duc:1. Limb 2 (相貌加刑殺) stays held.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    }
+  ]
+}

@@ -199,7 +199,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Clean-slate additive r2 Phá Quân × Mệnh successor units (P2M3:pha_quan:menh:25..29; registered WITHHELD).
  "4446bbc80301047b677e40ca2bf0b2ffac6092532a6e11c682c9ab26ad87ef0e","7895d531b535538585401aa4e4722f00f6243dfa3f930b527f46c3bd0b33b15f","65a0e70014555197245fbd15b79b5dd36191c8b517514877a75cbf547ff1a4fe","27a496dbd61198358c550f1218c44afd4d3dea511b19a58c880f88487911b698","0b97ae6bcc9a3f94fa69549aa0fc368c5e88855e729cfe3405b5023914562156",
  // Phase 12C final pure-J2 supporting explicit tail cohort (7 contract-clean atomic units across tai_bach, tu_tuc, tat_ach, phuc_duc).
- "6c10414225bd632bdd1dabfdccb4667edbfab0c01286b2c54d2a8e0b3cb7c418","739f17d10555dd7c4b7d6a1e25f8e4f0a332a05acdec5f72c45d6d9df0fd6520","cc5944745277385cf2343e3ae11f5b4cf18e4eef4db41d36451816e3260c7f74","32d7916423b180539648a72f811027dcc1bc46841dfe6b11c18f207e768e7225","004228a02e806de03419fe1c5d845918fd2a02a2562bdce1c350d0d78843035e","26f259860a986a156094dfab2b9582acbb5ab432fed4903a09e60e70ee59078c","a0469734a44cfa6d4376d7b684f94bfd13ffe52c7f8cb76882dade1566847fc9"]);
+ "6c10414225bd632bdd1dabfdccb4667edbfab0c01286b2c54d2a8e0b3cb7c418","739f17d10555dd7c4b7d6a1e25f8e4f0a332a05acdec5f72c45d6d9df0fd6520","cc5944745277385cf2343e3ae11f5b4cf18e4eef4db41d36451816e3260c7f74","32d7916423b180539648a72f811027dcc1bc46841dfe6b11c18f207e768e7225","004228a02e806de03419fe1c5d845918fd2a02a2562bdce1c350d0d78843035e","26f259860a986a156094dfab2b9582acbb5ab432fed4903a09e60e70ee59078c","a0469734a44cfa6d4376d7b684f94bfd13ffe52c7f8cb76882dade1566847fc9",
+ // Phase 13F bounded local MIT iztro J1 supporting explicit cohort (7 atomic units under MDC-CT13-06-J1-SUP/1; registered WITHHELD).
+ "33eb6734e3686f14e57bcaa5c1f68c09a6324eafeb3009e70b11a0a06ca61955","bcdcfe325ce2d4caf6e5cf2fde5ea6e11ac0850150e978b7d67a80015ccaa3ab","2f6011350efe5e9a62f5ca7e8108c80fafcf3538157a97344b5355a8a09ce30e","f3b325f792a391ffc20397d70184aa54469579ab3847ccf424cde6107cf405b8","2e369697f260e270a99bca4e7eafe4f3d5eaf8b6365161c65388f48098dbb85a","ed2299b3df0a8a90e6a76e6b58251dd4958bcbd84f4865437183605674443855","3ebfe7e7903c8c9967d806af3ee82ffe666a19029cffcb0407a76fcdb57c64b6"]);
 const P3_FORMATION_DEFINITION_DIGESTS=Object.freeze({
  'P3:formation:phiem_thuy_dao_hoa:1':'3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd',
  'P3:formation:cu_nhat_dong_cung:1':'8efc1e4d77394a4b83a29221a76565129db1a43a11737274cb1cf4041cbf967f',
@@ -492,6 +494,41 @@ export const RETIRED_BY_SUCCESSOR=Object.freeze({
  'P2:tham_lang:phu_mau:1':'P2:tham_lang:phu_mau:2',
 });
 export const MAJOR_LEVELC_OVERLAP_HELD='MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK';
+// Frozen pre-fallback contentDigests of the 8 MDC-LEVELC-MAJOR/1 derived :1 units (MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01).
+export const PRE_FALLBACK_MAJOR_LEVELC_CONTENT_DIGESTS=Object.freeze({
+ 'P2:that_sat:tai_bach:1':'e8efaa4a0922c0235fb74ae527c358c2cbb2284858737f8f6e1d57fd96da4ad8',
+ 'P2:thien_luong:phuc_duc:1':'6b1b8ff6c50ef51b9c7c5eb3d2d2aa190854b5ff0e9c125347a4b7e18396ca74',
+ 'P2:that_sat:dien_trach:1':'30728bf97d6b4273e32c272156926541e72d88bb9070669c873303d98cd4d111',
+ 'P2:tham_lang:tat_ach:1':'09f806c812f8142979f911c7a0b651fdef9217de85f22dc3d1bb5272496f559',
+ 'P2:thien_luong:tat_ach:1':'3a5e0a696a95d51edf05d22f16eb760ea939b230f03642bf1661a41a88d036e8',
+ 'P2:thien_dong:quan_loc:1':'9768c0dbabfa02e7708b010570016aeeef1243b8ec107a8da54f5aec19520805',
+ 'P2:thien_phu:thien_di:1':'bbe70b1615181d6dffa527e46efdd2357b7618e6d11c0ca1080beccbe2c6dac0',
+ 'P2:thien_phu:phu_the:1':'bfc753f52840b879ca197e0a0147f10313123b588762672dfb423e91a3859ac3'
+});
+const PRE_FALLBACK_MAJOR_LEVELC_DIGEST_SET=new Set(Object.values(PRE_FALLBACK_MAJOR_LEVELC_CONTENT_DIGESTS));
+export const MAJOR_LEVELC_ABSENCE_CLAIM_RE=/không ghi mục riêng trực tiếp|chưa có diễn giải sách cổ riêng|chưa có mục riêng(?: được)? phát hành|không ghi câu luận trực tiếp|không ghi câu luận riêng|không có câu luận riêng|không có mục riêng|chưa tìm thấy câu luận|chưa có lời luận trực tiếp/iu;
+export const MAJOR_LEVELC_MAX_WORDS=599;
+/**
+ * Pure zero-I/O per-cell truthfulness check (MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01):
+ * returns true ONLY when a major Level-C :1 record is eligible at a contentDigest that has moved off all 8
+ * frozen pre-fallback digests, stays concise (<= 599 served words), and has zero absence-claim matches across
+ * ALL servedTexts(publicContent) (including paragraphs, conditionVi, exclusionVi, cautionVi, sourceExplanationVi,
+ * relationNoticeVi, attributionVi, sourceDisclosureVi, and optional summaryVi). Fail closed on any missing/malformed input.
+ */
+export function isMajorLevelCComplementUpgraded(evalRecord,packetRecord){
+ if(!evalRecord||evalRecord.eligible!==true)return false;
+ const digest=packetRecord?.contentDigest;
+ if(typeof digest!=='string'||!digest.length||digest!==evalRecord.contentDigest)return false;
+ if(PRE_FALLBACK_MAJOR_LEVELC_DIGEST_SET.has(digest))return false;
+ const pc=packetRecord?.publicContent;
+ if(!pc||typeof pc!=='object')return false;
+ const texts=servedTexts(pc);
+ if(typeof pc.summaryVi==='string')texts.push(pc.summaryVi);
+ if(!texts.length||texts.some(t=>typeof t!=='string'))return false;
+ const totalWords=texts.join(' ').trim().split(/\s+/u).filter(Boolean).length;
+ if(totalWords>MAJOR_LEVELC_MAX_WORDS)return false;
+ return texts.every(t=>!MAJOR_LEVELC_ABSENCE_CLAIM_RE.test(t.normalize('NFC')));
+}
 /**
  * Atomic pair release: a unit whose same-chart pair is read from two entries (Thất Sát + Liêm Trinh in Quan Lộc) is eligible only while
  * its peer is eligible at the peer's current digest too. Otherwise it is withheld with an additional reason; both-withheld records are unchanged.
@@ -534,17 +571,27 @@ function evaluate(args){
  });
  // MDC-LEVELC-MAJOR/1 invariant 2 (purely subtractive, fail closed): while an MDC-LEVELC-MAJOR/1 derived major record
  // is eligible for a (starId, palace) cell, hold any eligible non-derived star-placement record targeting that same cell.
+ const cm1Token=tokenOf('P2:cu_mon:tu_tuc:1'),cm2Eligible=pairedById.get(tokenOf('P2:cu_mon:tu_tuc:2'))?.eligible===true;
+ const cmRetired=cm2Eligible?paired.map(r=>r.starId===cm1Token&&r.eligible?{...r,eligible:false,reasons:[...r.reasons,CU_MON_TU_TUC_RETIRED]}:r):paired;
+ // MDC-LEVELC-MAJOR/1 invariant 2 + MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01 (pure, zero-I/O, subtractive, fail closed):
+ // for each of the 8 major Level-C derived cells, hold any eligible non-derived star-placement record targeting that cell
+ // unless the cell's :1 record is eligible, off all 8 frozen pre-fallback digests, <= 599 words, and free of absence claims across all servedTexts.
  const majorDerivedTokens=new Set(MAJOR_LEVELC_DERIVED_UNIT_IDS.map(tokenOf));
- const activeMajorDerivedCells=new Set();
- for(const r of cmRetired){
-  if(!r.eligible||!majorDerivedTokens.has(r.starId))continue;
-  const pc=packet?.get(r.starId)?.publicContent;
-  if(pc?.starId&&pc?.palace)activeMajorDerivedCells.add(`${pc.starId}:${pc.palace}`);
+ const cmRetiredById=new Map(cmRetired.map(r=>[r.starId,r]));
+ const heldMajorDerivedCells=new Set();
+ for(const uid of MAJOR_LEVELC_DERIVED_UNIT_IDS){
+  const tok=tokenOf(uid);
+  const evalRec=cmRetiredById.get(tok);
+  const packRec=packet?.get(tok);
+  const pc=packRec?.publicContent;
+  const parts=uid.split(':');
+  const cellKey=pc?.starId&&pc?.palace?`${pc.starId}:${pc.palace}`:`${parts[1]}:${parts[2]}`;
+  if(!isMajorLevelCComplementUpgraded(evalRec,packRec))heldMajorDerivedCells.add(cellKey);
  }
- const records=activeMajorDerivedCells.size?cmRetired.map(r=>{
+ const records=heldMajorDerivedCells.size?cmRetired.map(r=>{
   if(!r.eligible||majorDerivedTokens.has(r.starId)||P3_FORMATION_UNIT_SET.has(unitIdOf(r.starId)))return r;
   const pc=packet?.get(r.starId)?.publicContent;
-  if(pc?.starId&&pc?.palace&&activeMajorDerivedCells.has(`${pc.starId}:${pc.palace}`)){
+  if(pc?.starId&&pc?.palace&&heldMajorDerivedCells.has(`${pc.starId}:${pc.palace}`)){
    return {...r,eligible:false,reasons:[...r.reasons,MAJOR_LEVELC_OVERLAP_HELD]};
   }
   return r;

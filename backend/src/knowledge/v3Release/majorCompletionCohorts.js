@@ -5410,6 +5410,58 @@ export const MAJOR_COMPLETION_COHORTS = freeze([
       "P2:thien_tuong:phu_mau:2": "6a6ee256f401376ae2f0d19852e52f71cfb449c49c4147a02a950002853a0d79",
       "P2:that_sat:phu_mau:3": "17a706ee564f464384d66c734113531eea8cabcb02a6cf1e21549dda8617e76d"
     }
+  },
+  {
+    "cohortId": "major-p13f-p2br-dn-ext-4",
+    "cohort": "docs/engineering/release-preparation/major-p13f-p2br-dn-ext/candidates.authored.json",
+    "units": "docs/knowledge/research/v3-p2-major-p13f-p2br-dn-ext/units.json",
+    "sourceFamily": "MAJOR_CT13_EXPLICIT",
+    "unitIds": [
+      "P2:thai_duong:phu_the:4",
+      "P2:thai_duong:dien_trach:4",
+      "P2:thai_duong:phu_mau:3",
+      "P2:thai_duong:phu_mau:4"
+    ],
+    "cohortSha256": "c494a192c9657000ff65325654701c466cbcf13e8b5be175dfa225bde73e00cb",
+    "unitsSha256": "39da418ceeddef78be0deb7a1b0a6fe901aa71d13feb74d2817d7a363e54c12b",
+    "publicIdentities": {
+      "P2:thai_duong:phu_the:4": [
+        "thai_duong",
+        "phu_the",
+        [],
+        "mixed"
+      ],
+      "P2:thai_duong:dien_trach:4": [
+        "thai_duong",
+        "dien_trach",
+        [],
+        "unfavourable"
+      ],
+      "P2:thai_duong:phu_mau:3": [
+        "thai_duong",
+        "phu_mau",
+        [],
+        "unfavourable"
+      ],
+      "P2:thai_duong:phu_mau:4": [
+        "thai_duong",
+        "phu_mau",
+        [],
+        "unfavourable"
+      ]
+    },
+    "definitions": {
+      "P2:thai_duong:phu_the:4": "359fc7ce30f07e55e72b8447ac9b374611726b30f5133ce6a4e70b37ac2392c2",
+      "P2:thai_duong:dien_trach:4": "5ba8c9b5b1e71abedede9db0bb3cb2626a8f9a21aba9b4be4e65c5e3825f6ab9",
+      "P2:thai_duong:phu_mau:3": "f191a12cb0b382cd31e047b5192a183dc24537eec67b20247d2afac96fd57790",
+      "P2:thai_duong:phu_mau:4": "ac58b70b2e872aef2d9522e3d04d066ecf879bdfa025288590e3af16dc64d512"
+    },
+    "contentDigests": {
+      "P2:thai_duong:phu_the:4": "cf6d367eb14721e4180bbe1cdd50251cec88783b4aa41e7af1351350407bfe4a",
+      "P2:thai_duong:dien_trach:4": "83e461eb248ebd47d32067ff4b460e0d4e89d2663d152653006e125751cf6006",
+      "P2:thai_duong:phu_mau:3": "072e03cc650c937e0eb84527864e20a4f3ee201b12b8b180bcad4e1671289faa",
+      "P2:thai_duong:phu_mau:4": "f6380ee925527256f753caceb4d9ecda5fdedbab75fa9c9af57ae6a88af7c276"
+    }
   }
 ]);
 export const MAJOR_CT13_EXPLICIT_UNIT_IDS = Object.freeze(MAJOR_COMPLETION_COHORTS.filter((c) => c.sourceFamily === 'MAJOR_CT13_EXPLICIT').flatMap((c) => c.unitIds));

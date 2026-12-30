@@ -247,6 +247,11 @@ const DERIVED_DECISION_KEYS = new Set([
     'MDC-LEVELC/1#OD-SUP-DERIVED-01',
     'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
     'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01',
+    'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01',
+]);
+const DERIVED_FALLBACK_DECISION_KEYS = new Set([
+    'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
+    'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01',
 ]);
 
 // Mirror of dated-event & deterministic-mortality guard (self-contained; zero import of temporalEvaluation.js).
@@ -517,6 +522,7 @@ function regimeOfEvidence(e) {
         ?? strOrNull(isPlainRecord(content) ? ownDataField(content, 'regime', null) : null);
     if (explicit === 'derived_rule' || explicit === 'derived_fallback' || explicit === 'formation_peer' || explicit === 'explicit_rule') return explicit;
     const served = stringsOf(ownDataField(e, 'servedUnder', null));
+    if (served.some((k) => DERIVED_FALLBACK_DECISION_KEYS.has(k))) return 'derived_fallback';
     if (served.some((k) => DERIVED_DECISION_KEYS.has(k))) return 'derived_rule';
     return 'explicit_rule';
 }

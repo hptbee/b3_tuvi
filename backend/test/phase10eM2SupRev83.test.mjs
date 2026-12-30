@@ -29,6 +29,7 @@ import { v3AiReleaseEvaluator } from '../src/knowledge/v3Release/v3Policy.js';
 import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { personalPredictionHits } from '../src/knowledge/semantics/personalPrediction.js';
 import { textRegressionReasons } from '../src/knowledge/stars/aiReleasePolicy.js';
+import { COMBINED_AUTHORITY_MODE } from '../src/knowledge/semantics/domainContracts/authority.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -264,7 +265,8 @@ test('5: F1 regression — P2:thien_phu:phu_the:2 stays strictly withheld (MAJOR
   }
 });
 
-test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 cell returns no_applicable and never leaks derived_fallback even when levelC2Active === true', () => {
+test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 cell stays no_applicable when majLevelC2Active === false and serves derived_fallback only when all 4 MDC-LEVELC-MAJOR/2 keys are active (and never on EXCLUDED)', () => {
+  const capV1Only = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
   const capLive = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
   const tp1Cand = CANDIDATES_BY_ID.get(tokenOf('P2:thien_phu:phu_the:1'));
   assert.ok(tp1Cand && tp1Cand.publication === 'released');
@@ -279,19 +281,13 @@ test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 c
   syntheticDerived.servedUnder = {
     decisions: ['MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01'],
   };
-  // Confirm syntheticDerived is MDC-LEVELC-MAJOR/1 (NOT MDC-LEVELC/2)
   assert.ok(syntheticDerived.servedUnder.decisions.includes('MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01'));
   assert.equal(syntheticDerived.servedUnder.decisions.some((d) => d.startsWith('MDC-LEVELC/2#')), false);
 
-  const evalOrder = [];
-  const syntheticExecutor = (_chart, unitId) => {
+  const makeExecutor = (explicitResult, evalOrder) => (_chart, unitId) => {
     evalOrder.push(unitId);
     if (unitId === 'P2:thien_phu:phu_the:2') {
-      return {
-        unitId,
-        result: 'DOES_NOT_APPLY',
-        conventions: [],
-      };
+      return { unitId, result: explicitResult, conventions: [] };
     }
     if (unitId === 'P2:thien_phu:phu_the:1') {
       return {
@@ -299,7 +295,7 @@ test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 c
         result: 'APPLIES_UNDER_CONVENTION',
         conventions: [],
         domainContracts: {
-          authorityMode: 'OWNER_ADOPTED_V2',
+          authorityMode: COMBINED_AUTHORITY_MODE,
           adopted: true,
           simulated: false,
           lifted: true,
@@ -312,16 +308,41 @@ test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 c
     throw new Error(`unexpected unitId ${unitId}`);
   };
 
-  const interp = createV3Interpreter([syntheticExplicit, syntheticDerived], {
+  // (a) V1-only capability (majLevelC2Active=false): MUST stay fail-closed no_applicable.
+  const evalOrderPre = [];
+  const interpPre = createV3Interpreter([syntheticExplicit, syntheticDerived], {
     root,
-    executorFactory: () => syntheticExecutor,
+    executorFactory: () => makeExecutor('DOES_NOT_APPLY', evalOrderPre),
+    capability: capV1Only,
+  });
+  const outPre = interpPre.interpret({ year: 1975, month: 1, day: 3, hour: 2, gender: 1, name: '' }, { starId: 'thien_phu', palaceId: 'phu_the' });
+  assert.deepEqual(evalOrderPre, ['P2:thien_phu:phu_the:2'], 'when majLevelC2Active=false, MDC-LEVELC-MAJOR/1 derived record is never invoked as derived_fallback');
+  assert.equal(outPre.availability, 'no_applicable', 'must return no_applicable when majLevelC2Active=false');
+  assert.deepEqual(outPre.interpretations, []);
+
+  // (b) Live Scope-009 capability (all 4 MDC-LEVELC-MAJOR/2 keys active): explicit DOES_NOT_APPLY serves derived_fallback with OD-MAJ-FALLBACK-01 trace tag.
+  const evalOrderLive = [];
+  const interpLive = createV3Interpreter([syntheticExplicit, syntheticDerived], {
+    root,
+    executorFactory: () => makeExecutor('DOES_NOT_APPLY', evalOrderLive),
     capability: capLive,
   });
+  const trLive = interpLive.interpretIdentified({ year: 1975, month: 1, day: 3, hour: 2, gender: 1, name: '' }, { starId: 'thien_phu', palaceId: 'phu_the' });
+  assert.deepEqual(evalOrderLive, ['P2:thien_phu:phu_the:2', 'P2:thien_phu:phu_the:1']);
+  assert.equal(trLive.response.availability, 'released');
+  assert.equal(trLive.response.interpretations.length, 1);
+  assert.equal(trLive.response.interpretations[0].regime, 'derived_fallback');
+  assert.ok(trLive.served[0].servedUnder.includes('MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01'));
 
-  // Real chart with thien_phu in phu_the: explicit returns DOES_NOT_APPLY + fallbackEligible=true while levelC2Active=true;
-  // v3Runtime MUST return no_applicable and MUST NEVER leak the MDC-LEVELC-MAJOR/1 record as derived_fallback.
-  const out = interp.interpret({ year: 1975, month: 1, day: 3, hour: 2, gender: 1, name: '' }, { starId: 'thien_phu', palaceId: 'phu_the' });
-  assert.deepEqual(evalOrder, ['P2:thien_phu:phu_the:2'], 'explicit record evaluated, MDC-LEVELC-MAJOR/1 derived record never invoked as derived_fallback');
-  assert.equal(out.availability, 'no_applicable', 'must return no_applicable and never leak MDC-LEVELC-MAJOR/1 as derived_fallback');
-  assert.deepEqual(out.interpretations, []);
+  // (c) Negative control (OD-MAJ-FALLBACK-NEGCTRL-01): explicit EXCLUDED blocks derived_fallback even when majLevelC2Active=true.
+  const evalOrderExcl = [];
+  const interpExcl = createV3Interpreter([syntheticExplicit, syntheticDerived], {
+    root,
+    executorFactory: () => makeExecutor('EXCLUDED', evalOrderExcl),
+    capability: capLive,
+  });
+  const outExcl = interpExcl.interpret({ year: 1975, month: 1, day: 3, hour: 2, gender: 1, name: '' }, { starId: 'thien_phu', palaceId: 'phu_the' });
+  assert.deepEqual(evalOrderExcl, ['P2:thien_phu:phu_the:2'], 'EXCLUDED must block major derived_fallback');
+  assert.equal(outExcl.availability, 'no_applicable');
+  assert.deepEqual(outExcl.interpretations, []);
 });

@@ -75,10 +75,10 @@ export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f'
 // No environment variable, flag, option or request input sets or overrides it.
 export const V3_DOMAIN_AUTHORITY_V2_BASE='74af4ae876120e995cf869c94bcddac5d2725d35';
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
-const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC/2#OD-SUP-FALLBACK-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
-// MDC-LEVELC/2 authorizes derived_fallback strictly for supporting-star Level-C records, never MDC-LEVELC-MAJOR/1.
+const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC/2#OD-SUP-FALLBACK-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01','MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01']);
+// MDC-LEVELC/2 authorizes derived_fallback strictly for supporting-star Level-C records; MDC-LEVELC-MAJOR/2 authorizes derived_fallback strictly for major-star Level-C records when all 4 keys are active.
 const SUPPORTING_FALLBACK_DERIVED_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC/2#OD-SUP-FALLBACK-01']);
-const MAJOR_DERIVED_DECISION_KEY='MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01';
+const MAJOR_DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01','MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01']);
 const LEVELC2_DECISION_KEYS=Object.freeze([
  'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
  'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01',
@@ -95,6 +95,12 @@ const OD_PP1_PERMANENTLY_REJECTED_MENH_UNITS=Object.freeze(new Set([
 const MENH_RULE_E_NONNET_META=Object.freeze({netting:false,scoring:'NONE',winner:null});
 const MENH_RULE_E_POSITIVE_RESULTS=new Set(['APPLIES','APPLIES_UNDER_CONVENTION']);
 const MENH_RULE_E_CLEAN_PEER_RESULTS=new Set(['APPLIES','APPLIES_UNDER_CONVENTION','DOES_NOT_APPLY','EXCLUDED']);
+const MAJ_LEVELC2_DECISION_KEYS=Object.freeze([
+ 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01',
+ 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-PEER-01',
+ 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01',
+ 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-NEGCTRL-01'
+]);
 const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>DERIVED_DECISION_KEYS.has(d)));
 const P3_FORMATION_UNIT_SET=new Set([...P3_FORMATION_UNIT_IDS,...P3_SCOPE009_FORMATION_UNIT_IDS]);
 const P3_FLANKING_MENH_ANCHOR_STARS=Object.freeze({
@@ -383,6 +389,7 @@ export function createV3Interpreter(records,options={}){
  const levelC2Active=Boolean(capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false&&LEVELC2_DECISION_KEYS.every(k=>activeDecisionSet.has(k)));
  const menhRuleENonnetActive=Boolean(capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false
   &&activeDecisionSet.has(DK.OD_MENH_RULE_E_NONNET_01)&&capLanes&&Object.hasOwn(capLanes,DK.OD_MENH_RULE_E_NONNET_01)&&capLanes[DK.OD_MENH_RULE_E_NONNET_01]===DECISION_LANES.V2);
+ const majLevelC2Active=Boolean(capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false&&MAJ_LEVELC2_DECISION_KEYS.every(k=>activeDecisionSet.has(k)));
  let executor=null,executorReady=false,warmed=false;
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
  // once) instead of re-loading every pinned wave source on each request.
@@ -412,7 +419,9 @@ export function createV3Interpreter(records,options={}){
    };
    const isCleanFallbackNeg=(actual)=>Boolean(!(actual?.domainContracts?.flags?.length)&&!(actual?.domainContracts?.reasons?.length));
    const isLevelC2Record=r=>Boolean(r.servedUnder?.decisions?.some(d=>LEVELC2_DECISION_KEYS.includes(d)));
-   const isSupportingFallbackDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>SUPPORTING_FALLBACK_DERIVED_KEYS.has(d)))&&!r.servedUnder?.decisions?.includes(MAJOR_DERIVED_DECISION_KEY);
+   const isMajLevelC2Record=r=>Boolean(r.servedUnder?.decisions?.some(d=>MAJ_LEVELC2_DECISION_KEYS.includes(d)));
+   const isSupportingFallbackDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>SUPPORTING_FALLBACK_DERIVED_KEYS.has(d)))&&!r.servedUnder?.decisions?.some(d=>MAJOR_DERIVED_DECISION_KEYS.has(d));
+   const isMajorFallbackDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>MAJOR_DERIVED_DECISION_KEYS.has(d)))&&!r.servedUnder?.decisions?.some(d=>SUPPORTING_FALLBACK_DERIVED_KEYS.has(d));
    const items=[];let undetermined=false;
    const servedEntries=[];
    const evalFormationRecord=(released,idx,runFn,prepared)=>{
@@ -428,6 +437,10 @@ export function createV3Interpreter(records,options={}){
     const {unitId,actual}=preEvaluated??evalRecord(runFn,prepared,released);
     // SEC-01: MDC-LEVELC/2 records require active levelC2Active in both explicit-present and explicit-absent branches.
     if(isLevelC2Record(released)&&!levelC2Active){
+   const evalStandardRecord=(released,idx,runFn,prepared,derivedRegime='derived_rule')=>{
+    const {unitId,actual}=evalRecord(runFn,prepared,released);
+    // SEC-01: MDC-LEVELC/2 and MDC-LEVELC-MAJOR/2 records require their 4-key authority gates in both explicit-present and explicit-absent branches.
+    if((isLevelC2Record(released)&&!levelC2Active)||(isMajLevelC2Record(released)&&!majLevelC2Active)){
      if(isConventionFreeNeg(actual,unitId,released))return {conventionFree:true,result:actual.result,fallbackEligible:false};
      undetermined=true;trace?.undetermined.push(identityOf(released,unitId));
      return {conventionFree:false,result:'UNDETERMINED',fallbackEligible:false};
@@ -442,7 +455,11 @@ export function createV3Interpreter(records,options={}){
     // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
     if(released.servedUnder){
      if(servedUnderDecision(actual,unitId,released.servedUnder,capability)){
-      servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...(isDerivedRecord(released)?{regime:derivedRegime}:{}),...nonNettingField},identity:identityOf(released,unitId)});
+      const idBase=identityOf(released,unitId);
+      const identity=(derivedRegime==='derived_fallback'&&isMajorFallbackDerivedRecord(released))
+       ?{...idBase,servedUnder:[...new Set([...(idBase.servedUnder??[]),'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01'])].sort()}
+       :idBase;
+      servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...(isDerivedRecord(released)?{regime:derivedRegime}:{})},identity});
       return {conventionFree:true,result:'APPLIES',fallbackEligible:false};
      }
      if(isConventionFreeNeg(actual,unitId,released))return {conventionFree:true,result:actual.result,fallbackEligible:actual.result==='DOES_NOT_APPLY'&&isCleanFallbackNeg(actual)};
@@ -559,10 +576,17 @@ export function createV3Interpreter(records,options={}){
      const canTriggerDerivedFallback=levelC2Active
       &&derivedFallbackIndexed.length>0
       &&explicitResults.length===explicitIndexed.length
+     for(const {r,idx} of explicitIndexed)explicitResults.push(evalStandardRecord(r,idx,run,prepared,'derived_rule'));
+     const allExplicitCleanDoesNotApply=explicitResults.length===explicitIndexed.length
       &&explicitResults.length>0
       &&explicitResults.every(res=>res.conventionFree===true&&res.result==='DOES_NOT_APPLY'&&res.fallbackEligible===true);
-     if(canTriggerDerivedFallback){
+     const derivedFallbackIndexed=derivedIndexed.filter(({r})=>isSupportingFallbackDerivedRecord(r));
+     if(levelC2Active&&derivedFallbackIndexed.length>0&&allExplicitCleanDoesNotApply){
       for(const {r,idx} of derivedFallbackIndexed)evalStandardRecord(r,idx,run,prepared,'derived_fallback');
+     }
+     const majorFallbackIndexed=derivedIndexed.filter(({r})=>isMajorFallbackDerivedRecord(r));
+     if(majLevelC2Active&&majorFallbackIndexed.length>0&&allExplicitCleanDoesNotApply){
+      for(const {r,idx} of majorFallbackIndexed)evalStandardRecord(r,idx,run,prepared,'derived_fallback');
      }
      for(const {r,idx} of formationIndexed){
       if(r.servedUnder)evalFormationRecord(r,idx,run,prepared);

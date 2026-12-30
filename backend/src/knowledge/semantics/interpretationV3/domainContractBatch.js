@@ -23,7 +23,7 @@ import { reviewedDigest } from './reviewedPacket.js';
 import { missingCalculationDependencies } from './calculationDependencies.js';
 import { ISOLATED_THAT_SAT_09A_UNIT_DIGEST } from './p2Encoding.js';
 import { inspectAuthority, activeDecisions, authorityMode, simulationExtras, COMBINED_AUTHORITY_MODE } from '../domainContracts/authority.js';
-import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO, P2BR_DN_PALACES, CT13_DN_PALACES } from '../domainContracts/contracts.js';
+import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO, P2BR_DN_PALACES, CT13_DN_PALACES, P2BR_DN_EXT_PALACES } from '../domainContracts/contracts.js';
 import { loadM3Units, m3UnitViewFromRaw } from '../domainContracts/m3Units.js';
 import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
 import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass, altName } from '../domainContracts/d8Conventions.js';
@@ -877,14 +877,17 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         if (t.item) collect(t.item);
     };
     collect(unit.condition); collect(unit.exclusion);
-    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN), ct13Dn = pending.includes(DK.OD_CT13_01), supBr = pending.includes(DK.SUP_BR), brMvPair = pending.includes(DK.BR_MV_PAIR);
-    const excludeTd = [...(brDn ? P2BR_DN_PALACES : []), ...(ct13Dn ? CT13_DN_PALACES : [])];
+    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN), ct13Dn = pending.includes(DK.OD_CT13_01), p2brDnExt = pending.includes(DK.OD_P2BR_DN_TY_NGO_3PAL_01), j1Sup = pending.includes(DK.OD_J1_IZTRO_SUP_EXCERPTS_01), supBr = pending.includes(DK.SUP_BR), brMvPair = pending.includes(DK.BR_MV_PAIR);
+    const excludeTd = [...(brDn ? P2BR_DN_PALACES : []), ...(ct13Dn ? CT13_DN_PALACES : []), ...(p2brDnExt ? P2BR_DN_EXT_PALACES : [])];
     const majorBrLeaves = brLeaves.filter((l) => MAJOR_STAR_SET.has(l.star));
     const supBrLeaves = brLeaves.filter((l) => SUPBR_STAR_SET.has(l.star));
     const canCoDispatchBr = br && supBr && majorBrLeaves.length > 0 && supBrLeaves.length > 0;
+    const hostStarIdForJ1 = unit.anchors?.stars?.find((s) => s.role === 'host')?.starId ?? null;
     if (br && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR}`);
     if (brDn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && P2BR_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR_DN}`);
     if (ct13Dn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && CT13_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.OD_CT13_01}`);
+    if (p2brDnExt && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && P2BR_DN_EXT_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.OD_P2BR_DN_TY_NGO_3PAL_01}`);
+    if (j1Sup && (!hostStarIdForJ1 || MAJOR_STAR_SET.has(hostStarIdForJ1))) failures.push(`P2_DECISION_NOT_USED:${DK.OD_J1_IZTRO_SUP_EXCERPTS_01}`);
     if (brMvPair && (!br || !(hasExactMvPairLeaf(unit.condition, { excludeThaiDuongPalaces: excludeTd, majorOnly: canCoDispatchBr }) || hasExactMvPairLeaf(unit.exclusion, { excludeThaiDuongPalaces: excludeTd, majorOnly: canCoDispatchBr })))) {
         failures.push(`P2_DECISION_NOT_USED:${DK.BR_MV_PAIR}`);
     }
@@ -898,7 +901,7 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const missingSupCtxListed = supCtxRequiredKeys.filter((k) => !pending.includes(k));
     for (const k of missingSupCtxListed) failures.push(`P2_DECISION_NOT_LISTED:${k}`);
     const d1 = br && brLeaves.length && (!supBr || canCoDispatchBr)
-        ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn, ct13Dn }, mvPair: brMvPair && active.has(DK.BR_MV_PAIR) }) : createProfileNotBoundHook())
+        ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn, ct13Dn, p2brDnExt }, mvPair: brMvPair && active.has(DK.BR_MV_PAIR) }) : createProfileNotBoundHook())
         : null;
     const supBrHook = supBr && brLeaves.length && (!br || canCoDispatchBr)
         ? createSupBrHook({ unit, active, profile: ctx.extras?.supBrProfile ?? null })
