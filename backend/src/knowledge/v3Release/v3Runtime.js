@@ -3,7 +3,7 @@ import {types} from 'node:util';
 import {readV3Inputs,readV3Text,V3_PATHS,deriveV3Release} from '../../../scripts/buildV3Release.mjs';
 import {REPO_ROOT} from '../../../scripts/buildStarRelease.mjs';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,PRIVATE_PUBLIC_TEXT,unitIdOf,requiredPairPeerOf,tokenOf} from './v3Content.js';
+import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,P3_SCOPE009_FORMATION_UNIT_IDS,P3_SCOPE009_FORMATION_PEER_STARS,PRIVATE_PUBLIC_TEXT,unitIdOf,requiredPairPeerOf,tokenOf} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';
 import {inspectAuthority,activeDecisions,decisionLanes,DECISION_LANES,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
@@ -96,12 +96,17 @@ const MENH_RULE_E_NONNET_META=Object.freeze({netting:false,scoring:'NONE',winner
 const MENH_RULE_E_POSITIVE_RESULTS=new Set(['APPLIES','APPLIES_UNDER_CONVENTION']);
 const MENH_RULE_E_CLEAN_PEER_RESULTS=new Set(['APPLIES','APPLIES_UNDER_CONVENTION','DOES_NOT_APPLY','EXCLUDED']);
 const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>DERIVED_DECISION_KEYS.has(d)));
-const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
+const P3_FORMATION_UNIT_SET=new Set([...P3_FORMATION_UNIT_IDS,...P3_SCOPE009_FORMATION_UNIT_IDS]);
 const P3_FLANKING_MENH_ANCHOR_STARS=Object.freeze({
  'P3:formation:phu_bat_giap_menh:1':'ta_phu',
  'P3:formation:xuong_khuc_giap_menh:1':'van_xuong',
  'P3:formation:khoi_viet_giap_menh:1':'thien_khoi',
- 'P3:formation:hoa_linh_giap_menh:1':'hoa_tinh'
+ 'P3:formation:hoa_linh_giap_menh:1':'hoa_tinh',
+ // Phase 13G Scope-009 (A-CORR-03 & A-CORR-04): SEC-03 VCD Mệnh non-resident anchor stars
+ // (activated only for legitimately authorized records; never mutates Mệnh occupancy).
+ 'P3:formation:co_nguyet_dong_luong:1':'thien_co',
+ 'P3:formation:nhat_nguyet_tinh_minh:1':'thai_duong',
+ 'P3:formation:nhat_nguyet_dong_lam:1':'thai_duong'
 });
 const P3_FLANKING_MENH_UNIT_SET=new Set(Object.keys(P3_FLANKING_MENH_ANCHOR_STARS));
 const publicFormationIdOf=unitId=>{
@@ -122,7 +127,7 @@ const isFlankingMenhAnchorRecord=(r,selection)=>{
    &&r.publicContent?.starId===selection.starId;
  }catch{return false;}
 };
-const formationPeerStarsOf=r=>{try{return P3_FORMATION_PEER_STARS[unitIdOf(r.candidateId)]??[r.publicContent.starId];}catch{return [r.publicContent.starId];}};
+const formationPeerStarsOf=r=>{try{const uid=unitIdOf(r.candidateId);return P3_FORMATION_PEER_STARS[uid]??P3_SCOPE009_FORMATION_PEER_STARS[uid]??[r.publicContent.starId];}catch{return [r.publicContent.starId];}};
 const validFormationAttachment=(actual,palaceId)=>{
  const a=actual?.formationAttachment,p=a?.peerPolicy;
  return Boolean(a&&a.matchedAnchor===palaceId&&p&&p.precedence==='NONE'&&p.netting===false&&p.suppression===false&&p.polarityRead===false);

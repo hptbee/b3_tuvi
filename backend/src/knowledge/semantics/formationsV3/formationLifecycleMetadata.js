@@ -1438,8 +1438,52 @@ for (const entry of FORMATION_LIFECYCLE_METADATA_PHASE5C_12) {
     }
 }
 
+export const FORMATION_LIFECYCLE_METADATA_SCOPE009 = deepFreeze([
+    {
+        combinationId: 'dinggui-01',
+        definitionId: 'W3-GATED-04-DINGGUI-01',
+        definitionIds: ['W3-GATED-04-DINGGUI-01'],
+        nameVi: 'Nhật Nguyệt Giáp Mệnh',
+        locator: 'w1_dingju_C.txt:L35',
+        spanFile: 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt',
+        sources: ['docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:L35'],
+        anchors: ['menh'],
+        thanhCach: {
+            status: 'FAIL_CLOSED_PRIMARY_UNDEFINED_SET_HELD',
+            summary: 'Thái Dương và Thái Âm giáp Mệnh kèm điều kiện sơ cấp mở chưa định nghĩa "cát tinh (吉星)" — giữ fail-closed UNRESOLVED / WITHHELD theo MDC-SCOPE009-FORM/1#S9-PREFACE-BREAKERS.',
+            predicateRequirements: ['flank_split([thai_duong, thai_am] @ menh)', 'undefined_set(cát tinh (吉星)) [BLOCKED]'],
+        },
+        phaCach: UNRESOLVED_NO_PRIMARY,
+        bienCach: UNRESOLVED_NO_PRIMARY,
+        cuuGiai: UNRESOLVED_NO_PRIMARY,
+        reinforcement: NO_REINFORCEMENT,
+        publicLifecycle: {
+            thanhCach: 'UNRESOLVED',
+            phaCach: 'UNRESOLVED',
+            bienCach: 'UNRESOLVED',
+            cuuGiai: 'UNRESOLVED',
+        },
+        netting: false,
+        scoring: 'NONE',
+        winner: null,
+        publication: 'WITHHELD',
+        interpretationAllowed: false,
+    },
+]);
+
 for (const entry of FORMATION_LIFECYCLE_METADATA_W12_7) {
     if (!entry.historicalDefinitionId && !LIFECYCLE_BY_ID.has(entry.combinationId)) {
+        LIFECYCLE_BY_ID.set(entry.combinationId, entry);
+    }
+    for (const defId of entry.definitionIds ?? []) {
+        if (!LIFECYCLE_BY_DEF_ID.has(defId)) {
+            LIFECYCLE_BY_DEF_ID.set(defId, entry);
+        }
+    }
+}
+
+for (const entry of FORMATION_LIFECYCLE_METADATA_SCOPE009) {
+    if (!LIFECYCLE_BY_ID.has(entry.combinationId)) {
         LIFECYCLE_BY_ID.set(entry.combinationId, entry);
     }
     for (const defId of entry.definitionIds ?? []) {

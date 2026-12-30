@@ -1,0 +1,192 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p13g-nhat-nguyet-tinh-minh",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 13G Scope-009 clean-room formation release-preparation package for FD-V05A (combo_05, Nhật Nguyệt Tịnh Minh — menh VCD ONLY; quan_loc remains strictly WITHHELD). Enforces A-CORR-04 SEC-03 VCD-Mệnh non-occupancy guard.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-V05A",
+    "formationId": "combo_05",
+    "formationName": "Nhật Nguyệt Tịnh Minh",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
+    "tier": "TIER_4_SCOPE009_TB",
+    "menhVcdOnly": true,
+    "quanLocAnchorStatus": "WITHHELD"
+  },
+  "sources": [
+    {
+      "id": "TB-QUY-CUC-19-2-15",
+      "path": "docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "sha256": "9a25d0c9264bdb03790256f8117f78975c9d56ca48e83a084b285ca049b0a519",
+      "fullFileSha256": "af22bf28bb473b78583878f1910bb63c6a6c278c41218aeb314b9dbd5435894e",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "19.2.15. Nhật Nguyệt Tịnh Minh\nCung Mệnh hay Quan Lộc an tại Sửu có Nhật tọa thủ tại Tý và Nguyệt tọa thủ tại Hợi hợp chiếu hay an tại Mùi có Nhật tọa thủ tại Mão và Nguyệt tọa thủ tại Hợi hợp chiếu.\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+      "role": "primary Tân Biên span (Quý cục 19.2.15 và Phụ luận 19.5: Nhật Nguyệt Tịnh Minh)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "SCOPE009-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE009-FORM.ai-delegated.v2.json",
+      "sha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-009 AI-delegated adoption record for MDC-SCOPE009-FORM/1"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P13G-combo_05",
+      "unitId": "P3:formation:nhat_nguyet_tinh_minh:1",
+      "definitionId": "FD-V05A",
+      "formationId": "combo_05",
+      "formationName": "Nhật Nguyệt Tịnh Minh",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "cohostMode": "VCD_MENH_MUI_NHAT_MAO_NGUYET_HOI"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
+      "passageDigest": "9a25d0c9264bdb03790256f8117f78975c9d56ca48e83a084b285ca049b0a519",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-p13g-tb-combo-05-nhat-nguyet-tinh-minh-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-SP01-KONG",
+          "MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "scope006AdoptionRecordSha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+        "scope009AdoptionRecordSha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Quý cục, Nhật Nguyệt Tịnh Minh), khi cung Mệnh an tại Mùi ở thế Vô Chính Diệu và được Thái Dương tọa thủ tại Mão cùng Thái Âm tọa thủ tại Hợi hợp chiếu từ hai cung tam hợp thì nhập quý cách Nhật Nguyệt Tịnh Minh."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng riêng cho nhánh cung Mệnh ở trạng thái Vô Chính Diệu (không có chính tinh tọa thủ trong cung Mệnh): cung Mệnh an tại Mùi không có chính tinh, có Thái Dương tọa thủ tại Mão và Thái Âm tọa thủ tại Hợi hợp chiếu, đồng thời lá số đã tính đủ vị trí Tuần, Triệt. Thái Dương và Thái Âm chỉ hợp chiếu ở tầng cách cục liên đới và tuyệt đối không được sao chép thành chính tinh tọa thủ trong cung Mệnh; nhánh cung Quan Lộc của đoạn nguồn hiện vẫn được giữ lại chưa phát hành.",
+        "exclusionVi": "Phần Phụ luận nêu quý cục rất cần xa lánh Tuần, Triệt, sát tinh và bại tinh để tránh bị chiết giảm vẻ tốt đẹp, đồng thời rất cần Khoa Quyền Lộc hội hợp mới được toàn mỹ. Các yếu tố chiết giảm và tăng cường này được ghi nhận ở tầng lưu ý phụ trợ mà không tự động loại trừ cấu trúc lõi.",
+        "cautionVi": "Đây là quý cục cổ truyền trong Tử Vi Đẩu Số Tân Biên được giữ nguyên sắc thái văn bản nguồn, không phải lời khẳng định chắc chắn về địa vị, danh vọng hay thành công của cá nhân.",
+        "detailVi": "Nguyên văn Tân Biên chép hai vế cho Nhật Nguyệt Tịnh Minh: vế cung Mùi có Nhật tại Mão và Nguyệt tại Hợi hợp chiếu (vế thực sự xuất hiện trên lá số chuẩn khi Mệnh Vô Chính Diệu tại Mùi) và vế cung Sửu có Nhật tại Tý và Nguyệt tại Hợi hợp chiếu (vế có sai biệt bản chép, không phát sinh trong quy tắc an sao chuẩn). Hệ thống công khai rõ sai biệt bản chép này, giới hạn chặt vào cung Mệnh Vô Chính Diệu, không mượn sao cung đối hay tam hợp làm sao tọa thủ tại Mệnh và giữ nguyên nhánh cung Quan Lộc ở trạng thái chưa phát hành.",
+        "relationNoticeVi": "Lời luận cách cục này gắn ở tầng cách cục liên đới cho cung Mệnh Vô Chính Diệu, không thay thế hay tạo thêm chính tinh tọa thủ tại Mệnh, và đứng song song độc lập với các lời luận đã phát hành của phụ tinh tại Mệnh hay của Thái Dương, Thái Âm tại cung tọa thủ thực sự của chúng; hệ thống không chấm điểm và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Quý cục, cách Nhật Nguyệt Tịnh Minh và Phụ luận).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b70cf9dfff8ac43da2835e9e7ced5a6a4edb1ed8dfbfd7d85b796222c2b6bad0",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-15"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1ffc2d864a7cb4f63c46b9c0ab1a5c93dfccce2b009c812f858abb0f5ad83e5a",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-15",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9022551188ecac4b3b1dd09cc5a2c11a6ceb22edee2f1d7ebd66999f4f04e9ea",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-15",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "013de5bd61c266a800adf4ebe87630b66b3a940c358743866396152083c25c6c",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-15",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "333f1bd6d5f7631f5823024f9aeac9f791427b351360ab6d0515be470eb4751d",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-15",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a5f1880576fce2dd85ec9f504e297576d6a8b3b9072f2f114810296a597afb68",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-15",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0050f3b0f0f54252e34bb8c07c4f71f3e942809939c84986d18985f32ca58e52",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-15"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6547cbf00bcae5c7b7ddf7faadc1ded02e8dc289a9e5a094828823e33cc019ce",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-15",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

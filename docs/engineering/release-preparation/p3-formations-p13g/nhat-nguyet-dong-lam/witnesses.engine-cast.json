@@ -1,0 +1,97 @@
+{
+  "schema": "b3.v3-p3-formation-witnesses/1",
+  "cohortId": "p3-p13g-nhat-nguyet-dong-lam",
+  "unitId": "P3:formation:nhat_nguyet_dong_lam:1",
+  "definitionId": "FD-V38B",
+  "formationId": "combo_38",
+  "definitionDigestV1": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "P13G-FDV38B-POS-VCD-MENH-MUI",
+      "kind": "POSITIVE_VCD_MENH_MUI",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 2,
+        "day": 3,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "A-CORR-04: Mệnh VCD tại Mùi, Thái Dương + Thái Âm đồng cung tại Sửu xung chiếu (non-occupancy preserved)."
+    },
+    {
+      "witnessId": "P13G-FDV38B-POS-VCD-MENH-SUU",
+      "kind": "POSITIVE_VCD_MENH_SUU",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 5,
+        "day": 1,
+        "hour": 6,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "A-CORR-04: Mệnh VCD tại Sửu, Thái Dương + Thái Âm đồng cung tại Mùi xung chiếu (symmetric branch)."
+    },
+    {
+      "witnessId": "P13G-FDV38B-NEARMISS-QUANLOC-NONVCD",
+      "kind": "NEAR_MISS_NON_VCD_QUANLOC",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 3,
+        "hour": 6,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "A-CORR-04: Mệnh tại Dậu (non-VCD), chỉ Quan Lộc tại Sửu thỏa -> DOES_NOT_APPLY trên Mệnh."
+    },
+    {
+      "witnessId": "P13G-FDV38B-NEG",
+      "kind": "NEGATIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 15,
+        "hour": 8,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Mệnh không phải VCD tại Sửu/Mùi với Nhật Nguyệt đồng cung xung chiếu."
+    },
+    {
+      "witnessId": "P13G-FDV38B-SP01-MARKERS-UNKNOWN",
+      "kind": "UNRESOLVED_SP01_MARKERS",
+      "provenance": "SYNTHETIC_PARTIAL",
+      "input": {
+        "year": 1970,
+        "month": 2,
+        "day": 3,
+        "hour": 12,
+        "gender": 1,
+        "markersCast": false
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "SP-01 fail-closed: thiếu dấu Tuần/Triệt (markersKnown: false) -> UNRESOLVED / fail-closed."
+    },
+    {
+      "witnessId": "P13G-FDV38B-UNCERTAIN-CAL",
+      "kind": "UNCERTAIN_CALENDAR",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 2117,
+        "month": 2,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "Ranh giới âm lịch chưa chắc chắn (BOUNDARY_UNCERTAIN)."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "b3.v3-p3-formation-witnesses/1",
+  "cohortId": "p3-p13g-co-nguyet-dong-luong",
+  "unitId": "P3:formation:co_nguyet_dong_luong:1",
+  "definitionId": "FD-06",
+  "formationId": "combo_03",
+  "definitionDigestV1": "c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "P13G-FD06-POS-RESIDENT",
+      "kind": "POSITIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 16,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Mệnh tại Thìn có Thiên Cơ + Thiên Lương, tam hợp có Thái Âm + Thiên Đồng (resident Mệnh)."
+    },
+    {
+      "witnessId": "P13G-FD06-POS-VCD-MENH",
+      "kind": "POSITIVE_VCD_MENH",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 10,
+        "hour": 22,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "A-CORR-03: Mệnh VCD tại Dần (2/18 layouts); 4 sao hội đủ qua Thiên Di và tam hợp không mượn sao tọa thủ."
+    },
+    {
+      "witnessId": "P13G-FD06-NEARMISS-3OF4",
+      "kind": "NEAR_MISS",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 4,
+        "hour": 10,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Chỉ có 3/4 sao trong tam phương tứ chính Mệnh (thiếu Thiên Lương)."
+    },
+    {
+      "witnessId": "P13G-FD06-NEARMISS-THIENDI-2OF4",
+      "kind": "NEAR_MISS",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Chỉ có 2/4 sao trong vùng Mệnh/Thiên Di."
+    },
+    {
+      "witnessId": "P13G-FD06-NEG",
+      "kind": "NEGATIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 4,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Không hội đủ bốn sao Cơ Nguyệt Đồng Lương."
+    },
+    {
+      "witnessId": "P13G-FD06-UNCERTAIN-CAL",
+      "kind": "UNCERTAIN_CALENDAR",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 2117,
+        "month": 2,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "Ranh giới âm lịch chưa chắc chắn (BOUNDARY_UNCERTAIN)."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "b3.v3-p3-formation-witnesses/1",
+  "cohortId": "p3-p13g-that-sat-trieu-dau",
+  "unitId": "P3:formation:that_sat_trieu_dau:1",
+  "definitionId": "FD-V11A",
+  "formationId": "combo_11",
+  "definitionDigestV1": "b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "P13G-FDV11A-POS-MENH-1",
+      "kind": "POSITIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 5,
+        "day": 1,
+        "hour": 16,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Mệnh tại Dần/Thân có Thất Sát tọa thủ, Thiên Di có Tử Vi + Thiên Phủ đồng cung xung chiếu."
+    },
+    {
+      "witnessId": "P13G-FDV11A-POS-MENH-2",
+      "kind": "POSITIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 2,
+        "day": 4,
+        "hour": 22,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Secondary POS witness: nhánh cung Mệnh đối xứng Dần/Thân."
+    },
+    {
+      "witnessId": "P13G-FDV11A-NEARMISS-QUANLOC-TRAP",
+      "kind": "NEAR_MISS_NON_MENH_ANCHOR",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 2,
+        "day": 18,
+        "hour": 20,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "A-CORR-05: Chỉ thỏa tại Quan Lộc, không thỏa tại Mệnh -> THAT_SAT_TRIEU_DAU_MENH trả về DOES_NOT_APPLY."
+    },
+    {
+      "witnessId": "P13G-FDV11A-NEG",
+      "kind": "NEGATIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 15,
+        "hour": 8,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Mệnh không có Thất Sát tại Dần/Thân."
+    },
+    {
+      "witnessId": "P13G-FDV11A-SP01-MARKERS-UNKNOWN",
+      "kind": "UNRESOLVED_SP01_MARKERS",
+      "provenance": "SYNTHETIC_PARTIAL",
+      "input": {
+        "year": 1970,
+        "month": 5,
+        "day": 1,
+        "hour": 16,
+        "gender": 1,
+        "markersCast": false
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "SP-01 fail-closed: thiếu dấu Tuần/Triệt (markersKnown: false) -> UNRESOLVED / fail-closed."
+    },
+    {
+      "witnessId": "P13G-FDV11A-UNCERTAIN-CAL",
+      "kind": "UNCERTAIN_CALENDAR",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 2117,
+        "month": 2,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "Ranh giới âm lịch chưa chắc chắn (BOUNDARY_UNCERTAIN)."
+    }
+  ]
+}

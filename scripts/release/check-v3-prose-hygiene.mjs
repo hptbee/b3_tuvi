@@ -57,7 +57,7 @@ export const DISCLOSURE_FIELDS = Object.freeze([
 export const RULE_PATTERNS = Object.freeze({
     RAW_HAN: /\p{Script=Han}/u,
     INTERNAL_MDC: /\bMDC-[A-Z0-9-]+\/[0-9]+/u,
-    INTERNAL_CODE: /\b(?:SCOPE-[0-9]+|EX-[0-9]+|CO-[0-9]+|P2-HAO|L-10|D-0[0-9]|FD-P3-[A-Z0-9-]+|FD-V[0-9]+|W3-PURE-|RF-P1-|P3C-[A-Z0-9-]+|combo_[0-9]+)\b/u,
+    INTERNAL_CODE: /\b(?:SCOPE-[0-9]+|EX-[0-9]+|CO-[0-9]+|P2-HAO|L-10|D-0[0-9]|FD-P3-[A-Z0-9-]+|FD-V[0-9]+|W3-(?:PURE|GATED|DISP|W1)-[A-Z0-9_-]*|OD-S6-[A-Z0-9-]+|W1_QUANSHU|T1_TAN_BIEN|tu_hoa_on_star|S6-D3-NATAL|EXT-0[1-9]|RF-P1-|P3C-[A-Z0-9-]+|combo_[0-9]+)\b/u,
     SOURCE_LINE_CITATION: /\bJ[12]:[0-9]+(?:-[0-9]+)?\b/u,
     STALE_REVISION_META: /trước đó[^.]{0,120}(?:đã bỏ|được gỡ|đã sửa|thay thế|bản cũ|phiên bản trước|được giữ lại)/iu
 });

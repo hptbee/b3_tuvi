@@ -1,0 +1,187 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p13g-co-nguyet-dong-luong",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 13G Scope-009 clean-room formation release-preparation package for FD-06 (combo_03, Cơ Nguyệt Đồng Lương). WITHHELD and INERT until independent Gemini Carbon (High) editorial review approves the exact contentDigest.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-06",
+    "formationId": "combo_03",
+    "formationName": "Cơ Nguyệt Đồng Lương",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672",
+    "tier": "TIER_4_SCOPE009_TB"
+  },
+  "sources": [
+    {
+      "id": "TB-PHU-GIAI-76",
+      "path": "docs/knowledge/passages/co-nguyet-dong-luong/span.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "sha256": "2bec18168b5c9ed8f3f2ce3603711ce298986b39f79266e0123cdb5c1cda2dee",
+      "fullFileSha256": "552cd2731b0d5b35b965884beb166f22ef911ac0e4a5a19940f6805fc4e44ac4",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "Cơ, Nguyệt Đồng Lương tác lại nhân\nCung Mệnh có Cơ, Nguyệt, Đồng Lương hội hợp, thường là công chức.",
+      "role": "primary Tân Biên span (Phú giải mục 76: Cơ, Nguyệt Đồng Lương tác lại nhân)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "SCOPE009-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE009-FORM.ai-delegated.v2.json",
+      "sha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-009 AI-delegated adoption record for MDC-SCOPE009-FORM/1"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P13G-combo_03",
+      "unitId": "P3:formation:co_nguyet_dong_luong:1",
+      "definitionId": "FD-06",
+      "formationId": "combo_03",
+      "formationName": "Cơ Nguyệt Đồng Lương",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thien_co",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "thai_am",
+          "thien_dong",
+          "thien_luong"
+        ],
+        "cohostMode": "HOI_HOP_TAM_PHUONG_TU_CHINH"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672",
+      "passageDigest": "2bec18168b5c9ed8f3f2ce3603711ce298986b39f79266e0123cdb5c1cda2dee",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-p13g-tb-combo-03-co-nguyet-dong-luong-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP",
+          "MDC-SCOPE009-FORM/1#S9-HOIHOP-TPTC"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "scope006AdoptionRecordSha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+        "scope009AdoptionRecordSha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Phú giải, câu Cơ, Nguyệt Đồng Lương tác lại nhân), khi cung Mệnh có bốn sao Thiên Cơ, Thái Âm, Thiên Đồng và Thiên Lương hội hợp thì thành cách Cơ Nguyệt Đồng Lương, sách luận thường ứng với người làm công chức, đảm trách việc hành chính hoặc chuyên môn ổn định trong bộ máy tổ chức."
+        ],
+        "conditionVi": "Áp dụng khi cả bốn chính tinh Thiên Cơ, Thái Âm, Thiên Đồng và Thiên Lương cùng hiện diện trong vùng tam phương tứ chính của cung Mệnh (Mệnh, Quan Lộc, Tài Bạch và Thiên Di). Quy ước vùng hội hợp lấy tam phương tứ chính — và về mặt hình học an sao chuẩn hoàn toàn trùng khớp với vùng tam hợp của cung Mệnh; khi cung Mệnh ở thế Vô Chính Diệu tại Dần hoặc Thân mà bốn sao đóng đủ ở cung đối và hai cung tam hợp, cách cục vẫn gắn vào cung Mệnh ở tầng liên đới mà không sao chép chính tinh từ Thiên Di vào Mệnh.",
+        "exclusionVi": "Đoạn nguồn mục Phú giải không ghi điều kiện phá cách hay ngoại lệ loại trừ riêng; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời luận cổ truyền về khuynh hướng nghề nghiệp công chức trong Tử Vi Đẩu Số Tân Biên, không phải lời khẳng định hay dự báo chắc chắn về nghề nghiệp, chức vụ hay thu nhập của bất kỳ cá nhân nào.",
+        "detailVi": "Nguyên văn Tân Biên ngắn gọn chỉ nêu bốn sao Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương hội hợp tại cung Mệnh và gán với hình ảnh người làm công chức. Một số trường phái hẹp hơn nhấn mạnh vùng tam hợp thay vì tam phương tứ chính, tuy nhiên với quỹ đạo cố định của bốn sao này hai cách hiểu cho cùng tập lá số khớp, kể cả hai bố cục Mệnh Vô Chính Diệu tại Dần và Thân nơi Thiên Di gánh hai chính tinh và hai cung tam hợp gánh hai chính tinh còn lại.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh và đứng độc lập song song với các lời luận đơn tinh đã phát hành của Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương tại Mệnh (hoặc ở tầng liên đới khi Mệnh Vô Chính Diệu); hệ thống không chấm điểm và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Phú giải, cách Cơ Nguyệt Đồng Lương).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e9e382d56c4184cd57c76539c0bfe98bc05a0516481b8be746b6bce9d16e6ea7",
+          "sourceIds": [
+            "TB-PHU-GIAI-76"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "4bb892d6e79f03517c39fcc3a7581ee00b63d395adee9abfe960906ac74ac7c9",
+          "sourceIds": [
+            "TB-PHU-GIAI-76",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "2cc3f738916fb83ea375a47858471b9f43105aaa2fccebbb4ede4ab035b80c49",
+          "sourceIds": [
+            "TB-PHU-GIAI-76"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "349042c2b9695a7e49ca8a3807664180ccd0429b60138b21c915aae3146022a0",
+          "sourceIds": [
+            "TB-PHU-GIAI-76",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "cfd9739f5cf7b51bbda8a940def03e058ed403df1bd53b06d3d34996ce91903a",
+          "sourceIds": [
+            "TB-PHU-GIAI-76",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a12fac03fde9c27d5a53f6a0f880c430db3421e91a9067d930fe3d6960247107",
+          "sourceIds": [
+            "TB-PHU-GIAI-76",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0499dea2160420d73200e052b0181c2d13ac67f76e6a9afb653b0aefdd9aee84",
+          "sourceIds": [
+            "TB-PHU-GIAI-76"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6547cbf00bcae5c7b7ddf7faadc1ded02e8dc289a9e5a094828823e33cc019ce",
+          "sourceIds": [
+            "TB-PHU-GIAI-76",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

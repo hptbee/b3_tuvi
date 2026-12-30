@@ -1,0 +1,96 @@
+{
+  "schema": "b3.v3-p3-formation-witnesses/1",
+  "cohortId": "p3-p13g-loc-ma-giao-tri",
+  "unitId": "P3:formation:loc_ma_giao_tri:1",
+  "definitionId": "FD-P3-19",
+  "formationId": "combo_19",
+  "definitionDigestV1": "d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "P13G-FDP319-POS-1",
+      "kind": "POSITIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1974,
+        "month": 1,
+        "day": 26,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Verified disk POS witness: Thiên Mã tại Mệnh + Lộc Tồn xung chiếu tại Thiên Di."
+    },
+    {
+      "witnessId": "P13G-FDP319-POS-TUMA-BREAKER",
+      "kind": "POSITIVE_WITH_COMPANION_BREAKER",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1974,
+        "month": 2,
+        "day": 15,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Verified disk POS + Tử Mã companion breaker (Tuần/Triệt tại Mệnh): không triệt tiêu cát hung, ghi nhận song song."
+    },
+    {
+      "witnessId": "P13G-FDP319-NEARMISS-CHIET-TIEN-MA",
+      "kind": "NEAR_MISS_COHOST_SEPARATION",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 2,
+        "day": 7,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Chiết Tiễn Mã (Lộc Tồn đồng cung Thiên Mã tại Mệnh, không xung chiếu) -> DOES_NOT_APPLY."
+    },
+    {
+      "witnessId": "P13G-FDP319-NEARMISS-NO-OPPOSITE-LOC",
+      "kind": "NEAR_MISS",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 2,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Thiên Mã tại Mệnh nhưng Thiên Di không có Lộc Tồn."
+    },
+    {
+      "witnessId": "P13G-FDP319-NEG",
+      "kind": "NEGATIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Không có Thiên Mã tại Mệnh."
+    },
+    {
+      "witnessId": "P13G-FDP319-UNCERTAIN-CAL",
+      "kind": "UNCERTAIN_CALENDAR",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 2117,
+        "month": 2,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "Ranh giới âm lịch chưa chắc chắn (BOUNDARY_UNCERTAIN)."
+    }
+  ]
+}
