@@ -20,7 +20,8 @@ import { profileContentSha256 } from '../brightnessProfiles.js';
 import { LEGACY_DELEGATIONS } from './legacyDelegationDigests.js';
 
 export const DOMAIN_EXTENSION = 'OWNER-DELEGATION-2026-12-31';
-// Domain only. Populate the Astra provider from a verified runtime pair before activation.
+import { DOT_MODELS, matchesDotReceipt } from './dotReceipts.js';
+// A null provider is valid only through the Dot host-admission path below.
 export const DOMAIN_PROVIDERS = Object.freeze({
     'gemini-4-carbon-high': 'google',
     'gpt-6.3-astra': null,
@@ -121,8 +122,10 @@ function shapeProblem(r, contract) {
     if (!strings(r.statementsSelected) || !r.statementsSelected.length || r.statementsSelected.some((s) => !(contract.statementIds ?? STATEMENT_IDS).includes(s))) return 'statementsSelected';
     if (!exactKeys(r.scope, ['decisionKeys', 'leftUnresolved']) || !strings(r.scope.decisionKeys) || !strings(r.scope.leftUnresolved)) return 'scope';
     if (!exactKeys(r.delegation, DELEGATION_KEYS)) return 'delegation keys';
-    const fields = r.delegation.instructionId === DOMAIN_EXTENSION ? [...ANALYSIS_KEYS, 'provider'] : ANALYSIS_KEYS;
-    if (!exactKeys(r.analyses, ['primary', 'adversarial']) || !exactKeys(r.analyses.primary, fields) || !exactKeys(r.analyses.adversarial, fields)) return 'analyses keys';
+    const fields = a => r.delegation.instructionId !== DOMAIN_EXTENSION ? ANALYSIS_KEYS
+        : DOT_MODELS.includes(a?.model) && a?.provider === null && Object.hasOwn(a, 'receiptSha256')
+            ? [...ANALYSIS_KEYS, 'provider', 'executionHost', 'receiptSha256', 'turnSha256'] : [...ANALYSIS_KEYS, 'provider'];
+    if (!exactKeys(r.analyses, ['primary', 'adversarial']) || !exactKeys(r.analyses.primary, fields(r.analyses.primary)) || !exactKeys(r.analyses.adversarial, fields(r.analyses.adversarial))) return 'analyses keys';
     if (!exactKeys(r.leadSelection, LEAD_KEYS) || LEAD_KEYS.some((k) => typeof r.leadSelection[k] !== 'string' || !r.leadSelection[k].trim())) return 'leadSelection';
     if (!(r.profileApproval === null || exactKeys(r.profileApproval, PROFILE_APPROVAL_KEYS))) return 'profileApproval keys';
     if (typeof r.reviewedCommit !== 'string' || !COMMIT.test(r.reviewedCommit)) return 'reviewedCommit';
@@ -159,8 +162,9 @@ export function delegatedRecordProblems(contract, text, ctx = {}) {
     const roles = { primary: 'PRIMARY_ANALYSIS', adversarial: 'INDEPENDENT_ADVERSARIAL_REVIEW' };
     for (const [k, role] of Object.entries(roles)) {
         const a = r.analyses[k];
-        if (a.role !== role || typeof a.agentId !== 'string' || !AGENT_ID.test(a.agentId) || typeof a.model !== 'string' || !a.model.trim()) add('DELEGATED_ANALYSIS_INVALID', `analyses.${k}`);
-        if (extended && !(typeof a.model === 'string' && Object.hasOwn(DOMAIN_PROVIDERS, a.model)
+        const dot = extended && DOT_MODELS.includes(a.model) && a.provider === null && Object.hasOwn(a, 'receiptSha256');
+        if (a.role !== role || typeof a.agentId !== 'string' || !(dot ? /^dot-[a-f0-9]{64}$/ : AGENT_ID).test(a.agentId) || typeof a.model !== 'string' || !a.model.trim()) add('DELEGATED_ANALYSIS_INVALID', `analyses.${k}`);
+        if (extended && !dot && !(typeof a.model === 'string' && Object.hasOwn(DOMAIN_PROVIDERS, a.model)
             && typeof a.provider === 'string' && DOMAIN_PROVIDERS[a.model] === a.provider)) {
             add('DELEGATED_PROVIDER_INVALID', 'analyses.' + k);
         }
@@ -168,9 +172,11 @@ export function delegatedRecordProblems(contract, text, ctx = {}) {
         try { body = typeof a.path === 'string' && EVIDENCE_PATH.test(a.path) && !a.path.split('/').includes('..') ? readText(a.path) : null; } catch { body = null; }
         if (typeof body !== 'string' || typeof a.sha256 !== 'string' || !SHA256.test(a.sha256) || sha256Hex(lf(body)) !== a.sha256) add('DELEGATED_ANALYSIS_DIGEST', `analyses.${k}`);
         else if (extended) {
-            const header = ['B3-DOMAIN/1', role, a.agentId, a.model, a.provider].join(' ') + '\n';
+            const header = (dot ? ['B3-DOMAIN/2', role, a.agentId, a.model, 'Dot', a.receiptSha256, a.turnSha256]
+                : ['B3-DOMAIN/1', role, a.agentId, a.model, a.provider]).join(' ') + '\n';
             const evidence = lf(body);
             const analysis = evidence.slice(header.length).trim();
+            if (dot && !matchesDotReceipt(a, r, text, analysis, ctx)) add('DELEGATED_DOT_RECEIPT_INVALID', 'analyses.' + k);
             if (!evidence.startsWith(header) || !analysis) {
                 add('DELEGATED_EVIDENCE_IDENTITY', 'analyses.' + k);
             } else if (reviewBodies.has(analysis)) {

@@ -4,7 +4,7 @@
 
 The owner permits ChatGPT Astra or Gemini Carbon High independently for AI_DELEGATED_DOMAIN_DECISION across existing and future scopes, including Scope-009 follow-up and Scope-010 onward. Choose by availability and suitability. Use verified Astra immediately if Carbon is unavailable. No cross-provider approval is required. This rule supersedes earlier provider restrictions only for delegated domain decisions. Retain two independent agents, primary and adversarial evidence, source authentication, rights, human-only checks, separate adoption and base movement, and all editorial publication gates.
 
-Consult the [delegated domain contract](M3_DOMAIN_CONTRACT_RUNTIME.md#permanent-extension-from-phase-13) for exact runtime requirements. A model catalog alone cannot identify a reviewer.
+Consult the [delegated domain contract](M3_DOMAIN_CONTRACT_RUNTIME.md#permanent-extension-from-phase-13) for exact runtime requirements. Astra may use completed ChatGPT Dot task and turn receipts with an admitted model and null provider when unexposed. Independently verify private originals and register only commitments on trusted main before adoption. A catalog or requested model alone cannot identify a reviewer.
 
 
 ## Three-Anti orchestration & shared operating rules

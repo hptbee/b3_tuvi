@@ -150,5 +150,5 @@ export function makeTrustedBaseV2({ repoRoot, revision, trustedRef = 'refs/remot
         return [...new Set(errors)];
     };
     return mintTrustedBaseV2({ lane: AUTHORITY_V2_LANE, revision: base.revision, evaluatedRevision: base.evaluatedRevision, readText: base.readText,
-        readTextAt: base.readTextAt, isAncestor: base.isAncestor, recordHistoryProblems, scopeExtensionHistoryProblems, genesisIntroduction: () => genesisState().intro });
+        readTextAt: base.readTextAt, isAncestor: base.isAncestor, verifyDotHistory: base.verifyDotHistory, recordHistoryProblems, scopeExtensionHistoryProblems, genesisIntroduction: () => genesisState().intro });
 }
