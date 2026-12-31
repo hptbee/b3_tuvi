@@ -366,10 +366,10 @@ test('synthetic Scope-005 activation on an accepted base unlocks D2P-3 exact all
     const rev = f.commit();
     f.accept(rev);
 
-    const v1 = loadDomainContractAuthority(f.dir, Date.now()).capability;
+    const v1 = loadDomainContractAuthority(f.dir, Date.parse('2026-12-31T12:00:00.000Z')).capability;
     const v2 = resolveDomainContractAuthorityV2({
         readText: (p) => { try { return readFileSync(join(f.dir, p), 'utf8'); } catch { return null; } },
-        now: Date.now(),
+        now: Date.parse('2026-12-31T12:00:00.000Z'),
         trustedBase: f.base(),
         v1Capability: v1,
     });

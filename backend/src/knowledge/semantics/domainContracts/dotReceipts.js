@@ -49,6 +49,6 @@ export function matchesDotReceipt(a, r, text, analysis, ctx) {
             && row.recordPath === ctx.recordPath && row.recordSha256 === sha256Hex(lf(text))
             && row.resultSha256 === sha256Hex(analysis) && row.reviewedCommit === r.reviewedCommit
             && Date.parse(row.completedAt) <= Date.parse(r.recordedAt)
-            && ctx.verifyDotHistory(row) === true;
+            && ctx.verifyDotHistory(row, head) === true;
     } catch { return false; }
 }

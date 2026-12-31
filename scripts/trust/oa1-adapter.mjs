@@ -116,22 +116,27 @@ export function makeTrustedBase({ repoRoot, revision, trustedRef = 'refs/remotes
     });
     // Receipts must have reached trusted main before the decision, never in its own adoption PR.
     const registryHistory = memo(() => {
-        const commits = touching(DOT_REGISTER);
-        if (!commits?.length) return false;
+        const result = git(['log', '--full-history', '--root', '-m', '--no-renames', '--format=%H', accepted, '--', `:(literal)${DOT_REGISTER}`]);
+        const commits = result.status === 0 ? [...new Set(result.out.split('\n').filter(Boolean))] : [];
+        if (!commits.length) return null;
         for (const sha of commits) {
             const next = parseDotRegister(blobAt(sha, DOT_REGISTER));
             const ps = parents(sha);
-            if (!ps) return false;
+            if (!ps) return null;
             for (const parent of ps) {
                 const prev = blobAt(parent, DOT_REGISTER);
-                if (prev !== null && !parseDotRegister(prev).every((r, i) => JSON.stringify(r) === JSON.stringify(next[i]))) return false;
+                if (prev !== null && !parseDotRegister(prev).every((r, i) => JSON.stringify(r) === JSON.stringify(next[i]))) return null;
             }
         }
-        return true;
+        return parseDotRegister(blobAt(accepted, DOT_REGISTER));
     });
-    const verifyDotHistory = row => {
+    const verifyDotHistory = (row, candidateRegister) => {
         try {
-            if (!registryHistory() || !isAncestor(row.reviewedCommit)) return false;
+            // A runtime pin authorizes only its rows, but newer accepted history must also be intact.
+            const acceptedRegister = registryHistory();
+            if (!acceptedRegister || !Array.isArray(candidateRegister)
+                || !acceptedRegister.every((r, i) => JSON.stringify(r) === JSON.stringify(candidateRegister[i]))
+                || !isAncestor(row.reviewedCommit)) return false;
             const raw = git(['cat-file', 'commit', row.reviewedCommit], { binary: true });
             if (raw.status !== 0 || createHash('sha256').update(raw.out).digest('hex') !== row.commitSha256) return false;
             const path = row.recordPath;

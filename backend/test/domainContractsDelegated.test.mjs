@@ -389,6 +389,23 @@ test('Dot admission: real Git adapter requires separate prior register and rejec
     const restored = f.commit();
     f.git('update-ref', 'refs/remotes/origin/main', restored);
     assert.equal((await f.load(restored)).report.contracts[D1D6.id].adopted, false);
+    // An older pinned view must not hide a deletion/restoration on accepted main.
+    assert.equal((await f.load(f.branchHead)).report.contracts[D1D6.id].adopted, false);
+});
+
+test('Dot admission: a candidate must preserve every append accepted after its runtime pin', async t => {
+    const f = gitFixture(t, true);
+    f.git('update-ref', 'refs/remotes/origin/main', f.branchHead);
+    const rows = JSON.parse(f.registerText);
+    const extra = { ...rows[0], taskSha256: sha('later task'), turnSha256: sha('later turn'),
+        receiptSha256: sha('later receipt'), recordSha256: sha('later record') };
+    f.put(DOT_REGISTER, JSON.stringify([...rows, extra]) + '\n');
+    const appended = f.commit();
+    f.git('update-ref', 'refs/remotes/origin/main', appended);
+    assert.deepEqual((await f.load(f.branchHead)).report.contracts[D1D6.id].problems, []);
+    // Only the pinned rows authorize; a candidate cannot silently drop an accepted append.
+    f.put(DOT_REGISTER, f.registerText);
+    assert.equal((await f.load(f.branchHead)).report.contracts[D1D6.id].adopted, false);
 });
 
 test('Dot admission: adding receipts in the decision commit fails closed', async t => {
