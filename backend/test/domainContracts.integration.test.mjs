@@ -206,7 +206,7 @@ test('simulated invariants over real charts: no plain APPLIES lift, labelled SIM
     assert.ok([...wave1.inventory, ...wave2.inventory].every((r) => r.publication === 'WITHHELD'));
     const sample = [...CASTS.w1.map((c) => ['w1', c]), ...CASTS.w2.filter((_, i) => i % 3 === 0).map((c) => ['w2', c])];
     const hasOp = (t, op) => !!t && (t.op === op || (t.items ?? []).some((n) => hasOp(n, op)) || (t.item ? hasOp(t.item, op) : false));
-    let legacyWithM3Peers = 0, rows = 0, lifted = 0, legacy = 0, tallyWithheld = 0, negativesFromHooks = 0, exclusionChecked = 0, unresolvedToExcluded = 0, exclusionRefused = 0;
+    let legacyWithM3Peers = 0, legacySettled = 0, rows = 0, lifted = 0, legacy = 0, tallyWithheld = 0, negativesFromHooks = 0, exclusionChecked = 0, unresolvedToExcluded = 0, exclusionRefused = 0;
     for (const [label, cap] of [['SIM', SIM], ['APPR', SIM_APPROVED]]) {
         for (const [wave, cast] of sample) {
             const closed = batchAt(wave, cast, 'CLOSED', CLOSED), open = batchAt(wave, cast, label, cap);
@@ -217,11 +217,28 @@ test('simulated invariants over real charts: no plain APPLIES lift, labelled SIM
                 assert.equal(o.unitId, c.unitId);
                 rows += 1;
                 const view = m3.units.get(o.unitId);
-                if (!view) { // legacy (non-M3) unit: identical row, no contract field
+                if (!view) { // legacy (non-M3) unit: unchanged unless an explicit Scope-008 negative settlement applies
                     legacy += 1;
+                    const settlement = o.domainContracts?.details?.p2ConventionSettlement;
+                    let comparable = o;
+                    if (settlement) {
+                        legacySettled += 1;
+                        assert.deepEqual(Object.keys(o.domainContracts.details), ['p2ConventionSettlement']);
+                        const allowedKeys = { 'SCOPE-1': 'MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG', 'EX-1': 'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL' };
+                        assert.equal(o.domainContracts.authorityMode, 'SIMULATED_ADOPTION_TEST_ONLY');
+                        assert.equal(o.domainContracts.simulated, true);
+                        assert.equal(o.domainContracts.adopted, false);
+                        assert.equal(o.domainContracts.lifted, false);
+                        assert.ok(!POSITIVE.has(o.intrinsicResult), o.unitId);
+                        assert.ok(settlement.cleared.length > 0 && settlement.cleared.every(x => Object.hasOwn(allowedKeys, x) && c.conventions.includes(x)), o.unitId);
+                        assert.deepEqual([...settlement.keys].sort(), settlement.cleared.map(x => allowedKeys[x]).sort(), o.unitId);
+                        assert.deepEqual(o.conventions, c.conventions.filter(x => !settlement.cleared.includes(x)), o.unitId);
+                        const { domainContracts, ...rest } = o;
+                        comparable = { ...rest, conventions: c.conventions };
+                    }
                     const m3Peer = (peer) => m3.units.has(peer.unitId);
                     if (!(o.peers ?? []).some(m3Peer)) {
-                        assert.equal(JSON.stringify(o), JSON.stringify(c), o.unitId);
+                        assert.equal(JSON.stringify(comparable), JSON.stringify(c), o.unitId);
                         continue;
                     }
                     // A wave 2f unit is not a domain-contract unit but has wave 2d domain-contract units as LIVE_PEERs: it is untouched
@@ -233,7 +250,7 @@ test('simulated invariants over real charts: no plain APPLIES lift, labelled SIM
                     assert.equal(o.result, resolveRuleE(o.intrinsicResult, o.peers), o.unitId);
                     assert.equal(c.result, resolveRuleE(c.intrinsicResult, c.peers), o.unitId);
                     const rest = ({ peers, result, ...others }) => JSON.stringify(others);
-                    assert.equal(rest(o), rest(c), o.unitId);
+                    assert.equal(rest(comparable), rest(c), o.unitId);
                     continue;
                 }
                 const meta = o.domainContracts;
@@ -294,7 +311,7 @@ test('simulated invariants over real charts: no plain APPLIES lift, labelled SIM
             }
         }
     }
-    assert.ok(rows > 10000 && lifted > 0 && legacy > 0 && legacyWithM3Peers > 0 && tallyWithheld > 0 && negativesFromHooks > 0 && exclusionRefused > 0, JSON.stringify({ rows, lifted, legacy, tallyWithheld, negativesFromHooks, exclusionChecked, unresolvedToExcluded, exclusionRefused }));
+    assert.ok(rows > 10000 && lifted > 0 && legacy > 0 && legacyWithM3Peers > 0 && legacySettled > 0 && tallyWithheld > 0 && negativesFromHooks > 0 && exclusionRefused > 0, JSON.stringify({ rows, lifted, legacy, legacySettled, tallyWithheld, negativesFromHooks, exclusionChecked, unresolvedToExcluded, exclusionRefused }));
     const keepW1Sim = new Set(CASTS.w1.slice(0, 40).map((c) => `w1|${castKey(c)}|SIM`));
     for (const ck of [...cache.keys()]) if (!keepW1Sim.has(ck)) cache.delete(ck);
 });
