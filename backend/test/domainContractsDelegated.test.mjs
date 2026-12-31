@@ -17,12 +17,12 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const lf = (s) => s.replaceAll('\r\n', '\n');
 const sha = (s) => createHash('sha256').update(lf(s), 'utf8').digest('hex');
 const readRepo = (p) => readFileSync(join(root, p), 'utf8');
-const NOW = Date.parse('2026-11-09T12:00:00.000Z');
+const NOW = Date.parse('2026-12-31T12:00:00.000Z');
 const D1D6 = CONTRACTS.find((c) => c.id === 'MDC-D1-D6/1');
 const D8 = CONTRACTS.find((c) => c.id === 'MDC-D8/1');
-const REG = DELEGATION_INSTRUCTIONS[0];
+const REG = DELEGATION_INSTRUCTIONS.find(x => x.id === 'OWNER-DELEGATION-2026-12-31');
 const PRIMARY = 'docs/x/primary.md', ADVERSARIAL = 'docs/x/adversarial.md';
-const FILES = { [PRIMARY]: 'primary analysis\n', [ADVERSARIAL]: 'adversarial review\n' };
+const FILES = { [PRIMARY]: 'B3-DOMAIN/1 PRIMARY_ANALYSIS a8687825c973c9fd4 gemini-4-carbon-high google\nprimary analysis\n', [ADVERSARIAL]: 'B3-DOMAIN/1 INDEPENDENT_ADVERSARIAL_REVIEW a25a980a4da3ea07d gemini-4-carbon-high google\nadversarial review\n' };
 
 const recordOf = (over = {}) => ({
     id: 'M3-D1-D6.ai-delegated', schema: DELEGATED_SCHEMA, decisionKind: DELEGATED_KIND, status: 'DELEGATED_DECISION_RECORDED',
@@ -31,12 +31,12 @@ const recordOf = (over = {}) => ({
     scope: { decisionKeys: [DK.D1, DK.DN_COMBINED], leftUnresolved: ['Q-BR-01a overlay'] },
     delegation: { instructionId: REG.id, date: REG.date, channel: REG.channel, ownerLogin: REG.ownerLogin, verbatim: REG.verbatim, signature: null },
     analyses: {
-        primary: { role: 'PRIMARY_ANALYSIS', agentId: 'a8687825c973c9fd4', model: 'claude-opus', path: PRIMARY, sha256: sha(FILES[PRIMARY]) },
-        adversarial: { role: 'INDEPENDENT_ADVERSARIAL_REVIEW', agentId: 'a25a980a4da3ea07d', model: 'claude-opus', path: ADVERSARIAL, sha256: sha(FILES[ADVERSARIAL]) },
+        primary: { role: 'PRIMARY_ANALYSIS', agentId: 'a8687825c973c9fd4', model: 'gemini-4-carbon-high', provider: 'google', path: PRIMARY, sha256: sha(FILES[PRIMARY]) },
+        adversarial: { role: 'INDEPENDENT_ADVERSARIAL_REVIEW', agentId: 'a25a980a4da3ea07d', model: 'gemini-4-carbon-high', provider: 'google', path: ADVERSARIAL, sha256: sha(FILES[ADVERSARIAL]) },
     },
     leadSelection: { by: 'Lead', option: 'D1-B', rationale: 'evidence' },
     profileApproval: { profileId: D1_PROFILE_PIN.profileId, version: D1_PROFILE_PIN.profileVersion, contentSha256: D1_PROFILE_PIN.profileContentSha256, covers: [D1_PROFILE_PIN.foldInferenceId] },
-    reviewedCommit: 'd'.repeat(40), recordedAt: '2026-11-09T00:00:00.000Z', effectiveness: 'ONLY_AFTER_OWNER_MERGE_TO_MAIN', ...over,
+    reviewedCommit: 'd'.repeat(40), recordedAt: '2026-12-31T02:00:00.000Z', effectiveness: 'ONLY_AFTER_OWNER_MERGE_TO_MAIN', ...over,
 });
 const ctxFor = (text, over = {}) => ({ readText: (p) => FILES[p] ?? null, docText: readRepo(D1D6.docPath), specText: readRepo(DECISION_SPEC.path), now: NOW, trusted: [sha(text)], ...over });
 const codes = (r) => r.problems.map((p) => p.code).sort();
@@ -56,9 +56,9 @@ test('delegated record: each of (a)-(e) is its own refusal', () => {
         [{ delegation: { ...recordOf().delegation, channel: 'github-issue-comment' } }, ['DELEGATION_NOT_REGISTERED']],
         [{ delegation: { ...recordOf().delegation, ownerLogin: 'someone-else' } }, ['DELEGATION_NOT_REGISTERED']],
         [{ delegation: { ...recordOf().delegation, signature: 'sig' } }, ['DELEGATION_SIGNATURE_FORBIDDEN']],
-        [{ analyses: { ...recordOf().analyses, adversarial: { ...recordOf().analyses.primary, role: 'INDEPENDENT_ADVERSARIAL_REVIEW' } } }, ['DELEGATED_REVIEW_NOT_INDEPENDENT']],
+        [{ analyses: { ...recordOf().analyses, adversarial: { ...recordOf().analyses.primary, role: 'INDEPENDENT_ADVERSARIAL_REVIEW' } } }, ['DELEGATED_EVIDENCE_IDENTITY', 'DELEGATED_REVIEW_NOT_INDEPENDENT']],
         [{ analyses: { ...recordOf().analyses, primary: { ...recordOf().analyses.primary, sha256: 'e'.repeat(64) } } }, ['DELEGATED_ANALYSIS_DIGEST']],
-        [{ analyses: { ...recordOf().analyses, primary: { ...recordOf().analyses.primary, agentId: 'human-reviewer' } } }, ['DELEGATED_ANALYSIS_INVALID']],
+        [{ analyses: { ...recordOf().analyses, primary: { ...recordOf().analyses.primary, agentId: 'human-reviewer' } } }, ['DELEGATED_ANALYSIS_INVALID', 'DELEGATED_EVIDENCE_IDENTITY']],
         [{ analyses: { ...recordOf().analyses, primary: { ...recordOf().analyses.primary, path: 'docs/x/missing.md' } } }, ['DELEGATED_ANALYSIS_DIGEST']],
         [{ scope: { decisionKeys: [DK.D1, DK.DN_COMBINED, DK.D6], leftUnresolved: [] } }, ['DELEGATED_SCOPE_INVALID']],
         [{ scope: { decisionKeys: [DK.D1], leftUnresolved: [] } }, ['DELEGATED_SCOPE_INVALID']],
@@ -112,7 +112,8 @@ test('(f) delegated record is inactive without a trusted base, when absent from 
 });
 
 test('the registered delegations are the Owner instructions quoted verbatim (2026-11-09, 2026-12-06, 2026-12-07, 2026-12-27, 2026-12-29, and 2026-12-30, chat channels) and no others', () => {
-    assert.equal(DELEGATION_INSTRUCTIONS.length, 6);
+    assert.equal(DELEGATION_INSTRUCTIONS.length, 7);
+    const REG = DELEGATION_INSTRUCTIONS[0];
     assert.equal(REG.date, '2026-11-09');
     assert.equal(REG.channel, 'chat with Claude Code session');
     assert.match(REG.verbatim, /^Complete the QA and coverage work autonomously\. .* do not repeatedly ask me for approval\.$/);
@@ -205,12 +206,12 @@ test('W10A-L1: delegatedRecordProblems closes intra-contract requires while leav
             scope: { decisionKeys: [dk], leftUnresolved: [] },
             delegation: { instructionId: REG.id, date: REG.date, channel: REG.channel, ownerLogin: REG.ownerLogin, verbatim: REG.verbatim, signature: null },
             analyses: {
-                primary: { role: 'PRIMARY_ANALYSIS', agentId: 'a8687825c973c9fd4', model: 'gemini-4-carbon-high', path: PRIMARY, sha256: sha(FILES[PRIMARY]) },
-                adversarial: { role: 'INDEPENDENT_ADVERSARIAL_REVIEW', agentId: 'a25a980a4da3ea07d', model: 'gemini-4-carbon-high', path: ADVERSARIAL, sha256: sha(FILES[ADVERSARIAL]) },
+                primary: { role: 'PRIMARY_ANALYSIS', agentId: 'a8687825c973c9fd4', model: 'gemini-4-carbon-high', provider: 'google', path: PRIMARY, sha256: sha(FILES[PRIMARY]) },
+                adversarial: { role: 'INDEPENDENT_ADVERSARIAL_REVIEW', agentId: 'a25a980a4da3ea07d', model: 'gemini-4-carbon-high', provider: 'google', path: ADVERSARIAL, sha256: sha(FILES[ADVERSARIAL]) },
             },
             leadSelection: { by: 'Lead', option: 'OPTION-1', rationale: 'cross-contract prereq test' },
             profileApproval: null,
-            reviewedCommit: 'd'.repeat(40), recordedAt: '2026-11-09T00:00:00.000Z', effectiveness: 'ONLY_AFTER_OWNER_MERGE_TO_MAIN',
+            reviewedCommit: 'd'.repeat(40), recordedAt: '2026-12-31T02:00:00.000Z', effectiveness: 'ONLY_AFTER_OWNER_MERGE_TO_MAIN',
         };
     };
     const d4Text = JSON.stringify(makeCrossRec(D4SUM, 'D4-SUMMARY.ai-delegated', DK.D4_SUMMARY_V1));
@@ -226,4 +227,75 @@ test('W10A-L1: delegatedRecordProblems closes intra-contract requires while leav
     const intraRes = delegatedRecordProblems(D1D6, intraText, ctxFor(intraText));
     assert.deepEqual(codes(intraRes), ['DELEGATED_SCOPE_INVALID']);
     assert.deepEqual(intraRes.decisions, []);
+});
+
+import { DOMAIN_PROVIDERS } from '../src/knowledge/semantics/domainContracts/delegatedDecision.js';
+import { LEGACY_DELEGATIONS } from '../src/knowledge/semantics/domainContracts/legacyDelegationDigests.js';
+import { REVIEWER_MODEL_POLICY } from '../src/knowledge/stars/aiReleasePolicy.js';
+
+test('domain extension: both roles check the exact pair independently, including when only Carbon is available', () => {
+    const check = (record) => {
+        const text = JSON.stringify(record);
+        return delegatedRecordProblems(D1D6, text, ctxFor(text, { baseReadText: p => FILES[p] }));
+    };
+    assert.deepEqual(check(recordOf()).problems, []);
+    for (const role of ['primary', 'adversarial']) {
+        for (const override of [
+            { provider: 'unregistered' }, { model: 'toString' }, { model: 'gemini-4-carbon-medium' },
+            { model: 'gemini-4-hydrogen-high' }, { model: 'gpt-6.3-astra', provider: null },
+            { model: 'gpt-6.3-astra', provider: 'google' },
+        ]) {
+            const r = recordOf();
+            Object.assign(r.analyses[role], override);
+            assert.ok(codes(check(r)).includes('DELEGATED_PROVIDER_INVALID'));
+        }
+        const missing = recordOf();
+        delete missing.analyses[role].provider;
+        assert.ok(codes(check(missing)).includes('DELEGATED_MALFORMED'));
+    }
+    assert.ok(codes(check(recordOf({ recordedAt: '2026-12-30T02:00:00.000Z' }))).includes('DELEGATION_PREDATES_DIRECTIVE'));
+});
+
+test('domain extension: old snapshots remain byte-bound and cannot authorize a new record even if re-pinned', () => {
+    assert.equal(Object.keys(LEGACY_DELEGATIONS).length, 37);
+    for (const [path, digest] of Object.entries(LEGACY_DELEGATIONS)) assert.equal(sha(readRepo(path)), digest, path);
+    const reg = DELEGATION_INSTRUCTIONS[5];
+    const r = recordOf();
+    r.delegation = { ...r.delegation, instructionId: reg.id, date: reg.date, channel: reg.channel, verbatim: reg.verbatim };
+    for (const a of Object.values(r.analyses)) delete a.provider;
+    const text = JSON.stringify(r);
+    assert.ok(codes(delegatedRecordProblems(D1D6, text, ctxFor(text))).includes('DELEGATION_RETIRED'));
+});
+
+test('domain authorization does not grant Astra publication rights', () => {
+    const astra = Object.keys(DOMAIN_PROVIDERS).filter(id => id.endsWith('-astra'));
+    assert.equal(astra.length, 3);
+    for (const id of astra) {
+        assert.equal(Object.hasOwn(REVIEWER_MODEL_POLICY.modelProviders, id), false);
+        for (const tier of Object.values(REVIEWER_MODEL_POLICY.tiers)) assert.equal(tier.includes(id), false);
+    }
+});
+
+test('new delegation rejects empty, header-only or wrongly attributed evidence even with matching pins and base', () => {
+    for (const body of ['', '  ', FILES[PRIMARY].split('\n')[0] + '\n  ', FILES[ADVERSARIAL] + 'wrong role',
+        FILES[PRIMARY].replace('google', 'other'), FILES[PRIMARY].replace('a8687825c973c9fd4', 'a1111111111111111')]) {
+        const r = recordOf();
+        r.analyses.primary.sha256 = sha(body);
+        const text = JSON.stringify(r);
+        const readText = path => path === PRIMARY ? body : FILES[path];
+        const result = delegatedRecordProblems(D1D6, text, ctxFor(text, { readText, baseReadText: readText }));
+        assert.ok(codes(result).includes('DELEGATED_EVIDENCE_IDENTITY'));
+        assert.deepEqual(result.decisions, []);
+    }
+});
+
+test('independent reviews cannot reuse the same text under different identity headers', () => {
+    const r = recordOf();
+    const copy = FILES[ADVERSARIAL].split('\n')[0] + '\r\n  primary analysis  \r\n';
+    r.analyses.adversarial.sha256 = sha(copy);
+    const text = JSON.stringify(r);
+    const readText = path => path === ADVERSARIAL ? copy : FILES[path];
+    const result = delegatedRecordProblems(D1D6, text, ctxFor(text, { readText, baseReadText: readText }));
+    assert.deepEqual(codes(result), ['DELEGATED_REVIEW_NOT_INDEPENDENT']);
+    assert.deepEqual(result.decisions, []);
 });

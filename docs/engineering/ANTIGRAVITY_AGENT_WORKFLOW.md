@@ -1,5 +1,12 @@
 # Antigravity Agent Workflow & Runtime Model Governance
 
+## Permanent domain delegation from Phase 13 (2026-12-31)
+
+The owner permits ChatGPT Astra or Gemini Carbon High independently for AI_DELEGATED_DOMAIN_DECISION across existing and future scopes, including Scope-009 follow-up and Scope-010 onward. Choose by availability and suitability. Use verified Astra immediately if Carbon is unavailable. No cross-provider approval is required. This rule supersedes earlier provider restrictions only for delegated domain decisions. Retain two independent agents, primary and adversarial evidence, source authentication, rights, human-only checks, separate adoption and base movement, and all editorial publication gates.
+
+Consult the [delegated domain contract](M3_DOMAIN_CONTRACT_RUNTIME.md#permanent-extension-from-phase-13) for exact runtime requirements. A model catalog alone cannot identify a reviewer.
+
+
 ## Three-Anti orchestration & shared operating rules
 
 Multi-orchestrator roles (Anti 1 Release Commander, Anti 2 Knowledge Production, Anti 3 Advanced Interpretation Engineering), single-writer serialization, isolated worktrees/branches (`anti1/`, `anti2/`, `anti3/`), PR naming (`[Anti1]`, `[Anti2]`, `[Anti3]`), and 5-point handoff contracts are maintained canonically in [**`THREE_ANTI_KNOWLEDGE_ACTIVATION.md`**](../planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md). This document owns the **Antigravity Gemini runtime model catalog and official `b3-release-policy/3` editorial reviewer governance**.

@@ -218,14 +218,24 @@ activate any decision. This section adds one explicit, separate decision kind; i
 
 A delegated record lives at `docs/planning/adoption/<adoptionName>.ai-delegated.json` (`delegatedDecision.js`). It is active only when all hold:
 
-- (a) `delegation` quotes a registered Owner instruction verbatim (`DELEGATION_INSTRUCTIONS`: id, date, channel `chat with Claude Code session`, owner login), with `signature: null`. No GitHub comment or signature is invented. The registered instruction is a general delegation, not an Owner adoption of any profile.
-- (b) `analyses.primary` (PRIMARY_ANALYSIS) and `analyses.adversarial` (INDEPENDENT_ADVERSARIAL_REVIEW): distinct AI agent ids, models, and attached `docs/**.md` files whose LF sha256 match.
+- (a) `delegation` quotes a registered Owner instruction verbatim (`DELEGATION_INSTRUCTIONS`: id, date, registered channel, owner login), with `signature: null`. No GitHub comment or signature is invented. The registered instruction is a general delegation, not an Owner adoption of any profile.
+- (b) `analyses.primary` (PRIMARY_ANALYSIS) and `analyses.adversarial` (INDEPENDENT_ADVERSARIAL_REVIEW): distinct AI agent ids, permitted models and distinct attached `docs/**.md` files whose LF sha256 match.
 - (c) `leadSelection` {by, option, rationale}.
 - (d) `scope.decisionKeys` equals exactly the decisions the selected statements activate; `scope.leftUnresolved` lists what stays UNRESOLVED. A D-1 record must carry `profileApproval` for the pinned `w2-iztro-juan2` v1 covering exactly `INF-W2-FOLD-01`; the runtime then approves the profile in memory only (`delegatedD1Profiles`, reviewers = the two agent ids). Any other contract carries `profileApproval: null`.
 - (e) the record LF sha256 is in `adoptionPins.json` (the existing append-only pin list).
 - (f) the record and pin are on the trusted base (`origin/main`, `scripts/trust/oa1-adapter.mjs`) with immutable history, i.e. only after the Owner (CODEOWNERS) merges the PR that introduces it into main. On `feature/*` the runtime keeps it inactive; tests there inject a base.
 
 An Owner record for the same contract always wins: if both exist the contract is closed (`DELEGATED_CONFLICTS_WITH_OWNER_RECORD`). Report fields: `contracts[id].authorityKind`, `delegatedDecisions`. Tests: `backend/test/domainContractsDelegated.test.mjs`.
+
+### Permanent extension from Phase 13
+
+The Owner instruction of 2026-12-31 (ChatGPT Dot, 01:35:06.089745 UTC) is registered as OWNER-DELEGATION-2026-12-31. Its verbatim domain grant is in delegatedDecision.js. It covers methodology, source-backed conflict resolution, brightness and applicability, formations, cross-palace and multi-star reasoning, NOT_EVALUABLE analysis and reconsideration of withheld candidates. It applies to existing and future scopes. Track its relay in [issue #1149](https://github.com/hptbee/b3_tuvi/issues/1149#issuecomment-8241069511) separately from actual decisions.
+
+For new records use the registered instruction and include provider on each analysis. Choose either authorized model independently per role, including two separate agents of the same model. Retain the runtime's exact agent, model and provider metadata with the independent analyses, bind each file by LF SHA-256, and verify their provenance before adoption. Do not substitute aliases or manufacture identifiers. Start each evidence file with the exact line `B3-DOMAIN/1 <role> <agentId> <model> <provider>` followed by a newline and the substantive analysis. The header checks consistency only. Independently verify the runtime receipt and reject unconfirmed authorship. Check the trusted-base copy in both authority lanes. Earlier instructions are closed to new records. Their 37 existing LF digests at 0f96d3ff are frozen in legacyDelegationDigests.js.
+
+Gemini Carbon High uses gemini-4-carbon-high with google. The local catalog exposes gpt-6.3-astra, gpt-6.2-astra and gpt-6-astra without a provider field. Null entries in DOMAIN_PROVIDERS are deliberately ineligible pending verified runtime metadata. Before activation, bind only observed pairs and test both independent roles with valid evidence. Never derive provider from a model name.
+
+Use verified Astra without waiting for Carbon recovery. Neither model needs the other's approval. Keep unresolved claims withheld. This grant does not authorize editorial publication, substitute for authentication or rights checks, override human-only gates, activate decisions on a feature branch or combine adoption and authority-base movement.
 
 ## P2 palace decision hook (`MDC-P2SETS/1`, spec `P2-DFR/1`)
 

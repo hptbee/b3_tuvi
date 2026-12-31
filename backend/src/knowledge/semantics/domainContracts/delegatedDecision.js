@@ -17,6 +17,18 @@ import { STATEMENT_IDS, D1_PROFILE_PIN, DK, decisionKey, specOf, delegatedRecord
 import { loadSourceProfiles } from '../sourceBrightness/sourceBrightness.js';
 import { profileContentSha256 } from '../brightnessProfiles.js';
 
+import { LEGACY_DELEGATIONS } from './legacyDelegationDigests.js';
+
+export const DOMAIN_EXTENSION = 'OWNER-DELEGATION-2026-12-31';
+// Domain only. Populate the Astra provider from a verified runtime pair before activation.
+export const DOMAIN_PROVIDERS = Object.freeze({
+    'gemini-4-carbon-high': 'google',
+    'gpt-6.3-astra': null,
+    'gpt-6.2-astra': null,
+    'gpt-6-astra': null,
+});
+const legacyDigests = new Set(Object.values(LEGACY_DELEGATIONS));
+
 export const DELEGATED_KIND = 'AI_DELEGATED_DOMAIN_DECISION';
 export const DELEGATED_SCHEMA = 'b3.ai-delegated-domain-decision/1';
 export const DELEGATED_STATUS = 'DELEGATED_DECISION_RECORDED';
@@ -66,6 +78,12 @@ export const DELEGATION_INSTRUCTIONS = Object.freeze([Object.freeze({
     channel: 'chat with Antigravity session',
     ownerLogin: BOOTSTRAP_OWNER,
     verbatim: 'The owner explicitly authorizes Anti 1 to execute Phase 13\ncontinuously without waiting for routine owner confirmation.\n\nContinue using Gemini Carbon High as the delegated domain\ndecision reviewer, following the established Scope-006,\nScope-007 and Scope-008 governance processes.\n\nThis delegation applies to:\n\n- Scope-009.\n- Additional Phase 13 domain decision scopes when necessary.\n- Interpretation methodology.\n- Evidence-backed source reconciliation.\n- Conflicting domain-rule analysis.\n- Formation eligibility.\n- Supporting-star applicability.\n- Brightness applicability where supported.\n- Cross-palace interpretation methodology.\n- Editorial decisions.\n- Withheld candidate reconsideration.\n- Domain ambiguity resolution within delegated boundaries.',
+}), Object.freeze({
+    id: DOMAIN_EXTENSION,
+    date: '2026-12-31',
+    channel: 'ChatGPT Dot',
+    ownerLogin: BOOTSTRAP_OWNER,
+    verbatim: "UPDATED OWNER DIRECTIVE — PERMANENT DOMAIN AUTHORITY EXTENSION\n\nEffective immediately for Phase 13 and all subsequent phases.\n\nThe repository owner explicitly authorizes ChatGPT Astra as an\nadditional AI_DELEGATED_DOMAIN_DECISION authority with equivalent\ndelegated domain decision privileges to Gemini Carbon High.\n\nAuthorized domain decision providers:\n\n1. ChatGPT Astra.\n2. Gemini Carbon High.\n\nBoth are independently eligible.\nNeither requires approval from the other.\nSelect based on availability and task suitability.\n\nWhen Carbon High is unavailable or quota-exhausted, use Astra\nfor eligible domain decisions without waiting for Carbon recovery\nor additional owner confirmation.\n\nThis authorization includes:\n\n- Domain research and interpretation methodology.\n- Source-backed domain ambiguity resolution.\n- Existing and future authority scopes.\n- Scope-009 follow-up decisions.\n- Scope-010 and subsequent scopes.\n- Star applicability and brightness decisions.\n- Multi-star and cross-palace interpretation.\n- Formation eligibility.\n- NOT_EVALUABLE reduction.\n- Withheld candidate reconsideration.\n- Evidence-backed domain conflict resolution.",
 })]);
 
 export const DELEGATED_KEYS = Object.freeze(['id', 'schema', 'decisionKind', 'status', 'decisionRef', 'statementsSelected', 'scope', 'delegation',
@@ -103,7 +121,8 @@ function shapeProblem(r, contract) {
     if (!strings(r.statementsSelected) || !r.statementsSelected.length || r.statementsSelected.some((s) => !(contract.statementIds ?? STATEMENT_IDS).includes(s))) return 'statementsSelected';
     if (!exactKeys(r.scope, ['decisionKeys', 'leftUnresolved']) || !strings(r.scope.decisionKeys) || !strings(r.scope.leftUnresolved)) return 'scope';
     if (!exactKeys(r.delegation, DELEGATION_KEYS)) return 'delegation keys';
-    if (!exactKeys(r.analyses, ['primary', 'adversarial']) || !exactKeys(r.analyses.primary, ANALYSIS_KEYS) || !exactKeys(r.analyses.adversarial, ANALYSIS_KEYS)) return 'analyses keys';
+    const fields = r.delegation.instructionId === DOMAIN_EXTENSION ? [...ANALYSIS_KEYS, 'provider'] : ANALYSIS_KEYS;
+    if (!exactKeys(r.analyses, ['primary', 'adversarial']) || !exactKeys(r.analyses.primary, fields) || !exactKeys(r.analyses.adversarial, fields)) return 'analyses keys';
     if (!exactKeys(r.leadSelection, LEAD_KEYS) || LEAD_KEYS.some((k) => typeof r.leadSelection[k] !== 'string' || !r.leadSelection[k].trim())) return 'leadSelection';
     if (!(r.profileApproval === null || exactKeys(r.profileApproval, PROFILE_APPROVAL_KEYS))) return 'profileApproval keys';
     if (typeof r.reviewedCommit !== 'string' || !COMMIT.test(r.reviewedCommit)) return 'reviewedCommit';
@@ -132,14 +151,32 @@ export function delegatedRecordProblems(contract, text, ctx = {}) {
     if (!reg || d.date !== reg.date || d.channel !== reg.channel || d.verbatim !== reg.verbatim || typeof d.ownerLogin !== 'string'
         || d.ownerLogin.toLowerCase() !== reg.ownerLogin.toLowerCase()) add('DELEGATION_NOT_REGISTERED', 'delegation');
     if (d.signature !== null) add('DELEGATION_SIGNATURE_FORBIDDEN', 'delegation.signature');
+    const extended = d.instructionId === DOMAIN_EXTENSION;
+    if (!extended && !legacyDigests.has(sha256Hex(lf(text)))) add('DELEGATION_RETIRED', 'delegation');
+    if (extended && Date.parse(r.recordedAt) < Date.parse('2026-12-31T01:35:06.090Z')) add('DELEGATION_PREDATES_DIRECTIVE', 'recordedAt');
     // (b) primary analysis + independent adversarial review: distinct agents, attached files with matching LF sha256.
+    const reviewBodies = new Set();
     const roles = { primary: 'PRIMARY_ANALYSIS', adversarial: 'INDEPENDENT_ADVERSARIAL_REVIEW' };
     for (const [k, role] of Object.entries(roles)) {
         const a = r.analyses[k];
         if (a.role !== role || typeof a.agentId !== 'string' || !AGENT_ID.test(a.agentId) || typeof a.model !== 'string' || !a.model.trim()) add('DELEGATED_ANALYSIS_INVALID', `analyses.${k}`);
+        if (extended && !(typeof a.model === 'string' && Object.hasOwn(DOMAIN_PROVIDERS, a.model)
+            && typeof a.provider === 'string' && DOMAIN_PROVIDERS[a.model] === a.provider)) {
+            add('DELEGATED_PROVIDER_INVALID', 'analyses.' + k);
+        }
         let body = null;
         try { body = typeof a.path === 'string' && EVIDENCE_PATH.test(a.path) && !a.path.split('/').includes('..') ? readText(a.path) : null; } catch { body = null; }
         if (typeof body !== 'string' || typeof a.sha256 !== 'string' || !SHA256.test(a.sha256) || sha256Hex(lf(body)) !== a.sha256) add('DELEGATED_ANALYSIS_DIGEST', `analyses.${k}`);
+        else if (extended) {
+            const header = ['B3-DOMAIN/1', role, a.agentId, a.model, a.provider].join(' ') + '\n';
+            const evidence = lf(body);
+            const analysis = evidence.slice(header.length).trim();
+            if (!evidence.startsWith(header) || !analysis) {
+                add('DELEGATED_EVIDENCE_IDENTITY', 'analyses.' + k);
+            } else if (reviewBodies.has(analysis)) {
+                add('DELEGATED_REVIEW_NOT_INDEPENDENT', 'analyses');
+            } else reviewBodies.add(analysis);
+        }
         // The evidence must also be on the trusted base (main) with the same bytes, not only on a branch.
         if (typeof baseReadText === 'function') {
             let onBase = null;
@@ -147,6 +184,7 @@ export function delegatedRecordProblems(contract, text, ctx = {}) {
             if (typeof onBase !== 'string' || sha256Hex(lf(onBase)) !== a.sha256) add('DELEGATED_EVIDENCE_NOT_ON_TRUSTED_BASE', `analyses.${k}`);
         }
     }
+    if (extended && r.analyses.primary.sha256 === r.analyses.adversarial.sha256) add('DELEGATED_REVIEW_NOT_INDEPENDENT', 'analyses');
     if (r.analyses.primary.agentId === r.analyses.adversarial.agentId || r.analyses.primary.path === r.analyses.adversarial.path) add('DELEGATED_REVIEW_NOT_INDEPENDENT', 'analyses');
     // (d) exact scope: the decision keys must be exactly those the selected statements activate (no more, no less).
     // Intra-contract prerequisites are closed here (fixed point); cross-contract prerequisites remain fail-closed via
