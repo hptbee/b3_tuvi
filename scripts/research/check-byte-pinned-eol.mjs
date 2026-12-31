@@ -19,9 +19,21 @@ const explicitLf = [
 ];
 
 export function checkBytePinnedEol(root, extraLf = explicitLf) {
-  const git = (args, input) => execFileSync('git', args, { cwd: root, input, maxBuffer: MAX, stdio: ['pipe', 'pipe', 'pipe'] });
+  const redirectKeys = new Set(['GIT_GRAFT_FILE','GIT_DIR','GIT_COMMON_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_REPLACE_REF_BASE']);
+  if (Object.keys(process.env).some(k => redirectKeys.has(k.toUpperCase()) && process.env[k]))
+    throw new Error('Git environment redirects repository, index or graft ancestry');
+  // Evaluate repository-owned policy, not machine-specific global/system rules.
+  const git = (args, input) => execFileSync('git', ['-c', `core.attributesFile=${process.platform === 'win32' ? 'NUL' : '/dev/null'}`, ...args], {
+    cwd: root, input, maxBuffer: MAX, stdio: ['pipe', 'pipe', 'pipe'], env: {...process.env, GIT_ATTR_NOSYSTEM: '1'}
+  });
   const paths = new Set(git(['ls-files', '-z']).toString('utf8').split('\0').filter(Boolean));
   const refs = new Map(), problems = [];
+  const common = git(['rev-parse', '--path-format=absolute', '--git-common-dir']).toString('utf8').trim();
+  if (!path.isAbsolute(common)) throw Error('Git common directory unavailable');
+  try {
+    fs.lstatSync(path.join(common, 'info', 'attributes'));
+    problems.push('local Git info/attributes cannot authorize portable checkout policy');
+  } catch (e) { if (e.code !== 'ENOENT') throw e; }
   const add = (f, pin, source) => {
     if (typeof f !== 'string' || !paths.has(f) || path.isAbsolute(f) || f.split('/').some(x => x === '..' || x === '.')) {
       problems.push(`${source}: untracked or invalid byte-pinned path`); return;
@@ -42,24 +54,45 @@ export function checkBytePinnedEol(root, extraLf = explicitLf) {
   }
   // Git grep limits parsing to tracked JSON documents carrying the exact contract marker.
   let candidates = [];
-  try { candidates = git(['grep', '-l', '-z', '-F', 'FULL_FILE_BYTES', '--', '*.json']).toString('utf8').split('\0').filter(Boolean); }
-  catch (e) { if (e.status !== 1) throw e; }
+  const grep = (cached) => {
+    // The value or key may be Unicode-escaped in valid JSON; parse those
+    // candidates as well rather than relying on the literal marker only.
+    try { return git(['grep', ...(cached ? ['--cached'] : []), '-l', '-z', '-F', '-e', 'FULL_FILE_BYTES', '-e', '\\u', '--', '*.json']).toString('utf8').split('\0').filter(Boolean); }
+    catch (e) { if (e.status !== 1) throw e; return []; }
+  };
+  candidates = [...new Set([...grep(false), ...grep(true)])];
   for (const f of candidates) {
-    try { visit(JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')), f); }
-    catch { problems.push(`${f}: unreadable or malformed byte-reference JSON`); }
+    try {
+      const target = path.join(root, f);
+      if (!fs.lstatSync(target).isFile() || fs.realpathSync(target) !== path.join(fs.realpathSync(root), f)) throw Error();
+      const local = fs.readFileSync(target, 'utf8');
+      const indexed = git(['show', `:${f}`]).toString('utf8');
+      const left = JSON.parse(indexed), right = JSON.parse(local);
+      // Stage/working tree may disagree (e.g. staged raw reference hidden by
+      // unstaged {}). Reject drift and inspect both, never silently lose pins.
+      if (indexed.replace(/\r\n/g, '\n') !== local.replace(/\r\n/g, '\n')) {
+        problems.push(`${f}: byte-reference JSON differs between index and working tree`);
+        visit(left, `${f} (index)`);
+        visit(right, `${f} (working tree)`);
+      } else visit(right, f);
+    } catch { problems.push(`${f}: unreadable or malformed byte-reference JSON`); }
   }
   // These have explicit LF contracts in the numerology reviewed-content and
   // historical-edition validators, which continue to own their approved SHA checks.
   for (const f of extraLf) add(f, null, 'explicit LF contract');
-  const attrs = new Map();
-  if (refs.size) {
-    const fields = git(['check-attr', '-z', '--stdin', 'text', 'eol'], Buffer.from([...refs.keys()].join('\0') + '\0')).toString('utf8').split('\0');
-    for (let i = 0; i + 2 < fields.length - 1; i += 3) {
-      const [name, key, value] = fields.slice(i, i + 3);
-      if (!attrs.has(name)) attrs.set(name, {});
-      attrs.get(name)[key] = value;
+  function loadAttrs(cached) {
+    const attrs = new Map();
+    if (refs.size) {
+      const fields = git(['check-attr', ...(cached ? ['--cached'] : []), '-z', '--stdin', 'text', 'eol'], Buffer.from([...refs.keys()].join('\0') + '\0')).toString('utf8').split('\0');
+      for (let i = 0; i + 2 < fields.length - 1; i += 3) {
+        const [name, key, value] = fields.slice(i, i + 3);
+        if (!attrs.has(name)) attrs.set(name, {});
+        attrs.get(name)[key] = value;
+      }
     }
+    return attrs;
   }
+  const workAttrs = loadAttrs(false), indexAttrs = loadAttrs(true);
   for (const [f, records] of refs) {
     let bytes;
     try {
@@ -69,7 +102,9 @@ export function checkBytePinnedEol(root, extraLf = explicitLf) {
     } catch { problems.push(`${f}: unreadable or nonregular byte-pinned input`); continue; }
     const digest = sha(bytes), text = bytes.toString('utf8');
     for (const { pin, source } of records) if (pin !== null && digest !== pin) problems.push(`${f}: exact SHA mismatch (${source})`);
-    const attr = attrs.get(f) ?? {};
+    const attr = workAttrs.get(f) ?? {}, indexed = indexAttrs.get(f) ?? {};
+    if (attr.text !== indexed.text || attr.eol !== indexed.eol)
+      problems.push(`${f}: effective EOL attrs differ between index and working tree`);
     const readableText = !bytes.includes(0) && Buffer.from(text, 'utf8').equals(bytes);
     const requiresLf = records.some(r => r.pin === null);
     const isLfText = readableText && !text.includes('\r');

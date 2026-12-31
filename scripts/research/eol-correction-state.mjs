@@ -4,6 +4,8 @@
 //   UNAPPLIED    none of the correction is in the config (today's expected state)
 //   APPLIED      exactly the owner application of the patch, nothing more
 //   INCONSISTENT anything else (partial, wrong hash, placeholder, extra override, rewritten pin, misplaced declaration)
+import fs from 'node:fs';
+import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { execFileSync } from 'node:child_process';
 import { authorizationStated, checkOverrides, resolvePolicy } from './validate-research.mjs';
@@ -107,12 +109,27 @@ export function eolCorrectionHistoryState({ patch, config, baseConfig, appliedCo
   return { state: problems.length ? EOL_STATES.INCONSISTENT : EOL_STATES.APPLIED, problems };
 }
 
+// A legacy info/grafts file can hide ancestry even when replacement refs are
+// rejected. Resolve the common Git directory (including linked worktrees) and
+// fail closed on any unreadable/non-absent graft path.
+export function assertNoGrafts(cwd, gitText) {
+  const redirectKeys = new Set(['GIT_GRAFT_FILE','GIT_DIR','GIT_COMMON_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_REPLACE_REF_BASE']);
+  if (Object.keys(process.env).some(k => redirectKeys.has(k.toUpperCase()) && process.env[k]))
+    throw new Error('Git environment redirects repository, index or graft ancestry');
+  const common = gitText('rev-parse', '--path-format=absolute', '--git-common-dir').trim();
+  if (!path.isAbsolute(common)) throw new Error('Git common directory unavailable');
+  try { fs.lstatSync(path.join(common, 'info', 'grafts')); }
+  catch (e) { if (e.code === 'ENOENT') return; throw e; }
+  throw new Error('Git info/grafts rewrites ancestry');
+}
+
 // Read-only Git lookup. The parent and the introducing commit are the exact historical
 // pair; later config additions cannot retroactively become part of that initial application.
 export function loadCorrectionHistory({ patch, configPath, cwd = process.cwd(), headRef = 'HEAD' }) {
-  const git = (...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const git = (...a) => execFileSync('git', ['--no-replace-objects', '-c', 'core.commitGraph=false', ...a], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   const failure = () => ({ lookupStatus: 'ERROR', baseConfig: null, appliedConfig: null });
   try {
+    assertNoGrafts(cwd, git);
     // A shallow or replaced history cannot prove that the correction was never applied.
     if (git('rev-parse', '--is-shallow-repository').trim() !== 'false' || git('replace', '-l').trim()) return failure();
     const head = JSON.parse(git('show', `${headRef}:${configPath}`));

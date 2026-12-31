@@ -34,10 +34,12 @@ test('byte pin inventory detects new references, checkout CRLF, missing/conflict
   git('add', 'data/.gitattributes');
   assert.ok(check().problems.some(s => s.includes('eol=crlf')));
   write('data/.gitattributes', 'source.txt eol=lf\n');
+  git('add','data/.gitattributes');
   assert.deepEqual(check().problems, []);
   write('data/.gitattributes', 'raw.bin text eol=lf\n');
   assert.ok(check().problems.some(s => s.includes('non-LF raw bytes')));
   write('data/.gitattributes', '');
+  git('add','data/.gitattributes');
   write('data/source.txt', 'tampered\n');
   assert.ok(check().problems.some(s => s.includes('exact SHA mismatch')));
   write('data/source.txt', lf);
@@ -48,7 +50,26 @@ test('byte pin inventory detects new references, checkout CRLF, missing/conflict
   assert.equal(next.paths, 3);
   assert.ok(next.problems.some(s => s.includes('data/new.txt: missing')));
   write('.gitattributes', '/data/source.txt text eol=lf\n/data/raw.bin -text\n/data/new.txt text eol=lf\n');
+  git('add','.gitattributes');
   assert.deepEqual(check().problems, []);
+  // Neither a machine-local info/attributes override nor JSON escaping may hide a missing repo rule.
+  write('.gitattributes', '/data/raw.bin -text\n');
+  git('add','.gitattributes');
+  write('.git/info/attributes', '/data/source.txt text eol=lf\n/data/new.txt text eol=lf\n');
+  assert.ok(check().problems.some(s => s.includes('local Git info/attributes')));
+  fs.unlinkSync(path.join(root,'.git/info/attributes'));
+  const escaped = JSON.stringify([ref('data/source.txt',lf)]).replace('FULL_FILE_BYTES', '\\u0046ULL_FILE_BYTES');
+  write('contracts.json', escaped); git('add','contracts.json');
+  assert.equal(check().paths,1);
+  assert.ok(check().problems.some(s=>s.includes('data/source.txt: missing')));
+  write('contracts.json','{}');
+  const hidden = check();
+  assert.equal(hidden.paths,1,'index reference cannot disappear from inventory');
+  assert.ok(hidden.problems.some(s=>s.includes('JSON differs between index and working tree')));
+  write('contracts.json',escaped);
+
+  write('.gitattributes', '/data/source.txt text eol=lf\n/data/raw.bin -text\n/data/new.txt text eol=lf\n');
+  git('add','.gitattributes');
   for (const sha256 of [null, undefined, 'bad']) {
     write('contracts.json', JSON.stringify([{hashMethod:'FULL_FILE_BYTES',path:'data/source.txt',sha256}]));
     assert.ok(check().problems.some(s => s.includes('invalid FULL_FILE_BYTES SHA-256')));

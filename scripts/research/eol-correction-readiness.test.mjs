@@ -89,6 +89,15 @@ test('readiness separates committed HEAD from staged and unstaged manifest bytes
   const head = raw('rev-parse', 'HEAD').toString().trim();
   const inspect = () => inspectJsonSnapshots({ git: { raw }, root, head, rel: file });
   assert.deepEqual(inspect(), { committed: JSON.parse(original), headStatus: 'READ', indexStatus: 'MATCH', workingTreeStatus: 'MATCH' });
+  raw('update-index','--chmod=+x',file);
+  assert.equal(inspect().indexStatus,'DIFFERENT','index mode is part of the snapshot');
+  raw('update-index','--chmod=-x',file);
+  if (process.platform !== 'win32') {
+    fs.writeFileSync(path.join(root,'same.json'),original);
+    fs.unlinkSync(full); fs.symlinkSync('same.json',full);
+    assert.equal(inspect().workingTreeStatus,'DIFFERENT','identical linked bytes cannot hide a Git type change');
+    fs.unlinkSync(full); fs.writeFileSync(full,original);
+  }
   fs.writeFileSync(full, original.replace(/\n/g, '\r\n'));
   assert.equal(inspect().workingTreeStatus, 'DIFFERENT', 'CRLF mutation is dirty when checkout conversion is disabled');
   raw('config', 'core.autocrlf', 'true');
@@ -135,6 +144,10 @@ test('readiness reports committed manifest history separately and fails closed f
   const base = git('rev-parse','HEAD').toString().trim();
   git('update-ref','refs/remotes/origin/main',base);
   const row = (out, check) => out.results.find(r => r.check === check);
+  const graft = path.join(root,'.git','info','grafts');
+  fs.writeFileSync(graft,base+'\n');
+  assert.equal(row(runChecks(root),'a').status,'NOT_RUN');
+  fs.unlinkSync(graft);
   const good = runChecks(root);
   assert.equal(row(good,'a').manifestHeadVsOriginMain,'PRESERVED');
   assert.equal(row(good,'a').status,'PASS');

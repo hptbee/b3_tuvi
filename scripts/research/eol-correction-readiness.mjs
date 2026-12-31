@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolvePolicy, checkOverrides, bufferHashes } from './validate-research.mjs';
 import { classifyPinMismatch, PIN_FINDINGS } from './freeze-research.mjs';
-import { eolCorrectionState, eolCorrectionHistoryState, loadCorrectionHistory } from './eol-correction-state.mjs';
+import { eolCorrectionState, eolCorrectionHistoryState, loadCorrectionHistory, assertNoGrafts } from './eol-correction-state.mjs';
 
 export const CONFIG_REL = 'scripts/research/research-ci.config.json';
 export const PATCH_REL = 'docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.pending-config-patch.json';
@@ -108,7 +108,7 @@ export function readinessVerdict({ realOk, simOk, alreadyApplied, liveState }) {
 
 // ---------- git (read-only) ----------
 const makeGit = (root) => ({
-  raw: (...a) => execFileSync('git', a, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 }),
+  raw: (...a) => execFileSync('git', ['--no-replace-objects', '-c', 'core.commitGraph=false', ...a], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 }),
   text(...a) { return this.raw(...a).toString('utf8').trim(); },
 });
 
@@ -132,15 +132,29 @@ export function manifestHistoryMatches(base, current, readBaseBlob) {
 // conversion, not textual/semantic changes. A committed comparison never reads the index
 // or working tree as its candidate; dirty or unreadable local snapshots block readiness.
 export function inspectJsonSnapshots({ git, root, head, rel }) {
-  let committed, raw;
+  let committed, raw, mode;
   try {
+    if (typeof rel !== 'string' || path.isAbsolute(rel) || rel.includes('\\') || rel.includes('\0')
+        || rel.split('/').some(part => !part || part === '.' || part === '..')) throw Error();
+    const headEntry = git.raw('--literal-pathspecs', 'ls-tree', '-z', head, '--', rel).toString('utf8');
+    const match = /^(100644|100755) blob [a-f0-9]{40}\t([^\0]+)\0$/.exec(headEntry);
+    if (!match || match[2] !== rel) throw Error();
+    mode = match[1];
     raw = git.raw('show', `${head}:${rel}`);
     committed = JSON.parse(raw.toString('utf8'));
   } catch { return { committed: null, headStatus: 'NOT_RUN', indexStatus: 'NOT_RUN', workingTreeStatus: 'NOT_RUN' }; }
   let indexStatus = 'NOT_RUN', workingTreeStatus = 'NOT_RUN';
-  try { indexStatus = raw.equals(git.raw('show', `:${rel}`)) ? 'MATCH' : 'DIFFERENT'; } catch { /* unmerged/missing index */ }
   try {
-    const local = fs.readFileSync(path.join(root, rel));
+    const row = git.raw('--literal-pathspecs', 'ls-files', '--stage', '-z', '--', rel).toString('utf8');
+    const index = /^(100644|100755) [a-f0-9]{40} 0\t([^\0]+)\0$/.exec(row);
+    indexStatus = index && index[1] === mode && index[2] === rel && raw.equals(git.raw('show', `:${rel}`)) ? 'MATCH' : 'DIFFERENT';
+  } catch { /* unmerged/missing index */ }
+  try {
+    const target = path.join(root, rel);
+    if (!fs.lstatSync(target).isFile() || fs.realpathSync(target) !== path.join(fs.realpathSync(root), rel)) {
+      return { committed, headStatus: 'READ', indexStatus, workingTreeStatus: 'DIFFERENT' };
+    }
+    const local = fs.readFileSync(target);
     // The Git blob is authoritative. Permit an ordinary LF->CRLF checkout of
     // JSON, but not partial/mixed EOL edits or changes to any other byte.
     const text = raw.toString('utf8');
@@ -148,8 +162,8 @@ export function inspectJsonSnapshots({ git, root, head, rel }) {
       ? Buffer.from(text.replace(/\n/g, '\r\n'), 'utf8') : null;
     // A CRLF conversion is acceptable only if Git itself reports the checkout
     // consistent with HEAD; an uncommitted conversion under -text/autocrlf=false is dirty.
-    const checkoutMatches = raw.equals(local) || (crlf?.equals(local) &&
-      git.raw('diff', '--name-only', head, '--', rel).length === 0);
+    const checkoutMatches = (raw.equals(local) || crlf?.equals(local)) &&
+      git.raw('--literal-pathspecs', 'diff', '--name-only', head, '--', rel).length === 0;
     workingTreeStatus = checkoutMatches ? 'MATCH' : 'DIFFERENT';
   } catch { /* missing/unreadable working file */ }
   return { committed, headStatus: 'READ', indexStatus, workingTreeStatus };
@@ -185,6 +199,7 @@ export function runChecks(root) {
   const ref = 'refs/remotes/origin/main';
   let acceptedBase = null;
   try {
+    assertNoGrafts(root, (...args) => git.text(...args));
     if (git.text('rev-parse', '--is-shallow-repository') === 'false' && !git.text('replace', '-l')) {
       const candidateBase = git.text('rev-parse', '--verify', `${ref}^{commit}`);
       git.raw('merge-base', '--is-ancestor', candidateBase, head);

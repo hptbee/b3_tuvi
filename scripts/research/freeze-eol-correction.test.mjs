@@ -330,6 +330,7 @@ test('L4 history: Git-backed complete removal cannot masquerade as never applied
     commit(fx.baseConfig);
     assert.equal(eolCorrectionHistoryState({ ...fx, config: fx.baseConfig, ...lookup() }).state, 'UNAPPLIED');
     commit(fx.config);
+    const adoptionCommit = git('rev-parse', 'HEAD');
     assert.equal(eolCorrectionHistoryState({ ...fx, ...lookup() }).state, 'APPLIED');
     commit(fx.baseConfig); // remove the entire accepted application in a later commit
     const history = lookup();
@@ -339,6 +340,17 @@ test('L4 history: Git-backed complete removal cannot masquerade as never applied
     assert.equal(unreadable.lookupStatus, 'ERROR');
     assert.equal(eolCorrectionHistoryState({ ...fx, config: fx.baseConfig, ...unreadable }).state, 'INCONSISTENT');
     commit(fx.config); // restoration must not erase a previously observed deletion
+    const restoredCommit = git('rev-parse', 'HEAD');
+    const graft = path.join(repo, '.git', 'info', 'grafts');
+    fs.writeFileSync(graft, restoredCommit + ' ' + adoptionCommit + '\n');
+    assert.equal(lookup().lookupStatus, 'ERROR', 'legacy graft cannot hide the removed adoption');
+    fs.unlinkSync(graft);
+    const alternate = path.join(repo, 'synthetic-alternate-graft');
+    fs.writeFileSync(alternate, restoredCommit + ' ' + adoptionCommit + '\n');
+    const saved = process.env.GIT_GRAFT_FILE;
+    try { process.env.GIT_GRAFT_FILE = alternate; assert.equal(lookup().lookupStatus, 'ERROR', 'alternate graft env cannot hide removal'); }
+    finally { if (saved === undefined) delete process.env.GIT_GRAFT_FILE; else process.env.GIT_GRAFT_FILE = saved; }
+
     assert.equal(lookup().lookupStatus, 'ERROR');
     const shallow = fs.mkdtempSync(path.join(os.tmpdir(), 'eol-history-shallow-'));
     try {

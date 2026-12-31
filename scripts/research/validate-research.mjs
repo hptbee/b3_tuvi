@@ -44,7 +44,23 @@ const inScope = (file, scope) => scope.some((s) => file === s || file.startsWith
 // IDs, not paths, and the byte-framed response is checked before any result is returned.
 export function makeGit(cwd = process.cwd()) {
   const MAX_BLOB = 16 * 1024 * 1024, MAX_BATCH = 32 * 1024 * 1024;
-  const git = (args, opts = {}) => execFileSync('git', ['--no-replace-objects', ...args], { cwd, stdio: 'pipe', maxBuffer: MAX_BLOB, ...opts });
+  const redirectKeys = new Set(['GIT_GRAFT_FILE','GIT_DIR','GIT_COMMON_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_REPLACE_REF_BASE']);
+  if (Object.keys(process.env).some(k => redirectKeys.has(k.toUpperCase()) && process.env[k]))
+    throw new Error('Git environment redirects repository, index or graft ancestry');
+  const common = execFileSync('git', ['--no-replace-objects', 'rev-parse', '--path-format=absolute', '--git-common-dir'], {cwd, encoding:'utf8', stdio:'pipe'}).trim();
+  if (!path.isAbsolute(common)) throw new Error('Git common directory unavailable');
+  const rejectGrafts = () => {
+    const redirectKeys = new Set(['GIT_GRAFT_FILE','GIT_DIR','GIT_COMMON_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_REPLACE_REF_BASE']);
+    if (Object.keys(process.env).some(k => redirectKeys.has(k.toUpperCase()) && process.env[k]))
+      throw new Error('Git environment redirects repository, index or graft ancestry');
+    try { fs.lstatSync(path.join(common, 'info', 'grafts')); }
+    catch (e) { if (e.code === 'ENOENT') return; throw e; }
+    throw new Error('Git info/grafts rewrites ancestry');
+  };
+  const git = (args, opts = {}) => {
+    rejectGrafts();
+    return execFileSync('git', ['--no-replace-objects', '-c', 'core.commitGraph=false', ...args], { cwd, stdio: 'pipe', maxBuffer: MAX_BLOB, ...opts });
+  };
   const run = (args) => git(args, { encoding: 'utf8' });
   const snapshots = new Map();
   const utf8 = (buf) => {
@@ -53,6 +69,7 @@ export function makeGit(cwd = process.cwd()) {
     return s;
   };
   function treeAt(ref) {
+    rejectGrafts();
     // An explicit commit SHA is immutable; refs, tags and expressions are re-resolved
     // every time. Replacement refs must not redirect the trusted snapshot.
     if (SHA.test(ref) && snapshots.has(ref)) return snapshots.get(ref);

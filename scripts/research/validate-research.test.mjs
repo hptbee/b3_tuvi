@@ -90,6 +90,19 @@ test('batched Git trust reader: exact bytes, literal paths, absent/nonblob/inval
     run(['replace', first, 'HEAD']);
     assert.deepEqual(makeGit(root).show(first, special), binary);
     run(['replace', '-d', first]);
+    const graft = path.join(root, '.git', 'info', 'grafts');
+    fs.writeFileSync(graft, run(['rev-parse','HEAD']).toString('utf8').trim()+'\n');
+    assert.throws(() => git.show(first, special), /info\/grafts/);
+    assert.throws(() => git.mergeBase(first, 'HEAD'), /info\/grafts/);
+    fs.unlinkSync(graft);
+    const saved = process.env.GIT_GRAFT_FILE;
+    try {
+      process.env.GIT_GRAFT_FILE = path.join(root, 'alternate-graft');
+      assert.throws(() => git.show(first, special), /Git environment redirects/);
+      assert.throws(() => makeGit(root), /Git environment redirects/);
+    } finally { if (saved === undefined) delete process.env.GIT_GRAFT_FILE; else process.env.GIT_GRAFT_FILE = saved; }
+
+    assert.deepEqual(git.show(first, special), binary);
     // Synthetic adapters that spread/override the native show method must retain the override.
     const fake = { ...git, show: (_sha, p) => Buffer.from(p) };
     assert.deepEqual(fake.showMany('synthetic', ['x']).get('x'), Buffer.from('x'));
