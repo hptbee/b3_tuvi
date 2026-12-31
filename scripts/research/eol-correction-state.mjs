@@ -109,16 +109,16 @@ export function eolCorrectionHistoryState({ patch, config, baseConfig, appliedCo
 
 // Read-only Git lookup. The parent and the introducing commit are the exact historical
 // pair; later config additions cannot retroactively become part of that initial application.
-export function loadCorrectionHistory({ patch, configPath, cwd = process.cwd() }) {
+export function loadCorrectionHistory({ patch, configPath, cwd = process.cwd(), headRef = 'HEAD' }) {
   const git = (...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   const failure = () => ({ lookupStatus: 'ERROR', baseConfig: null, appliedConfig: null });
   try {
     // A shallow or replaced history cannot prove that the correction was never applied.
     if (git('rev-parse', '--is-shallow-repository').trim() !== 'false' || git('replace', '-l').trim()) return failure();
-    const head = JSON.parse(git('show', `HEAD:${configPath}`));
+    const head = JSON.parse(git('show', `${headRef}:${configPath}`));
     const files = Object.keys(patch.frozenOverrides);
     const hasPatch = cfg => files.some(f => Object.hasOwn(cfg.frozenOverrides ?? {}, f));
-    const revisions = git('log', '--full-history', '--reverse', '--format=%H', '--', configPath).trim().split('\n').filter(Boolean);
+    const revisions = git('log', '--full-history', '--reverse', '--format=%H', headRef, '--', configPath).trim().split('\n').filter(Boolean);
     let introducing = null, baseConfig = null, appliedConfig = null;
     for (const revision of revisions) {
       const snapshot = JSON.parse(git('show', `${revision}:${configPath}`));

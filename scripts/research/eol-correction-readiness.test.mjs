@@ -7,13 +7,13 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { bufferHashes } from './validate-research.mjs';
 import { loadBaseConfig } from './eol-correction-state.mjs';
-import { manifestHistoryMatches, readinessVerdict, buildCandidate, isInsideRepo, checkScope, judge, simulations, CONFIG_REL, PATCH_REL, MARKER, SYNTHETIC_REF, SIMULATION_VERDICT } from './eol-correction-readiness.mjs';
+import { inspectJsonSnapshots, runChecks, manifestHistoryMatches, readinessVerdict, buildCandidate, isInsideRepo, checkScope, judge, simulations, CONFIG_REL, PATCH_REL, MARKER, SYNTHETIC_REF, SIMULATION_VERDICT } from './eol-correction-readiness.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const SCRIPT = path.resolve('scripts/research/eol-correction-readiness.mjs');
 const LINE = 'EOL correction readiness: READY_FOR_OWNER (simulation only; not applied; authorizedBy absent)';
 const status = () => execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' });
-const APPLIED_LINE = 'EOL correction readiness: ALREADY_APPLIED (live config state APPLIED; well-formedness only, not proof of owner action: verify the applying commit\'s OA-1 signature)';
+const APPLIED_LINE = 'EOL correction readiness: ALREADY_APPLIED (live config state APPLIED; well-formedness only, not proof of owner action: verify the applying commit and owner decision)';
 // The pre-correction base (read from history once main has applied it), so these tests do not depend on the live state.
 const ctx = () => {
   const patch = read(PATCH_REL);
@@ -68,12 +68,98 @@ test('manifest readiness accepts only unchanged old pins and exact accepted-base
   const read = f => f === 'new.md' ? blob : null;
   assert.equal(manifestHistoryMatches(base, current, read), true);
   for (const bad of [
+    { ...current, files: [] }, { ...current, files: null },
     { ...current, files: { ...current.files, 'old.md': 'b'.repeat(64) } },
     { ...current, files: { 'new.md': hash } },
     { ...current, files: { ...current.files, 'new.md': 'b'.repeat(64) } },
     { ...current, files: { ...current.files, 'not-on-base.md': hash } },
     { ...current, purpose: 'changed' },
   ]) assert.equal(manifestHistoryMatches(base, bad, read), false);
+});
+
+test('readiness separates committed HEAD from staged and unstaged manifest bytes', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'readiness-snapshot-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const raw = (...args) => execFileSync('git', args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+  const file = 'manifest.json', full = path.join(root, file);
+  raw('init', '-q'); raw('config', 'user.email', 'fixture@example.invalid'); raw('config', 'user.name', 'Fixture');
+  raw('config', 'core.autocrlf', 'false');
+  const original = '{"files":{"old":"pin"}}\n';
+  fs.writeFileSync(full, original); raw('add', file); raw('commit', '-qm', 'fixture');
+  const head = raw('rev-parse', 'HEAD').toString().trim();
+  const inspect = () => inspectJsonSnapshots({ git: { raw }, root, head, rel: file });
+  assert.deepEqual(inspect(), { committed: JSON.parse(original), headStatus: 'READ', indexStatus: 'MATCH', workingTreeStatus: 'MATCH' });
+  fs.writeFileSync(full, original.replace(/\n/g, '\r\n'));
+  assert.equal(inspect().workingTreeStatus, 'DIFFERENT', 'CRLF mutation is dirty when checkout conversion is disabled');
+  raw('config', 'core.autocrlf', 'true');
+  assert.equal(inspect().workingTreeStatus, 'MATCH', 'ordinary CRLF checkout is consistent');
+  raw('config', 'core.autocrlf', 'false');
+  fs.writeFileSync(full, '{"files":{}}\n');
+  assert.deepEqual(inspect(), { committed: JSON.parse(original), headStatus: 'READ', indexStatus: 'MATCH', workingTreeStatus: 'DIFFERENT' });
+  raw('add', file);
+  // A reverted working file must not hide an altered index.
+  fs.writeFileSync(full, original);
+  assert.deepEqual(inspect(), { committed: JSON.parse(original), headStatus: 'READ', indexStatus: 'DIFFERENT', workingTreeStatus: 'MATCH' });
+  fs.writeFileSync(full, '{broken');
+  assert.equal(inspect().workingTreeStatus, 'DIFFERENT');
+  assert.equal(inspect().headStatus, 'READ');
+  fs.unlinkSync(full); assert.equal(inspect().workingTreeStatus, 'NOT_RUN');
+  assert.equal(inspectJsonSnapshots({ git: { raw }, root, head, rel: 'missing.json' }).headStatus, 'NOT_RUN');
+  assert.equal(runChecks(root).verdict, 'NOT_READY', 'missing committed readiness config cannot pass');
+});
+
+test('readiness reports committed manifest history separately and fails closed for local changes and missing base', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'readiness-history-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'pipe' });
+  const write = (rel, bytes) => {
+    const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, bytes);
+  };
+  const { live, patch, manifest } = ctx();
+  git('init', '-q'); git('config','user.email','fixture@example.invalid'); git('config','user.name','Fixture');
+  git('config','core.autocrlf','false');
+  const fixtureManifest = { ...manifest, files: {} };
+  const readBlob = f => execFileSync('git', ['show', `HEAD:${f}`], { stdio: 'pipe' });
+  const patchFiles = Object.keys(patch.frozenOverrides);
+  const other = Object.keys(manifest.files).find(f => !patchFiles.includes(f) && !Object.hasOwn(live.frozenOverrides ?? {}, f));
+  for (const f of [...new Set([...patchFiles, other, ...Object.keys(live.frozenOverrides ?? {}).filter(f => Object.hasOwn(manifest.files, f))])]) {
+    fixtureManifest.files[f] = manifest.files[f];
+    write(f, readBlob(f));
+  }
+  write(CONFIG_REL, JSON.stringify(live)); write(PATCH_REL, JSON.stringify(patch));
+  const manifestPath = live.frozenManifest, clean = JSON.stringify(fixtureManifest);
+  write(manifestPath, clean);
+  const baseAddition = 'accepted-base-file.txt', addition = Buffer.from('accepted\n');
+  write(baseAddition, addition);
+  git('add','.'); git('commit','-qm','accepted base');
+  const base = git('rev-parse','HEAD').toString().trim();
+  git('update-ref','refs/remotes/origin/main',base);
+  const row = (out, check) => out.results.find(r => r.check === check);
+  const good = runChecks(root);
+  assert.equal(row(good,'a').manifestHeadVsOriginMain,'PRESERVED');
+  assert.equal(row(good,'a').status,'PASS');
+  write(manifestPath, JSON.stringify({...fixtureManifest, files:{...fixtureManifest.files, [patchFiles[0]]:'a'.repeat(64)}}));
+  const dirty = runChecks(root);
+  assert.equal(row(dirty,'a').status,'PASS','HEAD comparison must ignore dirty file');
+  assert.equal(dirty.verdict,'NOT_READY');
+  assert.equal(dirty.results.find(r=>r.file===manifestPath).workingTreeStatus,'DIFFERENT');
+  git('add',manifestPath); write(manifestPath,clean);
+  const staged = runChecks(root);
+  assert.equal(row(staged,'a').status,'PASS');
+  assert.equal(staged.results.find(r=>r.file===manifestPath).indexStatus,'DIFFERENT');
+  assert.equal(staged.verdict,'NOT_READY');
+  // Commit the legitimate append-only pin for a path present at accepted base.
+  write(manifestPath, JSON.stringify({...fixtureManifest, files:{...fixtureManifest.files,[baseAddition]:bufferHashes(addition)[0]}}));
+  git('add',manifestPath); git('commit','-qm','authorized base-content append fixture');
+  const appended = runChecks(root);
+  assert.equal(row(appended,'a').status,'PASS');
+  write(manifestPath, JSON.stringify({...fixtureManifest, files:{...fixtureManifest.files,'not-on-base.txt':'a'.repeat(64)}}));
+  git('add',manifestPath); git('commit','-qm','invalid manifest append fixture');
+  assert.equal(row(runChecks(root),'a').status,'FAIL');
+  git('update-ref','-d','refs/remotes/origin/main');
+  const missing = runChecks(root);
+  assert.equal(row(missing,'a').status,'NOT_RUN');
+  assert.equal(missing.verdict,'NOT_READY');
 });
 
 test('the CLI is read-only, reports READY_FOR_OWNER with exit 0, and every simulation row says it is not a PASS', () => {

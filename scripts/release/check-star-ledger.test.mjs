@@ -496,7 +496,11 @@ const records = JSON.parse(real.packet).records;
 // readV3Inputs motivation verifier. Files absent from the overlays stay unchanged.
 function harness(baseFiles = {}) {
     const realGit = makeGit();
-    const pathsAtHead = prefix => realGit.lsTree('HEAD', [prefix]);
+    const pathCache = new Map();
+    const pathsAtHead = prefix => {
+        if (!pathCache.has(prefix)) pathCache.set(prefix, realGit.lsTree('HEAD', [prefix]));
+        return pathCache.get(prefix);
+    };
     const readBase = p => Object.hasOwn(baseFiles, p) ? baseFiles[p] : disk(p);
     const paths = (prefix, files) => [...new Set([...pathsAtHead(prefix), ...Object.keys(files)])]
         .filter(p => p.startsWith(prefix) && files[p] !== null);
@@ -583,20 +587,55 @@ test('CRLF normalization still rejects changed, missing or lone-CR hash-pinned p
 // A record whose effective digest carries a recorded approval (the committed release) is not re-reviewed:
 // one review per digest. Every withheld record exercises the same-change rejection and revision path.
 const approvedIds = new Set(JSON.parse(real.aiLedger).entries.filter(e => e.aiVerification.some(d => d.decision === 'approved' && d.reviewedDigest === e.contentDigest)).map(e => e.starId));
-for (const [index, record] of records.entries()) {
-    if (approvedIds.has(record.starId)) {
-        test(`a second review of the released record ${index + 1} (${record.starId}) is refused`, () => {
-            const review = fixtureReview(V3_LIBRARY.libraryId, record.starId, record.contentDigest, {decision: 'rejected'});
-            const ledger = JSON.parse(real.aiLedger);
-            ledger.entries.find(e => e.starId === record.starId).aiVerification.push(review.decision);
-            const problems = harness({})({[V3_PATHS.aiLedger]: serialize(ledger), [review.path]: review.text}).join('\n');
-            // One report path per digest: the released record's committed report cannot be replaced by a second review.
-            assert.ok(problems.includes(`${review.path}: modified (AI review reports are immutable)`), problems);
-        });
-        continue;
+const approvedRecords = records.filter(record => approvedIds.has(record.starId));
+const withheldIndices = records.flatMap((record, index) => approvedIds.has(record.starId) ? [] : [index]);
+assert.equal(approvedRecords.length + withheldIndices.length, records.length);
+assert.equal(new Set(records.map(record => record.starId)).size, records.length);
+
+// One complete checker invocation per bounded group, with exactly the same
+// immutable-report assertion for EVERY approved record. The old per-record
+// invocation reconstructed the entire repository and evaluated 1,616 records
+// for each of 1,600 approvals. This observes each distinct report diagnostic
+// from the real checker, not a mocked comparison or aggregate error count.
+function assertDuplicateReportsRefused(group) {
+    const ledger = JSON.parse(real.aiLedger);
+    const entries = new Map(ledger.entries.map(entry => [entry.starId, entry]));
+    const overlay = {}, expected = new Set();
+    for (const record of group) {
+        const review = fixtureReview(V3_LIBRARY.libraryId, record.starId, record.contentDigest, {decision: 'rejected'});
+        entries.get(record.starId).aiVerification.push(review.decision);
+        assert.ok(!Object.hasOwn(overlay, review.path), `unique report path: ${record.starId}`);
+        overlay[review.path] = review.text;
+        expected.add(`${review.path}: modified (AI review reports are immutable)`);
     }
-    test(`same-change rejection and V3 revision bind to record ${index + 1}: ${record.starId}`, () => {
-        const {base, head} = revisionFixture([index]);
+    assert.equal(expected.size, group.length);
+    const problems = new Set(harness({})({...overlay, [V3_PATHS.aiLedger]: serialize(ledger)}));
+    for (const diagnostic of expected) assert.ok(problems.has(diagnostic), diagnostic);
+}
+test('a second review of a single released record is refused independently', () => {
+    assert.ok(approvedRecords.length);
+    assertDuplicateReportsRefused([approvedRecords[0]]);
+});
+const APPROVED_BATCH = 400;
+for (let from = 0; from < approvedRecords.length; from += APPROVED_BATCH) {
+    const group = approvedRecords.slice(from, from + APPROVED_BATCH);
+    test(`immutable report replacement rejected for every released record batch ${from + 1}..${from + group.length}`, () => {
+        assertDuplicateReportsRefused(group);
+    });
+}
+
+// Every withheld record independently contributes a synthetic, digest-bound
+// rejection and revision in the real checker. Keep the complete single-record
+// control and concurrent isolation/negative cases below as well.
+if (withheldIndices.length) {
+    test('same-change rejection and revision bind to one withheld record independently', () => {
+        const {base, head} = revisionFixture([withheldIndices[0]]);
+        assert.deepEqual(harness(base)(head), []);
+    });
+    test('same-change rejection and V3 revision bind to every withheld record', () => {
+        const {base, head, revisionPath} = revisionFixture(withheldIndices);
+        const revised = JSON.parse(head[revisionPath]).revisions;
+        assert.deepEqual(revised.map(r => r.starId), withheldIndices.map(index => records[index].starId));
         assert.deepEqual(harness(base)(head), []);
     });
 }

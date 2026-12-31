@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { checkBytePinnedEol } from './check-byte-pinned-eol.mjs';
+
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+test('byte pin inventory detects new references, checkout CRLF, missing/conflicting attributes, bad pins and raw binary', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'byte-pins-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const git = (...a) => execFileSync('git', a, { cwd: root, stdio: 'pipe' });
+  const write = (p, b) => { const f = path.join(root, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, b); };
+  git('init', '-q');
+  git('config', 'core.autocrlf', 'false');
+  const lf = Buffer.from('first\nsecond\n'), binary = Buffer.from([0, 255, 10]);
+  const ref = (p, b) => ({ path: p, hashMethod: 'FULL_FILE_BYTES', sha256: sha(b) });
+  write('data/source.txt', lf); write('data/raw.bin', binary);
+  write('contracts.json', JSON.stringify([ref('data/source.txt', lf), ref('data/raw.bin', binary)]));
+  write('.gitattributes', '/data/source.txt text eol=lf\n/data/raw.bin -text\n');
+  git('add', '.');
+  const check = () => checkBytePinnedEol(root, []);
+  assert.deepEqual(check(), { paths: 2, references: 2, problems: [] });
+
+  write('data/source.txt', 'first\r\nsecond\r\n');
+  assert.ok(check().problems.some(s => s.includes('exact SHA mismatch')));
+  write('data/source.txt', lf);
+  write('.gitattributes', '/data/raw.bin -text\n');
+  assert.ok(check().problems.some(s => s.includes('missing or conflicting LF')));
+  write('.gitattributes', '/data/source.txt text eol=lf\n/data/raw.bin -text\n');
+  write('data/.gitattributes', 'source.txt eol=crlf\n');
+  git('add', 'data/.gitattributes');
+  assert.ok(check().problems.some(s => s.includes('eol=crlf')));
+  write('data/.gitattributes', 'source.txt eol=lf\n');
+  assert.deepEqual(check().problems, []);
+  write('data/.gitattributes', 'raw.bin text eol=lf\n');
+  assert.ok(check().problems.some(s => s.includes('non-LF raw bytes')));
+  write('data/.gitattributes', '');
+  write('data/source.txt', 'tampered\n');
+  assert.ok(check().problems.some(s => s.includes('exact SHA mismatch')));
+  write('data/source.txt', lf);
+  write('data/new.txt', lf);
+  write('contracts.json', JSON.stringify([ref('data/source.txt', lf), ref('data/raw.bin', binary), ref('data/new.txt', lf)]));
+  git('add', 'data/new.txt', 'contracts.json');
+  const next = check();
+  assert.equal(next.paths, 3);
+  assert.ok(next.problems.some(s => s.includes('data/new.txt: missing')));
+  write('.gitattributes', '/data/source.txt text eol=lf\n/data/raw.bin -text\n/data/new.txt text eol=lf\n');
+  assert.deepEqual(check().problems, []);
+  for (const sha256 of [null, undefined, 'bad']) {
+    write('contracts.json', JSON.stringify([{hashMethod:'FULL_FILE_BYTES',path:'data/source.txt',sha256}]));
+    assert.ok(check().problems.some(s => s.includes('invalid FULL_FILE_BYTES SHA-256')));
+  }
+  write('contracts.json', JSON.stringify([ref('data/source.txt', lf), {hashMethod:'FULL_FILE_BYTES',path:'../escape',sha256:sha(lf)}]));
+  assert.ok(check().problems.some(s => s.includes('untracked or invalid')));
+});
