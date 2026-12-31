@@ -482,6 +482,8 @@ export const serialTests = [
     'test/anti3Wave24IntegrationAndQa.test.mjs',
     // Asserts cold/warm perf budgets and heap stability without sibling CPU contention.
     'test/phase5bPerformanceAndCacheIsolation.test.mjs',
+    // Exact pre-rebase Wave 25 historical --check has a bounded 420s child deadline; isolate from sibling CPU.
+    'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs',
     // Runs all 5 Wave 26 Phase 2 deterministic --check verifiers sequentially with --v8-pool-size=1.
     'test/wave26AdvancedPhase2Verifiers.test.mjs',
 ];

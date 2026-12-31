@@ -15,6 +15,10 @@ for (const bad of ['0', '-1', '2.5', 'many', '99']) assert.throws(() => jobCount
 // Wall-clock assertions must be in serialTests (they run alone under TEST_JOBS>1), and serialTests must be registered tests.
 const registered = new Set([...unitTests, ...integrationTests]);
 for (const file of serialTests) assert.ok(registered.has(file), `${file} is not a registered test`);
+const wave25HistoricalTest = 'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs';
+assert.equal([...unitTests,...integrationTests].filter(file=>file===wave25HistoricalTest).length,1);
+assert.equal(integrationTests.filter(file=>file===wave25HistoricalTest).length,1);
+assert.equal(serialTests.filter(file=>file===wave25HistoricalTest).length,1);
 const retainedHeapTest = 'test/phase5bPerformanceAndCacheIsolation.test.mjs';
 assert.ok(registered.has(retainedHeapTest));
 assert.ok(serialTests.includes(retainedHeapTest));

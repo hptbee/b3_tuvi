@@ -49,8 +49,18 @@ Consumed Wave 25 cohort artifacts:
 
 ## 3. Reproducible Verification
 
+The stored REV87 artifact at accepted aa0bba10 was measured before the #1201 rebase onto 74af4ae8 (#1200); the PR records the original M6/M7/Wave25 checks as pre-rebase. The seven changed backend source files affect the existing LF provenance fingerprint even before the Scope-009 base move. At aa0bba10 the original full check therefore reports real historical drift. The archived bytes are not rewritten or repinned.
+
+The registered suite reconstructs the verified pre-rebase input tree e3f03e8f from accepted main 079b6439 and the exact authenticated REV87 delta, checks the pinned tree, archives, source fingerprint and locked dependencies, and runs the unchanged historical builder with its original F/G/H checks. This is an explicit reconstructed **tree**, not an asserted original commit identity. The same suite separately verifies the exact live Scope-009 successor. No domain, editorial, source-rights or publication gate is relaxed.
+
+Run the registered suite for both historical and live checks. For a standalone historical diagnosis, use the helper's original CLI replay (Wave25 by default; Wave12 M6/M7 may also be replayed separately). Do not run the original builder directly from an unrelated live HEAD expecting historical byte parity.
+
 ```powershell
-node --v8-pool-size=1 docs/engineering/research-wave25/integration-and-readiness/build-and-verify.mjs --check
+# Standalone historical Wave25 original --check in the verified reconstruction:
+node --v8-pool-size=1 backend/test/fixtures/wave25HistoricalReconstruction.mjs --check
+# Optional standalone historical Wave12 original --check:
+node --v8-pool-size=1 backend/test/fixtures/wave25HistoricalReconstruction.mjs --check-wave12
+# Registered suite (includes historical Wave25 --check and strict current successor):
 node --v8-pool-size=1 --test --test-concurrency=1 backend/test/anti3Wave25IntegrationCacheAndReadiness.test.mjs
 npm run docs:links
 ```

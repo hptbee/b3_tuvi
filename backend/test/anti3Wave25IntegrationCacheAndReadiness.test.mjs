@@ -55,6 +55,9 @@ import {
     runSevenChartBenchmark,
 } from '../../docs/engineering/research-wave25/integration-and-readiness/build-and-verify.mjs';
 import { verifyHistoricalJsonDigest } from '../../scripts/qa/liveReleaseInvariants.mjs';
+import {
+    assertWave25ReconstructionIdentity, assertWave25Fingerprint, verifyFrozenWave25Bytes, verifyHistoricalWave25,
+} from './fixtures/wave25HistoricalReconstruction.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const SAMPLE_BIRTH = Object.freeze({ day: 15, month: 6, year: 1990, hour: 8, gender: 1 });
@@ -62,7 +65,8 @@ const SAMPLE_BIRTH_B = Object.freeze({ day: 15, month: 6, year: 1991, hour: 8, g
 const SAMPLE_VIEW_DATE = Object.freeze({ day: 15, month: 6, year: 2026 });
 const SAMPLE_VIEW_DATE_B = Object.freeze({ day: 1, month: 6, year: 2027 });
 
-// Exact historical REV87 evidence at accepted aa0bba10 and the audited Scope009
+// Exact historical REV87 evidence stored at accepted aa0bba10 (replayed on
+// its proven pre-rebase source tree by verifyHistoricalWave25) and the audited Scope009
 // successor at accepted d5412eb8 / origin/main 0f96d3ff. Independent Node22 replay
 // of both complete 7x2 outputs (including the benchmark warmup) established that
 // Layer1/2/3 and every substantive Layer4 field are identical; only the 12
@@ -128,6 +132,49 @@ function expectedExactLiveBody(historical, measuredRun) {
 }
 
 describe('Anti 3 Wave 25 Cohort 4 — Integration Hardening, Cache Lifecycle & Readiness (F, G, H)', () => {
+    it('historical reconstruction refuses changed archive bytes, stale trees and incomplete input identity', () => {
+        const good = {
+            base: '079b64392a3f40e478d4140594bdd05a55b6d6f5',
+            tree: 'e3f03e8f2a552db1f0108d8f5ddb9750ad35d67d',
+            paths: 132, unstaged: 0, untracked: 0,
+        };
+        assertWave25ReconstructionIdentity(good);
+        for (const bad of [
+            {base:'74af4ae876120e995cf869c94bcddac5d2725d35'},
+            {tree:'1fa430f635bc25eb1dc9d8d7ef3f2ebe97b0494d'},
+            {paths:131}, {paths:133}, {unstaged:1}, {untracked:1},
+        ]) assert.throws(() => assertWave25ReconstructionIdentity({...good,...bad}));
+        for (const file of [
+            'docs/engineering/research-wave25/integration-and-readiness/wave25-integration-and-readiness.v1.json',
+            'docs/engineering/research-wave12/m6m7-private-consistency/m6m7-consistency-report.v1.json',
+        ]) {
+            const raw = fs.readFileSync(path.join(REPO_ROOT,file));
+            verifyFrozenWave25Bytes(file,raw);
+            assert.throws(() => verifyFrozenWave25Bytes(file,Buffer.concat([raw,Buffer.from(' ')])));
+            const changed = Buffer.from(raw);
+            changed[20] ^= 1;
+            assert.throws(() => verifyFrozenWave25Bytes(file,changed));
+        }
+        const finger = {
+            scope:'BACKEND_SOURCE_DATA_AND_P4_P5_HELPERS_LF_V1', fileCount:417,
+            lfSha256:'6e00e35ccae804f93cc42c106cbeb98369471f8ff9fd691c17bd7d5ad14ae5d2',
+        };
+        assertWave25Fingerprint(finger);
+        // Rebased source bytes have this different actual fingerprint even
+        // though the Scope009 activation base has not yet advanced.
+        assert.throws(() => assertWave25Fingerprint({...finger,lfSha256:'b431194873dd69f60d075f0175fb450436bd95d4fcdf55e957b62f112e960922'}));
+        assert.throws(() => assertWave25Fingerprint({...finger,fileCount:416}));
+        assert.throws(() => verifyFrozenWave25Bytes('unregistered-archive.json',Buffer.alloc(0)));
+        assert.throws(() => verifyHistoricalWave25('--unrecognized'));
+    });
+
+    it('reproduces the unchanged historical Wave25 --check from its exact pre-rebase input tree', () => {
+        // This separately enforces original F/G/H byte parity, including F06
+        // full Wave12 report recomputation. The actual current successor and
+        // all current tests below are still checked independently.
+        assert.match(verifyHistoricalWave25(), /Wave 25 integration & readiness CHECK PASSED/);
+    });
+
     it('F05/F06 exact historical and successor receipts reject mutation or mixed vectors', () => {
         const raw = fs.readFileSync(ARTIFACT_PATH);
         const historical = authenticateHistoricalWave25(raw);
