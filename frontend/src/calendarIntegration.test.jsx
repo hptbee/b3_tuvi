@@ -1,5 +1,5 @@
 import { openViewOptions } from './test/uxControls';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
@@ -28,7 +28,11 @@ it('keeps committed uncertainty in chart and reading while drafts and analysis c
   const user = userEvent.setup();
   const view = start();
   await screen.findByRole('heading', { name: 'Lá số đã sẵn sàng' });
-  await screen.findByRole('heading', { name: 'Không gian đọc lá số theo 11 tầng' });
+  // The real chart workspace is lazy-loaded after the chart response.
+  await act(async () => { await vi.dynamicImportSettled(); });
+  const chartResults = within(screen.getByRole('region', { name: 'Kết quả lá số' }));
+  expect(chartResults.queryByText('Đang tải…', { selector: 'p[role="status"]' })).not.toBeInTheDocument();
+  await chartResults.findByRole('heading', { name: 'Không gian đọc lá số theo 11 tầng' });
   expect(view.container.querySelector('.birth-calendar-summary')).toBeNull();
   const notice = view.container.querySelector('.chart-view > .calendar-notice');
   const center = view.container.querySelector('.center-info .calendar-notice');
