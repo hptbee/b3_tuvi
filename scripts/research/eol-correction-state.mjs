@@ -83,7 +83,10 @@ export function eolCorrectionState({ patch, config, baseConfig, manifest, owners
 // Verify the exact historical adoption with the strict classifier, then require all its
 // overrides and policy declarations to survive unchanged. Later changes must independently
 // satisfy the normal research policy and override authorization checks.
-export function eolCorrectionHistoryState({ patch, config, baseConfig, appliedConfig, manifest, owners } = {}) {
+export function eolCorrectionHistoryState({ patch, config, baseConfig, appliedConfig, lookupStatus, manifest, owners } = {}) {
+  if (lookupStatus === 'ERROR' || !isObject(baseConfig) || (lookupStatus === 'FOUND' && !isObject(appliedConfig)) || (lookupStatus === 'ABSENT' && appliedConfig)) {
+    return { state: EOL_STATES.INCONSISTENT, problems: ['historical correction lookup failed or is inconsistent'] };
+  }
   if (!appliedConfig) return eolCorrectionState({ patch, config, baseConfig, manifest, owners });
   const historical = eolCorrectionState({ patch, config: appliedConfig, baseConfig, manifest, owners });
   if (historical.state !== EOL_STATES.APPLIED) return { state: EOL_STATES.INCONSISTENT, problems: ['historical adoption was not APPLIED', ...historical.problems] };
@@ -108,17 +111,36 @@ export function eolCorrectionHistoryState({ patch, config, baseConfig, appliedCo
 // pair; later config additions cannot retroactively become part of that initial application.
 export function loadCorrectionHistory({ patch, configPath, cwd = process.cwd() }) {
   const git = (...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const failure = () => ({ lookupStatus: 'ERROR', baseConfig: null, appliedConfig: null });
   try {
+    // A shallow or replaced history cannot prove that the correction was never applied.
+    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false' || git('replace', '-l').trim()) return failure();
     const head = JSON.parse(git('show', `HEAD:${configPath}`));
-    const first = Object.keys(patch.frozenOverrides)[0];
-    // Search history even when HEAD has no EOL keys: a complete committed removal
-    // must not be reclassified as an initial, never-applied correction.
-    const introducing = git('log', '--full-history', '--format=%H', `-S${first}`, '--', configPath).trim().split('\n').filter(Boolean).pop();
-    if (!introducing) {
-      if (Object.keys(patch.frozenOverrides).some(f => Object.hasOwn(head.frozenOverrides ?? {}, f))) return { baseConfig: null, appliedConfig: null };
-      return { baseConfig: head, appliedConfig: null };
+    const files = Object.keys(patch.frozenOverrides);
+    const hasPatch = cfg => files.some(f => Object.hasOwn(cfg.frozenOverrides ?? {}, f));
+    const revisions = git('log', '--full-history', '--reverse', '--format=%H', '--', configPath).trim().split('\n').filter(Boolean);
+    let introducing = null, baseConfig = null, appliedConfig = null;
+    for (const revision of revisions) {
+      const snapshot = JSON.parse(git('show', `${revision}:${configPath}`));
+      if (!introducing) {
+        if (!hasPatch(snapshot)) continue;
+        introducing = revision;
+        baseConfig = JSON.parse(git('show', `${revision}^:${configPath}`));
+        appliedConfig = snapshot;
+        continue;
+      }
+      const ancestry = (() => {
+        try { git('merge-base', '--is-ancestor', introducing, revision); return true; }
+        catch (e) { if (e.status === 1) return false; throw e; }
+      })();
+      // A second independent introduction is ambiguous; a change or removal on a
+      // descendant remains a failure even if a subsequent commit restores the bytes.
+      if (!ancestry) { if (hasPatch(snapshot)) return failure(); continue; }
+      if (!Object.entries(appliedConfig.frozenOverrides ?? {}).every(([f, o]) => isDeepStrictEqual(snapshot.frozenOverrides?.[f], o))
+          || !Array.isArray(snapshot.policyChanges) || !appliedConfig.policyChanges?.every((entry, i) => isDeepStrictEqual(snapshot.policyChanges[i], entry))) return failure();
     }
-    return { baseConfig: JSON.parse(git('show', `${introducing}^:${configPath}`)), appliedConfig: JSON.parse(git('show', `${introducing}:${configPath}`)) };
-  } catch { return { baseConfig: null, appliedConfig: null }; }
+    if (!introducing) return hasPatch(head) ? failure() : { lookupStatus: 'ABSENT', baseConfig: head, appliedConfig: null };
+    return { lookupStatus: 'FOUND', baseConfig, appliedConfig };
+  } catch { return failure(); }
 }
 export function loadBaseConfig(args) { return loadCorrectionHistory(args).baseConfig; }

@@ -333,8 +333,20 @@ test('L4 history: Git-backed complete removal cannot masquerade as never applied
     assert.equal(eolCorrectionHistoryState({ ...fx, ...lookup() }).state, 'APPLIED');
     commit(fx.baseConfig); // remove the entire accepted application in a later commit
     const history = lookup();
-    assert.deepEqual(history.appliedConfig, fx.config, 'history still finds the actual application');
+    assert.equal(history.lookupStatus, 'ERROR', 'history detects removal of the actual application');
     assert.equal(eolCorrectionHistoryState({ ...fx, config: fx.baseConfig, ...history }).state, 'INCONSISTENT');
+    const unreadable = loadCorrectionHistory({ patch: fx.patch, configPath: 'missing-config.json', cwd: repo });
+    assert.equal(unreadable.lookupStatus, 'ERROR');
+    assert.equal(eolCorrectionHistoryState({ ...fx, config: fx.baseConfig, ...unreadable }).state, 'INCONSISTENT');
+    commit(fx.config); // restoration must not erase a previously observed deletion
+    assert.equal(lookup().lookupStatus, 'ERROR');
+    const shallow = fs.mkdtempSync(path.join(os.tmpdir(), 'eol-history-shallow-'));
+    try {
+      execFileSync('git', ['clone', '--quiet', '--depth', '1', `file://${repo}`, shallow], { stdio: 'pipe' });
+      const unavailable = loadCorrectionHistory({ patch: fx.patch, configPath, cwd: shallow });
+      assert.equal(unavailable.lookupStatus, 'ERROR');
+      assert.equal(eolCorrectionHistoryState({ ...fx, ...unavailable }).state, 'INCONSISTENT');
+    } finally { fs.rmSync(shallow, { recursive: true, force: true }); }
   } finally { fs.rmSync(repo, { recursive: true, force: true }); }
 });
 
