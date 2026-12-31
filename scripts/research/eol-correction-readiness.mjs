@@ -8,11 +8,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolvePolicy, checkOverrides, bufferHashes } from './validate-research.mjs';
 import { classifyPinMismatch, PIN_FINDINGS } from './freeze-research.mjs';
-import { eolCorrectionState, loadBaseConfig } from './eol-correction-state.mjs';
+import { eolCorrectionState, eolCorrectionHistoryState, loadCorrectionHistory } from './eol-correction-state.mjs';
 
 export const CONFIG_REL = 'scripts/research/research-ci.config.json';
 export const PATCH_REL = 'docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.pending-config-patch.json';
@@ -111,6 +112,21 @@ const makeGit = (root) => ({
   text(...a) { return this.raw(...a).toString('utf8').trim(); },
 });
 
+// Permit only append-only manifest coverage of already accepted files. Rewriting or
+// removing an existing pin, changing manifest metadata, or adding a non-base hash fails.
+export function manifestHistoryMatches(base, current, readBaseBlob) {
+  if (!base?.files || !current?.files || !isDeepStrictEqual({ ...base, files: {} }, { ...current, files: {} })) return false;
+  if (!Object.entries(base.files).every(([f, h]) => current.files[f] === h)) return false;
+  for (const [f, h] of Object.entries(current.files)) {
+    if (Object.hasOwn(base.files, f)) continue;
+    try {
+      const blob = readBaseBlob(f);
+      if (!Buffer.isBuffer(blob) || !bufferHashes(blob).includes(h)) return false;
+    } catch { return false; }
+  }
+  return true;
+}
+
 function runChecks(root) {
   const git = makeGit(root);
   const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -125,9 +141,12 @@ function runChecks(root) {
   const pinsOk = files.every((f) => manifest.files[f] === patch.frozenOverrides[f].supersedesPin);
   let manifestVs = 'NOT_RUN';
   if (refExists) {
-    try { manifestVs = git.raw('show', `HEAD:${live.frozenManifest}`).equals(git.raw('show', `${ref}:${live.frozenManifest}`)) ? 'EQUAL' : 'DIFFERENT'; } catch { manifestVs = 'NOT_RUN'; }
+    try {
+      const baseManifest = JSON.parse(git.raw('show', `${ref}:${live.frozenManifest}`).toString('utf8'));
+      manifestVs = manifestHistoryMatches(baseManifest, manifest, f => git.raw('show', `${ref}:${f}`)) ? 'PRESERVED' : 'DIFFERENT';
+    } catch { manifestVs = 'NOT_RUN'; }
   }
-  results.push({ check: 'a', name: 'original manifest pins unchanged', status: pinsOk && manifestVs === 'EQUAL' ? 'PASS' : manifestVs === 'NOT_RUN' ? 'NOT_RUN' : 'FAIL', pinsMatchSupersedes: pinsOk, manifestHeadVsOriginMain: manifestVs });
+  results.push({ check: 'a', name: 'original manifest pins unchanged', status: pinsOk && manifestVs === 'PRESERVED' ? 'PASS' : manifestVs === 'NOT_RUN' ? 'NOT_RUN' : 'FAIL', pinsMatchSupersedes: pinsOk, manifestHeadVsOriginMain: manifestVs });
 
   // (b) LF blobs match the proposed pins
   const blobRows = files.map((f) => {
@@ -142,7 +161,8 @@ function runChecks(root) {
   results.push({ check: 'b', name: 'LF blobs match proposed pins', status: blobRows.every((r) => r.ok) ? 'PASS' : 'FAIL', files: blobRows });
 
   // (c) scope
-  const basis = loadBaseConfig({ patch, configPath: CONFIG_REL, cwd: root });
+  const history = loadCorrectionHistory({ patch, configPath: CONFIG_REL, cwd: root });
+  const basis = history.baseConfig;
   const alreadyApplied = files.some((f) => live.frozenOverrides?.[f]);
   const base = alreadyApplied ? basis : live;
   const scope = base ? checkScope(patch, base, buildCandidate(base, patch, MARKER)) : { ok: false, error: 'no base config' };
@@ -162,7 +182,7 @@ function runChecks(root) {
     const changed = git.text('diff', '--name-only', ref, '--', 'docs/knowledge').split('\n').filter(Boolean);
     results.push({ check: 'g', name: 'no frozen packet rewritten', status: changed.length === 0 ? 'PASS' : 'FAIL', changed });
   }
-  const live_state = eolCorrectionState({ patch, config: live, baseConfig: basis, manifest, owners: OWNERS });
+  const live_state = eolCorrectionHistoryState({ patch, config: live, ...history, manifest, owners: OWNERS });
   const realOk = results.every((r) => r.status === 'PASS');
   const simOk = simRows.length === 7 && simRows.every((r) => r.ok);
   return { results, simRows, liveState: live_state, verdict: readinessVerdict({ realOk, simOk, alreadyApplied, liveState: live_state.state }), alreadyApplied, candidate: base ? buildCandidate(base, patch, MARKER) : null };

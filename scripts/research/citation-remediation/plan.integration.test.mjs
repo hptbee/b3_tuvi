@@ -14,7 +14,7 @@ const root = path.resolve(path.dirname(cli), '../../..');
 const command = args => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
 
 test('full live dry-run validates V3 and changes no tracked file', () => {
-    const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+    const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\0').filter(Boolean);
     const snapshot = () => files.map(f => [f, sha(fs.readFileSync(path.join(root, f)))]);
     const before = snapshot();
     const p = buildCitationPlan({ repoRoot: root });
