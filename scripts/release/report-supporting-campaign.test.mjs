@@ -4,12 +4,14 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {readCampaignInputs, buildSupportingCampaign, serializeCampaign, verifySourceSpan} from './report-supporting-campaign.mjs';
+import {SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
+import {SUPPORTING_TOAN_THU_EXPLICIT_P11C_CONTENT_DIGESTS} from '../../backend/src/knowledge/v3Release/v3Inputs.js';
 
 const input = readCampaignInputs();
 const mutate = change => {const copy = structuredClone(input); change(copy); return copy;};
 // Supporting contextual units released by genuine committed approvals; Pha Toai :1 is released as its governed r2 successor
 // (supporting-pha-toai-context-2), on approvals of the successor digest only; Kiep Sat x2 (#641); the two Toan Thu Phu Mau units on
-// the wave-3 reviews (873b85e1). Da La Tat Ach :1 is canonical but withheld on its recorded rejection (AI_REJECTED).
+// the wave-3 reviews (873b85e1). Da La Tat Ach :1 has since been legitimately released on its separately recorded approval.
 // The inventory reads publication from the committed V3 artifact; these expectations name the committed release state.
 import { SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as RELEASED_CONTEXTUAL } from '../../backend/test/fixtures/supportingContextualRelease.mjs';
 const releasedIn = (star, palace) => RELEASED_CONTEXTUAL.filter(id => id.startsWith(`P2:${star}:${palace}:`));
@@ -162,12 +164,37 @@ test('private typed-source compilation remains separate from canonical registrat
  const ksTat=r.cells.find(c=>c.starId==='kiep_sat'&&c.palaceId==='tat_ach');
  assert.deepEqual(ksMenh.privateCompiledUnitIds,['P2:kiep_sat:menh:1']);assert.deepEqual(ksMenh.canonicalUnitIds,['P2:kiep_sat:menh:1']);assert.deepEqual(ksMenh.releasedUnitIds,['P2:kiep_sat:menh:1']);
  assert.deepEqual(ksTat.privateCompiledUnitIds,['P2:kiep_sat:tat_ach:1']);assert.deepEqual(ksTat.canonicalUnitIds,['P2:kiep_sat:tat_ach:1']);assert.deepEqual(ksTat.releasedUnitIds,['P2:kiep_sat:tat_ach:1']);
- // SUPPORTING_TOAN_THU (J2) wave 3: three host-only cells; the two Phu Mau units are released on committed approvals of their
- // digests, Da La Tat Ach :1 stays unreleased on its recorded rejection. Registration alone never releases.
+ // SUPPORTING_TOAN_THU (J2) wave 3: its three original host-only private compiled :1 units stay distinct
+ // from the later Phase 11C explicit registrations (ff76641d). Registration alone never releases.
+ const laterDaLaPhuMau=[
+  ['P2:da_la:phu_mau:2','42412c041a8cbe5c08c514aa37a2e65a7a6ac885998d5bd2fecb5461e3b700f0','d106152c96edb5f7f0b0944e085dd518e9a0896c816d190c269586116feafb39'],
+  ['P2:da_la:phu_mau:3','3a999c51e1bf9aed4f7779e74809c752cc0d24f292818833908efdfd9d525a48','c10a301694d65523d88eb946cb8621a97688abee2aa75e9e7dc930568b7ea902'],
+ ];
+ const root=new URL('../../',import.meta.url);
+ const ledger=JSON.parse(fs.readFileSync(new URL('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json',root),'utf8'));
+ for(const [id,digest,reportDigest] of laterDaLaPhuMau){
+  assert.ok(SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS.includes(id),id);
+  assert.equal(SUPPORTING_TOAN_THU_EXPLICIT_P11C_CONTENT_DIGESTS[id],digest,id);
+  const record=input.v3Packet.records.find(row=>row.definition.unitId===id);
+  assert.ok(record,id);assert.equal(record.contentDigest,digest,id);
+  const artifact=input.v3Artifact.candidates.find(row=>row.candidateId===record.starId);
+  assert.equal(artifact?.publication,'released',id);assert.equal(artifact.contentDigest,digest,id);
+  const entry=ledger.entries.find(row=>row.starId===record.starId);
+  assert.equal(entry?.contentDigest,digest,id);
+  const approval=entry.aiVerification.at(-1);
+  assert.equal(approval?.decision,'approved',id);assert.equal(approval.reviewedDigest,digest,id);
+  assert.equal(approval.reportSha256,reportDigest,id);
+  const reportText=fs.readFileSync(new URL(approval.reportPath,root),'utf8').replaceAll('\r\n','\n');
+  assert.equal(createHash('sha256').update(reportText).digest('hex'),reportDigest,id);
+  const report=JSON.parse(reportText);
+  assert.equal(report.starId,record.starId,id);assert.equal(report.reviewedDigest,digest,id);assert.equal(report.decision,'approved',id);
+  assert.equal(report.profileId,approval.profileId,id);assert.equal(report.model,approval.model,id);
+ }
  for(const [star,palace,released] of [['da_la','phu_mau',true],['da_la','tat_ach',true],['linh_tinh','phu_mau',true]]){
   const cell=r.cells.find(c=>c.starId===star&&c.palaceId===palace),id=`P2:${star}:${palace}:1`;
+  const later=star==='da_la'&&palace==='phu_mau'?laterDaLaPhuMau.map(([unitId])=>unitId):[];
   assert.equal(RELEASED_CONTEXTUAL.includes(id),released,id);
-  assert.deepEqual(cell.privateCompiledUnitIds,[id]);assert.deepEqual(cell.canonicalUnitIds,[id]);assert.deepEqual(cell.releasedUnitIds,released?[id]:[]);
+  assert.deepEqual(cell.privateCompiledUnitIds,[id]);assert.deepEqual(cell.canonicalUnitIds,[id,...later]);assert.deepEqual(cell.releasedUnitIds,[...(released?[id]:[]),...later]);
   assert.equal(cell.executionStatus,'REGISTERED_UNVERIFIED');
  }
  assert.deepEqual(r.cells.find(c=>c.starId==='hoa_tinh'&&c.palaceId==='phuc_duc').canonicalUnitIds,['P2:hoa_tinh:phuc_duc:1']);assert.deepEqual(r.cells.find(c=>c.starId==='hoa_tinh'&&c.palaceId==='phuc_duc').releasedUnitIds,['P2:hoa_tinh:phuc_duc:1']);
