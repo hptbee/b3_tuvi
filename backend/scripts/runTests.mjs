@@ -672,8 +672,16 @@ function run(command, args, registeredFile = null) {
 // Only callers iterating the validated phase registry designate a registered
 // execution. Repository-relative ../docs tests count just like test/ entries;
 // final checks are commands, not registered test-file occurrences.
+// The Phase 5B memory gate measures retained heap, not GC scheduling. Expose
+// collection only for this registered suite; do not change other child flags.
+export function registeredTestNodeArgs(file) {
+    return file === 'test/phase5bPerformanceAndCacheIsolation.test.mjs'
+        ? ['--expose-gc', file]
+        : [file];
+}
+
 function runRegistered(file) {
-    run('node', [file], file);
+    run('node', registeredTestNodeArgs(file), file);
 }
 
 // TEST_JOBS=<n>|auto runs independent test files concurrently (default 1 = the original serial behaviour).
@@ -719,7 +727,7 @@ export async function runPool(list, jobs, out = process.stdout, evidence = null,
             const token = evidence?.startFile(file);
             const startedAt = Date.now();
             const code = await new Promise(resolve => {
-                const child = spawn('node', [file], { cwd: root, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
+                const child = spawn('node', registeredTestNodeArgs(file), { cwd: root, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
                 children.add(child);
                 const chunks = [];
                 child.stdout.on('data', chunk => chunks.push(chunk));

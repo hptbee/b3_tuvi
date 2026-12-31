@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readdirSync, readFileSync } from 'node:fs';
-import { runPool, jobCount, serialTests, unitTests, integrationTests } from '../scripts/runTests.mjs';
+import { runPool, jobCount, serialTests, unitTests, integrationTests, registeredTestNodeArgs } from '../scripts/runTests.mjs';
 
 // TEST_JOBS parsing: serial by default, bounded when explicit, rejects nonsense (never silently serial/unbounded).
 assert.equal(jobCount(undefined), 1);
@@ -15,6 +15,16 @@ for (const bad of ['0', '-1', '2.5', 'many', '99']) assert.throws(() => jobCount
 // Wall-clock assertions must be in serialTests (they run alone under TEST_JOBS>1), and serialTests must be registered tests.
 const registered = new Set([...unitTests, ...integrationTests]);
 for (const file of serialTests) assert.ok(registered.has(file), `${file} is not a registered test`);
+const retainedHeapTest = 'test/phase5bPerformanceAndCacheIsolation.test.mjs';
+assert.ok(registered.has(retainedHeapTest));
+assert.ok(serialTests.includes(retainedHeapTest));
+for (const file of registered) {
+    assert.deepEqual(registeredTestNodeArgs(file), file === retainedHeapTest ? ['--expose-gc', file] : [file]);
+}
+// Exact registered path only; incidental names and final check commands do not opt in.
+for (const file of [`./${retainedHeapTest}`, `somewhere/${retainedHeapTest}`, retainedHeapTest + '.bak']) {
+    assert.deepEqual(registeredTestNodeArgs(file), [file]);
+}
 const timing = /(?:Date\.now\(\)|performance\.now\(\))\s*-\s*\w+\s*<|\w+Ms\s*<\s*\d|\(budget \d+ ?ms\)|took \$\{[^}]+\} ms \(budget|hrtime\.bigint\(\)[\s\S]*\(budget/;
 const here = new URL('.', import.meta.url);
 for (const name of readdirSync(here).filter(n => n.endsWith('.test.mjs') && n !== 'runTestsPool.test.mjs')) {
