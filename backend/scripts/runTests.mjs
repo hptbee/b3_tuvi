@@ -658,8 +658,8 @@ const checks = [
 let executionEvidence = null;
 const continueOnFailure = process.env.TEST_CONTINUE_ON_FAILURE === '1';
 let collectedFailure = null;
-function run(command, args) {
-    const token = args.length === 1 && args[0].startsWith('test/') ? executionEvidence?.startFile(args[0]) : null;
+function run(command, args, registeredFile = null) {
+    const token = registeredFile === null ? null : executionEvidence?.startFile(registeredFile);
     const result = spawnSync(command, args, { cwd: root, stdio: 'inherit', shell: false });
     if (token != null) executionEvidence.finishFile(token, { exitCode: result.status, signal: result.signal });
     if (result.status !== 0) {
@@ -667,6 +667,13 @@ function run(command, args) {
         executionEvidence?.finishRun({ exitCode: result.status || 1 });
         process.exit(result.status || 1);
     }
+}
+
+// Only callers iterating the validated phase registry designate a registered
+// execution. Repository-relative ../docs tests count just like test/ entries;
+// final checks are commands, not registered test-file occurrences.
+function runRegistered(file) {
+    run('node', [file], file);
 }
 
 // TEST_JOBS=<n>|auto runs independent test files concurrently (default 1 = the original serial behaviour).
@@ -802,7 +809,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const phaseFiles = filesForPhase(files, phase);
     if (process.env.B3_TEST_EXECUTION_REPORT) executionEvidence = createExecutionEvidence({ registry: phaseFiles,
         mode: jobs === 1 ? 'serial' : 'concurrent', reportPath: process.env.B3_TEST_EXECUTION_REPORT });
-    if (jobs === 1) for (const file of phaseFiles) run('node', [file]);
+    if (jobs === 1) for (const file of phaseFiles) runRegistered(file);
     else {
         const alone = new Set(serialTests);
         const timings = process.env.B3_TEST_TIMINGS_REPORT ? new Map() : null;
@@ -814,7 +821,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             if (continueOnFailure) collectedFailure ??= failed;
             else { executionEvidence?.finishRun({ exitCode: failed.code }); console.error(`Test failed: ${failed.file}`); process.exit(failed.code); }
         }
-        for (const file of phaseFiles.filter(file => alone.has(file))) run('node', [file]);
+        for (const file of phaseFiles.filter(file => alone.has(file))) runRegistered(file);
     }
     if ((mode === 'all' || mode === 'ci') && phase !== 'pooled') {
         for (const [command, args] of checks) run(command, args);

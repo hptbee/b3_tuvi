@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -51,6 +52,7 @@ import {
     REPO_ROOT,
     REQUIRED_WAVE25_BARREL_EXPORTS,
     buildWave25IntegrationAndReadinessArtifact,
+    runSevenChartBenchmark,
 } from '../../docs/engineering/research-wave25/integration-and-readiness/build-and-verify.mjs';
 import { verifyHistoricalJsonDigest } from '../../scripts/qa/liveReleaseInvariants.mjs';
 
@@ -60,7 +62,107 @@ const SAMPLE_BIRTH_B = Object.freeze({ day: 15, month: 6, year: 1991, hour: 8, g
 const SAMPLE_VIEW_DATE = Object.freeze({ day: 15, month: 6, year: 2026 });
 const SAMPLE_VIEW_DATE_B = Object.freeze({ day: 1, month: 6, year: 2027 });
 
+// Exact historical REV87 evidence at accepted aa0bba10 and the audited Scope009
+// successor at accepted d5412eb8 / origin/main 0f96d3ff. Independent Node22 replay
+// of both complete 7x2 outputs (including the benchmark warmup) established that
+// Layer1/2/3 and every substantive Layer4 field are identical; only the 12
+// Scope009 keys in liveV3AuthoritySync (68 -> 80) and the opt-in diagnostic,
+// plus their dependent digests, changed. This is not an authority grant.
+const HISTORICAL_ARTIFACT_LF_SHA = '19b8b53fd179b8325cd099a88209e66352ee615b9f2842fb5466480f9b2ee362';
+const HISTORICAL_ARTIFACT_DIGEST = '0eedcabc795be47488deadc0bcf11decee6a48126fc863c183a0961891797de8';
+const HISTORICAL_VECTOR_DIGEST = '14501bda76a70a57f578355dda9f23364371373c8355f853b63f530d1dee78d1';
+const LIVE_VECTOR_DIGEST = 'eb0e7d7125745b3eb7df6975fb5bb55945fc77431842521f31f0038e097ae160';
+const F06_HISTORICAL_REPORT = '00bfc9d4906e33c87875a06e880ab0f0eae30d699d5dfefee6f9784760f9e78c';
+// Exact R23 independently replayed Scope009 M6/M7 successor; see verify-live-successor.mjs.
+const F06_SCOPE009_REPORT = 'dd8cd316295e1718eb876732e203c09d0d0cb5aa7923bc205904c157151ce217';
+const SCOPE009_VECTOR = [
+    ['W12-C01-SAME-PALACE-COUNTERVAILING', 'c202061cff0160c0bec10988a384bf4890b803f1ce4dd28d51aa84d6d496c71a', 'e770d7ae2127cde4084fa319506fa69671e268e74d34093b3d7b079088433213', 'cb0390e03ea25a4b150afcd6636d5693ee08fae3f6a2ce18a5cec287d737d694'],
+    ['W12-C02-CROSS-PALACE-COUNTERVAILING-VCD', '55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c', 'b56b55d74c252990688697481c863af722106fc3d0946cc24ea879e676043ded', '7d9393610ab1dc7a0028b4f7b0e2181f05dd87911ecaac9b1b5b92fc9c48e78a'],
+    ['W12-C03-MENH-THAN-COLOCATED', '899e98964306d0a96455ef93377e62eee18dfacec45444e69c39cd61e322484a', 'b3df6dd065cdd2e69a1e1f7f18970254a1ee604602bf584575942e400127962b', 'edf1e5c97ddaa87ecab0c21920663df8c7fd54a4e71aec3e97eea61b0139667b'],
+    ['W12-C04-FULL-PHUC-TAI-QUAN-TRIAD', 'cef03144a0ab95748713069d074cca3831c70e0ae2712969d7d0257c1936eb1a', '0b1492849596657266b0bb267a429650ccf12b01b7e2ce7389aa9dd53b9dad7e', '2d56eec6d365b536eda92cefa78ed693636bc13408153e98c2bbc382bf60e5a8'],
+    ['W12-C05-1984-UTC-SENSITIVE-WINDOW', 'f8ceee1b750b8e46914fb8a8dc694f58f8f8753e9cdc9e3ca719b37d97f67931', '8575b8c2fce864957d0b358ff3775a633dcaad0e1b0a4fd8ec4923d435561a1d', '532c61dd43946a24e8dee0b844dda06d40c11cd350b639915359fca1b8bf4f5e'],
+    ['W12-C06-1990-LEAP-DAYS-1-TO-14', '705f1bd36e7bbc12477b6143d05fc5c40b5bbdf32e3d012a8e69d18f14c46dca', '7e0717c1508b8a3d7b4aec492e29702b8f254881ada1801e9c712cb156284d9b', '556a81299efd7f9a98a1e800645302396dde5938ee3f40d808a583d78200b06a'],
+    ['W12-C07-PRE-TET-BOUNDARY-VIEW', 'a514725accff5e955c86da8b965b820105063630dd12ba7981669415809816a1', '1b88ea24cfaf85b97d2bd5254f25f16a42c3a69a9829e1055fae980525dbe14f', 'ac49e37d0a624deb402fe90e4228b911e9b44f586f32ebd1554192b0696be097'],
+].map(([caseId, chartDigest, defaultOffResultDigest, allOptInResultDigest]) => Object.freeze({
+    caseId, chartDigest, defaultOffResultDigest, allOptInResultDigest, layer1DigestInvariant: true,
+}));
+Object.freeze(SCOPE009_VECTOR);
+
+function authenticateHistoricalWave25(raw) {
+    assert.equal(createHash('sha256').update(raw).digest('hex'), HISTORICAL_ARTIFACT_LF_SHA, 'historical Wave25 raw bytes');
+    const historical = JSON.parse(raw.toString('utf8'));
+    assert.equal(historical.artifactSha256, HISTORICAL_ARTIFACT_DIGEST);
+    assert.equal(verifyHistoricalJsonDigest(historical, 'artifactSha256', { mode: 'canonicalJson' }).ok, true);
+    assert.equal(sha256Canonical(historical.sections.F05_benchmark7Chart.measuredRun.cohortDigests),
+        HISTORICAL_VECTOR_DIGEST, 'historical replay vector');
+    assert.equal(historical.sections.F06_semanticDigestVsProvenanceDriftBoundary.driftAnalysis.committedWave12ReportDigest, F06_HISTORICAL_REPORT);
+    assert.equal(historical.sections.F06_semanticDigestVsProvenanceDriftBoundary.driftAnalysis.recomputedWave12ReportDigest, F06_HISTORICAL_REPORT);
+    return historical;
+}
+
+function validateExactBenchmarkPair(historical, liveBenchmark) {
+    const old = historical.sections.F05_benchmark7Chart.measuredRun;
+    assert.equal(sha256Canonical(old.cohortDigests), HISTORICAL_VECTOR_DIGEST, 'historical vector cannot be replaced');
+    assert.equal(sha256Canonical(liveBenchmark.cohortDigests), LIVE_VECTOR_DIGEST, 'exact Scope009 vector digest');
+    assert.deepEqual(liveBenchmark.cohortDigests, SCOPE009_VECTOR, 'exact Scope009 vector, including both modes per case');
+    assert.deepEqual(liveBenchmark.cohortDigests.map(({caseId, chartDigest, layer1DigestInvariant}) => ({caseId, chartDigest, layer1DigestInvariant})),
+        old.cohortDigests.map(({caseId, chartDigest, layer1DigestInvariant}) => ({caseId, chartDigest, layer1DigestInvariant})));
+    for (const key of ['methodology', 'cohortId', 'nonGatingObservationalBenchmark', 'caveats']) assert.deepEqual(liveBenchmark[key], old[key], key);
+    assert.equal(liveBenchmark.defaultOffSummary.chartCount, 7);
+    assert.equal(liveBenchmark.allOptInSummary.chartCount, 7);
+}
+
+function expectedExactLiveBody(historical, measuredRun) {
+    validateExactBenchmarkPair(historical, measuredRun);
+    const { artifactSha256: _historicalDigest, ...body } = structuredClone(historical);
+    body.sections.F05_benchmark7Chart.measuredRun = measuredRun;
+    const note = body.sections.F06_semanticDigestVsProvenanceDriftBoundary.driftAnalysis;
+    // Preserve the authenticated historical F06 note; change only the exact
+    // current report digest and its now-true drift boolean in the expected live body.
+    assert.equal(note.m6m7ProvenanceReportDriftedAfterAnti1SrcEdits, false);
+    assert.equal(note.committedWave12ReportDigest, F06_HISTORICAL_REPORT);
+    assert.equal(note.recomputedWave12ReportDigest, F06_HISTORICAL_REPORT);
+    note.m6m7ProvenanceReportDriftedAfterAnti1SrcEdits = true;
+    note.recomputedWave12ReportDigest = F06_SCOPE009_REPORT;
+    return body;
+}
+
 describe('Anti 3 Wave 25 Cohort 4 — Integration Hardening, Cache Lifecycle & Readiness (F, G, H)', () => {
+    it('F05/F06 exact historical and successor receipts reject mutation or mixed vectors', () => {
+        const raw = fs.readFileSync(ARTIFACT_PATH);
+        const historical = authenticateHistoricalWave25(raw);
+        const old = historical.sections.F05_benchmark7Chart.measuredRun;
+        // Synthetic metadata for pure validator controls only; the real F05
+        // test below supplies its actual independently measured live telemetry.
+        const exactVectorControl = { ...old, cohortDigests: structuredClone(SCOPE009_VECTOR) };
+        validateExactBenchmarkPair(historical, exactVectorControl);
+        assert.throws(() => authenticateHistoricalWave25(Buffer.concat([raw, Buffer.from(' ')])));
+        for (const mutate of [
+            rows => rows.pop(),
+            rows => rows.push(rows[0]),
+            rows => rows.reverse(),
+            rows => { rows[0].chartDigest = 'a'.repeat(64); },
+            rows => { rows[0].layer1DigestInvariant = false; },
+            rows => { rows[0].defaultOffResultDigest = old.cohortDigests[0].defaultOffResultDigest; },
+            rows => { rows[5].allOptInResultDigest = old.cohortDigests[5].allOptInResultDigest; },
+            rows => { rows[0].allOptInResultDigest = rows[1].allOptInResultDigest; },
+        ]) {
+            const forged = structuredClone(exactVectorControl);
+            mutate(forged.cohortDigests);
+            assert.throws(() => validateExactBenchmarkPair(historical, forged));
+        }
+        assert.throws(() => validateExactBenchmarkPair(historical, old), /exact Scope009 vector/);
+        const fakeHistorical = structuredClone(historical);
+        fakeHistorical.sections.F05_benchmark7Chart.measuredRun.cohortDigests = structuredClone(SCOPE009_VECTOR);
+        assert.throws(() => validateExactBenchmarkPair(fakeHistorical, exactVectorControl), /historical vector/);
+        for (const key of ['committedWave12ReportDigest', 'recomputedWave12ReportDigest', 'm6m7ProvenanceReportDriftedAfterAnti1SrcEdits']) {
+            const forged = structuredClone(historical);
+            const note = forged.sections.F06_semanticDigestVsProvenanceDriftBoundary.driftAnalysis;
+            note[key] = key.startsWith('m6m7') ? true : F06_SCOPE009_REPORT;
+            assert.throws(() => expectedExactLiveBody(forged, exactVectorControl));
+        }
+    });
+
     it('F01–F03: enforces ALLOWED_BRIDGE_OPTION_KEYS, fail-closed malformed releasedSynthesis, single-pass diag+axes, and 93+13 barrel exports', () => {
         for (const [cohort, names] of Object.entries(REQUIRED_WAVE24_BARREL_EXPORTS)) {
             for (const sym of names) {
@@ -271,9 +373,15 @@ describe('Anti 3 Wave 25 Cohort 4 — Integration Hardening, Cache Lifecycle & R
         const httpGuard = await runLiveHttpIsolationGuard(REPO_ROOT);
         assert.equal(httpGuard.passed, true);
 
-        const existingOnDisk = JSON.parse(fs.readFileSync(ARTIFACT_PATH, 'utf8'));
+        const existingOnDisk = authenticateHistoricalWave25(fs.readFileSync(ARTIFACT_PATH));
+        // Take a genuine current observational measurement, check the exact
+        // historical/current pair, then make the untouched builder independently
+        // replay all seven pairs and compare against that actual live measurement.
+        // Never label historical timing or substitute a live digest into it.
+        const liveBenchmark = runSevenChartBenchmark({ warmup: true });
+        validateExactBenchmarkPair(existingOnDisk, liveBenchmark);
         const artifact = await buildWave25IntegrationAndReadinessArtifact({
-            recordedBenchmark: existingOnDisk.sections.F05_benchmark7Chart.measuredRun,
+            recordedBenchmark: liveBenchmark,
         });
         assert.equal(artifact.schema, ARTIFACT_SCHEMA);
         assert.equal(artifact.allChecksPassed, true);
@@ -318,6 +426,9 @@ describe('Anti 3 Wave 25 Cohort 4 — Integration Hardening, Cache Lifecycle & R
         assert.deepEqual(datedEventProblems(bodyWithoutDigest), []);
         assert.equal(sha256Canonical(bodyWithoutDigest), artifactSha256);
         assert.equal(verifyHistoricalJsonDigest(artifact, 'artifactSha256', { mode: 'canonicalJson' }).ok, true);
+        // The full live body must equal the exact authenticated historical body
+        // with only today's actual benchmark and the exact F06 R23 transition.
+        assert.deepEqual(bodyWithoutDigest, expectedExactLiveBody(existingOnDisk, liveBenchmark));
 
         // Verify committed historical Wave 25 JSON keeps its self-digest, governance locks, and zero forbidden keys
         // without forcing deepEqual against live recomputation when unrelated files or reviewed V3 units advance.
