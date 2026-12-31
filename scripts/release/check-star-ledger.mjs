@@ -33,7 +33,7 @@ import {composeSupportingPacket} from '../../backend/src/knowledge/stars/support
 // There is no signing: authenticity rests on the reviewed pull request (CODEOWNERS and the owner's branch ruleset).
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { makeGit, resolveRange } from '../research/validate-research.mjs';
+import { makeGit, readGitBlobs, resolveRange } from '../research/validate-research.mjs';
 import { LIBRARIES, symlinkedUnder } from '../../backend/scripts/buildStarRelease.mjs';
 import { applyRecordRevisions, revisionFileNumber, revisionFilesProblem } from '../../backend/src/knowledge/stars/recordRevisions.js';
 import { GATES, REVIEWER_KEYS, evaluateStarRelease, parseStrictJson, readLedger, readReviewers, supportingStarEvaluator } from '../../backend/src/knowledge/stars/starReleaseGates.js';
@@ -344,9 +344,19 @@ export function checkStarLedger({
     const range = resolveRange(env, git);
     const ci = env.CI === 'true' || env.GITHUB_ACTIONS === 'true' || Boolean(env.GITHUB_EVENT_NAME);
     if (!range.base && (ci || env.STAR_LEDGER_LOCAL_UNTRUSTED !== '1')) throw new Error('Trusted base unavailable; CI fails closed. Local non-authoritative mode requires STAR_LEDGER_LOCAL_UNTRUSTED=1.');
-    const atBase = (p) => (range.base ? lf(git.show(range.base, p)?.toString('utf8') ?? null) : null);
+    const baseBlobs = new Map();
+    const preload = paths => {
+        if (!range.base) return;
+        for (const [p, bytes] of readGitBlobs(git, range.base, paths.filter(p => !baseBlobs.has(p)))) baseBlobs.set(p, bytes);
+    };
+    const atBase = p => {
+        if (!range.base) return null;
+        if (!baseBlobs.has(p)) preload([p]);
+        return lf(baseBlobs.get(p)?.toString('utf8') ?? null);
+    };
     if (range.base && typeof git.lsTree !== 'function') throw new Error('git.lsTree unavailable: cannot list the base reports');
     const baseReportPaths = range.base ? AI_LIBRARIES.flatMap((lib) => git.lsTree(range.base, [`${lib.reviewsDir}/`])).filter((p) => /\/ai-reviews\/[^/]+\.json$/.test(p)) : [];
+    preload(baseReportPaths);
     const baseReports = Object.fromEntries(baseReportPaths.map((p) => [p, atBase(p)]));
     const listed = AI_LIBRARIES.map((lib) => [lib, listHead(lib.reviewsDir)]);
     const dirProblems = listed.filter(([, paths]) => paths === null).map(([lib]) => `${lib.reviewsDir}: a symlinked review directory is refused`);
@@ -365,6 +375,7 @@ export function checkStarLedger({
     const supersededByLedger = new Map();
     for (const { library, packetKey, ledgerKey } of REVISION_LIBRARIES) {
         const basePaths = range.base ? git.lsTree(range.base, [`${library.revisionsDir}/`]).filter((p) => p.endsWith('.json')) : [];
+        preload(basePaths);
         const headPaths = listRevisions(library.revisionsDir);
         if (headPaths === null) { revisionProblems.push(`${library.revisionsDir}: a symlinked revision directory is refused`); continue; }
         const headTexts = Object.fromEntries(headPaths.map((p) => [p, lf(read(p))]).filter(([, text]) => text !== null));
@@ -386,6 +397,7 @@ export function checkStarLedger({
     }
     // Same effective V3 packet used by the builder and review tools; immutable text-only revisions.
     const v3BasePaths=range.base?git.lsTree(range.base,[`${V3_LIBRARY.revisionsDir}/`]).filter(p=>p.endsWith('.json')):[];
+    preload(v3BasePaths);
     const v3HeadPaths=listRevisions(V3_LIBRARY.revisionsDir);
     if(v3HeadPaths===null)revisionProblems.push('V3 revisions directory: symlink refused');
     const v3Revisions=Object.fromEntries((v3HeadPaths??[]).map(p=>[p,lf(read(p))]).filter(([,t])=>t!==null));

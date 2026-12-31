@@ -47,6 +47,55 @@ test('Git trust reader returns complete synthetic inventory blobs above 1 MiB', 
   } finally { fs.rmSync(root,{recursive:true,force:true}); }
 });
 
+test('batched Git trust reader: exact bytes, literal paths, absent/nonblob/invalid commit, mutable refs and adapter fallback', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'research-git-batch-'));
+  try {
+    const run = args => execFileSync('git', args, { cwd: root, stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 });
+    run(['init', '-q']);
+    fs.mkdirSync(path.join(root, 'dir'));
+    const large = Buffer.alloc(2 * 1024 * 1024, 0xff);
+    const binary = Buffer.from([0, 10, 13, 255, 128, 10]);
+    const special = 'dir/space and ü.json';
+    const news = process.platform === 'win32' ? 'dir/tab-as-text' : 'dir/new\nline\tfile';
+    fs.writeFileSync(path.join(root, special), binary);
+    fs.writeFileSync(path.join(root, news), Buffer.from('literal\n'));
+    fs.writeFileSync(path.join(root, 'large'), large);
+    fs.writeFileSync(path.join(root, 'empty'), Buffer.alloc(0));
+    run(['add', '.']);
+    const commit = () => run(['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'snapshot']);
+    commit();
+    const first = run(['rev-parse', 'HEAD']).toString('utf8').trim();
+    const git = makeGit(root);
+    const paths = [special, news, 'large', 'empty', 'missing'];
+    const all = git.showMany('HEAD', paths);
+    for (const p of paths.slice(0, -1)) assert.ok(all.get(p).equals(run(['cat-file', 'blob', `${first}:${p}`])), p);
+    assert.deepEqual(all.get(special), binary);
+    assert.ok(all.get('large').equals(large));
+    assert.equal(all.get('missing'), null);
+    assert.ok(git.lsTree(first, ['dir']).includes(news));
+    assert.throws(() => git.showMany(first, ['dir']), /Not a Git blob/);
+    assert.throws(() => git.showMany(first, ['dir/../large']), /Invalid Git blob path/);
+    assert.throws(() => git.showMany('invalid-commit-does-not-exist', ['missing']));
+    assert.throws(() => git.showMany('invalid-commit-does-not-exist', []));
+    const blob = run(['rev-parse', `HEAD:${special}`]).toString('utf8').trim();
+    assert.throws(() => git.showMany(blob, ['missing']));
+    // A returned Buffer is independent of future reads, even for identical Git object IDs.
+    all.get(special)[0] = 99;
+    assert.deepEqual(git.show(first, special), binary);
+    fs.writeFileSync(path.join(root, special), 'later');
+    run(['add', '.']); commit();
+    assert.deepEqual(git.show('HEAD', special), Buffer.from('later'));
+    assert.deepEqual(git.show(first, special), binary);
+    // Replacement refs cannot alter a named immutable snapshot.
+    run(['replace', first, 'HEAD']);
+    assert.deepEqual(makeGit(root).show(first, special), binary);
+    run(['replace', '-d', first]);
+    // Synthetic adapters that spread/override the native show method must retain the override.
+    const fake = { ...git, show: (_sha, p) => Buffer.from(p) };
+    assert.deepEqual(fake.showMany('synthetic', ['x']).get('x'), Buffer.from('x'));
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
 // Fake git: `files` maps path -> content at the base commit.
 const fakeGit = (files, extra = {}) => ({
   lsTree: (_sha, prefixes) => Object.keys(files).filter((f) => prefixes.some((p) => f === p || f.startsWith(`${p}/`))),
