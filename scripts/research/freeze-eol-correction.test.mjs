@@ -11,7 +11,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { resolvePolicy, checkOverrides, checkHistoricalExtensions, authorizationStated, authorizedOwnerLogins, baseOwnerLogins, hasPlaceholderMarker, sameDeclaration, splitOverrides, bufferHashes } from './validate-research.mjs';
 import { PIN_FINDINGS, classifyPinMismatch, pinBlobFindings, pinBlobMismatches } from './freeze-research.mjs';
-import { eolCorrectionState, loadBaseConfig } from './eol-correction-state.mjs';
+import { eolCorrectionState, eolCorrectionHistoryState, loadCorrectionHistory, loadBaseConfig } from './eol-correction-state.mjs';
 
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -260,7 +260,7 @@ test('L4: the pending EOL correction keeps the superseded pin and stays unauthor
   // D3: the tripwire is a state classifier, not "never applied": a correct owner application is APPLIED and passes;
   // only an INCONSISTENT config (partial, wrong hash, placeholder, extra override, rewritten pin) fails. Today: UNAPPLIED.
   const cfg = read(CONFIG);
-  const { state, problems } = eolCorrectionState({ patch, config: cfg, baseConfig: loadBaseConfig({ patch, configPath: CONFIG }), manifest: read(cfg.frozenManifest), owners: ['hptbee'] });
+  const { state, problems } = eolCorrectionHistoryState({ patch, config: cfg, ...loadCorrectionHistory({ patch, configPath: CONFIG }), manifest: read(cfg.frozenManifest), owners: ['hptbee'] });
   assert.notEqual(state, 'INCONSISTENT', problems.join('; '));
   if (!Object.keys(patch.frozenOverrides).some((f) => cfg.frozenOverrides?.[f])) assert.equal(state, 'UNAPPLIED', 'the live config does not carry the correction today');
 });
@@ -287,6 +287,32 @@ test('L4b: a correct owner application is APPLIED, not a tripwire failure', () =
   assert.equal(stateOf({ ...fx, config: fx.baseConfig }).state, 'UNAPPLIED');
   assert.equal(stateOf({ ...fx, baseConfig: undefined }).state, 'INCONSISTENT', 'APPLIED needs a base to compare');
   assert.match(stateOf({ ...fx, baseConfig: undefined }).problems.join(), /no base config to compare/);
+});
+
+test('L4 history: independent later authorization preserves exact adoption but never rewrites it', () => {
+  const fx = appliedFixture(), appliedConfig = structuredClone(fx.config);
+  const laterPath = 'docs/knowledge/research/other/independent.md';
+  const later = { sha256: 'd'.repeat(64), reason: 'Separately authorized later frozen correction', authorizedBy: SYNTHETIC_OWNER_REF };
+  fx.config.frozenOverrides[laterPath] = later;
+  fx.config.policyChanges.push({ key: 'frozenOverrides', reason: later.reason, authorizedBy: later.authorizedBy });
+  assert.equal(eolCorrectionState(fx).state, 'INCONSISTENT', 'the initial-adoption classifier remains strict');
+  assert.deepEqual(eolCorrectionHistoryState({ ...fx, appliedConfig }), { state: 'APPLIED', problems: [] });
+  for (const mutate of [
+    c => { c.frozenOverrides[laterPath].authorizedBy = 'PENDING_OWNER_AUTHORIZATION'; },
+    c => { c.policyChanges.pop(); },
+    c => { delete c.frozenOverrides[Object.keys(fx.patch.frozenOverrides)[0]]; },
+    c => { c.policyChanges[0].reason += ' changed'; },
+    c => { c.policyChanges.push({ ...appliedConfig.policyChanges.at(-1) }); },
+    c => { c.policyChanges = {}; },
+    c => { c.frozenOverrides = null; },
+  ]) {
+    const config = structuredClone(fx.config); mutate(config);
+    assert.equal(eolCorrectionHistoryState({ ...fx, config, appliedConfig }).state, 'INCONSISTENT');
+  }
+  assert.equal(eolCorrectionHistoryState({ ...fx, appliedConfig: fx.baseConfig }).state, 'INCONSISTENT');
+  const badManifest = structuredClone(fx.manifest);
+  const f = Object.keys(fx.patch.frozenOverrides)[0]; badManifest.files[f] = fx.patch.frozenOverrides[f].sha256;
+  assert.equal(eolCorrectionHistoryState({ ...fx, appliedConfig, manifest: badManifest }).state, 'INCONSISTENT');
 });
 
 test('L4c: every inconsistent application is reported with a specific problem', () => {

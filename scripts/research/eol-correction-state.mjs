@@ -6,7 +6,7 @@
 //   INCONSISTENT anything else (partial, wrong hash, placeholder, extra override, rewritten pin, misplaced declaration)
 import { isDeepStrictEqual } from 'node:util';
 import { execFileSync } from 'node:child_process';
-import { authorizationStated } from './validate-research.mjs';
+import { authorizationStated, checkOverrides, resolvePolicy } from './validate-research.mjs';
 
 export const EOL_STATES = Object.freeze({ UNAPPLIED: 'UNAPPLIED', APPLIED: 'APPLIED', INCONSISTENT: 'INCONSISTENT' });
 const ALLOWED_OVERRIDE_FIELDS = new Set(['sha256', 'reason', 'authorizedBy', 'supersedesPin', 'gitBlob']);
@@ -79,15 +79,42 @@ export function eolCorrectionState({ patch, config, baseConfig, manifest, owners
   return done(problems.length ? EOL_STATES.INCONSISTENT : EOL_STATES.APPLIED);
 }
 
-// Read-only git lookup of the config the correction is measured against. If HEAD already holds the correction
-// (merged), the base is the parent of the commit that introduced the first patch file; otherwise it is HEAD itself.
-export function loadBaseConfig({ patch, configPath, cwd = process.cwd() }) {
+// A later, separately authorized policy change is not part of the original EOL adoption.
+// Verify the exact historical adoption with the strict classifier, then require all its
+// overrides and policy declarations to survive unchanged. Later changes must independently
+// satisfy the normal research policy and override authorization checks.
+export function eolCorrectionHistoryState({ patch, config, baseConfig, appliedConfig, manifest, owners } = {}) {
+  if (!appliedConfig) return eolCorrectionState({ patch, config, baseConfig, manifest, owners });
+  const historical = eolCorrectionState({ patch, config: appliedConfig, baseConfig, manifest, owners });
+  if (historical.state !== EOL_STATES.APPLIED) return { state: EOL_STATES.INCONSISTENT, problems: ['historical adoption was not APPLIED', ...historical.problems] };
+  if (!isObject(config) || !isObject(config.frozenOverrides) || !Array.isArray(config.policyChanges)) {
+    return { state: EOL_STATES.INCONSISTENT, problems: ['live config or policy history malformed'] };
+  }
+  const problems = [];
+  for (const [file, entry] of Object.entries(appliedConfig.frozenOverrides)) {
+    if (!isDeepStrictEqual(config.frozenOverrides?.[file], entry)) problems.push(`historical override changed or removed: ${file}`);
+  }
+  if (!appliedConfig.policyChanges.every((entry, i) => isDeepStrictEqual(config.policyChanges?.[i], entry))) {
+    problems.push('historical policyChanges entries are not an unchanged prefix');
+  }
+  const declarations = (config.policyChanges ?? []).filter(c => c?.key === 'frozenOverrides' && c?.reason === patch.reason);
+  if (declarations.length !== 1) problems.push('historical EOL declaration must remain unique');
+  problems.push(...resolvePolicy(appliedConfig, config, { owners }).problems,
+    ...checkOverrides(config.frozenOverrides, appliedConfig.frozenOverrides, { owners }));
+  return { state: problems.length ? EOL_STATES.INCONSISTENT : EOL_STATES.APPLIED, problems };
+}
+
+// Read-only Git lookup. The parent and the introducing commit are the exact historical
+// pair; later config additions cannot retroactively become part of that initial application.
+export function loadCorrectionHistory({ patch, configPath, cwd = process.cwd() }) {
   const git = (...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   try {
     const head = JSON.parse(git('show', `HEAD:${configPath}`));
     const first = Object.keys(patch.frozenOverrides)[0];
-    if (!(head.frozenOverrides && first in head.frozenOverrides)) return head;
+    if (!(head.frozenOverrides && first in head.frozenOverrides)) return { baseConfig: head, appliedConfig: null };
     const introducing = git('log', '--format=%H', `-S${first}`, '--', configPath).trim().split('\n').filter(Boolean).pop();
-    return introducing ? JSON.parse(git('show', `${introducing}^:${configPath}`)) : null;
-  } catch { return null; }
+    if (!introducing) return { baseConfig: null, appliedConfig: null };
+    return { baseConfig: JSON.parse(git('show', `${introducing}^:${configPath}`)), appliedConfig: JSON.parse(git('show', `${introducing}:${configPath}`)) };
+  } catch { return { baseConfig: null, appliedConfig: null }; }
 }
+export function loadBaseConfig(args) { return loadCorrectionHistory(args).baseConfig; }

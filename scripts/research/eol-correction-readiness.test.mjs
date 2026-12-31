@@ -7,7 +7,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { bufferHashes } from './validate-research.mjs';
 import { loadBaseConfig } from './eol-correction-state.mjs';
-import { readinessVerdict, buildCandidate, isInsideRepo, checkScope, judge, simulations, CONFIG_REL, PATCH_REL, MARKER, SYNTHETIC_REF, SIMULATION_VERDICT } from './eol-correction-readiness.mjs';
+import { manifestHistoryMatches, readinessVerdict, buildCandidate, isInsideRepo, checkScope, judge, simulations, CONFIG_REL, PATCH_REL, MARKER, SYNTHETIC_REF, SIMULATION_VERDICT } from './eol-correction-readiness.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const SCRIPT = path.resolve('scripts/research/eol-correction-readiness.mjs');
@@ -58,6 +58,22 @@ test('the marker is rejected; a synthetic owner reference is accepted but labell
   assert.equal(pos[0].verdict, SIMULATION_VERDICT);
   for (const r of rows) assert.ok(r.ok, `${r.name}: ${JSON.stringify(r.problems)}`);
   assert.deepEqual(rows.map((r) => r.name), ['marker authorizedBy', 'synthetic owner reference', 'placeholder authorizedBy', 'reused base declaration', '4th override for another frozen file', 'wrong sha256', 'policyChanges entry inserted before existing ones']);
+});
+
+test('manifest readiness accepts only unchanged old pins and exact accepted-base additions', () => {
+  const blob = Buffer.from('accepted\n');
+  const hash = bufferHashes(blob)[0];
+  const base = { purpose: 'test', files: { 'old.md': 'a'.repeat(64) } };
+  const current = { ...base, files: { ...base.files, 'new.md': hash } };
+  const read = f => f === 'new.md' ? blob : null;
+  assert.equal(manifestHistoryMatches(base, current, read), true);
+  for (const bad of [
+    { ...current, files: { ...current.files, 'old.md': 'b'.repeat(64) } },
+    { ...current, files: { 'new.md': hash } },
+    { ...current, files: { ...current.files, 'new.md': 'b'.repeat(64) } },
+    { ...current, files: { ...current.files, 'not-on-base.md': hash } },
+    { ...current, purpose: 'changed' },
+  ]) assert.equal(manifestHistoryMatches(base, bad, read), false);
 });
 
 test('the CLI is read-only, reports READY_FOR_OWNER with exit 0, and every simulation row says it is not a PASS', () => {
