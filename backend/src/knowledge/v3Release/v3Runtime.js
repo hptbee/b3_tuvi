@@ -435,10 +435,6 @@ export function createV3Interpreter(records,options={}){
    };
    const evalStandardRecord=(released,idx,runFn,prepared,derivedRegime='derived_rule',preEvaluated=null,ruleEOpts=null)=>{
     const {unitId,actual}=preEvaluated??evalRecord(runFn,prepared,released);
-    // SEC-01: MDC-LEVELC/2 records require active levelC2Active in both explicit-present and explicit-absent branches.
-    if(isLevelC2Record(released)&&!levelC2Active){
-   const evalStandardRecord=(released,idx,runFn,prepared,derivedRegime='derived_rule')=>{
-    const {unitId,actual}=evalRecord(runFn,prepared,released);
     // SEC-01: MDC-LEVELC/2 and MDC-LEVELC-MAJOR/2 records require their 4-key authority gates in both explicit-present and explicit-absent branches.
     if((isLevelC2Record(released)&&!levelC2Active)||(isMajLevelC2Record(released)&&!majLevelC2Active)){
      if(isConventionFreeNeg(actual,unitId,released))return {conventionFree:true,result:actual.result,fallbackEligible:false};
@@ -459,7 +455,7 @@ export function createV3Interpreter(records,options={}){
       const identity=(derivedRegime==='derived_fallback'&&isMajorFallbackDerivedRecord(released))
        ?{...idBase,servedUnder:[...new Set([...(idBase.servedUnder??[]),'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01'])].sort()}
        :idBase;
-      servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...(isDerivedRecord(released)?{regime:derivedRegime}:{})},identity});
+      servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...(isDerivedRecord(released)?{regime:derivedRegime}:{}),...nonNettingField},identity});
       return {conventionFree:true,result:'APPLIES',fallbackEligible:false};
      }
      if(isConventionFreeNeg(actual,unitId,released))return {conventionFree:true,result:actual.result,fallbackEligible:actual.result==='DOES_NOT_APPLY'&&isCleanFallbackNeg(actual)};
@@ -572,11 +568,6 @@ export function createV3Interpreter(records,options={}){
      }else{
       for(const {r,idx} of explicitIndexed)explicitResults.push(evalStandardRecord(r,idx,run,prepared,'derived_rule'));
      }
-     const derivedFallbackIndexed=derivedIndexed.filter(({r})=>isSupportingFallbackDerivedRecord(r));
-     const canTriggerDerivedFallback=levelC2Active
-      &&derivedFallbackIndexed.length>0
-      &&explicitResults.length===explicitIndexed.length
-     for(const {r,idx} of explicitIndexed)explicitResults.push(evalStandardRecord(r,idx,run,prepared,'derived_rule'));
      const allExplicitCleanDoesNotApply=explicitResults.length===explicitIndexed.length
       &&explicitResults.length>0
       &&explicitResults.every(res=>res.conventionFree===true&&res.result==='DOES_NOT_APPLY'&&res.fallbackEligible===true);

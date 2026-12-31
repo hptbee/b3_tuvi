@@ -5451,16 +5451,16 @@ export const MAJOR_COMPLETION_COHORTS = freeze([
       ]
     },
     "definitions": {
-      "P2:thai_duong:phu_the:4": "359fc7ce30f07e55e72b8447ac9b374611726b30f5133ce6a4e70b37ac2392c2",
-      "P2:thai_duong:dien_trach:4": "5ba8c9b5b1e71abedede9db0bb3cb2626a8f9a21aba9b4be4e65c5e3825f6ab9",
-      "P2:thai_duong:phu_mau:3": "f191a12cb0b382cd31e047b5192a183dc24537eec67b20247d2afac96fd57790",
-      "P2:thai_duong:phu_mau:4": "ac58b70b2e872aef2d9522e3d04d066ecf879bdfa025288590e3af16dc64d512"
+      "P2:thai_duong:phu_the:4": "192306340942a5582b3e183a2d5496b893926f70354b7e29c967f5d8efbdcfaf",
+      "P2:thai_duong:dien_trach:4": "0583511dbf181086747a6f384cf0069ff62cb848a0a57f5c50760c6cb2cba912",
+      "P2:thai_duong:phu_mau:3": "69ae9ca78cb48dcefbb39cd2b5578e49a862d9de73a195aae5bc06936ce9718c",
+      "P2:thai_duong:phu_mau:4": "a2bf92648c2c09a30efa2a57258b86a5e8b5e8df10d3206021df90cf831f6d54"
     },
     "contentDigests": {
-      "P2:thai_duong:phu_the:4": "cf6d367eb14721e4180bbe1cdd50251cec88783b4aa41e7af1351350407bfe4a",
-      "P2:thai_duong:dien_trach:4": "83e461eb248ebd47d32067ff4b460e0d4e89d2663d152653006e125751cf6006",
-      "P2:thai_duong:phu_mau:3": "072e03cc650c937e0eb84527864e20a4f3ee201b12b8b180bcad4e1671289faa",
-      "P2:thai_duong:phu_mau:4": "f6380ee925527256f753caceb4d9ecda5fdedbab75fa9c9af57ae6a88af7c276"
+      "P2:thai_duong:phu_the:4": "027f33364548b8cdb8480539774042a8fbbbdc3d309c2c282e1f2b41e43a68ba",
+      "P2:thai_duong:dien_trach:4": "c792bc3ef12b388cc02783f922763ca7299d0ee6c65a6e2644a70bf166cfa10e",
+      "P2:thai_duong:phu_mau:3": "2576d61dd334dd5c406f71767c130e82b952877999e13e2bf8398703b9d296ff",
+      "P2:thai_duong:phu_mau:4": "1d44414ef0f397d40713d348d9b06634c284b7a05aacf80f85d7c97c4304647c"
     }
   }
 ]);
