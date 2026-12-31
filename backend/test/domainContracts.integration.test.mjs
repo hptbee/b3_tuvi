@@ -13,8 +13,9 @@ import { loadP2Wave2 } from '../src/knowledge/semantics/interpretationV3/p2Wave2
 import { prepareV3Chart, evaluateV3Batch, inspectV3Chart } from '../src/knowledge/semantics/interpretationV3/applicability.js';
 import { castLocalChart, LOCAL_PROFILE } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { evaluateV3BatchUnderDomainContracts, evaluateV3BatchUnderDomainContractsForSimulation } from '../src/knowledge/semantics/interpretationV3/domainContractBatch.js';
-import { loadDomainContractAuthority, loadM3Units, inspectAuthority, hoaSlotsUsed } from '../src/knowledge/semantics/domainContracts/index.js';
+import { loadDomainContractAuthority, loadM3Units, inspectAuthority, activeDecisions, hoaSlotsUsed } from '../src/knowledge/semantics/domainContracts/index.js';
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
+import { loadPublishedDomainAuthority, PUBLISHED_DOMAIN_AUTHORITY_BASE, PUBLISHED_DOMAIN_AUTHORITY_V2_BASE } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -49,8 +50,16 @@ const chartFor = (cast) => {
 };
 
 const CLOSED = loadDomainContractAuthority(root).capability;
-const SIM = createSimulatedAdoption();                          // all decisions, real (unapproved) profile
-const SIM_APPROVED = createSimulatedAdoption({ profileApproval: true }); // simulated R6 approval covering INF-W2-FOLD-01
+// This suite's original M3-DFR/1 simulation (6cb144af) predates later
+// authority lanes. Pin its exact eight decisions rather than the expanding
+// ALL_DECISION_KEYS default, which now also simulates non-M3 settlements.
+const M3_SIM_DECISIONS = Object.freeze([
+    'MDC-D8/1#D8-REG', 'MDC-D8/1#D8-L-AGREE/2',
+    'MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D1-D6/1#D6',
+    'MDC-D3/1#L-10', 'MDC-D3/1#D3-HUA-AGREE', 'MDC-D8A/1#D8A-SOLO',
+]);
+const SIM = createSimulatedAdoption({ decisions: M3_SIM_DECISIONS }); // real (unapproved) profile
+const SIM_APPROVED = createSimulatedAdoption({ decisions: M3_SIM_DECISIONS, profileApproval: true }); // simulated R6 approval covering INF-W2-FOLD-01
 const POSITIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION']);
 
 // The calendar certainty of each witness conversion (b3Calendar), passed to the open gate (unknown certainty => nothing determinate).
@@ -77,6 +86,11 @@ test('witness inventory: 386 Wave 1 + 1242 Wave 2 ENGINE_CAST witnesses over 124
 
 test('gate closed (real adoption authority): byte-identical to evaluateV3Batch on EVERY distinct witness cast of both waves', () => {
     assert.equal(inspectAuthority(CLOSED).adopted, false);
+    for (const cap of [SIM, SIM_APPROVED]) {
+        assert.deepEqual([...activeDecisions(cap)].sort(), [...M3_SIM_DECISIONS].sort());
+        assert.equal(inspectAuthority(cap).mode, 'SIMULATED_ADOPTION_TEST_ONLY');
+        assert.equal(inspectAuthority(cap).adopted, false);
+    }
     let compared = 0;
     for (const wave of ['w1', 'w2']) {
         for (let idx = 0; idx < CASTS[wave].length; idx += 1) {
@@ -297,6 +311,91 @@ test('simulated invariants over real charts: no plain APPLIES lift, labelled SIM
     assert.ok(rows > 10000 && lifted > 0 && legacy > 0 && legacyWithM3Peers > 0 && tallyWithheld > 0 && negativesFromHooks > 0 && exclusionRefused > 0, JSON.stringify({ rows, lifted, legacy, tallyWithheld, negativesFromHooks, exclusionChecked, unresolvedToExcluded, exclusionRefused }));
     const keepW1Sim = new Set(CASTS.w1.slice(0, 40).map((c) => `w1|${castKey(c)}|SIM`));
     for (const ck of [...cache.keys()]) if (!keepW1Sim.has(ck)) cache.delete(ck);
+});
+
+test('Scope-008 EX-1 settlement is separately keyed, exact-negative-only, and cannot grant publication or simulate production', () => {
+    // Frozen Wave 1 engine cast from the original exhaustive sample: J2:750
+    // Tử Vi + Thiên Tướng in Quan Lộc, with Kình Dương in the same palace.
+    const cast = { day: 10, month: 12, year: 2001, hour: 10, gender: -1 };
+    assert.ok(CASTS.w1.some(w => castKey(w) === castKey(cast)));
+    assert.equal(certaintyFor(cast), 'COMPUTED');
+    const palace = localChartFor(cast).normalizedChart.palaces.find(p => p.functionId === 'quan_loc');
+    assert.equal(palace.branchId, 11);
+    assert.ok(['tu_vi', 'thien_tuong', 'kinh_duong'].every(s => palace.stars.some(st => st.starId === s)));
+    const unitId = 'P2:thien_tuong:quan_loc:3';
+    assert.ok(!m3.units.has(unitId));
+    const unit = wave1.corpus.entries.find(e => e.id === unitId);
+    assert.ok(unit);
+    const handles = [unit.handle], chart = chartFor(cast);
+    const opts = { calendarCertainty: 'COMPUTED' };
+    const base = evaluateV3Batch(handles, chart);
+    assert.equal(base.valid, true);
+    assert.equal(base.results.length, 1);
+    const original = base.results[0];
+    assert.equal(original.unitId, unitId);
+    assert.equal(original.result, 'EXCLUDED');
+    assert.equal(original.intrinsicResult, 'EXCLUDED');
+    assert.deepEqual(original.conventions, ['EX-1']);
+    assert.deepEqual(original.nonDecisiveConventions, ['B3-ADJ-v1-016']);
+    assert.deepEqual(original.determiningNodes.map(n => [n.side, n.path, n.op]), [['exclusion', '$', 'or'], ['exclusion', '$.items[0]', 'star_present']]);
+    for (const node of original.determiningNodes) {
+        assert.deepEqual(node.evidence, [{
+            file: 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt',
+            startLine: 750, endLine: 750,
+            hash: '24a17458b6667a0527230099fa65d565b2ca85e3c3baa308480fa5bfe8112e26', hashMethod: 'LF_SPAN_SHA256',
+        }]);
+    }
+    assert.ok(!('domainContracts' in original));
+    assert.ok(!('publication' in original));
+    for (const cap of [CLOSED, SIM, SIM_APPROVED]) {
+        const unchanged = evaluateV3BatchUnderDomainContractsForSimulation(handles, chart, cap, opts);
+        assert.equal(JSON.stringify(unchanged), JSON.stringify(base));
+    }
+
+    const EX1 = 'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL';
+    const scope008Sim = createSimulatedAdoption({ decisions: [EX1] });
+    assert.deepEqual([...activeDecisions(scope008Sim)], [EX1]);
+    const expected = (authorityMode, adopted, simulated) => ({
+        ...original, conventions: [],
+        domainContracts: {
+            authorityMode, adopted, simulated, decisionSpec: 'M3-DFR/1',
+            decisionIds: [], lifted: false, contracts: [], decisions: [], flags: [], reasons: [],
+            groups: [], attribution: null, disputes: [],
+            details: { p2ConventionSettlement: { cleared: ['EX-1'], keys: [EX1] } },
+        },
+    });
+    const simulated = evaluateV3BatchUnderDomainContractsForSimulation(handles, chart, scope008Sim, opts);
+    assert.equal(simulated.valid, true);
+    assert.deepEqual(simulated.results, [expected('SIMULATED_ADOPTION_TEST_ONLY', false, true)]);
+    const productionRefused = evaluateV3BatchUnderDomainContracts(handles, chart, scope008Sim, opts);
+    assert.deepEqual([productionRefused.valid, productionRefused.errors[0].code, productionRefused.results.length],
+        [false, 'SIMULATED_CAPABILITY_REQUIRES_TEST_ENTRY', 0]);
+    const uncertainSim = evaluateV3BatchUnderDomainContractsForSimulation(handles, chart, scope008Sim, { calendarCertainty: 'BOUNDARY_UNCERTAIN' });
+    assert.equal(JSON.stringify(uncertainSim), JSON.stringify(base));
+
+    // The authentic pre-Scope-008 and current accepted bases exercise the
+    // same witness via the production entry. No simulated decision becomes
+    // adopted, and settlement of EXCLUDED does not manufacture APPLIES.
+    const PRE_SCOPE008_BASE = 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17';
+    const now = Date.now();
+    const before = loadPublishedDomainAuthority(root, now, PUBLISHED_DOMAIN_AUTHORITY_BASE, PRE_SCOPE008_BASE);
+    const live = loadPublishedDomainAuthority(root, now);
+    for (const [cap, revision, count] of [[before, PRE_SCOPE008_BASE, 71], [live, PUBLISHED_DOMAIN_AUTHORITY_V2_BASE, 86]]) {
+        const report = inspectAuthority(cap);
+        assert.deepEqual([report.mode, report.adopted, report.simulated, report.trustedBaseRevisionV2],
+            ['OWNER_ADOPTION_V1_V2', true, false, revision]);
+        assert.equal(activeDecisions(cap).size, count);
+    }
+    assert.ok(!activeDecisions(before).has(EX1));
+    assert.ok(activeDecisions(live).has(EX1));
+    const pre = evaluateV3BatchUnderDomainContracts(handles, chart, before, opts);
+    assert.equal(JSON.stringify(pre), JSON.stringify(base));
+    const adopted = evaluateV3BatchUnderDomainContracts(handles, chart, live, opts);
+    assert.equal(adopted.valid, true);
+    assert.deepEqual(adopted.results, [expected('OWNER_ADOPTION_V1_V2', true, false)]);
+    assert.ok(!('publication' in adopted.results[0]));
+    const uncertainLive = evaluateV3BatchUnderDomainContracts(handles, chart, live, { calendarCertainty: 'BOUNDARY_UNCERTAIN' });
+    assert.equal(JSON.stringify(uncertainLive), JSON.stringify(base));
 });
 
 test('wrong-profile / source mismatch: a tampered chartRef is refused by prepareV3Chart (PROFILE_MISMATCH) and never evaluated', () => {

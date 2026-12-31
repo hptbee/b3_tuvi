@@ -2,10 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
+import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
 import { PALACE_FUNCTION_ORDER } from '../src/engine/palaceCatalog.js';
 import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
+import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { V3_COMMITTED_RELEASED_DIGESTS } from './fixtures/v3CommittedRelease.mjs';
 import { convertB3 } from '../src/calendar/b3Calendar.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import {
@@ -281,32 +287,179 @@ test('P9A-01 & P9A-03: Phase 9A diagnosis reconciles all 140,000 placements, 116
   assert.equal(p4.feasibilityAnalysis.firstTwoSelectedSourcePackets.length, 2);
 });
 
-test('P9A-03: reproducible ENGINE_CAST witness for every observed primary cause replays identically on live V3 runtime', () => {
-  defaultV3Release.warm();
-  const doc = JSON.parse(fs.readFileSync(DEFAULT_PHASE9A_DIAGNOSIS_PATH, 'utf8'));
+// Phase 9A's diagnosis measured a fixed accepted runtime, not a promise that
+// later approved domain decisions and released units can never change a cell.
+// Replay the historical witnesses on those actual committed bytes rather than
+// rewriting their expected outcomes or simulating the old evaluator.
+const PHASE9A_SNAPSHOT = '6d97e1de82ee8153b22155b7504a73564cd927e2';
+const HISTORICAL_ARTIFACTS = {
+  'backend/src/knowledge/v3Release/v3-release.v1.json': '4113810695ee1cf49f50af947024eda63ba5fa115aad5fcb0eea35f1924a8024',
+  'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json': 'b1da5d951bfce9c44cd2e1a4643d83417dd9c963bdaec3cba396e1a874c58887',
+  'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json': '453d81bcdaadcefd46782526f622a330464bb790ca52c8555401905b8878b50d',
+  'docs/planning/chinhtinh-campaign/COVERAGE_MATRIX.md': '6e379b01158222161eb02c889a747be1239b345340984e3b74bff587ea96a272',
+};
+const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
+function replayHistoricalPhase9AWitnesses(witnesses) {
+  const git = (...args) => execFileSync('git', ['--no-replace-objects', '-c', 'core.commitGraph=false', ...args], {
+    cwd: REPO_ROOT, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024, timeout: 120000,
+  });
+  assert.equal(git('rev-parse', PHASE9A_SNAPSHOT + '^{commit}').toString().trim(), PHASE9A_SNAPSHOT);
+  git('merge-base', '--is-ancestor', PHASE9A_SNAPSHOT, 'HEAD');
+  const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-p9a-snapshot-'));
+  const snapshot = path.join(parent, 'repo');
+  const dependencyPath = path.join(snapshot, 'backend', 'node_modules');
+  let added = false, linked = false;
+  try {
+    git('-c', 'core.autocrlf=false', 'worktree', 'add', '--detach', '--quiet', snapshot, PHASE9A_SNAPSHOT);
+    added = true;
+    for (const [file, digest] of Object.entries(HISTORICAL_ARTIFACTS)) {
+      assert.equal(sha256Hex(fs.readFileSync(path.join(snapshot, file), 'utf8').replaceAll('\r\n', '\n')), digest, file);
+    }
+    for (const file of ['backend/package.json', 'backend/package-lock.json']) {
+      assert.deepEqual(git('show', PHASE9A_SNAPSHOT + ':' + file), git('show', 'HEAD:' + file), file);
+      const lf = root => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
+      assert.equal(lf(snapshot), lf(REPO_ROOT), file);
+    }
+    fs.symlinkSync(path.join(REPO_ROOT, 'backend', 'node_modules'), dependencyPath, 'junction');
+    linked = true;
+    const runner = `
+      import fs from 'node:fs';
+      import assert from 'node:assert/strict';
+      import { defaultV3Release, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE } from './backend/src/knowledge/v3Release/v3Runtime.js';
+      assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
+      assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17');
+      import { convertB3 } from './backend/src/calendar/b3Calendar.js';
+      assert.equal(defaultV3Release.releasedCount(), 1280);
+      assert.equal(defaultV3Release.activeDecisionIds().length, 71);
+      assert.equal(defaultV3Release.warm(), true);
+      const witnesses = JSON.parse(fs.readFileSync(0, 'utf8'));
+      console.log(JSON.stringify(witnesses.map(w => ({
+        ...defaultV3Release.interpretIdentified(w.input, w.selection),
+        calendarCertainty: convertB3({year:w.input.year, month:w.input.month, day:w.input.day}).calendar.certainty,
+      }))));
+    `;
+    return JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', runner], {
+      cwd: snapshot, input: JSON.stringify(witnesses), encoding: 'utf8',
+      stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024, timeout: 240000,
+    }));
+  } finally {
+    if (linked) fs.unlinkSync(dependencyPath);
+    if (added) git('worktree', 'remove', '--force', snapshot);
+    fs.rmSync(parent, { recursive: true, force: true });
+  }
+}
+
+test('P9A-03: every observed ENGINE_CAST primary-cause witness replays on the exact frozen Phase 9A runtime', () => {
+  const text = fs.readFileSync(DEFAULT_PHASE9A_DIAGNOSIS_PATH, 'utf8');
+  assert.equal(sha256Hex(text.replaceAll('\r\n', '\n')), '2402db2e7aae79679682cad07ca1bc7d8fcfcf82b951f9b1be6db47d84f7acad');
+  const doc = JSON.parse(text);
+  assert.equal(doc.p9a01BenchmarkReproduction.currentMainSha, PHASE9A_SNAPSHOT);
   const p3 = doc.p9a03ExhaustiveAttribution;
-
   const observedCauses = PRIMARY_CAUSES.filter((c) => p3.byPrimaryCause.all_119543[c] > 0);
-  assert.ok(observedCauses.length >= 5, 'Expected at least 5 observed primary causes across 119,543 placements');
-
-  for (const cause of observedCauses) {
+  assert.deepEqual(observedCauses, ['VALID_NEGATIVE', 'MISSING_CLAUSE', 'UNLIFTED_CONVENTION', 'DISPUTED_RULE', 'LEFT_UNRESOLVED_OPERAND']);
+  const witnesses = observedCauses.map(cause => {
     const w = p3.reproducibleWitnessesByObservedCause[cause];
     assert.ok(w, `Missing reproducible witness for observed primary cause: ${cause}`);
     assert.equal(w.primaryCause, cause);
-    const resp = defaultV3Release.interpret(w.input, w.selection);
+    return w;
+  });
+  const calW = p3.nonCorpusControlWitnesses.CALENDAR_HOLD;
+  const results = replayHistoricalPhase9AWitnesses([...witnesses, calW]);
+  assert.equal(results.length, witnesses.length + 1);
+  for (const [index, w] of witnesses.entries()) {
+    const trace = results[index];
+    assert.equal(trace.traceStatus, 'COMPLETE', w.primaryCause);
+    assert.equal(trace.calendarCertainty, 'COMPUTED', w.primaryCause);
     if (w.outcome === 'released_with_undetermined_peers') {
-      assert.equal(resp.availability, 'released');
-      assert.equal(resp.undetermined, true);
+      assert.equal(trace.response.availability, 'released', w.primaryCause);
+      assert.equal(trace.response.undetermined, true, w.primaryCause);
     } else {
-      assert.equal(resp.availability, w.outcome);
+      assert.equal(trace.response.availability, w.outcome, w.primaryCause);
+    }
+    if (w.servedUnitIds) {
+      assert.deepEqual(trace.served.map(row => row.unitId).sort(), [...w.servedUnitIds].sort(), w.primaryCause);
+    } else {
+      assert.deepEqual(trace.served, [], w.primaryCause);
+    }
+    if (w.undeterminedUnits) {
+      assert.deepEqual(trace.undetermined.map(row => row.unitId).sort(), w.undeterminedUnits.map(row => row.unitId).sort(), w.primaryCause);
     }
   }
 
-  // Non-corpus CALENDAR_HOLD witness fails closed
-  const calW = p3.nonCorpusControlWitnesses.CALENDAR_HOLD;
+  const historicalHold = results.at(-1);
+  assert.equal(historicalHold.calendarCertainty, 'BOUNDARY_UNCERTAIN');
+  assert.equal(historicalHold.response.availability, 'not_evaluable');
+  assert.deepEqual(historicalHold.served, []);
+  // The calendar control is still required to fail closed on today's runtime.
   const conv = convertB3({ year: calW.input.year, month: calW.input.month, day: calW.input.day });
   assert.equal(conv.calendar.certainty, 'BOUNDARY_UNCERTAIN');
   const calResp = defaultV3Release.interpret(calW.input, calW.selection);
   assert.equal(calResp.availability, 'not_evaluable');
   assert.equal(CALENDAR_UNCERTAIN_CONTROLS[0].id, calW.controlId);
+});
+
+test('P9A-03: live witnesses preserve negative and unresolved controls; approved Phase 11B and Scope-008 changes are exact', () => {
+  const doc = JSON.parse(fs.readFileSync(DEFAULT_PHASE9A_DIAGNOSIS_PATH, 'utf8'));
+  const p3 = doc.p9a03ExhaustiveAttribution;
+  const artifact = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+  const ledger = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'), 'utf8'));
+  const approvedIdentity = unitId => {
+    const candidateId = tokenOf(unitId);
+    const candidate = artifact.candidates.find(c => c.candidateId === candidateId);
+    assert.equal(candidate.publication, 'released', unitId);
+    assert.equal(candidate.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[candidateId], unitId);
+    const entry = ledger.entries.find(e => e.starId === candidateId);
+    assert.equal(entry.contentDigest, candidate.contentDigest, unitId);
+    const review = entry.aiVerification.at(-1);
+    assert.equal(review.decision, 'approved', unitId);
+    assert.equal(review.reviewedDigest, candidate.contentDigest, unitId);
+    return { unitId, candidateId, contentDigest: candidate.contentDigest };
+  };
+  const ids = rows => rows.map(({ unitId, candidateId, contentDigest }) => ({ unitId, candidateId, contentDigest }))
+    .sort((a, b) => a.unitId.localeCompare(b.unitId));
+  const expected = {
+    VALID_NEGATIVE: { availability: 'no_applicable', served: [], undetermined: [] },
+    MISSING_CLAUSE: { availability: 'released', served: ['P2:tham_lang:quan_loc:3'], undetermined: [] },
+    UNLIFTED_CONVENTION: { availability: 'no_applicable', served: [], undetermined: [] },
+    DISPUTED_RULE: { availability: 'released', served: ['P3:formation:nhat_sinh_co_ban:1'],
+      undetermined: ['P2M3:pha_quan:menh:02', 'P2M3:pha_quan:menh:03', 'P2M3:pha_quan:menh:25', 'P2M3:pha_quan:menh:29'] },
+    LEFT_UNRESOLVED_OPERAND: { availability: 'released', served: ['P2M3:pha_quan:menh:02', 'P2M3:pha_quan:menh:03', 'P2M3:pha_quan:menh:24a'],
+      undetermined: ['P3:formation:nhat_sinh_co_ban:1'] },
+  };
+  assert.ok(defaultV3Release.activeDecisionIds().includes('MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG'));
+  for (const [cause, spec] of Object.entries(expected)) {
+    const w = p3.reproducibleWitnessesByObservedCause[cause];
+    const cast = normalizedChartCastOf({ ...w.input, name: '' });
+    const palace = cast.chart.palaces.find(p => p.functionId === w.selection.palaceId);
+    assert.equal(palace.branchId, w.chartFacts.branchId, cause);
+    assert.deepEqual(palace.stars.filter(s => s.category === 'chinh_tinh').map(s => s.starId).sort(), [...w.chartFacts.majorsInPalace].sort(), cause);
+    const stars = new Set(palace.stars.map(s => s.starId));
+    if (cause === 'MISSING_CLAUSE') {
+      // Phase 11B (406c87e4), J2:747, added the separately approved solo
+      // Tham Lang + Yang/Tuo/Kong/Jie clause. This Tý chart contains Kình
+      // Dương + Địa Không, not the tứ-mộ Kình Dương or Hỏa/Linh hold.
+      assert.equal(palace.branchId, 1);
+      assert.ok(stars.has('kinh_duong') && stars.has('dia_khong'));
+      assert.ok(['hoa_tinh', 'linh_tinh', 'van_xuong', 'van_khuc', 'ta_phu', 'huu_bat', 'loc_ton'].every(s => !stars.has(s)));
+      const opposite = cast.chart.palaces.find(p => p.branchId === (palace.branchId + 5) % 12 + 1);
+      assert.ok(opposite.stars.every(s => !['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'].includes(s.starId)));
+    } else if (cause === 'UNLIFTED_CONVENTION') {
+      // Scope-008 settles only the old listed-pair negative; later :2
+      // covers the actual Vũ Khúc cohost but Hỏa/Linh excludes it.
+      assert.equal(palace.branchId, 3);
+      assert.ok(['thien_tuong', 'vu_khuc', 'hoa_tinh', 'linh_tinh'].every(s => stars.has(s)));
+    }
+
+    const trace = defaultV3Release.interpretIdentified(w.input, w.selection);
+    assert.equal(trace.traceStatus, 'COMPLETE', cause);
+    assert.equal(trace.response.availability, spec.availability, cause);
+    assert.equal(trace.response.undetermined, spec.availability === 'released' && spec.undetermined.length > 0, cause);
+    assert.equal(trace.response.interpretations.length, spec.served.length, cause);
+    assert.deepEqual(ids(trace.served), ids(spec.served.map(approvedIdentity)), cause);
+    assert.deepEqual(ids(trace.undetermined), ids(spec.undetermined.map(approvedIdentity)), cause);
+    if (cause === 'MISSING_CLAUSE') {
+      const released = artifact.candidates.find(c => c.candidateId === tokenOf(spec.served[0]));
+      assert.deepEqual(trace.response.interpretations, [{ ...released.publicContent, applicability: 'APPLIES', provenance: released.provenance }]);
+    }
+  }
 });
