@@ -111,9 +111,13 @@ export function loadCorrectionHistory({ patch, configPath, cwd = process.cwd() }
   try {
     const head = JSON.parse(git('show', `HEAD:${configPath}`));
     const first = Object.keys(patch.frozenOverrides)[0];
-    if (!(head.frozenOverrides && first in head.frozenOverrides)) return { baseConfig: head, appliedConfig: null };
-    const introducing = git('log', '--format=%H', `-S${first}`, '--', configPath).trim().split('\n').filter(Boolean).pop();
-    if (!introducing) return { baseConfig: null, appliedConfig: null };
+    // Search history even when HEAD has no EOL keys: a complete committed removal
+    // must not be reclassified as an initial, never-applied correction.
+    const introducing = git('log', '--full-history', '--format=%H', `-S${first}`, '--', configPath).trim().split('\n').filter(Boolean).pop();
+    if (!introducing) {
+      if (Object.keys(patch.frozenOverrides).some(f => Object.hasOwn(head.frozenOverrides ?? {}, f))) return { baseConfig: null, appliedConfig: null };
+      return { baseConfig: head, appliedConfig: null };
+    }
     return { baseConfig: JSON.parse(git('show', `${introducing}^:${configPath}`)), appliedConfig: JSON.parse(git('show', `${introducing}:${configPath}`)) };
   } catch { return { baseConfig: null, appliedConfig: null }; }
 }

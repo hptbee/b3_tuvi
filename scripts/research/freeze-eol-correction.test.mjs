@@ -315,6 +315,29 @@ test('L4 history: independent later authorization preserves exact adoption but n
   assert.equal(eolCorrectionHistoryState({ ...fx, appliedConfig, manifest: badManifest }).state, 'INCONSISTENT');
 });
 
+test('L4 history: Git-backed complete removal cannot masquerade as never applied', () => {
+  const fx = appliedFixture(), repo = fs.mkdtempSync(path.join(os.tmpdir(), 'eol-history-removal-'));
+  try {
+    const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+    git('init', '-q', '-b', 'main');
+    const configPath = 'config.json';
+    const commit = config => {
+      fs.writeFileSync(path.join(repo, configPath), JSON.stringify(config, null, 2) + '\n');
+      git('add', configPath);
+      git('-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'SYNTHETIC');
+    };
+    const lookup = () => loadCorrectionHistory({ patch: fx.patch, configPath, cwd: repo });
+    commit(fx.baseConfig);
+    assert.equal(eolCorrectionHistoryState({ ...fx, config: fx.baseConfig, ...lookup() }).state, 'UNAPPLIED');
+    commit(fx.config);
+    assert.equal(eolCorrectionHistoryState({ ...fx, ...lookup() }).state, 'APPLIED');
+    commit(fx.baseConfig); // remove the entire accepted application in a later commit
+    const history = lookup();
+    assert.deepEqual(history.appliedConfig, fx.config, 'history still finds the actual application');
+    assert.equal(eolCorrectionHistoryState({ ...fx, config: fx.baseConfig, ...history }).state, 'INCONSISTENT');
+  } finally { fs.rmSync(repo, { recursive: true, force: true }); }
+});
+
 test('L4c: every inconsistent application is reported with a specific problem', () => {
   const files = Object.keys(read(PATCH).frozenOverrides);
   const cases = {
