@@ -22,24 +22,77 @@ for (const name of readdirSync(here).filter(n => n.endsWith('.test.mjs') && n !=
     if (timed) assert.ok(serialTests.includes(`test/${name}`), `${name} asserts a wall-clock budget: add it to serialTests in scripts/runTests.mjs`);
 }
 
+// Child startup warnings are legitimate buffered stderr. Verify complete output blocks by
+// exact header and payload lines rather than requiring payload adjacent to the header.
+function assertOutputBlocks(text, expected, { allowMissing = false } = {}) {
+    const blocks = new Map();
+    let current;
+    for (const line of text.split(/\r?\n/)) {
+        if (line.startsWith('--- ')) {
+            assert.ok(expected.has(line), `unexpected output header: ${line}`);
+            assert.ok(!blocks.has(line), `duplicate output header: ${line}`);
+            current = [];
+            blocks.set(line, current);
+        } else if (current) {
+            current.push(line);
+        } else {
+            assert.equal(line, '', 'unattributed output before first header');
+        }
+    }
+    for (const [header, payload] of expected) {
+        const lines = blocks.get(header);
+        assert.ok(allowMissing || lines, `missing output header: ${header}`);
+        for (const marker of payload) {
+            if (lines) assert.equal(lines.filter(line => line === marker).length, 1, `missing or duplicated payload ${marker} under ${header}`);
+            for (const [other, otherLines] of blocks) {
+                if (other !== header) assert.ok(!otherLines.includes(marker), `misattributed payload ${marker} under ${other}`);
+            }
+        }
+    }
+    return blocks;
+}
+
 const dir = mkdtempSync(join(tmpdir(), 'b3-pool-'));
 const sink = () => { const chunks = []; return { write: chunk => chunks.push(String(chunk)), text: () => chunks.join('') }; };
 try {
-    const ok = n => { const f = join(dir, `ok${n}.mjs`); writeFileSync(f, `console.log('ok${n}');`); return f; };
+    const ok = n => { const f = join(dir, `ok${n}.mjs`); writeFileSync(f, `console.error('diagnostic${n}'); console.log('ok${n}');`); return f; };
     const bad = join(dir, 'bad.mjs'); writeFileSync(bad, `console.error('boom'); process.exit(3);`);
     const slow = join(dir, 'slow.mjs'); writeFileSync(slow, `setTimeout(() => console.log('slow-finished'), 20000);`);
 
     // All pass: no failure reported, every file's output is present and attributed.
     let out = sink();
-    assert.equal(await runPool([ok(1), ok(2), ok(3), ok(4), ok(5)], 3, out), null);
-    for (let n = 1; n <= 5; n++) assert.match(out.text(), new RegExp(`--- .*ok${n}\.mjs\n.*ok${n}`));
+    const files = [ok(1), ok(2), ok(3), ok(4), ok(5)];
+    const expected = new Map(files.map((file, i) => [`--- ${file}`, [`diagnostic${i + 1}`, `ok${i + 1}`]]));
+    assert.equal(await runPool(files, 3, out), null);
+    assertOutputBlocks(out.text(), expected);
+
+    // The multiline matcher itself must reject missing, duplicate, wrong and
+    // cross-file attribution, even when warnings precede a valid payload.
+    const sample = `--- ${files[0]}\nwarning line 1\nwarning line 2\ndiagnostic1\nok1\n--- ${files[1]}\ndiagnostic2\nok2\n`;
+    const pair = new Map([...expected].slice(0, 2));
+    assertOutputBlocks(sample, pair);
+    for (const invalid of [
+        sample.replace('ok1\n', ''),
+        sample.replace('ok1\n', 'ok1\nok1\n'),
+        sample.replace('ok1\n', '').concat('ok1\n'),
+        sample.replace(`--- ${files[1]}`, `--- ${files[0]}`),
+        sample.replace(`--- ${files[1]}`, `--- ${files[1]} FAILED`),
+        sample.replace(`--- ${files[1]}`, '--- unknown.mjs'),
+        'ok1\n' + sample,
+        sample.slice(0, sample.indexOf(`--- ${files[1]}`)),
+    ]) assert.throws(() => assertOutputBlocks(invalid, pair), assert.AssertionError);
+    const firstBlock = sample.slice(0, sample.indexOf(`--- ${files[1]}`));
+    assertOutputBlocks(firstBlock, pair, { allowMissing: true });
+    assert.throws(() => assertOutputBlocks(firstBlock + 'ok2\n', pair, { allowMissing: true }), assert.AssertionError);
 
     // A failing file is reported with its own exit code and output, and a non-zero result is returned.
     out = sink();
     const failed = await runPool([ok(1), bad, ok(2)], 2, out);
     assert.equal(failed.code, 3);
     assert.match(failed.file, /bad\.mjs$/);
-    assert.match(out.text(), /bad\.mjs FAILED\n[\s\S]*boom/);
+    const failedExpected = new Map([...expected].slice(0, 2).concat([[`--- ${bad} FAILED`, ['boom']]]));
+    const failedBlocks = assertOutputBlocks(out.text(), failedExpected, { allowMissing: true });
+    assert.ok(failedBlocks.has(`--- ${bad} FAILED`), 'failing file output was not reported');
 
     // Fail-fast: a long-running sibling is killed, not waited for.
     out = sink();
