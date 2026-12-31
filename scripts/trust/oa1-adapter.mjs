@@ -135,9 +135,9 @@ export function makeTrustedBase({ repoRoot, revision, trustedRef = 'refs/remotes
             const raw = git(['cat-file', 'commit', row.reviewedCommit], { binary: true });
             if (raw.status !== 0 || createHash('sha256').update(raw.out).digest('hex') !== row.commitSha256) return false;
             const path = row.recordPath;
-            const intro = git(['log', '--first-parent', '--diff-filter=A', '--format=%H', revision, '--', `:(literal)${path}`]);
+            const intro = git(['log', '--first-parent', '--diff-filter=A', '--format=%H', accepted, '--', `:(literal)${path}`]);
             const sha = intro.out.trim();
-            if (intro.status !== 0 || !SHA_RE.test(sha)) return false;
+            if (intro.status !== 0 || !SHA_RE.test(sha) || !isAncestor(sha)) return false;
             const prior = parents(sha)?.[0];
             return !!prior && ancestor(row.reviewedCommit, prior)
                 && parseDotRegister(blobAt(prior, DOT_REGISTER)).some(x => JSON.stringify(x) === JSON.stringify(row));

@@ -396,3 +396,31 @@ test('Dot admission: adding receipts in the decision commit fails closed', async
     f.git('update-ref', 'refs/remotes/origin/main', f.branchHead);
     assert.equal((await f.load(f.branchHead)).report.contracts[D1D6.id].adopted, false);
 });
+
+test('Dot admission: append preserves earlier decisions, never authorizes candidate-only rows', () => {
+    const f = dotFixture();
+    const [a,b] = f.rows;
+    const extra = { ...a, taskSha256: sha('extra task'), turnSha256: sha('extra turn'),
+        receiptSha256: sha('extra receipt'), recordSha256: sha('extra record') };
+    const reader = rows => p => p === DOT_REGISTER ? JSON.stringify(rows) : f.files[p];
+    const check = (candidate, base = [a,b]) => f.evaluate({ readText: reader(candidate), baseReadText: reader(base) });
+    assert.deepEqual(check([a,b,extra]).problems, []);
+    for (const rows of [[a], [b,a], [a,b,a], [{...a, model:'gpt-6-astra'}, b]]) {
+        assert.deepEqual(check(rows).decisions, []);
+    }
+    assert.deepEqual(check([a,b], [a]).decisions, []);
+});
+
+test('Dot admission: a merged side tip cannot pretend two side commits were separate main approvals', async t => {
+    const f = gitFixture(t, true);
+    f.git('checkout', '-qb', 'accepted-main', f.reviewed);
+    f.git('-c', 'commit.gpgsign=false', '-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid',
+        'merge', '--no-ff', '-qm', 'Single acceptance', f.branchHead);
+    const merged = f.git('rev-parse', 'HEAD');
+    f.git('update-ref', 'refs/remotes/origin/main', merged);
+    for (const revision of [f.branchHead, merged]) {
+        const result = (await f.load(revision)).report.contracts[D1D6.id];
+        assert.equal(result.adopted, false);
+        assert.ok(result.problems.some(p => p.code === 'DELEGATED_DOT_RECEIPT_INVALID'));
+    }
+});

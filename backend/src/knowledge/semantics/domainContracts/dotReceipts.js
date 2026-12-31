@@ -40,9 +40,11 @@ export function matchesDotReceipt(a, r, text, analysis, ctx) {
     try {
         if (a.executionHost !== DOT_HOST || a.provider !== null || !DOT_MODELS.includes(a.model)
             || !digest(a.receiptSha256) || typeof ctx.baseReadText !== 'function') return false;
-        const trusted = ctx.baseReadText(DOT_REGISTER);
-        if (typeof trusted !== 'string' || lf(trusted) !== lf(ctx.readText(DOT_REGISTER))) return false;
-        const row = parseDotRegister(trusted).find(x => x.receiptSha256 === a.receiptSha256);
+        const trusted = parseDotRegister(ctx.baseReadText(DOT_REGISTER));
+        const head = parseDotRegister(ctx.readText(DOT_REGISTER));
+        // A future registration may append rows but cannot authorize this decision until trusted.
+        if (!trusted.every((x, i) => JSON.stringify(x) === JSON.stringify(head[i]))) return false;
+        const row = trusted.find(x => x.receiptSha256 === a.receiptSha256);
         return !!row && a.agentId === 'dot-' + row.taskSha256 && row.turnSha256 === a.turnSha256 && row.role === a.role && row.model === a.model
             && row.recordPath === ctx.recordPath && row.recordSha256 === sha256Hex(lf(text))
             && row.resultSha256 === sha256Hex(analysis) && row.reviewedCommit === r.reviewedCommit
