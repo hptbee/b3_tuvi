@@ -14,8 +14,10 @@ const mutate = change => {const copy = structuredClone(input); change(copy); ret
 import { SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as RELEASED_CONTEXTUAL } from '../../backend/test/fixtures/supportingContextualRelease.mjs';
 const releasedIn = (star, palace) => RELEASED_CONTEXTUAL.filter(id => id.startsWith(`P2:${star}:${palace}:`));
 
-const SUPPORTING_CAMPAIGN_CANONICAL_UNITS = 1019;
-const SUPPORTING_CAMPAIGN_RELEASED_UNITS = 1017;
+// Accepted main 0f96d3ff: 65 additional canonical supporting units, of which
+// 61 are released on existing committed reviews. Six remain withheld.
+const SUPPORTING_CAMPAIGN_CANONICAL_UNITS = 1084;
+const SUPPORTING_CAMPAIGN_RELEASED_UNITS = 1078;
 const releasedSupportingInArtifact = input.v3Artifact.candidates.filter(
   c => c.publication === 'released' && input.catalog.some(s => s.starId === c.publicContent?.starId)
 ).length;
@@ -31,6 +33,14 @@ test('current 79-identity and 948-cell census is deterministic and preserves gen
   assert.equal(result.totals.contextualCanonicalUnits, input.v3Packet.records.filter(r=>input.catalog.some(s=>s.starId===r.publicContent.starId)).length);
   assert.equal(result.totals.contextualCanonicalUnits, SUPPORTING_CAMPAIGN_CANONICAL_UNITS);
   assert.equal(result.totals.contextualReleasedUnits, SUPPORTING_CAMPAIGN_RELEASED_UNITS);
+  const withheld = result.cells.flatMap(cell=>cell.canonicalUnitIds.filter(id=>!cell.releasedUnitIds.includes(id))).sort();
+  assert.deepEqual(withheld, ['P2:linh_tinh:phuc_duc:3', 'P2:loc_ton:dien_trach:1', 'P2:loc_ton:tu_tuc:2',
+    'P2:van_khuc:tai_bach:3', 'P2:van_khuc:tai_bach:4', 'P3:formation:tai_loc_giap_ma:1']);
+  for(const id of withheld){
+    const record=input.v3Packet.records.find(r=>r.definition.unitId===id);
+    assert.ok(record,id);
+    assert.equal(input.v3Artifact.candidates.find(c=>c.candidateId===record.starId)?.publication,'withheld',id);
+  }
   assert.equal(new Set(result.cells.map(cell => `${cell.starId}:${cell.palaceId}`)).size, 948);
   assert.equal(serializeCampaign(result), serializeCampaign(buildSupportingCampaign(input)));
   const target = fileURLToPath(new URL('../../docs/engineering/supporting-campaign/inventory.generated.json', import.meta.url));

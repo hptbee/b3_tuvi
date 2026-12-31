@@ -74,6 +74,9 @@ test('covered() matches dirs by prefix, files exactly, and not by sibling-name p
     assert.ok(covered('backend/src/knowledge/semantics/domainContracts/authority.js', manifest));
     assert.ok(covered('./scripts\\trust/trust-roots.json', manifest));
     assert.ok(!covered('scripts/trustworthy/x.js', manifest));
+    assert.ok(covered('scripts/evaluation/phase9ADiagnosisWorker.mjs', manifest));
+    assert.ok(!covered('scripts/evaluation/phase9ADiagnosisWorker.mjs.bak', manifest));
+    assert.ok(!covered('scripts/evaluation/unrelatedWorker.mjs', manifest));
     assert.ok(!covered('backend/src/app.jsx', manifest));
     assert.ok(isImmutableRecord('docs/planning/adoption/M3-D3.adoption.json', manifest));
 });

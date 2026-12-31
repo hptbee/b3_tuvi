@@ -29,6 +29,7 @@ import {
     MAJOR_LEVELC_DERIVED_UNIT_IDS,
 } from '../src/knowledge/v3Release/v3Content.js';
 import { personalPredictionHits } from '../src/knowledge/semantics/personalPrediction.js';
+import { trineDisclosureOf, trineDisclosureFindings } from './fixtures/supportingContextualRelease.mjs';
 import {
     DERIVED_MAJOR_BASIS_SCHEMA,
     DERIVED_MAJOR_CELL_KEYS,
@@ -53,61 +54,7 @@ const V3_ARTIFACT_PATH = path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v
 const BASELINE_PATH = path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json');
 const DERIVED_HELPER_PATH = path.join(REPO_ROOT, 'backend/src/interpretation/derivedMajorBasis.js');
 
-const ADVERSE = new Set(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep']);
-const HARD_DECISION = /^MDC-P2SETS\/1#P2-(KIAN|SISHA|SHA)$/;
-const OPPOSITE = /đối cung|xung chiếu|cung đối diện/iu;
-const TRINE = /tam hợp|tam phương/iu;
-const NOT_EVALUATED = /không (?:được )?(?:tự động )?(?:xét|đánh giá|tính)|chưa (?:được )?(?:tự động )?(?:xét|đánh giá|tính)|không loại trừ|không thuộc điều kiện|nằm ngoài phạm vi/iu;
 const HAN_RE = /\p{Script=Han}/u;
-
-const nodes = (n) => (
-    !n || typeof n !== 'object'
-        ? []
-        : Array.isArray(n)
-            ? n.flatMap(nodes)
-            : [...(typeof n.op === 'string' ? [n] : []), ...Object.values(n).flatMap(nodes)]
-);
-const sentences = (s) => (typeof s === 'string' ? s.split(/(?<=[.;:!?])\s+/u) : []);
-
-function trineDisclosureOf(record) {
-    const d = record.definition;
-    if (!/^P2:/.test(d?.unitId ?? '')) return null;
-    const palace = d.anchors?.functionPalaceId;
-    const all = nodes([d.condition, d.exclusion]);
-    if (!all.some((n) => n.op === 'star_present' && n.target === palace && ADVERSE.has(n.starId))) return null;
-    const subjectStar = d.unitId.split(':')[1] ?? '';
-    const exclAdverse = nodes([d.exclusion]).some(
-        (n) => n.op === 'star_present' && n.target === palace && ADVERSE.has(n.starId),
-    );
-    const condOtherAdverse = nodes([d.condition]).some(
-        (n) => n.op === 'star_present' && n.target === palace && ADVERSE.has(n.starId) && n.starId !== subjectStar,
-    );
-    if (ADVERSE.has(subjectStar) && !exclAdverse && !condOtherAdverse) return null;
-    if (all.some((n) => n.op === 'tam_phuong_tu_chinh' && (n.starIds ?? []).some((s) => ADVERSE.has(s)))) return null;
-    const text = [record.publicContent?.exclusionVi, record.publicContent?.conditionVi].flatMap(sentences);
-    return {
-        unitId: d.unitId,
-        hard: (record.editorialDefinition?.servedUnder?.decisions ?? []).some((k) => HARD_DECISION.test(k)),
-        opposite: text.some((s) => OPPOSITE.test(s)),
-        trine: text.some((s) => TRINE.test(s) && NOT_EVALUATED.test(s)),
-    };
-}
-
-function trineDisclosureFindings(records, baselineIds) {
-    const base = new Set(baselineIds);
-    const hard = [];
-    const offenders = [];
-    for (const r of records) {
-        const v = trineDisclosureOf(r);
-        if (!v || (v.opposite && v.trine)) continue;
-        (v.hard ? hard : offenders).push(v.unitId);
-    }
-    return {
-        hard: hard.sort(),
-        offenders: offenders.sort(),
-        newOffenders: offenders.filter((u) => !base.has(u)).sort(),
-    };
-}
 
 function walkJsFiles(absDir) {
     const out = [];

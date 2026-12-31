@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import os from 'node:os';
 
 import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { prepareFormationChart } from '../src/knowledge/semantics/formationsV3/chartFacts.js';
@@ -40,7 +42,7 @@ import {
 } from '../src/knowledge/semantics/formationsV3/scope006FormationReadiness.js';
 import { ALL_DECISION_KEYS, CONTRACTS, DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { V2_SCOPE_EXTENSIONS } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
-import { DECISION_LANES } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { DECISION_LANES, activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
 import {
     SCOPE006_KEY_SUFFIXES,
     SCOPE006_STAGED_KEYS,
@@ -66,15 +68,96 @@ import {
     parseScope006DecisionKey,
     resolveScope006DecisionKey,
 } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
-import { createV3Interpreter, defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
+import { createV3Interpreter, defaultV3Release, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_V2_BASE } from '../src/knowledge/v3Release/v3Runtime.js';
 import { releasedChartReadings } from '../src/knowledge/v3Release/v3ChartReadings.js';
 import { normalizeChartReadings } from '../../frontend/src/tuvi/chartReadings.js';
 import { UNVERIFIED_SOURCE_NOTE } from '../../frontend/src/tuvi/publicProvenance.js';
 import { verifyPhase5bRemediationPacket } from '../../docs/engineering/release-preparation/phase5b-formation-remediation/verify.mjs';
-import { verifyPhase5cPackage } from '../../docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/verify.mjs';
+
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ENGINE_PROVENANCE = Object.freeze({ kind: 'ENGINE_CAST' });
+
+const PHASE5C_VERIFIER = 'docs/engineering/release-preparation/phase5c-domain-editorial-and-lifecycle/verify.mjs';
+// Last update to the historical verifier was integrated in #1184 on this exact
+// Scope-008 adoption commit. Scope-009 is intentionally unauthorized in its
+// historical context. Never remove or edit that verifier to admit a later scope.
+const PHASE5C_SCOPE008_SNAPSHOT = 'a4d1dd919f99771bd0484d9f01517e79edc9de9e';
+const PHASE5C_VERIFIER_SHA = 'd444fd3af00eea8e38ba833483ed6bc7936876001022f58ad80a94e6263bf14a';
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+function verifyHistoricalPhase5cPackage() {
+    const git = (...args) => execFileSync('git', ['--no-replace-objects', '-c', 'core.commitGraph=false', ...args], {
+        cwd: REPO_ROOT, stdio: ['ignore','pipe','pipe'], maxBuffer: 16 * 1024 * 1024, timeout: 120000,
+    });
+    assert.equal(git('rev-parse', PHASE5C_SCOPE008_SNAPSHOT+'^{commit}').toString().trim(), PHASE5C_SCOPE008_SNAPSHOT);
+    git('merge-base', '--is-ancestor', PHASE5C_SCOPE008_SNAPSHOT, 'HEAD');
+    assert.equal(sha(git('show', PHASE5C_SCOPE008_SNAPSHOT+':'+PHASE5C_VERIFIER)), PHASE5C_VERIFIER_SHA);
+    const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-phase5c-snapshot-'));
+    const snapshot = path.join(parent, 'repo');
+    let added = false, linked = false;
+    const depPath = path.join(snapshot, 'backend','node_modules');
+    try {
+        git('-c','core.autocrlf=false','worktree','add','--detach','--quiet',snapshot,PHASE5C_SCOPE008_SNAPSHOT);
+        added = true;
+        assert.equal(sha(fs.readFileSync(path.join(snapshot,PHASE5C_VERIFIER))), PHASE5C_VERIFIER_SHA);
+        assert.equal(fs.existsSync(path.join(snapshot,'docs/planning/adoption/v2/AUTHORITY_V2.scope-009.json')),false);
+        // The backend lock is identical at this snapshot. Reuse only the local
+        // locked dependencies, never source modules or live campaign data.
+        for (const file of ['backend/package.json','backend/package-lock.json']) {
+            const historical = git('show', PHASE5C_SCOPE008_SNAPSHOT+':'+file);
+            assert.deepEqual(historical,git('show','HEAD:'+file),file);
+            // These package JSON files have normal checkout EOL semantics.
+            const lf = root => fs.readFileSync(path.join(root,file),'utf8').replaceAll('\r\n','\n');
+            assert.equal(lf(snapshot),lf(REPO_ROOT),file);
+        }
+        fs.symlinkSync(path.join(REPO_ROOT,'backend','node_modules'),depPath,'junction');
+        linked = true;
+        const output = execFileSync(process.execPath, [path.join(snapshot,PHASE5C_VERIFIER)], {
+            cwd: snapshot, encoding:'utf8', stdio:['ignore','pipe','pipe'], maxBuffer:16*1024*1024, timeout:120000,
+        });
+        return JSON.parse(output);
+    } finally {
+        // Remove only the test-owned junction, then the isolated Git checkout.
+        if (linked) fs.unlinkSync(depPath);
+        if (added) git('worktree','remove','--force',snapshot);
+        fs.rmSync(parent,{recursive:true,force:true});
+    }
+}
+function verifyLiveScope009() {
+    const git = (...args) => execFileSync('git', ['--no-replace-objects','-c','core.commitGraph=false',...args], {
+        cwd:REPO_ROOT,stdio:['ignore','pipe','pipe'],maxBuffer:16*1024*1024,
+    });
+    // The accepted Scope-009 adoption and base-move are separate from that
+    // historical package. The live loader independently checks immutable pins,
+    // reviewed evidence, authority scope and the selected accepted Git base.
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE,'74af4ae876120e995cf869c94bcddac5d2725d35');
+    git('merge-base','--is-ancestor',V3_DOMAIN_AUTHORITY_V2_BASE,'HEAD');
+    const names = fs.readdirSync(path.join(REPO_ROOT,'docs/planning/adoption/v2'))
+        .filter(name=>/^AUTHORITY_V2\.scope-\d{3}\.json$/.test(name)).sort();
+    assert.deepEqual(names,V2_SCOPE_EXTENSIONS.map(p=>path.basename(p.path)).sort());
+    const pin = V2_SCOPE_EXTENSIONS.find(p=>p.path.endsWith('AUTHORITY_V2.scope-009.json'));
+    assert.equal(pin?.sha256,'cfe4d98fc76427ac30ff4e6e0967413b97e69ab946ebf47fb0171f6aae4c670b');
+    // AUTHORITY_V2 pins bind LF-normalized JSON (not FULL_FILE_BYTES).
+    const bytes = Buffer.from(fs.readFileSync(path.join(REPO_ROOT,pin.path),'utf8').replaceAll('\r\n','\n'),'utf8');
+    assert.equal(sha(bytes),pin.sha256);
+    assert.deepEqual(bytes,git('show',V3_DOMAIN_AUTHORITY_V2_BASE+':'+pin.path));
+    const capability = loadPublishedDomainAuthority(REPO_ROOT);
+    assert.ok(capability,'live Scope-009 authority');
+    const active = activeDecisions(capability);
+    const newKeys = [
+        'MDC-SCOPE009-FORM/1#S9-HOIHOP-TPTC','MDC-SCOPE009-FORM/1#S9-PREFACE-BREAKERS',
+        'MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON','MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED',
+        'MDC-SCOPE009-FORM/1#S9-COMBO19-MENH-ANCHOR',
+        'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01','MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-PEER-01',
+        'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01','MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-NEGCTRL-01',
+        'MDC-MENH-RULE-E-NONNET/1#OD-MENH-RULE-E-NONNET-01','MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01',
+        'MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01',
+    ];
+    assert.deepEqual(JSON.parse(bytes).contracts.flatMap(c=>c.decisions.map(d=>c.contractId+'#'+d)).sort(),[...newKeys].sort());
+    for (const key of newKeys) assert.ok(active.has(key),key);
+    assert.equal(active.size,86);
+}
+
 
 const SIM_ALL_SCOPE006 = Object.freeze({
     d1Brightness: true,
@@ -470,11 +553,12 @@ test('Req 7: 5+5 formation fixes, preserved FD-P57/FD-P58, Ming W1 combo_57/comb
     const df2Def = FORMATION_DEFINITIONS_W1_EXT_33.find((d) => d.definitionId === 'W3-DISP-24-DINGFU_02');
     assert.deepEqual(df2Def.anchors, ['menh', 'tai_bach']);
 
-    // 5. Phase 5B & Phase 5C handoff packet verifiers pass
+    // 5. Phase 5B remains live. Phase 5C's exact historical Scope-008
+    // verifier runs against its own accepted commit, not the evolved live tree.
     const pktRes = verifyPhase5bRemediationPacket();
     assert.equal(pktRes.ok, true);
-    const p5cRes = verifyPhase5cPackage();
-    assert.equal(p5cRes.ok, true);
+    assert.equal(verifyHistoricalPhase5cPackage().ok, true);
+    verifyLiveScope009();
 });
 
 test('Req 8 (F03): Scope-006 v1/v2 contract key wiring, 29-definition profiles, pure evaluateScope006GatePolicy, and fail-closed authority gates', () => {

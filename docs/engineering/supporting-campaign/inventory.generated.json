@@ -23,8 +23,8 @@
     },
     "contextualAuthoredPrivateProposals": 9,
     "contextualCompiledSourceUnits": 13,
-    "contextualCanonicalUnits": 1019,
-    "contextualReleasedUnits": 1017,
+    "contextualCanonicalUnits": 1084,
+    "contextualReleasedUnits": 1078,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
   },
@@ -5013,10 +5013,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:kinh_duong:quan_loc:1"
+        "P2:kinh_duong:quan_loc:1",
+        "P2:kinh_duong:quan_loc:2"
       ],
       "releasedUnitIds": [
-        "P2:kinh_duong:quan_loc:1"
+        "P2:kinh_duong:quan_loc:1",
+        "P2:kinh_duong:quan_loc:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -5079,10 +5081,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:kinh_duong:tat_ach:1"
+        "P2:kinh_duong:tat_ach:1",
+        "P2:kinh_duong:tat_ach:2"
       ],
       "releasedUnitIds": [
-        "P2:kinh_duong:tat_ach:1"
+        "P2:kinh_duong:tat_ach:1",
+        "P2:kinh_duong:tat_ach:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -5213,10 +5217,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:da_la:phu_mau:1"
+        "P2:da_la:phu_mau:1",
+        "P2:da_la:phu_mau:2",
+        "P2:da_la:phu_mau:3"
       ],
       "releasedUnitIds": [
-        "P2:da_la:phu_mau:1"
+        "P2:da_la:phu_mau:1",
+        "P2:da_la:phu_mau:2",
+        "P2:da_la:phu_mau:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -5261,10 +5269,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:da_la:dien_trach:1"
+        "P2:da_la:dien_trach:1",
+        "P2:da_la:dien_trach:2",
+        "P2:da_la:dien_trach:3"
       ],
       "releasedUnitIds": [
-        "P2:da_la:dien_trach:1"
+        "P2:da_la:dien_trach:1",
+        "P2:da_la:dien_trach:2",
+        "P2:da_la:dien_trach:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -5281,10 +5293,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:da_la:quan_loc:1"
+        "P2:da_la:quan_loc:1",
+        "P2:da_la:quan_loc:2"
       ],
       "releasedUnitIds": [
-        "P2:da_la:quan_loc:1"
+        "P2:da_la:quan_loc:1",
+        "P2:da_la:quan_loc:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -5485,10 +5499,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:hoa_tinh:phu_mau:1"
+        "P2:hoa_tinh:phu_mau:1",
+        "P2:hoa_tinh:phu_mau:2"
       ],
       "releasedUnitIds": [
-        "P2:hoa_tinh:phu_mau:1"
+        "P2:hoa_tinh:phu_mau:1",
+        "P2:hoa_tinh:phu_mau:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -5525,10 +5541,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:hoa_tinh:dien_trach:1"
+        "P2:hoa_tinh:dien_trach:1",
+        "P2:hoa_tinh:dien_trach:2",
+        "P2:hoa_tinh:dien_trach:3"
       ],
       "releasedUnitIds": [
-        "P2:hoa_tinh:dien_trach:1"
+        "P2:hoa_tinh:dien_trach:1",
+        "P2:hoa_tinh:dien_trach:2",
+        "P2:hoa_tinh:dien_trach:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -5589,10 +5609,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:hoa_tinh:thien_di:1"
+        "P2:hoa_tinh:thien_di:1",
+        "P2:hoa_tinh:thien_di:2",
+        "P2:hoa_tinh:thien_di:3"
       ],
       "releasedUnitIds": [
-        "P2:hoa_tinh:thien_di:1"
+        "P2:hoa_tinh:thien_di:1",
+        "P2:hoa_tinh:thien_di:2",
+        "P2:hoa_tinh:thien_di:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -5763,10 +5787,15 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:linh_tinh:phuc_duc:1"
+        "P2:linh_tinh:phuc_duc:1",
+        "P2:linh_tinh:phuc_duc:2",
+        "P2:linh_tinh:phuc_duc:3",
+        "P2:linh_tinh:phuc_duc:4"
       ],
       "releasedUnitIds": [
-        "P2:linh_tinh:phuc_duc:1"
+        "P2:linh_tinh:phuc_duc:1",
+        "P2:linh_tinh:phuc_duc:2",
+        "P2:linh_tinh:phuc_duc:4"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -6221,10 +6250,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:dia_kiep:menh:2"
+        "P2:dia_kiep:menh:2",
+        "P2:dia_kiep:menh:3"
       ],
       "releasedUnitIds": [
-        "P2:dia_kiep:menh:2"
+        "P2:dia_kiep:menh:2",
+        "P2:dia_kiep:menh:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -10105,11 +10136,15 @@
       "canonicalUnitIds": [
         "P2:loc_ton:menh:1",
         "P3:formation:luong_trung_hoa_cai:1",
+        "P3:formation:am_loc:1",
+        "P3:formation:kinh_da_giap_menh:1",
         "P2:loc_ton:menh:3"
       ],
       "releasedUnitIds": [
         "P2:loc_ton:menh:1",
         "P3:formation:luong_trung_hoa_cai:1",
+        "P3:formation:am_loc:1",
+        "P3:formation:kinh_da_giap_menh:1",
         "P2:loc_ton:menh:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
@@ -10129,10 +10164,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:loc_ton:phu_mau:1"
+        "P2:loc_ton:phu_mau:1",
+        "P2:loc_ton:phu_mau:2"
       ],
       "releasedUnitIds": [
-        "P2:loc_ton:phu_mau:1"
+        "P2:loc_ton:phu_mau:1",
+        "P2:loc_ton:phu_mau:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -10151,10 +10188,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:loc_ton:phuc_duc:1"
+        "P2:loc_ton:phuc_duc:1",
+        "P2:loc_ton:phuc_duc:2",
+        "P2:loc_ton:phuc_duc:3"
       ],
       "releasedUnitIds": [
-        "P2:loc_ton:phuc_duc:1"
+        "P2:loc_ton:phuc_duc:1",
+        "P2:loc_ton:phuc_duc:2",
+        "P2:loc_ton:phuc_duc:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -10176,10 +10217,14 @@
       },
       "canonicalUnitIds": [
         "P2:loc_ton:dien_trach:1",
-        "P2:loc_ton:dien_trach:2"
+        "P2:loc_ton:dien_trach:2",
+        "P2:loc_ton:dien_trach:3",
+        "P2:loc_ton:dien_trach:4"
       ],
       "releasedUnitIds": [
-        "P2:loc_ton:dien_trach:2"
+        "P2:loc_ton:dien_trach:2",
+        "P2:loc_ton:dien_trach:3",
+        "P2:loc_ton:dien_trach:4"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -10220,10 +10265,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:loc_ton:no_boc:1"
+        "P2:loc_ton:no_boc:1",
+        "P2:loc_ton:no_boc:2",
+        "P2:loc_ton:no_boc:3"
       ],
       "releasedUnitIds": [
-        "P2:loc_ton:no_boc:1"
+        "P2:loc_ton:no_boc:1",
+        "P2:loc_ton:no_boc:2",
+        "P2:loc_ton:no_boc:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -10242,10 +10291,12 @@
         ]
       },
       "canonicalUnitIds": [
-        "P2:loc_ton:thien_di:1"
+        "P2:loc_ton:thien_di:1",
+        "P2:loc_ton:thien_di:2"
       ],
       "releasedUnitIds": [
-        "P2:loc_ton:thien_di:1"
+        "P2:loc_ton:thien_di:1",
+        "P2:loc_ton:thien_di:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -10265,10 +10316,16 @@
         ]
       },
       "canonicalUnitIds": [
-        "P2:loc_ton:tat_ach:1"
+        "P2:loc_ton:tat_ach:1",
+        "P2:loc_ton:tat_ach:2",
+        "P2:loc_ton:tat_ach:3",
+        "P2:loc_ton:tat_ach:4"
       ],
       "releasedUnitIds": [
-        "P2:loc_ton:tat_ach:1"
+        "P2:loc_ton:tat_ach:1",
+        "P2:loc_ton:tat_ach:2",
+        "P2:loc_ton:tat_ach:3",
+        "P2:loc_ton:tat_ach:4"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -10287,10 +10344,12 @@
         ]
       },
       "canonicalUnitIds": [
-        "P2:loc_ton:tai_bach:1"
+        "P2:loc_ton:tai_bach:1",
+        "P2:loc_ton:tai_bach:2"
       ],
       "releasedUnitIds": [
-        "P2:loc_ton:tai_bach:1"
+        "P2:loc_ton:tai_bach:1",
+        "P2:loc_ton:tai_bach:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -10309,10 +10368,13 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:loc_ton:tu_tuc:1"
+        "P2:loc_ton:tu_tuc:1",
+        "P2:loc_ton:tu_tuc:2",
+        "P2:loc_ton:tu_tuc:3"
       ],
       "releasedUnitIds": [
-        "P2:loc_ton:tu_tuc:1"
+        "P2:loc_ton:tu_tuc:1",
+        "P2:loc_ton:tu_tuc:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13349,10 +13411,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:van_xuong:dien_trach:1"
+        "P2:van_xuong:dien_trach:1",
+        "P2:van_xuong:dien_trach:2"
       ],
       "releasedUnitIds": [
-        "P2:van_xuong:dien_trach:1"
+        "P2:van_xuong:dien_trach:1",
+        "P2:van_xuong:dien_trach:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13413,10 +13477,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:van_xuong:thien_di:1"
+        "P2:van_xuong:thien_di:1",
+        "P2:van_xuong:thien_di:2"
       ],
       "releasedUnitIds": [
-        "P2:van_xuong:thien_di:1"
+        "P2:van_xuong:thien_di:1",
+        "P2:van_xuong:thien_di:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13433,10 +13499,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:van_xuong:tat_ach:1"
+        "P2:van_xuong:tat_ach:1",
+        "P2:van_xuong:tat_ach:2",
+        "P2:van_xuong:tat_ach:3"
       ],
       "releasedUnitIds": [
-        "P2:van_xuong:tat_ach:1"
+        "P2:van_xuong:tat_ach:1",
+        "P2:van_xuong:tat_ach:2",
+        "P2:van_xuong:tat_ach:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13571,10 +13641,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:van_khuc:phu_mau:1"
+        "P2:van_khuc:phu_mau:1",
+        "P2:van_khuc:phu_mau:2"
       ],
       "releasedUnitIds": [
-        "P2:van_khuc:phu_mau:1"
+        "P2:van_khuc:phu_mau:1",
+        "P2:van_khuc:phu_mau:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13683,10 +13755,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:van_khuc:thien_di:1"
+        "P2:van_khuc:thien_di:1",
+        "P2:van_khuc:thien_di:2",
+        "P2:van_khuc:thien_di:3"
       ],
       "releasedUnitIds": [
-        "P2:van_khuc:thien_di:1"
+        "P2:van_khuc:thien_di:1",
+        "P2:van_khuc:thien_di:2",
+        "P2:van_khuc:thien_di:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13730,7 +13806,9 @@
       },
       "canonicalUnitIds": [
         "P2:van_khuc:tai_bach:1",
-        "P2:van_khuc:tai_bach:2"
+        "P2:van_khuc:tai_bach:2",
+        "P2:van_khuc:tai_bach:3",
+        "P2:van_khuc:tai_bach:4"
       ],
       "releasedUnitIds": [
         "P2:van_khuc:tai_bach:1",
@@ -13821,6 +13899,7 @@
       "canonicalUnitIds": [
         "P2:ta_phu:menh:1",
         "P3:formation:phu_bat_giap_menh:1",
+        "P3:formation:ta_huu_dong_cung:1",
         "P2:ta_phu:menh:2",
         "P2:ta_phu:menh:3",
         "P2:ta_phu:menh:4"
@@ -13828,6 +13907,7 @@
       "releasedUnitIds": [
         "P2:ta_phu:menh:1",
         "P3:formation:phu_bat_giap_menh:1",
+        "P3:formation:ta_huu_dong_cung:1",
         "P2:ta_phu:menh:2",
         "P2:ta_phu:menh:3",
         "P2:ta_phu:menh:4"
@@ -13847,10 +13927,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:ta_phu:phu_mau:1"
+        "P2:ta_phu:phu_mau:1",
+        "P2:ta_phu:phu_mau:2",
+        "P2:ta_phu:phu_mau:3"
       ],
       "releasedUnitIds": [
-        "P2:ta_phu:phu_mau:1"
+        "P2:ta_phu:phu_mau:1",
+        "P2:ta_phu:phu_mau:2",
+        "P2:ta_phu:phu_mau:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13889,10 +13973,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:ta_phu:dien_trach:1"
+        "P2:ta_phu:dien_trach:1",
+        "P2:ta_phu:dien_trach:2"
       ],
       "releasedUnitIds": [
-        "P2:ta_phu:dien_trach:1"
+        "P2:ta_phu:dien_trach:1",
+        "P2:ta_phu:dien_trach:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13957,10 +14043,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:ta_phu:thien_di:1"
+        "P2:ta_phu:thien_di:1",
+        "P2:ta_phu:thien_di:2"
       ],
       "releasedUnitIds": [
-        "P2:ta_phu:thien_di:1"
+        "P2:ta_phu:thien_di:1",
+        "P2:ta_phu:thien_di:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13977,10 +14065,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:ta_phu:tat_ach:1"
+        "P2:ta_phu:tat_ach:1",
+        "P2:ta_phu:tat_ach:2",
+        "P2:ta_phu:tat_ach:3"
       ],
       "releasedUnitIds": [
-        "P2:ta_phu:tat_ach:1"
+        "P2:ta_phu:tat_ach:1",
+        "P2:ta_phu:tat_ach:2",
+        "P2:ta_phu:tat_ach:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -13998,11 +14090,13 @@
       },
       "canonicalUnitIds": [
         "P2:ta_phu:tai_bach:1",
-        "P2:ta_phu:tai_bach:2"
+        "P2:ta_phu:tai_bach:2",
+        "P2:ta_phu:tai_bach:3"
       ],
       "releasedUnitIds": [
         "P2:ta_phu:tai_bach:1",
-        "P2:ta_phu:tai_bach:2"
+        "P2:ta_phu:tai_bach:2",
+        "P2:ta_phu:tai_bach:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14020,11 +14114,15 @@
       },
       "canonicalUnitIds": [
         "P2:ta_phu:tu_tuc:1",
-        "P2:ta_phu:tu_tuc:3"
+        "P2:ta_phu:tu_tuc:3",
+        "P2:ta_phu:tu_tuc:4",
+        "P2:ta_phu:tu_tuc:5"
       ],
       "releasedUnitIds": [
         "P2:ta_phu:tu_tuc:1",
-        "P2:ta_phu:tu_tuc:3"
+        "P2:ta_phu:tu_tuc:3",
+        "P2:ta_phu:tu_tuc:4",
+        "P2:ta_phu:tu_tuc:5"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14063,10 +14161,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:ta_phu:huynh_de:1"
+        "P2:ta_phu:huynh_de:1",
+        "P2:ta_phu:huynh_de:2",
+        "P2:ta_phu:huynh_de:3"
       ],
       "releasedUnitIds": [
-        "P2:ta_phu:huynh_de:1"
+        "P2:ta_phu:huynh_de:1",
+        "P2:ta_phu:huynh_de:2",
+        "P2:ta_phu:huynh_de:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14107,10 +14209,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:huu_bat:phu_mau:1"
+        "P2:huu_bat:phu_mau:1",
+        "P2:huu_bat:phu_mau:2",
+        "P2:huu_bat:phu_mau:3"
       ],
       "releasedUnitIds": [
-        "P2:huu_bat:phu_mau:1"
+        "P2:huu_bat:phu_mau:1",
+        "P2:huu_bat:phu_mau:2",
+        "P2:huu_bat:phu_mau:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14127,10 +14233,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:huu_bat:phuc_duc:1"
+        "P2:huu_bat:phuc_duc:1",
+        "P2:huu_bat:phuc_duc:2",
+        "P2:huu_bat:phuc_duc:3"
       ],
       "releasedUnitIds": [
-        "P2:huu_bat:phuc_duc:1"
+        "P2:huu_bat:phuc_duc:1",
+        "P2:huu_bat:phuc_duc:2",
+        "P2:huu_bat:phuc_duc:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14189,10 +14299,12 @@
         ]
       },
       "canonicalUnitIds": [
-        "P2:huu_bat:no_boc:1"
+        "P2:huu_bat:no_boc:1",
+        "P2:huu_bat:no_boc:2"
       ],
       "releasedUnitIds": [
-        "P2:huu_bat:no_boc:1"
+        "P2:huu_bat:no_boc:1",
+        "P2:huu_bat:no_boc:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14209,10 +14321,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:huu_bat:thien_di:1"
+        "P2:huu_bat:thien_di:1",
+        "P2:huu_bat:thien_di:2"
       ],
       "releasedUnitIds": [
-        "P2:huu_bat:thien_di:1"
+        "P2:huu_bat:thien_di:1",
+        "P2:huu_bat:thien_di:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14229,10 +14343,12 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:huu_bat:tat_ach:1"
+        "P2:huu_bat:tat_ach:1",
+        "P2:huu_bat:tat_ach:2"
       ],
       "releasedUnitIds": [
-        "P2:huu_bat:tat_ach:1"
+        "P2:huu_bat:tat_ach:1",
+        "P2:huu_bat:tat_ach:2"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14250,11 +14366,13 @@
       },
       "canonicalUnitIds": [
         "P2:huu_bat:tai_bach:1",
-        "P2:huu_bat:tai_bach:2"
+        "P2:huu_bat:tai_bach:2",
+        "P2:huu_bat:tai_bach:3"
       ],
       "releasedUnitIds": [
         "P2:huu_bat:tai_bach:1",
-        "P2:huu_bat:tai_bach:2"
+        "P2:huu_bat:tai_bach:2",
+        "P2:huu_bat:tai_bach:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14271,10 +14389,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:huu_bat:tu_tuc:1"
+        "P2:huu_bat:tu_tuc:1",
+        "P2:huu_bat:tu_tuc:2",
+        "P2:huu_bat:tu_tuc:3"
       ],
       "releasedUnitIds": [
-        "P2:huu_bat:tu_tuc:1"
+        "P2:huu_bat:tu_tuc:1",
+        "P2:huu_bat:tu_tuc:2",
+        "P2:huu_bat:tu_tuc:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -14313,10 +14435,14 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:huu_bat:huynh_de:1"
+        "P2:huu_bat:huynh_de:1",
+        "P2:huu_bat:huynh_de:2",
+        "P2:huu_bat:huynh_de:3"
       ],
       "releasedUnitIds": [
-        "P2:huu_bat:huynh_de:1"
+        "P2:huu_bat:huynh_de:1",
+        "P2:huu_bat:huynh_de:2",
+        "P2:huu_bat:huynh_de:3"
       ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
@@ -24188,7 +24314,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "07684f1b4316856817796608a7f265abc2bf0abe22f2dc246abe0e8d49b0e64a",
-    "effectiveV3PacketSha256": "69ee816df44568a2a67c08e2c3fb07099f98ecd7a2d8b5b542091131e1fc10b7",
+    "effectiveV3PacketSha256": "2e114aebd94aa9b46b257d88e0f886266c96875d5ff8f2416cd0cb04a7744f79",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -24220,11 +24346,11 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "1b14fba7dc0239415b257cc3c80e23f1048242c97a7481185ea8c6ab4a9fec8a"
+        "sha256": "74a5fd6bcd4b890a8f4a15e1ab960560650f2974ba0547bac9dbc2a4de235deb"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "sha256": "ff04bae40aac495d7c2b244086dc57b0906eaf2cd980b068fe7f50c197ee9690"
+        "sha256": "70d4832728d58c551f6c223ea335e04159299963b930c9b3b3444b7da4f71d60"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-context-registry-pins.v1.json",
@@ -24272,7 +24398,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "2af76b79e7bc19d9cba648cf08896d5609eaa2d0eedcbb7afdada0e48f4aa3e2"
+        "sha256": "1f1dde39029863b85e0c2e52deff1a43a78d00915bd3d85cd879e8dcc2503840"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",

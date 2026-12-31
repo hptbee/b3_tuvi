@@ -29,6 +29,8 @@ import {
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
 import { TREE_LIMITS, resolveExtAstContext } from '../src/knowledge/semantics/formationsV3/catalogW1Ext.js';
 import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
+import { P3_FORMATION_UNIT_IDS, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { V3_COMMITTED_RELEASED_DIGESTS } from './fixtures/v3CommittedRelease.mjs';
 import { castWitnessChart } from '../private/formationsV3Ext/index.js';
 import {
     prepareFormationChartV3Ext,
@@ -775,7 +777,22 @@ test('formation-master-inventory.v1.json reconciles 92 formations, 10 RELEASED, 
     const v3P3 = rel.candidates
         .map((c) => ({ unitId: Buffer.from(c.candidateId.replace(/^v3u-/, ''), 'base64').toString('utf8'), publication: c.publication }))
         .filter((x) => x.unitId.startsWith('P3:'));
-    assert.equal(v3P3.filter((x) => x.publication === 'released').length, 28);
+    assert.deepEqual(v3P3.map(x => x.unitId).sort(), [...P3_FORMATION_UNIT_IDS].sort());
+    const liveReleased = v3P3.filter((x) => x.publication === 'released');
+    // The prior 28 released units at 6b8387a0 were unchanged by Phase 12C (f87d22b4),
+    // which registered and independently approved W3-W1-COMBO_58. Preserve that
+    // historical subset while checking the one exact additional live release.
+    const phase12c = 'P3:formation:kinh_da_giap_menh:1';
+    assert.equal(liveReleased.filter(x => x.unitId !== phase12c).length, 28);
+    assert.equal(liveReleased.length, 29);
+    const candidate = rel.candidates.find(c => c.candidateId === tokenOf(phase12c));
+    assert.equal(candidate.publication, 'released');
+    assert.equal(candidate.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[tokenOf(phase12c)]);
+    const ledgerPath = fileURLToPath(new URL('../../docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json', import.meta.url));
+    const entry = JSON.parse(readFileSync(ledgerPath, 'utf8')).entries.find(e => e.starId === candidate.candidateId);
+    assert.equal(entry.contentDigest, candidate.contentDigest);
+    assert.equal(entry.aiVerification.at(-1).decision, 'approved');
+    assert.equal(entry.aiVerification.at(-1).reviewedDigest, candidate.contentDigest);
     assert.deepEqual(v3P3.filter((x) => x.publication === 'withheld').map((x) => x.unitId), ['P3:formation:tai_loc_giap_ma:1']);
 
     const c55 = inv.formations.find((e) => e.canonicalId === 'combo_55');
