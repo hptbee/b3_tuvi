@@ -16,6 +16,12 @@ const explicitLf = [
   'docs/engineering/classical-source-research/historical-editions-witness-v1/edition-witness-matrix.json',
   'docs/engineering/classical-source-research/historical-editions-witness-v1/primary-passage-collations.json',
   'docs/engineering/classical-source-research/historical-editions-witness-v1/README.md',
+  // Wave 26 archive --check contracts compare exact JSON.stringify(...)+LF.
+  // Accepted fd2e436a archive SHA-256 pins (unchanged, checked by archive replay):
+  'docs/engineering/research-wave26/formation-lifecycle-and-pilots/fd-p3-28-release-ready-handoff.v1.json', // dd743430e55be7cd2643b5825ef119dfa78d304c85545def185caa855814f19c
+  'docs/engineering/research-wave26/formation-lifecycle-and-pilots/tier1-d2p3-and-tier2-w1-cohorts.v1.json', // 404f8d0d26cd337ff8e5d05ff034ebb78b7ac0c99e49c80afbf4bd1135420fa1
+  'docs/engineering/research-wave26/formation-lifecycle-and-pilots/wave26-formation-lifecycle-and-pilots.v1.json', // d96cbe79c1c9c4c5677b656a13656a3ac853b7887f157becb80b4dda554dd7b5
+  'docs/engineering/research-wave26/controlled-synthesis-and-handoffs/wave26-controlled-synthesis-and-golden.v1.json', // 139ff566d7b70f391d662fa1628c6f53cf17a334df2b14ae9ae1940451244bde
 ];
 
 export function checkBytePinnedEol(root, extraLf = explicitLf) {
@@ -78,7 +84,7 @@ export function checkBytePinnedEol(root, extraLf = explicitLf) {
     } catch { problems.push(`${f}: unreadable or malformed byte-reference JSON`); }
   }
   // These have explicit LF contracts in the numerology reviewed-content and
-  // historical-edition validators, which continue to own their approved SHA checks.
+  // historical-edition and exact Wave 26 archive validators, which continue to own their SHA checks.
   for (const f of extraLf) add(f, null, 'explicit LF contract');
   function loadAttrs(cached) {
     const attrs = new Map();

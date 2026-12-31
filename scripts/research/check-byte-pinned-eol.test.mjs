@@ -77,3 +77,27 @@ test('byte pin inventory detects new references, checkout CRLF, missing/conflict
   write('contracts.json', JSON.stringify([ref('data/source.txt', lf), {hashMethod:'FULL_FILE_BYTES',path:'../escape',sha256:sha(lf)}]));
   assert.ok(check().problems.some(s => s.includes('untracked or invalid')));
 });
+
+
+test('explicit exact-serialization LF contract rejects CRLF checkout without a FULL_FILE_BYTES JSON marker', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'explicit-lf-archive-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const git = (...a) => execFileSync('git', a, { cwd: root, stdio: 'pipe' });
+  git('init', '-q');
+  git('config', 'core.autocrlf', 'false');
+  const archive = 'archive.json', target = path.join(root, archive);
+  const lf = Buffer.from(JSON.stringify({ historical: true }, null, 2) + '\n');
+  fs.writeFileSync(target, lf);
+  git('add', archive);
+  const check = () => checkBytePinnedEol(root, [archive]);
+  assert.ok(check().problems.some(s => s.includes('archive.json: missing or conflicting LF byte checkout policy')));
+  const filtered = () => git('-c', 'core.autocrlf=true', 'cat-file', '--filters', ':' + archive);
+  assert.notEqual(sha(filtered()), sha(lf));
+  assert.deepEqual(filtered(), Buffer.from(lf.toString().replaceAll('\n', '\r\n')));
+  fs.writeFileSync(path.join(root, '.gitattributes'), '/archive.json text eol=lf\n');
+  git('add', '.gitattributes');
+  assert.deepEqual(check(), { paths: 1, references: 1, problems: [] });
+  assert.deepEqual(filtered(), lf);
+  fs.writeFileSync(target, lf.toString().replaceAll('\n', '\r\n'));
+  assert.ok(check().problems.some(s => s.includes('archive.json: expected LF text')));
+});

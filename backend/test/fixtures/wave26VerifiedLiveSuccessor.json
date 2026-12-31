@@ -1,0 +1,1290 @@
+{
+  "schema": "b3.test.wave26-verified-live-successor/1",
+  "historicalHead": "fd2e436a4b0a9023782a28e009a58888f9455b1b",
+  "verifiedLiveHead": "03a0018a0f7f92f65162a86a67b62467c24e59bc",
+  "historicalPayloadSha256": "c68a1a7cdf3bfd562c684285523d874a41b3b5668b3930a9454714c684e208d3",
+  "livePayloadSha256": "b19d240cd5f9c617c95cdf3570e8c068d5f1f1a51965b6d01279d8e7415057dd",
+  "historicalReleaseSha256": "2af76b79e7bc19d9cba648cf08896d5609eaa2d0eedcbb7afdada0e48f4aa3e2",
+  "liveReleaseSha256": "1f1dde39029863b85e0c2e52deff1a43a78d00915bd3d85cd879e8dcc2503840",
+  "liveLedgerSha256": "4547ada7022516fb11b4cae87357264f6a663a0338c9c1f1b88613caabbac600",
+  "authorityKeys": [
+    "MDC-BR-COMPLETE/1#BR-MV-PAIR",
+    "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET",
+    "MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT",
+    "MDC-COSTAR/1#OD-COSTAR-PAIRING-01",
+    "MDC-COSTAR/1#OD-P3-COSTARS",
+    "MDC-COSTAR/1#OD-Q1-COSTAR-01",
+    "MDC-COSTAR/1#OD-SUP-THAN-01",
+    "MDC-COSTAR/1#OD-SUP-VERB-HAO-01",
+    "MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01",
+    "MDC-CT13/1#CO1-REPORT-BOTH",
+    "MDC-CT13/1#OD-CT13-01",
+    "MDC-CT13/1#OD-CT13-02",
+    "MDC-CT13/1#OD-CT13-04",
+    "MDC-CT13/1#OPENING-BEARING",
+    "MDC-D1-D6/1#D1",
+    "MDC-D1-D6/1#DN-COMBINED",
+    "MDC-D2/1#D2-DIGEST",
+    "MDC-D2/1#D2-STRUCT",
+    "MDC-D2/1#D2-UNIT",
+    "MDC-D2P3/1#D2P-3",
+    "MDC-D3-TUHOA/1#OD-D3-TUHOA-AB",
+    "MDC-D3/1#L-10",
+    "MDC-D4-ENTAIL/1#D4-ENTAILMENT-V1",
+    "MDC-D4-SUMMARY/1#D4-SUMMARY-V1",
+    "MDC-D4/1#D4-A",
+    "MDC-D5-MENH-STRUCT/1#D5-MENH-STRUCT-V1",
+    "MDC-D5/1#D5-1A",
+    "MDC-D7-ASSESS/1#D7-ASSESS-V1",
+    "MDC-D7/1#D7-LN1",
+    "MDC-D8/1#D8-REG",
+    "MDC-D8A/1#D8A-SOLO",
+    "MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01",
+    "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01",
+    "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01",
+    "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-NEGCTRL-01",
+    "MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-PEER-01",
+    "MDC-LEVELC/1#OD-SUP-DERIVED-01",
+    "MDC-LEVELC/2#OD-SUP-FALLBACK-01",
+    "MDC-LEVELC/2#OD-SUP-FALLBACK-CLEANROOM-01",
+    "MDC-LEVELC/2#OD-SUP-FALLBACK-NEGCTRL-01",
+    "MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01",
+    "MDC-MENH-RULE-E-NONNET/1#OD-MENH-RULE-E-NONNET-01",
+    "MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL",
+    "MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05",
+    "MDC-P2-HAO/1#OD-P2-HAO-01",
+    "MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG",
+    "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01",
+    "MDC-P2BR/1#P2-BR",
+    "MDC-P2BR/1#P2-BR-DN",
+    "MDC-P2BR/1#P2-D6-LABELS",
+    "MDC-P2SETS/1#P2-HAO",
+    "MDC-P2SETS/1#P2-J2-604",
+    "MDC-P2SETS/1#P2-JI",
+    "MDC-P2SETS/1#P2-KIAN",
+    "MDC-P2SETS/1#P2-KONG",
+    "MDC-P2SETS/1#P2-RECIPROCAL",
+    "MDC-P2SETS/1#P2-SHA",
+    "MDC-P2SETS/1#P2-SISHA",
+    "MDC-P2SETS/1#P2-XIANGSHENG-ZHI",
+    "MDC-SCOPE006-FORM/2#S6-D1-MENH",
+    "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+    "MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP",
+    "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+    "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+    "MDC-SCOPE006-FORM/2#S6-D3-NATAL",
+    "MDC-SCOPE006-FORM/2#S6-EXT07-OFFSET",
+    "MDC-SCOPE006-FORM/2#S6-SP01-KONG",
+    "MDC-SCOPE007-FORM/1#S7-DINGGUI08-CW62",
+    "MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON",
+    "MDC-SCOPE009-FORM/1#S9-COMBO19-MENH-ANCHOR",
+    "MDC-SCOPE009-FORM/1#S9-HOIHOP-TPTC",
+    "MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED",
+    "MDC-SCOPE009-FORM/1#S9-PREFACE-BREAKERS",
+    "MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01",
+    "MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01",
+    "MDC-SUPBR/1#SUP-BR",
+    "MDC-SUPCTX-S4/1#PRE553-MENH",
+    "MDC-SUPCTX-S4/1#SUP-XIANGSHENG",
+    "MDC-SUPCTX/1#SUP-EX1",
+    "MDC-SUPCTX/1#SUP-SOLO",
+    "MDC-SUPCTX/1#SUP-ZONE",
+    "MDC-SUPGRP/1#SUP-GRP",
+    "MDC-SUPSET/1#SUP-JI",
+    "MDC-SUPSET/1#SUP-SHA",
+    "MDC-SUPSET/1#SUP-SISHA",
+    "MDC-TINHHE-DERIVED/1#OD-TINHHE-DERIVED-01"
+  ],
+  "authorizedCellsSha256": "b0c6d838760f79ded2b5879d1b2413d72841ddc05cff9e4fd649d673f80ab8de",
+  "authorizedCellCount": 1097,
+  "oldReleasedCatalogIds": [
+    "combo_07",
+    "combo_12",
+    "combo_28",
+    "combo_45",
+    "combo_55",
+    "combo_57"
+  ],
+  "liveReleasedCatalogIds": [
+    "combo_06",
+    "combo_07",
+    "combo_09",
+    "combo_12",
+    "combo_28",
+    "combo_33",
+    "combo_36",
+    "combo_45",
+    "combo_55",
+    "combo_57",
+    "combo_58"
+  ],
+  "addedFormations": [
+    {
+      "unitId": "P3:formation:am_loc:1",
+      "digest": "d6bc44b7d64c02b920dfb1bed95eaf26af3fc0296323d234d1bd0e81ae902bfe",
+      "acceptedCommit": "45ace637d611f0e459983604cfe2540b29ba573f"
+    },
+    {
+      "unitId": "P3:formation:kinh_da_giap_menh:1",
+      "digest": "5dca0366fc17ab32414b1c025885d26994aa4a0525dd0f224a0806a92ba4cef0",
+      "acceptedCommit": "f87d22b4167bb6de2c521f0817bbaa7a9484f803"
+    },
+    {
+      "unitId": "P3:formation:minh_chau_xuat_hai:1",
+      "digest": "191d8fc8f4c1b51ed32cfec9fbe9c53a0207ba84415d6811979319053ae6439f",
+      "acceptedCommit": "45ace637d611f0e459983604cfe2540b29ba573f"
+    },
+    {
+      "unitId": "P3:formation:minh_chau_xuat_hai_quan_loc:1",
+      "digest": "c1ce4aa1f9a01f70928c27190275f0c9b3ea3ba7b71d3b6c0550fec06c1a1e5c",
+      "acceptedCommit": "6b8387a0ff720a8c9c23acb050c63a796c49b4b6"
+    },
+    {
+      "unitId": "P3:formation:nguyet_lang_thien_mon:1",
+      "digest": "e1a4a578a1435d09ae87643bf7d3e5c8d8df5cb57abb1369dbb0a39e7b0662a9",
+      "acceptedCommit": "45ace637d611f0e459983604cfe2540b29ba573f"
+    },
+    {
+      "unitId": "P3:formation:nguyet_lang_thien_mon_quan_loc:1",
+      "digest": "7518f036f1b5eeb5bd9f22f640ec469f88992def3afdede714a82bad6f696e10",
+      "acceptedCommit": "6b8387a0ff720a8c9c23acb050c63a796c49b4b6"
+    },
+    {
+      "unitId": "P3:formation:nhat_nguyet_tat_ach_menh:1",
+      "digest": "00c5ff5aba61971d831ad70085eccb8fc212a6a7b94241003e4cd6f28bad26ce",
+      "acceptedCommit": "45ace637d611f0e459983604cfe2540b29ba573f"
+    },
+    {
+      "unitId": "P3:formation:ta_huu_dong_cung:1",
+      "digest": "4c8e96427b102981c7b735809906f92a490d764e5a2795a169e344b19a19e13d",
+      "acceptedCommit": "45ace637d611f0e459983604cfe2540b29ba573f"
+    }
+  ],
+  "changedStatusControls": [
+    {
+      "unitId": "P2:van_xuong:thien_di:2",
+      "cell": "van_xuong|thien_di",
+      "sourcePacket": "docs/knowledge/research/v3-p2-supporting-p10e-j2-explicit/units.json",
+      "line": 702,
+      "acceptedCommit": "0810041210c7d1110009203cf9a70aa21da079ae",
+      "reason": "J2 adverse-only SUP-ZONE, host Linh Tinh",
+      "packetSha256": "2d0bc7656846f3813f88436b096a245ccb5bb4bd8fbc4ece31b4fd0633b07829",
+      "sourceLocator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 702,
+        "endLine": 702,
+        "lfSpanSha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c"
+      },
+      "oldTrace": {
+        "availability": "no_applicable",
+        "undeterminedFlag": false,
+        "served": [],
+        "undetermined": []
+      },
+      "liveTrace": {
+        "availability": "released",
+        "undeterminedFlag": false,
+        "served": [
+          "P2:van_xuong:thien_di:2"
+        ],
+        "undetermined": []
+      },
+      "digest": "611a8dc63c243e75ae4b4fa8fe67bafa43ac3d785388952ea37d071154eb71c6"
+    },
+    {
+      "unitId": "P2:ta_phu:dien_trach:2",
+      "cell": "ta_phu|dien_trach",
+      "sourcePacket": "docs/knowledge/research/v3-p2-supporting-p11c-j2-explicit/units.json",
+      "line": 782,
+      "acceptedCommit": "ff76641d8000848cfbcac28481fa1a556189248f",
+      "reason": "J2 adverse-only SUP-ZONE, no host SAT6 and opposite Dia Kiep",
+      "packetSha256": "df83bc0016200742ce1f8626cbc923df2a42b4ad10c9ae39c4811627b20d9a2e",
+      "sourceLocator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 782,
+        "endLine": 782,
+        "lfSpanSha256": "c6e769759dd4939beeeb3d5cd61c8a606be0c6f1561a37be7a8dfc7f381e9b70"
+      },
+      "oldTrace": {
+        "availability": "not_evaluable",
+        "undeterminedFlag": false,
+        "served": [],
+        "undetermined": [
+          "P2:ta_phu:dien_trach:1"
+        ]
+      },
+      "liveTrace": {
+        "availability": "not_evaluable",
+        "undeterminedFlag": false,
+        "served": [],
+        "undetermined": [
+          "P2:ta_phu:dien_trach:1",
+          "P2:ta_phu:dien_trach:2"
+        ]
+      },
+      "digest": "7fe29c734894abd7cd59b78fdbcb10343eba70389e7e0babc11bf431525a7ad9"
+    },
+    {
+      "unitId": "P2:tham_lang:huynh_de:4",
+      "cell": "tham_lang|huynh_de",
+      "sourcePacket": "docs/knowledge/research/v3-p2-major-p10e-m1/units.json",
+      "line": 562,
+      "acceptedCommit": "6b8387a0ff720a8c9c23acb050c63a796c49b4b6",
+      "reason": "J2 H brightness Dần lac-nhan gap with host Loc Ton",
+      "packetSha256": "136b23bdc9d74b10a1fa57d28f69f9c445590341d582aee6b7868c0d10a355d9",
+      "sourceLocator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 562,
+        "lfLineSha256": "5636d2492ed647b0c0d69988094a0f1ca8280ee3cd33236a1f6923d6b312774f"
+      },
+      "oldTrace": {
+        "availability": "not_evaluable",
+        "undeterminedFlag": false,
+        "served": [],
+        "undetermined": [
+          "P2:tham_lang:huynh_de:1"
+        ]
+      },
+      "liveTrace": {
+        "availability": "not_evaluable",
+        "undeterminedFlag": false,
+        "served": [],
+        "undetermined": [
+          "P2:tham_lang:huynh_de:1",
+          "P2:tham_lang:huynh_de:4"
+        ]
+      },
+      "digest": "fa8591ffddfac89db783173590f4720c92abeecb4b7695f7019b87d81e78a0f0"
+    },
+    {
+      "unitId": "P2:thien_phu:tu_tuc:1",
+      "cell": "thien_phu|tu_tuc",
+      "sourcePacket": "docs/knowledge/research/v3-p2-tu-tuc-units/tu-tuc-units.json",
+      "line": 613,
+      "acceptedCommit": "192c40c2",
+      "reason": "J2 pair + host Dia Kiep, exact EX-1 PAIR_LEVEL neg settlement Scope008",
+      "packetSha256": "f1a362c5fa73f4157b65baa0e898f7dbcd101d303448a0cae4b3eb037c1e696f",
+      "sourceLocator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 613,
+        "lfLineSha256": "932603ddfb99780873eabd713541212a863030fbdac12bd8492c921c435338b7"
+      },
+      "oldTrace": {
+        "availability": "not_evaluable",
+        "undeterminedFlag": false,
+        "served": [],
+        "undetermined": [
+          "P2:thien_phu:tu_tuc:1"
+        ]
+      },
+      "liveTrace": {
+        "availability": "no_applicable",
+        "undeterminedFlag": false,
+        "served": [],
+        "undetermined": []
+      },
+      "digest": "b262eab3cedc38f907ffb9b2e369c39716a1979dad7a462ffbf73b7a1056d7cb"
+    }
+  ],
+  "revisedServed": [
+    {
+      "unitId": "P2:bach_ho:no_boc:1",
+      "oldDigest": "ab8ac5de806f618b6afafa920d871724ca767170ebf266099944f70ff4590648",
+      "newDigest": "663aaf28ffaeddd8c0f574dee37cd45b79f7a5ce94f79622d5ca761a677308f1",
+      "acceptedCommit": "a5886b41edbb6d5febbd9e080185017df1116767"
+    },
+    {
+      "unitId": "P2:co_than:huynh_de:1",
+      "oldDigest": "b10bffb4f54726dbae77bd162e21bb4fa3a04e8a3dd799cfd7cd3ffc61fdb6b5",
+      "newDigest": "f2e6475662c561a0e79c6a6ee076a3898b08dd2ea3ebcbde8383aa548ff8194c",
+      "acceptedCommit": "a5886b41edbb6d5febbd9e080185017df1116767"
+    },
+    {
+      "unitId": "P2:dia_giai:thien_di:1",
+      "oldDigest": "f2d2ae227ce049974e2494793501e91c860634a034b1dedd703c57ce2af7808d",
+      "newDigest": "b66fbeb4a93e0a09863a94fca30b4d4966945b13e3c85a3728c0d558da051b60",
+      "acceptedCommit": "df17ea15843b38c36ea2da1655ce532162685c1e"
+    },
+    {
+      "unitId": "P2:dia_vong:tat_ach:1",
+      "oldDigest": "519d4890772a12dd34dc083596d8c6a7d567126f40bb49511ec9cfcbd8e8851c",
+      "newDigest": "7e6e43395885a2fd015cb3a4db9b6c10677a47d147fa4236faa02c98eda31025",
+      "acceptedCommit": "6b8387a0ff720a8c9c23acb050c63a796c49b4b6"
+    },
+    {
+      "unitId": "P2:hoa_cai:phu_mau:1",
+      "oldDigest": "aef20bffa223d05977290b3666fd52959381f3ccb76bc658493491843dec1c0f",
+      "newDigest": "badb88c87c1cea2f43dc9f154be466cdef1ae20ca42443737f6ff419927900f7",
+      "acceptedCommit": "cec7161ee3c41e4e07c8674ac4dbe6b50ae87eff"
+    },
+    {
+      "unitId": "P2:long_duc:quan_loc:1",
+      "oldDigest": "86961f98694fff9611f2502bce145a56d57c70ca2647d44294fbaed7a8cb1b3a",
+      "newDigest": "9f7d4e07a6918a18bf514831dd6e9174f1a0ece2745ca9b4aa50aa008b1811e4",
+      "acceptedCommit": "6b8387a0ff720a8c9c23acb050c63a796c49b4b6"
+    },
+    {
+      "unitId": "P2:long_tri:phu_mau:1",
+      "oldDigest": "e533a16671fe083c4787596c8d62ebfc5c9c50a72f5dae7e66185ba5f106218a",
+      "newDigest": "b2255c6b1e49f206cbc6f7ff02f8d42049bc721954111562ff2733324dd1b94c",
+      "acceptedCommit": "aa0bba10271a21552d5f81972e492f66abdc2aa2"
+    },
+    {
+      "unitId": "P2:nguyet_duc:phuc_duc:1",
+      "oldDigest": "bf57c9acabef8ae751a6ce93b06a672bf864ba6bbbd888549be979490c4584ea",
+      "newDigest": "efd28116018eb9b24b4559e35d3203c47646b6059996a8ac0d8a3bacf0b319ce",
+      "acceptedCommit": "aa0bba10271a21552d5f81972e492f66abdc2aa2"
+    },
+    {
+      "unitId": "P2:phong_cao:menh:1",
+      "oldDigest": "1f10a7f2cc095d34d733172c65df66bf7c85112707f19aefba1b0b85bb05b5ea",
+      "newDigest": "0c7011eceee5cd04185e9f45b15db95b46b82646e226f21df71157b4017f9ebb",
+      "acceptedCommit": "cec7161ee3c41e4e07c8674ac4dbe6b50ae87eff"
+    },
+    {
+      "unitId": "P2:phuc_duc:thien_di:1",
+      "oldDigest": "a9eb02c5794e3c469dde1bc34e464ad42a9c4ffa38a3918426636e1c55b5dc27",
+      "newDigest": "116146235757c4b1037c8d13c4fd7e21e71b36eff4a17bf9a968a80da57b2f55",
+      "acceptedCommit": "aa0bba10271a21552d5f81972e492f66abdc2aa2"
+    },
+    {
+      "unitId": "P2:phuong_cac:tat_ach:1",
+      "oldDigest": "a6d14805e6c96a82fbb4f893f69fca47296c7798f01be636b72a391c828ff8db",
+      "newDigest": "700b2f343f4e8aaec0be63ac5b9d569ba82b25d498e0f15e2d0048a8c80d5aba",
+      "acceptedCommit": "aa0bba10271a21552d5f81972e492f66abdc2aa2"
+    },
+    {
+      "unitId": "P2:qua_tu:tat_ach:1",
+      "oldDigest": "3e00592102391fa38f84f3c3d210fdc24ba23051edc42ff677632ba5c52f6854",
+      "newDigest": "fff75bfa0338389518a51e5b5d3cd52ffbf7a6d7f4b7bec923a1ace0340cbe23",
+      "acceptedCommit": "a5886b41edbb6d5febbd9e080185017df1116767"
+    },
+    {
+      "unitId": "P2:tang_mon:huynh_de:1",
+      "oldDigest": "20213d3f4f92f5aa2a7bad094e687e50dedd859840c192dbea2ba767420070af",
+      "newDigest": "e92c38538a7966b4d9d4ac2adafdeee8062da761c742540bdd1239f34f52d179",
+      "acceptedCommit": "a5886b41edbb6d5febbd9e080185017df1116767"
+    },
+    {
+      "unitId": "P2:thai_phu:quan_loc:1",
+      "oldDigest": "37f844e9ccacd903e3e274d8a1b1051666733a8ed6ac3c466a9cebf9ae36f119",
+      "newDigest": "2c644fa6513350db52096db116e43c126ecc9801cfdc237209b4db438061875c",
+      "acceptedCommit": "cec7161ee3c41e4e07c8674ac4dbe6b50ae87eff"
+    },
+    {
+      "unitId": "P2:that_sat:dien_trach:1",
+      "oldDigest": "d0b3690f3b71a1d2d902ae2d295fcda1f3c6e6291cc81c87bd5dd6149fc1722b",
+      "newDigest": "30728bf97d6b4273e32c272156926541e72d88bb9070669c873303d98cd4d111",
+      "acceptedCommit": "45ace637d611f0e459983604cfe2540b29ba573f"
+    },
+    {
+      "unitId": "P2:thien_dieu:menh:1",
+      "oldDigest": "2b2e66d69a8f4eda83ae922ed07f60691c559c7ad264f8886f4fb743c5f51371",
+      "newDigest": "c845669dadd27fb6e8bca8f09f245a432bf170a545b03b614e70f64b597bfcc1",
+      "acceptedCommit": "cec7161ee3c41e4e07c8674ac4dbe6b50ae87eff"
+    },
+    {
+      "unitId": "P2:thien_duc:thien_di:1",
+      "oldDigest": "4754bc6435c890e3387e3e218598de5b209b83729e90a1da35441a57b780125b",
+      "newDigest": "229824db30188aa88b8c5ba53961eff3f056fd29e4747efba29689de054e509f",
+      "acceptedCommit": "aa0bba10271a21552d5f81972e492f66abdc2aa2"
+    },
+    {
+      "unitId": "P2:thien_giai:tat_ach:1",
+      "oldDigest": "4f3297c1efd4c7588d428e6a37e760c475a79d8b4adefe82e9ce40f1bb061559",
+      "newDigest": "980d7547695d80ac2849e9d7aff6a96afcb7c405e0058bf43db7863d6cb4eeba",
+      "acceptedCommit": "df17ea15843b38c36ea2da1655ce532162685c1e"
+    },
+    {
+      "unitId": "P2:thien_hinh:tai_bach:1",
+      "oldDigest": "0346f576c7275822c77a025198d2fb727b4cce722b88f1dcd6025101c9bacd62",
+      "newDigest": "5f08474600bdcf15234ed16dc29b1b6ec91d4c50c3eedc30def260a1036a9bbd",
+      "acceptedCommit": "0810041210c7d1110009203cf9a70aa21da079ae"
+    },
+    {
+      "unitId": "P2:thien_khoi:phu_the:1",
+      "oldDigest": "54e3ac58defa28aaad9511938985130b59270342e03ea7594b9be38453096325",
+      "newDigest": "c4e16a85b16029f5bdb10b742fd7ba170668f4265ecc4ec22e831652f2d4fe67",
+      "acceptedCommit": "45ace637d611f0e459983604cfe2540b29ba573f"
+    },
+    {
+      "unitId": "P2:thien_la:phu_mau:1",
+      "oldDigest": "a7a816d8dab73e1f849f0a7d1cf6f6f0f886f7c2d2947bdd48ad0545a2bc0435",
+      "newDigest": "7980f08fe7efc68144ce04e57fd120f166c74e3e6056b1abe606d8991f66de38",
+      "acceptedCommit": "6b8387a0ff720a8c9c23acb050c63a796c49b4b6"
+    },
+    {
+      "unitId": "P2:thien_luong:phuc_duc:1",
+      "oldDigest": "919189b1fed35e755ddf43ac13f9eb1db0920c214f18355fee0c0697e52915cb",
+      "newDigest": "6b1b8ff6c50ef51b9c7c5eb3d2d2aa190854b5ff0e9c125347a4b7e18396ca74",
+      "acceptedCommit": "6b8387a0ff720a8c9c23acb050c63a796c49b4b6"
+    },
+    {
+      "unitId": "P2:thien_ma:huynh_de:1",
+      "oldDigest": "8be51de3f72f7c57fc889724f884d82a2083b9f33ae31792978696cba5bf7467",
+      "newDigest": "31b52f9e7c597caf8ed9f47e3aae52edbe4b2460eefd61025f1b57b839245728",
+      "acceptedCommit": "a5886b41edbb6d5febbd9e080185017df1116767"
+    },
+    {
+      "unitId": "P2:thien_phuc:thien_di:1",
+      "oldDigest": "f34210df5b37f8995d6b91dfe14291c77520ef4cd65fcd061e297289d98a4097",
+      "newDigest": "826d3db2677bb7c1a9fa064b23265ac977a758895aabca7bc6e363c5fd156ce7",
+      "acceptedCommit": "df17ea15843b38c36ea2da1655ce532162685c1e"
+    },
+    {
+      "unitId": "P2:thien_quan:quan_loc:1",
+      "oldDigest": "abb56c9fd7409ef1d6ad47f3c5e16b25c4f0a536ecadce43e43944e11b437f81",
+      "newDigest": "440f3dd147680a9bf16367f6569bf86769587bdcc96e3acdc2e4896908d9f6c8",
+      "acceptedCommit": "df17ea15843b38c36ea2da1655ce532162685c1e"
+    },
+    {
+      "unitId": "P2:thien_tai:menh:1",
+      "oldDigest": "04836329e88d3bd2674b8c5217f6b87e257cc990f0aa7a35da00c3facde430c2",
+      "newDigest": "041a2d9904735431e718a5b83a384564ced0e9bc743e5070a3e4612f30cdc254",
+      "acceptedCommit": "cec7161ee3c41e4e07c8674ac4dbe6b50ae87eff"
+    },
+    {
+      "unitId": "P2:thien_viet:quan_loc:1",
+      "oldDigest": "a4761eacfd9fefe2e35a1858c7d1dc7ed03a1940c5ce88438d0d3ce2b6687330",
+      "newDigest": "d206db09a2975999908a740e8bff61e169b4df33b064f116141e11a87ffe718d",
+      "acceptedCommit": "0810041210c7d1110009203cf9a70aa21da079ae"
+    },
+    {
+      "unitId": "P2:thien_y:menh:1",
+      "oldDigest": "d7e419f46c223eff187ecac050e985aa24daa7bf86040397ee01e60e00191be0",
+      "newDigest": "419340e0f8b6c69469acf5131588f4636eac1fe5f1feff0e89fbd64a0e8f1845",
+      "acceptedCommit": "df17ea15843b38c36ea2da1655ce532162685c1e"
+    }
+  ],
+  "traceCells": {
+    "an_quang|phu_the": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:an_quang:phu_the:1"
+      ],
+      "undetermined": []
+    },
+    "bac_si|huynh_de": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:bac_si:huynh_de:1"
+      ],
+      "undetermined": []
+    },
+    "bach_ho|no_boc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:bach_ho:no_boc:1"
+      ],
+      "undetermined": []
+    },
+    "bat_toa|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:bat_toa:menh:1"
+      ],
+      "undetermined": []
+    },
+    "benh_phu|tat_ach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:benh_phu:tat_ach:1"
+      ],
+      "undetermined": []
+    },
+    "co_than|huynh_de": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:co_than:huynh_de:1"
+      ],
+      "undetermined": []
+    },
+    "cu_mon|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "M3:menh:cu_mon:06"
+      ],
+      "undetermined": []
+    },
+    "da_la|phu_the": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:da_la:phu_the:3"
+      ],
+      "undetermined": []
+    },
+    "dai_hao|tai_bach": {
+      "availability": "no_applicable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": []
+    },
+    "dao_hoa|thien_di": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:dao_hoa:thien_di:1"
+      ],
+      "undetermined": []
+    },
+    "dau_quan|tai_bach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:dau_quan:tai_bach:1"
+      ],
+      "undetermined": []
+    },
+    "dia_giai|thien_di": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:dia_giai:thien_di:1"
+      ],
+      "undetermined": []
+    },
+    "dia_khong|tat_ach": {
+      "availability": "no_applicable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": []
+    },
+    "dia_kiep|tu_tuc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:dia_kiep:tu_tuc:1"
+      ],
+      "undetermined": []
+    },
+    "dia_vong|tat_ach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:dia_vong:tat_ach:1"
+      ],
+      "undetermined": []
+    },
+    "dieu_khach|tat_ach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:dieu_khach:tat_ach:1"
+      ],
+      "undetermined": []
+    },
+    "duong_phu|quan_loc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:duong_phu:quan_loc:1"
+      ],
+      "undetermined": []
+    },
+    "giai_than|tat_ach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:giai_than:tat_ach:1"
+      ],
+      "undetermined": []
+    },
+    "hi_than|thien_di": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:hi_than:thien_di:1"
+      ],
+      "undetermined": []
+    },
+    "hoa_cai|phu_mau": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:hoa_cai:phu_mau:1"
+      ],
+      "undetermined": []
+    },
+    "hoa_tinh|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:hoa_tinh:menh:2"
+      ],
+      "undetermined": []
+    },
+    "hong_loan|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:hong_loan:menh:1"
+      ],
+      "undetermined": []
+    },
+    "huu_bat|no_boc": {
+      "availability": "no_applicable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": []
+    },
+    "kiep_sat|phuc_duc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:kiep_sat:phuc_duc:1"
+      ],
+      "undetermined": []
+    },
+    "kinh_duong|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:kinh_duong:menh:2"
+      ],
+      "undetermined": []
+    },
+    "liem_trinh|no_boc": {
+      "availability": "no_applicable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": []
+    },
+    "linh_tinh|thien_di": {
+      "availability": "not_evaluable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": [
+        "P2:linh_tinh:thien_di:1",
+        "P2:linh_tinh:thien_di:2"
+      ]
+    },
+    "loc_ton|huynh_de": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:loc_ton:huynh_de:1"
+      ],
+      "undetermined": []
+    },
+    "long_duc|quan_loc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:long_duc:quan_loc:1"
+      ],
+      "undetermined": []
+    },
+    "long_tri|phu_mau": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:long_tri:phu_mau:1"
+      ],
+      "undetermined": []
+    },
+    "luc_si|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:luc_si:menh:1"
+      ],
+      "undetermined": []
+    },
+    "luu_ha|thien_di": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:luu_ha:thien_di:1"
+      ],
+      "undetermined": []
+    },
+    "nguyet_duc|phuc_duc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:nguyet_duc:phuc_duc:1"
+      ],
+      "undetermined": []
+    },
+    "pha_quan|tat_ach": {
+      "availability": "not_evaluable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": [
+        "P2:pha_quan:tat_ach:1"
+      ]
+    },
+    "pha_toai|phuc_duc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:pha_toai:phuc_duc:1"
+      ],
+      "undetermined": []
+    },
+    "phi_liem|no_boc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:phi_liem:no_boc:1"
+      ],
+      "undetermined": []
+    },
+    "phong_cao|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:phong_cao:menh:1"
+      ],
+      "undetermined": []
+    },
+    "phuc_binh|tu_tuc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:phuc_binh:tu_tuc:1"
+      ],
+      "undetermined": []
+    },
+    "phuc_duc|thien_di": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:phuc_duc:thien_di:1"
+      ],
+      "undetermined": []
+    },
+    "phuong_cac|tat_ach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:phuong_cac:tat_ach:1"
+      ],
+      "undetermined": []
+    },
+    "qua_tu|tat_ach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:qua_tu:tat_ach:1"
+      ],
+      "undetermined": []
+    },
+    "quan_phu_1ee7|phu_the": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:quan_phu_1ee7:phu_the:1"
+      ],
+      "undetermined": []
+    },
+    "quan_phu_f9|phu_mau": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:quan_phu_f9:phu_mau:1"
+      ],
+      "undetermined": []
+    },
+    "quoc_an|tat_ach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:quoc_an:tat_ach:1"
+      ],
+      "undetermined": []
+    },
+    "ta_phu|dien_trach": {
+      "availability": "not_evaluable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": [
+        "P2:ta_phu:dien_trach:1",
+        "P2:ta_phu:dien_trach:2"
+      ]
+    },
+    "tam_thai|tai_bach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:tam_thai:tai_bach:1"
+      ],
+      "undetermined": []
+    },
+    "tang_mon|huynh_de": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:tang_mon:huynh_de:1"
+      ],
+      "undetermined": []
+    },
+    "tau_thu|quan_loc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:tau_thu:quan_loc:1"
+      ],
+      "undetermined": []
+    },
+    "thai_am|phu_the": {
+      "availability": "no_applicable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": []
+    },
+    "thai_duong|phu_the": {
+      "availability": "no_applicable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": []
+    },
+    "thai_phu|quan_loc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thai_phu:quan_loc:1"
+      ],
+      "undetermined": []
+    },
+    "thai_tue|tu_tuc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thai_tue:tu_tuc:1"
+      ],
+      "undetermined": []
+    },
+    "tham_lang|huynh_de": {
+      "availability": "not_evaluable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": [
+        "P2:tham_lang:huynh_de:1",
+        "P2:tham_lang:huynh_de:4"
+      ]
+    },
+    "thanh_long|phu_mau": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thanh_long:phu_mau:1"
+      ],
+      "undetermined": []
+    },
+    "that_sat|dien_trach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:that_sat:dien_trach:1"
+      ],
+      "undetermined": []
+    },
+    "thien_co|menh": {
+      "availability": "no_applicable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": []
+    },
+    "thien_dieu|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_dieu:menh:1"
+      ],
+      "undetermined": []
+    },
+    "thien_dong|tai_bach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_dong:tai_bach:1"
+      ],
+      "undetermined": []
+    },
+    "thien_duc|thien_di": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_duc:thien_di:1"
+      ],
+      "undetermined": []
+    },
+    "thien_giai|tat_ach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_giai:tat_ach:1"
+      ],
+      "undetermined": []
+    },
+    "thien_hinh|tai_bach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_hinh:tai_bach:1"
+      ],
+      "undetermined": []
+    },
+    "thien_hu|dien_trach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_hu:dien_trach:1"
+      ],
+      "undetermined": []
+    },
+    "thien_hy|thien_di": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_hy:thien_di:1"
+      ],
+      "undetermined": []
+    },
+    "thien_khoc|dien_trach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_khoc:dien_trach:1"
+      ],
+      "undetermined": []
+    },
+    "thien_khoi|phu_the": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_khoi:phu_the:1"
+      ],
+      "undetermined": []
+    },
+    "thien_khong|phu_the": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_khong:phu_the:1"
+      ],
+      "undetermined": []
+    },
+    "thien_la|phu_mau": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_la:phu_mau:1"
+      ],
+      "undetermined": []
+    },
+    "thien_luong|phuc_duc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_luong:phuc_duc:1"
+      ],
+      "undetermined": []
+    },
+    "thien_ma|huynh_de": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_ma:huynh_de:1"
+      ],
+      "undetermined": []
+    },
+    "thien_phuc|thien_di": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_phuc:thien_di:1"
+      ],
+      "undetermined": []
+    },
+    "thien_phu|tu_tuc": {
+      "availability": "no_applicable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": []
+    },
+    "thien_quan|quan_loc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_quan:quan_loc:1"
+      ],
+      "undetermined": []
+    },
+    "thien_quy|phu_the": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_quy:phu_the:1"
+      ],
+      "undetermined": []
+    },
+    "thien_su|tat_ach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_su:tat_ach:1"
+      ],
+      "undetermined": []
+    },
+    "thien_tai|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_tai:menh:1"
+      ],
+      "undetermined": []
+    },
+    "thien_tho|phuc_duc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_tho:phuc_duc:1"
+      ],
+      "undetermined": []
+    },
+    "thien_thuong|no_boc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_thuong:no_boc:1"
+      ],
+      "undetermined": []
+    },
+    "thien_tru|phuc_duc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_tru:phuc_duc:1"
+      ],
+      "undetermined": []
+    },
+    "thien_tuong|phu_mau": {
+      "availability": "not_evaluable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": [
+        "P2:thien_tuong:phu_mau:1"
+      ]
+    },
+    "thien_viet|quan_loc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_viet:quan_loc:1"
+      ],
+      "undetermined": []
+    },
+    "thien_y|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thien_y:menh:1"
+      ],
+      "undetermined": []
+    },
+    "thieu_am|menh": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thieu_am:menh:1"
+      ],
+      "undetermined": []
+    },
+    "thieu_duong|phu_the": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:thieu_duong:phu_the:1"
+      ],
+      "undetermined": []
+    },
+    "tieu_hao|phuc_duc": {
+      "availability": "no_applicable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": []
+    },
+    "truc_phu|tai_bach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:truc_phu:tai_bach:1"
+      ],
+      "undetermined": []
+    },
+    "tu_phu|phuc_duc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:tu_phu:phuc_duc:1"
+      ],
+      "undetermined": []
+    },
+    "tu_vi|phu_mau": {
+      "availability": "not_evaluable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": [
+        "P2:tu_vi:phu_mau:1"
+      ]
+    },
+    "tue_pha|dien_trach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:tue_pha:dien_trach:1"
+      ],
+      "undetermined": []
+    },
+    "tuong_quan|dien_trach": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:tuong_quan:dien_trach:1"
+      ],
+      "undetermined": []
+    },
+    "van_khuc|phuc_duc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:van_khuc:phuc_duc:1"
+      ],
+      "undetermined": []
+    },
+    "van_tinh|phuc_duc": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:van_tinh:phuc_duc:1"
+      ],
+      "undetermined": []
+    },
+    "van_xuong|thien_di": {
+      "availability": "released",
+      "undeterminedFlag": false,
+      "served": [
+        "P2:van_xuong:thien_di:2"
+      ],
+      "undetermined": []
+    },
+    "vu_khuc|tu_tuc": {
+      "availability": "no_applicable",
+      "undeterminedFlag": false,
+      "served": [],
+      "undetermined": []
+    }
+  },
+  "historicalServedIds": [
+    "M3:menh:cu_mon:06",
+    "P2:an_quang:phu_the:1",
+    "P2:bac_si:huynh_de:1",
+    "P2:bach_ho:no_boc:1",
+    "P2:bat_toa:menh:1",
+    "P2:benh_phu:tat_ach:1",
+    "P2:co_than:huynh_de:1",
+    "P2:da_la:phu_the:3",
+    "P2:dao_hoa:thien_di:1",
+    "P2:dau_quan:tai_bach:1",
+    "P2:dia_giai:thien_di:1",
+    "P2:dia_kiep:tu_tuc:1",
+    "P2:dia_vong:tat_ach:1",
+    "P2:dieu_khach:tat_ach:1",
+    "P2:duong_phu:quan_loc:1",
+    "P2:giai_than:tat_ach:1",
+    "P2:hi_than:thien_di:1",
+    "P2:hoa_cai:phu_mau:1",
+    "P2:hoa_tinh:menh:2",
+    "P2:hong_loan:menh:1",
+    "P2:kiep_sat:phuc_duc:1",
+    "P2:kinh_duong:menh:2",
+    "P2:loc_ton:huynh_de:1",
+    "P2:long_duc:quan_loc:1",
+    "P2:long_tri:phu_mau:1",
+    "P2:luc_si:menh:1",
+    "P2:luu_ha:thien_di:1",
+    "P2:nguyet_duc:phuc_duc:1",
+    "P2:pha_toai:phuc_duc:1",
+    "P2:phi_liem:no_boc:1",
+    "P2:phong_cao:menh:1",
+    "P2:phuc_binh:tu_tuc:1",
+    "P2:phuc_duc:thien_di:1",
+    "P2:phuong_cac:tat_ach:1",
+    "P2:qua_tu:tat_ach:1",
+    "P2:quan_phu_1ee7:phu_the:1",
+    "P2:quan_phu_f9:phu_mau:1",
+    "P2:quoc_an:tat_ach:1",
+    "P2:tam_thai:tai_bach:1",
+    "P2:tang_mon:huynh_de:1",
+    "P2:tau_thu:quan_loc:1",
+    "P2:thai_phu:quan_loc:1",
+    "P2:thai_tue:tu_tuc:1",
+    "P2:thanh_long:phu_mau:1",
+    "P2:that_sat:dien_trach:1",
+    "P2:thien_dieu:menh:1",
+    "P2:thien_dong:tai_bach:1",
+    "P2:thien_duc:thien_di:1",
+    "P2:thien_giai:tat_ach:1",
+    "P2:thien_hinh:tai_bach:1",
+    "P2:thien_hu:dien_trach:1",
+    "P2:thien_hy:thien_di:1",
+    "P2:thien_khoc:dien_trach:1",
+    "P2:thien_khoi:phu_the:1",
+    "P2:thien_khong:phu_the:1",
+    "P2:thien_la:phu_mau:1",
+    "P2:thien_luong:phuc_duc:1",
+    "P2:thien_ma:huynh_de:1",
+    "P2:thien_phuc:thien_di:1",
+    "P2:thien_quan:quan_loc:1",
+    "P2:thien_quy:phu_the:1",
+    "P2:thien_su:tat_ach:1",
+    "P2:thien_tai:menh:1",
+    "P2:thien_tho:phuc_duc:1",
+    "P2:thien_thuong:no_boc:1",
+    "P2:thien_tru:phuc_duc:1",
+    "P2:thien_viet:quan_loc:1",
+    "P2:thien_y:menh:1",
+    "P2:thieu_am:menh:1",
+    "P2:thieu_duong:phu_the:1",
+    "P2:truc_phu:tai_bach:1",
+    "P2:tu_phu:phuc_duc:1",
+    "P2:tue_pha:dien_trach:1",
+    "P2:tuong_quan:dien_trach:1",
+    "P2:van_khuc:phuc_duc:1",
+    "P2:van_tinh:phuc_duc:1"
+  ],
+  "historicalUndeterminedIds": [
+    "P2:linh_tinh:thien_di:1",
+    "P2:linh_tinh:thien_di:2",
+    "P2:pha_quan:tat_ach:1",
+    "P2:ta_phu:dien_trach:1",
+    "P2:tham_lang:huynh_de:1",
+    "P2:thien_phu:tu_tuc:1",
+    "P2:thien_tuong:phu_mau:1",
+    "P2:tu_vi:phu_mau:1"
+  ],
+  "liveDigests": {
+    "fdP328": "1c7477c3429cc664b3e7a4776ec5491e1f70ae26e644fb17e17e45757328f80a",
+    "cohorts": "84434cedd4dbeb9e51d6070f1156d154ef49791aafac56120b07424c2826825a",
+    "master": "fc9e7ef7385a1cd2d762fde90085e92c02450f2186bd72218af7a35dc540f717",
+    "defaultTen": "3080f990368888e9e867dd16bc151304752d87e1777fb84528ebdbde4040f477",
+    "liveTen": "11dc3183e3ea97f9f608220a48622a14ee76ceafb84529a2ebce523dde7402c2",
+    "catalog": "13f854c065490954b1ceef6674cff325a82bad3b246d6a5f7a8fc472a3d2de41",
+    "golden": "8338df2cc7b3691a0a454b58867d1848e2197b1c02796e8e95eb6745102d46aa"
+  },
+  "verifiedBackendBase": "7b0438064d85a2ae7d72faff5c0c5cca07608b9e"
+}
