@@ -307,7 +307,12 @@ try {
             // The Quan Loc and Tai Bach cohort loaders (2026-11): each compiles its own pinned units packet and registers it with the same cross-wave evaluator.
             "import {loadPublishedP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';",
             "import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';",
-            "import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext,loadPublishedP2SupportingToanThuWave3CContext,loadPublishedP2SupportingToanThuSupCtxW7Context,loadPublishedP2SupportingToanThuTier1W26Context,loadPublishedP2SupportingToanThuExplicitS004Context,loadPublishedP2SupportingToanThuExplicitExp1Context,loadPublishedP2SupportingToanThuExplicitExp23Context,loadPublishedP2SupportingToanThuExplicitExp4Context,loadPublishedP2SupportingLevelCContext} from '../semantics/interpretationV3/p2SupportingContext.js';",
+            // Accepted P9D (45ace637), P10E (08100412), P11C (ff76641d) and P12C (f87d22b4) additions use
+            // the same pinned published-preparation loader; the P12C Rem3 successor executes exactly three of the seven
+            // P12C IDs instead of their old definition. Phase13F J1 adds only the exact existing
+            // pinned prepared-loader descriptor for seven source-bound draft registrations (WITHHELD), not a grant.
+            // No additional supporting semantic module or importer is allowed.
+            "import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext,loadPublishedP2SupportingPhaToaiR2Context,loadPublishedP2SupportingKiepSatContext,loadPublishedP2SupportingToanThuWave3Context,loadPublishedP2SupportingToanThuWave3BContext,loadPublishedP2SupportingToanThuWave3CContext,loadPublishedP2SupportingToanThuSupCtxW7Context,loadPublishedP2SupportingToanThuTier1W26Context,loadPublishedP2SupportingToanThuExplicitS004Context,loadPublishedP2SupportingToanThuExplicitExp1Context,loadPublishedP2SupportingToanThuExplicitExp23Context,loadPublishedP2SupportingToanThuExplicitExp4Context,loadPublishedP2SupportingToanThuExplicitP9dContext,loadPublishedP2SupportingToanThuExplicitP10eContext,loadPublishedP2SupportingToanThuExplicitP11cContext,loadPublishedP2SupportingToanThuExplicitP12cContext,loadPublishedP2SupportingToanThuExplicitP12cRem3Context,loadPublishedP2SupportingLevelCContext,loadPublishedP2SupportingP13fJ1SupContext} from '../semantics/interpretationV3/p2SupportingContext.js';",
             "import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';",
             // The palace-family loader (Phúc Đức, Điền Trạch, ...; d7e03d7d/baa07f21) has the same import graph as p2TaiBach.js and
             // registers digest-pinned packets from palace-registry-pins.v1.json with the same cross-wave evaluator.
@@ -323,7 +328,9 @@ try {
             "import {prepareFormationChart,formationChartRecord} from '../semantics/formationsV3/chartFacts.js';",
             "import {evaluateFormation} from '../semantics/formationsV3/evaluate.js';",
             "import {loadFormationSources} from '../semantics/formationsV3/sources.js';",
-            "import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPalace,formationStarPeers,isScope006CapabilityAuthorized,isScope007FormationAuthorized} from '../semantics/domainContracts/d2FormationAuthority.js';",
+            // Scope009 uses exactly eight digest-pinned profiles and the fail-closed authority checker;
+            // the accepted domain decision does not imply editorial approval of any draft formation.
+            "import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPalace,formationStarPeers,isScope006CapabilityAuthorized,isScope007FormationAuthorized,isScope009FormationAuthorized,SCOPE009_DEFINITION_PROFILES} from '../semantics/domainContracts/d2FormationAuthority.js';",
             "import {inspectAuthority,activeDecisions,decisionLanes,DECISION_LANES,simulationExtras,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';",
             "import {DK} from '../semantics/domainContracts/contracts.js';",
             "import {createD1Hook} from '../semantics/domainContracts/d1Brightness.js';"
@@ -341,12 +348,14 @@ try {
         const V3_RUNTIME = 'knowledge/v3Release/v3Runtime.js';
         assert.deepEqual(semanticsLines(V3_RUNTIME), [
             "import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';",
-            "import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';",
+            // C4 non-netting reads the exact adopted V2 decision lane and pure key constant; no new capability is minted.
+            "import {inspectAuthority,activeDecisions,decisionLanes,DECISION_LANES,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';",
+            "import {DK} from '../semantics/domainContracts/contracts.js';",
             // AUTHORITY_V2 wiring (on at the reviewed V3_DOMAIN_AUTHORITY_V2_BASE): the pure v2 file loader and the pure combiner that
             // unions a genuine v1 and a genuine v2 capability into one minted capability; both are read-only and adopt nothing.
             "import {loadDomainContractAuthorityV2} from '../semantics/domainContracts/loadAuthorityV2.js';",
             "import {combineDomainAuthority} from '../semantics/domainContracts/authorityCombined.js';"
-        ], 'the V3 gateway imports only the owner-capability loaders, the v1+v2 combiner and inspectors');
+        ], 'the V3 gateway imports only the owner-capability loaders, the v1+v2 combiner, inspectors and exact decision-key constants');
         assert.deepEqual(semanticsLines(SHARED_TEMPORAL_DISPLAY), [
             "import { isPlainRecord, snapshotData } from '../knowledge/semantics/plainSnapshot.js';",
             "import { COMBINED_AUTHORITY_MODE, DECISION_LANES, activeDecisions, decisionLanes, inspectAuthority } from '../knowledge/semantics/domainContracts/authority.js';",
