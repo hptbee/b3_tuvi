@@ -9,6 +9,7 @@ import http from 'node:http';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 import {supportingPublishedWitnesses} from '../../../backend/test/fixtures/supportingPublishedWitnesses.mjs';
+import {HISTORICAL,LIVE,NEW_UNIT_IDS,priorCheckpointRows,assertWithheldOnlySuccessor} from '../../../backend/scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import TuViWorkspace from './TuViWorkspace';
 import {committedReleasedCount,committedUnservedIds} from '../test/v3CommittedArtifact';
 import {openAdvancedTools} from '../test/uxControls';
@@ -432,8 +433,22 @@ it('covers every actually released record with a literal real-chart rendering wi
  // 9 honestly AI_REJECTED units in Phase 11B #1192 (major-p11b-p4),
  // plus 2 honestly AI_REJECTED units in Phase 12C #1195 (P2:van_khuc:tai_bach:3..4 on VH-B2-04 家忌).
  const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1','P2:thien_phu:phu_the:2','P2:cu_mon:tat_ach:2','P2:liem_trinh:tai_bach:4','P2:liem_trinh:tai_bach:6','P2:thien_co:quan_loc:5','P2:cu_mon:quan_loc:5','P2:thai_duong:phu_the:3','P2:thien_phu:phuc_duc:3','P2:thai_duong:phuc_duc:6','P2:cu_mon:phuc_duc:4','P2:thien_co:phuc_duc:4','P2:loc_ton:tu_tuc:2','P2:linh_tinh:phuc_duc:3','P2:van_khuc:tai_bach:3','P2:van_khuc:tai_bach:4'];
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
- expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
+ // Independently pinned prior checkpoint + exact Phase13 additive source roster.
+ // New registrations are blank WITHHELD rows, not units requiring rendering.
+ const ledger=JSON.parse(readFileSync(new NodeURL('../../../docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json',import.meta.url),'utf8'));
+ assertWithheldOnlySuccessor(artifact,ledger);
+ const idOf=c=>Buffer.from(c.candidateId.slice(4),'base64url').toString();
+ const prior=priorCheckpointRows(artifact.candidates,'candidateId');
+ expect(prior.filter(c=>c.publication!=='released').map(idOf)).toEqual(withheld);
+ expect(withheld).toHaveLength(HISTORICAL.withheld);
+ const newIds=new Set(NEW_UNIT_IDS);
+ const added=artifact.candidates.filter(c=>newIds.has(idOf(c)));
+ expect(added.map(idOf).sort()).toEqual([...NEW_UNIT_IDS].sort());
+ expect(added).toHaveLength(LIVE.withheld-HISTORICAL.withheld);
+ expect(artifact.candidates.filter(c=>c.publication!=='released').map(idOf).sort()).toEqual([...withheld,...NEW_UNIT_IDS].sort());
+ expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length-NEW_UNIT_IDS.length);
+ expect(committedReleasedCount).toBe(HISTORICAL.released);
+ expect(committedReleasedCount).toBe(LIVE.released);
 });
 it.each(failClosedRuntimeCases)('fail-closed released unit %s: runtime never serves its unverified/contract-held text',async(id,input,starId,palaceId)=>{
  const post=async(path,body)=>{const response=await remote(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});expect(response.status).toBe(200);return response.json();};

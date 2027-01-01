@@ -2,12 +2,12 @@
 // This is a test oracle, not generated from the current artifact or ledger under test.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, URL as NodeURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { tokenOf } from '../../src/knowledge/v3Release/v3Content.js';
 
-const manifest = JSON.parse(fs.readFileSync(new URL('../../private/integrationHub/phase13-withheld-registration-roster.v1.json', import.meta.url), 'utf8'));
+const manifest = JSON.parse(fs.readFileSync(new NodeURL('../../private/integrationHub/phase13-withheld-registration-roster.v1.json', import.meta.url), 'utf8'));
 export const HISTORICAL = Object.freeze({...manifest.historical});
 export const LIVE = Object.freeze({...manifest.successor});
 export const NEW_UNIT_IDS = Object.freeze([...manifest.newRegistration.unitIds]);
@@ -17,7 +17,7 @@ const digest = text => createHash('sha256').update(text).digest('hex');
 const sortedRows = (rows, key) => [...rows].sort((a,b)=>a[key]<b[key]?-1:a[key]>b[key]?1:0);
 export const rowDigest = (rows,key) => digest(JSON.stringify(sortedRows(rows,key)));
 function readHistoricalBlob(path, expectedHash) {
-    const root=fileURLToPath(new URL('../../../',import.meta.url));
+    const root=fileURLToPath(new NodeURL('../../../',import.meta.url));
     const raw=execFileSync('git',['show',`${HISTORICAL.base}:${path}`],{cwd:root,maxBuffer:64*1024*1024});
     assert.equal(digest(raw),expectedHash);
     return JSON.parse(raw);
