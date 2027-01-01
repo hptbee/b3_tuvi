@@ -79,7 +79,7 @@ function inspectCohort(receipt, label, rows, groupField, expected) {
   assert.deepEqual({ ...data.reportingGroupSummary, census: sortByKey(data.reportingGroupSummary.census) },
     { ...census, census: sortByKey(census.census) }, label + ': reporting group census mismatch');
   validateSummary(data.summary, outcomes, rows, label, census);
-  return { rows, assignments, census, outcome: orderedOutcomes, palace: orderedPalaces };
+  return { rows, assignments, census, outcome: orderedOutcomes, palace: orderedPalaces, semanticRows: orderedRows };
 }
 
 function inspectReceipt(raw, pins, manifest) {
@@ -110,6 +110,13 @@ function inspectReceipt(raw, pins, manifest) {
     priority: inspectCohort(receipt, 'tet624', manifest.priority, 'priorityReportingGroups', { reportingGroups: 338, canonicalKeys: 312 }),
     controls: inspectCohort(receipt, 'tet96Controls', manifest.controls, 'controlReportingGroups', { reportingGroups: 52, canonicalKeys: 48 })
   };
+}
+
+// Single validated receipt for diagnostics that need baseline cells without
+// manufacturing a before/after comparison. This grants no acceptance.
+export function inspectTetReceipt(raw, pins) {
+  const manifest = verifyTetArchiveAndPrepare();
+  return { manifest, ...inspectReceipt(raw, pins, manifest) };
 }
 
 function compareCohort(before, after) {
