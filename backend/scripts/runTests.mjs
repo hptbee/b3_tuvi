@@ -94,6 +94,7 @@ export const unitTests = [
     'test/palaceSourceSuccessors.test.mjs',
     'test/v3PostPublicationRejection.test.mjs',
     'test/v3PostReleaseCorrection.test.mjs',
+    'test/v3AstraQaAuthorityPending.test.mjs',
     'test/v3PrePublicationCorrection.test.mjs',
     'test/m2VuKhucFixtures.test.mjs',
     'test/p2ThienTuongQuanLoc.test.mjs',
