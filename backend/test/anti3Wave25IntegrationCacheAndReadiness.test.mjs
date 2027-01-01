@@ -57,7 +57,7 @@ import {
 import { verifyHistoricalJsonDigest } from '../../scripts/qa/liveReleaseInvariants.mjs';
 import {
     assertWave25ReconstructionIdentity, assertWave25Fingerprint, verifyFrozenWave25Bytes, verifyHistoricalWave25,
-} from './fixtures/wave25HistoricalReconstruction.mjs';
+} from '../scripts/testSupport/wave25HistoricalReconstruction.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const SAMPLE_BIRTH = Object.freeze({ day: 15, month: 6, year: 1990, hour: 8, gender: 1 });

@@ -124,7 +124,7 @@ describe('Wave 26 Phase 2 Deterministic Verifiers (--check)', () => {
     for(const [file,digest] of Object.entries(expectedBuilders)){
       assert.equal(sha(fs.readFileSync(path.join(REPO_ROOT,file),'utf8').replaceAll('\r\n','\n')),digest,file);
     }
-    const out=execFileSync(process.execPath,['--v8-pool-size=1','backend/test/fixtures/wave26VerifiedLiveSuccessor.mjs'],{
+    const out=execFileSync(process.execPath,['--v8-pool-size=1','backend/scripts/testSupport/wave26VerifiedLiveSuccessor.mjs'],{
       cwd:REPO_ROOT, encoding:'utf8', maxBuffer:16*1024*1024, timeout:420000,
     });
     assertVerifierOutput(out,'live Wave 26 successor');

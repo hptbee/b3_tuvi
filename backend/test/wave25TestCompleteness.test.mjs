@@ -17,6 +17,7 @@ import {
   PKG_JSON_PATH,
   LIVE_PKG_PATH,
   POST_OVERLAY_PROMOTIONS,
+  POST_OVERLAY_SERIAL_PROMOTIONS,
   verifyLiveInventory,
   verifyLiveOverlay,
   verifyWave25LiveV2,
@@ -70,6 +71,17 @@ describe('Wave 25 Workstream C (C01-C10) — Backend Test Completeness & Runner 
     const fixtureDoc = fs.readFileSync(path.join(REPO_ROOT, 'docs/engineering/TEST_FIXTURES.md'), 'utf8');
     const input = { historical: sampleHistorical, additions: [sampleAddition], diskPaths, unit: sampleUnit, integration: sampleIntegration, serial: sampleSerial, fixtureDoc };
     assert.equal(verifyLiveInventory(input), true);
+    const serialPromotion = POST_OVERLAY_SERIAL_PROMOTIONS[0];
+    assert.equal(POST_OVERLAY_SERIAL_PROMOTIONS.length, 1);
+    assert.equal(serialPromotion.runnerPath, 'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs');
+    const serialInput = { ...input, serialPromotions: [serialPromotion], serial: [...sampleSerial, serialPromotion.runnerPath] };
+    assert.equal(verifyLiveInventory(serialInput), true);
+    assert.throws(() => verifyLiveInventory({ ...serialInput, serialPromotions: [] }), /serialTests mismatch/);
+    assert.throws(() => verifyLiveInventory({ ...serialInput, serial: sampleSerial }), /serialTests mismatch/);
+    assert.throws(() => verifyLiveInventory({ ...serialInput, serialPromotions: [serialPromotion, serialPromotion] }), /Duplicate live serial promotion/);
+    assert.throws(() => verifyLiveInventory({ ...serialInput, serialPromotions: [{ ...serialPromotion, lane: 'unitTests' }] }), /lane\/path mismatch/);
+    assert.throws(() => verifyLiveInventory({ ...serialInput, serialPromotions: [{ ...serialPromotion, serial: false }] }), /false to true/);
+    assert.throws(() => verifyLiveInventory({ ...serialInput, serialPromotions: [{ ...serialPromotion, repoPath: 'backend/test/notInHistorical.test.mjs', runnerPath: 'test/notInHistorical.test.mjs' }] }), /not in historical executable inventory/);
     const extra = 'backend/test/unapproved.test.mjs';
     assert.throws(() => verifyLiveInventory({ ...input, diskPaths: [...diskPaths, extra] }), /inventory mismatch/);
     assert.throws(() => verifyLiveInventory({ ...input, diskPaths: diskPaths.slice(1) }), /inventory mismatch/);

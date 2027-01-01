@@ -57,9 +57,9 @@ Run the registered suite for both historical and live checks. For a standalone h
 
 ```powershell
 # Standalone historical Wave25 original --check in the verified reconstruction:
-node --v8-pool-size=1 backend/test/fixtures/wave25HistoricalReconstruction.mjs --check
+node --v8-pool-size=1 backend/scripts/testSupport/wave25HistoricalReconstruction.mjs --check
 # Optional standalone historical Wave12 original --check:
-node --v8-pool-size=1 backend/test/fixtures/wave25HistoricalReconstruction.mjs --check-wave12
+node --v8-pool-size=1 backend/scripts/testSupport/wave25HistoricalReconstruction.mjs --check-wave12
 # Registered suite (includes historical Wave25 --check and strict current successor):
 node --v8-pool-size=1 --test --test-concurrency=1 backend/test/anti3Wave25IntegrationCacheAndReadiness.test.mjs
 npm run docs:links

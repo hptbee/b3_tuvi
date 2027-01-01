@@ -26,7 +26,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const git = (...args) => execFileSync('git', ['--no-replace-objects','-c','core.commitGraph=false',...args], {
     cwd:ROOT, stdio:['ignore','pipe','pipe'], timeout:120000, maxBuffer:64*1024*1024,
 });
-const expectLive=json('backend/test/fixtures/wave26VerifiedLiveSuccessor.json');
+const expectLive=json('backend/scripts/testSupport/wave26VerifiedLiveSuccessor.json');
 assert.equal(expectLive.schema,'b3.test.wave26-verified-live-successor/1');
 assert.equal(expectLive.historicalHead,'fd2e436a4b0a9023782a28e009a58888f9455b1b');
 assert.equal(expectLive.verifiedLiveHead,'03a0018a0f7f92f65162a86a67b62467c24e59bc');
