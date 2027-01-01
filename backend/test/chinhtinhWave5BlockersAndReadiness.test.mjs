@@ -1,5 +1,5 @@
 // Wave 5 Chính Tinh & Supporting Withheld Blockers, Source-Successor Readiness, and Q-BR-01A Turnkey Package Verification
-import { LIVE, priorCheckpointRows } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE, priorCheckpointRows } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

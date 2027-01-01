@@ -7,7 +7,7 @@
 //   - Nô Bộc (+5): thai_duong:3..4, thien_dong:4, tham_lang:2 (P2-BR + BR-ATTRIBUTION/1), thien_luong:3
 //   - Phúc Đức (+5): tu_vi:2, thien_dong:3, thien_co:2, cu_mon:2, thien_tuong:2
 //   - Điền Trạch (+3), Thiên Di (+3), Tật Ách (+1): thien_luong:2, tham_lang:3, liem_trinh:3; thai_duong:2, tham_lang:2 (P2-HAO), that_sat:6; tu_vi:2
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {readHistoricalArtifact,readHistoricalLedger,NEW_CANDIDATE_IDS,assertWithheldOnlySuccessor} from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import {readHistoricalArtifact,readHistoricalLedger,NEW_CANDIDATE_IDS,assertWithheldOnlySuccessor} from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';

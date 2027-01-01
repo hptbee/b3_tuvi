@@ -2,7 +2,7 @@
 // - Backend/frontend leak-guard regex parity across validPublicContent, validPublicEditorial, and normalizeV3PublicInterpretations
 // - Deterministic idempotent fail-closed warm() contract on createV3Interpreter
 // - Full 218/218 RELEASED real ENGINE_CAST chart serving audit (215 served + exact 3 contract-held not_evaluable; 0/11 WITHHELD served)
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

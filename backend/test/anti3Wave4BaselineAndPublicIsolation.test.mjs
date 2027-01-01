@@ -1,6 +1,6 @@
 // Independent Wave 4 baseline, public-isolation, non-regression, and governance lock suite (WS-E1 Phase 1).
 // Zero wall-clock timing assertions; pure deterministic repository scans, artifact SHA-256 pins, and engine/runtime checks.
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

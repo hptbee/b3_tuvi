@@ -1,7 +1,7 @@
 // Phase 10E-M2 (55 major units: 53 released + 1 honestly rejected P2:cu_mon:tat_ach:2 + 1 subtractively held P2:thien_phu:phu_the:2),
 // Phase 10E-02 (9 pure-J2 Lục Cát supporting explicit units), and REVISIONS-83 (35 Tier-B Level-C revisions)
 // live release, negative-control, zero-overlap partition, withholding, derived_fallback F1 guard, and domain-guard verification suite.
-import { LIVE, NEW_UNIT_IDS } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE, NEW_UNIT_IDS } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

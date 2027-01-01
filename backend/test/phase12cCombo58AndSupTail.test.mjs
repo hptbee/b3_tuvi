@@ -3,7 +3,7 @@
 // live release counts (1840/1593/247), ENGINE_CAST runtime serving, positive/negative/near-miss/UNRESOLVED controls,
 // fail-closed capability & Category-C invariants, zero shadowed LEVEL_C, zero opposing-polarity collisions,
 // zero new AUTHORITY_V2 keys (74 active), and strict prose-hygiene verification suite.
-import { LIVE, NEW_UNIT_IDS } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE, NEW_UNIT_IDS } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

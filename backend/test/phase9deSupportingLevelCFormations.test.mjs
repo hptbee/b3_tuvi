@@ -7,7 +7,7 @@
 //     zero-gap/zero-overlap complement of released `P2:loc_ton:tai_bach:1`).
 //   - Pillar 3 (P9D-05): 28 `REVISIONS-81.json` + `V3-QA-1229..1256` Level-C clean-room upgrades
 //     (8 major + 20 supporting), preserving `OD-SUP-KV-01`, `OD-INTERP-02`, and held-clause disclosures.
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

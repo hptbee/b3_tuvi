@@ -3,7 +3,7 @@
 // across 10 non-Menh palaces; 48/48 first-pass approved by `carbon-high-editorial`, 0 rejected)
 // live release, ENGINE_CAST runtime serving, positive/negative controls, CO-1 [2,5,8,11] hold controls,
 // zero new AUTHORITY_V2 keys, and strict prose-hygiene verification suite.
-import { LIVE, NEW_UNIT_IDS } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE, NEW_UNIT_IDS } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -6,7 +6,7 @@
 //    while SCOPE006_DEFINITION_PROFILES (29) and isScope006CapabilityAuthorized remain untouched.
 // 3. Negative controls reject tampered spec/doc/evidence digests, unregistered delegations, and non-independent agentIds; j1-contract-proposal.v1.json
 //    stays byte-identical and INERT; frozen P2_REACHABLE_DECISION_KEYS and SUPPORTING_REACHABLE_DECISION_KEYS remain untouched.
-import { LIVE, assertWithheldOnlySuccessor } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE, assertWithheldOnlySuccessor } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';

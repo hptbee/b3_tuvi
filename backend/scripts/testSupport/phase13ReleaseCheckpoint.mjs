@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { tokenOf } from '../../src/knowledge/v3Release/v3Content.js';
 
-const manifest = JSON.parse(fs.readFileSync(new URL('./phase13-withheld-registration-roster.v1.json', import.meta.url), 'utf8'));
+const manifest = JSON.parse(fs.readFileSync(new URL('../../private/integrationHub/phase13-withheld-registration-roster.v1.json', import.meta.url), 'utf8'));
 export const HISTORICAL = Object.freeze({...manifest.historical});
 export const LIVE = Object.freeze({...manifest.successor});
 export const NEW_UNIT_IDS = Object.freeze([...manifest.newRegistration.unitIds]);

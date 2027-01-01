@@ -11,7 +11,7 @@
 //    natal chart (castLocalChart), confirming consistent chartDigest, zero natal occupancy mutation,
 //    and strict WITHHELD governance locks.
 
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';

@@ -9,7 +9,7 @@
 // 4. Sync/async parity across buildReleasedSynthesis / buildReleasedChartSynthesis and
 //    buildM6EvidenceBridge / buildM6EvidenceBridgeSync plus Four-Layer isolation & LF/Test-1b hygiene.
 
-import { LIVE, readHistoricalArtifact } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE, readHistoricalArtifact } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';

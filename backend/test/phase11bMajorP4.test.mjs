@@ -3,7 +3,7 @@
 // 9 honestly AI_REJECTED/WITHHELD units with 0 publicContent)
 // live release, ENGINE_CAST runtime serving, negative controls, zero new AUTHORITY_V2 keys,
 // and strict prose-hygiene verification suite.
-import { LIVE, NEW_UNIT_IDS } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE, NEW_UNIT_IDS } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

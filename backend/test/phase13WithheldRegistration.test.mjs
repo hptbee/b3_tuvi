@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { HISTORICAL, LIVE, NEW_CANDIDATE_IDS, assertHistoricalReleaseCheckpoint, assertWithheldOnlySuccessor, assertSourceDigestBindings } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { HISTORICAL, LIVE, NEW_CANDIDATE_IDS, assertHistoricalReleaseCheckpoint, assertWithheldOnlySuccessor, assertSourceDigestBindings } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import { V3_RECORD_IDS } from '../src/knowledge/v3Release/v3Content.js';
 import { readV3Inputs } from '../scripts/buildV3Release.mjs';
 import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';

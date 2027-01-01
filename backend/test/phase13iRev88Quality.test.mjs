@@ -1,6 +1,6 @@
 // Phase 13I-3 REVISIONS-88 (60 units: V3-QA-1563..1622): clean-room Tier-C Level-C upgrades
 // (tam_thai, bat_toa, an_quang, thien_quy, quoc_an x 12 palaces).
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

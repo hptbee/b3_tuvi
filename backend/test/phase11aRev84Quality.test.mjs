@@ -1,6 +1,6 @@
 // Phase 11A REVISIONS-84 (51 units: V3-QA-1332..1382): 3 Phase 10H blind A/B polish fixes
 // + 48 clean-room Tier-C Level-C upgrades (bach_ho, tang_mon, co_than, qua_tu x 12 palaces).
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

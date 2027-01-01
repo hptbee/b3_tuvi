@@ -1,6 +1,6 @@
 // Phase 12A REVISIONS-85 (60 units: V3-QA-1383..1442): clean-room Tier-C Level-C upgrades
 // (thien_dieu, hoa_cai, phong_cao, thai_phu, thien_tai x 12 palaces).
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

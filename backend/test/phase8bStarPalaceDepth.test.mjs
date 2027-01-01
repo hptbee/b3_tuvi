@@ -10,7 +10,7 @@
 // positive/negative/excluded/unresolved/fail-closed controls, live HTTP POST /api/released-interpretations/v3
 // serving, P2:cu_mon:quan_loc:2 Dậu vs Mão branch partition, P2-HAO & L-10 disclosures, J2:601/604 notices,
 // P8B-06 prose hygiene stratum counts, and P8B-07 8/8 WITHHELD reconciliation.
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

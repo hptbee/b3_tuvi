@@ -5,7 +5,7 @@
 //   - Quan Lộc Tier-A (+13): that_sat:3, pha_quan:6, liem_trinh:3..5, thien_phu:2..4, thien_co:3..4, thien_tuong:8..9, vu_khuc:2
 //   - Tài Bạch Liêm Trinh (+2): liem_trinh:2..3 (P2-KONG Thiên Không + P2-HAO)
 //   - Thiên Di 0-hit closure (+1): liem_trinh:2 (OD-CT13-04 P2-SANFANG)
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

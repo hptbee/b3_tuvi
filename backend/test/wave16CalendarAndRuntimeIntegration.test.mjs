@@ -1,6 +1,6 @@
 // Wave 16 Workstream E — PR #932 Calendar-Certainty Shared-Runtime Integration,
 // Post-Merge M6/M7 Zero-Gap Consistency Refresh & Canonical Docs Reconciliation Test Suite.
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';

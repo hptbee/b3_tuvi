@@ -1,7 +1,7 @@
 // Phase 13G (`MDC-SCOPE009-FORM/1`) Formation Engine, Candidate Authoring, Witness Matrix,
 // Prose Hygiene, A-CORR-01..06 Safeguards, and SEC-03 VCD Mệnh Non-Occupancy Verification Suite.
 import test from 'node:test';
-import { readHistoricalArtifact } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { readHistoricalArtifact } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';

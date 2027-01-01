@@ -2,7 +2,7 @@
 // 42 RELEASED + 2 honestly AI_REJECTED/WITHHELD P2:loc_ton:tu_tuc:2 & P2:linh_tinh:phuc_duc:3)
 // live release, ENGINE_CAST runtime serving, negative controls, zero shadowed LEVEL_C,
 // zero new AUTHORITY_V2 keys, and strict prose-hygiene verification suite.
-import { LIVE, NEW_UNIT_IDS } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE, NEW_UNIT_IDS } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

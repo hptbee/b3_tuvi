@@ -1,6 +1,6 @@
 // Phase 13I-1 REVISIONS-86 (60 units: V3-QA-1443..1502): clean-room Tier-C Level-C upgrades
 // (thien_quan, thien_phuc, thien_giai, dia_giai, thien_y x 12 palaces).
-import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
