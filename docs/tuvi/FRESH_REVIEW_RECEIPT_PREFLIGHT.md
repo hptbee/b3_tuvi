@@ -24,10 +24,19 @@ The independent provider/base adapter, still absent, must:
    exact model/provider/tier, registered date, and role-specific rubric from these bytes.
    The policy and registration commits must differ, both be accepted before assignments,
    and independently corroborated. Mere supplied SHA strings are not ancestry proof.
+   [The native Git pin checker](../../scripts/release/fresh-review-base.mjs) verifies
+   exact immutable blob bytes across separate first-parent acceptance commits and
+   a previously selected base, using rehashed raw Git commit parent headers rather
+   than graph commands affected by local grafts. Graft files in either the worktree
+   metadata or common Git directory are refused, as is simultaneous policy adoption
+   and registration. It is read-only: the caller still independently selects main,
+   verifies policy/registration content, and binds the host proof to the same base.
 2. Authenticate an assignment containing repository, exact queue, item and record
    identity, reviewed commit/digest, pinned source, bundle and rubric bytes, actual
    author/accountable/canonical identity aliases and sessions, plus holds and revision
-   constraints. Bind execution evidence for that same task/turn/assignment and report:
+   constraints. For V3 the star token must be the canonical token of the unit; an
+   old QA event, revision transition, and replacement editorial must all retain the
+   same library, star and unit. Bind execution evidence for that same task/turn/assignment and report:
    COMPLETED, executed model and provider, no fallback, real reviewer identity,
    actual completion time. A requested model or catalogue, a task admission, a
    self-asserted completion, a report's provenance claim, engineering execution,
@@ -57,7 +66,7 @@ A future accepted role-specific policy may extend only that role.
 | --- | --- | --- |
 | QA | b3.v3-qa-finding/1 | Old V3 unit/star/digest, exact native bundle SHA, provider/model/actor, reviewed time, confirmed nonempty findings with evidence and a HIGH/MEDIUM finding. Refutation cannot create a finding. |
 | Editorial | b3.ai-review-report/1 | Existing strict readReport parser, native library/star/digest/profile/model/rubric/time/verdict, all dimensions and severity rules, unresolved source and rights, documented escalation when applicable. |
-| Domain | Exact analysis bytes and separately pinned composite delegated-decision record/spec | Match primary or adversarial analysis slot, model, actor, analysis path, reviewed commit, spec pin. Independent primary precedes adversarial on same composite record, with disjoint identity sets and sessions. A structural analysis is not a selected ruling/adoption. Live delegated-decision validation remains mandatory. |
+| Domain | Exact analysis bytes and separately pinned composite delegated-decision record/spec | Match primary or adversarial analysis slot, model, actor, analysis path, reviewed commit, spec pin. Independent primary completes strictly before the adversarial assignment, start and completion on the same composite record, with disjoint identity sets and sessions. A structural analysis is not a selected ruling/adoption. Live delegated-decision validation remains mandatory. |
 
 Exact raw SHA-256 of source, rubric, bundle, report, runtime evidence, domain spec/record
 and revision evidence bytes is verified wherever applicable. The adapter must independently
@@ -80,7 +89,9 @@ explicit binding for each item, not arbitrary reuse of a one-item receipt.
 ## Private journal (no production hookup)
 
 [The private journal](../../scripts/release/fresh-review-journal.mjs) persists only
-normalized proposal events, never report or host evidence bytes. It requires an
+normalized proposal events, never report or host evidence bytes. Event schema /2
+retains the exact library/star lineage; older incomplete /1 events fail closed and
+cannot be reused as review authority. It requires an
 already-created private directory, an independently protected expected chain head,
 and caller-owned secure ancestor permissions. It serializes competing local processes
 with exclusive mkdir locking and atomically links an immutable sequence file without
@@ -98,7 +109,7 @@ The scoped test [freshReviewIntake.test.mjs](../../backend/test/freshReviewIntak
 uses native report formats and fictitious fixtures, actual local filesystem appends and
 replay checks. These are regression controls, not real reviewer executions. Run:
 
-    node --test backend/test/freshReviewIntake.test.mjs backend/test/v3AstraQaAuthorityPending.test.mjs
+    node --test backend/test/freshReviewIntake.test.mjs backend/test/v3AstraQaAuthorityPending.test.mjs backend/test/freshReviewBase.test.mjs
 
 Before any operational change: obtain independently verified host execution evidence
 with exact role/model/provider and no fallback, accept a focused role-specific policy,

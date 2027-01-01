@@ -11,9 +11,10 @@
 import { createHash } from 'node:crypto';
 import { parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import { readReport, DIMENSIONS, AI_RUBRIC_VERSION, modelPolicyProblem } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
+import { V3_LIBRARY_ID, tokenOf } from '../../backend/src/knowledge/v3Release/v3Content.js';
 
 export const INTAKE_SCHEMA = 'b3.fresh-review-proposal/1';
-export const EVENT_SCHEMA = 'b3.fresh-review-preflight-event/1';
+export const EVENT_SCHEMA = 'b3.fresh-review-preflight-event/2';
 export const bytesSha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const valid = (ok, code) => { if (!ok) throw new Error(code); };
 const exact = (o, keys) => o !== null && typeof o === 'object' && !Array.isArray(o)
@@ -36,8 +37,15 @@ function pinned(bytes, sha) {
 }
 const tuple = (o, fields) => JSON.stringify(fields.map(f => o[f]));
 // A unit/digest in another queue is still the same review item. Domain stages are genuinely distinct.
-const itemKey = r => JSON.stringify([r.repo,r.role,r.role === 'domain' ? r.phase : null,r.unit,r.digest]);
-const lineageKey = (r, digest) => JSON.stringify([r.repo, r.queue, r.unit, digest]);
+const itemKey = r => JSON.stringify([r.repo,r.role,r.role === 'domain' ? r.phase : null,r.libraryId,r.starId,r.unit,r.digest]);
+const lineageKey = (r, digest) => JSON.stringify([r.repo,r.queue,r.libraryId,r.starId,r.unit,digest]);
+function targetValid(r){
+    if(r.role==='domain')return r.libraryId===null&&r.starId===null;
+    if(!nonblank(r.libraryId)||!nonblank(r.starId))return false;
+    if((r.role==='qa'||r.phase==='new_digest')&&r.libraryId!==V3_LIBRARY_ID)return false;
+    if(r.libraryId!==V3_LIBRARY_ID)return true;
+    try{return tokenOf(r.unit)===r.starId;}catch{return false;}
+}
 const identityFields = ['actor', 'accountableActor', 'canonicalIdentity', 'aliases'];
 function identities(x) {
     valid(exact(x, identityFields) && Array.isArray(x.aliases), 'IDENTITY_SCHEMA');
@@ -64,10 +72,10 @@ const profileFields = ['id', 'role', 'provider', 'model', 'tier', 'rubric', 'rub
 const completionFields = ['role', 'assignment', 'task', 'turn', 'execution', 'session', 'provider', 'requestedModel',
     'executedModel', 'identity', 'status', 'fallback', 'startedAt', 'completedAt', 'reportSha256', 'bundle',
     'executionEvidenceSha256'];
-const transitionFields = ['id', 'repo', 'queue', 'unit', 'oldCommit', 'newCommit', 'oldDigest', 'newDigest',
+const transitionFields = ['id', 'repo', 'queue', 'unit', 'libraryId', 'starId', 'oldCommit', 'newCommit', 'oldDigest', 'newDigest',
     'oldSource', 'newSource', 'oldBundle', 'newBundle', 'oldAssignment', 'newAssignment', 'qaReceipt',
     'revisionAt', 'revisionEvidenceSha256'];
-const eventFields = ['schema', 'receipt', 'repo', 'queue', 'unit', 'role', 'phase', 'digest', 'commit', 'source',
+const eventFields = ['schema', 'receipt', 'repo', 'queue', 'unit', 'libraryId', 'starId', 'role', 'phase', 'digest', 'commit', 'source',
     'bundle', 'assignment', 'session', 'task', 'turn', 'execution', 'reviewedAt', 'identity', 'authors',
     'qaReceipt', 'verdict', 'authorSessions', 'domainRecordSha256'];
 const phases = Object.freeze({ qa: ['old_digest'], editorial: ['candidate_digest', 'new_digest'],
@@ -177,8 +185,7 @@ export function preflightFreshReview(r, {
     valid([r.repo,r.unit,r.profileId,r.provider,r.model,r.assignment,r.session,r.task,r.turn,r.execution,r.rubricVersion]
         .every(nonblank) && [r.queue,r.digest,r.source,r.bundle,r.rubric,r.reportSha256].every(s => hex(s))
         && hex(r.commit,40) && timestamp(r.reviewedAt), 'PROPOSAL_SHAPE');
-    valid(r.role === 'domain' ? r.libraryId === null && r.starId === null :
-        nonblank(r.libraryId) && nonblank(r.starId), 'ROLE_TARGET_BINDING');
+    valid(targetValid(r),'ROLE_TARGET_BINDING');
     pinned(reportBytes,r.reportSha256); pinned(bundleBytes,r.bundle);
     pinned(sourceBytes,r.source); pinned(rubricBytes,r.rubric);
     valid(exact(trust, ['repo','queue','acceptedBase','policyCommit','registryCommit','now','maxAgeMs',
@@ -234,7 +241,7 @@ export function preflightFreshReview(r, {
             && [prior.repo,prior.unit,prior.assignment,prior.session,prior.task,prior.turn,prior.execution,prior.verdict].every(nonblank)
             && [prior.queue,prior.digest,prior.source,prior.bundle].every(s=>hex(s))
             && hex(prior.commit,40) && timestamp(prior.reviewedAt) && Object.hasOwn(phases,prior.role)
-            && phases[prior.role].includes(prior.phase) && Array.isArray(prior.authors) && prior.authors.length
+            && phases[prior.role].includes(prior.phase) && targetValid(prior) && Array.isArray(prior.authors) && prior.authors.length
             && prior.authors.every(nonblank) && Array.isArray(prior.authorSessions) && prior.authorSessions.length
             && prior.authorSessions.every(nonblank) && (prior.role==='domain' ? hex(prior.domainRecordSha256) : prior.domainRecordSha256===null)
             && (prior.phase==='new_digest' ? hex(prior.qaReceipt) : prior.qaReceipt===null), 'REPLAY_STATE_INVALID');
@@ -259,6 +266,8 @@ export function preflightFreshReview(r, {
             valid(primary && disjoint(reviewerIds,identities(primary.identity)) && disjoint(reviewerIds,new Set(primary.authors))
                 && disjoint(identities(primary.identity),authors) && !primary.authorSessions.includes(r.session)
                 && !a.authorSessions.includes(primary.session), 'DOMAIN_REVIEW_NOT_INDEPENDENT');
+            valid(time(primary.reviewedAt)<time(a.issuedAt) && time(primary.reviewedAt)<time(e.startedAt)
+                && time(primary.reviewedAt)<time(r.reviewedAt),'DOMAIN_REVIEW_NOT_AFTER_PRIMARY');
         }
     }
     if (r.phase === 'new_digest') {
@@ -270,6 +279,7 @@ export function preflightFreshReview(r, {
             && !a.authorSessions.includes(prior.session), 'QA_NEW_DIGEST_CHAIN');
         const t = trust.transitions.find(x=>x.id===a.transitionId);
         valid(exact(t,transitionFields) && t.repo===r.repo && t.queue===r.queue && t.unit===r.unit
+            && t.libraryId===r.libraryId && t.starId===r.starId
             && t.oldCommit===prior.commit && t.oldCommit===trust.acceptedBase && t.newCommit===r.commit
             && t.oldDigest===prior.digest && t.newDigest===r.digest && t.oldSource===prior.source && t.newSource===r.source
             && t.oldBundle===prior.bundle && t.newBundle===r.bundle && t.oldAssignment===prior.assignment
@@ -282,7 +292,7 @@ export function preflightFreshReview(r, {
     const normalizedIdentity = Object.fromEntries(identityFields.map(k=>[k,k==='aliases' ? [...r.identity.aliases].sort() : r.identity[k]]));
     const receipt = bytesSha256(Buffer.from(tuple({...r,identity:normalizedIdentity},proposalFields)));
     valid(!seen.has('receipt:'+receipt),'REPLAY');
-    const event = {schema:EVENT_SCHEMA,receipt,repo:r.repo,queue:r.queue,unit:r.unit,role:r.role,phase:r.phase,
+    const event = {schema:EVENT_SCHEMA,receipt,repo:r.repo,queue:r.queue,unit:r.unit,libraryId:r.libraryId,starId:r.starId,role:r.role,phase:r.phase,
         digest:r.digest,commit:r.commit,source:r.source,bundle:r.bundle,assignment:r.assignment,session:r.session,
         task:r.task,turn:r.turn,execution:r.execution,reviewedAt:r.reviewedAt,identity:structuredClone(r.identity),
         authors:[...authors],qaReceipt:r.qaReceipt,verdict:r.verdict,authorSessions:[...a.authorSessions],domainRecordSha256:a.domainRecordSha256};

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { bytesSha256 as sha, preflightFreshReview as preflight, INTAKE_SCHEMA }
     from '../../scripts/release/fresh-review-intake.mjs';
 import { DIMENSIONS, AI_RUBRIC_VERSION } from '../src/knowledge/stars/aiReleasePolicy.js';
+import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 
 const bytes = s => Buffer.from(typeof s === 'string' ? s : JSON.stringify(s));
 const id = x => ({actor:'fixture-actor-'+x,accountableActor:'fixture-account-'+x,canonicalIdentity:'fixture-id-'+x,aliases:['fixture-alias-'+x]});
@@ -13,7 +14,7 @@ const old='a'.repeat(40), next='b'.repeat(40), policy='c'.repeat(40), registry='
 const stamp = minute => '2027-01-01T00:'+String(minute).padStart(2,'0')+':00.000Z';
 function fixture(role='qa',phase='old_digest',n=1) {
     const r = { schema:INTAKE_SCHEMA,role,phase,repo:'fixture/repo',queue:sha(bytes('fixture queue')),
-        unit:'fixture-unit',libraryId:'v3-interpretation-units',starId:'fixture-star',
+        unit:'P2:fixture:fixture:1',libraryId:'v3-interpretation-units',starId:tokenOf('P2:fixture:fixture:1'),
         commit:phase==='new_digest'?next:old,digest:sha(bytes(phase==='new_digest'?'next':'old')),
         source:'',bundle:'',rubric:'',rubricVersion:role==='editorial'?AI_RUBRIC_VERSION:'fixture-rubric/'+role+'/1',
         profileId:'fixture-profile-'+n,provider:'google',model:'gemini-4-carbon-high',identity:id(n),
@@ -34,7 +35,7 @@ function fixture(role='qa',phase='old_digest',n=1) {
         dimensions:Object.fromEntries(DIMENSIONS.map(d=>[d,{verdict:'PASS',findings:[]}])),
         summary:'Illustrative report',provenanceEvidence:'Fixture claim, NOT model provenance',
         unresolved:{sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'}};
-    if(role==='domain') { r.libraryId=null;r.starId=null;report='Illustrative primary/adversarial analysis '+n; }
+    if(role==='domain') { r.unit='fixture-domain-unit';r.libraryId=null;r.starId=null;report='Illustrative primary/adversarial analysis '+n; }
     c.reportBytes=bytes(report);r.reportSha256=sha(c.reportBytes);
     const a={id:r.assignment,...Object.fromEntries(['role','phase','repo','queue','unit','libraryId','starId','commit',
         'digest','source','bundle','rubric','rubricVersion'].map(k=>[k,r[k]])),issuedAt:stamp(n===1?5:25),
@@ -56,7 +57,7 @@ function chain() {
     const f=fixture('editorial','new_digest',2);
     f.r.qaReceipt=oldEvent.receipt;f.a.oldDigest=q.r.digest;f.a.transitionId='fixture-transition';
     f.c.priorEvents=[oldEvent];f.c.revisionEvidenceBytes=bytes('fixture revision bytes');
-    f.c.trust.transitions=[{id:f.a.transitionId,repo:f.r.repo,queue:f.r.queue,unit:f.r.unit,
+    f.c.trust.transitions=[{id:f.a.transitionId,repo:f.r.repo,queue:f.r.queue,unit:f.r.unit,libraryId:f.r.libraryId,starId:f.r.starId,
         oldCommit:q.r.commit,newCommit:f.r.commit,oldDigest:q.r.digest,newDigest:f.r.digest,oldSource:q.r.source,newSource:f.r.source,
         oldBundle:q.r.bundle,newBundle:f.r.bundle,oldAssignment:q.r.assignment,newAssignment:f.r.assignment,
         qaReceipt:oldEvent.receipt,revisionAt:stamp(20),revisionEvidenceSha256:sha(f.c.revisionEvidenceBytes)}];
@@ -256,4 +257,39 @@ test('proposal schema enumerates every exact fixture envelope key',()=>{
         assert.deepEqual(Object.keys(f.r).sort(),[...schema.required].sort());
         assert.equal(schema.additionalProperties,false);
     }
+});
+
+test('QA receipt cannot be transplanted to another star token with unchanged unit and digest',()=>{
+    const {f}=chain();
+    f.r.starId=f.a.starId=f.report.starId=tokenOf('P2:other:other:1');
+    f.repin();assert.throws(f.run,/ROLE_TARGET_BINDING/);
+});
+test('QA receipt cannot be transplanted to another canonical unit and star',()=>{
+    const {f,t}=chain();
+    f.r.unit=f.a.unit=t.unit='P2:other:other:1';
+    f.r.starId=f.a.starId=f.report.starId=t.starId=tokenOf(f.r.unit);
+    f.repin();assert.throws(f.run,/QA_NEW_DIGEST_CHAIN/);
+});
+test('new-digest editorial may not switch the old V3 library',()=>{
+    const {f}=chain();
+    f.r.libraryId=f.a.libraryId=f.report.libraryId='other-library';
+    f.repin();assert.throws(f.run,/ROLE_TARGET_BINDING/);
+});
+test('transition independently pins the original library and canonical star',()=>{
+    const {f,t}=chain();t.starId=tokenOf('P2:other:other:1');
+    assert.throws(f.run,/TRUSTED_REVISION_TRANSITION/);
+});
+test('journal event must retain library/star lineage; old incomplete event refused',()=>{
+    const {f}=chain();
+    const [prior]=f.c.priorEvents;delete prior.starId;
+    assert.throws(f.run,/REPLAY_STATE_INVALID/);
+});
+test('domain adversarial assignment and completion cannot predate primary',()=>{
+    const {a}=domainPair();
+    a.a.issuedAt=stamp(5);a.e.startedAt=stamp(6);a.r.reviewedAt=a.e.completedAt=stamp(7);
+    assert.throws(a.run,/DOMAIN_REVIEW_NOT_AFTER_PRIMARY/);
+});
+test('domain adversarial must be commissioned strictly after primary completion',()=>{
+    const {a,p}=domainPair();a.a.issuedAt=p.r.reviewedAt;
+    assert.throws(a.run,/DOMAIN_REVIEW_NOT_AFTER_PRIMARY/);
 });

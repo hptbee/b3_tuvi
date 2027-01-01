@@ -96,6 +96,7 @@ export const unitTests = [
     'test/v3PostReleaseCorrection.test.mjs',
     'test/v3AstraQaAuthorityPending.test.mjs',
     'test/freshReviewIntake.test.mjs',
+    'test/freshReviewBase.test.mjs',
     'test/v3PrePublicationCorrection.test.mjs',
     'test/m2VuKhucFixtures.test.mjs',
     'test/p2ThienTuongQuanLoc.test.mjs',

@@ -264,8 +264,7 @@
           ]
         },
         "libraryId": {
-          "type": "string",
-          "minLength": 1
+          "const": "v3-interpretation-units"
         },
         "starId": {
           "type": "string",
