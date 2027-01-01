@@ -7,9 +7,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
-import {createV3Interpreter,loadPublishedDomainAuthority} from '../src/knowledge/v3Release/v3Runtime.js';
-import {QUAN_LOC_BATCH1_UNIT_IDS,QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,requiredRelationProblem,tokenOf} from '../src/knowledge/v3Release/v3Content.js';
+import {createV3Interpreter,loadPublishedDomainAuthority,defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
+import {QUAN_LOC_BATCH1_UNIT_IDS,QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,requiredRelationProblem,tokenOf,V3_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {v3Base} from '../src/knowledge/v3Release/v3Policy.js';
+import {MAJOR_COMPLETION_UNIT_IDS} from '../src/knowledge/v3Release/majorCompletionCohorts.js';
+import {V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
 import {deriveQuanLocBatch1Records} from '../src/knowledge/v3Release/v3Inputs.js';
 import {publicProvenance} from '../src/knowledge/stars/starContent.js';
 import {applyQuanLocRelationSuccessors,hasShownTogether,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '../src/knowledge/semantics/interpretationV3/quanLocRelations.js';
@@ -108,8 +110,71 @@ test('blocked and unregistered Quan Lộc ids are never executed, on any witness
   assert.equal(execute(chartOf(w.cast),id,'COMPUTED'),null,`${id} ${w.role}`);
  }
  const chart=chartOf(witness('P2:that_sat:quan_loc:2','positive_a').cast);
- // P2:tu_vi:quan_loc:2 was registered and RELEASED in batch 3 (a475670f), so it is no longer an unregistered id; :3 is.
- for(const id of ['P2:that_sat:quan_loc:3','P2:tu_vi:quan_loc:3','P2:thien_cu:quan_loc:1'])assert.equal(execute(chart,id,'COMPUTED'),null,id);
+ // Later major-completion cohorts registered Thất Sát :3 and Tử Vi :3–:5.
+ // Keep explicit absent ids, independently checked against the full registry.
+ for(const id of ['P2:tu_vi:quan_loc:6','P2:thien_cu:quan_loc:1','P2:that_sat:quan_loc:99']){
+  assert.ok(!V3_UNIT_IDS.includes(id),`${id}: must remain an unregistered negative control`);
+  assert.equal(execute(chart,id,'COMPUTED'),null,id);
+ }
+});
+
+test('Thất Sát Quan Lộc :4 is now an exact CO1 successor registered WITHHELD and cannot retire or serve the old unit',()=>{
+ const id='P2:that_sat:quan_loc:4',token=tokenOf(id),legacy='P2:that_sat:quan_loc:1',legacyToken=tokenOf(legacy);
+ const roster=JSON.parse(lf('backend/private/integrationHub/phase13-withheld-registration-roster.v1.json'));
+ assert.ok(roster.newRegistration.unitIds.includes(id));
+ const artifact=JSON.parse(lf('backend/src/knowledge/v3Release/v3-release.v1.json'));
+ const ledger=JSON.parse(lf('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
+ assert.ok(V3_UNIT_IDS.includes(id)&&MAJOR_COMPLETION_UNIT_IDS.includes(id));
+ assert.ok(!QUAN_LOC_BATCH1_UNIT_IDS.includes(id));
+ const candidate=artifact.candidates.find(c=>c.candidateId===token);
+ assert.deepEqual(candidate,{candidateId:token,publication:'withheld'});
+ const entry=ledger.entries.find(e=>e.starId===token);
+ assert.equal(entry.contentDigest,'faaeadc62de74d54bfb7d8f04a7850ff35717f31d2bc9e24b0434301f136eb30');
+ assert.equal(entry.sourceRevision,'eaa76ebf1e0aadc11882870f8dabde2eda6b9bce5f5acb02a7704f0003ac0dcb');
+ assert.deepEqual(entry.aiVerification,[]);
+ assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});
+ assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
+ const old=artifact.candidates.find(c=>c.candidateId===legacyToken);
+ assert.equal(old.publication,'released');
+ assert.equal(old.contentDigest,V3_COMMITTED_RELEASED_DIGESTS[legacyToken]);
+ const cast=witness('P2:that_sat:quan_loc:2','positive_a').cast,chart=chartOf(cast);
+ const raw=execute(chart,id,'COMPUTED');
+ assert.ok(raw===null||!['APPLIES','APPLIES_UNDER_CONVENTION'].includes(raw.result),id);
+ assert.equal(defaultV3Release.releasedCount(),1593);
+ const out=defaultV3Release.interpretIdentified(cast,{starId:'that_sat',palaceId:'quan_loc'});
+ assert.equal(out.traceStatus,'COMPLETE');
+ assert.ok(!out.served.some(e=>e.unitId===id));
+ assert.ok(!out.undetermined.some(e=>e.unitId===id));
+});
+
+test('historically unregistered Quan Lộc ids :3 now have digest-bound releases, but no capability means no serving',()=>{
+ const artifact=JSON.parse(lf('backend/src/knowledge/v3Release/v3-release.v1.json'));
+ const ledger=JSON.parse(lf('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
+ for(const [id,sourceId,positive] of [
+  ['P2:that_sat:quan_loc:3','P2:that_sat:quan_loc:2','positive_a'], // Phase 9C-K1, 3055fd94
+  ['P2:tu_vi:quan_loc:3','P2:tu_vi:quan_loc:1','positive_dan'], // Phase 8B, 4c25f052
+ ]){
+  const token=tokenOf(id);
+  assert.ok(V3_UNIT_IDS.includes(id)&&MAJOR_COMPLETION_UNIT_IDS.includes(id),id);
+  assert.ok(!QUAN_LOC_BATCH1_UNIT_IDS.includes(id),'later cohort must not rewrite batch 1');
+  const candidate=artifact.candidates.find(c=>c.candidateId===token);
+  assert.equal(candidate?.publication,'released',id);
+  assert.equal(candidate.contentDigest,V3_COMMITTED_RELEASED_DIGESTS[token],id);
+  const entry=ledger.entries.find(e=>e.starId===token);
+  const reviewed=entry?.aiVerification.at(-1);
+  assert.equal(entry?.contentDigest,candidate.contentDigest,id);
+  assert.equal(reviewed?.decision,'approved',id);
+  assert.equal(reviewed?.reviewedDigest,candidate.contentDigest,id);
+  // A committed editorial release is not itself permission to lift domain decisions.
+  // The existing witness supplies the same host star; the old unregistered assertion
+  // must not be replaced by accepting an unauthorized positive on it.
+  const cast=witness(sourceId,positive).cast,chart=chartOf(cast),selection={starId:unit(sourceId).starId,palaceId:'quan_loc'};
+  const r=execute(chart,id,'COMPUTED');
+  assert.ok(r,id);assert.equal(r.unitId,id);
+  assert.ok(!['APPLIES','APPLIES_UNDER_CONVENTION'].includes(r.result),id);
+  const out=createV3Interpreter([candidate],{root,executorFactory:sharedExecutorFactory,capability:null}).interpret(cast,selection);
+  assert.notEqual(out.availability,'released',id);assert.deepEqual(out.interpretations,[],id);
+ }
 });
 
 test('a hypothetical released candidate is served through the real runtime only on a chart where it applies', () => {
