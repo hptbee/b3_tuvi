@@ -1,6 +1,10 @@
 // Real server casts + existing source predicates. Approval records are isolated synthetic test fixtures only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import fs from 'node:fs';
+import {NEW_CANDIDATE_IDS,HISTORICAL,LIVE,assertWithheldOnlySuccessor,assertSourceDigestBindings} from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
+import {RETIRED_BY_SUCCESSOR,CU_MON_TU_TUC_RETIRED,CO1_NONNET_SUCCESSOR_RETIRED,MAJOR_LEVELC_OVERLAP_HELD,J1_SUP_COMPLEMENT_HELD} from '../src/knowledge/v3Release/v3Policy.js';
 import {createApp} from '../src/app.js';
 import {PALACE_FUNCTION_ORDER} from '../src/engine/palaceCatalog.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
@@ -50,18 +54,68 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Cu Mon at
  assert.equal((await fetch(h.url)).status,404);assert.equal((await fetch(h.url+'/private')).status,404);
 });
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
- // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
- // eleven records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
- const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,1486); // +20 W12-1/W12-3/W13-1 +14 P8B +21 P9C-K1 +46 P9C-K2 +7 P9D/9E-04 +48 P10E-M1/10F +64 P10E-M2/10E-02 +44 P11C +42 P11B +48 P12B servedUnder records
- // When all records are synthetically approved, P2:cu_mon:tu_tuc:2 retires P2:cu_mon:tu_tuc:1 (OD-CU-MON-TU-TUC-RETIRE-01).
- const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);
- assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[['P2:cu_mon:tu_tuc:1',['SUPERSEDED_BY_CU_MON_TU_TUC_2']],['P2:thien_phu:phu_the:2',['MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK']]]);
- assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared-policyBlocked.filter(r=>!['P2:thien_tuong:tu_tuc:1','P2:thien_phu:phu_the:2'].includes(unitIdOf(r.starId))).length);const h=await host(t,runtime);
+ // The synthetic fixture predates every owner capability. The prior 1,616
+ // registered records include exactly 1,486 declared records. All 224 new
+ // source registrations declare a decision too, but are actually held.
+ const packet=JSON.parse(fixture.packet), add=new Set(NEW_CANDIDATE_IDS);
+ const sourceById=new Map(packet.records.map(r=>[r.starId,r]));
+ const priorRecords=packet.records.filter(r=>!add.has(r.starId));
+ const newRecords=packet.records.filter(r=>add.has(r.starId));
+ const realArtifact=JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8'));
+ const realLedger=JSON.parse(data.aiLedger);
+ assertWithheldOnlySuccessor(realArtifact,realLedger);
+ assertSourceDigestBindings(realLedger,JSON.parse(data.packet).records);
+ assert.equal(priorRecords.length,HISTORICAL.registered);
+ assert.equal(priorRecords.filter(r=>r.editorialDefinition.servedUnder).length,1486);
+ assert.equal(newRecords.length,224);
+ assert.deepEqual(newRecords.map(r=>r.starId).sort(),[...NEW_CANDIDATE_IDS].sort());
+ assert.ok(newRecords.every(r=>r.editorialDefinition.servedUnder));
+ assert.equal(V3_RECORD_IDS.length,LIVE.registered);
+ const declared=packet.records.filter(r=>r.editorialDefinition.servedUnder).length;
+ assert.equal(declared,1486+224);
+ const oldBlocked=[['P2:cu_mon:tu_tuc:1',['SUPERSEDED_BY_CU_MON_TU_TUC_2']],['P2:thien_phu:phu_the:2',['MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK']]];
+ // Preserve the original all-historical synthetic approval control. Without
+ // simulated approvals for additions, no new retirement is triggered.
+ const priorFixture=aiFixtureTexts(V3_LIBRARY,data.packet,{approve:V3_RECORD_IDS.filter(id=>!add.has(id))});
+ const priorEvaluation=deriveV3Release(priorFixture,{now}).evaluation.records;
+ assert.deepEqual(priorEvaluation.filter(r=>!add.has(r.starId)&&r.reasons.length).map(r=>[unitIdOf(r.starId),r.reasons]),oldBlocked);
+ assert.ok(priorEvaluation.filter(r=>add.has(r.starId)).every(r=>!r.eligible));
+ assert.equal(priorEvaluation.filter(r=>r.eligible&&!sourceById.get(r.starId).editorialDefinition.servedUnder).length,129);
+ // All-registered synthetic approvals now exercise the actual expanded CO1
+ // atomic retirement and complement gates; these are never real approvals.
+ const sorted=rows=>[...rows].sort(([a],[b])=>a<b?-1:a>b?1:0);
+ const retirementPairs=sorted(Object.entries(RETIRED_BY_SUCCESSOR));
+ assert.equal(retirementPairs.length,69);
+ assert.equal(createHash('sha256').update(JSON.stringify(retirementPairs)).digest('hex'),'16c871483e5c936ab056fa9ba59f5170bc8002346a3e67529015caec01e603d6');
+ assert.equal(RETIRED_BY_SUCCESSOR['P2:cu_mon:tu_tuc:1'],'P2:cu_mon:tu_tuc:2');
+ const expectedBlocked=[...retirementPairs.map(([id])=>[id,[id==='P2:cu_mon:tu_tuc:1'?CU_MON_TU_TUC_RETIRED:CO1_NONNET_SUCCESSOR_RETIRED]]),
+  ['P2:thien_phu:phu_the:2',[MAJOR_LEVELC_OVERLAP_HELD]],
+  ['P2:thien_dong:quan_loc:2',[MAJOR_LEVELC_OVERLAP_HELD]],['P2:thien_dong:quan_loc:3',[MAJOR_LEVELC_OVERLAP_HELD]],
+  ['P2:dia_khong:phuc_duc:2',[J1_SUP_COMPLEMENT_HELD]],['P2:dia_kiep:phuc_duc:2',[J1_SUP_COMPLEMENT_HELD]]];
+ const evaluation=deriveV3Release(fixture,{now}).evaluation.records;
+ const policyBlocked=evaluation.filter(r=>r.reasons.length);
+ assert.equal(policyBlocked.length,74);
+ assert.deepEqual(sorted(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons])),sorted(expectedBlocked));
+ const undeclaredBlocked=policyBlocked.filter(r=>!sourceById.get(r.starId).editorialDefinition.servedUnder);
+ assert.equal(undeclaredBlocked.length,22);
+ assert.equal(runtime.activeDecisionIds(),null);
+ assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared-undeclaredBlocked.length);
+ assert.equal(runtime.releasedCount(),108);
+ const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');
   for(const p of body.palaces)for(const reading of p.readings){
    assert.equal(reading.selection.palaceId,p.palaceId);
    assert.deepEqual(reading,runtime.interpret(birth,reading.selection));
+   const trace=runtime.interpretIdentified(birth,reading.selection);
+   assert.equal(trace.traceStatus,'COMPLETE');
+   for(const row of [...trace.served,...trace.undetermined]){
+    const source=sourceById.get(row.candidateId);
+    assert.ok(source,'trace must refer to a registered source');
+    assert.ok(!add.has(row.candidateId),'new Phase13 declarations stay unserved even under synthetic editorial approval');
+    assert.equal(source.editorialDefinition.servedUnder,undefined,'pre-adoption runtime may not authorize any declared record');
+    assert.ok(!policyBlocked.some(r=>r.starId===row.candidateId),'policy-held synthetic record must not appear');
+   }
    // A selection the executor cannot determine (e.g. the synthetically approved, really withheld P2:that_sat:thien_di:5) is listed as not released and serves nothing.
    if(reading.availability!=='released'){assert.deepEqual(reading.interpretations,[]);assert.notEqual(reading.availability,'released');continue;}
    const c=reading.interpretations[0];assert.ok(c.paragraphs.length);assert.ok(c.cautionVi);assert.ok(c.conditionVi);assert.ok(c.exclusionVi);
