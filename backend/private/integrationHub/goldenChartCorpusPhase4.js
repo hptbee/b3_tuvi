@@ -724,12 +724,25 @@ const PHASE5D_WITHHELD_UNIT_IDS = Object.freeze([
     'P2:van_khuc:tai_bach:4',
 ]);
 const EXPECTED_WITHHELD_TOKENS = new Set(PHASE5D_WITHHELD_UNIT_IDS.map(tokenOf));
+// This explicit roster is frozen from the independently registered Phase 13 source IDs,
+// never from the candidate artifact under inspection. The historical 23-ID check is retained.
+const PHASE13_REGISTRATION_ROSTER = JSON.parse(readFileSync(new URL('./phase13-withheld-registration-roster.v1.json', import.meta.url), 'utf8'));
+const EXPECTED_PHASE13_WITHHELD_TOKENS = new Set([
+    ...EXPECTED_WITHHELD_TOKENS,
+    ...PHASE13_REGISTRATION_ROSTER.newRegistration.unitIds.map(tokenOf),
+]);
 const EXPECTED_RELEASED_P3_TOKENS = new Set(PHASE4_RELEASED_P3_FORMATION_FIXTURES.map(({ unitId }) => tokenOf(unitId)));
 const isExactInventory = (ids, expected) => ids.length === expected.size
     && new Set(ids).size === expected.size && ids.every((id) => expected.has(id));
 
 // Input is parsed artifact JSON, not a caller-provided runtime or authority.
+export function inspectPhase4HistoricalV3Inventory(candidates) {
+    return inspectV3Inventory(candidates, EXPECTED_WITHHELD_TOKENS);
+}
 export function inspectPhase4V3Inventory(candidates) {
+    return inspectV3Inventory(candidates, EXPECTED_PHASE13_WITHHELD_TOKENS);
+}
+function inspectV3Inventory(candidates, expectedWithheldTokens) {
     const records = Array.isArray(candidates) ? candidates : [];
     const seen = new Set();
     const withheldCandidateIds = [];
@@ -746,6 +759,7 @@ export function inspectPhase4V3Inventory(candidates) {
             releasedCount += 1;
             if (unitId.startsWith('P3:formation:')) releasedP3CandidateIds.push(token);
         } else if (row.publication === 'withheld') {
+            if (Object.keys(row).sort().join(',') !== 'candidateId,publication') valid = false;
             withheldCandidateIds.push(token);
         } else {
             valid = false;
@@ -757,7 +771,7 @@ export function inspectPhase4V3Inventory(candidates) {
         withheldCount: withheldCandidateIds.length,
         withheldCandidateIds,
         releasedP3Count: releasedP3CandidateIds.length,
-        exactWithheldInventory: valid && isExactInventory(withheldCandidateIds, EXPECTED_WITHHELD_TOKENS),
+        exactWithheldInventory: valid && isExactInventory(withheldCandidateIds, expectedWithheldTokens),
         exactReleasedP3Inventory: valid && isExactInventory(releasedP3CandidateIds, EXPECTED_RELEASED_P3_TOKENS),
     };
 }

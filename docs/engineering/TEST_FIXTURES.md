@@ -980,3 +980,20 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - `phase13fJ1DraftSourceBinding.test.mjs`: Property/invariant or adversarial fixture: Phase 13F seven exact J1 supporting-star draft records with source/decision binding, deterministic revision/content digests, unresolved authentication and rights, negative controls for unrelated or mutated units and wrong source/registry, and unchanged canonical release artifact and complement drafts. Draft engineering regression; no new publication or approval.
 - `phase13fMajorLevelcOldDigestHold.test.mjs`: Property/invariant or adversarial fixture: Phase 13F eight pre-fallback major Level-C content digests checked against the exact accepted historical artifact, matching ledger approval and report bytes, and old-digest hold behavior. Engineering regression; historical approval is not new editorial eligibility.
 - `phase13gScope009Formations.test.mjs`: Property/invariant or adversarial fixture: Phase 13G eight Scope-009 formation candidate structural and prose checks, current authority and held-definition boundaries, real ENGINE_CAST witness matrix (positive, near-miss, negative, disputed stem, unknown markers and uncertain calendar), A-CORR safeguards and SEC-03 VCD Mệnh synthesis non-occupancy/non-netting controls. Engineering verification of draft and runtime boundaries; not a claim of newly approved or released units, or an expert-verified golden.
+
+### R52/R58 Phase 13 WITHHELD-only registration
+`backend/private/integrationHub/phase13-withheld-registration-roster.v1.json`
+is a metadata-only checkpoint: the prior draft Git commit `bc00046f` holds
+1,616 rows (1,593 RELEASED, 23 WITHHELD), whose exact raw artifact/ledger and
+sorted full row hashes are pinned. Its 224 additions are the difference
+between that historical roster and the **source registry** on `51f8e9e5`,
+not inferred from generated successor output. The live successor expects
+exactly 1,840 registrations (1,593 RELEASED, 247 WITHHELD); all prior card and
+ledger rows remain identical, additions carry no public content, decisions,
+source authentication or rights grant. Tests independently compare every
+ledger identity/digest to source-derived records, and preserve the historical
+23-WITHHELD inventory separately from the current 247-WITHHELD inventory.
+A later legitimate reviewed successor requires its own explicitly bounded
+fixture/evidence; do not rewrite this checkpoint or relax equality to a
+lower-bound count. Full history is required for the pinned historical Git
+checks. Registration is not release, reachability or editorial approval.

@@ -10,6 +10,7 @@
 // positive/negative/excluded/unresolved/fail-closed controls, live HTTP POST /api/released-interpretations/v3
 // serving, P2:cu_mon:quan_loc:2 Dậu vs Mão branch partition, P2-HAO & L-10 disclosures, J2:601/604 notices,
 // P8B-06 prose hygiene stratum counts, and P8B-07 8/8 WITHHELD reconciliation.
+import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -236,10 +237,10 @@ const EXPECTED_WITHHELD_8 = Object.freeze([
 test('1: all 14 major-p8b-depth-14 units are RELEASED in v3-release.v1.json & ai-release-ledger.json with digest-bound carbon-high-editorial receipts and clean prose hygiene', () => {
   assert.equal(P8B_COHORT.unitIds.length, 14);
   assert.deepEqual(P8B_CASES.map((c) => c.unitId), [...P8B_COHORT.unitIds]);
-  assert.equal(RELEASE_DOC.candidates.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1593);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, 23);
-  assert.equal(LEDGER_DOC.entries.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, LIVE.withheld);
+  assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
 
   const reviewsDir = path.join(root, 'docs/knowledge/releases/v3-interpretation-units/ai-reviews');
   const HAN_RE = /\p{Script=Han}/u;
@@ -434,7 +435,7 @@ test('5: prose hygiene stratum counts (MAJ_EXP=353, SUP_EXP=174, LEVEL_C=847, FO
   const hygiene = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(hygiene.ok, true);
   assert.equal(hygiene.counts.released, 1593);
-  assert.equal(hygiene.counts.withheld, 23);
+  assert.equal(hygiene.counts.withheld, LIVE.withheld);
   assert.equal(hygiene.counts.offendingUnits, 0);
   assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
   assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, 230);

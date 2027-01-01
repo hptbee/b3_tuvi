@@ -9,6 +9,7 @@
 // 4. Sync/async parity across buildReleasedSynthesis / buildReleasedChartSynthesis and
 //    buildM6EvidenceBridge / buildM6EvidenceBridgeSync plus Four-Layer isolation & LF/Test-1b hygiene.
 
+import { LIVE, readHistoricalArtifact } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -39,6 +40,7 @@ import {
     PHASE4_WITHHELD_FORMATION_CONTROL,
     buildPhase4GoldenChartCorpus,
     inspectPhase4V3Inventory,
+    inspectPhase4HistoricalV3Inventory,
     runPhase4GoldenAdversarialSuite,
     runPhase4GoldenAdversarialSuiteAsync,
 } from '../private/integrationHub/goldenChartCorpusPhase4.js';
@@ -86,7 +88,7 @@ function scanJsFiles(dir, out = []) {
     return out.sort();
 }
 
-test('live V3 inventory binds exact 23 withheld IDs and exact 29 public P3 identities', () => {
+test('live V3 inventory binds exact 247 withheld IDs and exact 29 public P3 identities', () => {
     const release = JSON.parse(readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
     const { candidates } = release;
     const checkWithheld = (value) => inspectPhase4V3Inventory(value).exactWithheldInventory;
@@ -95,9 +97,13 @@ test('live V3 inventory binds exact 23 withheld IDs and exact 29 public P3 ident
     const releasedP3Token = tokenOf(PHASE4_RELEASED_P3_FORMATION_FIXTURES[0].unitId);
     const releasedP3Index = candidates.findIndex((c) => c.candidateId === releasedP3Token);
     const expectedL6 = { catalog63Summary: { totalCatalogEntries: 63, releasedCount: 29 }, declarativeSpecCount: 27 };
-    assert.equal(held.length, 23);
+    assert.equal(held.length, LIVE.withheld);
     assert.ok(releasedP3Index >= 0);
     assert.equal(checkWithheld(candidates.toReversed()), true, 'order is not identity');
+    const historical = readHistoricalArtifact().candidates;
+    assert.equal(inspectPhase4HistoricalV3Inventory(historical).exactWithheldInventory, true);
+    assert.equal(inspectPhase4HistoricalV3Inventory(candidates).exactWithheldInventory, false);
+    assert.equal(checkWithheld(historical), false, 'live successor must not accept old 23-ID snapshot');
     assert.equal(checkLiveL6CatalogInventory(expectedL6, candidates), true);
 
     const omitted = copy(); omitted.splice(held[0], 1);
@@ -108,6 +114,8 @@ test('live V3 inventory binds exact 23 withheld IDs and exact 29 public P3 ident
     assert.equal(checkWithheld(duplicated), false, 'duplicate replacing a required withheld candidate');
     const conflicting = [...copy(), { candidateId: candidates[held[0]].candidateId, publication: 'released' }];
     assert.equal(checkWithheld(conflicting), false, 'one candidate cannot be both released and withheld');
+    const leaked = copy(); leaked[held[0]].publicContent = { leak: true };
+    assert.equal(checkWithheld(leaked), false, 'WITHHELD publication cannot carry content');
     const mislabelled = copy(); mislabelled[held[0]].publication = 'unknown';
     assert.equal(checkWithheld(mislabelled), false, 'unknown publication is not WITHHELD');
 
@@ -136,7 +144,7 @@ test('1. buildPhase4GoldenChartCorpus and runPhase4GoldenAdversarialSuite pass a
     assert.equal(corpus.twelveOrbits.length, 12);
     assert.equal(corpus.tenStems.length, 10);
     assert.equal(corpus.releasedP3FormationsCount, 29);
-    assert.equal(corpus.v3ReleaseSummary.withheldUnitsCount, 23);
+    assert.equal(corpus.v3ReleaseSummary.withheldUnitsCount, LIVE.withheld);
 
     assert.equal(corpus.status, 'INERT');
     assert.equal(corpus.publication, 'WITHHELD');
@@ -181,7 +189,7 @@ test('1. buildPhase4GoldenChartCorpus and runPhase4GoldenAdversarialSuite pass a
 
     const d02 = run1.resultsByDimension.D02_P3_FORMATIONS_AND_SCOPE006_READINESS;
     assert.equal(d02.checks.exact19WithheldCandidatesAbsentFromCorpus, true);
-    assert.equal(d02.metrics.withheldCheckedCount, 23);
+    assert.equal(d02.metrics.withheldCheckedCount, LIVE.withheld);
 
     // Determinism on subset & full run
     const subset1 = runPhase4GoldenAdversarialSuite({ dimensions: ['D01_SIXTY_TINH_HE_12_ORBITS', 'D07_TU_HOA_PHI_TINH_CROSS_SCHOOL_ISOLATION'] });
@@ -368,7 +376,7 @@ test('3. Live HTTP/runtime isolation with defaultV3Release serves all 26 release
     const liveInventory = inspectPhase4V3Inventory(v3Disk.candidates);
     assert.equal(liveInventory.exactWithheldInventory, true);
     const withheldIds = liveInventory.withheldCandidateIds;
-    assert.equal(withheldIds.length, 23);
+    assert.equal(withheldIds.length, LIVE.withheld);
 
     const app = createApp({ v3Release: defaultV3Release, publicRateLimit: { maxRequests: 300 } });
     const server = app.listen(0, '127.0.0.1');

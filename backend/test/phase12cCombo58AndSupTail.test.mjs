@@ -1,8 +1,9 @@
 // Phase 12C (`W3-W1-COMBO_58` [15th/15 Category-B Scope-006 formation] + `supporting-p12c-j2-tail` [7 final pure-J2 supporting explicit units:
 // 5 RELEASED + 2 honestly AI_REJECTED/WITHHELD on VH-B2-04 家忌]):
-// live release counts (1616/1593/23), ENGINE_CAST runtime serving, positive/negative/near-miss/UNRESOLVED controls,
+// live release counts (1840/1593/247), ENGINE_CAST runtime serving, positive/negative/near-miss/UNRESOLVED controls,
 // fail-closed capability & Category-C invariants, zero shadowed LEVEL_C, zero opposing-polarity collisions,
 // zero new AUTHORITY_V2 keys (74 active), and strict prose-hygiene verification suite.
+import { LIVE, NEW_UNIT_IDS } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -74,7 +75,7 @@ const EXPECTED_WITHHELD_23 = Object.freeze([
   'P2:thien_co:phuc_duc:4',
   ...P12C_SUP_WITHHELD_IDS,
 ]);
-const EXPECTED_WITHHELD_SET = new Set(EXPECTED_WITHHELD_23);
+const EXPECTED_WITHHELD_SET = new Set([...EXPECTED_WITHHELD_23, ...NEW_UNIT_IDS]);
 
 const P12C_SUP_WITNESSES = Object.freeze([
   {
@@ -115,21 +116,21 @@ const P12C_SUP_WITNESSES = Object.freeze([
   },
 ]);
 
-test('1: canonical release counts (1616/1593/23), 6/8 P12C released, 2/8 honestly AI_REJECTED/WITHHELD, 30 P3 formations (29 released), 0 new AUTHORITY_V2 keys', () => {
+test('1: canonical release counts (1840/1593/247), 6/8 P12C released, 2/8 honestly AI_REJECTED/WITHHELD, 30 P3 formations (29 released), 0 new AUTHORITY_V2 keys', () => {
   assert.equal(P3_FORMATION_UNIT_IDS.length, 30);
   assert.equal(SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS.length, 7);
 
-  assert.equal(RELEASE_DOC.candidates.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
   assert.equal(released.length, 1593);
-  assert.equal(withheld.length, 23);
-  assert.equal(LEDGER_DOC.entries.length, 1616);
+  assert.equal(withheld.length, LIVE.withheld);
+  assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
   assert.equal(defaultV3Release.releasedCount(), 1593);
   assert.equal(defaultV3Release.activeDecisionIds().length, 86);
 
   const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();
-  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_23].sort());
+  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_23, ...NEW_UNIT_IDS].sort());
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);
   }
@@ -267,7 +268,7 @@ test('4: strict V3 prose hygiene passes globally with 0 offenders and exact Phas
   const result = evaluateV3ProseHygiene(RELEASE_DOC);
   assert.equal(result.ok, true);
   assert.equal(result.counts.released, 1593);
-  assert.equal(result.counts.withheld, 23);
+  assert.equal(result.counts.withheld, LIVE.withheld);
   assert.equal(result.counts.offendingUnits, 0);
   assert.equal(result.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
   assert.equal(result.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, 230);

@@ -1,5 +1,6 @@
 // Independent Wave 4 baseline, public-isolation, non-regression, and governance lock suite (WS-E1 Phase 1).
 // Zero wall-clock timing assertions; pure deterministic repository scans, artifact SHA-256 pins, and engine/runtime checks.
+import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -380,9 +381,9 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
     const v3Artifact = JSON.parse(readFileSync(join(BACKEND_DIR, 'src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
     const v3Released = v3Artifact.candidates.filter((c) => c.publication === 'released');
     const v3Withheld = v3Artifact.candidates.filter((c) => c.publication === 'withheld');
-    assert.equal(v3Artifact.candidates.length, 1616);
+    assert.equal(v3Artifact.candidates.length, LIVE.registered);
     assert.equal(v3Released.length, 1593);
-    assert.equal(v3Withheld.length, 23);
+    assert.equal(v3Withheld.length, LIVE.withheld);
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
     assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '74af4ae876120e995cf869c94bcddac5d2725d35');
     // Full non-shallow repo authorizes all 1593 released records; shallow/Git-less repo fails closed to the 123 undeclared records.

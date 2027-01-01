@@ -1,5 +1,6 @@
 // Phase 11A REVISIONS-84 (51 units: V3-QA-1332..1382): 3 Phase 10H blind A/B polish fixes
 // + 48 clean-room Tier-C Level-C upgrades (bach_ho, tang_mon, co_than, qua_tu x 12 palaces).
+import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -35,13 +36,13 @@ const LEDGER_BY_ID = new Map(LEDGER_DOC.entries.map((e) => [e.starId, e]));
 const countWords = (text) => (typeof text === 'string' && text.trim() ? text.trim().split(/\s+/u).length : 0);
 const totalServedWords = (pc) => servedTexts(pc).reduce((sum, s) => sum + countWords(s), 0);
 
-test('1: REVISIONS-84 canonical inventory (51 revisions, V3-QA-1332..1382) and live release counts (1616/1593/23)', () => {
+test('1: REVISIONS-84 canonical inventory (51 revisions, V3-QA-1332..1382) and live release counts (1840/1593/247)', () => {
   assert.equal(REV84_DOC.revisions.length, 51);
-  assert.equal(RELEASE_DOC.candidates.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
   assert.equal(released.length, 1593);
-  assert.equal(withheld.length, 23);
+  assert.equal(withheld.length, LIVE.withheld);
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);
   }

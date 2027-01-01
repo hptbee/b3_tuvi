@@ -1,3 +1,4 @@
+import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -295,9 +296,9 @@ test('Phase 5D reconciliation rejects cross-release substitution of the reported
 });
 
 test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legitimately RELEASED while 8 historical units stay WITHHELD', () => {
-    assert.equal(artifact.candidates.length, 1616);
+    assert.equal(artifact.candidates.length, LIVE.registered);
     assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1593);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, 23);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, LIVE.withheld);
 
     const expectedReleased = [
         ...PHA_QUAN_MENH_R2_UNIT_IDS,
@@ -492,9 +493,9 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
         registry: { ...baseReg, serialCount: 14 },
     });
     assert.equal(posRes.ok, true);
-    assert.equal(posRes.v3Total, 1616);
+    assert.equal(posRes.v3Total, LIVE.registered);
     assert.equal(posRes.v3Released, 1593);
-    assert.equal(posRes.v3Withheld, 23);
+    assert.equal(posRes.v3Withheld, LIVE.withheld);
 
     // Negative control: unmotivated editorial revision (no motivating rejection on historical digest) must be rejected.
     const huuBat3Bundle = reconciliation.actionableEditorialBundles.find((b) => b.unitId === 'P2:huu_bat:menh:3');

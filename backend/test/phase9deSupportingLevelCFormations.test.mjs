@@ -7,6 +7,7 @@
 //     zero-gap/zero-overlap complement of released `P2:loc_ton:tai_bach:1`).
 //   - Pillar 3 (P9D-05): 28 `REVISIONS-81.json` + `V3-QA-1229..1256` Level-C clean-room upgrades
 //     (8 major + 20 supporting), preserving `OD-SUP-KV-01`, `OD-INTERP-02`, and held-clause disclosures.
+import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -89,11 +90,11 @@ const P9E4_CASES = Object.freeze([
   },
 ]);
 
-test('1: V3 release counts (1616 registered = 1593 released + 23 withheld) and all 35 K3 approvals carry clean LF provenance reports', () => {
-  assert.equal(RELEASE_DOC.candidates.length, 1616);
+test('1: V3 release counts (1840 registered = 1593 released + 247 withheld) and all 35 K3 approvals carry clean LF provenance reports', () => {
+  assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1593);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld').length, 23);
-  assert.equal(LEDGER_DOC.entries.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld').length, LIVE.withheld);
+  assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
   assert.equal(defaultV3Release.releasedCount(), 1593);
 
   // Tai Loc Giap Ma stays honestly WITHHELD

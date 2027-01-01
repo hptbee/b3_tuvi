@@ -639,6 +639,7 @@ export const integrationTests = [
     'test/phase12cCombo58AndSupTail.test.mjs',
     'test/phase13aBaselineMeasurement.test.mjs',
     'test/phase13gScope009Formations.test.mjs',
+    'test/phase13WithheldRegistration.test.mjs',
     'test/phase13hSynthesisAndFormations.test.mjs',
     'test/phase13iRev86Quality.test.mjs',
     'test/phase13iRev87Quality.test.mjs',

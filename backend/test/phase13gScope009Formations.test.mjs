@@ -1,6 +1,7 @@
 // Phase 13G (`MDC-SCOPE009-FORM/1`) Formation Engine, Candidate Authoring, Witness Matrix,
 // Prose Hygiene, A-CORR-01..06 Safeguards, and SEC-03 VCD Mệnh Non-Occupancy Verification Suite.
 import test from 'node:test';
+import { readHistoricalArtifact } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,6 +42,7 @@ import {
     rightsWordingIn,
     servedTexts,
     tokenOf,
+    unitIdOf,
     validPublicContent,
 } from '../src/knowledge/v3Release/v3Content.js';
 import {
@@ -227,6 +229,14 @@ test('P13G-02 (A-CORR-01, A-CORR-05, A-CORR-06): live authority 86 keys, 37 P3_F
     const releasedDefs = getReleasedP3FormationCatalog();
     assert.equal(Object.keys(releasedUnits).length, 29);
     assert.equal(Object.keys(releasedDefs).length, 26);
+    // Exact approved IDs/digests come from the prior immutable Git artifact,
+    // not from the current runtime or candidate manifest being checked.
+    const historical = readHistoricalArtifact().candidates
+        .filter(c=>c.publication==='released' && unitIdOf(c.candidateId).startsWith('P3:formation:'));
+    assert.equal(historical.length,29);
+    const expected = historical.map(c=>[unitIdOf(c.candidateId),c.contentDigest]).sort();
+    const actual = Object.entries(releasedUnits).map(([id,row])=>[id,row.contentDigest]).sort();
+    assert.deepEqual(actual,expected);
     for (const uid of P3_SCOPE009_ALL_FORMATION_UNIT_IDS) {
         assert.equal(Object.hasOwn(releasedUnits, uid), false, `Unapproved ${uid} must stay excluded from released catalog`);
     }

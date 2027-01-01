@@ -1,3 +1,4 @@
+import { LIVE } from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -176,7 +177,7 @@ test('P9H-03: canonical V3 release inventory, 8 withheld holds, and AUTHORITY_V2
       'utf8'
     )
   );
-  assert.equal(ledger.entries.length, 1616);
+  assert.equal(ledger.entries.length, LIVE.registered);
 
   const releaseDoc = JSON.parse(
     fs.readFileSync(
@@ -187,11 +188,11 @@ test('P9H-03: canonical V3 release inventory, 8 withheld holds, and AUTHORITY_V2
   const candidates = Array.isArray(releaseDoc.candidates)
     ? releaseDoc.candidates
     : Object.values(releaseDoc.candidates ?? {});
-  assert.equal(candidates.length, 1616);
+  assert.equal(candidates.length, LIVE.registered);
   const released = candidates.filter((u) => u.publication === 'released');
   const withheld = candidates.filter((u) => u.publication === 'withheld');
   assert.equal(released.length, 1593);
-  assert.equal(withheld.length, 23);
+  assert.equal(withheld.length, LIVE.withheld);
 
   const decodeId = (id) => Buffer.from(String(id || '').replace(/^v3u-/, ''), 'base64url').toString('utf8');
   assert.ok(withheld.some((u) => decodeId(u.candidateId) === 'P3:formation:tai_loc_giap_ma:1'));

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readHistoricalArtifact,readHistoricalLedger,NEW_CANDIDATE_IDS,assertWithheldOnlySuccessor} from '../private/integrationHub/phase13ReleaseCheckpoint.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +14,7 @@ const ids=['P2:ta_phu:menh:5','P2:huu_bat:menh:4','P2:huu_bat:menh:5','P2:hoa_ti
 test('derive only seven exact draft source records, retaining all approval and rights holds',()=>{
  const releasePath='backend/src/knowledge/v3Release/v3-release.v1.json', before=read(releasePath);
  const complementPath='docs/engineering/release-preparation/p13f-scope009-units/complement-revisions.draft.json', complement=read(complementPath);
+ const historical=readHistoricalArtifact();
  const records=deriveP13fJ1DraftRecords(read);
  assert.deepEqual(records.map(r=>r.definition.unitId),ids);
  for(const r of records){
@@ -21,7 +23,8 @@ test('derive only seven exact draft source records, retaining all approval and r
   assert.equal(d.lineage.sourceRefs.find(s=>s.id===REF).sha256,SHA);
   assert.ok(e.servedUnder.decisions.includes(J1));
   assert.match(r.sourceRevision,/^[a-f0-9]{64}$/); assert.match(r.contentDigest,/^[a-f0-9]{64}$/);
-  assert.ok(!JSON.parse(before).candidates.some(x=>x.candidateId===r.starId));
+  assert.ok(!historical.candidates.some(x=>x.candidateId===r.starId));
+  assert.deepEqual(JSON.parse(before).candidates.find(x=>x.candidateId===r.starId),{candidateId:r.starId,publication:'withheld'});
  }
  assert.match(JSON.parse(complement).status,/^DRAFT_AWAITING_/);
  assert.ok(complement.includes('P2:dia_khong:phuc_duc:1'));
@@ -52,9 +55,15 @@ import {v3Base,v3AiReleaseEvaluator,j1SupComplementsUpgraded,PRE_J1_SUP_COMPLEME
 import {tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 test('seven canonical definition pins validate exact derived records, with no ledger approval',()=>{
  const ledger=JSON.parse(read('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
+ const historical=readHistoricalLedger();
  for(const r of deriveP13fJ1DraftRecords(read)){
   assert.equal(v3Base.recordProblem(r),null);
-  assert.ok(!ledger.entries.some(e=>e.starId===r.starId));
+  assert.ok(!historical.entries.some(e=>e.starId===r.starId));
+  const registered=ledger.entries.find(e=>e.starId===r.starId);
+  assert.ok(registered);assert.equal(registered.contentDigest,r.contentDigest);
+  assert.deepEqual(registered.aiVerification,[]);
+  assert.deepEqual(registered.sourceAuthentication,{status:'UNRESOLVED'});
+  assert.deepEqual(registered.rights,{status:'UNRESOLVED'});
   const bad={...r,sourceRevision:'0'.repeat(64)};
   assert.ok(v3Base.recordProblem(bad));
  }
@@ -84,15 +93,19 @@ test('both independently eligible revised complements are required; draft/old/mi
 });
 
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
-import {syncAiLedger} from '../scripts/buildStarRelease.mjs';
+import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {J1_SUP_COMPLEMENT_HELD} from '../src/knowledge/v3Release/v3Policy.js';
 test('canonical packet permits WITHHELD registration only; actual ledger sync projection is unapproved and complements cannot be bypassed',()=>{
  const inputs=readV3Inputs(V3_LIBRARY,root);
  assert.equal(inputs.revisionProblem,null);
  const packet=JSON.parse(inputs.packet),original=JSON.parse(inputs.aiLedger);
- const next=syncAiLedger(V3_LIBRARY,inputs.packet,inputs.aiLedger);
- const before=new Map(original.entries.map(e=>[e.starId,e]));
+ const historical=readHistoricalLedger();
+ const next=syncAiLedger(V3_LIBRARY,inputs.packet,serialize(historical));
+ // A live re-sync is independently idempotent.
+ assert.deepEqual(syncAiLedger(V3_LIBRARY,inputs.packet,inputs.aiLedger),original);
+ assert.deepEqual(next,original);
+ const before=new Map(historical.entries.map(e=>[e.starId,e]));
  for(const e of next.entries){
   if(before.has(e.starId)){
    const prev=before.get(e.starId);
@@ -101,11 +114,13 @@ test('canonical packet permits WITHHELD registration only; actual ledger sync pr
    assert.deepEqual(e.rights,prev.rights);
   }
  }
- const projected=deriveV3Release({...inputs,aiLedger:JSON.stringify(next)});
+ const projected=deriveV3Release({...inputs,aiLedger:serialize(next)});
  const committed=JSON.parse(read('backend/src/knowledge/v3Release/v3-release.v1.json'));
  assert.deepEqual(projected.artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId).sort(),committed.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId).sort());
  const newRows=next.entries.filter(e=>!before.has(e.starId));
- assert.ok(newRows.length>=ids.length);
+ assert.deepEqual(newRows.map(r=>r.starId).sort(),[...NEW_CANDIDATE_IDS].sort());
+ assert.deepEqual(projected.artifact,committed);
+ assertWithheldOnlySuccessor(committed,next);
  for(const e of newRows){
   assert.deepEqual(e.aiVerification,[]);
   assert.equal(e.sourceAuthentication.status,'UNRESOLVED');
@@ -129,5 +144,5 @@ test('canonical packet permits WITHHELD registration only; actual ledger sync pr
  for(const t of oldTargets)assert.equal(res.get(t).eligible,true);
  for(const t of newTargets){assert.equal(res.get(t).eligible,false);assert.ok(res.get(t).reasons.includes(J1_SUP_COMPLEMENT_HELD));}
  assert.equal(read('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'),inputs.aiLedger);
- console.log('WITHHELD projection only',JSON.stringify({oldLedger:original.entries.length,projectedLedger:next.entries.length,projectedReleased:projected.artifact.candidates.filter(c=>c.publication==='released').length,projectedWithheld:projected.artifact.candidates.filter(c=>c.publication==='withheld').length}));
+ console.log('WITHHELD projection only',JSON.stringify({oldLedger:historical.entries.length,projectedLedger:next.entries.length,projectedReleased:projected.artifact.candidates.filter(c=>c.publication==='released').length,projectedWithheld:projected.artifact.candidates.filter(c=>c.publication==='withheld').length}));
 });
