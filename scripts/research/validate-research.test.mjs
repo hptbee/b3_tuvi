@@ -446,11 +446,16 @@ test('real base-anchored CLI rejects manifest-blessed in-place evidence that bas
     const script=path.join(fixture,'scripts/research/validate-research.mjs');
     fs.copyFileSync('scripts/research/wave2-integrity.mjs',path.join(fixture,'scripts/research/wave2-integrity.mjs'));
     const baselineCode=execFileSync('git',['show',`${baseline}:scripts/research/validate-research.mjs`],{encoding:'utf8'});
-    // Only lift the historical fixture's Git I/O buffer for the 2.49 MB V3 inventory.
+    // Only lift the historical fixture's two Git I/O buffers: the blob inventory
+    // and NUL-separated changed-path list now exceed Node's default 1 MiB.
     // Preserve its old policy behavior and the before/after bypass assertions below.
-    const ioOptions="{ cwd, stdio: 'pipe' }";
-    assert.equal(baselineCode.split(ioOptions).length,2,'historical Git blob read is the only adjusted call');
-    fs.writeFileSync(script,baselineCode.replace(ioOptions,"{ cwd, stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 }"));
+    const blobIoOptions="{ cwd, stdio: 'pipe' }";
+    const textIoOptions="{ cwd, encoding: 'utf8', stdio: 'pipe' }";
+    assert.equal(baselineCode.split(blobIoOptions).length,2,'exactly one historical Git blob read is adjusted');
+    assert.equal(baselineCode.split(textIoOptions).length,2,'exactly one historical Git text read is adjusted');
+    fs.writeFileSync(script,baselineCode
+      .replace(blobIoOptions,"{ cwd, stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 }")
+      .replace(textIoOptions,"{ cwd, encoding: 'utf8', stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 }"));
     const run=()=>spawnSync(process.execPath,[script],{cwd:fixture,env:{...process.env,RESEARCH_CI_BASE:baseline},encoding:'utf8'});
     const before=run();assert.equal(before.status,0,before.stderr);
     // The baseline accepted the in-place extension without validating batch 37 as a packet. Other new

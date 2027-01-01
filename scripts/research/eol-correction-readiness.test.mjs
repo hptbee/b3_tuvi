@@ -6,12 +6,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { bufferHashes } from './validate-research.mjs';
-import { loadBaseConfig } from './eol-correction-state.mjs';
+import { loadBaseConfig, assertNoGrafts } from './eol-correction-state.mjs';
 import { inspectJsonSnapshots, runChecks, manifestHistoryMatches, readinessVerdict, buildCandidate, isInsideRepo, checkScope, judge, simulations, CONFIG_REL, PATCH_REL, MARKER, SYNTHETIC_REF, SIMULATION_VERDICT } from './eol-correction-readiness.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const SCRIPT = path.resolve('scripts/research/eol-correction-readiness.mjs');
-const LINE = 'EOL correction readiness: READY_FOR_OWNER (simulation only; not applied; authorizedBy absent)';
 const status = () => execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' });
 const APPLIED_LINE = 'EOL correction readiness: ALREADY_APPLIED (live config state APPLIED; well-formedness only, not proof of owner action: verify the applying commit and owner decision)';
 // The pre-correction base (read from history once main has applied it), so these tests do not depend on the live state.
@@ -175,19 +174,96 @@ test('readiness reports committed manifest history separately and fails closed f
   assert.equal(missing.verdict,'NOT_READY');
 });
 
-test('the CLI is read-only, reports READY_FOR_OWNER with exit 0, and every simulation row says it is not a PASS', () => {
+// The positive CLI cases exercise today's CLI implementation against a trusted,
+// applied historical checkout. A live draft adding unrelated research packets
+// intentionally fails this one-time owner preflight; don't change that gate.
+const APPLIED_CHECKPOINT = '0f96d3ff79fc2c26bf278a2ceb37cdaecead7dbc';
+function appliedCliFixture(t) {
+  const source = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+  const sourceGit = (...args) => execFileSync('git', ['--no-replace-objects', '-c', 'core.commitGraph=false', ...args], { cwd: source, encoding: 'utf8' });
+  assertNoGrafts(source, sourceGit);
+  assert.equal(sourceGit('replace', '-l').trim(), '');
+  assert.equal(sourceGit('rev-parse', '--is-shallow-repository').trim(), 'false');
+  assert.equal(sourceGit('rev-parse', APPLIED_CHECKPOINT + '^{commit}').trim(), APPLIED_CHECKPOINT);
+  sourceGit('merge-base', '--is-ancestor', APPLIED_CHECKPOINT, 'refs/remotes/origin/main');
+  const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'eol-applied-cli-')));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const root = path.join(tmp, 'repo');
+  execFileSync('git', ['clone', '--shared', '--no-checkout', '--no-tags', source, root], { stdio: 'pipe' });
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: 'pipe' });
+  git('config', 'core.autocrlf', 'false');
+  // A fixture-only remote-tracking ref to the already authenticated checkpoint,
+  // never an edit to the caller's accepted origin/main.
+  git('update-ref', 'refs/remotes/origin/main', APPLIED_CHECKPOINT);
+  git('sparse-checkout', 'init', '--no-cone');
+  git('sparse-checkout', 'set', '--no-cone', '/scripts/research/', '/docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.pending-config-patch.json', '/backend/package.json', '/backend/src/knowledge/stars/');
+  git('checkout', '--detach', APPLIED_CHECKPOINT);
+  assert.equal(git('rev-parse', 'HEAD').trim(), APPLIED_CHECKPOINT);
+  assert.equal(git('status', '--porcelain'), '');
+  // Overlay implementation only, not historical config, patch, manifest, source or Git data.
+  for (const name of ['eol-correction-readiness', 'eol-correction-state', 'validate-research', 'freeze-research', 'audit-integrity', 'wave2-integrity']) {
+    const rel = 'scripts/research/' + name + '.mjs';
+    fs.copyFileSync(path.join(source, rel), path.join(root, rel));
+  }
+  return { root, tmp, git, script: path.join(root, 'scripts/research/eol-correction-readiness.mjs') };
+}
+
+// Separate unavoidable packet-history drift (a/g) from the other real checks.
+// A draft can be NOT_READY for history alone, never for any silently ignored
+// policy, snapshot, blob, scope or simulation failure.
+function assertAppliedHealth(rows, knownHistoryFailures = []) {
+  const snapshots = rows.filter(r => r.check === 'snapshot');
+  assert.equal(snapshots.length, 3);
+  assert.ok(snapshots.every(r => r.status === 'PASS'), JSON.stringify(snapshots));
+  for (const c of ['a', 'b', 'c', 'g']) {
+    const actual = rows.filter(r => r.check === c && !r.label);
+    assert.equal(actual.length, 1, c);
+    assert.equal(actual[0].status, knownHistoryFailures.includes(c) ? 'FAIL' : 'PASS', c);
+  }
+  const simRows = rows.filter(r => r.label?.startsWith('SIMULATION'));
+  assert.equal(simRows.length, 7);
+  assert.ok(simRows.every(r => r.ok === true && /not a PASS/.test(r.note)), JSON.stringify(simRows));
+  const live = rows.filter(r => Object.hasOwn(r, 'liveConfigState'));
+  assert.deepEqual(live, [{liveConfigState:'APPLIED',problems:[]}]);
+}
+
+test('the CLI is read-only, reports ALREADY_APPLIED on accepted checkpoint, and every simulation row says it is not a PASS', t => {
   const before = status();
-  const r = spawnSync(process.execPath, [SCRIPT], { encoding: 'utf8' });
+  const f = appliedCliFixture(t), fixtureBefore = f.git('status', '--porcelain');
+  const r = spawnSync(process.execPath, [f.script], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   const lines = r.stdout.trim().split('\n');
   const rows = lines.slice(0, -1).map((l) => JSON.parse(l));
-  const state = rows.find((x) => x.liveConfigState).liveConfigState;
-  assert.ok(state === 'UNAPPLIED' || state === 'APPLIED', `unexpected live state ${state}`);
-  assert.equal(lines.at(-1), state === 'UNAPPLIED' ? LINE : APPLIED_LINE);
-  for (const c of ['a', 'b', 'c', 'g']) assert.equal(rows.find((x) => x.check === c).status, 'PASS', c);
-  assert.equal(rows.filter((x) => x.label?.startsWith('SIMULATION')).length, 7);
-  assert.ok(rows.filter((x) => x.label?.startsWith('SIMULATION')).every((x) => /not a PASS/.test(x.note)));
-  assert.equal(status(), before, 'git status --porcelain is unchanged');
+  assertAppliedHealth(rows);
+  assert.equal(lines.at(-1), APPLIED_LINE);
+  assert.equal(f.git('status', '--porcelain'), fixtureBefore, 'fixture status is unchanged');
+  assert.equal(status(), before, 'caller git status --porcelain is unchanged');
+
+  // Current draft is separate evidence. Do not interpret an applied live policy
+  // as satisfying the historical readiness checks if research history differs.
+  const live = spawnSync(process.execPath, [SCRIPT], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+  const currentLines = live.stdout.trim().split('\n');
+  const current = currentLines.slice(0, -1).map(l => JSON.parse(l));
+  const a = current.find(x => x.check === 'a'), g = current.find(x => x.check === 'g');
+  assert.ok(a && g && a.acceptedBase, 'trusted accepted base is required');
+  assert.equal(a.pinsMatchSupersedes, true, 'historical correction pins may not drift');
+  const changed = execFileSync('git', ['--no-replace-objects', '-c', 'core.commitGraph=false', 'diff', '--name-only', a.acceptedBase, 'HEAD', '--', 'docs/knowledge'], { encoding: 'utf8' }).trim().split('\n').filter(Boolean);
+  assert.deepEqual(g.changed, changed, 'live committed research delta remains visible');
+  assert.deepEqual(g.staged, []); assert.deepEqual(g.working, []); assert.deepEqual(g.untracked, []);
+  assert.ok(['PRESERVED', 'DIFFERENT'].includes(a.manifestHeadVsOriginMain), 'manifest comparison must execute');
+  const historyFailures = [
+    ...(a.manifestHeadVsOriginMain === 'DIFFERENT' ? ['a'] : []),
+    ...(changed.length ? ['g'] : []),
+  ];
+  assertAppliedHealth(current, historyFailures);
+  if (historyFailures.length) {
+    assert.equal(live.status, 1, live.stdout + live.stderr);
+    assert.equal(currentLines.at(-1), 'EOL correction readiness: NOT_READY');
+  } else {
+    assert.equal(live.status, 0, live.stdout + live.stderr);
+    assert.equal(currentLines.at(-1), APPLIED_LINE);
+  }
+  assert.equal(status(), before, 'live CLI is read-only');
 });
 
 test('--emit-candidate refuses an in-repository path (exit 2) and writes only the marker candidate outside it', () => {
@@ -231,14 +307,12 @@ test('LOW isInsideRepo resolves symlinked/junctioned roots and parent directorie
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
 
-test('LOW the CLI main-guard runs when argv[1] reaches the script through a link', () => {
-  const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'eol-guard-')));
-  try {
-    const link = path.join(tmp, 'research-link'); fs.symlinkSync(path.dirname(SCRIPT), link, 'junction');
-    const r = spawnSync(process.execPath, [path.join(link, path.basename(SCRIPT))], { encoding: 'utf8' });
-    assert.ok(r.stdout.includes(LINE) || r.stdout.includes(APPLIED_LINE), `guard did not run main: ${r.stdout}${r.stderr}`);
-    assert.equal(r.status, 0);
-  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+test('LOW the CLI main-guard runs when argv[1] reaches the script through a link', t => {
+  const f = appliedCliFixture(t);
+  const link = path.join(f.tmp, 'research-link'); fs.symlinkSync(path.dirname(f.script), link, 'junction');
+  const r = spawnSync(process.execPath, [path.join(link, path.basename(f.script))], { encoding: 'utf8' });
+  assert.ok(r.stdout.includes(APPLIED_LINE), `guard did not run main: ${r.stdout}${r.stderr}`);
+  assert.equal(r.status, 0);
 });
 
 test('LOW --emit-candidate refuses a target that already exists as a link (exit 2)', () => {
