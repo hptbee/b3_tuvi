@@ -981,6 +981,9 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - `phase13fMajorLevelcOldDigestHold.test.mjs`: Property/invariant or adversarial fixture: Phase 13F eight pre-fallback major Level-C content digests checked against the exact accepted historical artifact, matching ledger approval and report bytes, and old-digest hold behavior. Engineering regression; historical approval is not new editorial eligibility.
 - `phase13gScope009Formations.test.mjs`: Property/invariant or adversarial fixture: Phase 13G eight Scope-009 formation candidate structural and prose checks, current authority and held-definition boundaries, real ENGINE_CAST witness matrix (positive, near-miss, negative, disputed stem, unknown markers and uncertain calendar), A-CORR safeguards and SEC-03 VCD Mệnh synthesis non-occupancy/non-netting controls. Engineering verification of draft and runtime boundaries; not a claim of newly approved or released units, or an expert-verified golden.
 
+- `phase13MajorCompletionRegistry.test.mjs`: Property/invariant source-registry regression: exact CO1-NONNET cohort families, accepted source and decision pins, loader/compiled predicate fail-closed controls, and preservation of historical released units. No new authority or publication.
+- `phase13WithheldRegistration.test.mjs`: Property/invariant checkpoint regression: exact historical Git artifact/ledger identities, 224 source-bound additions, blank review and rights/authentication states, WITHHELD-only successor and actual runtime readiness checks. Engineering registration evidence, not new editorial approval or release.
+
 ### R52/R58 Phase 13 WITHHELD-only registration
 `backend/private/integrationHub/phase13-withheld-registration-roster.v1.json`
 is a metadata-only checkpoint: the prior draft Git commit `bc00046f` holds
