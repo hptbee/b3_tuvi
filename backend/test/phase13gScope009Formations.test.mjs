@@ -242,6 +242,33 @@ test('P13G-02 (A-CORR-01, A-CORR-05, A-CORR-06): live authority 86 keys, 37 P3_F
     }
 });
 
+test('R59: real executor warmUnits accepts non-formation selections without changing registration or authority', () => {
+    const authority = getCachedPublishedDomainAuthority();
+    assert.ok(authority);
+    const beforeKeys = [...grantedAuthorityKeys(authority)].sort();
+    const releasePath = 'backend/src/knowledge/v3Release/v3-release.v1.json';
+    const ledgerPath = 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json';
+    const beforeRelease = readRepo(releasePath);
+    const beforeLedger = readRepo(ledgerPath);
+    const unitId = 'P2:cu_mon:tat_ach:3';
+    const committed = JSON.parse(beforeRelease).candidates.find(c => c.candidateId === tokenOf(unitId));
+    assert.equal(committed?.publication, 'released');
+    assert.equal(P3_FORMATION_UNIT_IDS.includes(unitId), false);
+    assert.equal(P3_SCOPE009_FORMATION_UNIT_IDS.includes(unitId), false);
+
+    const execute = createPublishedP2Executor(ROOT, { capability: authority });
+    assert.doesNotThrow(() => execute.warmUnits([unitId]));
+    assert.doesNotThrow(() => execute.warmUnits([]));
+    assert.doesNotThrow(() => execute.warmUnits([unitId]));
+    const chart = normalizedChartCastOf({ year: 1970, month: 1, day: 15, hour: 12, gender: 1, name: '' }).chart;
+    assert.equal(chart.ok, true);
+    // Nonexistent selections remain fail closed after warming.
+    assert.equal(execute(chart, 'P2:cu_mon:tat_ach:999', 'COMPUTED'), null);
+    assert.deepEqual([...grantedAuthorityKeys(authority)].sort(), beforeKeys);
+    assert.equal(readRepo(releasePath), beforeRelease);
+    assert.equal(readRepo(ledgerPath), beforeLedger);
+});
+
 test('P13G-03: real ENGINE_CAST positive, near-miss, negative, L-10 disputed stem, SP-01 markersKnown=false, and uncertain-calendar witnesses across ALL 8 Scope-009 formations', async () => {
     const liveAuthority = getCachedPublishedDomainAuthority();
     const exec = createPublishedP2Executor(ROOT, { capability: liveAuthority });
