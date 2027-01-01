@@ -1,0 +1,2156 @@
+{
+  "schema": "b3.p13-review-queue-metadata/1",
+  "version": 1,
+  "recoveryTasks": [
+    "R55",
+    "R56"
+  ],
+  "state": "PREPARATION_ONLY_NO_RECEIPT_NO_APPROVAL",
+  "acceptedBase": "0f96d3ff79fc2c26bf278a2ceb37cdaecead7dbc",
+  "checkpoint": "bc00046fcd3ffe5e7d07348f2c9566fc94506798",
+  "sourceCandidateHead": "51f8e9e5a45e46556d69239eab927cf216607f11",
+  "checkpointLedgerSha256": "a7ca8f9d9db1eea6b8b26352c9354f7befe813eb732eb65e5e0de096bc9d6b64",
+  "checkpointArtifactSha256": "461c5a4207fab97748ae4f314fbd921f209b04c297b3dff005dab30df27dd16e",
+  "priorPrivateQueueSha256": "aa6336de1cc0d70e2b4c8f2214ac5cdb618b359d70b0f6512c1d6af0c3998613",
+  "projectedMetricsReceiptSha256": "d044d85562f8e5de0e0a323a62b58c112a8d803d520f32cd4b3bc4a0e0005e1f",
+  "counts": {
+    "newCandidateIds": 224,
+    "priorQueueIds": 341,
+    "intersection": 213,
+    "postReleaseDraftIds": 128,
+    "uniqueQueueIds": 352,
+    "historicalRejectedSiblingIdsNotQueued": 5,
+    "actualNewReviewReceipts": 0,
+    "newApprovedIds": 0,
+    "newReleasedIds": 0
+  },
+  "cohortCounts": {
+    "major-p13e2-4pal": 48,
+    "major-p13c2-co1-nonnet": 20,
+    "major-p13e3-7pal-j2": 48,
+    "major-p13c1-co1-nonnet": 25,
+    "major-p13c3-co1-nonnet": 24,
+    "supporting-p13f-j1-sup-juan1-fawei": 4,
+    "supporting-p13f-j1-sup-qa-assistants": 3,
+    "major-p13e1-menh": 48,
+    "major-p13f-p2br-dn-ext-4": 4,
+    "R25": 3,
+    "R43": 5,
+    "REV89": 60,
+    "REV90": 60
+  },
+  "stateCounts": {
+    "DRAFT_REVIEW_AFTER_DEPENDENCIES": 211,
+    "REPORTED_HOLD_NO_PUBLICATION": 3,
+    "CORRECTION_DRAFT_NOT_IN_PACKET": 6,
+    "COMPLEMENT_HELD": 2,
+    "ALTERNATE_DRAFT_REQUIRES_SELECTION": 2,
+    "PRIVATE_DRAFT_REQUIRES_QA_THEN_EDITORIAL": 128
+  },
+  "reviewerPolicy": {
+    "campaignEditorialModel": "gemini-4-carbon-high",
+    "variantAuthority": "Astra roles pending trusted activation and actual receipt; do not substitute a model in a locked procedure until adopted",
+    "qaFirstForPostRelease": true,
+    "actualAvailableReviewer": null
+  },
+  "sourceCohorts": {
+    "major-p13e2-4pal": {
+      "authoredFile": "docs/engineering/release-preparation/major-p13e2-4pal/candidates.authored.json",
+      "authoredFileSha256": "0c0ef6ff0535e5b9feebe804151fdaa88f04aaec4efcb313fa156f9ed7743e45",
+      "unitsFile": "docs/knowledge/research/v3-p2-major-p13e2-4pal/units.json",
+      "unitsFileSha256": "4491ffe1d89b739af9d8fa7fe96082de95f71ff1f778c7a76c097d7ac72a8083",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sourceFileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "major-p13c2-co1-nonnet": {
+      "authoredFile": "docs/engineering/release-preparation/major-p13c2-co1-nonnet/candidates.authored.json",
+      "authoredFileSha256": "441498db81fa9a02525df3cfcf319899bfb4a8356c8ab1f21392a06d4360acc6",
+      "unitsFile": "docs/knowledge/research/v3-p2-major-p13c2-co1-nonnet/units.json",
+      "unitsFileSha256": "f7c7ffdf1fa60be2d4929fdbbe3944b43e6561ee85c86fc0a280abba1539ff43",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sourceFileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "major-p13e3-7pal-j2": {
+      "authoredFile": "docs/engineering/release-preparation/major-p13e3-7pal-j2/candidates.authored.json",
+      "authoredFileSha256": "799d63eca4e3a2af3009e312d50648cce3fd52dbbb8eb79ca6964d59e616b54f",
+      "unitsFile": "docs/knowledge/research/v3-p2-major-p13e3-7pal-j2/units.json",
+      "unitsFileSha256": "5c594a2906f6290c1e69b6538f9ca17b6412f177252745a5d947ee7229d0d205",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sourceFileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "major-p13c1-co1-nonnet": {
+      "authoredFile": "docs/engineering/release-preparation/major-p13c1-co1-nonnet/candidates.authored.json",
+      "authoredFileSha256": "7b46460cf0e4bc81fe31b018677a7947b5e7163827a4deb90df1dbeb7dbdcf50",
+      "unitsFile": "docs/knowledge/research/v3-p2-major-p13c1-co1-nonnet/units.json",
+      "unitsFileSha256": "f19e682aa0544c4059346e0e776f4e7c4cda35228592b4dca071a9aab81aa523",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sourceFileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "major-p13c3-co1-nonnet": {
+      "authoredFile": "docs/engineering/release-preparation/major-p13c3-co1-nonnet/candidates.authored.json",
+      "authoredFileSha256": "e608c56122216c9d63bb3791fe59008d18b00ac3fd608a2b19ec545cba194f4f",
+      "unitsFile": "docs/knowledge/research/v3-p2-major-p13c3-co1-nonnet/units.json",
+      "unitsFileSha256": "ba5c0bd3fcfcded48da82b09118d8bba13dcc9ac4efe5757c17cb1a889fd8cfa",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sourceFileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "supporting-p13f-j1-sup-juan1-fawei": {
+      "authoredFile": "docs/engineering/release-preparation/supporting-p13f-j1-sup/juan1-fawei.authored.json",
+      "authoredFileSha256": "b657a47e8a9c1f172cd79cceb8b9841db1d9ea85e4fd4c3a8a08b88a616040a9",
+      "unitsFile": "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/juan1-fawei-units.json",
+      "unitsFileSha256": "6761048b0699b6b99220abe8eb11a51f13510bbe68c9d0b63b9c854ea276e920",
+      "sourceFamily": "TOAN_THU_J1_IZTRO_SUP_EXCERPT",
+      "sourceId": "ziwei-quanshu-iztro-j1-fawei",
+      "sourceFile": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+      "sourceFileLfSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf"
+    },
+    "supporting-p13f-j1-sup-qa-assistants": {
+      "authoredFile": "docs/engineering/release-preparation/supporting-p13f-j1-sup/qa-assistants.authored.json",
+      "authoredFileSha256": "d0d6908f8ec5c743aba9368f150d6b10c42eedcb7680ce0f68d2e16cbdf1eaac",
+      "unitsFile": "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/qa-assistants-units.json",
+      "unitsFileSha256": "bbb81086eb0ba3cfc1694c8d2ebe85c1d74836b2ccd6884bf74adb0c5ced8333",
+      "sourceFamily": "TOAN_THU_J1_IZTRO_SUP_EXCERPT",
+      "sourceId": "ziwei-quanshu-iztro-j1-qa-assistants",
+      "sourceFile": "docs/knowledge/research/knowledge-first-batch-9/qa-assistants-excerpt.txt",
+      "sourceFileLfSha256": "e86b5411a65688e22d39d9a81d92a7427b081ba9f12899f3eb6c33f6d1247661"
+    },
+    "major-p13e1-menh": {
+      "authoredFile": "docs/engineering/release-preparation/major-p13e1-menh/candidates.authored.json",
+      "authoredFileSha256": "8fcc68332449085e23c2126348dbd1f702b2c66bde86a283626c7b14ca81ef86",
+      "unitsFile": "docs/knowledge/research/v3-p2-major-p13e1-menh/units.json",
+      "unitsFileSha256": "5a168145afb607b08645bee3d16dd9270019d9296c5521bd87928f0d123c793a",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sourceFileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "major-p13f-p2br-dn-ext-4": {
+      "authoredFile": "docs/engineering/release-preparation/major-p13f-p2br-dn-ext/candidates.authored.json",
+      "authoredFileSha256": "c494a192c9657000ff65325654701c466cbcf13e8b5be175dfa225bde73e00cb",
+      "unitsFile": "docs/knowledge/research/v3-p2-major-p13f-p2br-dn-ext/units.json",
+      "unitsFileSha256": "39da418ceeddef78be0deb7a1b0a6fe901aa71d13feb74d2817d7a363e54c12b",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sourceFileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    }
+  },
+  "privateDraftPackets": {
+    "R25_R43": {
+      "fileName": "blocker-a-eight-successors.DRAFT.json",
+      "packetSha256": "78918d6f2b1a28f4677d516766ac7c56fddef64415c94d852b7424bad756f843",
+      "count": 8,
+      "state": "PRIVATE_UNREVIEWED_NO_NEW_RELEASE_DIGEST"
+    },
+    "REV89": {
+      "fileName": "rev89-reauthored.DRAFT.json",
+      "packetSha256": "eaa10983cecd85b23c874248213b835f9b81c376f33b892d3e64b49870f2c634",
+      "count": 60,
+      "state": "PRIVATE_UNREVIEWED_NO_NEW_RELEASE_DIGEST"
+    },
+    "REV90": {
+      "fileName": "REV90-re-authored.DRAFT.json",
+      "packetSha256": "97502fea054212ce485c7e4085d1542fedce39731c4645fe043d53943f140dc3",
+      "count": 60,
+      "state": "PRIVATE_UNREVIEWED_NO_NEW_RELEASE_DIGEST"
+    }
+  },
+  "draftSourceProfiles": {
+    "2992a18a9370297efdd3d9a802d88046ab49f5248c0f86119711c36e60a294b9": [
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-gloss-121/units.json",
+        "sha256": "fca622dc7bf02882e6e091986f03bc32b322273ef0c24a5ef79aa20362e31971",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-LONG_DUC",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "62cee87c9c8064305f9cee19d336247e13ec590ab5956fd41ce8128e05dfa33e",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 77,
+        "endLine": 77,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      }
+    ],
+    "3a1af6e95332a109ffaa4b3a51b1950ecf1383ced2edab2a2502b4961d9ff26e": [
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-5/units.json",
+        "sha256": "11ebab5f7c05bf90609bf8d80d390a4291dcace7d62a00a1f416a67361cdd813",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_LA",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "6f9e4f1ee93d46136d77cd10967bac81383cd89530589b4a29565190335c1574",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 73,
+        "endLine": 73,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      }
+    ],
+    "3e56c20466c44e7cadb28b5e48bc3bea2bad4cc6aa0bd448c4aff046296fa933": [
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-5/units.json",
+        "sha256": "11ebab5f7c05bf90609bf8d80d390a4291dcace7d62a00a1f416a67361cdd813",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-DIA_VONG",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "656e46b69aafad6ae54ea2c8ed8726590b9635277b72bb766628e16ebf20ea9c",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 74,
+        "endLine": 74,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      }
+    ],
+    "295d5410adfd080afd3bb8778b9ce7142d5c951957ae650ccb25cb0d19f45a3d": [
+      {
+        "id": "DECISION-RECORD:CT13",
+        "path": "docs/planning/adoption/v2/CT13.ai-delegated.v2.json",
+        "sha256": "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:M3-D3",
+        "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+        "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:P2-SETS",
+        "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+        "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-792",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "54326aa1572cd78e040eb37abd6bfdf9cbf3cfb52b4934a2cd7320e4522da482",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 792,
+        "endLine": 792
+      },
+      {
+        "id": "J2-793",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "ebfdf2461e702af835baa05e011127eebe458c025bd97c319aea90c1b2529cf2",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 793,
+        "endLine": 793
+      },
+      {
+        "id": "J2-811",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "923c37c4349c60c146781893d3a2591e173566a34ef744798904cc160a9c2277",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 811,
+        "endLine": 811
+      },
+      {
+        "id": "J2-812",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 812,
+        "endLine": 812
+      },
+      {
+        "id": "J2-813",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fea103a17301272aae64a4b0a81e407657f74fc5e33efffc75579be9e532943a",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 813,
+        "endLine": 813
+      },
+      {
+        "id": "J2-814",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "ba400f7a982e6552ccde6359a2a157faf6ce13b0c7b899eb4dc016bf16e72486",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 814,
+        "endLine": 814
+      },
+      {
+        "id": "MAJOR-CT13-UNITS",
+        "path": "docs/knowledge/research/v3-p2-major-p12b-j2-expansion/units.json",
+        "sha256": "6cdbf2dc75d8de0f211b09ca9659de91410917d803ec213ee228e2e231cb4c41",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "0a009b81253946da74a14aa8e7629b1cc79310858e160816c7985cffb9c627e3": [
+      {
+        "id": "DECISION-RECORD:CT13",
+        "path": "docs/planning/adoption/v2/CT13.ai-delegated.v2.json",
+        "sha256": "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:M3-D3",
+        "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+        "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:P2-SETS",
+        "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+        "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-798",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "d8bbf41bffbbd89ba5edf3da840681349e62cd80a8de43eaf24ddf6acb69a867",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 798,
+        "endLine": 798
+      },
+      {
+        "id": "J2-811",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "923c37c4349c60c146781893d3a2591e173566a34ef744798904cc160a9c2277",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 811,
+        "endLine": 811
+      },
+      {
+        "id": "J2-812",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 812,
+        "endLine": 812
+      },
+      {
+        "id": "J2-813",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fea103a17301272aae64a4b0a81e407657f74fc5e33efffc75579be9e532943a",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 813,
+        "endLine": 813
+      },
+      {
+        "id": "J2-814",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "ba400f7a982e6552ccde6359a2a157faf6ce13b0c7b899eb4dc016bf16e72486",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 814,
+        "endLine": 814
+      },
+      {
+        "id": "MAJOR-CT13-UNITS",
+        "path": "docs/knowledge/research/v3-p2-major-p12b-j2-expansion/units.json",
+        "sha256": "6cdbf2dc75d8de0f211b09ca9659de91410917d803ec213ee228e2e231cb4c41",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "c993bffcc30467464f5ca0a4e913f2da9c9f8ac676090d6ee02b0b19c0becaec": [
+      {
+        "id": "DECISION-RECORD:CT13",
+        "path": "docs/planning/adoption/v2/CT13.ai-delegated.v2.json",
+        "sha256": "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:P2-SETS",
+        "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+        "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-791",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "4f88f899563c41f21430fb4f6a5240e754a9683f65327833fe0eb9ac3ee16294",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 791,
+        "endLine": 791
+      },
+      {
+        "id": "J2-811",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "923c37c4349c60c146781893d3a2591e173566a34ef744798904cc160a9c2277",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 811,
+        "endLine": 811
+      },
+      {
+        "id": "J2-812",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 812,
+        "endLine": 812
+      },
+      {
+        "id": "J2-813",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fea103a17301272aae64a4b0a81e407657f74fc5e33efffc75579be9e532943a",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 813,
+        "endLine": 813
+      },
+      {
+        "id": "J2-814",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "ba400f7a982e6552ccde6359a2a157faf6ce13b0c7b899eb4dc016bf16e72486",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 814,
+        "endLine": 814
+      },
+      {
+        "id": "MAJOR-CT13-UNITS",
+        "path": "docs/knowledge/research/v3-p2-major-p12b-j2-expansion/units.json",
+        "sha256": "6cdbf2dc75d8de0f211b09ca9659de91410917d803ec213ee228e2e231cb4c41",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "f2a207075643bab10db4da877e796a1a403fd0f1955d5738d8eae22c71a3c0a3": [
+      {
+        "id": "DECISION-RECORD:CT13",
+        "path": "docs/planning/adoption/v2/CT13.ai-delegated.v2.json",
+        "sha256": "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:P2-SETS",
+        "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+        "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-801",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "d7f557b50980277900520f8b89b73867189fa85e84b5969a694e416bcc1912ea",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 801,
+        "endLine": 801
+      },
+      {
+        "id": "J2-811",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "923c37c4349c60c146781893d3a2591e173566a34ef744798904cc160a9c2277",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 811,
+        "endLine": 811
+      },
+      {
+        "id": "J2-812",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 812,
+        "endLine": 812
+      },
+      {
+        "id": "J2-813",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fea103a17301272aae64a4b0a81e407657f74fc5e33efffc75579be9e532943a",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 813,
+        "endLine": 813
+      },
+      {
+        "id": "J2-814",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "ba400f7a982e6552ccde6359a2a157faf6ce13b0c7b899eb4dc016bf16e72486",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 814,
+        "endLine": 814
+      },
+      {
+        "id": "MAJOR-CT13-UNITS",
+        "path": "docs/knowledge/research/v3-p2-major-p12b-j2-expansion/units.json",
+        "sha256": "6cdbf2dc75d8de0f211b09ca9659de91410917d803ec213ee228e2e231cb4c41",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "4a5d4c18311e21f3f2138068d8372d92b14520eb8dd7b1080613c31c25c32882": [
+      {
+        "id": "DECISION-RECORD:CT13",
+        "path": "docs/planning/adoption/v2/CT13.ai-delegated.v2.json",
+        "sha256": "a7cbc6d77ded2a4b3cf93dc58c8a78be368d24b7898f172fe89e887bb307b8d2",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:M3-D3",
+        "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+        "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "DECISION-RECORD:P2-SETS",
+        "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+        "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-667",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "73a8d7dd43ac2755fe9f24b31abd8c54aee45b86fc770249a3e00c63ed13b7e0",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 667,
+        "endLine": 667
+      },
+      {
+        "id": "J2-674",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "5dcfcbce39610a2a0a35f0536352a93932e79511dd12e68afb35b0f798eae2e1",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "startLine": 674,
+        "endLine": 674
+      },
+      {
+        "id": "MAJOR-CT13-UNITS",
+        "path": "docs/knowledge/research/v3-p2-major-p11b-p4/units.json",
+        "sha256": "6957feb9ba1208e6c0794e267d96169b1b9ad49b4f57bf6f264e8779de2ac9d9",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "7b9ed561eab4b33406324ced71562076fce14607715bca0512f00469c06e8792": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-DUONG_PHU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "549455c757dd3331634a393f24b640641788a4126938bdbc38860b028dac38bf",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-1/units.json",
+        "sha256": "cbfb6ce7112e2a24a632ab3d689449524a0514865ee609dabfe37afe929e6a65",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "fa53daa372b58eb9b7e3cad96e8e5197234d953e564e1e4fe6e9f6bd0f6eebbd": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-818",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 818,
+        "endLine": 818
+      },
+      {
+        "id": "LEVELC-BASIS-DUONG_PHU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "549455c757dd3331634a393f24b640641788a4126938bdbc38860b028dac38bf",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-1/units.json",
+        "sha256": "cbfb6ce7112e2a24a632ab3d689449524a0514865ee609dabfe37afe929e6a65",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "d13d94994da0e70ecf4486d402953ceb0ed0bad71bafd9666e4dc7a59ba7926e": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      },
+      {
+        "id": "LEVELC-BASIS-DUONG_PHU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "549455c757dd3331634a393f24b640641788a4126938bdbc38860b028dac38bf",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-1/units.json",
+        "sha256": "cbfb6ce7112e2a24a632ab3d689449524a0514865ee609dabfe37afe929e6a65",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "8507e98c4528c9a7650b2d78756af70faeb46493ec16b8019ae37d426eeeb6e5": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_HY",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "53be87e6b257cec2746281ae209709d9f82e59b3d9019ad098655047275e3d32",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 26,
+        "endLine": 26
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-2/units.json",
+        "sha256": "89f1c3418a55ee7e055ce6caa30c0e3d8ec0de4aa02ed392733af9f917945047",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "50d9c1d8590e6b57ec7008a33bc493564d0ffbfcd3cacb5d4aa1587bdbe14928": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_HY",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "53be87e6b257cec2746281ae209709d9f82e59b3d9019ad098655047275e3d32",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 26,
+        "endLine": 26
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-gloss-121/units.json",
+        "sha256": "fca622dc7bf02882e6e091986f03bc32b322273ef0c24a5ef79aa20362e31971",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "6d57f4fc12a6d9742e51ebf15a79e87ecf97f79148b470ae1550e4665b391505": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-818",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 818,
+        "endLine": 818
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_HY",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "53be87e6b257cec2746281ae209709d9f82e59b3d9019ad098655047275e3d32",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 26,
+        "endLine": 26
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-gloss-121/units.json",
+        "sha256": "fca622dc7bf02882e6e091986f03bc32b322273ef0c24a5ef79aa20362e31971",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "8f38c70e5e949258fc7ee529382f926e8a72e325efe013b26f0f83bdcdbf02b3": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_HY",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "53be87e6b257cec2746281ae209709d9f82e59b3d9019ad098655047275e3d32",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 26,
+        "endLine": 26
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-pilot-18/units.json",
+        "sha256": "02beb189773e2b3222e53e8df6c53fb7b88822dd5e109568ca8ad913fad176ee",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "7a2f4be68d30211c3016419b788080429b0a18afe46ce48d17f3190f23636700": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_THO",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "c7ec9296567c57d721b61b8a42243b556a1c8054a6c2214ce2d693257aeb18b9",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 17,
+        "endLine": 17
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-1/units.json",
+        "sha256": "cbfb6ce7112e2a24a632ab3d689449524a0514865ee609dabfe37afe929e6a65",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "99c6352065e1aa85a01a54ed3612b6e073978ab126e21ff2198e212b41864513": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-818",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 818,
+        "endLine": 818
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_THO",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "c7ec9296567c57d721b61b8a42243b556a1c8054a6c2214ce2d693257aeb18b9",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 17,
+        "endLine": 17
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-1/units.json",
+        "sha256": "cbfb6ce7112e2a24a632ab3d689449524a0514865ee609dabfe37afe929e6a65",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "2faf9b945e7638d86b50264838b530855e2356c1343248506a3da3e0e41060ca": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_THO",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "c7ec9296567c57d721b61b8a42243b556a1c8054a6c2214ce2d693257aeb18b9",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 17,
+        "endLine": 17
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-1/units.json",
+        "sha256": "cbfb6ce7112e2a24a632ab3d689449524a0514865ee609dabfe37afe929e6a65",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "ee39c150c0cc3440dcc9219a2fdc447de52af3d75fb7b63d860608607309786f": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_TRU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "636df49707840b942802e004154749e8c0801fee800e6455fe49aa63c7493cdd",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 16,
+        "endLine": 16
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-1/units.json",
+        "sha256": "cbfb6ce7112e2a24a632ab3d689449524a0514865ee609dabfe37afe929e6a65",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "1597abc3d315b1eb2aa836b31e8cba408552ee1804dc244815a9090b773b47ae": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-818",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 818,
+        "endLine": 818
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_TRU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "636df49707840b942802e004154749e8c0801fee800e6455fe49aa63c7493cdd",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 16,
+        "endLine": 16
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-1/units.json",
+        "sha256": "cbfb6ce7112e2a24a632ab3d689449524a0514865ee609dabfe37afe929e6a65",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "abeaae06bab8067271778aa31cb775ffa7725d20e00203f92151f7f9692752d0": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_TRU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "636df49707840b942802e004154749e8c0801fee800e6455fe49aa63c7493cdd",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 16,
+        "endLine": 16
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-1/units.json",
+        "sha256": "cbfb6ce7112e2a24a632ab3d689449524a0514865ee609dabfe37afe929e6a65",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "c5241399908f48f6797cfd8ce55d5e254e424c86a3a5a72a8dcc031b05653ee3": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-VAN_TINH",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "712c7c7617c13fa3b11da1b2fdc882edffa2f47dff0b78e612b9863edf6e6e08",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 37,
+        "endLine": 37
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-2/units.json",
+        "sha256": "89f1c3418a55ee7e055ce6caa30c0e3d8ec0de4aa02ed392733af9f917945047",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "e7b7dddd916394cf9fe25db1558c94c31d7be859d60b69b7c435e18d35bde6c6": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-VAN_TINH",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "712c7c7617c13fa3b11da1b2fdc882edffa2f47dff0b78e612b9863edf6e6e08",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 37,
+        "endLine": 37
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-3/units.json",
+        "sha256": "45f3027293294e3dff20b57738e860d1692d5db4f7c2f97d0782cc06e72a527f",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "d0a580274a79cf0e2bfc912338b7e01ffd9c0342437f60b795fab4dd7353862a": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-818",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 818,
+        "endLine": 818
+      },
+      {
+        "id": "LEVELC-BASIS-VAN_TINH",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "712c7c7617c13fa3b11da1b2fdc882edffa2f47dff0b78e612b9863edf6e6e08",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 37,
+        "endLine": 37
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-2/units.json",
+        "sha256": "89f1c3418a55ee7e055ce6caa30c0e3d8ec0de4aa02ed392733af9f917945047",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "afec153da0d95716b3de7fa49250942b36084c8e8d5add3e78b1f15af142b642": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      },
+      {
+        "id": "LEVELC-BASIS-VAN_TINH",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "712c7c7617c13fa3b11da1b2fdc882edffa2f47dff0b78e612b9863edf6e6e08",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 37,
+        "endLine": 37
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-3/units.json",
+        "sha256": "45f3027293294e3dff20b57738e860d1692d5db4f7c2f97d0782cc06e72a527f",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "5f0ecaca08199eea6a1aaef896825eb71e2ac6b0d93ed3ace48a6d0497139100": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-DIEU_KHACH",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "0a3de74cbed618dbcdc4acd1a5f956d0d668f09bae690201cbd617ec785c9c51",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 23,
+        "endLine": 23,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-2/units.json",
+        "sha256": "89f1c3418a55ee7e055ce6caa30c0e3d8ec0de4aa02ed392733af9f917945047",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "596d79838cb847fee6b6cc0cf8643b976c390a88d87f6b8a4e412c28d4ea56ae": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-818",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 818,
+        "endLine": 818
+      },
+      {
+        "id": "LEVELC-BASIS-DIEU_KHACH",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "0a3de74cbed618dbcdc4acd1a5f956d0d668f09bae690201cbd617ec785c9c51",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 23,
+        "endLine": 23,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-2/units.json",
+        "sha256": "89f1c3418a55ee7e055ce6caa30c0e3d8ec0de4aa02ed392733af9f917945047",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "58ef1f20e9f14aa8e30a9ca87ad5535ee0391fbdb6804bf59e9e9de4609b721f": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      },
+      {
+        "id": "LEVELC-BASIS-DIEU_KHACH",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "0a3de74cbed618dbcdc4acd1a5f956d0d668f09bae690201cbd617ec785c9c51",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 23,
+        "endLine": 23,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-2/units.json",
+        "sha256": "89f1c3418a55ee7e055ce6caa30c0e3d8ec0de4aa02ed392733af9f917945047",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "fea05bb997d592fe45e8178fe81558446d2069f7319f8012ce6e45f96a05c8e3": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-PHUC_BINH",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "afca99f133773e74eea2cd88048464977286665585b5ad0979159ac9561ae0f0",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 33,
+        "endLine": 33,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-2/units.json",
+        "sha256": "89f1c3418a55ee7e055ce6caa30c0e3d8ec0de4aa02ed392733af9f917945047",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "12f1ae10391cf0a281192b07d1c6743fdd248028477d574b506f7c6fe1408ee5": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-818",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 818,
+        "endLine": 818
+      },
+      {
+        "id": "LEVELC-BASIS-PHUC_BINH",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "afca99f133773e74eea2cd88048464977286665585b5ad0979159ac9561ae0f0",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 33,
+        "endLine": 33,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-pilot-18/units.json",
+        "sha256": "02beb189773e2b3222e53e8df6c53fb7b88822dd5e109568ca8ad913fad176ee",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "8536953bf2b3276395a9ad40fad2dff4ebe9a9e1530433e4a82c4f4aea8483c5": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      },
+      {
+        "id": "LEVELC-BASIS-PHUC_BINH",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "afca99f133773e74eea2cd88048464977286665585b5ad0979159ac9561ae0f0",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 33,
+        "endLine": 33,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-2/units.json",
+        "sha256": "89f1c3418a55ee7e055ce6caa30c0e3d8ec0de4aa02ed392733af9f917945047",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "2368814328a2e641ab13a27ae943d8ffe3f9462c3b5f7ba4907fadb61eaf76e1": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_HU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "528d718c209e13d213ac70466438bfed273e4fb6aae2e54aa47091ff89719037",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 59,
+        "endLine": 59,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-4/units.json",
+        "sha256": "59cfc344ae9d6de45e0a0d76c6f6b4b637bb814d628ea5bebdad78c3a6d1a8d0",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "f06a62313baaea115eddffca3cf3dc43b5c4b4234644864e4898b0a3df0dc8e0": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-818",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 818,
+        "endLine": 818
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_HU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "528d718c209e13d213ac70466438bfed273e4fb6aae2e54aa47091ff89719037",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 59,
+        "endLine": 59,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-4/units.json",
+        "sha256": "59cfc344ae9d6de45e0a0d76c6f6b4b637bb814d628ea5bebdad78c3a6d1a8d0",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "0306e2f50cc9d95b3e95088da727e72367792aaf201f46020f6bfc91e28a42c0": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_HU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "528d718c209e13d213ac70466438bfed273e4fb6aae2e54aa47091ff89719037",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 59,
+        "endLine": 59,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-4/units.json",
+        "sha256": "59cfc344ae9d6de45e0a0d76c6f6b4b637bb814d628ea5bebdad78c3a6d1a8d0",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "395efa5fb7bcf02f11d4441f451e3b1979273effb0aaec17cb1dfd205bd627ab": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_KHOC",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "beb696749f998fd3478b2fec022d6af5ee7d0640f031d1e63664bf6cc0cf203a",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 58,
+        "endLine": 58,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-4/units.json",
+        "sha256": "59cfc344ae9d6de45e0a0d76c6f6b4b637bb814d628ea5bebdad78c3a6d1a8d0",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "57ac1034fc96c3517d65a87bac9446f77ee1c1d65244f0bcd2612e56b540bbd1": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-818",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 818,
+        "endLine": 818
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_KHOC",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "beb696749f998fd3478b2fec022d6af5ee7d0640f031d1e63664bf6cc0cf203a",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 58,
+        "endLine": 58,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-4/units.json",
+        "sha256": "59cfc344ae9d6de45e0a0d76c6f6b4b637bb814d628ea5bebdad78c3a6d1a8d0",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "450edb0b07ec229b4cca98e3439d15ed1afbc01e8b62aa8a8f6cf9584fda4154": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      },
+      {
+        "id": "LEVELC-BASIS-THIEN_KHOC",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "beb696749f998fd3478b2fec022d6af5ee7d0640f031d1e63664bf6cc0cf203a",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 58,
+        "endLine": 58,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-4/units.json",
+        "sha256": "59cfc344ae9d6de45e0a0d76c6f6b4b637bb814d628ea5bebdad78c3a6d1a8d0",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "3da723160125d917ce7fed0e97364c3a3f7294cf0528e8371fc95646f2680560": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "LEVELC-BASIS-TU_PHU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "86fcd8866299c1d1fc5127ec1361f73aa34a1e8945e07e517f02ba35953f01c6",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 75,
+        "endLine": 75,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-5/units.json",
+        "sha256": "11ebab5f7c05bf90609bf8d80d390a4291dcace7d62a00a1f416a67361cdd813",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "960ea30f44abffe96c786c4ef6ba0094642eaecd9cfbc18a76a74a9727471b0a": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-818",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 818,
+        "endLine": 818
+      },
+      {
+        "id": "LEVELC-BASIS-TU_PHU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "86fcd8866299c1d1fc5127ec1361f73aa34a1e8945e07e517f02ba35953f01c6",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 75,
+        "endLine": 75,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-5/units.json",
+        "sha256": "11ebab5f7c05bf90609bf8d80d390a4291dcace7d62a00a1f416a67361cdd813",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ],
+    "5ed0b7370a3f138f17f5c91a0e258b215406eecceac087a8950a690a241cf873": [
+      {
+        "id": "DECISION-RECORD:SUP-LEVELC",
+        "path": "docs/planning/adoption/v2/SUP-LEVELC.ai-delegated.v2.json",
+        "sha256": "093ef7c05ade200869d903ff4cdd66657a0d6fd9439e694a67408d61a12d7d28",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "J2-601",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 601,
+        "endLine": 601
+      },
+      {
+        "id": "J2-604",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "startLine": 604,
+        "endLine": 604
+      },
+      {
+        "id": "LEVELC-BASIS-TU_PHU",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt",
+        "sha256": "86fcd8866299c1d1fc5127ec1361f73aa34a1e8945e07e517f02ba35953f01c6",
+        "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+        "fullFileSha256": "b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51",
+        "startLine": 75,
+        "endLine": 75,
+        "sourceFamily": "SUPPORTING_STAR_RELEASE_V1_GENERAL_BASIS"
+      },
+      {
+        "id": "LEVELC-UNITS",
+        "path": "docs/knowledge/research/v3-p2-supporting-levelc-rem-5/units.json",
+        "sha256": "11ebab5f7c05bf90609bf8d80d390a4291dcace7d62a00a1f416a67361cdd813",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "PALACE-CATALOG",
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9",
+        "hashMethod": "FULL_FILE_BYTES"
+      },
+      {
+        "id": "SUPPORTING-STAR-RELEASE-V1",
+        "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+        "sha256": "3e02d7ade2c906574b22e6a1c72ba4fd60c00d2db20fcf869bbd677733a2d6f0",
+        "hashMethod": "FULL_FILE_BYTES"
+      }
+    ]
+  },
+  "historicalRejectedSiblingIds": [
+    "P2:cu_mon:phuc_duc:4",
+    "P2:cu_mon:tat_ach:2",
+    "P2:thai_duong:phuc_duc:6",
+    "P2:thien_co:phuc_duc:4",
+    "P2:thien_phu:phuc_duc:3"
+  ],
+  "crossLanePredecessorEdges": [
+    [
+      "P2:cu_mon:phuc_duc:7",
+      "P2:cu_mon:phuc_duc:5"
+    ],
+    [
+      "P2:thai_duong:phuc_duc:9",
+      "P2:thai_duong:phuc_duc:7"
+    ],
+    [
+      "P2:thien_co:phuc_duc:7",
+      "P2:thien_co:phuc_duc:5"
+    ],
+    [
+      "P2:thien_phu:phuc_duc:7",
+      "P2:thien_phu:phuc_duc:4"
+    ]
+  ],
+  "rev91OptionalNotInQueue": true,
+  "rev89Rev90HistoricalExtraIds": {
+    "countReportedButUnverified": 3,
+    "unitIds": null
+  },
+  "projectedLevelCDicePairs": {
+    "before": 2142,
+    "after": 1482,
+    "classification": "PRIVATE_PROJECTION_NOT_ACCEPTED_MEASUREMENT"
+  },
+  "privateCandidateCorrectionsPacket": {
+    "fileName": "verified-drafts.DRAFT.json",
+    "packetSha256": "f49bb74dc45bc9ab8463f3eafbf72d9dcf3ab198aee132f48cc8cbaed399a02e",
+    "count": 8,
+    "state": "PRIVATE_DRAFT_NO_ACTUAL_NEW_APPROVAL"
+  },
+  "privateDraftArchive": {
+    "fileName": "B3-TuVi-REV89-90-cloud-drafts-v2.zip",
+    "archiveSha256": "47fd00d7d12436eda48e524e5b5dc4c5ce9418474c2fe8e7a68e86f8a717d3e7",
+    "memberNames": {
+      "REV89": "REV89-cloud-v2.DRAFT.json",
+      "REV90": "REV90-cloud-v2.DRAFT.json"
+    },
+    "count": 120
+  },
+  "rowShards": {
+    "R25": {
+      "fileName": "rows.R25.v1.json",
+      "count": 3,
+      "sha256": "611fae867dec42795c3b0e5e5831cacba02849feff7f4df2a0324161576cbc84"
+    },
+    "R43": {
+      "fileName": "rows.R43.v1.json",
+      "count": 5,
+      "sha256": "62acf21cd793c8761f1465f40c5d0f226106ca89c5f5b834de5b833a657a3ffa"
+    },
+    "REV89": {
+      "fileName": "rows.REV89.v1.json",
+      "count": 60,
+      "sha256": "e361e013f1e0c9944f9c98bc2dfa705b219b20fe7f0e0582bf7ebb3d32f05bba"
+    },
+    "REV90": {
+      "fileName": "rows.REV90.v1.json",
+      "count": 60,
+      "sha256": "da67c3d791b4f1eca415100558442f8ec1e50cebff400019c2dabff3559ed0fb"
+    },
+    "major-p13c1-co1-nonnet": {
+      "fileName": "rows.major-p13c1-co1-nonnet.v1.json",
+      "count": 25,
+      "sha256": "e7701d8286a84d0a9839e1f851827a4a5ed0385ec1f387a06efd13a1ab96b235"
+    },
+    "major-p13c2-co1-nonnet": {
+      "fileName": "rows.major-p13c2-co1-nonnet.v1.json",
+      "count": 20,
+      "sha256": "bd6d6e8e15300d4e5a8ee017bdec2f16af5f34dc7b91b39cfcb03405f7b34068"
+    },
+    "major-p13c3-co1-nonnet": {
+      "fileName": "rows.major-p13c3-co1-nonnet.v1.json",
+      "count": 24,
+      "sha256": "2c4b22b5a30e5dd885445e59fa751f8bcdf51adbe6804c49fcb087a5bda8d5d2"
+    },
+    "major-p13e1-menh": {
+      "fileName": "rows.major-p13e1-menh.v1.json",
+      "count": 48,
+      "sha256": "4199858b7e2ad348924763a856039c635195d80cdfd55471fc1626d44fa71127"
+    },
+    "major-p13e2-4pal": {
+      "fileName": "rows.major-p13e2-4pal.v1.json",
+      "count": 48,
+      "sha256": "0c0429191627c536462151fb5e2bca8c7fdb35c28a880b2637e85e4dfc1ed1c7"
+    },
+    "major-p13e3-7pal-j2": {
+      "fileName": "rows.major-p13e3-7pal-j2.v1.json",
+      "count": 48,
+      "sha256": "b366c4534f3fa0fdc32e229bf7009372197b7af374d7cccf3cfb733ed6cd91ca"
+    },
+    "major-p13f-p2br-dn-ext-4": {
+      "fileName": "rows.major-p13f-p2br-dn-ext-4.v1.json",
+      "count": 4,
+      "sha256": "f5ce776203c34d0def03e86a8a77c2a2296e8fc6ece3c71ed29d8cf7e13ef39f"
+    },
+    "supporting-p13f-j1-sup-juan1-fawei": {
+      "fileName": "rows.supporting-p13f-j1-sup-juan1-fawei.v1.json",
+      "count": 4,
+      "sha256": "5a411f5ab441080b6b61b9baeb02f4e5eaa848d429dc4f9d9fc1dff5677fe5da"
+    },
+    "supporting-p13f-j1-sup-qa-assistants": {
+      "fileName": "rows.supporting-p13f-j1-sup-qa-assistants.v1.json",
+      "count": 3,
+      "sha256": "295668c993d2f88d207e633ea04a0579fef504843827852f1118f8e09b4a03b5"
+    }
+  }
+}
