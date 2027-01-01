@@ -29,3 +29,8 @@ Before activating any Astra QA model:
 3. Complete the QA-specific trusted registration mechanism in a separately accepted change before use; do not self-bootstrap authority in a finding PR or use an editorial profile as a QA registration. Independently review the complete policy and regression evidence; do not claim synthetic positive fixtures are actual reviewer results. For production, obtain real separate QA and editorial reviews, preserving the old approvals exactly as history and binding new approvals to the new content digests. A report that refutes the alleged defect remains evidence only and is never listed as confirmed.
 
 There is no new active reviewer or authorization implementation in this record. Carbon High and all previously eligible QA models remain unchanged. This is the owner's written authority record, not a provider attestation, execution receipt, approval, accepted policy, or claim of human/expert verification.
+
+The R53/R54 [fresh-review receipt preflight](../../tuvi/FRESH_REVIEW_RECEIPT_PREFLIGHT.md)
+is a separate inactive implementation for structural validation and private replay
+protection. It establishes no executed model or new active profile, and cannot
+substitute for the acceptance sequence above.
