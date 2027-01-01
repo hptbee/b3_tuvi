@@ -72,8 +72,18 @@ describe('Wave 25 Workstream C (C01-C10) — Backend Test Completeness & Runner 
     const input = { historical: sampleHistorical, additions: [sampleAddition], diskPaths, unit: sampleUnit, integration: sampleIntegration, serial: sampleSerial, fixtureDoc };
     assert.equal(verifyLiveInventory(input), true);
     const serialPromotion = POST_OVERLAY_SERIAL_PROMOTIONS[0];
-    assert.equal(POST_OVERLAY_SERIAL_PROMOTIONS.length, 1);
-    assert.equal(serialPromotion.runnerPath, 'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs');
+    assert.deepEqual(POST_OVERLAY_SERIAL_PROMOTIONS, [
+      'anti3Wave25IntegrationCacheAndReadiness',
+      'anti3Wave14FourLayerAdversarial',
+      'anti3Wave15SecurityAdversarialQa',
+    ].map(name => ({ repoPath: `backend/test/${name}.test.mjs`, runnerPath: `test/${name}.test.mjs`, lane: 'integrationTests', serial: true })));
+    const promotedSerial = [...sampleSerial, ...POST_OVERLAY_SERIAL_PROMOTIONS.map(item => item.runnerPath)];
+    const allSerialInput = { ...input, serialPromotions: POST_OVERLAY_SERIAL_PROMOTIONS, serial: promotedSerial };
+    assert.equal(verifyLiveInventory(allSerialInput), true);
+    for (const omitted of POST_OVERLAY_SERIAL_PROMOTIONS) {
+      assert.throws(() => verifyLiveInventory({ ...allSerialInput, serialPromotions: POST_OVERLAY_SERIAL_PROMOTIONS.filter(item => item !== omitted) }), /serialTests mismatch/);
+      assert.throws(() => verifyLiveInventory({ ...allSerialInput, serial: promotedSerial.filter(file => file !== omitted.runnerPath) }), /serialTests mismatch/);
+    }
     const serialInput = { ...input, serialPromotions: [serialPromotion], serial: [...sampleSerial, serialPromotion.runnerPath] };
     assert.equal(verifyLiveInventory(serialInput), true);
     assert.throws(() => verifyLiveInventory({ ...serialInput, serialPromotions: [] }), /serialTests mismatch/);

@@ -49,6 +49,19 @@ export const POST_OVERLAY_SERIAL_PROMOTIONS = Object.freeze([
     lane: 'integrationTests',
     serial: true,
   }),
+  // Exact pooled failures; isolated coverage replays passed on a5631db1. No cause/OOM assertion.
+  Object.freeze({
+    repoPath: 'backend/test/anti3Wave14FourLayerAdversarial.test.mjs',
+    runnerPath: 'test/anti3Wave14FourLayerAdversarial.test.mjs',
+    lane: 'integrationTests',
+    serial: true,
+  }),
+  Object.freeze({
+    repoPath: 'backend/test/anti3Wave15SecurityAdversarialQa.test.mjs',
+    runnerPath: 'test/anti3Wave15SecurityAdversarialQa.test.mjs',
+    lane: 'integrationTests',
+    serial: true,
+  }),
 ]);
 export const README_PATH = path.join(PKG_DIR, 'README.md');
 export const TEST_PATH = path.join(REPO_ROOT, 'backend/test/wave25TestCompleteness.test.mjs');

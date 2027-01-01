@@ -202,9 +202,19 @@ test('B3_TEST_PHASE: pooled and serial partition the real registry exactly; all 
  assert.deepEqual(filesForPhase(registry),registry);assert.deepEqual(filesForPhase(registry,'all'),registry);assert.notEqual(filesForPhase(registry),registry,'a copy, never the input');
  assert.deepEqual(sorted([...pooled,...serial]),sorted(registry),'no file added, dropped or duplicated');
  assert.equal(pooled.filter(f=>serial.includes(f)).length,0,'no file in both phases');
- assert.ok(serial.length>0&&serial.every(f=>serialTests.includes(f)),'the serial phase is exactly the wall-clock-sensitive files');
+ assert.ok(serial.length>0&&serial.every(f=>serialTests.includes(f)),'the serial phase contains only explicitly exclusive files');
  assert.ok(serialTests.every(f=>registry.includes(f)),'every serial-only file is registered');
  assert.ok(pooled.every(f=>!serialTests.includes(f)));
+ assert.deepEqual(sorted(serial),sorted(serialTests),'every exclusive file executes exactly once');
+ assert.equal(new Set(registry).size,registry.length,'registry has no duplicate files');
+ assert.equal(new Set(serialTests).size,serialTests.length,'exclusive registry has no duplicate files');
+ assert.equal(pooled.length+serial.length,registry.length,'partition retains total count');
+ for(const file of ['test/anti3Wave14FourLayerAdversarial.test.mjs','test/anti3Wave15SecurityAdversarialQa.test.mjs','test/anti3Wave25IntegrationCacheAndReadiness.test.mjs']){
+  assert.equal(integrationTests.filter(f=>f===file).length,1,`${file} remains mandatory integration`);
+  assert.equal(registry.filter(f=>f===file).length,1);
+  assert.equal(serial.filter(f=>f===file).length,1);
+  assert.equal(pooled.filter(f=>f===file).length,0);
+ }
  assert.throws(()=>filesForPhase(registry,'both'),/Invalid B3_TEST_PHASE/);
 });
 

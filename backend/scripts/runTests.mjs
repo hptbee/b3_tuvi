@@ -461,9 +461,9 @@ export const unitTests = [
     'test/phase10cPredicateAndOperandHardening.test.mjs',
 ];
 
-// Files that assert a wall-clock budget. Under TEST_JOBS>1 they run alone, after the concurrent phase, so CPU contention
-// from sibling files cannot turn a performance assertion into a flaky failure. (First CI run: semanticHardening's
-// "2000 lookups ... budget 6000 ms" failed on a loaded 4 vCPU Windows runner.) test/runTestsPool.test.mjs scans for new ones.
+// Files with wall-clock budgets or observed pooled failures that passed isolated. Under TEST_JOBS>1 they run alone,
+// after the concurrent phase, to avoid sibling contention. (First CI run: semanticHardening's "2000 lookups ... budget
+// 6000 ms" failed on a loaded 4 vCPU Windows runner.) test/runTestsPool.test.mjs scans for wall-clock assertions.
 export const serialTests = [
     'test/supportingLuuPhaV3Registration.test.mjs',
     'test/temporalPreview.integration.test.mjs',
@@ -478,6 +478,10 @@ export const serialTests = [
     'test/performanceEquivalence.test.mjs',
     // Asserts wall-clock budgets (< 2500ms warmMs / menhMs, < 300ms palaceMs); run alone to avoid CPU contention.
     'test/v3ChartReadingsParityAndPerf.test.mjs',
+    // Wave 14 historical child failed pooled but passed the isolated coverage replay; retain its bounded deadline.
+    'test/anti3Wave14FourLayerAdversarial.test.mjs',
+    // Wave 15 pooled file received SIGKILL; the same complete file passed alone under c8. Cause unconfirmed.
+    'test/anti3Wave15SecurityAdversarialQa.test.mjs',
     // Asserts wall-clock latency bounds (< 5000ms avgDefaultMs / avgOptInMs); run alone to avoid CPU contention.
     'test/anti3Wave24IntegrationAndQa.test.mjs',
     // Asserts cold/warm perf budgets and heap stability without sibling CPU contention.
