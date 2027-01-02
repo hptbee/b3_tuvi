@@ -6,6 +6,7 @@
 // committed ledger and artifact; they record or fabricate no approval.
 import assert from 'node:assert/strict';
 import {V3_COMMITTED_RELEASED_DIGESTS} from './v3CommittedRelease.mjs';
+import {tokenOf} from '../../src/knowledge/v3Release/v3Content.js';
 import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND} from '../../src/knowledge/v3Release/v3Revisions.js';
 import {SUPPORTING_LEVELC_UNIT_IDS} from '../../src/knowledge/v3Release/supportingLevelCCohorts.js';
 
@@ -140,3 +141,83 @@ export function assertCommittedState(args) {
 
 // A served V3 public payload: one provenance note at most per interpretation, no Han, and no internals.
 export const INTERNALS = /contentDigest|reviewedDigest|sourceRevision|editorialVersion|profileId|reviewerId|reportPath|reportSha256|aiVerification|sourceScopeEvidence|lineage|rightsStatus|"rights"|docs\/|P2:|v3u-|native_sex|luuHaTable|CALCULATION_IDENTITY|conditionTree|"op"/u;
+
+// Shared deterministic trine-disclosure lint for live and historical review-ready tests.
+const ADVERSE=new Set(['kinh_duong','da_la','hoa_tinh','linh_tinh','dia_khong','dia_kiep']);
+const HARD_DECISION=/^MDC-P2SETS\/1#P2-(KIAN|SISHA|SHA)$/;
+const OPPOSITE=/đối cung|xung chiếu|cung đối diện/iu;
+const TRINE=/tam hợp|tam phương/iu;
+const NOT_EVALUATED=/không (?:được )?(?:tự động )?(?:xét|đánh giá|tính)|chưa (?:được )?(?:xét|đánh giá|tính)|không loại trừ|không thuộc điều kiện|nằm ngoài phạm vi/iu;
+
+const nodes=n=>!n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[...(typeof n.op==='string'?[n]:[]),...Object.values(n).flatMap(nodes)];
+const sentences=s=>typeof s==='string'?s.split(/(?<=[.;:!?])\s+/u):[];
+
+/** Lint verdict of one packet record: null when out of scope, else {unitId, hard, opposite, trine}. */
+export function trineDisclosureOf(record){
+ const d=record.definition;if(!/^P2:/.test(d?.unitId??''))return null;
+ const palace=d.anchors?.functionPalaceId,all=nodes([d.condition,d.exclusion]);
+ if(!all.some(n=>n.op==='star_present'&&n.target===palace&&ADVERSE.has(n.starId)))return null;
+ const subjectStar=d.unitId.split(':')[1]??'';
+ const exclAdverse=nodes([d.exclusion]).some(n=>n.op==='star_present'&&n.target===palace&&ADVERSE.has(n.starId));
+ const condOtherAdverse=nodes([d.condition]).some(n=>n.op==='star_present'&&n.target===palace&&ADVERSE.has(n.starId)&&n.starId!==subjectStar);
+ if(ADVERSE.has(subjectStar)&&!exclAdverse&&!condOtherAdverse)return null; // adverse star is the unit's own primary subject star
+ if(all.some(n=>n.op==='tam_phuong_tu_chinh'&&(n.starIds??[]).some(s=>ADVERSE.has(s))))return null; // the zone is named and evaluated
+ const text=[record.publicContent?.exclusionVi,record.publicContent?.conditionVi].flatMap(sentences);
+ const hard=(record.editorialDefinition?.servedUnder?.decisions??[]).some(k=>HARD_DECISION.test(k));
+ // J2:502's accepted co-occupancy clause uses an explicit no-combination phrase
+ // and separately defines other-palace influence as not co-occupancy. Only that
+ // combination is an alternative disclosure for non-hard, explicit host-only
+ // conditions without an exclusion; it does not relax required hard-key sentences.
+ const explicitNoCombination=!hard&&d.exclusion===null&&condOtherAdverse
+  &&text.some(s=>/không gộp vế tam phương hay đối cung[.;!?]?$/iu.test(s.trim()))
+  &&sentences(record.publicContent?.relationNoticeVi).some(s=>/chiếu hay hội từ cung khác không tính là đồng cung[.;!?]?$/iu.test(s.trim()));
+ return {unitId:d.unitId,hard,
+  opposite:text.some(s=>OPPOSITE.test(s)),trine:text.some(s=>TRINE.test(s)&&NOT_EVALUATED.test(s))||explicitNoCombination};
+}
+/** {hard: [unitId…] failing the hard rule, offenders: [unitId…] of the baseline class, newOffenders: offenders not in baseline}. */
+export function trineDisclosureFindings(records,baseline){
+ const base=new Set(baseline),hard=[],offenders=[];
+ for(const r of records){const v=trineDisclosureOf(r);if(!v||(v.opposite&&v.trine))continue;(v.hard?hard:offenders).push(v.unitId);}
+ return {hard:hard.sort(),offenders:offenders.sort(),newOffenders:offenders.filter(u=>!base.has(u)).sort()};
+}
+
+
+// Cross-cohort test oracle for the historical EXP-4 split-cell positive witness.
+// The later Phase 9E-04 FD-03/combo_36 registration (45ace637) does not change
+// explicit-over-derived P2 precedence. It adds its own exact formation peer.
+
+export const EXP4_HUU_BAT_FORMATION_ID = 'P3:formation:ta_huu_dong_cung:1';
+const EXPECTED_AUTHORITY = [
+  'MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE'
+].sort();
+
+export function assertExp4HuuBatFormation(trace, chart, artifact, ledger) {
+  // FD-03 requires the two named stars together at Mệnh. Check the recorded
+  // witness's raw cast placement independently, not the formation evaluator.
+  const menh = chart.palaces.find(p => p.functionId === 'menh');
+  assert.equal(menh?.branchId, 2);
+  assert.ok(['ta_phu','huu_bat'].every(s => menh.stars.some(x => x.starId === s)));
+  const expected = [EXP4_HUU_BAT_FORMATION_ID,'P2:huu_bat:menh:2','P2:huu_bat:menh:3'];
+  assert.equal(trace.response.availability,'released');
+  assert.deepEqual(trace.served.map(s => s.unitId), expected);
+  assert.equal(trace.response.interpretations.length, expected.length);
+  const identity = trace.served[0], token = tokenOf(EXP4_HUU_BAT_FORMATION_ID);
+  const candidate = artifact.candidates.find(c => c.candidateId === token);
+  assert.equal(candidate?.publication,'released');
+  assert.equal(candidate.contentDigest,V3_COMMITTED_RELEASED_DIGESTS[token]);
+  assert.equal(identity.candidateId,token);
+  assert.equal(identity.contentDigest,candidate.contentDigest);
+  assert.deepEqual([...identity.servedUnder].sort(),EXPECTED_AUTHORITY);
+  const entry = ledger.entries.find(e => e.starId === token);
+  assert.equal(entry?.contentDigest,candidate.contentDigest);
+  assert.equal(entry.aiVerification.at(-1).decision,'approved');
+  assert.equal(entry.aiVerification.at(-1).reviewedDigest,candidate.contentDigest);
+  const dto = trace.response.interpretations[0];
+  assert.equal(dto.regime,'formation_peer');
+  assert.equal(dto.formationId,'ta-huu-dong-cung');
+  assert.equal(dto.starId,'huu_bat');
+  assert.deepEqual(dto.cohostStarIds,['ta_phu']);
+  assert.equal(dto.applicability,'APPLIES');
+  assert.deepEqual(dto.peerPolicy,{precedence:'NONE',netting:false,suppression:false,polarityRead:false});
+  assert.equal(trace.served.some(s => s.unitId === 'P2:huu_bat:menh:1'),false);
+}

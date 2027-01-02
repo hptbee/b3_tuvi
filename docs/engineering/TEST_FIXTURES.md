@@ -93,7 +93,7 @@ Báº£ng hoáº·c quan há»‡ cÃ³ thá»ƒ Ä‘á»‘i chiáº¿u vá»�
 
 ## Expert-verified golden case
 
-KhÃ´ng cÃ³ file expert-verified golden. ChÆ°a cÃ³ lÃ¡ sá»‘ nÃ o Ä‘Æ°á»£c má»™t chuyÃªn gia kÃ½ vÃ  khÃ³a káº¿t quáº£ tá»«ng cung.
+Không có file expert-verified golden. Chưa có lá số nào được một chuyên gia ký và khóa kết quả từng cung.
 
 ## Regression fixture
 

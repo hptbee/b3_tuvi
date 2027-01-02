@@ -251,7 +251,7 @@ test('invalid lists and paths fail safe, including traversal', () => {
 // An independent inventory of the current, deliberately small Dockerfile grammar. Reject any
 // unfamiliar COPY syntax so this check cannot silently drop newly added sources.
 test('every tracked file in the independently enumerated Docker COPY graph selects images', () => {
-    const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+    const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\0').filter(Boolean);
     const inventory = new Set();
     let sources = 0;
     for (const dockerfile of ['deploy/backend.Dockerfile', 'deploy/frontend.Dockerfile']) {

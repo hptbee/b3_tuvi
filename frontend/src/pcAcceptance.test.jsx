@@ -1,6 +1,6 @@
 // Independent acceptance probes for PC-005 (unavailable name metrics) and PC-006 (guidance pages).
 // Audit record: docs/engineering/quality/PC_ACCEPTANCE_AUDIT.md
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -112,20 +112,29 @@ describe('PC-006: guidance destinations inside the real app shell', () => {
   it('every internal link on the guidance pages lands on a real route and calculator links open working forms (keyboard)', async () => {
     vi.stubGlobal('fetch', realBackendFetch());
     const visited = new Set();
-    for (const [path] of GUIDE_ROUTES) {
+    const destinationHeadings = new Map([
+      ...GUIDE_ROUTES,
+      ['/la-so', 'Lá số của bạn'],
+      ['/than-so-hoc', /^Những con số\.\s*Một góc nhìn về bạn\.$/],
+    ]);
+    for (const [path, title] of GUIDE_ROUTES) {
       renderAt(path);
-      await screen.findByRole('heading', { level: 1 });
+      await screen.findByRole('heading', { level: 1, name: title });
       const hrefs = [...screen.getByRole('main').querySelectorAll('a[href^="/"]')].map(a => a.getAttribute('href'));
       cleanup();
       for (const href of hrefs) {
         const user = userEvent.setup();
         renderAt(path);
-        await screen.findByRole('heading', { level: 1 });
+        await screen.findByRole('heading', { level: 1, name: title });
         const link = [...screen.getByRole('main').querySelectorAll(`a[href="${href}"]`)][0];
         expect(await tabTo(user, link)).toBe(true);
         await user.keyboard('{Enter}');
-        await screen.findByRole('heading', { level: 1 });
+        // A lazy route transition may retain the previous guide H1 while its
+        // destination loads. Wait for the actual destination, never any H1.
+        expect(destinationHeadings.has(href), `${path} -> ${href}`).toBe(true);
+        await act(async () => { await vi.dynamicImportSettled(); });
         const main = screen.getByRole('main');
+        expect(await within(main).findByRole('heading', { level: 1, name: destinationHeadings.get(href) })).toBeVisible();
         expect(main.textContent, `${path} -> ${href}`).not.toContain(NOT_FOUND);
         if (href === '/la-so') {
           expect(within(main).getByRole('spinbutton', { name: 'Ngày' })).toBeInTheDocument();

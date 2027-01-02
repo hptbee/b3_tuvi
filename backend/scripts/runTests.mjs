@@ -464,9 +464,9 @@ export const unitTests = [
     'test/phase10cPredicateAndOperandHardening.test.mjs',
 ];
 
-// Files that assert a wall-clock budget. Under TEST_JOBS>1 they run alone, after the concurrent phase, so CPU contention
-// from sibling files cannot turn a performance assertion into a flaky failure. (First CI run: semanticHardening's
-// "2000 lookups ... budget 6000 ms" failed on a loaded 4 vCPU Windows runner.) test/runTestsPool.test.mjs scans for new ones.
+// Files with wall-clock budgets or observed pooled failures that passed isolated. Under TEST_JOBS>1 they run alone,
+// after the concurrent phase, to avoid sibling contention. (First CI run: semanticHardening's "2000 lookups ... budget
+// 6000 ms" failed on a loaded 4 vCPU Windows runner.) test/runTestsPool.test.mjs scans for wall-clock assertions.
 export const serialTests = [
     'test/supportingLuuPhaV3Registration.test.mjs',
     'test/temporalPreview.integration.test.mjs',
@@ -481,10 +481,16 @@ export const serialTests = [
     'test/performanceEquivalence.test.mjs',
     // Asserts wall-clock budgets (< 2500ms warmMs / menhMs, < 300ms palaceMs); run alone to avoid CPU contention.
     'test/v3ChartReadingsParityAndPerf.test.mjs',
+    // Wave 14 historical child failed pooled but passed the isolated coverage replay; retain its bounded deadline.
+    'test/anti3Wave14FourLayerAdversarial.test.mjs',
+    // Wave 15 pooled file received SIGKILL; the same complete file passed alone under c8. Cause unconfirmed.
+    'test/anti3Wave15SecurityAdversarialQa.test.mjs',
     // Asserts wall-clock latency bounds (< 5000ms avgDefaultMs / avgOptInMs); run alone to avoid CPU contention.
     'test/anti3Wave24IntegrationAndQa.test.mjs',
     // Asserts cold/warm perf budgets and heap stability without sibling CPU contention.
     'test/phase5bPerformanceAndCacheIsolation.test.mjs',
+    // Exact pre-rebase Wave 25 historical --check has a bounded 420s child deadline; isolate from sibling CPU.
+    'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs',
     // Runs all 5 Wave 26 Phase 2 deterministic --check verifiers sequentially with --v8-pool-size=1.
     'test/wave26AdvancedPhase2Verifiers.test.mjs',
 ];
@@ -661,8 +667,8 @@ const checks = [
 let executionEvidence = null;
 const continueOnFailure = process.env.TEST_CONTINUE_ON_FAILURE === '1';
 let collectedFailure = null;
-function run(command, args) {
-    const token = args.length === 1 && args[0].startsWith('test/') ? executionEvidence?.startFile(args[0]) : null;
+function run(command, args, registeredFile = null) {
+    const token = registeredFile === null ? null : executionEvidence?.startFile(registeredFile);
     const result = spawnSync(command, args, { cwd: root, stdio: 'inherit', shell: false });
     if (token != null) executionEvidence.finishFile(token, { exitCode: result.status, signal: result.signal });
     if (result.status !== 0) {
@@ -670,6 +676,21 @@ function run(command, args) {
         executionEvidence?.finishRun({ exitCode: result.status || 1 });
         process.exit(result.status || 1);
     }
+}
+
+// Only callers iterating the validated phase registry designate a registered
+// execution. Repository-relative ../docs tests count just like test/ entries;
+// final checks are commands, not registered test-file occurrences.
+// The Phase 5B memory gate measures retained heap, not GC scheduling. Expose
+// collection only for this registered suite; do not change other child flags.
+export function registeredTestNodeArgs(file) {
+    return file === 'test/phase5bPerformanceAndCacheIsolation.test.mjs'
+        ? ['--expose-gc', file]
+        : [file];
+}
+
+function runRegistered(file) {
+    run('node', registeredTestNodeArgs(file), file);
 }
 
 // TEST_JOBS=<n>|auto runs independent test files concurrently (default 1 = the original serial behaviour).
@@ -715,7 +736,7 @@ export async function runPool(list, jobs, out = process.stdout, evidence = null,
             const token = evidence?.startFile(file);
             const startedAt = Date.now();
             const code = await new Promise(resolve => {
-                const child = spawn('node', [file], { cwd: root, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
+                const child = spawn('node', registeredTestNodeArgs(file), { cwd: root, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
                 children.add(child);
                 const chunks = [];
                 child.stdout.on('data', chunk => chunks.push(chunk));
@@ -805,7 +826,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const phaseFiles = filesForPhase(files, phase);
     if (process.env.B3_TEST_EXECUTION_REPORT) executionEvidence = createExecutionEvidence({ registry: phaseFiles,
         mode: jobs === 1 ? 'serial' : 'concurrent', reportPath: process.env.B3_TEST_EXECUTION_REPORT });
-    if (jobs === 1) for (const file of phaseFiles) run('node', [file]);
+    if (jobs === 1) for (const file of phaseFiles) runRegistered(file);
     else {
         const alone = new Set(serialTests);
         const timings = process.env.B3_TEST_TIMINGS_REPORT ? new Map() : null;
@@ -817,7 +838,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             if (continueOnFailure) collectedFailure ??= failed;
             else { executionEvidence?.finishRun({ exitCode: failed.code }); console.error(`Test failed: ${failed.file}`); process.exit(failed.code); }
         }
-        for (const file of phaseFiles.filter(file => alone.has(file))) run('node', [file]);
+        for (const file of phaseFiles.filter(file => alone.has(file))) runRegistered(file);
     }
     if ((mode === 'all' || mode === 'ci') && phase !== 'pooled') {
         for (const [command, args] of checks) run(command, args);

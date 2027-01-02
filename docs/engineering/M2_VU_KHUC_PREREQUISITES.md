@@ -29,11 +29,11 @@ The unknown case is deliberately a nominal positive. Calendar uncertainty must s
 
 Evidence class is **ENGINE_CAST** throughout, with literal engineering expectations derived from the existing condition and inspected engine output. This is not an independent oracle, full F-01 natal verification or expert golden chart. Initial positive inputs reuse existing documented engine comparisons; the negative was found by scanning March 1993 even hours for a host-present chart without either cohost. The uncertainty witness was found by scanning existing uncertain spans/even hours for a nominal positive. Those searches establish witnesses, not exhaustiveness.
 
-The [fixture module](../../backend/test/fixtures/m2VuKhucFixtures.mjs) keeps the expected conditions separate from observed executor results. The [generator](../../backend/scripts/buildM2VuKhucFixtures.mjs) writes only [test evidence](../../backend/test/fixtures/m2-vu-khuc.engine-cast.json), with explicit `LF_TEXT_UTF8` input pins. It throws when observed geometry, certainty or applicability differs from the literal expectation. It does not alter calendar tables, source pins or release identities.
+The [fixture module](../../backend/test/fixtures/m2VuKhucFixtures.mjs) keeps the expected conditions separate from observed executor results. The [generator](../../backend/scripts/buildM2VuKhucFixtures.mjs) writes only [test evidence](../../backend/test/fixtures/m2-vu-khuc.engine-cast.json), with explicit `LF_TEXT_UTF8` input pins. It throws when observed geometry, certainty or applicability differs from the literal expectation. It does not alter calendar tables, source pins or release identities. The committed W13-4 fixture is historical evidence, not a rolling artifact: the current check authenticates its exact LF digest and independently regenerates the exact approved executor-pin successor, with every other field unchanged. Explicit writing is allowed only for an exact authenticated historical regeneration; on the live successor, use `--check` (writing is refused).
 
 ```sh
 node backend/scripts/buildM2VuKhucFixtures.mjs --check
-# Intentional engineering-fixture regeneration only; never a release builder:
+# Exact historical regeneration only (refused on the live successor); never a release builder:
 node backend/scripts/buildM2VuKhucFixtures.mjs --write
 node --test backend/test/m2VuKhucFixtures.test.mjs backend/test/m2VuKhucPrerequisites.integration.test.mjs
 cd frontend

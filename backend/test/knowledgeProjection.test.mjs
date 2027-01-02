@@ -13,7 +13,7 @@ import { buildIndex, fixtureRecord, makeRepo, sha } from './fixtures/knowledgePr
 const B1 = 'docs/knowledge/research/batch-1/knowledge-records.json';
 const B2 = 'docs/knowledge/research/batch-2/knowledge-records.json';
 const unbound = () => ({ ok: false, reason: 'fixture_unbound' });
-const build = (repo, options = {}) => buildResearchProjection({ repoRoot: repo.root, verifyBinding: unbound, ...options });
+const build = (repo, options = {}) => buildResearchProjection({ repoRoot: repo.root, trustBase: null, verifyBinding: unbound, ...options });
 const expectFail = (repo, code, options) => assert.throws(() => build(repo, options), (e) => e.code === code, code);
 const deepFreeze = (v) => { if (v && typeof v === 'object') { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; };
 const repos = [];
@@ -23,6 +23,20 @@ try {
     // ---- 1. Valid ingestion with an explicit, hand-written expected transformation ----
     const base = { [B1]: { batchId: 'B-1', records: [fixtureRecord('R-1')] } };
     const repo = repoOf({ files: base });
+    // These fixtures deliberately have no Git base. The research CI environment
+    // must not silently turn a self-attested fixture into an anchored one, but
+    // the production default must still fail closed if that base is unavailable.
+    const oldBase = process.env.RESEARCH_CI_BASE;
+    try {
+        process.env.RESEARCH_CI_BASE = 'unavailable-projection-fixture-base';
+        assert.throws(() => buildResearchProjection({ repoRoot: repo.root, verifyBinding: unbound }));
+        const selfAttested = build(repo).projection;
+        assert.deepEqual(selfAttested.inputs.trust, { mode: 'working_tree_self_attested', base: null });
+        assert.deepEqual(publicEligibleEntries(selfAttested), { records: [], claims: [], refused: 'trust_not_base_anchored' });
+    } finally {
+        if (oldBase === undefined) delete process.env.RESEARCH_CI_BASE;
+        else process.env.RESEARCH_CI_BASE = oldBase;
+    }
     const { projection, reads } = build(repo);
     assert.deepEqual(reads, ['docs/knowledge/interpretation-claims.json', 'docs/knowledge/research/KNOWLEDGE_RECORD_INDEX.json', B1, 'docs/knowledge/sources.json']);
     assert.equal(projection.counts.acceptedRecords, 1);
@@ -264,7 +278,7 @@ try {
     assert.equal(evaluateClaimRelease({ ...claim, releasePermission: 'owner_released' }, { ok: false, reason: 'x' }).publicAllowed, false);
     // Claims are projected without any wording.
     const withClaims = repoOf({ files: base, claims: [{ ...claim, approvedWording: 'WORDING-MUST-NOT-LEAK' }] });
-    const cp = buildResearchProjection({ repoRoot: withClaims.root, verifyBinding: () => ({ ok: true }) }).projection;
+    const cp = buildResearchProjection({ repoRoot: withClaims.root, trustBase: null, verifyBinding: () => ({ ok: true }) }).projection;
     assert.ok(!serializeProjection(cp).includes('WORDING-MUST-NOT-LEAK'));
     assert.deepEqual(cp.counts.release.claims, { total: 1, internalInterpretation: 1, publicInterpretation: 0 });
     expectFail(repoOf({ files: base, claims: [claim, claim] }), 'DUPLICATE_RECORD');

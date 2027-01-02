@@ -60,19 +60,41 @@ const tue = json('docs/engineering/supporting-campaign/tue-cai-tuong-menh/engine
 const luu = json('docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json').observations.map(c => ({id: c.id, input: c.input, expect: {
     'P2:luu_ha:menh:1': c.expectedNominalConjunction.luu_male, 'P2:luu_ha:menh:2': c.expectedNominalConjunction.luu_female}}));
 // Toàn Thư quyển 2 host-only units: the family's own ENGINE_CAST controls (supportingToanThuWave3P2.test.mjs).
+// Phase 11C ff76641d added two approved J2:842 readings to Đà La / Phụ Mẫu.
+// The cát-tinh :3 reading also matches the original positive (Thiên Khôi at the
+// host); :2's Sun/Moon condition does not match these existing controls.
+const DA_LA_PARENT_CELL = ['P2:da_la:phu_mau:1', 'P2:da_la:phu_mau:2', 'P2:da_la:phu_mau:3'];
+// The exact Phase 11C reviewed :3 editorial sourceDisclosureVi equals the
+// mandatory provenance.noteVi. The wire retains both distinct fields; the
+// reading and print components already suppress equal duplicate display text.
+const DA_LA_DISCLOSURE_UNIT = 'P2:da_la:phu_mau:3';
+const DA_LA_DISCLOSURE_DIGEST = '3a999c51e1bf9aed4f7779e74809c752cc0d24f292818833908efdfd9d525a48';
+const provenanceNoteCount = text => text.split(PROVENANCE_NOTE_VI).length - 1;
+function assertProvenanceFields(item, unitId, digest, label = unitId) {
+    const {provenance, sourceDisclosureVi, ...otherFields} = item;
+    assert.deepEqual(provenance, {sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI}, label);
+    assert.equal(provenanceNoteCount(JSON.stringify(provenance)), 1, label);
+    assert.equal(provenanceNoteCount(JSON.stringify(otherFields)), 0, label);
+    if (unitId === DA_LA_DISCLOSURE_UNIT) {
+        assert.equal(digest, DA_LA_DISCLOSURE_DIGEST, unitId);
+        assert.equal(sourceDisclosureVi, PROVENANCE_NOTE_VI, label);
+    } else {
+        assert.equal(provenanceNoteCount(sourceDisclosureVi), 0, label);
+    }
+}
 const toan = [
-    {id: 'da-la-phu-mau-positive', input: {year: 1984, month: 3, day: 10, hour: 6, gender: 1}, expect: {'P2:da_la:phu_mau:1': true, 'P2:linh_tinh:phu_mau:1': false}},
-    {id: 'da-la-tat-ach-positive', input: {year: 1984, month: 3, day: 10, hour: 18, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:linh_tinh:phu_mau:1': false}},
-    {id: 'linh-tinh-phu-mau-positive', input: {year: 1985, month: 3, day: 10, hour: 6, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:linh_tinh:phu_mau:1': true}},
-    {id: 'hosts-absent', input: {year: 1984, month: 3, day: 10, hour: 12, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:linh_tinh:phu_mau:1': false}},
-    {id: 'uncertain-calendar', input: {year: 1967, month: 7, day: 20, hour: 12, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:linh_tinh:phu_mau:1': false}},
+    {id: 'da-la-phu-mau-positive', input: {year: 1984, month: 3, day: 10, hour: 6, gender: 1}, expect: {'P2:da_la:phu_mau:1': true, 'P2:da_la:phu_mau:3': true, 'P2:linh_tinh:phu_mau:1': false}},
+    {id: 'da-la-tat-ach-positive', input: {year: 1984, month: 3, day: 10, hour: 18, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:da_la:phu_mau:3': false, 'P2:linh_tinh:phu_mau:1': false}},
+    {id: 'linh-tinh-phu-mau-positive', input: {year: 1985, month: 3, day: 10, hour: 6, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:da_la:phu_mau:3': false, 'P2:linh_tinh:phu_mau:1': true}},
+    {id: 'hosts-absent', input: {year: 1984, month: 3, day: 10, hour: 12, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:da_la:phu_mau:3': false, 'P2:linh_tinh:phu_mau:1': false}},
+    {id: 'uncertain-calendar', input: {year: 1967, month: 7, day: 20, hour: 12, gender: 1}, expect: {'P2:da_la:phu_mau:1': false, 'P2:da_la:phu_mau:3': false, 'P2:linh_tinh:phu_mau:1': false}},
 ];
 const FAMILIES = [
     ['Giải Thần', giai, [['P2:giai_than:dien_trach:1', 'giai_than', 'dien_trach'], ['P2:giai_than:tai_bach:1', 'giai_than', 'tai_bach']]],
     ['Thiên Không', khong, [['P2:thien_khong:menh:1', 'thien_khong', 'menh']]],
     ['Thái Tuế / Tướng Quân', tue, [['P2:thai_tue:menh:1', 'thai_tue', 'menh'], ['P2:tuong_quan:menh:1', 'tuong_quan', 'menh']]],
     ['Lưu Hà', luu, [['P2:luu_ha:menh:1', 'luu_ha', 'menh'], ['P2:luu_ha:menh:2', 'luu_ha', 'menh']]],
-    ['Toàn Thư Phụ Mẫu', toan, [['P2:da_la:phu_mau:1', 'da_la', 'phu_mau'], ['P2:linh_tinh:phu_mau:1', 'linh_tinh', 'phu_mau']]],
+    ['Toàn Thư Phụ Mẫu', toan, [['P2:da_la:phu_mau:1', 'da_la', 'phu_mau'], ['P2:da_la:phu_mau:3', 'da_la', 'phu_mau'], ['P2:linh_tinh:phu_mau:1', 'linh_tinh', 'phu_mau']]],
 ];
 
 async function host(t) {
@@ -86,6 +108,23 @@ async function host(t) {
         return {text, dto: JSON.parse(text)};
     };
 }
+
+test('canonical provenance is unique per field; only the exact reviewed :3 disclosure can repeat it on the wire', () => {
+    const ordinaryId = DA_LA_PARENT_CELL[0], ordinary = candidate(ordinaryId), reviewed = candidate(DA_LA_DISCLOSURE_UNIT);
+    const dtoOf = c => ({...c.publicContent, applicability: 'APPLIES', provenance: c.provenance});
+    const normal = dtoOf(ordinary), special = dtoOf(reviewed);
+    assertProvenanceFields(normal, ordinaryId, ordinary.contentDigest);
+    assertProvenanceFields(special, DA_LA_DISCLOSURE_UNIT, reviewed.contentDigest);
+    for (const invalid of [
+        {...special, sourceDisclosureVi: PROVENANCE_NOTE_VI + ' ' + PROVENANCE_NOTE_VI},
+        {...special, paragraphs: [...special.paragraphs, PROVENANCE_NOTE_VI]},
+        {...special, provenance: {...special.provenance, noteVi: PROVENANCE_NOTE_VI + ' ' + PROVENANCE_NOTE_VI}},
+        {...special, provenance: {...special.provenance, duplicate: PROVENANCE_NOTE_VI}},
+        {...special, sourceDisclosureVi: 'A different disclosure'},
+    ]) assert.throws(() => assertProvenanceFields(invalid, DA_LA_DISCLOSURE_UNIT, reviewed.contentDigest), assert.AssertionError);
+    assert.throws(() => assertProvenanceFields(special, DA_LA_DISCLOSURE_UNIT, ordinary.contentDigest), assert.AssertionError);
+    assert.throws(() => assertProvenanceFields({...normal, sourceDisclosureVi: PROVENANCE_NOTE_VI}, ordinaryId, ordinary.contentDigest), assert.AssertionError);
+});
 
 test('committed state: one hundred eight supporting contextual units are released at their approved digests (including Wave 7.6 SUPCTX, 33 Tier-1 W26, and 41 Explicit S004); zero rejected/withheld', () => {
     assert.equal(RELEASED.length, 947);
@@ -137,7 +176,7 @@ for (const [family, controls, units] of FAMILIES) {
         const post = await host(t);
         const served = new Set(), notServed = new Set();
         for (const control of controls) {
-            const certainty = castLocalChart(control.input).calendar.certainty;
+            const cast = castLocalChart(control.input), certainty = cast.calendar.certainty;
             // One selection per distinct (star, palace) cell; both Lưu Hà units share one cell and are split by sex.
             for (const [starId, palaceId] of [...new Map(units.map(([, s, p]) => [`${s}:${p}`, [s, p]])).values()]) {
                 // Query flags never widen what is served.
@@ -148,14 +187,51 @@ for (const [family, controls, units] of FAMILIES) {
                 if (certainty !== 'COMPUTED') assert.equal(dto.availability, 'not_evaluable', label);
                 else assert.equal(dto.availability, matching.length ? 'released' : 'no_applicable', label);
                 assert.equal(dto.interpretations.length, matching.length, label);
+                if (starId === 'da_la' && palaceId === 'phu_mau') {
+                    // Pin the complete approved sibling cell and the observed, exact served
+                    // identities, without deriving the expected applicability from this trace.
+                    const cell = artifact.candidates.filter(c => c.publication === 'released' && c.publicContent?.starId === starId && c.publicContent?.palace === palaceId);
+                    assert.deepEqual(cell.map(c => c.candidateId), DA_LA_PARENT_CELL.map(tokenOf), label);
+                    for (const unitId of DA_LA_PARENT_CELL) {
+                        const c = candidate(unitId), r = record(unitId), entry = ledger.entries.find(e => e.starId === c.candidateId);
+                        assert.equal(c.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[c.candidateId], unitId);
+                        assert.equal(c.contentDigest, r.contentDigest, unitId);
+                        assert.deepEqual(c.publicContent, r.publicContent, unitId);
+                        assert.equal(entry.contentDigest, c.contentDigest, unitId);
+                        assert.equal(entry.aiVerification.at(-1).decision, 'approved', unitId);
+                        assert.equal(entry.aiVerification.at(-1).reviewedDigest, c.contentDigest, unitId);
+                    }
+                    if (control.id === 'da-la-phu-mau-positive') {
+                        const palace = cast.normalizedChart.palaces.find(p => p.functionId === palaceId);
+                        assert.equal(palace.branchId, 2);
+                        assert.ok(['da_la', 'thien_khoi'].every(id => palace.stars.some(s => s.starId === id)));
+                        for (const [id, branch] of [['thai_am', 1], ['thai_duong', 3]]) {
+                            assert.equal(cast.normalizedChart.palaces.find(p => p.stars.some(s => s.starId === id)).branchId, branch);
+                        }
+                    }
+                    const trace = defaultV3Release.interpretIdentified({...control.input, name: ''}, {starId, palaceId});
+                    assert.equal(trace.traceStatus, 'COMPLETE', label);
+                    assert.deepEqual(trace.response, dto, label);
+                    assert.deepEqual(trace.served.map(s => ({unitId: s.unitId, contentDigest: s.contentDigest})),
+                        matching.map(unitId => ({unitId, contentDigest: candidate(unitId).contentDigest})), label);
+                    assert.deepEqual(trace.undetermined, [], label);
+                    if (control.id === 'da-la-phu-mau-positive') {
+                        assert.deepEqual(trace.served[1].servedUnder, ['MDC-SUPCTX/1#SUP-ZONE', 'MDC-SUPSET/1#SUP-JI']);
+                    }
+                    for (const p of candidate(DA_LA_PARENT_CELL[1]).publicContent.paragraphs) assert.ok(!text.includes(p), label);
+                }
                 for (const [i, unitId] of matching.entries()) {
                     const c = candidate(unitId), item = dto.interpretations[i];
                     // Exactly the released public content plus applicability and the canonical provenance; nothing else.
                     assert.deepEqual(item, {...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}, label);
                     assert.doesNotMatch([...item.paragraphs, item.conditionVi, item.cautionVi].join(' '), HAN, label);
+                    if (unitId === DA_LA_DISCLOSURE_UNIT) assert.equal(c.publicContent.sourceDisclosureVi, PROVENANCE_NOTE_VI, unitId);
+                    assertProvenanceFields(item, unitId, c.contentDigest, label);
                     served.add(unitId);
                 }
-                assert.equal(text.split(PROVENANCE_NOTE_VI).length - 1, matching.length, `${label}: the canonical provenance note appears once per served reading`);
+                const exactAuthoredDisclosure = matching.includes(DA_LA_DISCLOSURE_UNIT) ? 1 : 0;
+                assert.equal(provenanceNoteCount(text), matching.length + exactAuthoredDisclosure,
+                    `${label}: one canonical provenance field per reading, plus only the digest-pinned :3 source disclosure`);
                 for (const unitId of cellUnits.filter(u => !matching.includes(u))) {
                     for (const p of candidate(unitId).publicContent.paragraphs) assert.ok(!text.includes(p), `${label}: ${unitId} not served`);
                     notServed.add(unitId);

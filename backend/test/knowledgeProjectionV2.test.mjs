@@ -9,7 +9,7 @@ import { digestOf, publicEligibleEntries, serializeProjection, validateProjectio
 import { makeFormationRepo } from './fixtures/wave3FormationRepo.mjs';
 const repos = [];
 const fixture = mutate => { const repo = makeFormationRepo(mutate); repos.push(repo); return repo; };
-const build = (repo, extra = {}) => buildResearchProjection({ repoRoot: repo.root, version: 2, verifyBinding: () => ({ ok: false }), ...extra });
+const build = (repo, extra = {}) => buildResearchProjection({ repoRoot: repo.root, trustBase: null, version: 2, verifyBinding: () => ({ ok: false }), ...extra });
 try {
     const repo = fixture();
     const { projection: p, reads } = build(repo);

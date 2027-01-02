@@ -2,6 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import {
   generatePhase8Corpus,
@@ -56,10 +61,30 @@ test('P8A-02: separate calendar-uncertain and invalid-input controls fail closed
   }
 });
 
-test('P8A-04: historical COVERAGE_MATRIX.md parses 168 cells with 72 zero-hit cells', () => {
-  const hist = parseHistoricalZeroHitCells();
-  assert.equal(hist.totalCells, 168);
-  assert.equal(hist.zeroHitCells.length, 72);
+test('P8A-04: exact historical COVERAGE_MATRIX.md parses 168 cells with 72 zero-hit cells', () => {
+  // The live matrix is regenerated as later interpretations become available.
+  // Read the frozen Phase 8A baseline's own Git snapshot, never the current matrix.
+  const root = fileURLToPath(new URL('../../', import.meta.url));
+  const baseline = JSON.parse(fs.readFileSync(DEFAULT_BASELINE_PATH, 'utf8'));
+  const sourceSha = 'd99ebb480620d362ce9b703e4bb62217fb98fed9';
+  const matrixPath = 'docs/planning/chinhtinh-campaign/COVERAGE_MATRIX.md';
+  const expectedSha = '35998bddb8dfb30c6b1f14d178e007ba84643239f65f65343fe82a0043feaf85';
+  assert.equal(baseline.baseline.sourceSha, sourceSha);
+  assert.equal(baseline.baseline.artifactDigestsLfSha256.coverageMatrix, expectedSha);
+  const git = (...args) => execFileSync('git', ['--no-replace-objects','-c','core.commitGraph=false',...args], {cwd:root,stdio:'pipe',maxBuffer:16*1024*1024});
+  git('merge-base','--is-ancestor',sourceSha,'HEAD');
+  const bytes = git('show',sourceSha+':'+matrixPath);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),expectedSha);
+  const dir = fs.mkdtempSync(path.join(tmpdir(),'phase8-historical-matrix-'));
+  try {
+    const file = path.join(dir,'COVERAGE_MATRIX.md');
+    fs.writeFileSync(file,bytes);
+    const hist = parseHistoricalZeroHitCells(file);
+    assert.equal(hist.totalCells,168);
+    assert.equal(hist.zeroHitCells.length,72);
+    assert.equal(hist.zeroHitCells.length,baseline.historicalZeroHitSummary.historicalZeroHitCount);
+    assert.equal(new Set(hist.zeroHitCells.map(r=>r.cellKey)).size,72);
+  } finally { fs.rmSync(dir,{recursive:true,force:true}); }
 });
 
 test('P8A-06: paired comparison math computes exact gains, losses, cluster CI and success gate (positive & negative controls)', () => {

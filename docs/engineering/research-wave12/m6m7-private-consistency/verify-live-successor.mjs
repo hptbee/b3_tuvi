@@ -34,11 +34,43 @@ export const W12_C06_POST_P12B_SYNTHESIS_DIGEST = '2b0143bfe756135b8f8fb61454210
 export const W12_C06_POST_P13H_SYNTHESIS_DIGEST = '91d34f56a7fec6622175dbbd57347180b6a213ae34afc7a1c7bf36955a9d88e3';
 export const W12_C06_POST_P13I_REV86_SYNTHESIS_DIGEST = '8698d5ca1e24e64999f42a15306fba1d277c1f5a6f6beefd8805d1cd2ffc5173';
 export const W12_C06_POST_P13I_REV87_SYNTHESIS_DIGEST = 'ec8d9f3ed87cd9d287f29f2079b1de140177cf1875d2c1ac6c88ddd2168e2e3c';
+// Scope-009 was adopted with accepted #1200 (74af4ae8), then activated by #1202
+// (0f96d3ff). The accepted-main production diff from REV87 is only the two
+// authority-base constants; the V3 release artifact did not change. The real
+// canonical Wave12 builder at a6665caf yielded 7/7 invariants, 0 gaps, 366
+// distinct served units and the full new vector below; all remaining substantive
+// fields were equal. Release synthesis hashes wholeChart.domain.activeDecisions,
+// so all seven case digests change. Admit only this complete audited pair, never
+// individual new digest exceptions or an arbitrary authority-key difference.
+// Actual live reportDigest: dd8cd316295e1718eb876732e203c09d0d0cb5aa7923bc205904c157151ce217.
+const SCOPE009_ADDED_KEYS = Object.freeze([
+    'MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01',
+    'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01',
+    'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01',
+    'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-NEGCTRL-01',
+    'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-PEER-01',
+    'MDC-MENH-RULE-E-NONNET/1#OD-MENH-RULE-E-NONNET-01',
+    'MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01',
+    'MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON',
+    'MDC-SCOPE009-FORM/1#S9-COMBO19-MENH-ANCHOR',
+    'MDC-SCOPE009-FORM/1#S9-HOIHOP-TPTC',
+    'MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED',
+    'MDC-SCOPE009-FORM/1#S9-PREFACE-BREAKERS',
+]);
+const SCOPE009_SYNTHESIS_VECTOR = Object.freeze([
+    Object.freeze(['W12-C01-SAME-PALACE-COUNTERVAILING', '9864ddd2579900d4bb81e9ea9f7da826ecbf156542a9574df3d707afc4f247f5']),
+    Object.freeze(['W12-C02-CROSS-PALACE-COUNTERVAILING-VCD', 'a68bdfcfc3ecbfc96db6be99eb22307df23fef528cfaf1621d1eeec68ecadf56']),
+    Object.freeze(['W12-C03-MENH-THAN-COLOCATED', '249a9b23470cb1bf340597972e805914dd3ddab54cb49e983a8da91ae77597cf']),
+    Object.freeze(['W12-C04-FULL-PHUC-TAI-QUAN-TRIAD', 'e16f31aa25fce3519432160b2d0881b9919903b94d15bd20e2fe339642b3b3c1']),
+    Object.freeze(['W12-C05-1984-UTC-SENSITIVE-WINDOW', '7884b2ee8615c01946e0274b7ae707fa3b6f0ae01b42d43ee001e6f2badf789c']),
+    Object.freeze(['W12-C06-1990-LEAP-DAYS-1-TO-14', '675a5ec4879c67e893f50924f906eb3990d2f7996b0ff36909d91f7574ceb7dc']),
+    Object.freeze(['W12-C07-PRE-TET-BOUNDARY-VIEW', 'd1a05ae16b22b38af6c515a1711cdb41985c0a0a48cf29cfd3b40209824163d3']),
+]);
 const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
 
 // The original PR #986 snapshot and refreshed report are authenticated separately.
 // Live comparison excludes only the file scan counts and fingerprintM6Software()-derived digests (plus enclosing reportDigest),
-// and accepts only the audited W12-C06 synthesisDigest pins above.
+// and accepts only the historical W12-C06 pins or the exact Scope-009 authority/vector pair above.
 // Neither object is modified, and no historical digest is attributed to the live report.
 export function verifyLiveSuccessor(historical, refreshed, live) {
     const historicalAuthentic = historical?.reportDigest === HISTORICAL_DIGEST
@@ -56,13 +88,25 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
         && HEX64.test(live?.unifiedEvidenceV2CrossCheck?.resultDigest ?? '')
         && Array.isArray(live?.cases)
         && live.cases.every(c => HEX64.test(c?.auditDigest ?? '') && HEX64.test(c?.bridgeDigest ?? ''));
-    const comparable = report => {
+    const priorAuthority = refreshed?.liveV3Artifact;
+    const liveAuthority = live?.liveV3Artifact;
+    const priorKeys = priorAuthority?.liveActiveDecisions;
+    const scope009Pair = refreshedAuthentic
+        && priorAuthority?.liveActiveDecisionCount === 74
+        && Array.isArray(priorKeys) && priorKeys.length === 74 && new Set(priorKeys).size === 74
+        && SCOPE009_ADDED_KEYS.every(k => !priorKeys.includes(k))
+        && liveAuthority?.liveActiveDecisionCount === 86
+        && isDeepStrictEqual(liveAuthority.liveActiveDecisions, [...priorKeys, ...SCOPE009_ADDED_KEYS].sort())
+        && Array.isArray(live?.cases)
+        && isDeepStrictEqual(live.cases.map(c => [c?.caseId, c?.synthesisDigest]), SCOPE009_SYNTHESIS_VECTOR);
+    const comparable = (report, exactScope009Pair = false) => {
         const {
             reportDigest: _reportDigest,
             cohortAuditDigest: _cohortAuditDigest,
             staticIsolation,
             unifiedEvidenceV2CrossCheck,
             cases,
+            liveV3Artifact,
             ...rest
         } = report;
         const {
@@ -75,7 +119,8 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
             ...crossCheck
         } = unifiedEvidenceV2CrossCheck ?? {};
         const comparableCases = Array.isArray(cases)
-            ? cases.map(({ auditDigest: _auditDigest, bridgeDigest: _bridgeDigest, ...caseRest }) => {
+            ? cases.map(({ auditDigest: _auditDigest, bridgeDigest: _bridgeDigest, ...caseRest }, index) => {
+                if (exactScope009Pair) { caseRest.synthesisDigest = refreshed.cases[index].synthesisDigest; }
                 if (
                     caseRest.caseId === W12_C06_CASE_ID
                     && (
@@ -100,13 +145,16 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
             : cases;
         return {
             ...rest,
+            liveV3Artifact: exactScope009Pair ? { ...liveV3Artifact,
+                liveActiveDecisionCount: priorAuthority.liveActiveDecisionCount,
+                liveActiveDecisions: priorKeys } : liveV3Artifact,
             staticIsolation: isolation,
             unifiedEvidenceV2CrossCheck: crossCheck,
             cases: comparableCases,
         };
     };
     const substantiveParity = refreshedAuthentic && liveDigestValid
-        && isDeepStrictEqual(comparable(refreshed), comparable(live));
+        && isDeepStrictEqual(comparable(refreshed), comparable(live, scope009Pair));
     return {
         schema: 'b3.wave12-live-successor-verification/2',
         historicalAuthentic, refreshedAuthentic, liveDigestValid, liveIsolationPassed, liveDigestShapesValid, substantiveParity,
