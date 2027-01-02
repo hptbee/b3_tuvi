@@ -1043,3 +1043,13 @@ docs/engineering/release-preparation/phase13a-baseline-and-measurement/phase13a-
 # Exact Phase13 draft accounting raw-byte artifact and ledger pins on Windows.
 /backend/src/knowledge/v3Release/v3-release.v1.json text eol=lf
 /docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json text eol=lf
+
+# Native Windows LF pins for raw-byte historical snapshots and spec corpus JSONs.
+/docs/engineering/TEST_FIXTURES.md text eol=lf
+/docs/engineering/classical-source-research/classical-formations-predicates-v2/formation-predicate-specs.json text eol=lf
+/docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/boundary-negative-witnesses-and-histograms.json text eol=lf
+/docs/engineering/release-preparation/supporting-wave19-canonical-948-census/successor.v1.json text eol=lf
+/docs/engineering/research-wave12/m6m7-private-consistency/m6m7-consistency-report.pr986.snapshot.json text eol=lf
+/docs/engineering/supporting-campaign/contextual-wave-14/census-wave14.generated.json text eol=lf
+/docs/planning/adoption/v2/AUTHORITY_V2.scope-008.json text eol=lf
+/docs/planning/adoption/v2/AUTHORITY_V2.scope-009.json text eol=lf
