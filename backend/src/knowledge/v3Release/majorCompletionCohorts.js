@@ -5658,6 +5658,134 @@ export const MAJOR_COMPLETION_COHORTS = freeze([
       "P2:cu_mon:phu_the:7": "8ff78e5fa00ed86183dcd0328966d620c1d26b09685e9ded7197c5ac7e34d3ef",
       "P2:vu_khuc:phu_the:7": "a9fbc5b1c0b0c32aac96f24ead9a9b7f484a212600cc258e7eb71f97b8f3ee89"
     }
+  },
+  {
+    "cohortId": "major-p14b2-co1-nonnet",
+    "cohort": "docs/engineering/release-preparation/major-p14b2-co1-nonnet/candidates.authored.json",
+    "units": "docs/knowledge/research/v3-p2-major-p14b2-co1-nonnet/units.json",
+    "sourceFamily": "MAJOR_CT13_EXPLICIT",
+    "unitIds": [
+      "P2:that_sat:no_boc:5",
+      "P2:cu_mon:tat_ach:6",
+      "P2:tham_lang:huynh_de:6",
+      "P2:tham_lang:dien_trach:6",
+      "P2:tham_lang:tu_tuc:6",
+      "P2:thai_am:tat_ach:5",
+      "P2:thien_dong:tat_ach:4",
+      "P2:that_sat:phu_mau:4",
+      "P2:thien_co:tu_tuc:10",
+      "P2:thai_duong:no_boc:5",
+      "P2:thai_duong:no_boc:6",
+      "P2:thai_duong:tai_bach:5"
+    ],
+    "cohortSha256": "6883ab4a46b7c592a0e6649bc705a5c5199244303ab3696102a83a23fc379aaf",
+    "unitsSha256": "600ca395dbad02f52fbc659fd2f51ed61de12d942a8b12f139c85edef6e917af",
+    "publicIdentities": {
+      "P2:that_sat:no_boc:5": [
+        "that_sat",
+        "no_boc",
+        [],
+        "unfavourable"
+      ],
+      "P2:cu_mon:tat_ach:6": [
+        "cu_mon",
+        "tat_ach",
+        [],
+        "unfavourable"
+      ],
+      "P2:tham_lang:huynh_de:6": [
+        "tham_lang",
+        "huynh_de",
+        [],
+        "neutral"
+      ],
+      "P2:tham_lang:dien_trach:6": [
+        "tham_lang",
+        "dien_trach",
+        [],
+        "mixed"
+      ],
+      "P2:tham_lang:tu_tuc:6": [
+        "tham_lang",
+        "tu_tuc",
+        [],
+        "mixed"
+      ],
+      "P2:thai_am:tat_ach:5": [
+        "thai_am",
+        "tat_ach",
+        [],
+        "unfavourable"
+      ],
+      "P2:thien_dong:tat_ach:4": [
+        "thien_dong",
+        "tat_ach",
+        [
+          "cu_mon"
+        ],
+        "unfavourable"
+      ],
+      "P2:that_sat:phu_mau:4": [
+        "that_sat",
+        "phu_mau",
+        [],
+        "unfavourable"
+      ],
+      "P2:thien_co:tu_tuc:10": [
+        "thien_co",
+        "tu_tuc",
+        [
+          "thai_am"
+        ],
+        "neutral"
+      ],
+      "P2:thai_duong:no_boc:5": [
+        "thai_duong",
+        "no_boc",
+        [],
+        "favourable"
+      ],
+      "P2:thai_duong:no_boc:6": [
+        "thai_duong",
+        "no_boc",
+        [],
+        "unfavourable"
+      ],
+      "P2:thai_duong:tai_bach:5": [
+        "thai_duong",
+        "tai_bach",
+        [],
+        "unfavourable"
+      ]
+    },
+    "definitions": {
+      "P2:that_sat:no_boc:5": "65c7e7dd6c3664473a79e2a315a89d5208465c8d78da4a2e7a21101ae1c4099c",
+      "P2:cu_mon:tat_ach:6": "29d6f124894b3fffc419c97c6a995016b45ca85012569db701e04b7229dd7aef",
+      "P2:tham_lang:huynh_de:6": "7bd9a983c8b73732d0c6eb90247a0f51670de941357d427e363aa60cb9a2a06d",
+      "P2:tham_lang:dien_trach:6": "70feea0536c7a7e7eea2c97767e026af8da1aa30be0d35d29b39640f330bbfee",
+      "P2:tham_lang:tu_tuc:6": "c2b18c96d863f4b4cd33057b620358078cb269c8c05741e98c8f7f8a19ca0a01",
+      "P2:thai_am:tat_ach:5": "1c49091c8cc50a066d107459c0edebdc87f653442a660b987499e7f6aa90c3b0",
+      "P2:thien_dong:tat_ach:4": "e3ddf3f8126b9afef03e71146b11e3bfbca9ac276e88650ac014f14654c54492",
+      "P2:that_sat:phu_mau:4": "4743654d61d24a119622a6971546235608a463bd7291b26aea4b74ee32709bdb",
+      "P2:thien_co:tu_tuc:10": "d82c232030511134c4ec8c711dad536c5734e717a4a94c220223a01a62d79d6e",
+      "P2:thai_duong:no_boc:5": "12d571957dfc11491020115b3aed579c18105cdb8b755b7310409edbedfea876",
+      "P2:thai_duong:no_boc:6": "ca1a92d5e37880f0714cc95f10be18086107b02c37b1b1af77d9dcb5b692a9a5",
+      "P2:thai_duong:tai_bach:5": "b623889511068657c92c7c1f4b76a1436da2cb03ae959364dd5f131de06581bb"
+    },
+    "contentDigests": {
+      "P2:that_sat:no_boc:5": "535f09cc29a0ddc2ac4c99409594d3a34b4b42b9fc01b6a49980ae25539f64e9",
+      "P2:cu_mon:tat_ach:6": "93e4eff6b983187b0415a9ac96219b9be12d615deede78a89b72457d1db177d7",
+      "P2:tham_lang:huynh_de:6": "482f581d0fb1a34b3d2b3d12d0bc516c83ff3f83fcf34c2f679b39e6e97b38d3",
+      "P2:tham_lang:dien_trach:6": "3c269f8a5a0cfeabcb148ef6b7890363ac153ee1c07bac5cf929e29464a28a8b",
+      "P2:tham_lang:tu_tuc:6": "485ede63d8dc480328f55a85ce6a843c11078336502642b04f5a7baec625a5be",
+      "P2:thai_am:tat_ach:5": "ca052076e21d25c5c79605e95dc2ddf4758d1f44f2941f79b545e058686ddded",
+      "P2:thien_dong:tat_ach:4": "8f92abcc6840168c95682b25a8c5e68d8f33b5797520023f125a5ce8daec5af2",
+      "P2:that_sat:phu_mau:4": "86d568b189f2aefbca4eb5af8f03c1cbbe6ed86ebe25bedbabdbb6eb636cda02",
+      "P2:thien_co:tu_tuc:10": "c842b7d85ef3faa18629e4694c0781e636244465e34075724ac23d587818d45c",
+      "P2:thai_duong:no_boc:5": "455faa42917a4f441f13635d2076aba6f3bacbff233353c8a659da057765c2ce",
+      "P2:thai_duong:no_boc:6": "7204c1decbc8d8579049800995e94fb5edcf7650b104bcb81866e6d91a4eacdf",
+      "P2:thai_duong:tai_bach:5": "fae6c4f4fa558a91a5e9c9095bae52546f5ec4fe25ebc1cb34742834c9bbf744"
+    }
   }
 ]);
 export const MAJOR_CT13_EXPLICIT_UNIT_IDS = Object.freeze(MAJOR_COMPLETION_COHORTS.filter((c) => c.sourceFamily === 'MAJOR_CT13_EXPLICIT').flatMap((c) => c.unitIds));

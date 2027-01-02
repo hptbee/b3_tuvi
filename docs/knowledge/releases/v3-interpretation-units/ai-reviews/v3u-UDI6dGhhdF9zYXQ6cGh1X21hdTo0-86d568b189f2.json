@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cGh1X21hdTo0",
+  "reviewedDigest": "86d568b189f2aefbca4eb5af8f03c1cbbe6ed86ebe25bedbabdbb6eb636cda02",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T17:23:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:that_sat:phu_mau:4 across all 7 b3-ai-editorial-rubric/1 dimensions: faithful to derived-juan2.txt line 834 (\"khắc tảo ly tổ, lục thân cốt nhục cô độc\") at full unfavourable strength; resolves all three df3c2fb2 defects from P2:that_sat:phu_mau:2 by restoring the B3-ADJ-v1-016 opposite-palace six-malefic UNRESOLVED guard in definition.exclusion and exclusionVi, citing and co-displaying all six non-excluded Phụ Mẫu chapter-end entries (J2-836..840, J2-845 including Văn Khúc and Tả Phù while omitting host-excluded malefics J2-841..844) without netting, and restoring the J2-818(e) \"ác sát\" framing disclosure alongside verbatim SECTION_SCOPE_NOTICES.phu_mau; clean Vietnamese (528 served words <= 599), zero raw Han or internal IDs, zero Rule G hits, and UNRESOLVED sourceAuthentication/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://b097f5d7-7a0b-42d4-8cb8-24273d82d9fa (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3fc9e81c734d33b03bb98f537e15d3cf7799cbec6d4fa197d88cead3e545b93b; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

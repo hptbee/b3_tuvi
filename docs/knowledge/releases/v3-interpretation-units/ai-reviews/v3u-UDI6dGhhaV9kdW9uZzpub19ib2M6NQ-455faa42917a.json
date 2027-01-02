@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpub19ib2M6NQ",
+  "reviewedDigest": "455faa42917a4f441f13635d2076aba6f3bacbff233353c8a659da057765c2ce",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T17:23:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thai_duong:no_boc:5 across all 7 b3-ai-editorial-rubric/1 dimensions: faithful to derived-juan2.txt line 715 (\"Thái Dương nhập miếu vượng chủ phát\") and line 164 (\"dạ sinh hãm, nhật sinh miếu vượng\"); exact 1:1 parity with MDC-P2BR/1#P2-BR-DN and MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET (solo Thái Dương at Nô Bộc matching Ngọ birth hour + Juan-2 vượng seats Thìn/Tỵ/Ngọ, UNRESOLVED across the 10 non-Tý/Ngọ hours, hour-table disagreements, Thiên Lương co-host when M/V, and opposite-palace six-malefic presence, DOES_NOT_APPLY on host four-malefic \"bội chủ\" exclusion and Thái Âm/Cự Môn co-hosts, and side-by-side non-netting co-display with the five non-excluded chapter-end headwords J2-727..731); clean Vietnamese (552 served words <= 599), zero raw Han/IDs/Rule G hits, and UNRESOLVED sourceAuthentication/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://b097f5d7-7a0b-42d4-8cb8-24273d82d9fa (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3fc9e81c734d33b03bb98f537e15d3cf7799cbec6d4fa197d88cead3e545b93b; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

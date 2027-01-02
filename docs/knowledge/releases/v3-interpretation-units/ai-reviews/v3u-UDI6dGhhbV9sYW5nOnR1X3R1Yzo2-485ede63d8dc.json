@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzo2",
+  "reviewedDigest": "485ede63d8dc480328f55a85ce6a843c11078336502642b04f5a7baec625a5be",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T17:12:12Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:tham_lang:tu_tuc:6 at contentDigest 485ede63d8dc480328f55a85ce6a843c11078336502642b04f5a7baec625a5be. Cleanly remediates both prior :5 defects by restoring the same-book Toàn Thư Q&A counter-statement ('tại huynh đệ tử tức, câu vi hãm địa', citing QA-THAM-LANG-EXCERPT) and neutrally disclosing J2:616's uncertain 'như chiêm tinh nhị nhân' alongside the unverified Ming woodblock variant 'gia cát tinh nhất nhân'. Preserves mixed polarity ('miếu vượng nhị nhân, tảo hữu hình khắc'), matches BR-MV-PAIR across Tý/Ngọ/Tuất (serving), Dần/Thìn (UNRESOLVED), Thân (EXCLUDED), and co-hosts (DOES_NOT_APPLY), co-displays the 8 Tử Tức auxiliary entries (J2:623-630) without netting, retains full J2:601 and J2:604 notices, passes Rule G (596 <= 599 words), and keeps sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://7d14d200-3846-4d02-a800-a59e492787e3 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=ed60884328bf396e7487cf4a3f78b195f9e8d3cf6c4ecd020abec57f88f20e88; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

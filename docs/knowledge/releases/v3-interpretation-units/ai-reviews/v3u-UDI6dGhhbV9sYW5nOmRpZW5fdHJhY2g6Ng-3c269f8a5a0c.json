@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6Ng",
+  "reviewedDigest": "3c269f8a5a0cfeabcb148ef6b7890363ac153ee1c07bac5cf929e29464a28a8b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T17:30:49Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved Round-2 remediation of P2:tham_lang:dien_trach:6 across all 7 b3-ai-editorial-rubric/1 dimensions (503 words <= 599; zero raw Han, internal IDs, or Rule G hits). Faithfully presents J2:775 'miếu vượng hữu tổ nghiệp, dã khứ trung vị tự hữu trí' side-by-side with the opposing reading 'trung mạt tự hữu trí' attested in the preliminary unverified Ming woodblock collation (W23-C01-J4-11, expertVerified: false) without choosing a side, and explicitly discloses J2:775's unserved adverse opening clause 'Tham Lang hãm cung thoái tổ nhất thế điền thiểu'. AST and prose match 1:1 across Tý/Ngọ/Tuất under BR-MV-PAIR, Dần/Thìn UNRESOLVED, Thân EXCLUDED, in-palace Hỏa/Linh UNRESOLVED, and 6 Điền Trạch chapter-end entries (J2:780-785) non-netted; sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://7d14d200-3846-4d02-a800-a59e492787e3 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=ed60884328bf396e7487cf4a3f78b195f9e8d3cf6c4ecd020abec57f88f20e88; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

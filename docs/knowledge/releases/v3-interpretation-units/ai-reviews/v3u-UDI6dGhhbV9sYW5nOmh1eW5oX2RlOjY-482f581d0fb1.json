@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjY",
+  "reviewedDigest": "482f581d0fb1a34b3d2b3d12d0bc516c83ff3f83fcf34c2f679b39e6e97b38d3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T17:12:12Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:tham_lang:huynh_de:6 at contentDigest 482f581d0fb1a34b3d2b3d12d0bc516c83ff3f83fcf34c2f679b39e6e97b38d3. Cleanly remediates both prior :5 defects: conditionVi matches MDC-BR-COMPLETE/1#BR-MV-PAIR 1:1 across Tý/Ngọ/Tuất (serving), Dần/Thìn (UNRESOLVED), Thân (EXCLUDED), Liêm Trinh/Tử Vi (DOES_NOT_APPLY), and Vũ Khúc (UNRESOLVED unless excluded by an in-palace malefic), while paragraphs[1] and sourceRefs restore the same-book Toàn Thư Q&A counter-testimony ('tại huynh đệ tử tức, câu vi hãm địa') without netting. Accurately states in-palace 6-malefic exclusion, opposite-palace UNRESOLVED hold, trine non-evaluation, and side-by-side CO1-NONNET presentation for the 4 Huynh Đệ auxiliary entries (J2:568-571), passes Rule G (493 words), and keeps sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://7d14d200-3846-4d02-a800-a59e492787e3 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=ed60884328bf396e7487cf4a3f78b195f9e8d3cf6c4ecd020abec57f88f20e88; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

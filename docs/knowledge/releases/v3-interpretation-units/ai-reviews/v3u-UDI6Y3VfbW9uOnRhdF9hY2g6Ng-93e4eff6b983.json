@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6Ng",
+  "reviewedDigest": "93e4eff6b983187b0415a9ac96219b9be12d615deede78a89b72457d1db177d7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T17:12:12Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:cu_mon:tat_ach:6 at contentDigest 93e4eff6b983187b0415a9ac96219b9be12d615deede78a89b72457d1db177d7. Faithfully encodes J2:674 ('thiếu niên nùng huyết chi ách') for solo Cự Môn in Tật Ách (Tý, Ngọ, Thìn, Tuất, Tỵ, Hợi) with unsoftened unfavourable polarity and non-diagnostic Rule G framing. Cleanly fixes the prior :4 Đà La defect by matching MDC-D3/1#L-10 AST semantics (in-palace Kình Dương, Hỏa Tinh, or natal Hóa Kỵ holds UNRESOLVED; Đà La is not excluded and J2:683 co-displays side-by-side alongside J2:678-682 and J2:685 without netting), keeps Thiên Cơ co-host UNRESOLVED and opposite/trine palaces unevaluated, passes <=599-word hygiene (552 words), and keeps sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://7d14d200-3846-4d02-a800-a59e492787e3 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=ed60884328bf396e7487cf4a3f78b195f9e8d3cf6c4ecd020abec57f88f20e88; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

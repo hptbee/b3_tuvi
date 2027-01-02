@@ -147,9 +147,10 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
   const phase13Draft = liveCanonicalSha256 === '244c130722fc8319613aa9af4c4e2011d3ff87c40ea2a4e27280965b1299acb0';
   const phase13Release = liveCanonicalSha256 === 'c16d9e8b930894fba08e6da12756216cdc026202ccc88cc7e1c30a52be4fbfd3';
   const phase14B1Release = liveCanonicalSha256 === '4c253606689ab40aaa1af80824317b72e16c7a1ccb93478476ff40901bd3b150';
-  if (acceptedPostP12C || phase13Draft || phase13Release || phase14B1Release) {
+  const phase14B2Release = liveCanonicalSha256 === 'e8ddc4effb75888895479fefb5ab68e5aa77317eb86cb73233cafd0ff9337d7f';
+  if (acceptedPostP12C || phase13Draft || phase13Release || phase14B1Release || phase14B2Release) {
     const held = new Set(['P2:loc_ton:tu_tuc:2', 'P2:linh_tinh:phuc_duc:3', 'P2:van_khuc:tai_bach:3', 'P2:van_khuc:tai_bach:4']);
-    const phase13AddedSupportingUnits = (phase13Release || phase14B1Release) ? [
+    const phase13AddedSupportingUnits = (phase13Release || phase14B1Release || phase14B2Release) ? [
       'P2:hoa_tinh:thien_di:4',
       'P2:huu_bat:menh:4',
       'P2:huu_bat:menh:5',
@@ -181,11 +182,13 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
         && liveSum.cells.filter(c => !levelCSet.has(c)).every(c => !wave20Cells.has(c)),
       'current release differs from historical census; explicit reconciliation required',
     );
-    const mode = phase14B1Release
-      ? 'RECONCILED_PHASE14B1_RELEASE_EXACT'
-      : phase13Release
-        ? 'RECONCILED_PHASE13_RELEASE_EXACT'
-        : phase13Draft ? 'RECONCILED_PHASE13_DRAFT_EXACT' : 'RECONCILED_POST_P12C_EXACT';
+    const mode = phase14B2Release
+      ? 'RECONCILED_PHASE14B2_RELEASE_EXACT'
+      : phase14B1Release
+        ? 'RECONCILED_PHASE14B1_RELEASE_EXACT'
+        : phase13Release
+          ? 'RECONCILED_PHASE13_RELEASE_EXACT'
+          : phase13Draft ? 'RECONCILED_PHASE13_DRAFT_EXACT' : 'RECONCILED_POST_P12C_EXACT';
     return { mode, historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells, levelCAddedCells: levelCCells, expAddedUnitsCount: postLevelCSupportingUnits.length, laterAddedUnitsCount: laterUnits.length };
   }
   requireThat(
