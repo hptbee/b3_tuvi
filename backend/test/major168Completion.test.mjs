@@ -175,7 +175,9 @@ const PHASE13_MAJOR_IDS = PHASE13_R52_UNIT_IDS.filter(id => !SUPPORTING_J1_SUP_P
 const PHASE13_MAJOR_SET = new Set(PHASE13_MAJOR_IDS);
 const PHASE14B1_MAJOR_IDS = MAJOR_COMPLETION_COHORTS.find(c => c.cohortId === 'major-p14b1-co1-nonnet')?.unitIds ?? [];
 const PHASE14B1_MAJOR_SET = new Set(PHASE14B1_MAJOR_IDS);
-const HISTORICAL_MAJOR_IDS = MAJOR_COMPLETION_UNIT_IDS.filter(id => !PHASE13_MAJOR_SET.has(id) && !PHASE14B1_MAJOR_SET.has(id));
+const PHASE14B2_MAJOR_IDS = MAJOR_COMPLETION_COHORTS.find(c => c.cohortId === 'major-p14b2-co1-nonnet')?.unitIds ?? [];
+const PHASE14B2_MAJOR_SET = new Set(PHASE14B2_MAJOR_IDS);
+const HISTORICAL_MAJOR_IDS = MAJOR_COMPLETION_UNIT_IDS.filter(id => !PHASE13_MAJOR_SET.has(id) && !PHASE14B1_MAJOR_SET.has(id) && !PHASE14B2_MAJOR_SET.has(id));
 const rosterHash = ids => createHash('sha256').update(JSON.stringify([...ids].sort())).digest('hex');
 
 test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10E-M2 + P11B + P12B major-completion units have digest-bound carbon-high-editorial receipts, exact withheld holds, and zero host-path leaks', () => {
@@ -288,6 +290,27 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10
     assert.equal(report.reviewedDigest, digest);
   }
 
+  // Verify Phase 14B-2 Batch 5 (12 clean-slate CO1-NONNET successors): all 12 RELEASED with digest-bound carbon-high-editorial receipts
+  assert.equal(PHASE14B2_MAJOR_IDS.length, 12);
+  for (const unitId of PHASE14B2_MAJOR_IDS) {
+    const tok = tokenOf(unitId);
+    const digest = MAJOR_COMPLETION_CONTENT_DIGESTS[unitId];
+    const cand = byId.get(tok);
+    assert.ok(cand, `${unitId} (${tok}) must exist in v3-release.v1.json`);
+    assert.equal(cand.publication, 'released', `Phase 14B-2 ${unitId} must be RELEASED`);
+    assert.equal(cand.contentDigest, digest, `Phase 14B-2 ${unitId} contentDigest must match pinned digest`);
+    const reviewFile = path.join(reviewsDir, `${tok}-${digest.slice(0, 12)}.json`);
+    assert.ok(fs.existsSync(reviewFile), `approved AI review report missing for Phase 14B-2 ${unitId}`);
+    const rawReport = fs.readFileSync(reviewFile, 'utf8');
+    assert.equal(rawReport.includes('\r\n'), false, `Phase 14B-2 ${unitId} review report must be LF-only`);
+    assert.equal(LEAK_RE.test(rawReport), false, `Phase 14B-2 ${unitId} review report leaked local host path`);
+    const report = JSON.parse(rawReport);
+    assert.equal(report.decision, 'approved');
+    assert.equal(report.profileId, 'carbon-high-editorial');
+    assert.equal(report.model, 'gemini-4-carbon-high');
+    assert.equal(report.reviewedDigest, digest);
+  }
+
   const liveActive = activeDecisions(CAP_LIVE);
   for (const d of [
     'MDC-CT13/1#OD-CT13-01',
@@ -301,14 +324,14 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10
 });
 
 test('Phase 13 major completion registrations are exactly 217 additive blank WITHHELD records with pinned source digests', () => {
-  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 529);
-  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 521);
+  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 541);
+  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 533);
   assert.equal(MAJOR_LEVELC_DERIVED_UNIT_IDS.length, 8);
   assert.equal(PHASE13_MAJOR_IDS.length, 217);
   assert.equal(PHASE13_MAJOR_SET.size, 217);
   assert.equal(rosterHash(PHASE13_MAJOR_IDS), 'e95f4f4e938c1635bee3741b9492286cb24ae50099539f0fe5a11dc70680d190');
   assert.deepEqual(MAJOR_COMPLETION_UNIT_IDS.filter(id => PHASE13_MAJOR_SET.has(id)).sort(), [...PHASE13_MAJOR_IDS].sort());
-  assert.equal(new Set(MAJOR_COMPLETION_UNIT_IDS).size, 529);
+  assert.equal(new Set(MAJOR_COMPLETION_UNIT_IDS).size, 541);
   const cohortCounts = {
     'major-p13c1-co1-nonnet': 25, 'major-p13c2-co1-nonnet': 20, 'major-p13c3-co1-nonnet': 24,
     'major-p13e1-menh': 48, 'major-p13e2-4pal': 48, 'major-p13e3-7pal-j2': 48, 'major-p13f-p2br-dn-ext-4': 4,

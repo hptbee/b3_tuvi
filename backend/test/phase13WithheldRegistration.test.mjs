@@ -23,13 +23,13 @@ test('historical 1616/1593/23 checkpoint is exact immutable Git evidence, not li
     assertHistoricalReleaseCheckpoint(JSON.parse(ar),JSON.parse(le));
     const old = new Set(JSON.parse(ar).candidates.map(row=>row.candidateId));
     assert.equal(PHASE13_R52_CANDIDATE_IDS.length,224);
-    assert.equal(NEW_CANDIDATE_IDS.length,251);
-    assert.equal(new Set(NEW_CANDIDATE_IDS).size,251);
+    assert.equal(NEW_CANDIDATE_IDS.length,263);
+    assert.equal(new Set(NEW_CANDIDATE_IDS).size,263);
     assert.ok(NEW_CANDIDATE_IDS.every(id=>!old.has(id)));
     assert.deepEqual([...V3_RECORD_IDS].sort(),[...old,...NEW_CANDIDATE_IDS].sort(),'exact independently registered source roster');
 });
 
-test('live 1867/1655/212 successor preserves historical archive and enforces Carbon High approval + WITHHELD isolation',()=>{
+test('live 1879/1655/224 successor preserves historical archive and enforces Carbon High approval + WITHHELD isolation',()=>{
     assertWithheldOnlySuccessor(artifact,ledger);
     const inputs = readV3Inputs();
     assert.equal(inputs.revisionProblem,null);

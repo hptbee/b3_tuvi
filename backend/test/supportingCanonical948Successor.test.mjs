@@ -112,10 +112,10 @@ test('fixed input bytes and deterministic --check preserve historical artifacts'
 test('live V3 supporting release reconciles the exact Phase13 draft and accepted post-P12C artifact while keeping both frozen successors intact', () => {
   const inputs = readPinnedInputs();
   const liveText = fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8');
-  assert.equal(digest(liveText), '6fe740e30cdbbef32cce757af9b2fd676b47df4073b6152f37a52ddb892c8a03');
+  assert.equal(digest(liveText), '86eb59d57183a0bcbcfe68d08afc48e0221a4e7e549e1b03e41020775fadcb2f');
   const liveRelease = JSON.parse(liveText);
   const ledgerText = fs.readFileSync(path.join(ROOT, 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'), 'utf8');
-  assert.equal(digest(ledgerText), '3ff257000674c677825b2d2d4545c935c3b96d11f0d6cd9cfbf9208c95c153f8');
+  assert.equal(digest(ledgerText), 'b7e0dd9850279dc878773bd5fc0e393c66b55ec6227acb956181046378fc6f80');
   assert.equal(liveRelease.derivedFrom.aiLedgerSha256, digest(ledgerText));
   const reconciled = reconcileLiveSupportingRelease(liveRelease, {
     wave19: inputs.wave19,
@@ -123,8 +123,8 @@ test('live V3 supporting release reconciles the exact Phase13 draft and accepted
     grid: inputs.grid,
     histRelease: inputs.release,
   });
-  assert.equal(digest(canonicalJson(liveRelease)), '4c253606689ab40aaa1af80824317b72e16c7a1ccb93478476ff40901bd3b150');
-  assert.equal(reconciled.mode, 'RECONCILED_PHASE14B1_RELEASE_EXACT');
+  assert.equal(digest(canonicalJson(liveRelease)), 'e8ddc4effb75888895479fefb5ab68e5aa77317eb86cb73233cafd0ff9337d7f');
+  assert.equal(reconciled.mode, 'RECONCILED_PHASE14B2_RELEASE_EXACT');
   assert.equal(reconciled.historical.cells.length, 33);
   assert.equal(reconciled.historical.units, 34);
   assert.equal(reconciled.live.cells.length, 926);
@@ -145,9 +145,9 @@ test('live V3 supporting release reconciles the exact Phase13 draft and accepted
   const acceptedResult = reconcileLiveSupportingRelease(accepted, context);
   assert.equal(acceptedResult.mode, 'RECONCILED_POST_P12C_EXACT');
   assert.equal(acceptedResult.live.units, 1078);
-  assert.equal(liveRelease.candidates.length, 1867);
+  assert.equal(liveRelease.candidates.length, 1879);
   const liveWithheld = liveRelease.candidates.filter(c => c.publication === 'withheld');
-  assert.equal(liveWithheld.length, 212);
+  assert.equal(liveWithheld.length, 224);
   for (const c of liveWithheld) {
     assert.deepEqual(Object.keys(c).sort(), ['candidateId', 'publication']);
     assert.equal(c.publication, 'withheld');

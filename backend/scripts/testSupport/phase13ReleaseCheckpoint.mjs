@@ -1,7 +1,7 @@
-// Phase 13/14B-1 release checkpoint oracle: pins immutable historical 1616/1593/23 Git evidence
-// alongside the live post-Carbon-High-review 1867/1655/212 release successor
-// (37/37 P3 formations, 78 atomically retired CO1-NONNET legacy base units, P13E-01 unlock,
-// REVISIONS-89/90/91/92, and Phase 14B-1 Batch 4). Never weakens WITHHELD publicContent isolation or UNRESOLVED source/rights.
+// Phase 13/14B-1/14B-2 release checkpoint oracle: pins immutable historical 1616/1593/23 Git evidence
+// alongside the live post-Carbon-High-review 1879/1655/224 release successor
+// (37/37 P3 formations, 90 atomically retired CO1-NONNET legacy base units, P13E-01 unlock,
+// REVISIONS-89/90/91/92, and Phase 14B-1/14B-2 Batches 4–5). Never weakens WITHHELD publicContent isolation or UNRESOLVED source/rights.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, URL as NodeURL } from 'node:url';
@@ -11,18 +11,19 @@ import { tokenOf, unitIdOf, P3_SCOPE009_FORMATION_UNIT_IDS, MAJOR_COMPLETION_COH
 
 const manifest = JSON.parse(fs.readFileSync(new NodeURL('../../private/integrationHub/phase13-withheld-registration-roster.v1.json', import.meta.url), 'utf8'));
 const PHASE14B1_UNIT_IDS = Object.freeze(MAJOR_COMPLETION_COHORTS.find(c => c.cohortId === 'major-p14b1-co1-nonnet')?.unitIds ?? []);
+const PHASE14B2_UNIT_IDS = Object.freeze(MAJOR_COMPLETION_COHORTS.find(c => c.cohortId === 'major-p14b2-co1-nonnet')?.unitIds ?? []);
 export const HISTORICAL = Object.freeze({...manifest.historical});
 export const LIVE = Object.freeze({
-    registered: 1867,
+    registered: 1879,
     released: 1655,
-    withheld: 212,
+    withheld: 224,
     formations: 37,
     releasedFormations: 37,
     majExp: 536,
     supExp: 235,
     levelC: 847,
 });
-export const NEW_UNIT_IDS = Object.freeze([...manifest.newRegistration.unitIds, ...P3_SCOPE009_FORMATION_UNIT_IDS, ...PHASE14B1_UNIT_IDS]);
+export const NEW_UNIT_IDS = Object.freeze([...manifest.newRegistration.unitIds, ...P3_SCOPE009_FORMATION_UNIT_IDS, ...PHASE14B1_UNIT_IDS, ...PHASE14B2_UNIT_IDS]);
 export const NEW_CANDIDATE_IDS = Object.freeze(NEW_UNIT_IDS.map(tokenOf));
 export const PHASE13_R52_UNIT_IDS = Object.freeze([...manifest.newRegistration.unitIds]);
 export const PHASE13_R52_CANDIDATE_IDS = Object.freeze(PHASE13_R52_UNIT_IDS.map(tokenOf));

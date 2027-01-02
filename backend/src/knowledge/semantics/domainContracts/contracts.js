@@ -709,6 +709,7 @@ export const MAJOR_COMPLETION_CO1_NONNET_REACHABLE_DECISION_KEYS = Object.freeze
     DK.CO1_OPPOSING_NONNET,
     DK.BR_MV_PAIR,
     DK.P2_SHA,
+    DK.P2_BR_DN,
 ].sort());
 
 /**

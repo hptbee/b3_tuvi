@@ -18,28 +18,29 @@ const co1Cohorts=new Map([
     ['major-p13c2-co1-nonnet',20],
     ['major-p13c3-co1-nonnet',24],
     ['major-p14b1-co1-nonnet',20],
+    ['major-p14b2-co1-nonnet',12],
 ]);
 
-test('actual major completion loader prepares all 529 exact pinned source units; 89 CO1 non-netting units get only their own pinned pending keys',()=>{
+test('actual major completion loader prepares all 541 exact pinned source units; 101 CO1 non-netting units get only their own pinned pending keys',()=>{
     const authority=loadPublishedDomainAuthority(root);
     const keys=grantedAuthorityKeys(authority);
     assert.equal(keys.size,86);
-    for(const key of [DK.CO1_OPPOSING_NONNET,DK.BR_MV_PAIR,DK.P2_SHA]) assert.equal(keys.has(key),true);
-    for(const key of [DK.CO1_OPPOSING_NONNET,DK.BR_MV_PAIR,DK.P2_SHA]) assert.equal(MAJOR_COMPLETION_REACHABLE_DECISION_KEYS.includes(key),false,'frozen old family remains unchanged');
+    for(const key of [DK.CO1_OPPOSING_NONNET,DK.BR_MV_PAIR,DK.P2_SHA,DK.P2_BR_DN]) assert.equal(keys.has(key),true);
+    for(const key of [DK.CO1_OPPOSING_NONNET,DK.BR_MV_PAIR,DK.P2_SHA,DK.P2_BR_DN]) assert.equal(MAJOR_COMPLETION_REACHABLE_DECISION_KEYS.includes(key),false,'frozen old family remains unchanged');
 
     const loaded=loadPublishedP2MajorCompletion(root);
-    assert.equal(loaded.inventory.length,529);
-    assert.equal(loaded.handles.length,529);
+    assert.equal(loaded.inventory.length,541);
+    assert.equal(loaded.handles.length,541);
     assert.equal(loaded.registries.length,2);
     assert.equal(loaded.registry,null,'multi-shard loader must fail closed on singular .registry');
-    assert.equal(loaded.registries.reduce((sum,r)=>sum+p2RegistryMembers(r).recordCount,0),529);
+    assert.equal(loaded.registries.reduce((sum,r)=>sum+p2RegistryMembers(r).recordCount,0),541);
     assert.deepEqual(loaded.inventory.map(r=>r.unitId).sort(),[...MAJOR_COMPLETION_UNIT_IDS].sort());
     assert.deepEqual([...loaded.closure.unitIds].sort(),[...MAJOR_COMPLETION_UNIT_IDS].sort());
     assert.equal(loaded.closure.relationCount,0);
     assert.equal(loaded.inventory.every(r=>r.publication==='WITHHELD'&&r.interpretationAllowed===false),true,'source preparation has no publication authority');
 
     const byCohort=loaded.sources.contexts.filter(c=>co1Cohorts.has(c.family.id));
-    assert.equal(byCohort.length,4);
+    assert.equal(byCohort.length,5);
     let count=0;
     const release=JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json',import.meta.url)));
     const ledger=JSON.parse(fs.readFileSync(new URL('../../docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json',import.meta.url)));
@@ -78,7 +79,7 @@ test('actual major completion loader prepares all 529 exact pinned source units;
         assert.throws(()=>majorCompletionPendingDecisions(wrongSource),/MAJOR_COMPLETION_DECISION_BLOCKER_INVALID/);
         assert.equal(compileP2Placement({...context,raw:wrongSource}).valid,false);
     }
-    assert.equal(count,89);
+    assert.equal(count,101);
     const old=loaded.sources.contexts.find(c=>!co1Cohorts.has(c.family.id)).packet.units[0];
     const forged=structuredClone(old);forged.encodeStatus='READY_PENDING_DECISION';forged.blockers=[DK.CO1_OPPOSING_NONNET];
     assert.throws(()=>majorCompletionPendingDecisions(forged),/MAJOR_COMPLETION_DECISION_BLOCKER_INVALID/);
