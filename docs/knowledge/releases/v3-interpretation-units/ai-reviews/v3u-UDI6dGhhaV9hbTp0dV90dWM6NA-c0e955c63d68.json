@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTp0dV90dWM6NA",
+  "reviewedDigest": "c0e955c63d6861cfdaf516525d3c1392ce23129c8613b56b8b6b29dcf9b56bf2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:16:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "condition; exclusion; publicContent.sourceExplanationVi",
+          "text": "Applies unconditionally to both Tý and Ngọ ('hai sao đồng cung tại Tý hoặc Ngọ, không áp dụng điều kiện độ sáng') without excluding Ngọ or evaluating brightness, even though at Ngọ both stars sit in 陷宮/陷地 where J2-615 states 陷宮有克 and reciprocal J2-610 explicitly states 太陰同五人，在午宮陷地減半 (excluded at Ngọ in P2:thien_dong:tu_tuc:4 and encoded as unfavourable in P2:thien_dong:tu_tuc:5)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.polarity",
+          "text": "Inflates the bare child-count clause J2-615 天同同五人 ('luận có năm người con', carrying no auspicious qualifier such as 貴 or 易養) from 'neutral' to 'favourable', while completely omitting the immediate J2-615 brightness qualification 廟地無克，陷宮有克 that makes the Ngọ (陷宮) seat adverse."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi",
+          "text": "Omits disclosure of both J2-615's unencoded 廟地無克，陷宮有克 clause and the reciprocal J2-610 在午宮陷地減半 conflict at Ngọ, and omits the open day/night birth boundary, 照 scope, and 此星 antecedent disclosures for the MDC-P2SETS/1#P2-J2-604 luminary arm on tu_tuc:thai_am."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thai_am:tu_tuc:4 (J2-615 天同同五人): inflates a bare child-count clause into 'favourable' polarity and serves it unconditionally at both Tý and Ngọ, ignoring and omitting both J2-615's immediate 廟地無克，陷宮有克 qualification and reciprocal J2-610's 在午宮陷地減半 exception at Ngọ. Also omits the P2-J2-604 luminary open-condition disclosures required for tu_tuc:thai_am.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ed6aca4f-b7f9-4100-8e6b-daf7aea54559 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=333a91e9512d9d020e8d082761f5d2d9ab02f32ec403812b800e20419110020d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

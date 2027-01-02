@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286cGh1X21hdToz",
+  "reviewedDigest": "0fb0debef309043e9a3d3c1f0e897edd8b1e18a475e9ec0e77b11e6ba63192ec",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "sourceRefs (missing J2-820)",
+          "text": "sourceRefs cites only J2-818 and continuation line J2-821 (‘太陰同免刑…’), omitting opening line J2-820 (‘天機廟旺無刑，陷地逢羊陀火鈴空劫…’) where the host star subject ‘天機’ (Thiên Cơ) is named."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:821 / servedUnder / exclusion / conditionVi",
+          "text": "J2:821 (‘太陰同免刑，天梁同無刑，俱要無殺，加有殺，加也不免刑傷，巨門早刑。’) explicitly gates ‘太陰同免刑’ on bare ‘殺’ (‘俱要無殺’, DS-SHA row 821, governed by MDC-P2SETS/1#P2-SHA). Under MDC-P2SETS/1#P2-SHA (Statement S3), bare ‘殺’ matches 四殺 while its wider arm {that_sat, dia_khong, dia_kiep, kiep_sat} must evaluate UNRESOLVED. P2:thien_co:phu_mau:3 omits MDC-P2SETS/1#P2-SHA from servedUnder, hard-excludes dia_khong/dia_kiep despite zero ‘空劫’ token on J2:821, drops ‘俱要無殺’ from conditionVi, and omits kiep_sat (Kiếp Sát) from exclusion, causing real server-cast Dần/Thân charts with Kiếp Sát in Phụ Mẫu (e.g. 1988-01-05 h=10) to falsely serve APPLIES_UNDER_CONVENTION (‘miễn hình’) instead of UNRESOLVED."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "J2:821 / exclusionVi",
+          "text": "exclusionVi omits any disclosure of J2:821’s ‘俱要無殺，加有殺，加也不免刑傷’ bare-‘殺’ gate and the UNRESOLVED wider arm (including Kiếp Sát and Không/Kiếp) under MDC-P2SETS/1#P2-SHA."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_co:phu_mau:3 (J2:821 ‘太陰同免刑…俱要無殺’) on conditional_applicability (HIGH), source_fidelity (MEDIUM), and disputes_and_gaps (MEDIUM). It omits J2-820 (naming host star ‘天機’) from sourceRefs and omits MDC-P2SETS/1#P2-SHA and its wider-arm UNRESOLVED hold on Kiếp Sát, causing live Dần/Thân Kiếp Sát charts such as 1988-01-05 h=10 to falsely serve favourable ‘miễn hình’ instead of UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

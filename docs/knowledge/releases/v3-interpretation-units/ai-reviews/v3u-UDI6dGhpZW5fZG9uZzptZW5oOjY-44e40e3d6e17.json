@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjY",
+  "reviewedDigest": "44e40e3d6e17948138b130079728c18aab02fb10054bac9db0d53e627cd3bda9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "condition; exclusion; publicContent.relationNoticeVi",
+          "text": "Serves unfavourable J2-206 ('庚癸生人福不耐久') alone on all male Canh/Quý Thìn/Tuất charts without Rule E peer gating or co-released peers, even though unreleased own-section male verse J2-209 ('天同坐命性溫良，福祿悠悠壽更長') unconditionally asserts enduring fortune/longevity on every male Thiên Đồng Mệnh chart."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.conditionVi",
+          "text": "conditionVi uses awkward nested parentheses 'Nhãn thế đứng trong câu cổ (hòa bình tại Thìn và Tuất (vế sau cùng dòng))', placing an editorial structural note inside the classical seat-label parenthetical."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "relationNoticeVi mentions 'các lời luận cát lợi khác nếu có' only generically without disclosing the substance of contrary own-section verses J2-209 ('福祿悠悠壽更長' on all male charts), J2-201/J2-210/J2-213 (with auspicious stars/Xương Khúc), or companion adverse verse J2-211 at Thìn/Tuất."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_dong:menh:6 (J2-206 '庚癸生人福不耐久', unfavourable). Unreleased own-section male verse J2-209 ('天同坐命性溫良，福祿悠悠壽更長') directly contradicts 福不耐久 on every male served chart without Rule E peer gating or content disclosure in relationNoticeVi, and conditionVi contains nested parenthetical editorial text.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

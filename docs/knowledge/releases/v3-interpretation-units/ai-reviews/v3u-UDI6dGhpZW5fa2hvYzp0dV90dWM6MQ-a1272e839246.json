@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fa2hvYzp0dV90dWM6MQ",
+  "reviewedDigest": "a1272e839246b5df3c6c41c7d53fcb23ac531d9da573eed1d04f0780a061e36c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:54:52Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_khoc:tu_tuc:1 (Thiên Khốc at Tử Tức, REVISIONS-90): Faithfully derives Thiên Khốc from the joint Thiên Khốc – Thiên Hư entry (bại tinh hành Thủy, non-separation disclosed, preserving both đa sầu đa cảm/buồn rầu/hoảng hốt/bệnh tật/tang thương/ngăn trở buổi đầu and tiên trở hậu thành plus unencoded đắc địa Tý/Ngọ/Mão/Dậu/Sửu/Mùi lời nói đanh thép note), accurate Ngọ = năm Tý (nghịch) tọa thủ placement, verbatim Tử Tức J2-601 and J2-604 notices preserved, clean-room Vietnamese prose (zero raw Hán, zero internal codes, zero Tân Biên/Thái Thứ Lang leak, zero Rule G hits, within-family Dice <= 0.50, <= 599 served words), and UNRESOLVED source/rights posture preserved.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e42613ba-fa0e-4112-9eb3-55ac6c974db7 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=6cf2cd3ca889f27aa2be81dbad999f61b535ea178eace2b94a75d5249804086d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

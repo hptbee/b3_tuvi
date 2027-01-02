@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGh1Y19iaW5oOnBodWNfZHVjOjE",
+  "reviewedDigest": "009a55fe650297b0bc714beed6a7b37b56629d41727ae3fc37424b5c629f2cc3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:54:52Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:phuc_binh:phuc_duc:1 (Phục Binh at Phúc Đức, REVISIONS-90): Faithfully derives Phục Binh strictly from the Toàn Thư table line (Hỏa, chủ khẩu thiệt only, explicitly excluding lawsuits, treason, and star-name/ring extrapolation), accurate Vòng Bác Sĩ (11th from Lộc Tồn by âm dương nam nữ) tọa thủ placement, clean-room Vietnamese prose (zero raw Hán, zero internal codes, zero Tân Biên/Thái Thứ Lang leak, zero Rule G hits, within-family Dice <= 0.50, <= 599 served words), and UNRESOLVED source/rights posture preserved.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e42613ba-fa0e-4112-9eb3-55ac6c974db7 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=6cf2cd3ca889f27aa2be81dbad999f61b535ea178eace2b94a75d5249804086d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

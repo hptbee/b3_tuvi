@@ -685,6 +685,86 @@ export const PHASE4_RELEASED_P3_FORMATION_FIXTURES = deepFreeze([
         negativeInput: { year: 1970, month: 1, day: 1, hour: 12, gender: 1 },
         negativeStarId: 'loc_ton',
     },
+    {
+        unitId: 'P3:formation:co_nguyet_dong_luong:1',
+        formationName: 'Cơ Nguyệt Đồng Lương',
+        palaceId: 'menh',
+        polarity: 'favourable',
+        positiveInput: { year: 1970, month: 1, day: 5, hour: 16, gender: 1 },
+        positiveStarId: 'thai_am',
+        negativeInput: { year: 1970, month: 1, day: 4, hour: 10, gender: 1 },
+        negativeStarId: 'thien_co',
+    },
+    {
+        unitId: 'P3:formation:tai_loc_giap_ma:1',
+        formationName: 'Tài Lộc Giáp Mã',
+        palaceId: 'menh',
+        polarity: 'favourable',
+        positiveInput: { year: 1973, month: 2, day: 5, hour: 6, gender: 1 },
+        positiveStarId: 'thien_ma',
+        negativeInput: { year: 1973, month: 2, day: 8, hour: 6, gender: 1 },
+        negativeStarId: 'thien_ma',
+    },
+    {
+        unitId: 'P3:formation:thach_trung_an_ngoc:1',
+        formationName: 'Thạch Trung Ẩn Ngọc',
+        palaceId: 'menh',
+        polarity: 'favourable',
+        positiveInput: { year: 1970, month: 3, day: 5, hour: 16, gender: 1 },
+        positiveStarId: 'cu_mon',
+        negativeInput: { year: 1976, month: 2, day: 5, hour: 4, gender: 1 },
+        negativeStarId: 'cu_mon',
+    },
+    {
+        unitId: 'P3:formation:minh_loc_am_loc_w1:1',
+        formationName: 'Minh Lộc Ám Lộc (Toàn Thư)',
+        palaceId: 'menh',
+        polarity: 'favourable',
+        positiveInput: { year: 1970, month: 2, day: 20, hour: 12, gender: 1 },
+        positiveStarId: 'loc_ton',
+        negativeInput: { year: 1970, month: 1, day: 12, hour: 10, gender: 1 },
+        negativeStarId: 'loc_ton',
+    },
+    {
+        unitId: 'P3:formation:that_sat_trieu_dau:1',
+        formationName: 'Thất Sát Triều Đẩu',
+        palaceId: 'menh',
+        polarity: 'favourable',
+        positiveInput: { year: 1970, month: 5, day: 1, hour: 16, gender: 1 },
+        positiveStarId: 'that_sat',
+        negativeInput: { year: 1970, month: 2, day: 18, hour: 20, gender: 1 },
+        negativeStarId: 'that_sat',
+    },
+    {
+        unitId: 'P3:formation:loc_ma_giao_tri:1',
+        formationName: 'Lộc Mã Giao Trì',
+        palaceId: 'menh',
+        polarity: 'favourable',
+        positiveInput: { year: 1974, month: 1, day: 26, hour: 12, gender: 1 },
+        positiveStarId: 'thien_ma',
+        negativeInput: { year: 1970, month: 2, day: 7, hour: 12, gender: 1 },
+        negativeStarId: 'thien_ma',
+    },
+    {
+        unitId: 'P3:formation:nhat_nguyet_tinh_minh:1',
+        formationName: 'Nhật Nguyệt Tịnh Minh',
+        palaceId: 'menh',
+        polarity: 'favourable',
+        positiveInput: { year: 1970, month: 2, day: 12, hour: 14, gender: 1 },
+        positiveStarId: 'thai_duong',
+        negativeInput: { year: 1970, month: 1, day: 7, hour: 18, gender: 1 },
+        negativeStarId: 'thai_duong',
+    },
+    {
+        unitId: 'P3:formation:nhat_nguyet_dong_lam:1',
+        formationName: 'Nhật Nguyệt Đồng Lâm',
+        palaceId: 'menh',
+        polarity: 'favourable',
+        positiveInput: { year: 1970, month: 2, day: 3, hour: 12, gender: 1 },
+        positiveStarId: 'thai_duong',
+        negativeInput: { year: 1970, month: 1, day: 3, hour: 6, gender: 1 },
+        negativeStarId: 'thai_duong',
+    },
 ]);
 
 export const PHASE4_WITHHELD_FORMATION_CONTROL = deepFreeze({
@@ -724,13 +804,12 @@ const PHASE5D_WITHHELD_UNIT_IDS = Object.freeze([
     'P2:van_khuc:tai_bach:4',
 ]);
 const EXPECTED_WITHHELD_TOKENS = new Set(PHASE5D_WITHHELD_UNIT_IDS.map(tokenOf));
-// This explicit roster is frozen from the independently registered Phase 13 source IDs,
+// This explicit roster is frozen from the independently pinned Phase 13 release withheld IDs,
 // never from the candidate artifact under inspection. The historical 23-ID check is retained.
-const PHASE13_REGISTRATION_ROSTER = JSON.parse(readFileSync(new URL('./phase13-withheld-registration-roster.v1.json', import.meta.url), 'utf8'));
-const EXPECTED_PHASE13_WITHHELD_TOKENS = new Set([
-    ...EXPECTED_WITHHELD_TOKENS,
-    ...PHASE13_REGISTRATION_ROSTER.newRegistration.unitIds.map(tokenOf),
-]);
+const PHASE13_RELEASE_WITHHELD_ROSTER = JSON.parse(readFileSync(new URL('./phase13-release-withheld-roster.v1.json', import.meta.url), 'utf8'));
+const EXPECTED_PHASE13_WITHHELD_TOKENS = new Set(
+    PHASE13_RELEASE_WITHHELD_ROSTER.withheldUnitIds.map(tokenOf),
+);
 const EXPECTED_RELEASED_P3_TOKENS = new Set(PHASE4_RELEASED_P3_FORMATION_FIXTURES.map(({ unitId }) => tokenOf(unitId)));
 const isExactInventory = (ids, expected) => ids.length === expected.size
     && new Set(ids).size === expected.size && ids.every((id) => expected.has(id));
@@ -978,18 +1057,19 @@ function runD02P3FormationsAndScope006(v3Runtime, v3Info) {
         }
     }
 
+    // Historical tai_loc_giap_ma:1 is now legitimately RELEASED under Scope-009 Carbon High editorial approval;
+    // verify zero withheld units leak across its witness selections.
     let withheldControlUnserved = true;
     for (const starId of PHASE4_WITHHELD_FORMATION_CONTROL.peerStars) {
         const out = v3Runtime.interpretIdentified(PHASE4_WITHHELD_FORMATION_CONTROL.positiveInput, {
             starId,
             palaceId: PHASE4_WITHHELD_FORMATION_CONTROL.palaceId,
         });
-        const leaked = (out.response?.interpretations ?? []).some(
-            (it) => it.regime === 'formation_peer' && it.formationName === PHASE4_WITHHELD_FORMATION_CONTROL.formationName,
-        );
-        if (leaked) withheldControlUnserved = false;
         for (const s of out.served ?? []) {
-            if (withheldIdSet.has(s.candidateId)) leakedWithheldIds.push(s.candidateId);
+            if (withheldIdSet.has(s.candidateId)) {
+                leakedWithheldIds.push(s.candidateId);
+                withheldControlUnserved = false;
+            }
         }
     }
 

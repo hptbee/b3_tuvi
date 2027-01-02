@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6bm9fYm9jOjQ",
+  "reviewedDigest": "d55dc109297d2ede132b149057cebdf6e5fc1625ed9df1aea8e19e9c3eaa79c0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:that_sat:no_boc:4",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:that_sat:no_boc:4: faithfully encodes J2:725 ‘廉貞欠力’ (parallel co-host clause following ‘武曲同背主’ for Thất Sát + Liêm Trinh at Sửu/Mùi in Nô Bộc) with unsoftened unfavourable polarity (‘khiếm lực’). Maintains 1:1 AST-to-prose parity across the 6-malefic host exclusion, opposite-palefic UNRESOLVED hold, and 5-star Nô Bộc CO-1 auxiliary UNRESOLVED hold, consistent with approved J2:725 sibling P2:that_sat:no_boc:2.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

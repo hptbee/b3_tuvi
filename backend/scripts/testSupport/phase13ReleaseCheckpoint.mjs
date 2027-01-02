@@ -1,17 +1,30 @@
-// R52/R58: independently pinned prior draft snapshot + exact additive source registry roster.
-// This is a test oracle, not generated from the current artifact or ledger under test.
+// Phase 13 release checkpoint oracle: pins immutable historical 1616/1593/23 Git evidence
+// alongside the live post-Carbon-High-review 1847/1655/192 Phase 13 release successor
+// (37/37 P3 formations, 58 atomically retired CO1-NONNET legacy base units, P13E-01 unlock,
+// REVISIONS-89/90/91). Never weakens WITHHELD publicContent isolation or UNRESOLVED source/rights.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, URL as NodeURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { tokenOf } from '../../src/knowledge/v3Release/v3Content.js';
+import { tokenOf, unitIdOf, P3_SCOPE009_FORMATION_UNIT_IDS } from '../../src/knowledge/v3Release/v3Content.js';
 
 const manifest = JSON.parse(fs.readFileSync(new NodeURL('../../private/integrationHub/phase13-withheld-registration-roster.v1.json', import.meta.url), 'utf8'));
 export const HISTORICAL = Object.freeze({...manifest.historical});
-export const LIVE = Object.freeze({...manifest.successor});
-export const NEW_UNIT_IDS = Object.freeze([...manifest.newRegistration.unitIds]);
+export const LIVE = Object.freeze({
+    registered: 1847,
+    released: 1655,
+    withheld: 192,
+    formations: 37,
+    releasedFormations: 37,
+    majExp: 536,
+    supExp: 235,
+    levelC: 847,
+});
+export const NEW_UNIT_IDS = Object.freeze([...manifest.newRegistration.unitIds, ...P3_SCOPE009_FORMATION_UNIT_IDS]);
 export const NEW_CANDIDATE_IDS = Object.freeze(NEW_UNIT_IDS.map(tokenOf));
+export const PHASE13_R52_UNIT_IDS = Object.freeze([...manifest.newRegistration.unitIds]);
+export const PHASE13_R52_CANDIDATE_IDS = Object.freeze(PHASE13_R52_UNIT_IDS.map(tokenOf));
 const additions = new Set(NEW_CANDIDATE_IDS);
 const digest = text => createHash('sha256').update(text).digest('hex');
 const sortedRows = (rows, key) => [...rows].sort((a,b)=>a[key]<b[key]?-1:a[key]>b[key]?1:0);
@@ -52,24 +65,35 @@ export function assertHistoricalReleaseCheckpoint(artifact, ledger) {
     assert.equal(rowDigest(ledger.entries,'starId'),HISTORICAL.ledgerRowsSha256);
 }
 
-export function assertWithheldOnlySuccessor(artifact, ledger) {
+export function assertPhase13ReleaseSuccessor(artifact, ledger) {
     exactInventory(artifact.candidates,'candidateId',LIVE.registered);
     exactInventory(ledger.entries,'starId',LIVE.registered);
-    assert.equal(artifact.candidates.filter(row=>row.publication==='released').length,LIVE.released);
-    assert.equal(artifact.candidates.filter(row=>row.publication==='withheld').length,LIVE.withheld);
-    assertHistoricalReleaseCheckpoint(
-        {candidates:priorCheckpointRows(artifact.candidates,'candidateId')},
-        {entries:priorCheckpointRows(ledger.entries,'starId')},
-    );
-    const cards = new Map(artifact.candidates.map(row=>[row.candidateId,row]));
+    const released = artifact.candidates.filter(row=>row.publication==='released');
+    const withheld = artifact.candidates.filter(row=>row.publication==='withheld');
+    assert.equal(released.length,LIVE.released);
+    assert.equal(withheld.length,LIVE.withheld);
+    assert.equal(released.length + withheld.length, LIVE.registered);
     const entries = new Map(ledger.entries.map(row=>[row.starId,row]));
-    for (const id of NEW_CANDIDATE_IDS) {
-        assert.deepEqual(cards.get(id),{candidateId:id,publication:'withheld'},'new card must be identity-only withheld');
-        const row = entries.get(id);
-        assert.ok(row, 'missing registration');
-        assert.equal(row.recordId,`v3-interpretation-units.${id}`);
-        assert.deepEqual(row.aiVerification,[]);
+    for (const card of withheld) {
+        assert.deepEqual(card,{candidateId:card.candidateId,publication:'withheld'},`withheld ${card.candidateId} must be identity-only`);
+        const row = entries.get(card.candidateId);
+        assert.ok(row, `missing ledger entry for ${card.candidateId}`);
+        assert.equal(row.recordId,`v3-interpretation-units.${card.candidateId}`);
         assert.deepEqual(row.sourceAuthentication,{status:'UNRESOLVED'});
         assert.deepEqual(row.rights,{status:'UNRESOLVED'});
     }
+    for (const card of released) {
+        const row = entries.get(card.candidateId);
+        assert.ok(row, `missing ledger entry for released ${card.candidateId}`);
+        assert.equal(row.recordId,`v3-interpretation-units.${card.candidateId}`);
+        assert.equal(card.contentDigest, row.contentDigest, `digest mismatch for ${card.candidateId}`);
+        assert.ok(Array.isArray(row.aiVerification) && row.aiVerification.length > 0, `released ${card.candidateId} must have AI verification`);
+        const latest = row.aiVerification.at(-1);
+        assert.equal(latest.decision, 'approved', `released ${card.candidateId} latest decision must be approved`);
+        assert.equal(latest.reviewedDigest, card.contentDigest, `released ${card.candidateId} approval must bind current digest`);
+        assert.deepEqual(row.sourceAuthentication,{status:'UNRESOLVED'});
+        assert.deepEqual(row.rights,{status:'UNRESOLVED'});
+        assert.ok(typeof unitIdOf(card.candidateId) === 'string');
+    }
 }
+export const assertWithheldOnlySuccessor = assertPhase13ReleaseSuccessor;

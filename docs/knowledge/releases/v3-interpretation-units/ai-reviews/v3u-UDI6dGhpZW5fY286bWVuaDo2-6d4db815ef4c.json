@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286bWVuaDo2",
+  "reviewedDigest": "6d4db815ef4c6867c23ab5eda4ffa4519fceeeeb9e582fac042e0275ff1018cb",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:18Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "servedUnder.decisions[0]; condition.items[1..2]; exclusion; J2-153; J2-147",
+          "text": "servedUnder cites MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585, conferring zero Mệnh D-1 or D-8/EX-4 authority on M3:menh:thien_co:12); critically, (1) on 100% of Mậu (戊) births at Sửu (branch 2, in 巳酉丑亥) Thiên Cơ carries Hóa Kỵ directly in Mệnh across all 5 D-3 profiles intersecting own-entry J2:147 ('加巨門羊陀火鈴忌，巳酉丑亥為下局，孤窮，縱有財官貴顯亦不耐久'), and (2) on 100% of Đinh (丁) births at Mùi (branch 8) Kình Dương sits directly in Mệnh triggering J2:147 ('見羊陀火鈴沖破，只宜經商巧藝'; female '淫賤偏房娼婢，否則傷夫克子'), yet exclusion: null serves 財官格 unconditionally."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; J2-147; J2-153",
+          "text": "relationNoticeVi mentions only the sibling '乙壬生人祿合格' subclause while omitting the deterministic Mậu@Sửu (Hóa Kỵ at 丑) and Đinh@Mùi (Kình Dương) collisions and all own-entry adverse Mệnh clauses in J2:147 ('下局，孤窮，縱有財官貴顯亦不耐久', '只宜經商巧藝', and female '淫賤偏房娼婢，否則傷夫克子', violating Rule E and OD-INTERP-02), as well as school brightness dispute B4D08/CR-05 (Tân Biên 丑未 得地 vs J2-153 陷地) and open D-1/DSP-29."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "servedUnder.decisions[0]; sourceRefs[0]",
+          "text": "servedUnder.decisions[0] and sourceRefs[0] (DECISION-RECORD:CT13) misattribute decision provenance for this Mệnh unit to MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585)."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for the first verdict of J2-153 ('丑未宮陷地，丙戊丁壬生人財官格，乙壬生人祿合格。'): citing inapplicable MDC-CT13/1#OD-CT13-02, the unit sets exclusion: null with zero LIVE_PEER relations even though 100% of Mậu@Sửu charts carry Thiên Cơ Hóa Kỵ at 丑 and 100% of Đinh@Mùi charts place Kình Dương in Mệnh, colliding directly with own-entry counter-clauses in J2:147 ('巳酉丑亥為下局，孤窮，縱有財官貴顯亦不耐久' and '見羊陀火鈴沖破，只宜經商巧藝'). relationNoticeVi omits these deterministic collisions, female J2:147 kin/status warnings under OD-INTERP-02, and school brightness dispute B4D08/D-1.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1d21d077-4ef4-4cbc-8f41-00c526a96e23 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3387900bb44c69248c771f87dcbc05017cd4925de5e31fc23a911b1b94e3c5a5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

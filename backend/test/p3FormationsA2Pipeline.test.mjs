@@ -306,8 +306,8 @@ test('N1 fix: applyD2Policy accepts exact bound fullDefinition for D2P-3 Tier-1 
     }
 });
 
-test('Phase A2 canonical release: 9 eligible formations + FD-P3-28 (10 total) are RELEASED, tai_loc_giap_ma:1 stays honestly WITHHELD (AI_NO_DECISION), zero leaks/Han, and OD-INTERP-01/02 chuyên quyền preserved', () => {
-    assert.equal(P3_FORMATION_UNIT_IDS.length, 30, '30-formation public pipeline (FD-P3-28 + 9 released Phase A2 + 11 Wave 12.1 pure Ming W1 + 5 Phase 9E-04 Scope-006/007 + 2 Phase 10F quan_loc + 1 Phase 12C W3-W1-COMBO_58 + 1 honestly withheld)');
+test('Phase A2 canonical release: all 10 Phase A2 formations + FD-P3-28 (11 total) are RELEASED (including Scope-009 tai_loc_giap_ma:1), zero leaks/Han, and OD-INTERP-01/02 chuyên quyền preserved', () => {
+    assert.equal(P3_FORMATION_UNIT_IDS.length, 37, '37-formation public pipeline (29 historical + 8 Scope-009 Carbon-High-approved)');
     const realInputs = readV3Inputs(V3_LIBRARY, ROOT);
     assert.equal(realInputs.revisionProblem, null);
     const { artifact, evaluation } = deriveV3Release(realInputs);
@@ -320,9 +320,7 @@ test('Phase A2 canonical release: 9 eligible formations + FD-P3-28 (10 total) ar
     assert.equal(pilotEval?.eligible, true);
     assert.equal(pilotArt?.publication, 'released');
 
-    const HONESTLY_WITHHELD = new Set(['P3:formation:tai_loc_giap_ma:1']);
     let releasedA2Count = 0;
-    let withheldA2Count = 0;
 
     for (const spec of A2_UNIT_SPECS) {
         const token = tokenOf(spec.unitId);
@@ -331,17 +329,10 @@ test('Phase A2 canonical release: 9 eligible formations + FD-P3-28 (10 total) ar
         const rec = packet.records.find((r) => r.starId === token);
         assert.ok(ev, `missing evaluation for ${spec.unitId}`);
         assert.equal(ev.checks.integrity, true, `${spec.unitId} integrity must pass`);
-        if (HONESTLY_WITHHELD.has(spec.unitId)) {
-            assert.equal(ev.eligible, false, `${spec.unitId} must stay honestly WITHHELD`);
-            assert.deepEqual(ev.reasons, ['AI_NO_DECISION'], `${spec.unitId} must have AI_NO_DECISION only`);
-            assert.equal(art?.publication, 'withheld');
-            withheldA2Count += 1;
-        } else {
-            assert.equal(ev.eligible, true, `${spec.unitId} must be legitimately RELEASED`);
-            assert.deepEqual(ev.reasons, [], `${spec.unitId} must have zero withholding reasons`);
-            assert.equal(art?.publication, 'released');
-            releasedA2Count += 1;
-        }
+        assert.equal(ev.eligible, true, `${spec.unitId} must be legitimately RELEASED`);
+        assert.deepEqual(ev.reasons, [], `${spec.unitId} must have zero withholding reasons`);
+        assert.equal(art?.publication, 'released');
+        releasedA2Count += 1;
         assert.ok(rec, `missing packet record for ${spec.unitId}`);
         assert.equal(rec.definition.sourceAuthentication, 'UNRESOLVED');
         assert.equal(rec.definition.rights, 'UNRESOLVED');
@@ -370,8 +361,7 @@ test('Phase A2 canonical release: 9 eligible formations + FD-P3-28 (10 total) ar
             assert.deepEqual(personalPredictionHits(t), [], `Rule G prediction hit in ${spec.unitId}`);
         }
     }
-    assert.equal(releasedA2Count, 9, 'expected exactly 9 released Phase A2 formations (+ FD-P3-28 = 10 total)');
-    assert.equal(withheldA2Count, 1, 'expected exactly 1 honestly withheld Phase A2 formation (tai_loc_giap_ma:1)');
+    assert.equal(releasedA2Count, 10, 'expected all 10 Phase A2 formations (+ FD-P3-28 = 11 total) released after Scope-009');
 
     // Critical OD-INTERP-01/02 check on combo_55 (Nhật Lệ Trung Thiên): chuyên quyền unsoftened + MIXED_FAVOURABLE_WITH_CAUTION / mixed
     const combo55Rec = packet.records.find((r) => r.starId === tokenOf('P3:formation:nhat_le_trung_thien:1'));
@@ -390,7 +380,7 @@ test('Phase A2 canonical release: 9 eligible formations + FD-P3-28 (10 total) ar
     const dg05 = packet.records.find((r) => r.starId === tokenOf('P3:formation:phu_bat_cung_chu:1')).publicContent;
     assert.ok(dg05.conditionVi.includes('Quân Thần Khánh Hội'), 'dinggui-05 must disclose co-residence Quân Thần Khánh Hội caveat');
     const df03 = packet.records.find((r) => r.starId === tokenOf('P3:formation:tai_loc_giap_ma:1')).publicContent;
-    assert.ok(df03.conditionVi.includes('Sinh Vượng') && df03.conditionVi.includes('chưa được mã hóa'), 'dingfu-03 must disclose non-gating grade clause');
+    assert.ok(df03.conditionVi.includes('Sinh Vượng') && /chưa (?:được )?mã hóa/.test(df03.conditionVi), 'dingfu-03 must disclose non-gating grade clause');
     const df05 = packet.records.find((r) => r.starId === tokenOf('P3:formation:nhat_nguyet_chieu_bich:1')).publicContent;
     assert.ok(df05.conditionVi.includes('Sửu') && df05.conditionVi.includes('Mùi'), 'dingfu-05 must disclose Sửu/Mùi Mộ Khố geometry');
 });
@@ -650,14 +640,14 @@ test('Live HTTP POST /api/released-interpretations/v3 serves ALL 10 publicly rel
         assert.deepEqual(peer.cohostStarIds, ctrl.expectedCohosts, `F1 ${ctrl.formationName} on ${ctrl.selection.starId} must preserve primary host star in cohostStarIds`);
     }
 
-    // Honestly withheld tai_loc_giap_ma:1 MUST NOT be served on its positive ENGINE_CAST witness
+    // Scope-009 Carbon-High-approved tai_loc_giap_ma:1 now serves cleanly on its positive ENGINE_CAST witness
     const df03Spec = A2_UNIT_SPECS.find((s) => s.unitId === 'P3:formation:tai_loc_giap_ma:1');
     for (const starId of df03Spec.positivePeerStars) {
         const body = await postV3(df03Spec.positiveWitness, { starId, palaceId: df03Spec.palaceId });
         assert.equal(
             body.interpretations.some((i) => i.regime === 'formation_peer' && i.formationName === df03Spec.formationName),
-            false,
-            `Honestly withheld Tài Lộc Giáp Mã must never be served on ${starId}`
+            true,
+            `Scope-009 approved Tài Lộc Giáp Mã should serve on ${starId}`
         );
     }
 });

@@ -1,0 +1,77 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDo0",
+  "reviewedDigest": "8f73400ae8aaf5d879dc61b3e858af0b0a4f32fa45737eee796e9a51602e369d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; sourceRefs",
+          "text": "relationNoticeVi paraphrases uncited Tử Vi male verse J2-138 ('紫微辰戌遇破軍，富而不貴有虛名' under '紫微入男命吉兇訣'), which is absent from sourceRefs and MAJOR-CT13-UNITS, while omitting its 男命 scope and interpolating 'xung chiếu' as textual wording."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "exclusion; publicContent.exclusionVi",
+          "text": "Across all 10 birth stems at Thìn/Tuất (閑宮 for Thiên Tướng in J2-58, with Phá Quân always opposite and Kình Dương or Đà La deterministically in Mệnh on Ất-Thìn, Tân-Tuất, Bính/Mậu-Thìn, Nhâm-Tuất), exclusion: null serves 財官格 unconditionally even where own-section female J2-326 or co-host Tử Vi J2-137/J2-138 applies."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Describing J2-138's explicit adverse rank/reputation judgement '富而不貴有虛名' ('giàu mà không quý, có hư danh') as merely 'nêu góc nhìn dè dặt' euphemises and softens classical adverse polarity in violation of OD-INTERP-01 and OD-INTERP-02."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi; sourceRefs",
+          "text": "Asserts content from an uncited Tử Vi poem (J2-138) not included in sourceRefs ('DECISION-RECORD:CT13', 'J2-316', 'MAJOR-CT13-UNITS')."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.attributionVi; sourceRefs",
+          "text": "sourceRefs and attributionVi ('mục sao Thiên Tướng') omit J2-138 / mục sao Tử Vi despite relationNoticeVi relying directly on J2-138."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected P2:thien_tuong:menh:4 (J2-316 '辰戌宮得地，與紫微同度，財官格', favourable). relationNoticeVi relies on uncited Tử Vi male verse J2-138 ('紫微辰戌遇破軍，富而不貴有虛名', absent from sourceRefs and MAJOR-CT13-UNITS), omits its 男命 scope, and euphemises '富而不貴有虛名' as 'nêu góc nhìn dè dặt' (OD-INTERP-01/02), while exclusion: null leaves deterministic Kình/Đà + opposite Phá Quân counter-clauses (J2-326, J2-137) ungated.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

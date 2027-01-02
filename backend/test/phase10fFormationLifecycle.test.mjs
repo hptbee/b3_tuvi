@@ -63,12 +63,12 @@ assert.ok(AUTHORITY, 'Expected live domain authority capability');
 const EXEC = createPublishedP2Executor(ROOT, { capability: AUTHORITY });
 const RELEASE_DOC = JSON.parse(readLf('backend/src/knowledge/v3Release/v3-release.v1.json'));
 
-test('P10F-01: all 30 registered P3 formations (29 existing + 1 Phase 12C W3-W1-COMBO_58) align across registries, lifecycle metadata, dynamic engine, and strict prose hygiene', () => {
-  assert.equal(P3_FORMATION_UNIT_IDS.length, 30);
-  assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 30);
+test('P10F-01: all 37 registered P3 formations align across registries, lifecycle metadata, dynamic engine, and strict prose hygiene', () => {
+  assert.equal(P3_FORMATION_UNIT_IDS.length, 37);
+  assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 37);
 
   const records = deriveP3FormationRecords(readLf);
-  assert.equal(records.length, 30);
+  assert.equal(records.length, 37);
 
   const sampleChart = cast(1970, 1, 16, 2, 1);
   const sampleHandle = prep(sampleChart);
@@ -102,13 +102,13 @@ test('P10F-01: all 30 registered P3 formations (29 existing + 1 Phase 12C W3-W1-
   assert.equal(hygiene.offenders.length, 0, `Hygiene offenders: ${JSON.stringify(hygiene.offenders)}`);
 });
 
-test('P10F-01: P3:formation:tai_loc_giap_ma:1 remains strictly WITHHELD in committed v3-release.v1.json', () => {
+test('P10F-01: P3:formation:tai_loc_giap_ma:1 is legitimately RELEASED under Scope-009 Carbon High editorial approval', () => {
   const cid = tokenOf('P3:formation:tai_loc_giap_ma:1');
   const item = RELEASE_DOC.candidates.find((c) => c.candidateId === cid);
   assert.ok(item, 'tai_loc_giap_ma:1 must be registered in v3-release.v1.json');
-  assert.equal(item.publication, 'withheld');
-  assert.equal(item.publicContent, undefined);
-  assert.equal(item.contentDigest, undefined);
+  assert.equal(item.publication, 'released');
+  assert.ok(item.publicContent);
+  assert.equal(item.contentDigest, '5bac434b5dee255daad9133703136018b1f1553dfa7701417c63e7d080469917');
 });
 
 test('P10F-01 / P10F-04: Priority-4 quan_loc P3 formations fire on Tết 2027 witnesses, miss on adjacent near-misses, keep thai_am-only peer stars, and never overlap Mệnh anchors', () => {

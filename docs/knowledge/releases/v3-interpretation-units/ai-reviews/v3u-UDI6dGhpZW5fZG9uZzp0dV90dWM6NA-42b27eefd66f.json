@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzp0dV90dWM6NA",
+  "reviewedDigest": "42b27eefd66f693ff0d1654f3b424484c120844455fcf5c2e840e93f0c6d04ed",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:16:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "sourceRefs",
+          "text": "sourceRefs cites J2-610 (which ends mid-sentence at a trailing comma with no malefic clause) and omits continuation line J2-611 (在寅宮加吉星有三子，加羊陀火鈴空劫見刑克，子少送終。), where the Thiên Đồng Tử Tức entry's six-malefic exclusion tail actually resides."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "condition; exclusion; publicContent.paragraphs[0]; publicContent.conditionVi",
+          "text": "publicContent.paragraphs[0] restricts applicability to Tý ('tại cung Tý, tách riêng trường hợp cung Ngọ'), whereas condition and conditionVi ('Chỉ áp dụng khi sao Thiên Đồng đồng cung với sao Thái Âm tại cung Tử Tức') omit the Tý branch predicate and instead place Ngọ (branchIds=[7]) in exclusion (returning EXCLUDED rather than DOES_NOT_APPLY at Ngọ)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.polarity",
+          "text": "Inflates the bare child-count clause J2-610 太陰同五人 ('luận có năm người con', which carries no auspicious qualifier such as 有貴 or 易養, unlike solo 天同廟旺五子有貴) from 'neutral' to 'favourable'."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_dong:tu_tuc:4 (J2-610 太陰同五人): omits continuation line J2-611 (where the Thiên Đồng entry's six-malefic exclusion tail 加羊陀火鈴空劫見刑克，子少送終 resides) from sourceRefs, inflates bare child-count 太陰同五人 from 'neutral' to 'favourable', and mismatches paragraphs[0]'s Tý-only condition against condition/conditionVi by encoding the Ngọ carve-out as EXCLUDED instead of DOES_NOT_APPLY.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ed6aca4f-b7f9-4100-8e6b-daf7aea54559 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=333a91e9512d9d020e8d082761f5d2d9ab02f32ec403812b800e20419110020d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

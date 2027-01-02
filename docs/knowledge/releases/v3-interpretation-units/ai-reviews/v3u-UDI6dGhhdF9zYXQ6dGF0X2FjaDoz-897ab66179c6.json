@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6dGF0X2FjaDoz",
+  "reviewedDigest": "897ab66179c686311870fe2be4a5a4eb24333d9d0a079f7e24e5c552b8f6a05f",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "servedUnder / publicContent.relationNoticeVi",
+          "text": "Serves the contested Sửu/Mùi pair (e.g. on live charts 1986-02-05 h=2 and 1991-12-15 h=0) without binding MDC-P2SETS/1#P2-RECIPROCAL (RC-B) and while misstating runtime co-host display behavior in relationNoticeVi."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:676 vs J2:670 / servedUnder / sourceRefs / publicContent.relationNoticeVi",
+          "text": "Thất Sát + Liêm Trinh in Tật Ách (J2:676 ‘廉貞同主目疾’ [unfavourable] vs J2:670 ‘七殺破軍天府同災少’ [favourable]) is explicitly one of the five hard reciprocal polarity conflicts governed by MDC-P2SETS/1#P2-RECIPROCAL (Statement S9, RC-B REPORT_BOTH / CONTESTED). P2:that_sat:tat_ach:3 omits MDC-P2SETS/1#P2-RECIPROCAL from servedUnder, omits J2-670 from sourceRefs, conceals both J2:670’s directly opposing ‘災少’ clause and J2:676’s trailing intensifying clause ‘加擎羊四肢有傷殘’ (Rule D), and misleadingly implies in relationNoticeVi that co-host readings are shown side-by-side when OD-UX-01 filters strictly by selected starId."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:that_sat:tat_ach:3 (J2:676 ‘廉貞同主目疾’) on disputes_and_gaps (HIGH) and conditional_applicability (MEDIUM). Thất Sát + Liêm Trinh in Tật Ách (J2:676 vs J2:670 ‘七殺…同災少’) is one of the five hard reciprocal polarity conflicts under MDC-P2SETS/1#P2-RECIPROCAL (RC-B), yet this unit omits P2-RECIPROCAL and J2-670, fails to present the contested favourable reciprocal or J2:676’s trailing ‘加擎羊四肢有傷殘’, and misstates OD-UX-01 co-host display in relationNoticeVi.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

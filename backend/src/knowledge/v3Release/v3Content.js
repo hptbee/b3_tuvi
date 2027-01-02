@@ -359,6 +359,35 @@ export const SUPPORTING_J1_SUP_P13F_UNIT_IDS=Object.freeze([
 ]);
 // P3 formation interpretation units governed under MDC-D2/1 (D2-STRUCT, D2-DIGEST, D2-UNIT) [+ MDC-D2P3/1#D2P-3 for Tier-1] and release policy V2; registered WITHHELD until independently approved.
 const P3_MAJOR_STAR_PEERS=Object.freeze(['tu_vi','thien_co','thai_duong','vu_khuc','thien_dong','liem_trinh','thien_phu','thai_am','tham_lang','cu_mon','thien_tuong','thien_luong','that_sat','pha_quan']);
+// Additive Phase 13G Scope-009 formation units (8 adopted Category-C formations: 7 net-new + tai_loc_giap_ma:1 Scope-009 successor).
+export const P3_SCOPE009_FORMATION_UNIT_IDS=Object.freeze([
+ 'P3:formation:co_nguyet_dong_luong:1',
+ 'P3:formation:thach_trung_an_ngoc:1',
+ 'P3:formation:minh_loc_am_loc_w1:1',
+ 'P3:formation:that_sat_trieu_dau:1',
+ 'P3:formation:loc_ma_giao_tri:1',
+ 'P3:formation:nhat_nguyet_tinh_minh:1',
+ 'P3:formation:nhat_nguyet_dong_lam:1'
+]);
+export const P3_SCOPE009_ALL_FORMATION_UNIT_IDS=Object.freeze([
+ 'P3:formation:co_nguyet_dong_luong:1',
+ 'P3:formation:tai_loc_giap_ma:1',
+ 'P3:formation:thach_trung_an_ngoc:1',
+ 'P3:formation:minh_loc_am_loc_w1:1',
+ 'P3:formation:that_sat_trieu_dau:1',
+ 'P3:formation:loc_ma_giao_tri:1',
+ 'P3:formation:nhat_nguyet_tinh_minh:1',
+ 'P3:formation:nhat_nguyet_dong_lam:1'
+]);
+export const P3_SCOPE009_FORMATION_PEER_STARS=Object.freeze({
+ 'P3:formation:co_nguyet_dong_luong:1':Object.freeze(['thien_co','thai_am','thien_dong','thien_luong']),
+ 'P3:formation:thach_trung_an_ngoc:1':Object.freeze(['cu_mon']),
+ 'P3:formation:minh_loc_am_loc_w1:1':Object.freeze(['loc_ton','hoa_loc',...P3_MAJOR_STAR_PEERS]),
+ 'P3:formation:that_sat_trieu_dau:1':Object.freeze(['that_sat']),
+ 'P3:formation:loc_ma_giao_tri:1':Object.freeze(['thien_ma']),
+ 'P3:formation:nhat_nguyet_tinh_minh:1':Object.freeze(['thai_duong']),
+ 'P3:formation:nhat_nguyet_dong_lam:1':Object.freeze(['thai_duong'])
+});
 export const P3_FORMATION_UNIT_IDS=Object.freeze([
  'P3:formation:phiem_thuy_dao_hoa:1',
  'P3:formation:cu_nhat_dong_cung:1',
@@ -389,7 +418,8 @@ export const P3_FORMATION_UNIT_IDS=Object.freeze([
  'P3:formation:nhat_nguyet_tat_ach_menh:1',
  'P3:formation:minh_chau_xuat_hai_quan_loc:1',
  'P3:formation:nguyet_lang_thien_mon_quan_loc:1',
- 'P3:formation:kinh_da_giap_menh:1'
+ 'P3:formation:kinh_da_giap_menh:1',
+ ...P3_SCOPE009_FORMATION_UNIT_IDS
 ]);
 export const P3_FORMATION_PEER_STARS=Object.freeze({
  'P3:formation:phiem_thuy_dao_hoa:1':Object.freeze(['tham_lang','liem_trinh']),
@@ -421,37 +451,8 @@ export const P3_FORMATION_PEER_STARS=Object.freeze({
  'P3:formation:nhat_nguyet_tat_ach_menh:1':Object.freeze(['thai_duong','thai_am']),
  'P3:formation:minh_chau_xuat_hai_quan_loc:1':Object.freeze(['thai_am']),
  'P3:formation:nguyet_lang_thien_mon_quan_loc:1':Object.freeze(['thai_am']),
- 'P3:formation:kinh_da_giap_menh:1':Object.freeze(['loc_ton','kinh_duong','da_la','hoa_ky'])
-});
-// Additive Phase 13G Scope-009 formation candidates (staged WITHHELD pending independent Carbon High editorial review;
-// NOT added to P3_FORMATION_UNIT_IDS / V3_UNIT_IDS until release integration).
-export const P3_SCOPE009_FORMATION_UNIT_IDS=Object.freeze([
- 'P3:formation:co_nguyet_dong_luong:1',
- 'P3:formation:thach_trung_an_ngoc:1',
- 'P3:formation:minh_loc_am_loc_w1:1',
- 'P3:formation:that_sat_trieu_dau:1',
- 'P3:formation:loc_ma_giao_tri:1',
- 'P3:formation:nhat_nguyet_tinh_minh:1',
- 'P3:formation:nhat_nguyet_dong_lam:1'
-]);
-export const P3_SCOPE009_ALL_FORMATION_UNIT_IDS=Object.freeze([
- 'P3:formation:co_nguyet_dong_luong:1',
- 'P3:formation:tai_loc_giap_ma:1',
- 'P3:formation:thach_trung_an_ngoc:1',
- 'P3:formation:minh_loc_am_loc_w1:1',
- 'P3:formation:that_sat_trieu_dau:1',
- 'P3:formation:loc_ma_giao_tri:1',
- 'P3:formation:nhat_nguyet_tinh_minh:1',
- 'P3:formation:nhat_nguyet_dong_lam:1'
-]);
-export const P3_SCOPE009_FORMATION_PEER_STARS=Object.freeze({
- 'P3:formation:co_nguyet_dong_luong:1':Object.freeze(['thien_co','thai_am','thien_dong','thien_luong']),
- 'P3:formation:thach_trung_an_ngoc:1':Object.freeze(['cu_mon']),
- 'P3:formation:minh_loc_am_loc_w1:1':Object.freeze(['loc_ton','hoa_loc',...P3_MAJOR_STAR_PEERS]),
- 'P3:formation:that_sat_trieu_dau:1':Object.freeze(['that_sat']),
- 'P3:formation:loc_ma_giao_tri:1':Object.freeze(['thien_ma']),
- 'P3:formation:nhat_nguyet_tinh_minh:1':Object.freeze(['thai_duong']),
- 'P3:formation:nhat_nguyet_dong_lam:1':Object.freeze(['thai_duong'])
+ 'P3:formation:kinh_da_giap_menh:1':Object.freeze(['loc_ton','kinh_duong','da_la','hoa_ky']),
+ ...P3_SCOPE009_FORMATION_PEER_STARS
 });
 // Clean-slate additive r2 Phá Quân × Mệnh successor units (P2M3:pha_quan:menh:25..29), keeping historical :04a/:05/:07/:12/:14 untouched and WITHHELD.
 export const PHA_QUAN_MENH_R2_UNIT_IDS=Object.freeze(['25','26','27','28','29'].map(n=>`P2M3:pha_quan:menh:${n}`));

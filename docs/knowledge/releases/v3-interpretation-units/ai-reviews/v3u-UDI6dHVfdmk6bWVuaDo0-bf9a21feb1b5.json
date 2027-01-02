@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6bWVuaDo0",
+  "reviewedDigest": "bf9a21feb1b5548a6417fc191af6322fb6280a114884b3d6cf0c4b0af17131b0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "condition; exclusion; publicContent.exclusionVi",
+          "text": "On Ất and Tân charts at Mão/Dậu, unreleased co-host Tham Lang row J2-274 ('卯酉宮利益，與紫微同度，見火星貴，乙辛己生人宜之，財官格') asserts pure favourable 財官格 against J2-130's mixed '貴不耐久'; on Giáp-Mão and Canh-Dậu Kình Dương sits deterministically in Mệnh (and opposite Mệnh on Giáp-Dậu / Canh-Mão) triggering male J2-137; and on 100% of female Mão/Dậu charts Thất Sát and Phá Quân sit in tam hợp triggering J2-142 ('若逢殺破來沖破，衣祿盈余淫巧容'), with zero exclusion or peer gating."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Omits co-host Tham Lang's contrasting J2-274 財官格 verdict on Ất/Tân (MX-01 / DSP-22), omits deterministic Giáp/Canh Kình Dương placement triggering male J2-137 ('壽不長…只好空門禮梵王'), and omits female J2-142 ('衣祿盈余淫巧容') where 殺破 always sit in tam hợp at Mão/Dậu (Rule D, Rule E, OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:tu_vi:menh:4 (J2-130 '卯酉宮貪狼同度，乙辛甲庚生人貴不耐久', mixed). Unencoded and undisclosed conflicts hold across every served stem/sex subset: co-host Tham Lang J2-274 gives pure favourable 財官格 on Ất/Tân, Giáp/Canh deterministically place Kình Dương in Mệnh/xung chiếu implicating J2-137, and 殺破 always sit in tam hợp on female Mão/Dậu charts implicating J2-142.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

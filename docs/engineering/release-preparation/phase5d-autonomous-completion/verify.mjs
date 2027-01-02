@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PALACE_FUNCTION_ORDER } from '../../../../backend/src/engine/palaceCatalog.js';
 import { canonicalJson, sha256Hex } from '../../../../backend/src/knowledge/stars/starContent.js';
 import { P3_FORMATION_UNIT_IDS, V3_LIBRARY_ID, tokenOf } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
+import { RETIRED_BY_SUCCESSOR } from '../../../../backend/src/knowledge/v3Release/v3Policy.js';
 import { defaultV3Release } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import { validateRegistry } from '../../../../backend/scripts/runTests.mjs';
 import {
@@ -149,11 +150,27 @@ export function verifyEditorialBundles(bundles, candidates, ledgerEntries) {
       }
     }
     const isRevised = isLegitimatelyRevisedFromHistoricalDigest(entry, item, matches[0]);
+    const successorUnitId = Object.hasOwn(RETIRED_BY_SUCCESSOR, unitId) ? RETIRED_BY_SUCCESSOR[unitId] : null;
+    const isRetiredByCO1Successor = Boolean(
+      successorUnitId
+      && matches[0].publication === 'withheld'
+      && (() => {
+        const succToken = tokenOf(successorUnitId);
+        const succCand = candidates.find((c) => c?.candidateId === succToken);
+        const succEntry = ledgerEntries.find((e) => e?.starId === succToken);
+        return succCand?.publication === 'released'
+          && isLegitimatelyPromotedLedgerEntry(succEntry, succCand)
+          && Array.isArray(entry.aiVerification)
+          && entry.aiVerification.length > 0
+          && entry.aiVerification.at(-1)?.decision === 'approved'
+          && entry.aiVerification.at(-1)?.reviewedDigest === entry.contentDigest;
+      })(),
+    );
     if (['contentDigest', 'sourceRevision', 'editorialVersion'].some((key) =>
       typeof item[key] !== 'string' || !SHA256.test(item[key]) || (!isRevised && entry[key] !== item[key]))) {
       throw new Error(`PHASE5D_DIGEST_MISMATCH:${unitId}`);
     }
-    if (!isPromoted && !isRevised && (!Array.isArray(entry.aiVerification) || entry.aiVerification.length !== 0)) {
+    if (!isPromoted && !isRevised && !isRetiredByCO1Successor && (!Array.isArray(entry.aiVerification) || entry.aiVerification.length !== 0)) {
       throw new Error(`PHASE5D_UNEXPECTED_AI_VERIFICATION:${unitId}`);
     }
     if (entry.sourceAuthentication?.status !== 'UNRESOLVED' || entry.rights?.status !== 'UNRESOLVED') {

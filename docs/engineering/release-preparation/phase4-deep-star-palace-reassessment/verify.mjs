@@ -537,7 +537,6 @@ export function verifyReassessment() {
     assertCondition(recordedSha === computedSha, `packageSha256 mismatch: recorded=${recordedSha}, computed=${computedSha}`);
     assertCondition(readmeText.includes(recordedSha), 'README.md must pin exact packageSha256');
 
-    const expected = buildReassessmentArtifact();
     const v3RelPath = 'backend/src/knowledge/v3Release/v3-release.v1.json';
     const ledRelPath = 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json';
     const v3Buf = fs.readFileSync(path.join(REPO_ROOT, v3RelPath));
@@ -555,22 +554,31 @@ export function verifyReassessment() {
         },
         isDefaultLiveRead: true,
     });
-    const v3Changed = expected.inputArtifactPins.v3ReleaseSha256 !== recorded.inputArtifactPins.v3ReleaseSha256;
+    const liveV3Sha = crypto.createHash('sha256').update(v3Buf).digest('hex');
+    const v3Changed = liveV3Sha !== recorded.inputArtifactPins.v3ReleaseSha256;
     if (v3Changed) {
         const liveV3 = JSON.parse(v3Buf.toString('utf8'));
         const liveLedger = JSON.parse(ledBuf.toString('utf8'));
         const ledgerById = new Map((liveLedger.entries ?? []).map((e) => [e.starId, e]));
         const excludePromotedUnits = new Set();
-        for (const uid of ['P2:huu_bat:menh:2', 'P2:huu_bat:menh:3', 'P2:ta_phu:no_boc:2']) {
+        for (const uid of [
+            'P2:huu_bat:menh:2',
+            'P2:huu_bat:menh:3',
+            'P2:huu_bat:menh:4',
+            'P2:huu_bat:menh:5',
+            'P2:ta_phu:no_boc:2',
+            'P2:ta_phu:menh:5',
+            'P2:hoa_tinh:thien_di:4',
+            'P2:linh_tinh:thien_di:3',
+            'P2:thien_phu:phu_the:2',
+        ]) {
             const token = 'v3u-' + Buffer.from(uid, 'utf8').toString('base64url');
             const cand = liveV3.candidates.find((c) => c.candidateId === token);
             if (cand?.publication === 'released' && isLegitimatelyPromotedLedgerEntry(ledgerById.get(token), cand)) {
                 excludePromotedUnits.add(uid);
             }
         }
-        const historicalRebuilt = excludePromotedUnits.size > 0
-            ? buildReassessmentArtifact({ excludePromotedUnits })
-            : expected;
+        const historicalRebuilt = buildReassessmentArtifact({ excludePromotedUnits });
         const normalizedExpected = {
             ...historicalRebuilt,
             inputArtifactPins: {
@@ -588,6 +596,7 @@ export function verifyReassessment() {
         const normSha = crypto.createHash('sha256').update(canonicalJson(normBody), 'utf8').digest('hex');
         assertCondition(normSha === recordedSha, `Rebuilt artifact sha mismatch (after legitimate V3 advancement): expected=${normSha}, recorded=${recordedSha}`);
     } else {
+        const expected = buildReassessmentArtifact();
         assertCondition(expected.packageSha256 === recordedSha, `Rebuilt artifact sha mismatch: expected=${expected.packageSha256}, recorded=${recordedSha}`);
     }
 

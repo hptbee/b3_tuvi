@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6bWVuaDo4",
+  "reviewedDigest": "008a143297ed9097e715cd22f5cd636924b1ee6f170e6d6867efab93e1a8f98a",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "condition; exclusion; publicContent.conditionVi",
+          "text": "Serves favourable J2-134 ('丑未宮入廟與破軍同度，乙己甲庚丁壬生人財官格') unconditionally (exclusion: null, no co-released opposing peer) on Sửu/Mùi charts — the only two palaces where Tử Vi and Phá Quân ever co-locate — even though unreleased own-section opening prose J2-127 ('與破軍同為胥吏', petty clerk) unconditionally co-applies on 100% of served charts in direct conflict with 財官格, and Kình Dương (Đinh/Kỷ-Mùi) or Đà La (Giáp-Sửu, Canh-Mùi) sits deterministically in Mệnh."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Completely omits the unconditional intra-section contradiction with J2-127 ('與破軍同為胥吏', MX-02) on every Tử Vi + Phá Quân chart, omits co-host Phá Quân's divergent Sửu/Mùi row J2-372 ('丑未宮旺地與紫微同度，丙戊乙生人財官格', agreeing only on Ất and grading 旺地 vs 入廟), and omits deterministic Kình/Đà placement implicating J2-137 (Rule D, Rule E, OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:tu_vi:menh:8 (J2-134 '丑未宮入廟與破軍同度，乙己甲庚丁壬生人財官格', favourable). Unreleased J2-127 ('與破軍同為胥吏') in the exact same Tử Vi section co-applies on 100% of Sửu/Mùi Tử Vi + Phá Quân charts in direct conflict with 財官格, co-host Phá Quân J2-372 agrees only on stem Ất, and four served stem-branch cells deterministically place Kình Dương or Đà La in Mệnh, with zero gating or disclosure.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6NQ",
+  "reviewedDigest": "15df8915b7c07c797e0e4d918c1f3e213353f6919664d51ccc58b616bc4e7a30",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:16:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "sourceRefs",
+          "text": "sourceRefs cites only continuation line J2-804 (紫微同先勞後逸，末年方如意遂心，女人單居福德，則必為娼婢。) and omits J2-803 (七殺入廟享福，陷地加羊陀火鈴勞心費力，武曲同欠安，廉貞同辛勤，). Because J2-804 continues the sentence opened on J2-803 after a comma, the sole cited classical line J2-804 does not even contain the host star name 七殺 (Thất Sát) or any malefic clause, leaving publicContent's attribution to solo Thất Sát unsupported by the cited J2 span alone."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:that_sat:phuc_duc:5 (J2-804 女人單居福德，則必為娼婢): while the unsoftened unfavourable rendering and Rule G historical framing comply with OD-INTERP-02, sourceRefs cites only continuation line J2-804 and omits J2-803 (七殺入廟享福...), so the sole cited classical line does not even name 七殺 (Thất Sát) or contain the entry's malefic clause.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ed6aca4f-b7f9-4100-8e6b-daf7aea54559 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=333a91e9512d9d020e8d082761f5d2d9ab02f32ec403812b800e20419110020d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

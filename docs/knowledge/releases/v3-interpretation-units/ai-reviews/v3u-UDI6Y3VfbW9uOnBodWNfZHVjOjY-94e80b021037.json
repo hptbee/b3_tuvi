@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjY",
+  "reviewedDigest": "94e80b021037e7d0fafe9722ab9f5d8b19146767a58858430c24ee8d4dbfb301",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:16:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; sourceRefs",
+          "text": "Juan 2 contains a direct hard intratextual polarity contradiction (CSI-D-065) on Cự Môn + Thiên Đồng in Phúc Đức (Sửu/Mùi): J2-801 (Cự Môn entry) states 天同同享福 (favourable), whereas J2-796 (Thiên Đồng entry in the same Phúc Đức section, published as P2:thien_dong:phuc_duc:4) states 巨門同多憂少喜 (unfavourable). Because star-selection UX (OD-UX-01, Policy §7) serves only starId='cu_mon' readings when Cự Môn is selected, omitting J2-796 from sourceRefs and publicContent.relationNoticeVi silently hides the opposing adverse classical reading (violating Rubric disputes_and_gaps and Policy Rules D & E / OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:cu_mon:phuc_duc:6 (J2-801 天同同享福): while the Cự Môn + Thiên Đồng condition and six-malefic/CO-1 exclusions match the AST, publicContent.relationNoticeVi and sourceRefs omit the direct hard reciprocal contradiction in J2-796 (天同...巨門同多憂少喜, unfavourable). Under OD-UX-01 per-star selection, failing to disclose the opposing unfavourable reciprocal clause hides an adverse classical reading on the same placement.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ed6aca4f-b7f9-4100-8e6b-daf7aea54559 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=333a91e9512d9d020e8d082761f5d2d9ab02f32ec403812b800e20419110020d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

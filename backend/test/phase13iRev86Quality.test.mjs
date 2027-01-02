@@ -50,7 +50,7 @@ test('1: REVISIONS-86 canonical inventory (60 revisions, exact V3-QA-1443..1502)
   assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1593);
+  assert.equal(released.length, LIVE.released);
   assert.equal(withheld.length, LIVE.withheld);
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);

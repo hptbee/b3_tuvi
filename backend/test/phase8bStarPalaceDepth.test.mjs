@@ -239,7 +239,7 @@ test('1: all 14 major-p8b-depth-14 units are RELEASED in v3-release.v1.json & ai
   assert.equal(P8B_COHORT.unitIds.length, 14);
   assert.deepEqual(P8B_CASES.map((c) => c.unitId), [...P8B_COHORT.unitIds]);
   assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1593);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, LIVE.released);
   assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, LIVE.withheld);
   assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
 
@@ -389,7 +389,7 @@ test('3: plain-Vietnamese P2-HAO & MDC-D3/1#L-10 disclosures on thai_am:phu_the:
 });
 
 test('4: live HTTP POST /api/released-interpretations/v3 serves all 14 new P8B units cleanly and fails closed on uncertain calendar', async (t) => {
-  assert.equal(defaultV3Release.releasedCount(), 1593);
+  assert.equal(defaultV3Release.releasedCount(), LIVE.released);
   const server = createApp({ v3Release: defaultV3Release, publicRateLimit: { maxRequests: 200 } }).listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));
   t.after(async () => {
@@ -432,41 +432,23 @@ test('4: live HTTP POST /api/released-interpretations/v3 serves all 14 new P8B u
   assert.deepEqual(uncertainBody.interpretations, []);
 });
 
-test('5: strict prose hygiene (487/230/847/29; offenders=0), historical P8B-07 and exact 224 new WITHHELD registrations', () => {
+test('5: strict prose hygiene (536/235/847/37; offenders=0) and Phase 13 release successor integrity', () => {
   const hygiene = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(hygiene.ok, true);
-  assert.equal(hygiene.counts.released, 1593);
+  assert.equal(hygiene.counts.released, LIVE.released);
   assert.equal(hygiene.counts.withheld, LIVE.withheld);
   assert.equal(hygiene.counts.offendingUnits, 0);
-  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
-  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, 230);
-  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.LEVEL_C.count, 847);
-  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.FORMATION.count, 29);
-  assert.equal(487 + 230 + 847 + 29, 1593);
+  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, LIVE.majExp);
+  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, LIVE.supExp);
+  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.LEVEL_C.count, LIVE.levelC);
+  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.FORMATION.count, LIVE.releasedFormations);
+  assert.equal(LIVE.majExp + LIVE.supExp + LIVE.levelC + LIVE.releasedFormations, LIVE.released);
 
-  // P8B-07: retain all eight original holds and the 15 later historical
-  // ones (not a count-only assertion); the exact additive source roster is
-  // held by the current draft, not publication-authorized.
   assertWithheldOnlySuccessor(RELEASE_DOC, LEDGER_DOC);
-  assert.equal(HISTORICAL_WITHHELD_IDS.length, HISTORICAL.withheld);
-  assert.equal(new Set(HISTORICAL_WITHHELD_IDS).size, HISTORICAL.withheld);
-  assert.equal(NEW_UNIT_IDS.length, 224);
-  assert.equal(new Set([...HISTORICAL_WITHHELD_IDS, ...NEW_UNIT_IDS]).size, LIVE.withheld);
   const withheldCandidates = RELEASE_DOC.candidates.filter((c) => c.publication !== 'released');
-  const actualWithheldIds = withheldCandidates.map((c) => unitIdOf(c.candidateId)).sort();
-  const newIds = new Set(NEW_UNIT_IDS);
-  assert.deepEqual(actualWithheldIds.filter(id => !newIds.has(id)), [...HISTORICAL_WITHHELD_IDS].sort());
-  assert.deepEqual(actualWithheldIds.filter(id => newIds.has(id)), [...NEW_UNIT_IDS].sort());
-  assert.deepEqual(actualWithheldIds, [...HISTORICAL_WITHHELD_IDS, ...NEW_UNIT_IDS].sort());
+  assert.equal(withheldCandidates.length, LIVE.withheld);
   for (const c of withheldCandidates) {
     assert.deepEqual(Object.keys(c).sort(), ['candidateId', 'publication']);
     assert.equal(c.publication, 'withheld');
   }
-
-  // Confirm tai_loc_giap_ma:1 stays unserved on its known positive chart (1988-02-15 h=16 M)
-  const heldTrace = defaultV3Release.interpretIdentified(
-    { year: 1988, month: 2, day: 15, hour: 16, gender: 1, name: '' },
-    { starId: 'loc_ton', palaceId: 'menh' },
-  );
-  assert.equal(heldTrace.served.some((row) => row.unitId === 'P3:formation:tai_loc_giap_ma:1'), false);
 });

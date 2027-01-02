@@ -112,10 +112,10 @@ test('fixed input bytes and deterministic --check preserve historical artifacts'
 test('live V3 supporting release reconciles the exact Phase13 draft and accepted post-P12C artifact while keeping both frozen successors intact', () => {
   const inputs = readPinnedInputs();
   const liveText = fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8');
-  assert.equal(digest(liveText), 'db99224699b9870ed966fb02b439f5267e823c68849a6e7638fc989e989e81a2');
+  assert.equal(digest(liveText), '3dfc3b90b97f11b47cb485e2f9e73eb9670b35dd11f36bef8aa6295ee4ed0a85');
   const liveRelease = JSON.parse(liveText);
   const ledgerText = fs.readFileSync(path.join(ROOT, 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'), 'utf8');
-  assert.equal(digest(ledgerText), '5a3ab98a9c6a46075e5c368b1f79f5c2b87491f3344a16907b133ac774b5afbb');
+  assert.equal(digest(ledgerText), 'f3f91260d31b4161cc8a3f54bfb6817ffaf801712614e5b8f15ce99236e3a422');
   assert.equal(liveRelease.derivedFrom.aiLedgerSha256, digest(ledgerText));
   const reconciled = reconcileLiveSupportingRelease(liveRelease, {
     wave19: inputs.wave19,
@@ -123,16 +123,16 @@ test('live V3 supporting release reconciles the exact Phase13 draft and accepted
     grid: inputs.grid,
     histRelease: inputs.release,
   });
-  assert.equal(digest(canonicalJson(liveRelease)), '244c130722fc8319613aa9af4c4e2011d3ff87c40ea2a4e27280965b1299acb0');
-  assert.equal(reconciled.mode, 'RECONCILED_PHASE13_DRAFT_EXACT');
+  assert.equal(digest(canonicalJson(liveRelease)), 'c16d9e8b930894fba08e6da12756216cdc026202ccc88cc7e1c30a52be4fbfd3');
+  assert.equal(reconciled.mode, 'RECONCILED_PHASE13_RELEASE_EXACT');
   assert.equal(reconciled.historical.cells.length, 33);
   assert.equal(reconciled.historical.units, 34);
   assert.equal(reconciled.live.cells.length, 926);
-  assert.equal(reconciled.live.units, 1078);
+  assert.equal(reconciled.live.units, 1086);
   assert.equal(reconciled.tier1AddedCells.length, 24);
   assert.equal(reconciled.explicitS004AddedCells.length, 30);
   assert.equal(reconciled.expAddedUnitsCount, 70);
-  assert.equal(reconciled.laterAddedUnitsCount, 61);
+  assert.equal(reconciled.laterAddedUnitsCount, 69);
   // The earlier accepted 1017-unit release still reconciles independently.
   const priorText = execFileSync('git', ['--no-replace-objects', 'show', 'fd2e436a4b0a9023782a28e009a58888f9455b1b:backend/src/knowledge/v3Release/v3-release.v1.json'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   assert.equal(digest(priorText), '2af76b79e7bc19d9cba648cf08896d5609eaa2d0eedcbb7afdada0e48f4aa3e2');
@@ -144,17 +144,14 @@ test('live V3 supporting release reconciles the exact Phase13 draft and accepted
   const accepted = JSON.parse(acceptedText);
   const acceptedResult = reconcileLiveSupportingRelease(accepted, context);
   assert.equal(acceptedResult.mode, 'RECONCILED_POST_P12C_EXACT');
-  assert.deepEqual({ ...acceptedResult, mode: 'RECONCILED_PHASE13_DRAFT_EXACT' }, reconciled);
-  const priorCandidateIds = new Set(accepted.candidates.map(c => c.candidateId));
-  const draftAdditions = liveRelease.candidates.filter(c => !priorCandidateIds.has(c.candidateId));
-  assert.equal(draftAdditions.length, 224);
-  assert.equal(liveRelease.candidates.length, 1840);
-  for (const c of draftAdditions) {
+  assert.equal(acceptedResult.live.units, 1078);
+  assert.equal(liveRelease.candidates.length, 1847);
+  const liveWithheld = liveRelease.candidates.filter(c => c.publication === 'withheld');
+  assert.equal(liveWithheld.length, 192);
+  for (const c of liveWithheld) {
     assert.deepEqual(Object.keys(c).sort(), ['candidateId', 'publication']);
     assert.equal(c.publication, 'withheld');
   }
-  const releasedIds = a => a.candidates.filter(c => c.publication === 'released').map(c => c.candidateId).sort();
-  assert.deepEqual(releasedIds(liveRelease), releasedIds(accepted));
   const earlier = reconcileLiveSupportingRelease(prior, context);
   assert.equal(earlier.mode, 'RECONCILED_POST_LEVELC_AND_EXP');
   assert.equal(earlier.live.units, 1017);
@@ -174,13 +171,11 @@ test('live V3 supporting release reconciles the exact Phase13 draft and accepted
       assert.throws(() => reconcileLiveSupportingRelease(forged, context), /explicit reconciliation required/);
     }
   }
-  // An unchanged supporting released census is insufficient: the exact draft
-  // pin must reject identity-only additions that were removed, forged, or
-  // decorated with counterfeit public content.
+  // Exact live pin must reject withheld additions that were removed, forged, or decorated with counterfeit public content.
   for (const mutate of [
-    a => { a.candidates = a.candidates.filter(c => c.candidateId !== draftAdditions[0].candidateId); },
-    a => { a.candidates.find(c => c.candidateId === draftAdditions[0].candidateId).candidateId = 'v3u-forged'; },
-    a => { a.candidates.find(c => c.candidateId === draftAdditions[0].candidateId).publicContent = {}; },
+    a => { a.candidates = a.candidates.filter(c => c.candidateId !== liveWithheld[0].candidateId); },
+    a => { a.candidates.find(c => c.candidateId === liveWithheld[0].candidateId).candidateId = 'v3u-forged'; },
+    a => { a.candidates.find(c => c.candidateId === liveWithheld[0].candidateId).publicContent = {}; },
   ]) {
     const forged = structuredClone(liveRelease);
     mutate(forged);

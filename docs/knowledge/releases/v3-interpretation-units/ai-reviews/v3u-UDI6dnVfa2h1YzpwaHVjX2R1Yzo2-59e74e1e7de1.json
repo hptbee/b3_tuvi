@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzo2",
+  "reviewedDigest": "59e74e1e7de1d6dad19fee0f8eec91d197c2f80f74f0c001b62249627bfc1e48",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "sourceRefs; publicContent.paragraphs[0]; publicContent.exclusionVi",
+          "text": "sourceRefs cites only continuation line J2-795, omitting entry header J2-794 (naming host star 武曲, cited by released siblings P2:vu_khuc:phuc_duc:3,4) and any 空劫 exclusion source line; paragraphs[0] also attributes 'khi Vũ Khúc đứng đơn thủ' to the source text despite no 獨守/單居 qualifier on J2-795."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "condition; exclusion; servedUnder; publicContent.exclusionVi",
+          "text": "(1) Missing CO-1 opposing-polarity UNRESOLVED guard (and no MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET in servedUnder): on real server-cast charts such as 1974-05-04 h=18 (Phúc Đức at Thìn/Tuất with solo Vũ Khúc + Hỏa Tinh), both favourable P2:vu_khuc:phuc_duc:6 and released unfavourable P2:hoa_tinh:phuc_duc:1 (J2:813 '火星欠安勞力辛勤') simultaneously fire APPLIES; (2) restricting '見火鈴星安逸' (following '貪狼同晚年享福' on J2-795) to solo Thìn/Tuất renders linh_tinh (鈴星) 100% algebraically unreachable (0 APPLIES charts across all male/female charts) due to invariant co-occurrence with same-palace van_xuong or opposite-palace dia_khong/dia_kiep."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi",
+          "text": "Lacks bidirectional disclosure of opposing J2:813/J2:814 Phúc Đức malefic verdicts ('火星欠安勞力辛勤' / '鈴星勞苦') and omits disclosure of the J2-795 syntactic attachment ambiguity ('貪狼同' vs entry-wide vs solo)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:vu_khuc:phuc_duc:6 (J2-795 見火鈴星安逸) on conditional_applicability, source_fidelity, and disputes_and_gaps. Activating Hỏa Tinh at Thìn/Tuất collides live with released unfavourable P2:hoa_tinh:phuc_duc:1 (e.g. 1974-05-04 h=18) without a CO-1 hold or CO1-NONNET disclosure, solo-only restriction renders 鈴星 100% dead, and sourceRefs omits J2-794 (leaving 武曲 and 空劫 uncited).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://73338608-3dcc-441a-ba9d-21f01b27704f (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=28cfcdf08b3b647ec600c11074cf3d0a5d8b769a855d7606d8a828f9751cfcaf; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

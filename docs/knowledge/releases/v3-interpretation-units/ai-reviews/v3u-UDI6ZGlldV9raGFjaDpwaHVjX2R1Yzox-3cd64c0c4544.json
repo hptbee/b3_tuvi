@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGlldV9raGFjaDpwaHVjX2R1Yzox",
+  "reviewedDigest": "3cd64c0c4544f06902fe3bf9f53368fa9cac0031c2a458bd2451621216515fcc",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T10:10:14Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved under b3-ai-editorial-rubric/1 across all 7 dimensions. Controlled Level-C Phúc Đức derivation preserves the released Điếu Khách general record (Fire element, full unfavourable boasting/careless-speech/illness/accident/mourning polarity, no favourable clause, unresolved 'không sự chẳng lành' Tang-Hình crux unencoded), states exact natal Phúc Đức occupancy and Thái Tuế +10 clockwise placement, passes strict prose hygiene and Rule-G checks (356 served words, 0 leaks), matches exact contentDigest, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://d19f2eca-782a-4454-a179-f4ef5ec0a2d3 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=afdeec6c582eb984521f00f121f0ca897928852832ed43b472f9546bd362eca1; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

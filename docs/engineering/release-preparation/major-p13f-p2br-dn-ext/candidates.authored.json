@@ -317,7 +317,7 @@
           "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, mục sao Thái Dương ghi vế cuối “hãm địa phùng Dương Đà Hỏa Linh Không Kiếp toàn vô”: khi Thái Dương ở đất hãm tại cung Điền Trạch mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp, sách cổ luận là hoàn toàn không có điền sản."
         ],
         "conditionVi": "Áp dụng khi Thái Dương đứng một mình tại cung Điền Trạch (không đồng cung chính tinh khác), ở vị trí hãm theo bảng độ sáng quyển 2 của Toàn Thư đồng thuận với giờ sinh Tý ban đêm (tại Tý, Tuất hoặc Hợi; mười giờ sinh trung gian để mở chưa kết luận), đồng thời bản cung Điền Trạch có ít nhất một trong sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp. Độ sáng hiển thị mặc định trên lá số chỉ để tham khảo, không dùng làm căn cứ xét câu này.",
-        "exclusionVi": "Không mã hóa loại trừ tự động theo cát tinh hội chiếu hay Tứ Hóa; khi Thái Dương đồng cung Thái Âm hoặc Cự Môn thì không thuộc phạm vi câu đơn thủ này.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo cát tinh hội chiếu hay Tứ Hóa; khi Thái Dương đồng cung Thái Âm hoặc Cự Môn thì không thuộc phạm vi câu đơn thủ này. Điều kiện sáu sát tinh chỉ xét đồng cung tại bản cung Điền Trạch: khi các sát tinh này chỉ ở đối cung (cung xung chiếu) thì lời luận không được đưa ra; hai cung tam hợp không được tự động xét đến trong quy ước này.",
         "cautionVi": "Lời luận giữ nguyên sắc thái bất lợi nghiêm khắc của sách cổ về việc không giữ được điền sản, không làm nhẹ ý nghĩa nguồn. Đây là tham khảo theo truyền thống cổ học, không phải kết luận hay dự đoán chắc chắn về tài sản nhà đất thực tế.",
         "detailVi": "Trong cùng mục Thái Dương cung Điền Trạch, vế mở đầu chỉ ghi một mức nhập miếu nên chưa mở mã hóa tự động do quy ước ngày đêm không tự nới rộng sang vượng; các vế đồng cung Thái Âm và Cự Môn (tại Dần, Thân) cũng được tách riêng. Bản luận giải này chỉ mã hóa vế đất hãm gặp sáu sát tinh.",
         "relationNoticeVi": "Chỉ xét Thái Dương đơn thủ cùng ít nhất một trong sáu sát tinh tọa thủ ngay tại cung Điền Trạch; không đồng nhất chiếu hội với tọa thủ bản cung và không gộp các vế đồng cung Thái Âm hay Cự Môn.",
@@ -353,7 +353,7 @@
         },
         {
           "field": "exclusionVi",
-          "sha256": "b1067d07b2c8bc118d9dbd86c6ac6d1083f65987035970b258ca647637b81b60",
+          "sha256": "04d32a0fef44354db031879348494f44f17ff45e2c295921e2e6db11162bf165",
           "sourceIds": [
             "DECISION-RECORD:P2-BR",
             "DECISION-RECORD:P2-SETS",
@@ -459,7 +459,7 @@
           "Tử Vi Đẩu Số Toàn Thư, quyển 2, cung Phụ Mẫu, mục Thái Dương ghi vế “hãm địa khắc phụ”: khi Thái Dương đơn thủ cung Phụ Mẫu ở đất hãm, sách cổ luận có chiều hướng hình khắc cha."
         ],
         "conditionVi": "Áp dụng khi Thái Dương đơn thủ cung Phụ Mẫu ở đất hãm theo bảng độ sáng quyển 2 đồng thuận giờ sinh Tý ban đêm (tại Tý, Tuất hoặc Hợi; mười giờ trung gian để mở chưa kết luận) và bản cung không có sáu sát tinh Dương, Đà, Hỏa, Linh, Không, Kiếp. Độ sáng hiển thị mặc định chỉ để tham khảo.",
-        "exclusionVi": "Khi bản cung có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì chuyển sang xét vế gặp sáu sát tinh, không áp dụng câu này.",
+        "exclusionVi": "Khi bản cung có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì chuyển sang xét vế gặp sáu sát tinh, không áp dụng câu này. Khi các sát tinh này chỉ ở đối cung (cung xung chiếu) thì lời luận không được đưa ra; hai cung tam hợp không được tự động xét đến trong quy ước này.",
         "cautionVi": "Giữ nguyên sắc thái bất lợi về hình khắc cha theo sách cổ, không làm nhẹ hay che giấu; đây chỉ là tham khảo truyền thống theo cổ thư, không phải kết luận hay dự đoán chắc chắn. Đoạn mở đầu cung Phụ Mẫu về hai sao Nhật Nguyệt cùng hãm và phản bối không được cộng trừ với câu này.",
         "detailVi": "Vế nhập miếu đầu mục chưa mở mã hóa tự động (không nới rộng sang vượng); vế thêm sáu sát tinh và các vế đồng cung Thái Âm, Cự Môn, Thiên Lương được tách riêng. Quy tắc liên cung Nhật Nguyệt phản bối ở câu mở đầu cung Phụ Mẫu chưa được hệ thống tự động đánh giá.",
         "relationNoticeVi": "Chỉ xét Thái Dương đơn thủ tại cung Phụ Mẫu không đồng cung sáu sát tinh. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
@@ -499,7 +499,7 @@
         },
         {
           "field": "exclusionVi",
-          "sha256": "d00fa4a8532a51de6a2f60434ef3167c8439f40198533b451d1a16668f9c16dc",
+          "sha256": "f8ecb7a74bff9bcc8e39ee1cf31cd4a6c9179e7785bcd187ecf4043bea5a0c7d",
           "sourceIds": [
             "DECISION-RECORD:P2-BR",
             "DECISION-RECORD:P2-SETS",
@@ -617,7 +617,7 @@
           "Tử Vi Đẩu Số Toàn Thư, quyển 2, cung Phụ Mẫu, mục Thái Dương ghi vế “gia Dương Đà Hỏa Linh Không Kiếp khắc phụ mẫu tảo”: khi Thái Dương đơn thủ ở đất hãm tại cung Phụ Mẫu gặp một trong sáu sát tinh trên, sách cổ luận có chiều hướng sớm khắc cha mẹ."
         ],
         "conditionVi": "Áp dụng khi Thái Dương đơn thủ cung Phụ Mẫu ở đất hãm theo bảng độ sáng quyển 2 đồng thuận giờ sinh Tý ban đêm (tại Tý, Tuất hoặc Hợi; mười giờ trung gian để mở chưa kết luận) và bản cung có ít nhất một trong sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp. Độ sáng hiển thị mặc định chỉ để tham khảo.",
-        "exclusionVi": "Không mã hóa loại trừ tự động theo cát tinh hay Tứ Hóa; trường hợp không có sáu sát tinh thuộc vế đất hãm riêng, còn đồng cung Thái Âm, Cự Môn, Thiên Lương thuộc các vế riêng.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo cát tinh hay Tứ Hóa; trường hợp không có sáu sát tinh thuộc vế đất hãm riêng, còn đồng cung Thái Âm, Cự Môn, Thiên Lương thuộc các vế riêng. Điều kiện sáu sát tinh chỉ xét đồng cung tại bản cung Phụ Mẫu: khi các sát tinh này chỉ ở đối cung (cung xung chiếu) thì lời luận không được đưa ra; hai cung tam hợp không được tự động xét đến trong quy ước này.",
         "cautionVi": "Giữ nguyên sắc thái bất lợi về sớm khắc cha mẹ theo sách cổ, không giảm nhẹ; đây chỉ là tham khảo truyền thống theo cổ thư, không phải kết luận hay dự đoán chắc chắn. Đoạn mở đầu cung Phụ Mẫu về Nhật Nguyệt cùng hãm và phản bối không được cộng trừ với câu này.",
         "detailVi": "Câu này tách riêng khỏi vế đất hãm không có sát tinh để tránh trùng lặp; vế nhập miếu đầu mục chưa mở mã hóa tự động (không nới rộng sang vượng). Quy tắc liên cung Nhật Nguyệt phản bối ở câu mở đầu cung Phụ Mẫu chưa được hệ thống tự động đánh giá.",
         "relationNoticeVi": "Chỉ xét Thái Dương đơn thủ đồng cung ít nhất một trong sáu sát tinh tại cung Phụ Mẫu. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
@@ -657,7 +657,7 @@
         },
         {
           "field": "exclusionVi",
-          "sha256": "0bf74cf3e0018330d102ce1097dd116e339e60e750dd14aa332a7db852975621",
+          "sha256": "307485a627952547148af72c512be75992cc7114db761bfcb7ac7325bc1185af",
           "sourceIds": [
             "DECISION-RECORD:P2-BR",
             "DECISION-RECORD:P2-SETS",

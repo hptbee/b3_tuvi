@@ -67,7 +67,7 @@ const K1_CASES = Object.freeze([
 test('1: all 21 major-p9c-k1-priority4-core units are RELEASED with digest-bound carbon-high-editorial approvals and clean hygiene', () => {
   assert.equal(K1_COHORT.unitIds.length, 21);
   assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1593);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, LIVE.released);
   assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, LIVE.withheld);
   assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
 
@@ -106,7 +106,7 @@ test('1: all 21 major-p9c-k1-priority4-core units are RELEASED with digest-bound
 });
 
 test('2: real ENGINE_CAST witnesses fire all 21 K1 units cleanly with CSI-D-071 non-netting, OD-H5-SCOPE-01 & BR-ATTRIBUTION/1 disclosures', () => {
-  assert.equal(defaultV3Release.releasedCount(), 1593);
+  assert.equal(defaultV3Release.releasedCount(), LIVE.released);
 
   for (const sc of K1_CASES) {
     const res = defaultV3Release.interpretIdentified(sc.pos, { starId: sc.starId, palaceId: sc.palaceId });
@@ -160,10 +160,10 @@ test('2: real ENGINE_CAST witnesses fire all 21 K1 units cleanly with CSI-D-071 
 test('3: live HTTP POST /api/released-interpretations/v3 serves lead cases & fails closed on uncertain calendar; strict prose hygiene passes', async (t) => {
   const hygiene = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(hygiene.ok, true);
-  assert.equal(hygiene.counts.released, 1593);
+  assert.equal(hygiene.counts.released, LIVE.released);
   assert.equal(hygiene.counts.withheld, LIVE.withheld);
   assert.equal(hygiene.counts.offendingUnits, 0);
-  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
+  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, LIVE.majExp);
 
   const server = createApp({ v3Release: defaultV3Release, publicRateLimit: { maxRequests: 100 } }).listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));
@@ -188,8 +188,8 @@ test('3: live HTTP POST /api/released-interpretations/v3 serves lead cases & fai
   assert.equal(uncertain.availability, 'not_evaluable');
   assert.deepEqual(uncertain.interpretations, []);
 
-  // Confirm tai_loc_giap_ma:1 remains WITHHELD
-  const held = CANDIDATES_BY_ID.get(tokenOf('P3:formation:tai_loc_giap_ma:1'));
+  // Confirm honestly withheld P2:loc_ton:dien_trach:1 remains WITHHELD
+  const held = CANDIDATES_BY_ID.get(tokenOf('P2:loc_ton:dien_trach:1'));
   assert.equal(held.publication, 'withheld');
   assert.deepEqual(Object.keys(held).sort(), ['candidateId', 'publication']);
 });

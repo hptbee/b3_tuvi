@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjU",
+  "reviewedDigest": "2977f586169a6f2e2b1236622175571939461a66ed0998a9e0eb398af5f739cb",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:13:35Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:that_sat:tu_tuc:5",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions: preserves the full severe unfavourable reading of J2-621 'kiến Dương Đà Hỏa Linh Không Kiếp toàn vô, túng hữu bất thành khí, tất cường hoành bại gia chi tử' without euphemism while maintaining strict Rule G non-certainty. Matches the entry-wide Thất Sát + 6-malefic host AST 1:1 (disclosing the narrower Tử-Vi-pair scope reading), holds opposite-palace 6 malefics UNRESOLVED, presents J2-623..627/631 auspicious stars side-by-side without netting, and includes verbatim J2-601 and J2-604 notices.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ca3ba4f4-7752-4f70-8a28-d62fd3c3d9c4 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2c9b66980e5beba28766ec2942ec1c67cb0ee89eda29fb7f7c2968ffb6a6754a; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

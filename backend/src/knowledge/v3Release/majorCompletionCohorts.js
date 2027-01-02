@@ -3666,7 +3666,7 @@ export const MAJOR_COMPLETION_COHORTS = freeze([
       "P2:that_sat:thien_di:9",
       "P2:tham_lang:phu_mau:2"
     ],
-    "cohortSha256": "e608c56122216c9d63bb3791fe59008d18b00ac3fd608a2b19ec545cba194f4f",
+    "cohortSha256": "8930b8278c84d72f4d4e8015bdc800bb91876d297339c4c66b1c751b8f9860e6",
     "unitsSha256": "ba5c0bd3fcfcded48da82b09118d8bba13dcc9ac4efe5757c17cb1a889fd8cfa",
     "publicIdentities": {
       "P2:tham_lang:tu_tuc:5": [
@@ -3864,12 +3864,12 @@ export const MAJOR_COMPLETION_COHORTS = freeze([
       "P2:that_sat:tu_tuc:5": "2977f586169a6f2e2b1236622175571939461a66ed0998a9e0eb398af5f739cb",
       "P2:thien_tuong:phuc_duc:3": "19ee0d7e0aa8c19e9b664044c8ccc6d4dd9a855145fcc334e42266a5455d6b4f",
       "P2:thien_tuong:phuc_duc:4": "322fa53a1b58f97ff310d089031eea996c9bff92679759548e3323ca9796a8b8",
-      "P2:pha_quan:phuc_duc:4": "8b60aac107eb94e57f3ac9c3780db516f8dc4f37c56d23855202cf1811204aae",
+      "P2:pha_quan:phuc_duc:4": "8a20a1ee5664599dcaa28c1ba6ff035ba97d005ed1ff17639d07bde703ea321d",
       "P2:thien_phu:phu_mau:3": "cb5f237b8e7b08dbf0a54e5c4be22d114333239777748a829b90c4f6ec08233e",
       "P2:that_sat:phu_mau:2": "e9fd1abd92acc6e9e65099c2a19e9cec79818dafb4dfe3c3f8d60bc7ffc88995",
       "P2:thien_co:tu_tuc:9": "9077cf21b840a0e5a6da72b7f2ac5f9ddcd99437c5e122da27cde9a775c702f1",
       "P2:thien_dong:phuc_duc:5": "22caa8f662823be45e1a3dd224e3c8295f312e4e4924ec96fcb7eb80926c760a",
-      "P2:that_sat:thien_di:9": "60db7170c41382540eba4289321797aa6fe89b57a10c2530fdda9ca7ea22abf9",
+      "P2:that_sat:thien_di:9": "bd2b50f18092eef58483edcfdbfa813a623a7f085f3bc899dd1608af27a54aa1",
       "P2:tham_lang:phu_mau:2": "b5231cf28d91032ed485eb90b694c198daa634446478c3e5967d580a1ceceafd"
     }
   },
@@ -5422,7 +5422,7 @@ export const MAJOR_COMPLETION_COHORTS = freeze([
       "P2:thai_duong:phu_mau:3",
       "P2:thai_duong:phu_mau:4"
     ],
-    "cohortSha256": "c494a192c9657000ff65325654701c466cbcf13e8b5be175dfa225bde73e00cb",
+    "cohortSha256": "dbfdf08d2fe546ca3a4724b23e98c418b253eb6e00c6dd6551bc2cf268fd1619",
     "unitsSha256": "39da418ceeddef78be0deb7a1b0a6fe901aa71d13feb74d2817d7a363e54c12b",
     "publicIdentities": {
       "P2:thai_duong:phu_the:4": [
@@ -5458,9 +5458,9 @@ export const MAJOR_COMPLETION_COHORTS = freeze([
     },
     "contentDigests": {
       "P2:thai_duong:phu_the:4": "027f33364548b8cdb8480539774042a8fbbbdc3d309c2c282e1f2b41e43a68ba",
-      "P2:thai_duong:dien_trach:4": "c792bc3ef12b388cc02783f922763ca7299d0ee6c65a6e2644a70bf166cfa10e",
-      "P2:thai_duong:phu_mau:3": "2576d61dd334dd5c406f71767c130e82b952877999e13e2bf8398703b9d296ff",
-      "P2:thai_duong:phu_mau:4": "1d44414ef0f397d40713d348d9b06634c284b7a05aacf80f85d7c97c4304647c"
+      "P2:thai_duong:dien_trach:4": "1bf1b4783ee59df71f05fc3854da5e46bd26a94b4ba127e2812673a9542ae061",
+      "P2:thai_duong:phu_mau:3": "fa2d7b920b565dc61a00c47bea8fe65fc7bd8ccbb32a35e4aabd98afdcd64d0e",
+      "P2:thai_duong:phu_mau:4": "aad94316efddd609cfa2b20f672ba7e84f2dc81d7d83cffb48d0e6f23367cbf7"
     }
   }
 ]);

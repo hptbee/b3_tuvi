@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjI",
+  "reviewedDigest": "460094753f083df7f267e276dabdcef20a31a446004886b42ed9854d193b12bb",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "sourceRefs; publicContent.paragraphs[0]; publicContent.conditionVi",
+          "text": "sourceRefs cites only continuation line J2-619 ('紫微同如昌曲左右有三四人，武曲同有三人，見羊陀火鈴空劫必克，宜偏室生。') plus section notices J2-601 and J2-604, omitting the Thiên Tướng entry header J2-618 ('天相無羊陀火鈴同有二子成器，有殺先招祀子居長，親生一二子，'). Because 天相 (Thiên Tướng) does not appear anywhere in J2-601, J2-604, or J2-619, the host-star attribution in paragraphs[0] and conditionVi is unsupported by the cited J2-* spans."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_tuong:tu_tuc:2 (J2-619 武曲同有三人) on source_fidelity (HIGH). Because sourceRefs cites continuation line J2-619 without the entry-header line J2-618, host star 天相 (Thiên Tướng) is absent from all cited J2-* source spans.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://73338608-3dcc-441a-ba9d-21f01b27704f (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=28cfcdf08b3b647ec600c11074cf3d0a5d8b769a855d7606d8a828f9751cfcaf; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

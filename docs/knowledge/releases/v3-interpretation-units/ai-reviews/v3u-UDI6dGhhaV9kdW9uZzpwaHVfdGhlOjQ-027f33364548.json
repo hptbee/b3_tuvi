@@ -1,0 +1,64 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjQ",
+  "reviewedDigest": "027f33364548b8cdb8480539774042a8fbbbdc3d309c2c282e1f2b41e43a68ba",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:10:22Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "exclusion; servedUnder; publicContent.exclusionVi",
+          "text": "Encodes exclusion: null without EX-1 own-entry adverse-tail guards (J2-580 遇耗非禮成婚 / six malefics, unlike sibling P2:thai_duong:phu_the:2), B3-ADJ-v1-016 opposite-palace malefic UNRESOLVED guards, or CO-1 supporting-star UNRESOLVED guards for J2:592-598 (notably J2:596 羊陀...加日月巨機火鈴武殺，主生離, which explicitly names Thái Dương with Kình Dương/Đà La as sinh ly), and without declaring or satisfying MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET (missing exclusionSourceLines, nonNetting metadata, and side-by-side opposing-testimony disclosure), allowing unconditional positive serving on charts with Tiểu Hao/Đại Hao or Kình Dương/Đà La in Phu Thê."
+        },
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.conditionVi",
+          "text": "Misstates DN-AGREE/1 + COMBINED (combinedThaiDuongLeaf) runtime behavior: conditionVi claims 'giờ Tý ban đêm là đất hãm nên không ứng', whereas at giờ Tý on solo Thìn, Tị, or Ngọ seats (J2 seat grade 旺 vs J2-164 夜生陷) the runtime evaluates to UNRESOLVED (DN_GRADE_DISAGREE) rather than DOES_NOT_APPLY (only solo hãm seats Tý, Tuất, Hợi and co-host seats evaluate to DOES_NOT_APPLY at giờ Tý), and conditionVi likewise omits that giờ Ngọ on solo hãm seats Tý, Tuất, Hợi evaluates to UNRESOLVED (DN_GRADE_DISAGREE)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi",
+          "text": "Omits (1) opposing Phu Thê section clauses J2:592-598 (especially J2:596 羊陀...加日...主生離 and J2:597 火星鈴星...陷地刑克), the open EX-1 entry-tail attachment of J2-580 遇耗非禮成婚, and opposite-palace/trine malefic zone openness (B3-ADJ-v1-016); (2) the intra-source J2-164 vs J2:165-170 DN_GRADE_DISAGREE conflict and explicit BR-ATTRIBUTION/1 Tân Biên UI label attribution/divergence (e.g. Tị and Ngọ are vượng in Toàn Thư quyển 2 vs miếu theo Tân Biên); and (3) the classical male-perspective scope of 遲娶 / 早娶 / 因妻得貴 (RD-10) when serving without a native_sex gate on female charts."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected on conditional_applicability and disputes_and_gaps: although paragraphs[0] and polarity ('mixed') faithfully preserve Toàn Thư quyển 2 J2-579 ('Thái Dương miếu vượng trì thú cát, tảo thú khắc, nhân thê đắc quý' / 太陽廟旺遲娶吉，早娶克，因妻得貴), the unit encodes exclusion: null without EX-1/B3-ADJ-v1-016/CO-1 guards or MDC-CO1-NONNET/1 non-netting disclosure for J2-580 (遇耗非禮成婚) and J2:592-598 (notably J2:596 羊陀...加日...主生離). In addition, conditionVi falsely states that giờ Tý evaluates to DOES_NOT_APPLY ('không ứng') across the board (at solo Thìn, Tị, Ngọ seats giờ Tý evaluates to UNRESOLVED under DN_GRADE_DISAGREE, as does giờ Ngọ at solo Tý, Tuất, Hợi), and omits BR-ATTRIBUTION/1 Tân Biên grade-divergence and RD-10 male-perspective ('nhờ người vợ') disclosures.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://4be22b79-a611-4e61-ba18-980ff9a863d7 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0bd37e3a9f2b3beeaafe06a981488e1f1d453f002a675bc293165c928a8202e2; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

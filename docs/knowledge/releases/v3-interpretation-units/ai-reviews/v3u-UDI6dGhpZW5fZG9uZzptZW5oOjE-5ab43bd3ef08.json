@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjE",
+  "reviewedDigest": "5ab43bd3ef08f7d3e84aafe64e69f24ad9632447d4bf843b8fa7c2994c5737b1",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:18Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.sourceExplanationVi; J2-202; J2-201",
+          "text": "sourceExplanationVi presents as settled textual fact that J2-202 ('子宮旺地午宮陷，丁己癸辛生人財官格。') attaches 財官格 equally to both 子宮旺地 and 午宮陷 across all four stems, disregarding the contrasting fallen-seat phrasing '午宮陷' paired immediately with J2:201 '午宮陷，丁生人宜之'."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "servedUnder.decisions[0]; condition.items[1]; exclusion; J2-202; J2-201; J2-214",
+          "text": "servedUnder cites MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585), providing zero authority to resolve open two-seat attachment dispute DSP-40 to BOTH_SEATS [1, 7] (wave2e M3:menh:thien_dong:06 restricts 財官格 to Tý and holds Ngọ UNRESOLVED for Kỷ/Quý/Tân against J2:201 '午宮陷，丁生人宜之') or drop D-1/D-8 gates; furthermore, because Thiên Đồng at Tý/Ngọ always co-hosts Thái Âm, own-entry female verse J2:214 ('天同若與太陰同，女命逢之淫巧容，衣祿雖豐終不美，偏房侍妾與人通', LIVE_PEER thien_dong:17) applies by entailment on 100% of female charts—yet exclusion: null serves pure 財官格."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi; J2-201; J2-202; J2-211; J2-214; J2-255",
+          "text": "relationNoticeVi and sourceExplanationVi conceal open dispute DSP-40 and J2:201 ('午宮陷，丁生人宜之'), completely omit 100%-entailed own-entry female counter-verse J2:214 ('衣祿雖豐終不美，偏房侍妾與人通', directly violating OD-INTERP-02, Rule E, and OD-PP-1), omit co-host Thái Âm row J2:255 ('子宮入廟丁戊...午宮陷地丁己甲癸', DSP-22) and Thái Âm adverse verses J2:262-268, omit own-entry J2:201/211 malefic warnings, and omit open D-1/DSP-29."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "servedUnder.decisions[0]; sourceRefs[0]",
+          "text": "servedUnder.decisions[0] and sourceRefs[0] (DECISION-RECORD:CT13) misattribute decision provenance for this Mệnh unit to MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585)."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for J2-202 ('子宮旺地午宮陷，丁己癸辛生人財官格。'): under inapplicable MDC-CT13/1#OD-CT13-02, the unit silently resolves open two-seat attachment dispute DSP-40 to both Tý and Ngọ [1, 7] (against J2:201 '午宮陷，丁生人宜之', which wave2e holds UNRESOLVED at Ngọ for Kỷ/Quý/Tân) and leaves exclusion: null with zero LIVE_PEER relations even though own-entry female verse J2:214 ('天同若與太陰同...衣祿雖豐終不美，偏房侍妾與人通') holds by entailment on 100% of female charts. relationNoticeVi conceals DSP-40, J2:214 under OD-INTERP-02 and Rule E, co-host Thái Âm J2:255, and open D-1.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1d21d077-4ef4-4cbc-8f41-00c526a96e23 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3387900bb44c69248c771f87dcbc05017cd4925de5e31fc23a911b1b94e3c5a5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

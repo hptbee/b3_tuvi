@@ -118,7 +118,7 @@ test('blocked and unregistered Quan Lộc ids are never executed, on any witness
  }
 });
 
-test('Thất Sát Quan Lộc :4 is now an exact CO1 successor registered WITHHELD and cannot retire or serve the old unit',()=>{
+test('Thất Sát Quan Lộc :4 is a Carbon-High-approved CO1 successor that atomically retires legacy :1',()=>{
  const id='P2:that_sat:quan_loc:4',token=tokenOf(id),legacy='P2:that_sat:quan_loc:1',legacyToken=tokenOf(legacy);
  const roster=JSON.parse(lf('backend/private/integrationHub/phase13-withheld-registration-roster.v1.json'));
  assert.ok(roster.newRegistration.unitIds.includes(id));
@@ -127,24 +127,24 @@ test('Thất Sát Quan Lộc :4 is now an exact CO1 successor registered WITHHEL
  assert.ok(V3_UNIT_IDS.includes(id)&&MAJOR_COMPLETION_UNIT_IDS.includes(id));
  assert.ok(!QUAN_LOC_BATCH1_UNIT_IDS.includes(id));
  const candidate=artifact.candidates.find(c=>c.candidateId===token);
- assert.deepEqual(candidate,{candidateId:token,publication:'withheld'});
+ assert.equal(candidate.publication,'released');
+ assert.equal(candidate.contentDigest,'faaeadc62de74d54bfb7d8f04a7850ff35717f31d2bc9e24b0434301f136eb30');
  const entry=ledger.entries.find(e=>e.starId===token);
  assert.equal(entry.contentDigest,'faaeadc62de74d54bfb7d8f04a7850ff35717f31d2bc9e24b0434301f136eb30');
  assert.equal(entry.sourceRevision,'eaa76ebf1e0aadc11882870f8dabde2eda6b9bce5f5acb02a7704f0003ac0dcb');
- assert.deepEqual(entry.aiVerification,[]);
+ assert.equal(entry.aiVerification.at(-1)?.decision,'approved');
+ assert.equal(entry.aiVerification.at(-1)?.reviewedDigest,entry.contentDigest);
  assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});
  assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
  const old=artifact.candidates.find(c=>c.candidateId===legacyToken);
- assert.equal(old.publication,'released');
- assert.equal(old.contentDigest,V3_COMMITTED_RELEASED_DIGESTS[legacyToken]);
+ assert.deepEqual(old,{candidateId:legacyToken,publication:'withheld'});
  const cast=witness('P2:that_sat:quan_loc:2','positive_a').cast,chart=chartOf(cast);
  const raw=execute(chart,id,'COMPUTED');
  assert.ok(raw===null||!['APPLIES','APPLIES_UNDER_CONVENTION'].includes(raw.result),id);
- assert.equal(defaultV3Release.releasedCount(),1593);
+ assert.equal(defaultV3Release.releasedCount(),1655);
  const out=defaultV3Release.interpretIdentified(cast,{starId:'that_sat',palaceId:'quan_loc'});
  assert.equal(out.traceStatus,'COMPLETE');
- assert.ok(!out.served.some(e=>e.unitId===id));
- assert.ok(!out.undetermined.some(e=>e.unitId===id));
+ assert.ok(!out.served.some(e=>e.unitId===legacy));
 });
 
 test('historically unregistered Quan Lộc ids :3 now have digest-bound releases, but no capability means no serving',()=>{

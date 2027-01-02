@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjQ",
+  "reviewedDigest": "7470fdd1460248077eb3b257255545f8240ac1aa9cc93b3a1b0e8b4d90ea5fe2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "sourceRefs (missing J2-672)",
+          "text": "sourceRefs cites only continuation line J2-673 (‘若太陽同…加空劫有瘋疾…’), which never names ‘太陰’ (Thái Âm), omitting J2-672 where the host entry opens."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:672-673 / condition / conditionVi / sourceExplanationVi",
+          "text": "On J2:673 (‘若太陽同加吉美一生災少，羊陀火鈴眼目疾，加空劫有瘋疾，天同同加羊陀…’), ‘加空劫有瘋疾’ is a mid-entry clause positioned immediately after the co-host clause ‘若太陽同加吉美一生災少，羊陀火鈴眼目疾’ rather than after solo ‘太陰’ on J2:672. Encoding an invented solo-only restriction host_stars('tat_ach', ['thai_am'], 'exact') (‘Chỉ áp dụng khi sao Thái Âm đứng đơn thủ’) excludes the immediately preceding ‘若太陽同’ subject without an adopted attachment ruling."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:672-673 / sourceExplanationVi / exclusionVi",
+          "text": "Conceals the unresolved syntactic attachment ambiguity (RU.READING_OPEN: whether ‘羊陀火鈴眼目疾，加空劫有瘋疾’ qualifies ‘若太陽同’ on J2:673 or solo/general ‘太陰’ from J2:672) and asserts ‘không tính Tuần Không hay Triệt Lộ’ in sourceExplanationVi without disclosing the KONG-B alternative required by MDC-P2SETS/1#P2-KONG."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thai_am:tat_ach:4 (J2:673 ‘加空劫有瘋疾’) on conditional_applicability (HIGH), disputes_and_gaps (HIGH), and source_fidelity (MEDIUM). It omits J2-672 (naming ‘太陰’) from sourceRefs and unilaterally restricts a mid-entry clause immediately following ‘若太陽同加吉美一生災少，羊陀火鈴眼目疾’ to solo Thái Âm without an adopted attachment ruling or RU.READING_OPEN / KONG-B disclosure.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

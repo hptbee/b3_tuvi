@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6bWVuaDox",
+  "reviewedDigest": "5ed4877ef77c0d82ab2fc24c1352802866e277b3f784d8b305b27dc89c6a0218",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:18Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "servedUnder.decisions[0]; exclusion; condition; J2-350; J2-349; J2-358; J2-361",
+          "text": "servedUnder cites MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585, conferring zero Mệnh D-1 or D-8/EX-4 authority on M3:menh:that_sat:10), and exclusion: null with zero LIVE_PEER relations serves 財官格 unconditionally (1) on Giáp Ngọ and Giáp Tuất birth years where own-entry J2:349 ('安命寅亥子午宮...不喜壬癸午戌生人', M3:menh:that_sat:07b LIVE_PEER) directly contradicts it, (2) on 100% of female charts where already-released M3:menh:that_sat:19 (J2:361 '氣高志大無男女，不免刑夫歷苦辛') co-applies alongside released M3:menh:that_sat:02, and (3) when J2:349/358 malefic counter-clauses apply."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; J2-349; J2-358..362",
+          "text": "relationNoticeVi omits the direct own-entry conflict J2:349 (不喜壬癸午戌生人 on Giáp Ngọ/Giáp Tuất births at Tý/Ngọ), omits already-released M3:menh:that_sat:19 (無男女，不免刑夫歷苦辛) and M3:menh:that_sat:02 (喜怒無常), omits own-entry disability, short-life, and pattern-reversal warnings in J2:349 and J2:358-362 (孤夭破相殘疾, 夭折, 加殺忌星格反賤, violating Rule E and OD-INTERP-02), and omits open D-1/DSP-29."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "servedUnder.decisions[0]; sourceRefs[0]",
+          "text": "servedUnder.decisions[0] and sourceRefs[0] (DECISION-RECORD:CT13) misattribute decision provenance for this Mệnh unit to MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585)."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for J2-350 ('子午宮旺地，丁己甲生人財官格。'): the unit cites inapplicable provenance MDC-CT13/1#OD-CT13-02 and sets exclusion: null with zero LIVE_PEER gating, serving 財官格 unconditionally even on Giáp Ngọ/Giáp Tuất birth years contradicted by own-entry J2:349 ('不喜壬癸午戌生人'), on 100% of female charts where already-released M3:menh:that_sat:19 (J2:361 '無男女，不免刑夫歷苦辛') co-applies, and under J2:349/358 malefic exclusions. relationNoticeVi conceals all of these contrary/adverse kin, disability, and longevity readings under Rule E and OD-INTERP-02 as well as open D-1.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1d21d077-4ef4-4cbc-8f41-00c526a96e23 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3387900bb44c69248c771f87dcbc05017cd4925de5e31fc23a911b1b94e3c5a5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

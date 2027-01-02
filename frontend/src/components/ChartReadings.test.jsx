@@ -539,4 +539,45 @@ describe('ChartReadings retry focus & idle state',()=>{
   await act(async()=>{});
   expect(screen.queryByRole('heading',{name:'Phụ tinh có diễn giải sách cổ'})).not.toBeInTheDocument();
  });
+
+ it('SEC-03 VCD Mệnh: allows formation_peer-only anchor on menh alongside same star resident in another palace, while rejecting duplicate resident stars',()=>{
+  const payload=body();
+  const menh=payload.palaces.find(p=>p.palaceId==='menh');
+  const thienDi=payload.palaces.find(p=>p.palaceId==='thien_di');
+  const peerItem={
+   ...reading('thai_duong','menh','SYN_VCD_MENH_FORMATION').interpretations[0],
+   formationId:'nhat-nguyet-dong-lam',
+   formationName:'Nhật Nguyệt Đồng Lâm',
+   regime:'formation_peer',
+   peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},
+  };
+  menh.readings=[{schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,selection:{starId:'thai_duong',palaceId:'menh'},interpretations:[peerItem]}];
+  thienDi.readings=[reading('thai_duong','thien_di','SYN_HOST_THIEN_DI')];
+  expect(normalizeChartReadings(payload).status).toBe('available');
+
+  // Positive control 2 (F3): a valid VCD Mệnh not_evaluable formation probe alongside resident star in thien_di stays available.
+  const menhNotEval=structuredClone(payload);
+  menhNotEval.palaces.find(p=>p.palaceId==='menh').readings=[{schema:'b3.v3-public-interpretations/2',availability:'not_evaluable',undetermined:false,selection:{starId:'thai_duong',palaceId:'menh'},interpretations:[]}];
+  expect(normalizeChartReadings(menhNotEval).status).toBe('available');
+
+  // Negative control 1: resident reading in menh + resident reading in thien_di for same star still fails closed.
+  const dupResident=structuredClone(payload);
+  dupResident.palaces.find(p=>p.palaceId==='menh').readings=[reading('thai_duong','menh','SYN_RESIDENT_MENH')];
+  expect(normalizeChartReadings(dupResident).status).toBe('invalid_response');
+
+  // Negative control 2: formation_peer-only anchor on a NON-menh palace duplicating a resident star fails closed.
+  const nonMenhPeer=structuredClone(payload);
+  nonMenhPeer.palaces.find(p=>p.palaceId==='menh').readings=[];
+  nonMenhPeer.palaces.find(p=>p.palaceId==='quan_loc').readings=[{
+   schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,
+   selection:{starId:'thai_duong',palaceId:'quan_loc'},
+   interpretations:[{...peerItem,palace:'quan_loc'}]
+  }];
+  expect(normalizeChartReadings(nonMenhPeer).status).toBe('invalid_response');
+
+  // Negative control 3: duplicate starId inside the same palace fails closed.
+  const dupSamePalace=structuredClone(payload);
+  dupSamePalace.palaces.find(p=>p.palaceId==='menh').readings.push(structuredClone(menh.readings[0]));
+  expect(normalizeChartReadings(dupSamePalace).status).toBe('invalid_response');
+ });
 });

@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOm5oYXRfbmd1eWV0X3RpbmhfbWluaDox",
+  "reviewedDigest": "64c9dae03fdb8c901ac19f907922452d78592fd85f320c49074e419fce82ae7b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:11:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions: publicContent faithfully presents Tân Biên Quý cục 19.2.15 and Phụ luận 19.5 ('Nhật Nguyệt Tịnh Minh', TB-QUY-CUC-19-2-15) for Vô Chính Diệu Mệnh at Mùi with Thái Dương at Mão and Thái Âm at Hợi hợp chiếu, preserving favourable quý-cách polarity and non-gating 19.5 caveats. Transparently discloses the geometrically unsatisfiable Sửu (Nhật@Tý, Nguyệt@Hợi) print clause, enforces SEC-03 / D-5 VCD Mệnh non-occupancy and Quan Lộc hold, and aligns 1:1 with FD-V05A under MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://6d31610f-413d-4d6a-9f7c-b2da7c315437 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=b7dceaf322bd9e5d9c1ab827be74158e0d10081eca9cf874c5219c213480d930; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

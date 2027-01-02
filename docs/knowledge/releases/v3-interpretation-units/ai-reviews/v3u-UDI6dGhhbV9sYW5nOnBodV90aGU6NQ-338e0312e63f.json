@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6NQ",
+  "reviewedDigest": "338e0312e63fbe7c4b8d3297b78526634a629722e7c1e07a6e7648bce7764ef8",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:06:13Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:tham_lang:phu_the:5",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Faithfully renders J2:586 “Tham Lang nam nữ bất đắc mỹ, tam thứ tác tân lang” with unsoftened unfavourable polarity and complete AST parity: solo Tham Lang at Tý/Dần/Ngọ/Thân, Vũ Khúc co-host UNRESOLVED arm, four-malefic host exclusion, Thìn/Tuất ([5,11]) and opposite-palace six-malefic UNRESOLVED guards, and non-netted J2:592–598 supporting-star coexistence. Classical idiom is properly framed under Rule G with clean Vietnamese hygiene and accurate UNRESOLVED provenance.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://c4ff6076-e9a9-4b0c-a572-56b7668469d4 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=8a99717b769780037eed98476dd6b5cac5c829c7a79d04d759105ef99f8dbd34; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

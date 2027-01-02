@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDoz",
+  "reviewedDigest": "2d8f0a596c65b452e9ea402fd1541882b94c4bf91a45ba3a06a66794fb84a165",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:16:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "publicContent.sourceExplanationVi claims 'kèm hàng rào loại trừ lục sát tinh, sao Hao và Hóa Kỵ theo vế cuối cùng dòng', attributing all six malefics (including Địa Không and Địa Kiếp) to the end-of-line clause of J2-779. In J2-779, the end-of-line clause is only 耗忌全無, the mid-line clause 加羊陀火鈴退祖田少 names only four malefics, and 空劫 do not appear anywhere on J2-779 (with J2-780..787 uncited)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; sourceRefs",
+          "text": "Juan 2 contains a hard reciprocal polarity contradiction (CSI-D-057) on Phá Quân + Tử Vi in Điền Trạch (Sửu/Mùi): J2-779 (Phá Quân entry) gives 紫微同有見成家業 (ready-made family estate, favourable), directly opposing J2-766 (Tử Vi entry in the same Điền Trạch section, published as P2:tu_vi:dien_trach:3), which gives 破軍同退祖 (loses ancestral estate, unfavourable). Under OD-UX-01 per-star selection, omitting J2-766 from sourceRefs and publicContent.relationNoticeVi hides the opposing unfavourable reading when Phá Quân is selected (violating Rubric disputes_and_gaps and Policy Rules D & E / OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:pha_quan:dien_trach:3 (J2-779 紫微同有見成家業): publicContent.relationNoticeVi and sourceRefs omit the direct hard reciprocal polarity contradiction at J2-766 (紫微...破軍同退祖, unfavourable, CSI-D-057), hiding the adverse reading when Phá Quân is selected. Additionally, publicContent.sourceExplanationVi inaccurately attributes all six malefics (including Địa Không/Địa Kiếp) to the end-of-line clause 耗忌全無 of J2-779.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ed6aca4f-b7f9-4100-8e6b-daf7aea54559 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=333a91e9512d9d020e8d082761f5d2d9ab02f32ec403812b800e20419110020d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

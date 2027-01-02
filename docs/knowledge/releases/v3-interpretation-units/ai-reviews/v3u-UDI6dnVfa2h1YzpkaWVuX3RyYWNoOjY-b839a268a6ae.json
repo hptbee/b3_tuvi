@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjY",
+  "reviewedDigest": "b839a268a6aed22ea73b6f0f814492780372ff23efa8a6e6037f95567a389f46",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "sourceRefs; publicContent.paragraphs[0]; publicContent.exclusionVi",
+          "text": "sourceRefs cites only continuation line J2-770, omitting entry header J2-769 ('武曲單居旺地…') and J2-784..785 so neither host star 武曲 nor excluded kinh_duong/da_la appear in any cited J2-* span; paragraphs[0] also claims the source records 'khi Vũ Khúc đứng đơn thủ đồng cung Địa Không hoặc Địa Kiếp' although J2-770 states no 單居/獨守 qualifier on '同空劫有進有退'."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.conditionVi; publicContent.sourceExplanationVi",
+          "text": "Omits disclosure of the syntactic attachment ambiguity of trailing '同空劫有進有退' on J2-770 (following four co-host clauses: entry-wide vs preceding sub-clause vs solo-only convention)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:vu_khuc:dien_trach:6 (J2-770 同空劫有進有退) on source_fidelity (HIGH) and disputes_and_gaps (MEDIUM). sourceRefs omits J2-769 (leaving host star 武曲 and excluded 羊陀 absent from cited J2-* lines), and paragraphs[0] presents solo-only scope as source-stated without disclosing the J2-770 attachment ambiguity.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://73338608-3dcc-441a-ba9d-21f01b27704f (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=28cfcdf08b3b647ec600c11074cf3d0a5d8b769a855d7606d8a828f9751cfcaf; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

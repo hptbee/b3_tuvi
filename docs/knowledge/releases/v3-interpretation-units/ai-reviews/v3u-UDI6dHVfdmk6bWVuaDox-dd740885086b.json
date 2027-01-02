@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6bWVuaDox",
+  "reviewedDigest": "dd740885086b27ce5e20a9da1dc6d056a7522620e263f248e1b5c15d95353ee4",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.conditionVi",
+          "text": "conditionVi writes 'Nhãn thế đứng trong câu cổ (cung Tý đơn thủ)', misattributing an astronomical solo-placement deduction ('đơn thủ') as a literal seat label in J2-128 ('子宮喜丁己庚生人貴格，壬癸生人不耐久。'), which states only '子宮' with no brightness or solo label."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "exclusion; publicContent.exclusionVi",
+          "text": "In Juan 2 Tử Vi at Tý is unmarked for brightness and listed as 閑宮 in J2-57 ('紫微在子辰亥為閑宮', not 入廟); with exclusion: null, favourable J2-128 ('貴格') is served unconditionally even when Tả Phù / Hữu Bật are absent under J2-127 ('不入廟無左右為孤君，亦清閑僧道') or when malefics meet on male charts under J2-137 ('二殺逢之壽不長，羊陀火鈴來相會，只好空門禮梵王')."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Omits own-section counter-clauses J2-127 ('不入廟無左右為孤君，亦清閑僧道' at non-temple Tý 閑宮) and male J2-137 ('二殺逢之壽不長，羊陀火鈴來相會，只好空門禮梵王') (Rule E, OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:tu_vi:menh:1 (J2-128 '子宮喜丁己庚生人貴格', favourable). conditionVi falsely presents '(cung Tý đơn thủ)' as a literal seat label in J2-128, and exclusion: null plus publicContent omit own-section counter-clauses J2-127 ('不入廟無左右為孤君' at Tý 閑宮, J2-57) and male malefic verse J2-137 ('壽不長…只好空門禮梵王').",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

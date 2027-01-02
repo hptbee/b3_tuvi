@@ -1,0 +1,120 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6dGhpZW5fcGh1OnBodV90aGU6MQ",
+      "baseDigest": "bfc753f52840b879ca197e0a0147f10313123b588762672dfb423e91a3859ac3",
+      "revision": 3,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1743"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Đây là phần bổ trợ suy dẫn có kiểm soát từ cơ sở cấu trúc nền của chính tinh Thiên Phủ tại cung Phu Thê, chỉ hiển thị khi các câu luận sách cổ riêng đã phát hành cho Thiên Phủ tại cung này không áp dụng trên lá số đang xem. Theo hồ sơ nguồn, Thiên Phủ thuộc Nam đẩu, hành Thổ; cách gọi hóa khí còn khác nhau giữa các nguồn (hóa khí là Lệnh, danh hiệu Lệnh tinh, hoặc chỉ mô tả vai trò đứng đầu giữ hiệu lệnh Nam đẩu); về cung chủ quản, bảng tra ghi Tài Bạch và Điền Trạch trong khi phần mô tả chỉ nêu Tài Bạch (chủ quản không đồng nghĩa tọa thủ); tính chất nền gồm ôn hòa, thông minh, tuấn tú, học rộng và cơ biến.",
+          "Đặt nền hành Thổ, khí tượng giữ hiệu lệnh cùng nét ôn hòa, thông minh, học rộng, cơ biến vào cung Phu Thê, phần suy dẫn bổ trợ đơn sao gợi khuynh hướng hôn nhân đề cao sự chững chạc, ổn định, khả năng quán xuyến và ứng xử điềm đạm. Phạm vi chỉ tham khảo đơn sao ở chế độ bổ trợ dự phòng, không thay thế các câu cổ thư có điều kiện riêng."
+        ],
+        "conditionVi": "Áp dụng ở chế độ bổ trợ suy dẫn khi Thiên Phủ tọa thủ tại cung Phu Thê trên lá số gốc (không tính chiếu, hội, giáp) và các câu cổ thư riêng đã phát hành cho Thiên Phủ tại Phu Thê không thỏa điều kiện trên lá số này.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng hay Tứ Hóa; khi câu cổ thư riêng đã phát hành cho Thiên Phủ tại Phu Thê thỏa điều kiện thì thẻ bổ trợ này nhường chỗ theo quy ước dự phòng.",
+        "cautionVi": "Hồ sơ chung ghi nhận tranh luận chưa ngã ngũ giữa các lớp nguồn khi đồng hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (khuynh hướng hay gian trá đối lập chiều hướng chế hóa); tổ hợp này không mã hóa tự động ở chế độ bổ trợ nên cần đối chiếu toàn bàn. Chỉ tham khảo truyền thống, không phải dự đoán chắc chắn.",
+        "detailVi": "Thẻ bổ trợ dự phòng cho Thiên Phủ tại Phu Thê khi các câu cổ thư riêng đã phát hành không áp dụng; chỉ dùng cơ sở cấu trúc nền đã lọc sạch từ hồ sơ chung.",
+        "relationNoticeVi": "Chỉ xét tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ. Khi lá số thỏa câu cổ thư riêng đã phát hành của Thiên Phủ tại Phu Thê, hệ thống ưu tiên câu riêng ấy.",
+        "attributionVi": "Suy dẫn bổ trợ từ cơ sở cấu trúc nền hồ sơ chung chính tinh Thiên Phủ, cung Phu Thê.",
+        "sourceDisclosureVi": "Suy dẫn bổ trợ có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "4562d88ec49252bfb65c128dcfbea8c7dd8e475fa0df3544c44348d8fff74e88",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "d8d98ae8b34ebfb42c001551d7cba1aa985861afe6aff638f3163595f092885c",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "dd23b26fce77b184d87b7771d0fdfdab359420f6430359e1996874b94e3b83cc",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "795b3daa3182b776a98f8d19967cf755a99a139fd653ccd45e7ed75fbeed3e84",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "cbf6a12489dbd1174be6124b19492d51b04645a9be0ea50b84c053784e587e9f",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "fe7e8a4399d6cf240362fdc732014f3507e904e87811c8ec33b611e3149e7977",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0ef4d117952d8d7ca2250f2bb43905bd89a4fef9732177d5cc3f8c3183e8806a",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6fc81bb510d1e206107e6281fe8e5e392c6815b4833e1672756c490bdbd88d1a",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        }
+      ],
+      "rationale": "Phase 13E-01 MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01 clean-room complement upgrade for P2:thien_phu:phu_the:1: replaces pre-fallback absence claims with concise (<=599w) derived_fallback complement wording so already-approved P2:thien_phu:phu_the:2 unlocks without MAJOR_LEVELC_OVERLAP_HELD."
+    }
+  ]
+}

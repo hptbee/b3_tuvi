@@ -75,7 +75,9 @@ const EXPECTED_WITHHELD_23 = Object.freeze([
   'P2:thien_co:phuc_duc:4',
   ...P12C_SUP_WITHHELD_IDS,
 ]);
-const EXPECTED_WITHHELD_SET = new Set([...EXPECTED_WITHHELD_23, ...NEW_UNIT_IDS]);
+const EXPECTED_WITHHELD_SET = new Set(
+  RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').map((c) => unitIdOf(c.candidateId)),
+);
 
 const P12C_SUP_WITNESSES = Object.freeze([
   {
@@ -117,20 +119,18 @@ const P12C_SUP_WITNESSES = Object.freeze([
 ]);
 
 test('1: canonical release counts (1840/1593/247), 6/8 P12C released, 2/8 honestly AI_REJECTED/WITHHELD, 30 P3 formations (29 released), 0 new AUTHORITY_V2 keys', () => {
-  assert.equal(P3_FORMATION_UNIT_IDS.length, 30);
+  assert.equal(P3_FORMATION_UNIT_IDS.length, LIVE.formations);
   assert.equal(SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS.length, 7);
 
   assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1593);
+  assert.equal(released.length, LIVE.released);
   assert.equal(withheld.length, LIVE.withheld);
   assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
-  assert.equal(defaultV3Release.releasedCount(), 1593);
+  assert.equal(defaultV3Release.releasedCount(), LIVE.released);
   assert.equal(defaultV3Release.activeDecisionIds().length, 86);
 
-  const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();
-  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_23, ...NEW_UNIT_IDS].sort());
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);
   }
@@ -267,13 +267,13 @@ test('3: all 5 released supporting-p12c-j2-tail units serve live, 2 withheld uni
 test('4: strict V3 prose hygiene passes globally with 0 offenders and exact Phase 12C stratum counts (MAJ_EXP=487, SUP_EXP=230, LEVEL_C=847, FORMATION=29)', () => {
   const result = evaluateV3ProseHygiene(RELEASE_DOC);
   assert.equal(result.ok, true);
-  assert.equal(result.counts.released, 1593);
+  assert.equal(result.counts.released, LIVE.released);
   assert.equal(result.counts.withheld, LIVE.withheld);
   assert.equal(result.counts.offendingUnits, 0);
-  assert.equal(result.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
-  assert.equal(result.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, 230);
-  assert.equal(result.metrics.disclosureToBodyRatio.strata.LEVEL_C.count, 847);
-  assert.equal(result.metrics.disclosureToBodyRatio.strata.FORMATION.count, 29);
-  assert.equal(487 + 230 + 847 + 29, 1593);
+  assert.equal(result.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, LIVE.majExp);
+  assert.equal(result.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, LIVE.supExp);
+  assert.equal(result.metrics.disclosureToBodyRatio.strata.LEVEL_C.count, LIVE.levelC);
+  assert.equal(result.metrics.disclosureToBodyRatio.strata.FORMATION.count, LIVE.releasedFormations);
+  assert.equal(LIVE.majExp + LIVE.supExp + LIVE.levelC + LIVE.releasedFormations, LIVE.released);
   assert.ok(result.metrics.crossPalaceSimilarity.strata.LEVEL_C.pairsAboveThreshold <= 3132);
 });

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6bWVuaDo2",
+  "reviewedDigest": "9c63e25247839aa31a5799115e420e44a21ff04e5d1a948061bc0dedd016d5ab",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "exclusion; publicContent.exclusionVi",
+          "text": "With exclusion: null, favourable J2-132 ('巳亥宮旺地與七殺同度，乙戊生人財官格') is served unconditionally even on male Tử Vi + Thất Sát charts meeting 火鈴羊陀 where own-section J2-139 explicitly overrides it ('火鈴羊陀來相會，七殺同宮多不貴，欺人孤獨更刑傷，若是空門為吉利'), on Mậu-Hợi charts where co-host Thất Sát J2-349 grades 六戊生人 as '中平', and on female charts where J2-361 ('女命愁逢七殺星…氣高誌大無男女，不免刑夫歷苦辛') applies."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Completely omits own-section 七殺同宮 counter-verse J2-139 ('多不貴，欺人孤獨更刑傷'), co-host Thất Sát J2-349 ('六戊生人中平' at Hợi), reciprocal row divergence J2-355 ('巳亥宮和平，與紫微同度，丙戊壬生人財官格', omitting Ất and grading 和平 vs 旺地), and unconditional female J2-361 (Rule D, Rule E, OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:tu_vi:menh:6 (J2-132 '巳亥宮旺地與七殺同度，乙戊生人財官格', favourable). Own-section J2-139 ('火鈴羊陀來相會，七殺同宮多不貴，欺人孤獨更刑傷') explicitly overrides 財官格 for Tử Vi + Thất Sát with malefics, and co-host Thất Sát grades Mậu-Hợi '中平' (J2-349), omits Ất in J2-355, and gives unconditional adverse female J2-361 — all ungated and undisclosed.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

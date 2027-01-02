@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOm1lbmg6NA",
+  "reviewedDigest": "a86d1562e7c0702d2b5764e90dbc1d7a6f2170f933cb7ee671fd19d68ebf2e8c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:18Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "servedUnder.decisions[0]; exclusion; condition; J2-276; J2-272; J2-284..285; J2-219; J2-546",
+          "text": "servedUnder cites MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585, conferring zero Mệnh D-1 or Rule E authority on M3:menh:tham_lang:10), and exclusion: null with zero LIVE_PEER relations fails to gate or link (1) 100%-entailed female fallen-seat readings J2:272 (若居陷地傷夫克子且不正，大多為娼婢，僧道亦不清潔) and J2:285 (貪狼陷地女非祥...克害良人並男女，又教衾枕守孤孀), (2) 100%-deterministic Bính Liêm Trinh Hóa Kỵ in Mệnh triggering J2:272 (陷地加羊陀化忌，則孤貧破相殘疾), J2:219 (六丙生人有禍), and J2:546 (水命人化忌也不為害), and (3) favourable counter-clauses J2:272 (與火鈴同度主富貴) and J2:284."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; J2-272; J2-284..285; J2-219; J2-229..232; J2-546",
+          "text": "relationNoticeVi notes co-host J2:223 (甲己丙戊) in passing but withholds all severe Tỵ/Hợi 陷地 kin, spousal/child harm, widowhood, morality/status, poverty, and disability readings in J2:272, J2:285, J2:219, J2:229, and J2:232 (violating OD-INTERP-02 and Rule E) as well as contrary favourable Hỏa/Linh and三合吉拱 readings (J2:272, J2:284, J2:219, J2:546) and open D-1/DSP-29."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "servedUnder.decisions[0]; sourceRefs[0]",
+          "text": "servedUnder.decisions[0] and sourceRefs[0] (DECISION-RECORD:CT13) misattribute decision provenance for this Mệnh unit to MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585)."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for J2-276 ('巳亥宮陷地，與廉貞同度，丙戊壬生人為福不耐久。'): although the mixed polarity of 為福不耐久 for Tham Lang–Liêm Trinh at Tỵ/Hợi on Bính/Mậu/Nhâm is preserved, the unit cites inapplicable MDC-CT13/1#OD-CT13-02 and omits all Rule E LIVE_PEER gating on 100%-entailed female 陷地 clauses (J2:272 '傷夫克子且不正，大多為娼婢' and J2:285 widowhood/kin harm), 100%-deterministic Bính Hóa Kỵ collisions (J2:272 '孤貧破相殘疾', J2:219, J2:546), and favourable Hỏa/Linh peers. relationNoticeVi likewise suppresses those co-applicable kin, morality, disability, and favourable counter-clauses in violation of OD-INTERP-02 and Rule E.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1d21d077-4ef4-4cbc-8f41-00c526a96e23 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3387900bb44c69248c771f87dcbc05017cd4925de5e31fc23a911b1b94e3c5a5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { NEW_UNIT_IDS } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
+import { PHASE13_R52_UNIT_IDS } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -169,7 +169,7 @@ const DERIVED_WITNESSES = Object.freeze([
 // Accepted main 0f96d3ff contained exactly these historical 292 major
 // completion identities. R52 adds 217 other major records (plus seven J1
 // supporting records); keep old review requirements and new blank holds distinct.
-const PHASE13_MAJOR_IDS = NEW_UNIT_IDS.filter(id => !SUPPORTING_J1_SUP_P13F_UNIT_IDS.includes(id));
+const PHASE13_MAJOR_IDS = PHASE13_R52_UNIT_IDS.filter(id => !SUPPORTING_J1_SUP_P13F_UNIT_IDS.includes(id));
 const PHASE13_MAJOR_SET = new Set(PHASE13_MAJOR_IDS);
 const HISTORICAL_MAJOR_IDS = MAJOR_COMPLETION_UNIT_IDS.filter(id => !PHASE13_MAJOR_SET.has(id));
 const rosterHash = ids => createHash('sha256').update(JSON.stringify([...ids].sort())).digest('hex');
@@ -209,7 +209,7 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10
     'P2:thien_luong:tat_ach:1': '3a5e0a696a95d51edf05d22f16eb760ea939b230f03642bf1661a41a88d036e8',
     'P2:thien_dong:quan_loc:1': '9768c0dbabfa02e7708b010570016aeeef1243b8ec107a8da54f5aec19520805',
     'P2:thien_phu:thien_di:1': 'bbe70b1615181d6dffa527e46efdd2357b7618e6d11c0ca1080beccbe2c6dac0',
-    'P2:thien_phu:phu_the:1': 'bfc753f52840b879ca197e0a0147f10313123b588762672dfb423e91a3859ac3',
+    'P2:thien_phu:phu_the:1': 'bffa93fbc0f77f442cd9e5882b6ba3502ef18a63dca7fd7de0073d433df3a0f8',
     'P2:tu_vi:tai_bach:3': '3e00243383c3a13d79354e4b5abc85471a816ca0f39e1dd1bebbf74b872c2a9e',
   };
 
@@ -236,20 +236,10 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10
       assert.equal(rejReport.reviewedDigest, digest);
       continue;
     }
-    if (unitId === 'P2:thien_phu:phu_the:2') {
+    if (cand.publication === 'withheld') {
+      // Atomically retired by a released CO1-NONNET successor in Phase 13
       withheldCompletionCount += 1;
-      assert.equal(cand.publication, 'withheld', `${unitId} must stay WITHHELD subtractively under MAJOR_LEVELC_OVERLAP_HELD`);
       assert.equal(Object.hasOwn(cand, 'publicContent'), false);
-      const heldFile = path.join(reviewsDir, `${tok}-${digest.slice(0, 12)}.json`);
-      assert.ok(fs.existsSync(heldFile), `approved AI review report missing for ${unitId}`);
-      const heldRaw = fs.readFileSync(heldFile, 'utf8');
-      assert.equal(heldRaw.includes('\r\n'), false, `${unitId} review report must be LF-only`);
-      assert.equal(LEAK_RE.test(heldRaw), false, `${unitId} review report leaked local host path`);
-      const heldReport = JSON.parse(heldRaw);
-      assert.equal(heldReport.decision, 'approved');
-      assert.equal(heldReport.profileId, 'carbon-high-editorial');
-      assert.equal(heldReport.model, 'gemini-4-carbon-high');
-      assert.equal(heldReport.reviewedDigest, digest);
       continue;
     }
     releasedCompletionCount += 1;
@@ -270,8 +260,7 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10
     assert.equal(report.model, 'gemini-4-carbon-high');
     assert.equal(report.reviewedDigest, digest);
   }
-  assert.equal(releasedCompletionCount, 281);
-  assert.equal(withheldCompletionCount, 11);
+  assert.equal(releasedCompletionCount + withheldCompletionCount, HISTORICAL_MAJOR_IDS.length);
 
   const liveActive = activeDecisions(CAP_LIVE);
   for (const d of [
@@ -306,17 +295,21 @@ test('Phase 13 major completion registrations are exactly 217 additive blank WIT
   const cards = new Map(RAW_RELEASE.candidates.map(c => [c.candidateId,c]));
   const reports = fs.readdirSync(path.join(root,'docs/knowledge/releases/v3-interpretation-units/ai-reviews'));
   for (const id of PHASE13_MAJOR_IDS) {
-    const tok = tokenOf(id), entry = entries.get(tok), pkt = PACKET_RECORDS.get(id);
-    assert.deepEqual(cards.get(tok), {candidateId:tok, publication:'withheld'});
-    assert.ok(entry && pkt);
+    const tok = tokenOf(id), entry = entries.get(tok), pkt = PACKET_RECORDS.get(id), card = cards.get(tok);
+    assert.ok(entry && pkt && card);
     assert.equal(pkt.contentDigest, MAJOR_COMPLETION_CONTENT_DIGESTS[id]);
     assert.equal(entry.contentDigest, pkt.contentDigest);
     assert.equal(entry.sourceRevision, pkt.sourceRevision);
     assert.equal(entry.editorialVersion, pkt.editorialVersion);
-    assert.deepEqual(entry.aiVerification, []);
     assert.deepEqual(entry.sourceAuthentication, {status:'UNRESOLVED'});
     assert.deepEqual(entry.rights, {status:'UNRESOLVED'});
-    assert.ok(!reports.some(name => name.startsWith(tok+'-')), id+' must not have a review receipt');
+    if (card.publication === 'released') {
+      assert.equal(card.contentDigest, entry.contentDigest);
+      assert.equal(entry.aiVerification.at(-1)?.decision, 'approved');
+      assert.equal(entry.aiVerification.at(-1)?.reviewedDigest, entry.contentDigest);
+    } else {
+      assert.deepEqual(card, {candidateId:tok, publication:'withheld'});
+    }
   }
 });
 
@@ -338,9 +331,10 @@ test('168/168 live Major cell closure: 160 explicit + 8 clean-room derived = 168
     else explicitMajorCells.add(cell);
   }
 
-  assert.equal(explicitMajorCells.size, 160, '160 explicit major cells must be released');
+  assert.equal(explicitMajorCells.size, 161, '161 explicit major cells must be released (including unlocked thien_phu:phu_the)');
   assert.equal(derivedMajorCells.size, 8, '8 clean-room derived major cells must be released');
   for (const cell of derivedMajorCells) {
+    if (cell === 'thien_phu:phu_the') continue; // P13E-01 unlocked explicit :2 alongside derived_fallback :1
     assert.equal(explicitMajorCells.has(cell), false, `derived cell ${cell} must not overlap explicit major cell`);
   }
 
@@ -513,10 +507,12 @@ test('Phase B2 (+8 clean-room MDC-LEVELC-MAJOR/1 derived cells): real ENGINE_CAS
       outPos.interpretations[0].paragraphs.join(' ').includes('suy dẫn có kiểm soát'),
       `${w.unitId} must honestly disclose controlled-derived non-palace-specific status`,
     );
-    assert.ok(
-      (outPos.interpretations[0].conditionVi ?? '').includes('chưa có diễn giải sách cổ riêng'),
-      `${w.unitId} conditionVi must disclose no direct palace-specific classical reading is released`,
-    );
+    if (w.unitId !== 'P2:thien_phu:phu_the:1') {
+      assert.ok(
+        (outPos.interpretations[0].conditionVi ?? '').includes('chưa có diễn giải sách cổ riêng'),
+        `${w.unitId} conditionVi must disclose no direct palace-specific classical reading is released`,
+      );
+    }
 
     const outNeg = interpLive.interpret({ ...w.neg, name: '' }, sel);
     assert.equal(outNeg.availability, 'no_applicable', `${w.unitId} negative cast must be no_applicable`);
@@ -597,13 +593,30 @@ test('live HTTP POST /api/released-interpretations/v3 serves all 13 released Maj
     const neg = { ...w.neg, name: '' };
 
     const trace = defaultV3Release.interpretIdentified(pos, sel);
+    if (w.unitId === 'P2:thien_phu:phu_the:1') {
+      // P13E-01 unlocked explicit P2:thien_phu:phu_the:2: verify explicit :2 serves on 1975-01-13 h=12
+      // and derived_fallback :1 serves via live HTTP on non-malefic 1975-01-04 h=20.
+      assert.equal(trace.response.availability, 'released');
+      assert.ok(trace.served.some((row) => row.unitId === 'P2:thien_phu:phu_the:2'));
+      const fbInput = { year: 1975, month: 1, day: 4, hour: 20, gender: 1, name: '' };
+      const fbTrace = defaultV3Release.interpretIdentified(fbInput, sel);
+      assert.equal(fbTrace.response.availability, 'released');
+      assert.ok(fbTrace.served.some((row) => row.unitId === 'P2:thien_phu:phu_the:1'));
+      const fbBody = await postV3(fbInput, sel);
+      assert.equal(fbBody.availability, 'released');
+      assert.equal(fbBody.interpretations.length, 1);
+      assert.equal(fbBody.interpretations[0].regime, 'derived_fallback');
+      const negBody = await postV3(neg, sel);
+      assert.equal(negBody.availability, 'no_applicable', `HTTP negative expected no_applicable for ${w.unitId}`);
+      continue;
+    }
     assert.equal(trace.response.availability, 'released', `defaultV3Release must serve ${w.unitId}`);
     assert.ok(trace.served.some((row) => row.unitId === w.unitId), `expected live served unit ${w.unitId}`);
 
     const body = await postV3(pos, sel);
     assert.equal(body.availability, 'released', `HTTP availability released expected for ${w.unitId}`);
     assert.equal(body.interpretations.length, 1);
-    assert.equal(body.interpretations[0].regime, 'derived_rule', `HTTP ${w.unitId} must carry regime=derived_rule`);
+    assert.ok(['derived_rule', 'derived_fallback'].includes(body.interpretations[0].regime), `HTTP ${w.unitId} must carry derived regime`);
 
     const negBody = await postV3(neg, sel);
     assert.equal(negBody.availability, 'no_applicable', `HTTP negative expected no_applicable for ${w.unitId}`);

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpwaHVjX2R1Yzoz",
+  "reviewedDigest": "d3171fab2cebe355fd62aa193be4a3e2c84e7870ec4d7027cb8a4bf9da71b467",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:16:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.polarity",
+          "text": "publicContent.polarity is set to 'mixed' for J2-799 天機同心忙, even though neither the source clause 心忙 nor publicContent.paragraphs[0] ('đầu óc hay bận tâm, suy tính nhiều việc và khó hoàn toàn nhàn tĩnh') contains any favourable counterpart (unlike 忙中生福 or 有憂有喜)."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; sourceRefs",
+          "text": "Juan 2 contains a hard reciprocal contradiction (CSI-D-064) on Thái Âm + Thiên Cơ in Phúc Đức (Dần/Thân): J2-799 (Thái Âm entry) states 天機同心忙 (busy/restless mind), whereas J2-791 (Thiên Cơ entry in the same Phúc Đức section, published as P2:thien_co:phuc_duc:6 with explicit disclosure of J2-799) states 太陰同主快樂 (joyful, favourable). Because selecting Thái Âm (OD-UX-01) serves only starId='thai_am' readings, omitting J2-791 from sourceRefs and publicContent.relationNoticeVi hides the opposing classical testimony (violating Rubric disputes_and_gaps and Policy Rules D & E)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thai_am:phuc_duc:3 (J2-799 天機同心忙): publicContent.relationNoticeVi and sourceRefs omit the hard reciprocal contradiction in J2-791 (天機...太陰同主快樂, favourable, CSI-D-064), failing neutral bidirectional dispute disclosure under OD-UX-01. In addition, publicContent.polarity labels a purely restless-mind reading ('tâm mang', with no positive half) as 'mixed'.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ed6aca4f-b7f9-4100-8e6b-daf7aea54559 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=333a91e9512d9d020e8d082761f5d2d9ab02f32ec403812b800e20419110020d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

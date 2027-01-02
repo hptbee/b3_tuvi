@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDoy",
+  "reviewedDigest": "8c0b23276385e242fd070ba0f18bb47fc8523916e0d3e161ca553574645ca2bf",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "exclusion; publicContent.exclusionVi",
+          "text": "When Thiên Tướng stands solo at Mão/Dậu (陷地), Liêm Trinh + Phá Quân always sit opposite Mệnh; serving favourable J2-315 ('卯酉宮陷地，乙辛生人吉') with exclusion: null ignores own-section female counter-verse J2-326 ('破軍七殺來相會，羊陀火鈴最所忌，孤刑克害六親無，只可偏房與侍婢', dropping of which via M3W1B-EX-DOMAIN was rejected in MDC-D8/1 §3.2) when Dương/Đà/Hỏa/Linh meet."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Omits own-section female counter-verse J2-326 ('孤刑克害六親無，只可偏房與侍婢') and the J2-313 '女命入廟' contrast at Mão/Dậu 陷地 when malefics meet opposite Phá Quân (Rule E, OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_tuong:menh:2 (J2-315 '卯酉宮陷地，乙辛生人吉', favourable). Phá Quân always sits opposite solo Thiên Tướng at Mão/Dậu, so own-section female counter-verse J2-326 ('破軍七殺來相會，羊陀火鈴最所忌，孤刑克害六親無，只可偏房與侍婢') directly opposes 吉 when malefics meet (MDC-D8/1 §3.2), yet is neither gated in exclusion nor disclosed.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

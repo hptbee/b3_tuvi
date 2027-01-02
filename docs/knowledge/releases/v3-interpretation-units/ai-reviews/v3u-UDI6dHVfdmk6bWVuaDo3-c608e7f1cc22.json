@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6bWVuaDo3",
+  "reviewedDigest": "c608e7f1cc22cd34d7963de81ba6315d574de1a86e307d767b840857662ea443",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "condition; exclusion; publicContent.conditionVi",
+          "text": "Astronomically Phá Quân always sits opposite Tử Vi + Thiên Tướng at Thìn/Tuất, so unreleased own-section male verse J2-138 ('紫微辰戌遇破軍，富而不貴有虛名') unconditionally opposes 財官格 ('quan chức') on 100% of male charts served by P2:tu_vi:menh:7, while Kình Dương sits deterministically in Mệnh on Ất-Thìn implicating J2-137 and co-host J2-326, with exclusion: null and no co-released opposing peer."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Completely omits own-section male verse J2-138 ('紫微辰戌遇破軍，富而不貴有虛名') that co-applies on every male Thìn/Tuất chart, omits co-host Thiên Tướng J2-316's unrestricted stem list (DSP-22), and omits deterministic Ất-Thìn Kình Dương triggering J2-137 / female J2-326 (Rule D, Rule E, OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:tu_vi:menh:7 (J2-133 '辰戌宮得地與天相同度，乙己甲庚癸生人財官格', favourable). Phá Quân always sits opposite Tử Vi + Thiên Tướng at Thìn/Tuất, so unreleased own-section male verse J2-138 ('紫微辰戌遇破軍，富而不貴有虛名') contradicts 財官格 on 100% of male served charts, and Ất-Thìn deterministically places Kình Dương in Mệnh, yet neither J2-138 nor J2-316's stem divergence is gated or disclosed.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

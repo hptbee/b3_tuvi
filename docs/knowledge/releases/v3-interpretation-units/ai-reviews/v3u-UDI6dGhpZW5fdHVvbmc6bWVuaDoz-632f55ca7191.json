@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDoz",
+  "reviewedDigest": "632f55ca7191f52a2d0e94a12e353634da571cf06716769f518bad8b76a7e961",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "condition; exclusion; publicContent.conditionVi",
+          "text": "Serves unfavourable J2-315 ('甲庚生人主困') without Rule E peer gating against unreleased own-section favourable verses that co-apply unconditionally on 100% of male charts (J2-321, J2-322) and 100% of female charts (J2-325), while silently encoding the seatless sentence '甲庚生人主困' onto Mão/Dậu without disclosing the open M3W1B-ROW-SEAT attachment convention."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.conditionVi",
+          "text": "conditionVi contains nested double parentheses 'Nhãn thế đứng trong câu cổ (hãm địa tại Mão và Dậu (vế sau cùng dòng))'."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Omits both the contrary favourable own-section verses (J2-321, J2-322, J2-325) and the deterministic placement fact that Giáp-Mão and Canh-Dậu always place Kình Dương in Mệnh (and opposite Mệnh on Giáp-Dậu / Canh-Mão) alongside opposite Phá Quân, triggering severe female J2-326 ('孤刑克害六親無，只可偏房與侍婢') on female charts (Rule E, OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_tuong:menh:3 (J2-315 '甲庚生人主困', unfavourable). Unreleased favourable verses J2-321/322 (male) and J2-325 (female) and deterministic Giáp/Canh Kình Dương + opposite Phá Quân triggering severe female J2-326 co-apply on served charts without Rule E peer gating or disclosure, row-seat attachment of the seatless clause is undisclosed, and conditionVi has nested parentheses.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

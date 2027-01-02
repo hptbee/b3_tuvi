@@ -654,6 +654,7 @@ export const integrationTests = [
     'test/phase13iRev86Quality.test.mjs',
     'test/phase13iRev87Quality.test.mjs',
     'test/phase13iRev88Quality.test.mjs',
+    'test/phase13iRev899091Quality.test.mjs',
 ];
 
 // B3_TEST_PHASE selects which part of the registry one invocation runs. `all` (the default) is the original behaviour. The parallel QA

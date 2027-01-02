@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjQ",
+  "reviewedDigest": "aad94316efddd609cfa2b20f672ba7e84f2dc81d7d83cffb48d0e6f23367cbf7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:46:21Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi",
+          "text": "In J2-822 ('太陽入廟無克，陷地克父，加羊陀火鈴空劫克父母早，'), Limb 3 literally reads '加羊陀火鈴空劫克父母早' without repeating '陷地' (unlike J2-768 '陷地逢羊陀火鈴空劫全無'), yet paragraphs[0] attributes both 'đơn thủ' and 'ở đất hãm' directly to the literal clause rather than separating B3's project convention (brightness: ['H'], origin: PROJECT_CONVENTION) from the source text."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "exclusion; servedUnder; publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Encodes exclusion: null without CO-1 UNRESOLVED guards for opposing same-palace Phụ Mẫu supporting-star entries J2:836-845 (notably J2:845 '魁鉞主父母榮貴同吉星雙全', which has no malefic exclusion, and J2:836/838/839/840 'nhị tính diên sinh / an cư / phá phụ tài') and without declaring or satisfying MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET (missing exclusionSourceLines, nonNetting metadata, and side-by-side opposing-testimony disclosure), while settling opposite-palace-only malefics to DOES_NOT_APPLY rather than UNRESOLVED (B3-ADJ-v1-016). In addition, conditionVi omits hour Ngọ evaluation and DN_GRADE_DISAGREE UNRESOLVED outcomes when J2-164 and J2:165-170 disagree (at hour Ngọ on solo {Tý, Tuất, Hợi} with a host malefic and at hour Tý on solo {Thìn, Tỵ, Ngọ} with a host malefic)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi",
+          "text": "Omits (1) the syntactic attachment dispute in J2-822 over whether '加羊陀火鈴空劫克父母早' modifies only the preceding '陷地' limb or the whole solo Thái Dương entry (cf. J2-818 '又加惡殺的以刑克斷之' and J2-819 '紫微無克...加羊陀火鈴空劫亦克'); (2) opposing Phụ Mẫu supporting-star testimonies J2:836-845 and the B3-ADJ-v1-016 'gia'/opposite-palace convergence dispute; and (3) the intra-source J2-164 vs J2:165-170 DN_GRADE_DISAGREE conflict and BR-ATTRIBUTION/1 (MDC-P2BR/1#P2-BR) naming Tân Biên ('theo Tân Biên') as the displayed UI brightness grade and disclosing Toàn Thư quyển 2 vs Tân Biên grade divergence."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected on source_fidelity, conditional_applicability, and disputes_and_gaps: J2-822 Limb 3 ('加羊陀火鈴空劫克父母早') does not repeat '陷地', yet paragraphs[0] attributes 'đơn thủ ở đất hãm' directly to the book without disclosing the EX-1 limb-vs-entry syntactic attachment dispute; furthermore, the unit encodes exclusion: null without CO-1 guards or MDC-CO1-NONNET/1 non-netting metadata/disclosure for opposing Phụ Mẫu clauses J2:836-845 (e.g. J2:845 Khôi Việt song toàn) or a B3-ADJ-v1-016 opposite-palace malefic UNRESOLVED arm, and omits DN_GRADE_DISAGREE UNRESOLVED behavior and BR-ATTRIBUTION/1 Tân Biên grade-divergence disclosure.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://3b7f1dc6-02a0-478a-b368-77769df4b746 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=455f5d301908479b055a7b08913f1ca72d713ead33e3cfdf370c75070a200a2b; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

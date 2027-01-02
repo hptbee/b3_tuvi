@@ -319,22 +319,21 @@ test('Phase 5D exact accepted Wave12 intermediate lineage cannot be forged or re
     const v3Path = 'backend/src/knowledge/v3Release/v3-release.v1.json';
     const incomplete = structuredClone(artifact);
     const released = incomplete.candidates.filter(c => c.publication === 'released');
-    const withheld = incomplete.candidates.filter(c => c.publication === 'withheld');
-    incomplete.candidates = [...released, ...withheld.slice(0, 1615 - released.length)];
+    incomplete.candidates = released.slice(0, 1615);
     assert.equal(incomplete.candidates.length, 1615);
     assert.throws(() => verifyReconciliation(reconciliation, rel =>
         rel === v3Path ? JSON.stringify(incomplete) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
 });
 
-test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legitimately RELEASED while 8 historical units stay WITHHELD', () => {
+test('Phase 5D all 7 actionable r2 successors (or their live CO1-NONNET successors) + 3 EXP-4 Stage-1B units are legitimately RELEASED while historical holds stay WITHHELD', () => {
     assert.equal(artifact.candidates.length, LIVE.registered);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1593);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, LIVE.released);
     assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, LIVE.withheld);
 
     const expectedReleased = [
         ...PHA_QUAN_MENH_R2_UNIT_IDS,
-        'P2:that_sat:quan_loc:1',
-        'P2:thai_am:quan_loc:1',
+        'P2:that_sat:quan_loc:4',
+        'P2:thai_am:quan_loc:3',
         'P2:huu_bat:menh:2',
         'P2:huu_bat:menh:3',
         'P2:ta_phu:no_boc:2',
@@ -343,7 +342,7 @@ test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legit
         const token = tokenOf(unitId);
         const cand = artifact.candidates.find((c) => c.candidateId === token);
         assert.ok(cand, `missing candidate ${unitId}`);
-        assert.equal(cand.publication, 'released', `${unitId} must be RELEASED after Gate 1 Stage 1A`);
+        assert.equal(cand.publication, 'released', `${unitId} must be RELEASED`);
     }
 
     const expectedWithheld = [
@@ -354,7 +353,8 @@ test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legit
         'P2M3:pha_quan:menh:14',
         'P2:cu_mon:tu_tuc:1',
         'P2:loc_ton:dien_trach:1',
-        'P3:formation:tai_loc_giap_ma:1',
+        'P2:that_sat:quan_loc:1',
+        'P2:thai_am:quan_loc:1',
     ];
     for (const unitId of expectedWithheld) {
         const token = tokenOf(unitId);
@@ -395,7 +395,13 @@ test('Phase 5D all 7 actionable r2 successors pass public content gates and deri
             assert.equal(/[\u4E00-\u9FFF]/u.test(txt), false, `${id} no Han chars`);
         }
         const ev = evalByToken.get(tokenOf(id));
-        assert.equal(ev?.eligible, true, `${id} must be eligible after Gate 1 Stage 1A carbon-high review`);
+        if (id === 'P2:that_sat:quan_loc:1' || id === 'P2:thai_am:quan_loc:1') {
+            assert.deepEqual(ev?.reasons, ['SUPERSEDED_BY_CO1_NONNET_SUCCESSOR'], `${id} atomically retired by CO1-NONNET successor`);
+            const succId = id === 'P2:that_sat:quan_loc:1' ? 'P2:that_sat:quan_loc:4' : 'P2:thai_am:quan_loc:3';
+            assert.equal(evalByToken.get(tokenOf(succId))?.eligible, true, `${succId} must be eligible`);
+        } else {
+            assert.equal(ev?.eligible, true, `${id} must be eligible after Gate 1 Stage 1A carbon-high review`);
+        }
     }
 });
 
@@ -525,7 +531,7 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
     });
     assert.equal(posRes.ok, true);
     assert.equal(posRes.v3Total, LIVE.registered);
-    assert.equal(posRes.v3Released, 1593);
+    assert.equal(posRes.v3Released, LIVE.released);
     assert.equal(posRes.v3Withheld, LIVE.withheld);
 
     // Negative control: unmotivated editorial revision (no motivating rejection on historical digest) must be rejected.

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_phu:phu_the:1",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnBodV90aGU6MQ",
+  "reviewedDigest": "bfc753f52840b879ca197e0a0147f10313123b588762672dfb423e91a3859ac3",
+  "allegedDefect": "Phase 13E-01 MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01 QA confirmed P2:thien_phu:phu_the:1 at pre-fallback digest bfc753f52840 contains absence-claim phrasing matching MAJOR_LEVELC_ABSENCE_CLAIM_RE across paragraphs[0], conditionVi, and sourceExplanationVi, holding already-approved P2:thien_phu:phu_the:2 under MAJOR_LEVELC_OVERLAP_HELD.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 13E-01 MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01 QA confirmed P2:thien_phu:phu_the:1 at pre-fallback digest bfc753f52840 contains absence-claim phrasing matching MAJOR_LEVELC_ABSENCE_CLAIM_RE across paragraphs[0], conditionVi, and sourceExplanationVi, holding already-approved P2:thien_phu:phu_the:2 under MAJOR_LEVELC_OVERLAP_HELD.",
+      "evidence": "Independent Gemini Carbon High Phase 13E-01 QA (7a5f9b75-425c-4e23-b77f-d419ca34ff72) verified v3-release.v1.json record v3u-UDI6dGhpZW5fcGh1OnBodV90aGU6MQ at digest bfc753f52840b879ca197e0a0147f10313123b588762672dfb423e91a3859ac3 matches MAJOR_LEVELC_ABSENCE_CLAIM_RE across paragraphs[0], conditionVi, and sourceExplanationVi.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply text-only post_release_correction revision 3 replacing absence-claim phrasing with concise (<= 599w) derived_fallback complement wording stating this card serves only when released explicit classical clauses for Thiên Phủ at Phu Thê do not apply on the chart, preserving polarity favourable, all general profile facts/disputes, and Rule G.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "7a5f9b75-425c-4e23-b77f-d419ca34ff72"
+  },
+  "reviewedAt": "2027-01-02T09:43:53Z"
+}

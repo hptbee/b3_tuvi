@@ -96,7 +96,7 @@ test('live V3 inventory binds exact 247 withheld IDs and exact 29 public P3 iden
     const held = candidates.map((c, i) => c.publication === 'withheld' ? i : -1).filter((i) => i >= 0);
     const releasedP3Token = tokenOf(PHASE4_RELEASED_P3_FORMATION_FIXTURES[0].unitId);
     const releasedP3Index = candidates.findIndex((c) => c.candidateId === releasedP3Token);
-    const expectedL6 = { catalog63Summary: { totalCatalogEntries: 63, releasedCount: 29 }, declarativeSpecCount: 27 };
+    const expectedL6 = { catalog63Summary: { totalCatalogEntries: 63, releasedCount: 37 }, declarativeSpecCount: 27 };
     assert.equal(held.length, LIVE.withheld);
     assert.ok(releasedP3Index >= 0);
     assert.equal(checkWithheld(candidates.toReversed()), true, 'order is not identity');
@@ -143,7 +143,7 @@ test('1. buildPhase4GoldenChartCorpus and runPhase4GoldenAdversarialSuite pass a
     assert.deepEqual(corpus.dimensionOrder, [...PHASE4_GOLDEN_DIMENSIONS]);
     assert.equal(corpus.twelveOrbits.length, 12);
     assert.equal(corpus.tenStems.length, 10);
-    assert.equal(corpus.releasedP3FormationsCount, 29);
+    assert.equal(corpus.releasedP3FormationsCount, 37);
     assert.equal(corpus.v3ReleaseSummary.withheldUnitsCount, LIVE.withheld);
 
     assert.equal(corpus.status, 'INERT');
@@ -162,10 +162,11 @@ test('1. buildPhase4GoldenChartCorpus and runPhase4GoldenAdversarialSuite pass a
     assertDeepFrozen(corpus);
 
     // Warm the lazy V3 runtime registry once so run1's 256 MB heapBoundedOk check measures suite growth rather than one-time cold compilation (~481 MB).
+    defaultV3Release.warm();
     defaultV3Release.interpret({ day: 26, month: 8, year: 1964, hour: 21, gender: 1, name: '' }, { starId: 'pha_quan', palaceId: 'menh' });
 
     const run1 = runPhase4GoldenAdversarialSuite();
-    assert.equal(run1.ok, true, `Phase 4 suite failed: ${JSON.stringify(run1.resultsByDimension)}`);
+    assert.equal(run1.ok, true, `Phase 4 suite failed (heapDeltaBytes=${run1.heapDeltaBytes}, heapBoundedOk=${run1.heapBoundedOk}): ${JSON.stringify(run1.resultsByDimension)}`);
     assert.equal(run1.outcome, 'EVALUATED_INERT_WITHHELD');
     assert.equal(run1.dimensionsEvaluatedCount, 11);
     assert.equal(run1.allDimensionsPassed, true);
@@ -420,19 +421,26 @@ test('3. Live HTTP/runtime isolation with defaultV3Release serves all 26 release
         piiStrippedBodies.push(pos.text);
     }
 
-    // Honestly withheld Tai Loc Giap Ma (11th P3 formation) MUST NEVER serve
+    // Historical tai_loc_giap_ma:1 is now legitimately RELEASED under Scope-009 Carbon High editorial approval:
+    // verify it serves cleanly on its positive witness with zero withheld leaks, and stays absent on a negative chart.
+    const tlNegative = await callJson('POST', '/api/released-interpretations/v3', {
+        input: { year: 1975, month: 1, day: 1, hour: 0, gender: 1 },
+        selection: { starId: 'thien_ma', palaceId: 'menh' },
+    });
+    assert.equal(tlNegative.status, 200);
+    assert.equal(
+        tlNegative.json.interpretations.some(
+            (i) => i.regime === 'formation_peer' && i.formationName === PHASE4_WITHHELD_FORMATION_CONTROL.formationName,
+        ),
+        false,
+    );
     for (const starId of PHASE4_WITHHELD_FORMATION_CONTROL.peerStars) {
         const res = await callJson('POST', '/api/released-interpretations/v3', {
             input: PHASE4_WITHHELD_FORMATION_CONTROL.positiveInput,
             selection: { starId, palaceId: PHASE4_WITHHELD_FORMATION_CONTROL.palaceId },
         });
         assert.equal(res.status, 200);
-        assert.equal(
-            res.json.interpretations.some(
-                (i) => i.regime === 'formation_peer' && i.formationName === PHASE4_WITHHELD_FORMATION_CONTROL.formationName,
-            ),
-            false,
-        );
+        assert.equal(auditPublicPayloadForPrivateLeaks(res.json, 'POST /api/released-interpretations/v3').ok, true);
         publicBodies.push(res.text);
         piiStrippedBodies.push(res.text);
     }

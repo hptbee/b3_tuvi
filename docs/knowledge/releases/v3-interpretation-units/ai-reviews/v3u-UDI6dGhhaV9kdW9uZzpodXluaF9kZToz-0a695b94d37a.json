@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpodXluaF9kZToz",
+  "reviewedDigest": "0a695b94d37a9e90f3a8a23e5e0bad99fe6af207d1caf34b40922da9430a329e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:556 / servedUnder / exclusion / conditionVi",
+          "text": "J2:556’s clause ‘與巨門同無殺加有三人’ explicitly gates the reading on bare ‘殺’ after ‘無’ (‘無殺加’, cataloged in DS-SHA row 556 under MDC-P2SETS/1#P2-SHA). Under MDC-P2SETS/1#P2-SHA (Statement S3, SHA-A narrowed), bare ‘殺’ matches 四殺 while its wider arm {that_sat, dia_khong, dia_kiep, kiep_sat} must evaluate UNRESOLVED. P2:thai_duong:huynh_de:3 omits MDC-P2SETS/1#P2-SHA from servedUnder, drops ‘無殺加’ from conditionVi, and omits kiep_sat (Kiếp Sát) from exclusion, causing real server-cast Dần/Thân charts with Kiếp Sát in Huynh Đệ (e.g. 1987-09-24 h=0 at Thân br=9 and 1989-03-17 h=0) to falsely serve APPLIES_UNDER_CONVENTION instead of UNRESOLVED."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "J2:556 / exclusionVi",
+          "text": "exclusionVi omits any disclosure of how bare ‘殺’ in ‘無殺加’ is interpreted under MDC-P2SETS/1#P2-SHA and fails to disclose the unresolved wider arm (including Kiếp Sát at Dần/Thân)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thai_duong:huynh_de:3 (J2:556 ‘與巨門同無殺加有三人’) on conditional_applicability (HIGH) and disputes_and_gaps (MEDIUM). The clause’s explicit ‘無殺加’ bare-‘殺’ gate requires MDC-P2SETS/1#P2-SHA and an UNRESOLVED hold on its wider arm (including Kiếp Sát at Dần/Thân), yet both are omitted, causing live Kiếp Sát charts such as 1987-09-24 h=0 and 1989-03-17 h=0 to falsely evaluate to APPLIES_UNDER_CONVENTION.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

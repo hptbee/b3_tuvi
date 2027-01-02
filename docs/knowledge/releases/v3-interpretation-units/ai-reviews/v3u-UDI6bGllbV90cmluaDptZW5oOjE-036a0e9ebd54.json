@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDptZW5oOjE",
+  "reviewedDigest": "036a0e9ebd5480d68fd649cffddabc0e8d3a93446e7290ea07b0e043a82adb69",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:18Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "servedUnder.decisions[0]; exclusion; condition; J2-220; J2-219; J2-228..232",
+          "text": "servedUnder cites MDC-CT13/1#OD-CT13-02 (a bounded J2:585 phu_the:thai_am hao_ky ruling that grants zero authority to drop Mệnh D-1 seat-label conditions or D-8/EX-4 exclusions on M3:menh:liem_trinh:16), and exclusion: null with zero LIVE_PEER relations serves 財官格 unconditionally even when own-entry adverse counter-clauses in J2:219 (若在諸宮逢羊陀火鈴化忌沖破，主殘疾), male verses J2:228-229, or female verse J2:232 (廉貞貪破曲相逢，陀火交加極賤庸，定主刑夫並克子，只好偏房娼婢容) apply under Rule E."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; publicContent.conditionVi; J2-219; J2-227..232; J2-314",
+          "text": "relationNoticeVi reduces section context to a one-sentence disclaimer, omitting co-applicable own-entry Mệnh clauses on disability and female marriage/kin/status harm (J2:219 主殘疾, J2:232 刑夫克子/偏房娼婢, plus J2:219 最喜天相同度化其惡 and released M3:menh:liem_trinh:09 character tension, violating Rule E and OD-INTERP-02), omitting co-host Thiên Tướng row J2:314 (丁己癸甲生人財官格, DSP-22 stem-set difference adding Quý), and concealing the open D-1/DSP-29 seat-label brightness dispute."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "servedUnder.decisions[0]; sourceRefs[0]",
+          "text": "servedUnder.decisions[0] and sourceRefs[0] (DECISION-RECORD:CT13) misattribute decision provenance for this Mệnh branch-table unit to MDC-CT13/1#OD-CT13-02, which governs only phu_the:thai_am J2:585."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for J2-220 ('子午宮和平，與天相同度，丁己甲生人財官格。'): while the favourable 財官格 paraphrase for Liêm Trinh–Thiên Tướng at Tý/Ngọ on stems Đinh/Kỷ/Giáp is clear, the unit binds inapplicable decision provenance MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585) and sets exclusion: null with zero LIVE_PEER gating against own-entry Rule E counter-clauses (J2:219 主殘疾, J2:228-232). relationNoticeVi also omits co-applicable disability/kin/morality warnings under OD-INTERP-02, co-host Thiên Tướng J2:314's DSP-22 stem difference (adding Quý), and the open D-1 seat-label dispute.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1d21d077-4ef4-4cbc-8f41-00c526a96e23 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3387900bb44c69248c771f87dcbc05017cd4925de5e31fc23a911b1b94e3c5a5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

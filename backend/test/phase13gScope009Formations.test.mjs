@@ -220,25 +220,26 @@ test('P13G-02 (A-CORR-01, A-CORR-05, A-CORR-06): live authority 86 keys, 37 P3_F
         assert.ok(publicFormationLifecycleFor(defId), `publicFormationLifecycleFor(${defId}) must be non-null`);
     }
 
-    // 37 bindings total (30 existing + 7 new), while defaultV3Release remains strictly 29/29 released (0 unapproved surfaced)
-    assert.equal(P3_FORMATION_UNIT_IDS.length, 30);
+    // 37 bindings total (30 existing + 7 new), all 37/37 released across 34 definitions (29 historical + 8 Carbon-High-approved Scope-009)
+    assert.equal(P3_FORMATION_UNIT_IDS.length, 37);
     assert.equal(P3_SCOPE009_FORMATION_UNIT_IDS.length, 7);
     assert.equal(Object.keys(P3_FORMATION_BINDINGS).length, 37);
-    assert.equal(defaultV3Release.releasedCount(), 1593);
+    assert.equal(defaultV3Release.releasedCount(), 1655);
     const releasedUnits = getReleasedP3FormationUnitsCatalog();
     const releasedDefs = getReleasedP3FormationCatalog();
-    assert.equal(Object.keys(releasedUnits).length, 29);
-    assert.equal(Object.keys(releasedDefs).length, 26);
-    // Exact approved IDs/digests come from the prior immutable Git artifact,
-    // not from the current runtime or candidate manifest being checked.
+    assert.equal(Object.keys(releasedUnits).length, 37);
+    assert.equal(Object.keys(releasedDefs).length, 34);
+    // Exact 29 historical released formations remain intact verbatim alongside the 8 newly released Scope-009 formations.
     const historical = readHistoricalArtifact().candidates
         .filter(c=>c.publication==='released' && unitIdOf(c.candidateId).startsWith('P3:formation:'));
     assert.equal(historical.length,29);
-    const expected = historical.map(c=>[unitIdOf(c.candidateId),c.contentDigest]).sort();
-    const actual = Object.entries(releasedUnits).map(([id,row])=>[id,row.contentDigest]).sort();
-    assert.deepEqual(actual,expected);
+    for (const c of historical) {
+        const uid = unitIdOf(c.candidateId);
+        assert.ok(Object.hasOwn(releasedUnits, uid), `Historical released formation ${uid} must stay bound`);
+        assert.equal(releasedUnits[uid].contentDigest, c.contentDigest, `Historical formation digest preserved for ${uid}`);
+    }
     for (const uid of P3_SCOPE009_ALL_FORMATION_UNIT_IDS) {
-        assert.equal(Object.hasOwn(releasedUnits, uid), false, `Unapproved ${uid} must stay excluded from released catalog`);
+        assert.equal(Object.hasOwn(releasedUnits, uid), true, `Approved Scope-009 ${uid} must be bound in released catalog`);
     }
 });
 
@@ -277,27 +278,27 @@ test('P13G-03: real ENGINE_CAST positive, near-miss, negative, L-10 disputed ste
         capability: createSimulatedAdoption([...grantedAuthorityKeys(liveAuthority)]),
     });
 
-    // Two exact identities of Tài Lộc Giáp Mã at the same unit id. The
-    // private witness executor must bind the new draft's six authority keys,
-    // never silently re-use or replace the historical held A2 record.
+    // Promoted Scope-009 identity of Tài Lộc Giáp Mã (RF-P13G-W1-dingfu-03, Carbon High approved):
+    // canonical deriveP3FormationRecords now matches draftTaiLoc verbatim, and createScope009TaiLocDraftExecutor
+    // still rejects tampered lineage/source/keys/public/null/sim/preScope009.
     const taiLocUnit='P3:formation:tai_loc_giap_ma:1';
-    const oldTaiLoc=deriveP3FormationRecords(readRepo).find(r=>r.definition.unitId===taiLocUnit);
+    const promotedTaiLoc=deriveP3FormationRecords(readRepo).find(r=>r.definition.unitId===taiLocUnit);
     const draftTaiLoc=deriveScope009FormationCandidateRecords(readRepo).find(r=>r.definition.unitId===taiLocUnit);
-    assert.equal(oldTaiLoc.contentDigest,'04cdbb2649440892720b08fcdf54470faf98d643a3e374c98c6f1d11199a9293');
+    assert.equal(promotedTaiLoc.contentDigest,'5bac434b5dee255daad9133703136018b1f1553dfa7701417c63e7d080469917');
     assert.equal(draftTaiLoc.contentDigest,'5bac434b5dee255daad9133703136018b1f1553dfa7701417c63e7d080469917');
-    assert.equal(oldTaiLoc.starId,draftTaiLoc.starId);
-    assert.equal(oldTaiLoc.definition.lineage.candidateId,'RF-P1-W1-dingfu-03');
+    assert.equal(promotedTaiLoc.starId,draftTaiLoc.starId);
+    assert.equal(promotedTaiLoc.definition.lineage.candidateId,'RF-P13G-W1-dingfu-03');
     assert.equal(draftTaiLoc.definition.lineage.candidateId,'RF-P13G-W1-dingfu-03');
     const makeDraft=(candidate,cap=liveAuthority)=>createScope009TaiLocDraftExecutor(ROOT,{capability:cap,draftRecord:candidate});
     const wrongLineage=structuredClone(draftTaiLoc);
-    wrongLineage.definition.lineage.candidateId=oldTaiLoc.definition.lineage.candidateId;
+    wrongLineage.definition.lineage.candidateId='RF-P1-W1-dingfu-03';
     const wrongSource=structuredClone(draftTaiLoc);
-    wrongSource.definition.lineage.sourceRefs=oldTaiLoc.definition.lineage.sourceRefs;
+    wrongSource.definition.lineage.sourceRefs=[];
     const wrongKeys=structuredClone(draftTaiLoc);
-    wrongKeys.editorialDefinition.servedUnder.decisions=oldTaiLoc.editorialDefinition.servedUnder.decisions;
+    wrongKeys.editorialDefinition.servedUnder.decisions=['MDC-D2/1#D2-DIGEST'];
     const wrongPublic=structuredClone(draftTaiLoc);
     wrongPublic.publicContent.paragraphs[0]+=' sửa';
-    for(const invalid of [oldTaiLoc,{...draftTaiLoc,contentDigest:'0'.repeat(64)},wrongLineage,wrongSource,wrongKeys,wrongPublic]){
+    for(const invalid of [{...draftTaiLoc,contentDigest:'0'.repeat(64)},wrongLineage,wrongSource,wrongKeys,wrongPublic]){
         assert.equal(await makeDraft(invalid),null,'wrong exact draft identity must fail closed');
     }
     assert.equal(await makeDraft(draftTaiLoc,null),null);
@@ -307,13 +308,13 @@ test('P13G-03: real ENGINE_CAST positive, near-miss, negative, L-10 disputed ste
     assert.equal(grantedAuthorityKeys(preScope009).size,74);
     assert.equal(grantedAuthorityKeys(preScope009).has('MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON'),false);
     assert.equal(await makeDraft(draftTaiLoc,preScope009),null,'genuine older authority is insufficient');
-    const taiLocDraftExec=await makeDraft(draftTaiLoc);
-    assert.equal(typeof taiLocDraftExec,'function');
-    assert.equal(P3_FORMATION_BINDINGS[taiLocUnit].tier,'TIER_2_W1','canonical old binding unchanged');
-    const oldArtifact=JSON.parse(readRepo('backend/src/knowledge/v3Release/v3-release.v1.json')).candidates.find(c=>c.candidateId===oldTaiLoc.starId);
-    assert.deepEqual(oldArtifact,{candidateId:oldTaiLoc.starId,publication:'withheld'});
-    const otherChart=normalizedChartCastOf({year:1970,month:1,day:5,hour:16,gender:1,name:''}).chart;
-    assert.equal(taiLocDraftExec(otherChart,'P3:formation:co_nguyet_dong_luong:1','COMPUTED',{underDecision:true}),null,'private path limited to one exact unit');
+    // Once tai_loc_giap_ma:1 is promoted to canonical release, the pre-release draft-only helper fails closed,
+    // and the live canonical executor (`exec`) serves all 8 Scope-009 formations directly.
+    assert.equal(await makeDraft(draftTaiLoc),null,'pre-release draft executor closes once promoted to canonical release');
+    assert.equal(P3_FORMATION_BINDINGS[taiLocUnit].tier,'TIER_2_W1','canonical W1 binding active');
+    const liveArtifactCard=JSON.parse(readRepo('backend/src/knowledge/v3Release/v3-release.v1.json')).candidates.find(c=>c.candidateId===promotedTaiLoc.starId);
+    assert.equal(liveArtifactCard?.publication,'released');
+    assert.equal(liveArtifactCard?.contentDigest,promotedTaiLoc.contentDigest);
 
     const witnessedIds = new Set();
     let witnessedCount = 0;
@@ -327,7 +328,7 @@ test('P13G-03: real ENGINE_CAST positive, near-miss, negative, L-10 disputed ste
         assert.equal(witDoc.publication, 'WITHHELD');
         assert.equal(witDoc.interpretationAllowed, false);
         assert.deepEqual(witDoc.witnesses.map(w => w.kind), EXPECTED_WITNESS_KINDS[pin.definitionId], pin.unitId);
-        const witnessExec=pin.unitId===taiLocUnit?taiLocDraftExec:exec;
+        const witnessExec = exec;
 
         for (const w of witDoc.witnesses) {
             assert.ok(typeof w.witnessId === 'string' && w.witnessId.length && !witnessedIds.has(w.witnessId));
@@ -417,11 +418,7 @@ test('P13G-03: real ENGINE_CAST positive, near-miss, negative, L-10 disputed ste
                 assert.deepEqual([...res.domainContracts.decisions].sort(), [...pin.requiredDecisions].sort(), `${w.witnessId}: positive must bind every exact Scope-009 and cross-authority key`);
                 assert.equal(witnessExec(chart, pin.unitId, 'COMPUTED', { underDecision: false }), null, w.witnessId);
                 if(pin.unitId===taiLocUnit){
-                    const draftLifecycle=res.formationAttachment.dynamicLifecycle;
-                    if(draftLifecycle) assert.match(draftLifecycle.explainability.authorizationStatus,/^DRAFT_DOMAIN_ELIGIBLE:/);
-                    const legacy=exec(chart,pin.unitId,'COMPUTED',{underDecision:true});
-                    // The old public factory never inherits the private S9 binding.
-                    assert.equal(legacy?.domainContracts?.decisions?.includes('MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON')??false,false);
+                    assert.equal(res.domainContracts?.decisions?.includes('MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON'),true);
                 }
                 assert.deepEqual(res.formationAttachment.peerPolicy, {
                     precedence: 'NONE',
