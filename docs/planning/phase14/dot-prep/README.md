@@ -60,10 +60,27 @@ Tiếp tục cùng Draft #1212 từ `c08a61f55a6b1a9b60d77b58730c5fd6443c8f98`; 
 |---|---|---|---|---|---|---|
 | A01–A09/U009 | A | accepted main | DONE nghiên cứu | [F](F-female-major-empty.md), [matrix](F-female-gap-matrix.json), 12 cast, 168 COMPLETE selection, 7 nhóm | 7 nhóm vẫn no clean; source/authority | Batch4 commit, see PR |
 | B01–B09/U010 | B | accepted main, join A | DONE nghiên cứu | [G](G-than-phuthe-coverage.md), [matrix](G-than-phuthe-matrix.json), 364 cast/195 groups, 11 source spans | Current per-group trace ngoài F UNKNOWN; source/authority | Batch4 commit, see PR |
-| C01–C09/U011 | C | A/B incremental | Đang hoàn tất batch5 | Tám ô ngoài top15, source/candidate audit | Source/authority, không ép bài | next batch |
-| D01–D08/U012 | D | C2 witness | Đang hoàn tất batch5 | Search bounded mới, runtime boot investigation | new candidate absent; no eligibility | next batch |
-| E01–E18/U013 | E | incremental A–D | Đang review delta | Independent evidence/fidelity | no official review | final handoff |
+| C01–C09/U011 | C | A/B incremental | DONE nghiên cứu, 8/8 | [H](H-source-expansion.md), [witness matrix](H-witness-matrix.json), 33 exact released digests | 2 direct source gaps; other clauses existing/authority | Batch5 commit, see PR |
+| D01–D08/U012 | D | C2 witness | DONE điều tra | [I](I-j2616-investigation.md), [witnesses](I-j2616-witnesses.json), 696 cases, 2 search-proxy-clear, actual boot ready | candidate/authority absent, not verified eligibility | Batch5 commit, see PR |
+| E01–E18/U013 | E | incremental A–D | Independent review delta A–D complete; final handoff pending | Exact source joins/measurements/witness and resolved findings | no official review | Batch6 final handoff |
 
 Kết quả Batch4: historical **8** nữ major-empty/14 inputs, không phải 9; top15 đánh dấu 1/2 inputs, residual 7/12. Đã cast đúng 12 input trong 7 nhóm, 168/168 live selection COMPLETE, runtime ready 1593, no diagnostics; 78 NOT_EVALUABLE, 88 NO_APPLICABLE, 2 released có undetermined peers (không clean), 0 clean. Mỗi triage unit vẫn tồn tại và undetermined, no runtime defect proven. Ba ô ngoài top15 Phủ/Huynh, Phủ/Quan, Tử Vi/Quan phủ cờ lịch sử 7/7 residual, không phải 7 nhóm đủ điều kiện.
 
 G: 52 groups/104 inputs Thân/Tài lịch sử không Tier1A; toàn bộ 169 nữ + 26 nam host Tài đã kiểm geometry (364 raw inputs), không lặp full 624. Nữ Phu 28 VCD, 85 solo, 56 pair; 8 nữ major-empty đều Phu Tier3. Historical target gap union G 87 groups/166 inputs (61F/26M), bao gồm F, không cộng lại. Per-group runtime/prose-depth bên ngoài F chưa đo; không biến geometry thành statistical gain.
+
+
+### Batch 5 — source & witness expansion
+
+H: 8/8 ô ngoài top15, 33/33 exact released artifact-to-ledger digests, 0 exact-cell withheld, auth/rights UNRESOLVED. Hai gap direct source: Thất Sát/Tài solo và Phủ–Vũ/Huynh (exact host clause). Các nhánh còn lại đã có record hoặc thiếu authority scope/peer/brightness; **0 prose mới** có thể author độc lập mà không trùng hoặc suy nguồn. Total distinct research cells 23, 89 exact existing released digest joins, 8 historical DRAFT prose giữ nguyên. Định lượng theo group không cộng occupancy thành eligibility.
+
+I: 696 new valid synthetic casts, 10 structural pairs, 2 proxy-clear; positive structural B:84 nữ Mão, negative B:10 nữ local Địa Không. No Dậu found in bounded grids; không khẳng định bất khả thi. Boot trước lỗi do temporary directory EROFS của `oa1-adapter.mjs configDir()`, được giải quyết trong phạm vi temp-write chính đáng, không sửa trust/engine. Genuine existing runtime 1593 ready diagnostics[], two B:84/B:10 actual NO_APPLICABLE/0 served; new rule absent, not positive/negative evaluation under new rule. Supersedes earlier C2 boot/no clean next action, keeps historic 432 evidence unchanged. Exact source/predicate/rights/authority and independent official reviews still required.
+
+Historical union top15 + H8 (same archive, actual group key set union, no raw ID):
+| Historical population | Batch1–3 flags (F, raw inputs) | H8 flags (F, inputs) | Increment non-overlap (F, inputs) | Combined (F, inputs) |
+|---|---:|---:|---:|---:|
+| Major-empty | 4 (1,8) | 11 (7,18) | 11 (7,18) | 15/15 (8,26) |
+| Tier1-empty | 2 (1,4) | 0 | 0 | 2/2 (1,4) |
+| Weak | 15 (8,20) | 2 (1,4) | 0 | 15/20 (8,20) |
+| Unique union | 19 (9,28) | 13 (8,22) | 11 (7,18) | 30 (16,46) |
+
+**Mọi số trên là historical flags, không phải verified eligibility hay actual gain.** Tier1-empty ⊂ weak. G 87 group/166 tập mục tiêu historical riêng, không cộng với union 30. Current F 7/7 still no clean, source-ready new groups 0, true coverage gain NOT_MEASURED.

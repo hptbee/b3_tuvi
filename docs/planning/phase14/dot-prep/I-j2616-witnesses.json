@@ -1,0 +1,239 @@
+{
+  "schema": "phase14-draft-witness/1",
+  "baseline": "ae23a3541b53ac2646747794ada20e1301861f57",
+  "semanticKey": "C2-TL-TT-ziwei",
+  "source": {
+    "id": "J2:616",
+    "sha256": "144c6047050801d165aabec44e92d2823030ffe74b4fedee748da6e0f662b64f"
+  },
+  "scope": "synthetic development anatomical/structural pair checks only; not semantic MATCH or authorized predicate",
+  "generator": "normalizedChartCastOf; 1-based ordinal increment before validity check; name empty",
+  "filters": {
+    "functionPalace": "tu_tuc",
+    "pair": [
+      "tham_lang",
+      "tu_vi"
+    ],
+    "branches": [
+      "Mão",
+      "Dậu"
+    ],
+    "localSat": [
+      "kinh_duong",
+      "da_la",
+      "hoa_tinh",
+      "linh_tinh",
+      "dia_khong",
+      "dia_kiep"
+    ],
+    "localPeer": [
+      "van_xuong",
+      "van_khuc",
+      "ta_phu",
+      "huu_bat",
+      "loc_ton",
+      "thien_khoi",
+      "thien_viet"
+    ],
+    "oppositeFormula": "((p.branchId+5)%12)+1",
+    "status": "PROPOSED_FILTER_PROXY_NOT_ADOPTED"
+  },
+  "grids": {
+    "A": {
+      "years": [
+        1970,
+        1984,
+        1987
+      ],
+      "genders": [
+        -1,
+        1
+      ],
+      "days": [
+        7,
+        22
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hours": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "order": [
+        "year",
+        "gender",
+        "day",
+        "month",
+        "hour"
+      ],
+      "limit": 576,
+      "actual": {
+        "scanned": 576,
+        "errors": 0,
+        "pairs": 4,
+        "clear": 0,
+        "satLocal": 4,
+        "satOpp": 3,
+        "peerLocal": 2
+      },
+      "examples": {
+        "LOCAL_SAT:Mão": {
+          "ordinal": 407,
+          "branch": "Mão",
+          "gender": -1,
+          "localSat": [
+            "kinh_duong"
+          ],
+          "localPeer": [],
+          "oppositeSat": [
+            "dia_kiep"
+          ]
+        }
+      }
+    },
+    "B": {
+      "years": [
+        1969,
+        1971,
+        1983,
+        1985,
+        1986,
+        1988
+      ],
+      "genders": [
+        -1,
+        1
+      ],
+      "monthHours": [
+        {
+          "month": 3,
+          "hour": 18
+        },
+        {
+          "month": 2,
+          "hour": 16
+        }
+      ],
+      "days": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "order": [
+        "year",
+        "gender",
+        "monthHour",
+        "day"
+      ],
+      "actual": {
+        "scanned": 120,
+        "errors": 0,
+        "pairs": 6,
+        "clear": 2,
+        "satLocal": 4,
+        "satOpp": 1,
+        "peerLocal": 0
+      },
+      "examples": {
+        "LOCAL_SAT:Mão": {
+          "ordinal": 10,
+          "branch": "Mão",
+          "gender": -1,
+          "localSat": [
+            "dia_khong"
+          ],
+          "localPeer": [],
+          "oppositeSat": []
+        },
+        "CLEAR_STRUCTURE:Mão": {
+          "ordinal": 84,
+          "branch": "Mão",
+          "gender": -1,
+          "localSat": [],
+          "localPeer": [],
+          "oppositeSat": []
+        }
+      }
+    }
+  },
+  "combinedNew": {
+    "valid": 696,
+    "errors": 0,
+    "pairs": 10,
+    "clearProxy": 2
+  },
+  "additionalCheck": {
+    "fixture": "B:84",
+    "localThienMa": false,
+    "actualMajor": [
+      "tu_vi",
+      "tham_lang"
+    ]
+  },
+  "prior": {
+    "pointer": "C2-witness.md",
+    "scanned": 432,
+    "notReplayed": true
+  },
+  "controls": {
+    "positive": "B:84 STRUCTURE_CLEAR_PROXY; semantic eligibility pending trusted admission",
+    "negative": "B:10 LOCAL_SAT; expected future exclusion only if authorized exact CT13 rule",
+    "nearMiss": "prior:5 pair elsewhere, prior:12 wrong cohost",
+    "unresolved": "prior:34 opposite Kinh Duong; future Dậu and source conflicts not executed"
+  },
+  "authorityBoot": {
+    "ordinary": "BLOCKED_EROFS_MKDTEMP",
+    "trustedBaseAncestorHead": true,
+    "trustedBaseAncestorMain": true,
+    "shallow": false,
+    "recovery": {
+      "exitCode": 0,
+      "method": "same production loader with normal temporary directory permission; no override",
+      "releasedCount": 1593,
+      "readinessStatus": "ready",
+      "bootDiagnostics": [],
+      "activeDecisionCount": "NOT_RECOUNTED"
+    }
+  },
+  "semanticRuntime": "NOT_RUN_NEW_RULE_ABSENT",
+  "verifiedEligibility": "UNKNOWN",
+  "actualCoverageGain": "NOT_MEASURED",
+  "existingRuntime": {
+    "scope": "current accepted releases only, no new rule",
+    "queries": [
+      {
+        "fixture": "B:84",
+        "valid": true,
+        "branch": "Mão",
+        "availability": "no_applicable",
+        "served": []
+      },
+      {
+        "fixture": "B:10",
+        "valid": true,
+        "branch": "Mão",
+        "availability": "no_applicable",
+        "served": []
+      }
+    ],
+    "exitCode": 0
+  }
+}
