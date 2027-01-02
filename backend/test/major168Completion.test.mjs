@@ -31,7 +31,7 @@ import { textRegressionReasons } from '../src/knowledge/stars/aiReleasePolicy.js
 import { activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
 import { normalizedChartOf } from '../src/routes/contextualRoutes.js';
 import { createApp } from '../src/app.js';
-import { V3_COMMITTED_RUNTIME_RELEASED_COUNT } from './fixtures/v3CommittedRelease.mjs';
+import { V3_COMMITTED_RELEASED_DIGESTS, V3_COMMITTED_RUNTIME_RELEASED_COUNT } from './fixtures/v3CommittedRelease.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (p) => readV3Text(root, p);
@@ -211,6 +211,7 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10
     'P2:thien_phu:thien_di:1': 'bbe70b1615181d6dffa527e46efdd2357b7618e6d11c0ca1080beccbe2c6dac0',
     'P2:thien_phu:phu_the:1': 'bffa93fbc0f77f442cd9e5882b6ba3502ef18a63dca7fd7de0073d433df3a0f8',
     'P2:tu_vi:tai_bach:3': '3e00243383c3a13d79354e4b5abc85471a816ca0f39e1dd1bebbf74b872c2a9e',
+    'P2:tham_lang:tu_tuc:3': 'd364198ab23385499dc106617d6e1c836141c5f3fdbacc027aa34851377bc3ef',
   };
 
   let releasedCompletionCount = 0;
@@ -297,7 +298,12 @@ test('Phase 13 major completion registrations are exactly 217 additive blank WIT
   for (const id of PHASE13_MAJOR_IDS) {
     const tok = tokenOf(id), entry = entries.get(tok), pkt = PACKET_RECORDS.get(id), card = cards.get(tok);
     assert.ok(entry && pkt && card);
-    assert.equal(pkt.contentDigest, MAJOR_COMPLETION_CONTENT_DIGESTS[id]);
+    if (pkt.editorialDefinition?.revision?.baseDigest) {
+      assert.equal(pkt.editorialDefinition.revision.baseDigest, MAJOR_COMPLETION_CONTENT_DIGESTS[id]);
+      assert.equal(pkt.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[tok]);
+    } else {
+      assert.equal(pkt.contentDigest, MAJOR_COMPLETION_CONTENT_DIGESTS[id]);
+    }
     assert.equal(entry.contentDigest, pkt.contentDigest);
     assert.equal(entry.sourceRevision, pkt.sourceRevision);
     assert.equal(entry.editorialVersion, pkt.editorialVersion);

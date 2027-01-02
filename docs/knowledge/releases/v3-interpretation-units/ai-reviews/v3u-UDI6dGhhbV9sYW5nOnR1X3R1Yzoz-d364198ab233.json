@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzoz",
+  "reviewedDigest": "d364198ab23385499dc106617d6e1c836141c5f3fdbacc027aa34851377bc3ef",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T14:57:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:tham_lang:tu_tuc:3 rev 1 (digest d364198ab23385499dc106617d6e1c836141c5f3fdbacc027aa34851377bc3ef, 529 served words <= 599) across all 7 b3-ai-editorial-rubric/1 dimensions. Faithfully preserves the anchored DJ2/iztro clause at J2:616 (Vũ Khúc đồng tam nhân, tiên nan hậu dị / ba người con, trước khó sau thuận; mixed polarity; Sửu/Mùi co-location geometry), exact 1:1 AST condition/exclusion semantics, and Rule G non-certainty framing, while concisely and transparently disclosing in sourceExplanationVi and sourceDisclosureVi the preliminary, non-expert-authenticated Ming woodblock collation variant on the Tham Lang entry itself (Vũ Khúc đồng nhị nhân / hai con; W23-C01-J4-05, expertVerified: false) side by side without selecting a side or claiming paleographic authentication.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://74f5c822-ae1c-4710-9173-22b0a4e1487a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=126ddaf7432e6d6c2ddd749f9f52f0d554a91b7beed455bff1dc05736c3bfb8b; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

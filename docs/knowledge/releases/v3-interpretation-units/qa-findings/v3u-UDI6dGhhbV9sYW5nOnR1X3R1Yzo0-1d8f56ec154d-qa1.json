@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:tham_lang:tu_tuc:4",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzo0",
+  "reviewedDigest": "1d8f56ec154d930526ef534d2a64236e27f87a823ba1cdf0537680ff0b402a6c",
+  "allegedDefect": "Live released unit P2:tham_lang:tu_tuc:4 (digest 1d8f56ec154d930526ef534d2a64236e27f87a823ba1cdf0537680ff0b402a6c) presents only the anchored DJ2/iztro reading ('hai người con') without disclosing the already-committed preliminary Ming woodblock collation discrepancy ('ba người con', expertVerified: false), violating OD-INTERP-01 edition-disagreement visibility.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent presents only the anchored DJ2/iztro reading (\"Tử Vi đồng nhị nhân\" / \"hai người con\") and omits disclosure of the already-committed preliminary Ming woodblock collation discrepancy (NAJ v2_f0008 L6-8 reading \"Tử Vi đồng tam nhân\" / \"ba người con\", expertVerified: false), violating OD-INTERP-01 Rules D and H edition-disagreement visibility.",
+      "evidence": "Live v3-release.v1.json candidate v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzo0 (digest 1d8f56ec154d930526ef534d2a64236e27f87a823ba1cdf0537680ff0b402a6c) states only 'hai người con' / 'Tử Vi đồng nhị nhân' from derived-juan2.txt L616 ('紫微同二人') and 'bản chép điện tử chưa được đối chiếu với bản khắc gốc', whereas committed primary-passage-collations.json (w1-j4-tu_tuc-thai_duong-tham_lang-cu_mon, L593-613) and wave23-ming-quanshu-and-source-expansion.v1.json (W23-C01-J4-05, L218-235, v2_f0008 L6-8, AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH, expertVerified: false) record '紫微同三人' ('ba người con').",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction (revision 1) keeping the unit anchored to the DJ2/iztro transcription ('Tử Vi đồng nhị nhân' / hai người con) while disclosing in detailVi (sourceExplanationVi) and sourceDisclosureVi that a preliminary, not-yet-expert-verified reading of a Ming woodblock print records the variant 'Tử Vi đồng tam nhân' (ba người con), without claiming paleographic authentication or introducing raw Han, line numbers, or internal collation IDs.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "bbc94a83-8a6a-49a4-9ba7-b56563284fb0"
+  },
+  "reviewedAt": "2027-01-02T14:43:02Z"
+}
