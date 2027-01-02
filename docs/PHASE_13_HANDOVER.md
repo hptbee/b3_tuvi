@@ -1,5 +1,7 @@
 # Phase 13 — final checkpoint / handover to Antigravity
 
+> **2027-01-02 11:41 ICT — subsequent owner decision:** Dot resumes MERGE-FIRST on the existing Phase 13 drafts. The freeze/transfer below remains historical evidence, not the current assignment. No other agent should write the same branch concurrently. All review, source, CI, sealed-history and publication gates remain unchanged; no approval or release is inferred.
+
 **Owner-directed freeze, 2027-01-02 ICT. HANDOVER_PARTIAL (source/metadata on remote; some prior private raw artifacts not recovered).** This is a handover, not completion, approval, release, gate override or new workstream. Dot stops implementation, review loops and testing; Antigravity owns the next separately directed work. No merge, close, force push, tag, release, dependency/base rewrite, or gate relaxation was performed during this handover.
 
 ## Objective and baseline

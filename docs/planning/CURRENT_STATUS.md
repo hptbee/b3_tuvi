@@ -1,5 +1,7 @@
 # Tử Vi current status
 
+> **2027-01-02 11:41 ICT — owner resumed Dot MERGE-FIRST (draft operational note):** [Master Plan v3](PHASE_13_MASTER_IMPLEMENTATION_PLAN.md) retains the locked 72-task graph; the earlier [handover](../PHASE_13_HANDOVER.md) remains historical evidence. Main and accepted artifact unchanged. Prior per-scope test results are not aggregate exact-head PASS; no new reviewer registration, source admission, release or merge. Continue independent PR-scoped work only when its actual gates permit.
+
 > **2027-01-02 owner handover (draft operational note, not canonical main promotion):** See [Phase 13 final handover to Antigravity](../PHASE_13_HANDOVER.md) and locked [Master Plan v2](PHASE_13_MASTER_IMPLEMENTATION_PLAN.md). Accepted main 0f96d3ff79fc2c26bf278a2ceb37cdaecead7dbc has 1,616 registered / 1,593 released / 23 withheld; current #1210 draft artifact has 1,840 / 1,593 / 247 (224 new blank WITHHELD; no new release). Existing #1203–#1211 remain open with unchanged ancestry/targets. No new authority activation or final gate acceptance. Dot implementation stopped; raw private prior evidence not fully recovered. Historical sections below remain historical.
 
 
