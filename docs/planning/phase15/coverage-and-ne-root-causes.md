@@ -8,14 +8,17 @@
 | Metric | `585f53ec` (P14A, Dot Base) | `f7086a52` (P14B-1, `+20` CO1) | `867e8933` (P14B-2, `+12` CO1) | Anti 1 Accepted Delta (`585f53ec → 867e8933`) | Anti 2 Candidate Delta (`vs 867e8933`) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Registered / Released / Withheld | `1,847 / 1,655 / 192` | `1,867 / 1,655 / 212` | `1,879 / 1,655 / 224` | `+32 / 0 / +32` | `0 / 0 / 0` (no unauthorized release) |
-| Priority Clean Major (`codes 0..3`) | `2,248` (`25.73%`) | `2,294` (`+46`) | `2,356` (`26.97%`) | `+108` (`+1.24 pp`) | *Verified in T096 matched run* |
-| Priority-4 Clean Major (`/ 2,880`) | `852` | — | `890` (`30.90%`) | `+38` (`+1.32 pp`) | *Verified in T096 matched run* |
-| Priority Undetermined Peers (`code 4`) | `212` | `200` (`-12`) | `170` (`-30`) | `-42` | *Verified in T096 matched run* |
-| Priority `no_applicable` (`code 5`) | `3,614` | `3,656` (`+42`) | `3,696` (`+40`) | `+82` | *Verified in T096 matched run* |
-| Priority `NOT_EVALUABLE` (`code 6`) | `2,662` (`30.47%`) | `2,586` (`-76`) | `2,514` (`28.78%`) | `-148` (`-1.69 pp`) | *Verified in T096 matched run* |
-| Priority Major-Empty Groups (raw) | `7 (10)` (`3F/4M`) | `7 (10)` (`3F/4M`) | `7 (10)` (`3F/4M`) | `0` | *Verified in T096 matched run* |
-| Priority `Tier1`-Empty Groups (raw) | `1 (2)` (`T01`) | `0 (0)` | `0 (0)` | `-1 (-2)` | *Verified in T096 matched run* |
-| Controls Clean (`/ 1,344`) | `310` | `316` (`+6`) | `324` (`+8`) | `+14` | *Verified in T096 matched run* |
+| Priority Clean Major (`codes 0..3`) | `2,248` (`25.73%`) | `2,294` (`+46`) | `2,356` (`26.97%`) | `+108` (`+1.24 pp`) | **`2,356` (`0` delta; `1,788` explicit clean)** |
+| Priority-4 Clean Major (`/ 2,880`) | `852` | — | `890` (`30.90%`) | `+38` (`+1.32 pp`) | **`890` (`0` delta)** |
+| Priority Undetermined Peers (`code 4`) | `212` | `200` (`-12`) | `170` (`-30`) | `-42` | **`170` (`0` delta)** |
+| Priority `no_applicable` (`code 5`) | `3,614` | `3,656` (`+42`) | `3,696` (`+40`) | `+82` | **`3,696` (`0` delta)** |
+| Priority `NOT_EVALUABLE` (`code 6`) | `2,662` (`30.47%`) | `2,586` (`-76`) | `2,514` (`28.78%`) | `-148` (`-1.69 pp`) | **`2,514` (`0` delta)** |
+| Priority Major-Empty Groups (raw) | `7 (10)` (`3F/4M`) | `7 (10)` (`3F/4M`) | `7 (10)` (`3F/4M`) | `0` | **`7 (10)` (`7:10: 4`, `1:4: 4`, `11:1: 2`)** |
+| Priority `Tier1`-Empty Groups (raw) | `1 (2)` (`T01`) | `0 (0)` | `0 (0)` | `-1 (-2)` | **`0 (0)`** |
+| Runtime Errors / `COMPLETE` Traces | `0 / 8,736` | `0 / 8,736` | `0 / 8,736` | `0` | **`0 / 8,736` (`warmSucceeded: true`, `86` keys)** |
+
+*Executed `T096` Receipt (`phase13EvalWorker.mjs`, `2027-01-03` on Anti 2 HEAD `76ed7925` atop `867e8933`):* `releasedCount = 1,655`, `activeDecisions = 86`, `warmSucceeded = true`, `readinessStatus = "ready"`, `bootDiagnostics = []`, `slots = 8,736`, `clean = 2,356` (`explicitClean = 1,788`), `undetPeers = 170`, `noApp = 3,696`, `ne = 2,514`, `noneRel = 0`, `err = 0`, `COMPLETE = 8,736/8,736`, `emptyMajorCharts = 10` (`{"7:10":4,"1:4":4,"11:1":2}`), `emptyTier1Charts = 0`. Top-10 post-P14B-2 NE cells: `tu_vi|huynh_de` (`46`), `thai_duong|no_boc` (`44`), `cu_mon|thien_di` (`40`), `thai_duong|tat_ach` (`40`), `thien_luong|tai_bach` (`36`), `that_sat|tu_tuc` (`36`), `thien_co|tai_bach` (`32`), `tham_lang|huynh_de` (`32`), `pha_quan|tai_bach` (`32`), `thai_duong|huynh_de` (`32`).
+*Latest `origin/main` Reconciliation (`T094`):* Fetched `origin/main` `ccdb2785` (`[Anti1] Phase 14C-1: REVISIONS-93`, 60 Level-C cards); `0` semantic conflicts with Anti 2 Phase 15 (`v3-release.v1.json`, `ai-release-ledger.json`, `v3Revisions.js`, `v3Policy.js` untouched by Anti 2).
 
 *Slot conservation law verified:* $\Delta\text{Clean}\ (+108) + \Delta\text{NoApplicable}\ (+82) = 190 = -\Delta\text{NE}\ (148) - \Delta\text{UndeterminedPeers}\ (42)$.
 

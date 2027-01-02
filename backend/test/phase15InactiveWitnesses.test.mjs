@@ -44,13 +44,17 @@ test('W11-1: all 40 Phase 15 inactive packages (28 Dot + 12 Anti 2) stay isolate
         assert.equal(pkg.interpretationAllowed, false, `${key} must stay inactive`);
         assert.ok(pkg.anti2Disposition, `${key} must have anti2Disposition`);
 
-        const content = pkg.content || pkg.proposedFields || pkg.fields;
-        if (content && typeof content === 'object') {
-            const words = countWords(content);
-            assert.ok(words > 0 && words <= 599, `${key} word count ${words} exceeds 599w limit`);
-            const report = scanCandidateProse({ candidateId: key, publicContent: content });
-            assert.deepEqual(report.findings, [], `${key} prose hygiene offenders: ${JSON.stringify(report.findings)}`);
-        }
+        const raw = pkg.content ?? pkg.editorial;
+        assert.ok(raw && typeof raw === 'object', `${key} must have content or editorial prose`);
+        const words = countWords(raw);
+        assert.ok(words > 0 && words <= 599, `${key} word count ${words} exceeds 599w limit`);
+        const scanTarget = {
+            ...raw,
+            ...(raw.detailVi && !raw.sourceExplanationVi ? { sourceExplanationVi: raw.detailVi } : {}),
+            ...(raw.summaryVi ? { paragraphs: [raw.summaryVi, ...(Array.isArray(raw.paragraphs) ? raw.paragraphs : [])] } : {}),
+        };
+        const report = scanCandidateProse({ candidateId: key, publicContent: scanTarget });
+        assert.deepEqual(report.findings, [], `${key} prose hygiene offenders: ${JSON.stringify(report.findings)}`);
     }
 });
 
@@ -96,10 +100,17 @@ test('W11-3: J2:546 Thai Am / Hoa Ky boundary & Canh-year D3_PROFILE_DISAGREEMEN
     assert.equal(blocked.status, 'UNRESOLVED');
     assert.equal(blocked.reasonCode, 'BLOCKED_OPERAND:tu_hoa');
 
-    // Even with d3TuHoaActive: true, non-Lộc Hóa Kỵ remains fail-closed (D3_NON_LOC_NOT_AUTHORIZED)
-    const canhOpt = evaluateExtAstTree(tuHoaNode, canhPrepared.handle, { d3TuHoaActive: true });
-    assert.equal(canhOpt.status, 'UNRESOLVED');
-    assert.equal(canhOpt.reasonCode, 'D3_NON_LOC_NOT_AUTHORIZED');
+    // Even with d3TuHoaActive: true (hoa_loc-only), non-Lộc Hóa Kỵ remains fail-closed (D3_NON_LOC_NOT_AUTHORIZED)
+    const canhLocOnly = evaluateExtAstTree(tuHoaNode, canhPrepared.handle, { d3TuHoaActive: true });
+    assert.equal(canhLocOnly.status, 'UNRESOLVED');
+    assert.equal(canhLocOnly.reasonCode, 'D3_NON_LOC_NOT_AUTHORIZED');
+
+    // With d3AllTuHoaUnanimousActive: true, Canh year hits D3_PROFILE_DISAGREEMENT while Ất year resolves cleanly (MATCH/NO_MATCH)
+    const canhAll = evaluateExtAstTree(tuHoaNode, canhPrepared.handle, { d3AllTuHoaUnanimousActive: true });
+    assert.equal(canhAll.status, 'UNRESOLVED');
+    assert.equal(canhAll.reasonCode, 'D3_PROFILE_DISAGREEMENT');
+    const atAll = evaluateExtAstTree(tuHoaNode, atPrepared.handle, { d3AllTuHoaUnanimousActive: true });
+    assert.ok(['MATCH', 'NO_MATCH'].includes(atAll.status), `At year should resolve unanimously, got ${atAll.status}`);
 });
 
 test('W11-4: algebraic impossibility controls (J3:280 Loc Ton vs Suu/Mui; Quanji V5/024b 12/12 Phu-Sat opposition)', () => {
@@ -144,14 +155,20 @@ test('W11-5: end-to-end served identity trace (Input -> prepareCast -> interpret
             if (res.availability === 'released') {
                 assert.ok(Array.isArray(res.interpretations) && res.interpretations.length > 0);
                 assert.equal(trace.served.length, res.interpretations.length);
-                for (const id of trace.served) servedIds.add(id);
+                for (const entry of trace.served) {
+                    const cid = typeof entry === 'string' ? entry : entry?.candidateId;
+                    assert.equal(typeof cid, 'string', 'trace.served entry must carry string candidateId');
+                    servedIds.add(cid);
+                }
                 servedCount += res.interpretations.length;
             }
         }
     }
     assert.ok(servedCount > 0, 'Real ENGINE_CAST chart must serve canonical released interpretations');
+    const releasedSet = new Set(v3Release.candidates.filter(c => c.publication === 'released').map(c => c.candidateId));
     const withheldSet = new Set(v3Release.candidates.filter(c => c.publication === 'withheld').map(c => c.candidateId));
-    for (const id of servedIds) {
-        assert.equal(withheldSet.has(id), false, `WITHHELD unit leaked into served trace: ${id}`);
+    for (const cid of servedIds) {
+        assert.equal(withheldSet.has(cid), false, `WITHHELD unit leaked into served trace: ${cid}`);
+        assert.equal(releasedSet.has(cid), true, `Served candidateId must exist in released set: ${cid}`);
     }
 });
