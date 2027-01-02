@@ -1,0 +1,67 @@
+{
+  "schema": "b3.phase13i-847-card-audit/1",
+  "v3ReleaseSha256Lf": "3dfc3b90b97f11b47cb485e2f9e73eb9670b35dd11f36bef8aa6295ee4ed0a85",
+  "aiLedgerSha256Lf": "f3f91260d31b4161cc8a3f54bfb6817ffaf801712614e5b8f15ce99236e3a422",
+  "totalLevelCCards": 847,
+  "supportingLevelCCards": 839,
+  "majorLevelCCards": 8,
+  "hygieneStrictPassed": true,
+  "hygieneLevelCUnits": 847,
+  "levelCHighDicePairs": 1482,
+  "hardGateMaxDicePairs": 1500,
+  "hardGateMet": true,
+  "stretchBatch6Status": "DEFERRED_CAPACITY (REVISIONS-91 used for P13E-01 major P2:thien_phu:phu_the:1 clean-room unlock; Level-C hard gate 1,482 <= 1,500 passed)",
+  "wordCountStats": {
+    "min": 318,
+    "median": 407,
+    "p90": 540,
+    "max": 590,
+    "maxUnitId": "P2:thien_la:tu_tuc:1",
+    "over599Count": 0
+  },
+  "hygieneCounts": {
+    "rawHanHits": 0,
+    "majorLevelCTanBienHits": 0,
+    "phase13Revisions86to91Summary": {
+      "REVISIONS-86.json": {
+        "count": 60,
+        "maxWords": 572,
+        "over599": 0,
+        "tanBienMentions": 36
+      },
+      "REVISIONS-87.json": {
+        "count": 60,
+        "maxWords": 566,
+        "over599": 0,
+        "tanBienMentions": 0
+      },
+      "REVISIONS-88.json": {
+        "count": 60,
+        "maxWords": 569,
+        "over599": 0,
+        "tanBienMentions": 0
+      },
+      "REVISIONS-89.json": {
+        "count": 60,
+        "maxWords": 552,
+        "over599": 0,
+        "tanBienMentions": 0
+      },
+      "REVISIONS-90.json": {
+        "count": 60,
+        "maxWords": 542,
+        "over599": 0,
+        "tanBienMentions": 0
+      },
+      "REVISIONS-91.json": {
+        "count": 1,
+        "maxWords": 498,
+        "over599": 0,
+        "tanBienMentions": 0
+      }
+    },
+    "supportingSourceAttributedTanBienCards": 371,
+    "note": "OD-SRC-TB-01 prohibits Tan Bien on major cards (0/8) and clean-room REVISIONS-88/89/90/91 (0/181); supporting LEVEL_C cards (335 pre-Phase-13 Wave 10-11 + 36 Phase 13I-01 REVISIONS-86) retain explicit source-attributed general-star references where Toan Thu lacks a standalone supporting-star entry."
+  },
+  "deterministicDigest": "9a5230246dece1d8107db6dc8f478166674d9b5e5a0fb4b7f6fe4edf0c4fae06"
+}

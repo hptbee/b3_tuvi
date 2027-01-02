@@ -1,0 +1,193 @@
+{
+  "schema": "b3.phase13l-integrated-census/1",
+  "generatedAt": "2027-01-02",
+  "campaign": "Phase 13",
+  "candidate": {
+    "originMainSha": "bec1d86ddd4be20e846f539a0885c6579c3e48ba",
+    "closureBranch": "anti1/p13-wave13j-13l-closure-eval",
+    "v3ReleaseSha256Lf": "3dfc3b90b97f11b47cb485e2f9e73eb9670b35dd11f36bef8aa6295ee4ed0a85",
+    "v3ReleaseCanonicalSha256": "c16d9e8b930894fba08e6da12756216cdc026202ccc88cc7e1c30a52be4fbfd3",
+    "aiLedgerSha256Lf": "f3f91260d31b4161cc8a3f54bfb6817ffaf801712614e5b8f15ce99236e3a422",
+    "authorityV1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "authorityV2Base": "74af4ae876120e995cf869c94bcddac5d2725d35",
+    "activeAuthorityKeys": 86,
+    "activeAuthorityBreakdown": {
+      "v1": 2,
+      "v2": 84
+    }
+  },
+  "inventory": {
+    "registered": 1847,
+    "released": 1655,
+    "liveServed": 1644,
+    "contractHeldReleased": {
+      "total": 11,
+      "allowlistedDeadMajor": 2,
+      "ruleEContested": 4,
+      "mdcLevelC2Held": 5
+    },
+    "withheld": 192,
+    "withheldWithPublicContent": 0,
+    "withheldBreakdown": {
+      "aiRejected": 118,
+      "supersededByCo1NonNetSuccessor": 58,
+      "supersededByCuMonTuTuc2": 1,
+      "aiNoDecision": 14,
+      "mdcLevelCMajorDerivedCellHeldPendingBaseOrFallback": 1
+    },
+    "strata": {
+      "MAJ_EXP": 536,
+      "SUP_EXP": 235,
+      "LEVEL_C": 847,
+      "FORMATION": 37
+    },
+    "majorCellsExplicit": 161,
+    "majorCellsTotal": 168,
+    "formationDistinctDefinitions": 34,
+    "formationVisibleInSynthesisPct": 100,
+    "levelCCrossPalaceDiceGe080Pairs": 1482,
+    "levelCMaxWords": 590,
+    "levelCHanViolations": 0,
+    "levelCMajorTanBienViolations": 0,
+    "proseHygieneOffenders": 0
+  },
+  "mergedPhase13Prs": [
+    { "pr": 1197, "scope": "Wave 13A baseline & sealed holdout manifests", "mergeSha": "8b61d276" },
+    { "pr": 1198, "scope": "Wave 13H/13K synthesis, geometry & UX", "mergeSha": "6400db65" },
+    { "pr": 1199, "scope": "Wave 13I-01 REVISIONS-86", "mergeSha": "079b6439" },
+    { "pr": 1200, "scope": "Wave 13B Scope-009 Adoption PR A", "mergeSha": "74af4ae8" },
+    { "pr": 1201, "scope": "Wave 13I-02 REVISIONS-87", "mergeSha": "8c9f7bed" },
+    { "pr": 1202, "scope": "Wave 13B Scope-009 Base-Move PR B", "mergeSha": "0f96d3ff" },
+    { "pr": 1209, "scope": "Tet 2027 & formation diagnostic comparator", "mergeSha": "891f167e" },
+    { "pr": 1208, "scope": "Astra editorial authorization record", "mergeSha": "4b596acc" },
+    { "pr": 1211, "scope": "Astra QA authorization & receipt intake validator", "mergeSha": "899c2615" },
+    { "pr": 1207, "scope": "CI recovery, R39/R61 Git-less runtime & research pins (supersedes #1205, #1206)", "mergeSha": "e68ff67b" },
+    { "pr": 1204, "scope": "Astra domain authority policy & runtime isolation tests", "mergeSha": "ae23a354" },
+    { "pr": 1203, "scope": "Phase 13C-13I consolidated Carbon High release (integrates #1210)", "mergeSha": "bec1d86d" }
+  ],
+  "authorityPosture": {
+    "domainAuthority": {
+      "ownerAuthorized": true,
+      "carbonHighActive": true,
+      "astraPolicyMergedPr": 1204,
+      "astraOperationalRuntimeActivated": false,
+      "note": "Scope-009 adopted & verified via Carbon High (86 active keys); Astra policy registered in #1204, operational runtime activation awaits authenticated native Astra receipts."
+    },
+    "editorialAuthority": {
+      "ownerAuthorized": true,
+      "carbonHighActive": true,
+      "astraPolicyMergedPr": 1208,
+      "astraOperationalRuntimeActivated": false,
+      "note": "All Phase 13 editorial reviews & blind A/B executed by authorized gemini-4-carbon-high under OD-REV-DEFAULT-AGY-01; Astra authorization recorded in #1208."
+    },
+    "qaAuthority": {
+      "ownerAuthorized": true,
+      "approvedExactAstraModelIds": [
+        "gpt-6.2-astra",
+        "gpt-6.3-astra",
+        "gpt-6-astra"
+      ],
+      "carbonHighActive": true,
+      "astraPolicyMergedPr": 1211,
+      "astraOperationalRuntimeActivated": false,
+      "note": "Receipt intake validator & exact Astra QA model list merged in #1211; live QA executed via Carbon High / Antigravity subagents pending native Astra runtime receipts."
+    }
+  },
+  "executedGates": {
+    "buildV3ReleaseCheck": { "status": "PASS", "command": "node backend/scripts/buildV3Release.mjs --check" },
+    "checkStarLedger": { "status": "PASS", "command": "node scripts/release/check-star-ledger.mjs" },
+    "checkV3ProseHygieneStrict": { "status": "PASS", "command": "node scripts/release/check-v3-prose-hygiene.mjs --strict", "offenders": 0 },
+    "checkV3ReachabilityStrict": { "status": "PASS", "command": "node scripts/release/check-v3-reachability.mjs --strict" },
+    "verifyLocalTest": { "status": "PASS", "command": "npm run verify:local:test", "passed": 34, "total": 34 },
+    "phase13ClosureAuditsCheck": { "status": "PASS", "command": "node scripts/evaluation/buildPhase13ClosureAudits.mjs --check" },
+    "phase13BlindAbManifestCheck": { "status": "PASS", "command": "node scripts/evaluation/buildPhase13BlindAbSample.mjs --check" },
+    "phase13jWithheldDispositionTest": { "status": "PASS", "command": "node --test backend/test/phase13jWithheldDisposition.test.mjs", "passed": 2, "total": 2 },
+    "logPrivacyIntegrationTest": { "status": "PASS", "command": "node --test backend/test/logPrivacy.integration.test.mjs" },
+    "v3ChartReadingsParityAndPerfTest": { "status": "PASS", "command": "node --test backend/test/v3ChartReadingsParityAndPerf.test.mjs" },
+    "grid1728PayloadCapSweep": { "status": "PASS", "charts": 1728, "maxBytes": 62537, "maxKiB": 61.07, "capKiB": 256, "overCapCount": 0, "errors": 0 },
+    "frontendVitestFull": { "status": "PASS", "filesPassed": 114, "filesTotal": 114, "testsPassed": 2105, "failures": 0, "axeViolations": 0 },
+    "frontendLint": { "status": "PASS", "command": "npm --prefix frontend run lint", "errors": 0 },
+    "frontendBuild": { "status": "PASS", "command": "npm --prefix frontend run build", "durationSec": 1.24 },
+    "coverageMatrixCheck": { "status": "PASS", "command": "node scripts/planning/build-chinhtinh-coverage.mjs --check" },
+    "docsLinks": { "status": "PASS", "command": "npm run docs:links" },
+    "planCheck": { "status": "PASS", "command": "b3 guard plan-check --plan-path docs/planning/PHASE_13_MASTER_IMPLEMENTATION_PLAN.md" },
+    "dockerAndDeploymentPackaging": { "status": "NOT_RUN — Docker DEFERRED", "reason": "Owner directive 2026-11-02 (AGENTS.md)" },
+    "hostedGitHubActions": { "status": "NOT_RUN — M0 Hosted CI DEFERRED", "reason": "Owner directive 2026-11-01 (AGENTS.md)" },
+    "m1AttestationSigning": { "status": "NOT_RUN — M1 DEFERRED", "reason": "Owner directive 2026-11-01 (AGENTS.md)" }
+  },
+  "evaluationSummary": {
+    "baselineSha": "280c1bb017c9c2ec137d9926a1696d66f6a03940",
+    "candidateSha": "bec1d86ddd4be20e846f539a0885c6579c3e48ba",
+    "sealedHoldout3k": {
+      "singleFinalReplayExecuted": true,
+      "individualHoldoutChartsExposed": false,
+      "jointImprovementClaimAllowed": true,
+      "subgatesPassed": "8/8",
+      "cleanDelta": 1834,
+      "cleanDeltaPp": 4.3667,
+      "explicitDelta": 1765,
+      "explicitDeltaPp": 4.2024,
+      "priority4Delta": 620,
+      "priority4DeltaPp": 4.4476,
+      "notEvaluableDelta": -1105,
+      "notEvaluableDeltaPp": -2.631,
+      "emptyMajorUnlocked": 65,
+      "emptyMajorRegressed": 0,
+      "unexplainedCleanLosses": 0,
+      "contractGovernedFailClosedTransitions": 39,
+      "errors": 0
+    },
+    "sealedHoldout2400": {
+      "singleFinalReplayExecuted": true,
+      "individualHoldoutChartsExposed": false,
+      "jointImprovementClaimAllowed": false,
+      "subgatesPassed": "7/8",
+      "cleanDelta": 1442,
+      "cleanDeltaPp": 4.2917,
+      "explicitDelta": 1404,
+      "explicitDeltaPp": 4.1786,
+      "notEvaluableDelta": -912,
+      "notEvaluableDeltaPp": -2.7143,
+      "emptyMajorUnlocked": 49,
+      "emptyMajorRegressed": 0,
+      "contractGovernedFailClosedTransitions": 44,
+      "unexplainedCleanLosses": 1,
+      "errors": 0,
+      "honestCaveat": "1 of 33,600 slots fell outside the 4-pattern transition heuristic (menh palace); 0 empty-chart regressions; holdout2400 was NOT re-run per single-replay protocol."
+    },
+    "bench50k": {
+      "cleanDelta": 30046,
+      "explicitDelta": 29374,
+      "notEvaluableDelta": -18138,
+      "emptyMajorUnlocked": 966,
+      "emptyMajorRegressed": 9,
+      "contractGovernedFailClosedTransitions": 895,
+      "unexplainedCleanLosses": 5,
+      "errors": 0
+    },
+    "blindAb128": {
+      "verdict": "PASS",
+      "totalPairs": 128,
+      "evaluatorModel": "gemini-4-carbon-high",
+      "independentSessions": 4,
+      "unchangedControlCalibrationTiePct": 100,
+      "decidedWinRatePct": 90.38,
+      "criticalDefects": 0,
+      "allRubricDimensionsNonRegressing": true,
+      "digest": "e5a0d3f080c68610a96373a7ee98819f4147a3be728869fa6ca5dc529117a53b"
+    },
+    "tet2027Priority": {
+      "tet624CleanDelta": 438,
+      "tet624ExplicitDelta": 444,
+      "tet624NotEvaluableDelta": -278,
+      "femaleCleanDelta": 232,
+      "maleCleanDelta": 206,
+      "historical15EmptyGroupsLifted": 8,
+      "controls96CleanDelta": 64,
+      "controls96CleanLosses": 0,
+      "tet168CleanDelta": 131,
+      "tet168EmptyMajorBefore": 7,
+      "tet168EmptyMajorAfter": 0
+    }
+  }
+}

@@ -1,0 +1,2825 @@
+{
+  "schema": "b3.phase13j-closure-ledger/1",
+  "historicalBaseSha": "78bac5bee56b6476227f459c8d6d2fec4cd2a65e",
+  "v3ReleaseSha256Lf": "3dfc3b90b97f11b47cb485e2f9e73eb9670b35dd11f36bef8aa6295ee4ed0a85",
+  "aiLedgerSha256Lf": "f3f91260d31b4161cc8a3f54bfb6817ffaf801712614e5b8f15ce99236e3a422",
+  "liveInventory": {
+    "registered": 1847,
+    "released": 1655,
+    "withheld": 192,
+    "leakedWithheldPublicContent": 0,
+    "servedActionable": 1644,
+    "contractHeldReleased": 11
+  },
+  "historical23WithheldSummary": {
+    "total": 23,
+    "promotedReleasedInPhase13": 2,
+    "preservedWithheld": 21,
+    "promotedUnits": [
+      "P2:thien_phu:phu_the:2",
+      "P3:formation:tai_loc_giap_ma:1"
+    ]
+  },
+  "live192WithheldByReason": {
+    "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR": 58,
+    "AI_REJECTED": 118,
+    "AI_NO_DECISION": 14,
+    "SUPERSEDED_BY_CU_MON_TU_TUC_2": 1,
+    "MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK": 1
+  },
+  "historical6UnservableDisposition": [
+    {
+      "unitId": "M3:menh:thai_duong:02a",
+      "category": "ALLOWLISTED_DEAD_MAJOR",
+      "disposition": "PRESERVED_HONESTLY_UNDETERMINED",
+      "reason": "Structural opposition / brightness precondition remains allowlisted dead under check-v3-reachability.mjs (max=2)."
+    },
+    {
+      "unitId": "M3:menh:that_sat:02",
+      "category": "ALLOWLISTED_DEAD_MAJOR",
+      "disposition": "PRESERVED_HONESTLY_UNDETERMINED",
+      "reason": "Isolated male/rule interaction remains allowlisted dead under check-v3-reachability.mjs (max=2)."
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:25",
+      "category": "RULE_E_CONTESTED_HELD",
+      "disposition": "PRESERVED_RULE_E_CONTESTED_UNDETERMINED",
+      "reason": "Always collides with opposing same-chapter J2 LIVE_PEER verse; verified >0 undetermined hits in check-v3-reachability.mjs."
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:26",
+      "category": "RULE_E_CONTESTED_HELD",
+      "disposition": "PRESERVED_RULE_E_CONTESTED_UNDETERMINED",
+      "reason": "Always collides with opposing same-chapter J2 LIVE_PEER verse; verified >0 undetermined hits in check-v3-reachability.mjs."
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:27",
+      "category": "RULE_E_CONTESTED_HELD",
+      "disposition": "PRESERVED_RULE_E_CONTESTED_UNDETERMINED",
+      "reason": "Always collides with opposing same-chapter J2 LIVE_PEER verse; verified >0 undetermined hits in check-v3-reachability.mjs."
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:28",
+      "category": "RULE_E_CONTESTED_HELD",
+      "disposition": "PRESERVED_RULE_E_CONTESTED_UNDETERMINED",
+      "reason": "Always collides with opposing same-chapter J2 LIVE_PEER verse; verified >0 undetermined hits in check-v3-reachability.mjs."
+    }
+  ],
+  "mdcLevelC2Held5Supporting": [
+    "P2:linh_tinh:dien_trach:1",
+    "P2:ta_phu:menh:1",
+    "P2:ta_phu:quan_loc:1",
+    "P2:van_khuc:menh:1",
+    "P2:van_xuong:tu_tuc:1"
+  ],
+  "historical23WithheldRows": [
+    {
+      "unitId": "P2:cu_mon:phuc_duc:4",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjQ",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:cu_mon:quan_loc:5",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnF1YW5fbG9jOjU",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:cu_mon:tat_ach:2",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6Mg",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:cu_mon:tu_tuc:1",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "SUPERSEDED_BY_CU_MON_TU_TUC_2"
+      ],
+      "disposition": "PRESERVED_WITHHELD:SUPERSEDED_BY_CU_MON_TU_TUC_2",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:liem_trinh:tai_bach:4",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDo0",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:liem_trinh:tai_bach:6",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDo2",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:linh_tinh:phuc_duc:3",
+      "candidateId": "v3u-UDI6bGluaF90aW5oOnBodWNfZHVjOjM",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:loc_ton:dien_trach:1",
+      "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_NO_DECISION"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_NO_DECISION",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:loc_ton:tu_tuc:2",
+      "candidateId": "v3u-UDI6bG9jX3Rvbjp0dV90dWM6Mg",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:thai_duong:phu_the:3",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjM",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:thai_duong:phuc_duc:6",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzo2",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:thien_co:phuc_duc:4",
+      "candidateId": "v3u-UDI6dGhpZW5fY286cGh1Y19kdWM6NA",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:thien_co:quan_loc:5",
+      "candidateId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6NQ",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:thien_phu:phu_the:2",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnBodV90aGU6Mg",
+      "historicalStatus": "withheld",
+      "liveStatus": "released",
+      "liveReasons": [],
+      "disposition": "PROMOTED_RELEASED_VIA_P13E01_REVISIONS_91",
+      "hasPublicContent": true
+    },
+    {
+      "unitId": "P2:thien_phu:phuc_duc:3",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjM",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:van_khuc:tai_bach:3",
+      "candidateId": "v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6Mw",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2:van_khuc:tai_bach:4",
+      "candidateId": "v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6NA",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:04a",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:05",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:07",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:12",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:14",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0",
+      "historicalStatus": "withheld",
+      "liveStatus": "withheld",
+      "liveReasons": [
+        "AI_REJECTED"
+      ],
+      "disposition": "PRESERVED_WITHHELD:AI_REJECTED",
+      "hasPublicContent": false
+    },
+    {
+      "unitId": "P3:formation:tai_loc_giap_ma:1",
+      "candidateId": "v3u-UDM6Zm9ybWF0aW9uOnRhaV9sb2NfZ2lhcF9tYTox",
+      "historicalStatus": "withheld",
+      "liveStatus": "released",
+      "liveReasons": [],
+      "disposition": "PROMOTED_RELEASED_VIA_SCOPE009_CARBON_HIGH",
+      "hasPublicContent": true
+    }
+  ],
+  "live192WithheldRows": [
+    {
+      "unitId": "P2:cu_mon:dien_trach:6",
+      "candidateId": "v3u-UDI6Y3VfbW9uOmRpZW5fdHJhY2g6Ng",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:cu_mon:dien_trach:8",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:phu_the:1",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnBodV90aGU6MQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:cu_mon:phu_the:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:phuc_duc:2",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjI",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:cu_mon:phuc_duc:8",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:phuc_duc:4",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:phuc_duc:5",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjU",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:cu_mon:phuc_duc:7",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:phuc_duc:6",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjY",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:quan_loc:5",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnF1YW5fbG9jOjU",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:quan_loc:6",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnF1YW5fbG9jOjY",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:cu_mon:quan_loc:8",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:quan_loc:7",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnF1YW5fbG9jOjc",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:tai_bach:1",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjE",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:cu_mon:tai_bach:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:tat_ach:2",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6Mg",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:tat_ach:4",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6NA",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:thien_di:1",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnRoaWVuX2RpOjE",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:cu_mon:thien_di:2",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:tu_tuc:1",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CU_MON_TU_TUC_2"
+      ],
+      "supersededBy": "P2:cu_mon:tu_tuc:2",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:cu_mon:tu_tuc:3",
+      "candidateId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:dia_khong:phuc_duc:2",
+      "candidateId": "v3u-UDI6ZGlhX2tob25nOnBodWNfZHVjOjI",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:dia_kiep:phuc_duc:2",
+      "candidateId": "v3u-UDI6ZGlhX2tpZXA6cGh1Y19kdWM6Mg",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:dien_trach:5",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjU",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:1",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDptZW5oOjE",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:2",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDptZW5oOjI",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:3",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDptZW5oOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:4",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDptZW5oOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:5",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDptZW5oOjU",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:menh:6",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDptZW5oOjY",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:phu_the:1",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpwaHVfdGhlOjE",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:liem_trinh:phu_the:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:tai_bach:4",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDo0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:tai_bach:6",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YWlfYmFjaDo2",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:tat_ach:1",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:liem_trinh:tat_ach:2",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:tat_ach:3",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:tat_ach:4",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:liem_trinh:tat_ach:6",
+      "candidateId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjY",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:linh_tinh:phuc_duc:3",
+      "candidateId": "v3u-UDI6bGluaF90aW5oOnBodWNfZHVjOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:loc_ton:dien_trach:1",
+      "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:loc_ton:tu_tuc:2",
+      "candidateId": "v3u-UDI6bG9jX3Rvbjp0dV90dWM6Mg",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:pha_quan:dien_trach:3",
+      "candidateId": "v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:pha_quan:phu_mau:1",
+      "candidateId": "v3u-UDI6cGhhX3F1YW46cGh1X21hdTox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:pha_quan:phu_mau:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:pha_quan:phu_the:4",
+      "candidateId": "v3u-UDI6cGhhX3F1YW46cGh1X3RoZTo0",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:pha_quan:phu_the:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:pha_quan:phuc_duc:2",
+      "candidateId": "v3u-UDI6cGhhX3F1YW46cGh1Y19kdWM6Mg",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:pha_quan:phuc_duc:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:pha_quan:phuc_duc:3",
+      "candidateId": "v3u-UDI6cGhhX3F1YW46cGh1Y19kdWM6Mw",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:pha_quan:tai_bach:1",
+      "candidateId": "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6MQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:pha_quan:tai_bach:8",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:pha_quan:tat_ach:1",
+      "candidateId": "v3u-UDI6cGhhX3F1YW46dGF0X2FjaDox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:pha_quan:tat_ach:2",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:phu_the:3",
+      "candidateId": "v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjM",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thai_am:phu_the:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:phu_the:5",
+      "candidateId": "v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjU",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:phuc_duc:3",
+      "candidateId": "v3u-UDI6dGhhaV9hbTpwaHVjX2R1Yzoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thai_am:quan_loc:5",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:quan_loc:2",
+      "candidateId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzoy",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thai_am:quan_loc:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:tai_bach:3",
+      "candidateId": "v3u-UDI6dGhhaV9hbTp0YWlfYmFjaDoz",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thai_am:tai_bach:8",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:tat_ach:2",
+      "candidateId": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjI",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:tat_ach:3",
+      "candidateId": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:tat_ach:4",
+      "candidateId": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:thien_di:1",
+      "candidateId": "v3u-UDI6dGhhaV9hbTp0aGllbl9kaTox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thai_am:thien_di:3",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:tu_tuc:3",
+      "candidateId": "v3u-UDI6dGhhaV9hbTp0dV90dWM6Mw",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_am:tu_tuc:4",
+      "candidateId": "v3u-UDI6dGhhaV9hbTp0dV90dWM6NA",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:dien_trach:4",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:huynh_de:3",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpodXluaF9kZToz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:phu_mau:3",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:phu_mau:4",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:phu_the:3",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:phu_the:4",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:phuc_duc:6",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzo2",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:phuc_duc:7",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzo3",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thai_duong:phuc_duc:9",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:phuc_duc:8",
+      "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzo4",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:dien_trach:4",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6NA",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:dien_trach:5",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6NQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:huynh_de:5",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjU",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:menh:1",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOm1lbmg6MQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:menh:2",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOm1lbmg6Mg",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:menh:3",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOm1lbmg6Mw",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:menh:4",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOm1lbmg6NA",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:menh:5",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOm1lbmg6NQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:menh:6",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOm1lbmg6Ng",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:phu_mau:1",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOnBodV9tYXU6MQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:tham_lang:phu_mau:2",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:phu_mau:3",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOnBodV9tYXU6Mw",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:phu_the:1",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOnBodV90aGU6MQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:tham_lang:phu_the:5",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:tai_bach:2",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOnRhaV9iYWNoOjI",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:tham_lang:tai_bach:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tham_lang:tu_tuc:5",
+      "candidateId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzo1",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:huynh_de:1",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6aHV5bmhfZGU6MQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:that_sat:huynh_de:2",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:menh:1",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6bWVuaDox",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:menh:2",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6bWVuaDoy",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:menh:3",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6bWVuaDoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:menh:4",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6bWVuaDo0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:no_boc:3",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6bm9fYm9jOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:phu_mau:2",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cGh1X21hdToy",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:phu_the:1",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cGh1X3RoZTox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:that_sat:phu_the:5",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:phu_the:3",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cGh1X3RoZToz",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:that_sat:phu_the:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:phuc_duc:5",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cGh1Y19kdWM6NQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:quan_loc:1",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6MQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:that_sat:quan_loc:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:tat_ach:1",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6dGF0X2FjaDox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:that_sat:tat_ach:2",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:tat_ach:3",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6dGF0X2FjaDoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:6",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6Ng",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:that_sat:thien_di:9",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:tu_tuc:1",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjE",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:that_sat:tu_tuc:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:that_sat:tu_tuc:3",
+      "candidateId": "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjM",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:that_sat:tu_tuc:5",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:dien_trach:1",
+      "candidateId": "v3u-UDI6dGhpZW5fY286ZGllbl90cmFjaDox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_co:dien_trach:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:menh:1",
+      "candidateId": "v3u-UDI6dGhpZW5fY286bWVuaDox",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:menh:2",
+      "candidateId": "v3u-UDI6dGhpZW5fY286bWVuaDoy",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:menh:3",
+      "candidateId": "v3u-UDI6dGhpZW5fY286bWVuaDoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:menh:4",
+      "candidateId": "v3u-UDI6dGhpZW5fY286bWVuaDo0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:menh:5",
+      "candidateId": "v3u-UDI6dGhpZW5fY286bWVuaDo1",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:menh:6",
+      "candidateId": "v3u-UDI6dGhpZW5fY286bWVuaDo2",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:no_boc:4",
+      "candidateId": "v3u-UDI6dGhpZW5fY286bm9fYm9jOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:phu_mau:1",
+      "candidateId": "v3u-UDI6dGhpZW5fY286cGh1X21hdTox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_co:phu_mau:2",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:phu_mau:3",
+      "candidateId": "v3u-UDI6dGhpZW5fY286cGh1X21hdToz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:phu_mau:4",
+      "candidateId": "v3u-UDI6dGhpZW5fY286cGh1X21hdTo0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:phuc_duc:2",
+      "candidateId": "v3u-UDI6dGhpZW5fY286cGh1Y19kdWM6Mg",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_co:phuc_duc:8",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:phuc_duc:4",
+      "candidateId": "v3u-UDI6dGhpZW5fY286cGh1Y19kdWM6NA",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:phuc_duc:5",
+      "candidateId": "v3u-UDI6dGhpZW5fY286cGh1Y19kdWM6NQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_co:phuc_duc:7",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:quan_loc:5",
+      "candidateId": "v3u-UDI6dGhpZW5fY286cXVhbl9sb2M6NQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:tai_bach:1",
+      "candidateId": "v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6MQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_co:tai_bach:5",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:tai_bach:4",
+      "candidateId": "v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6NA",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_co:tai_bach:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:tat_ach:1",
+      "candidateId": "v3u-UDI6dGhpZW5fY286dGF0X2FjaDox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_co:tat_ach:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:9",
+      "candidateId": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjk",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:dien_trach:2",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjI",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:dien_trach:3",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:menh:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjE",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:menh:2",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjI",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:menh:3",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:menh:4",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:menh:5",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjU",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:menh:6",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjY",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:menh:7",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjc",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:no_boc:4",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpub19ib2M6NA",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_dong:no_boc:5",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:phu_mau:3",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVfbWF1OjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:phuc_duc:3",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVjX2R1Yzoz",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_dong:phuc_duc:5",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:quan_loc:2",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpxdWFuX2xvYzoy",
+      "publication": "withheld",
+      "reasons": [
+        "MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:quan_loc:3",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpxdWFuX2xvYzoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:tai_bach:1",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_dong:tai_bach:5",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:tat_ach:3",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzp0YXRfYWNoOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:tu_tuc:4",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzp0dV90dWM6NA",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_dong:tu_tuc:7",
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzp0dV90dWM6Nw",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_luong:huynh_de:2",
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6aHV5bmhfZGU6Mg",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_luong:menh:2",
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6bWVuaDoy",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_luong:menh:3",
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6bWVuaDoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_luong:menh:5",
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6bWVuaDo1",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_luong:quan_loc:4",
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6cXVhbl9sb2M6NA",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_luong:quan_loc:5",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_luong:thien_di:1",
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6dGhpZW5fZGk6MQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_luong:thien_di:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_luong:tu_tuc:3",
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_phu:huynh_de:1",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1Omh1eW5oX2RlOjE",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_phu:huynh_de:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_phu:huynh_de:5",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1Omh1eW5oX2RlOjU",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_phu:no_boc:1",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_phu:no_boc:3",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_phu:phu_mau:2",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnBodV9tYXU6Mg",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_phu:phu_mau:3",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_phu:phuc_duc:3",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_phu:phuc_duc:4",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_phu:phuc_duc:7",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_phu:tai_bach:2",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjI",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_phu:tai_bach:7",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_phu:tai_bach:5",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjU",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_phu:tai_bach:8",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_phu:tu_tuc:3",
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzoz",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_phu:tu_tuc:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:huynh_de:1",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_tuong:huynh_de:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:1",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDox",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:2",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDoy",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:3",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:4",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDo0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:5",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDo1",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:menh:6",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDo2",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:no_boc:2",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6bm9fYm9jOjI",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_tuong:no_boc:4",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:no_boc:5",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6bm9fYm9jOjU",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:phu_the:5",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1X3RoZTo1",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_tuong:phu_the:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:phuc_duc:2",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6Mg",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_tuong:phuc_duc:3",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:phuc_duc:4",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA",
+      "publication": "withheld",
+      "reasons": [
+        "AI_NO_DECISION"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": null,
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:quan_loc:10",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6MTA",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_tuong:quan_loc:12",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:tai_bach:6",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Ng",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_tuong:tai_bach:7",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:tat_ach:1",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6dGF0X2FjaDox",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:thien_tuong:tat_ach:3",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:tu_tuc:2",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjI",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thien_tuong:tu_tuc:3",
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:dien_trach:4",
+      "candidateId": "v3u-UDI6dHVfdmk6ZGllbl90cmFjaDo0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:menh:1",
+      "candidateId": "v3u-UDI6dHVfdmk6bWVuaDox",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:menh:2",
+      "candidateId": "v3u-UDI6dHVfdmk6bWVuaDoy",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:menh:3",
+      "candidateId": "v3u-UDI6dHVfdmk6bWVuaDoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:menh:4",
+      "candidateId": "v3u-UDI6dHVfdmk6bWVuaDo0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:menh:5",
+      "candidateId": "v3u-UDI6dHVfdmk6bWVuaDo1",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:menh:6",
+      "candidateId": "v3u-UDI6dHVfdmk6bWVuaDo2",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:menh:7",
+      "candidateId": "v3u-UDI6dHVfdmk6bWVuaDo3",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:menh:8",
+      "candidateId": "v3u-UDI6dHVfdmk6bWVuaDo4",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:phu_mau:4",
+      "candidateId": "v3u-UDI6dHVfdmk6cGh1X21hdTo0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:tat_ach:3",
+      "candidateId": "v3u-UDI6dHVfdmk6dGF0X2FjaDoz",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:tat_ach:4",
+      "candidateId": "v3u-UDI6dHVfdmk6dGF0X2FjaDo0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:tu_tuc:3",
+      "candidateId": "v3u-UDI6dHVfdmk6dHVfdHVjOjM",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:tu_vi:tu_tuc:4",
+      "candidateId": "v3u-UDI6dHVfdmk6dHVfdHVjOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:van_khuc:tai_bach:3",
+      "candidateId": "v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6Mw",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:van_khuc:tai_bach:4",
+      "candidateId": "v3u-UDI6dmFuX2todWM6dGFpX2JhY2g6NA",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:vu_khuc:dien_trach:4",
+      "candidateId": "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:vu_khuc:dien_trach:5",
+      "candidateId": "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjU",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:vu_khuc:dien_trach:6",
+      "candidateId": "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjY",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:vu_khuc:huynh_de:2",
+      "candidateId": "v3u-UDI6dnVfa2h1YzpodXluaF9kZToy",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:vu_khuc:huynh_de:4",
+      "candidateId": "v3u-UDI6dnVfa2h1YzpodXluaF9kZTo0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:vu_khuc:phu_the:1",
+      "candidateId": "v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE",
+      "publication": "withheld",
+      "reasons": [
+        "SUPERSEDED_BY_CO1_NONNET_SUCCESSOR"
+      ],
+      "supersededBy": "P2:vu_khuc:phu_the:6",
+      "latestAiDecision": "approved",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:vu_khuc:phuc_duc:5",
+      "candidateId": "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzo1",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:vu_khuc:phuc_duc:6",
+      "candidateId": "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzo2",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:vu_khuc:phuc_duc:7",
+      "candidateId": "v3u-UDI6dnVfa2h1YzpwaHVjX2R1Yzo3",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:04a",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:05",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:07",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:12",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:14",
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0",
+      "publication": "withheld",
+      "reasons": [
+        "AI_REJECTED"
+      ],
+      "supersededBy": null,
+      "latestAiDecision": "rejected",
+      "hasPublicContent": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "deterministicDigest": "5a45e825dd0673c4152d03e99efce36f46f45b374dd21ec1513eaf6b91c6c6f0"
+}
