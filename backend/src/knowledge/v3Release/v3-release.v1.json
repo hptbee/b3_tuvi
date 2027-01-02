@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "7ea7ca4db647aa9dec3b5b5e4737cbc11b83dee88adc549558cd7140cdec9a28",
-    "aiLedgerSha256": "f3f91260d31b4161cc8a3f54bfb6817ffaf801712614e5b8f15ce99236e3a422",
+    "packetSha256": "ca6cac497dd37478318a2e6fda87a61bd43988c6f4a153e8959dae9502539bd4",
+    "aiLedgerSha256": "bf40d209fe9218a8ae42e591069a81541948f66874668bd6a4fa33ea7f2ad4c6",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "afba253ed96cf766e7fc578e3da21a549a27231b58505e577d5563436d1f51c8"
+    "reportsSha256": "28ee69249deaae5017808b9823347e31db3dc17d1f57d9a993b7e4e42b4f9271"
   },
   "candidates": [
     {
@@ -37664,7 +37664,7 @@
     {
       "candidateId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzoz",
       "publication": "released",
-      "contentDigest": "8fed5190b7ff2b100bbc7cd4a284f2c3d57c58f3ac5b63e828488ab17bfa1682",
+      "contentDigest": "d364198ab23385499dc106617d6e1c836141c5f3fdbacc027aa34851377bc3ef",
       "publicContent": {
         "starId": "tham_lang",
         "palace": "tu_tuc",
@@ -37673,15 +37673,15 @@
         ],
         "polarity": "mixed",
         "paragraphs": [
-          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Tử Tức, mục sao Tham Lang ghi khi Tham Lang đồng cung Vũ Khúc thì theo phép luận cổ ước chừng có ba người con, diễn tiến tiên nan hậu dị (trước khó, sau thuận)."
+          "Toàn Thư, mục sao Tham Lang cung Tử Tức, ghi Tham Lang đồng cung Vũ Khúc ước chừng ba người con, tiên nan hậu dị (trước khó, sau thuận)."
         ],
-        "conditionVi": "Lời này chỉ áp dụng khi sao Tham Lang đồng cung với sao Vũ Khúc tại cung Tử Tức (hai sao này chỉ đồng cung tại Sửu hoặc Mùi theo cách an sao truyền thống).",
-        "exclusionVi": "Nếu tại cung Tử Tức xuất hiện một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ. Nếu lục sát tinh nằm ở đối cung xung chiếu, hoặc bản cung Tử Tức có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ chưa giải quyết. Các phụ tinh chỉ xét tại bản cung Tử Tức, không xét đối cung hay hai cung tam hợp.",
-        "cautionVi": "Giữ nguyên ý “trước khó sau dễ” và ước số của cổ thư; nội dung chỉ để tham khảo truyền thống, không phải kết luận chắc chắn về đường con cái.",
-        "sourceExplanationVi": "Vế cuối mục sao Tham Lang cung Tử Tức, đứng sau các vế đồng cung Tử Vi và Liêm Trinh.",
+        "conditionVi": "Chỉ áp dụng khi Tham Lang đồng cung Vũ Khúc tại Tử Tức (Sửu hoặc Mùi).",
+        "exclusionVi": "Có lục sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) tại Tử Tức thì loại trừ; lục sát ở đối cung hoặc bản cung có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt thì giữ chưa giải quyết. Chỉ xét phụ tinh tại bản cung, không xét tam hợp.",
+        "cautionVi": "Sắc thái “trước khó sau thuận” và ước số theo lệ cổ thư, không phải dự đoán chắc chắn về con cái.",
+        "sourceExplanationVi": "Vế cuối mục Tham Lang theo bản chép điện tử (“Vũ Khúc đồng tam nhân”); đối chiếu sơ bộ bản khắc gỗ thời Minh (chưa chuyên gia xác thực) ghi “Vũ Khúc đồng nhị nhân” (hai con). Nêu song song, không tự chọn bên.",
         "relationNoticeVi": "Mục sao Vũ Khúc cung Tử Tức ghi “Tham Lang vãn chiêu nhị tử” (ước số và thời điểm hơi khác); hai mục đọc độc lập, không gộp hay cộng trừ. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tử Tức, mục sao Tham Lang.",
-        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+        "sourceDisclosureVi": "Neo theo bản chép điện tử (ba con), chưa xác thực với bản khắc gốc; bản khắc thời Minh có dị bản sơ bộ ghi hai con."
       },
       "provenance": {
         "sourceAuthentication": "unverified",
@@ -39806,7 +39806,7 @@
     {
       "candidateId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzo0",
       "publication": "released",
-      "contentDigest": "1d8f56ec154d930526ef534d2a64236e27f87a823ba1cdf0537680ff0b402a6c",
+      "contentDigest": "14e410f46b681b21705899acaea08eac0b30e7ecc9e934b2e4ff62616d6b8b1f",
       "publicContent": {
         "starId": "tham_lang",
         "palace": "tu_tuc",
@@ -39820,10 +39820,10 @@
         "conditionVi": "Chỉ áp dụng khi sao Tham Lang đồng cung với sao Tử Vi tại cung Tử Tức.",
         "exclusionVi": "Nếu tại cung Tử Tức có một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ. Nếu lục sát tinh ở đối cung xung chiếu, hoặc bản cung Tử Tức có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ chưa giải quyết. Phụ tinh chỉ xét tại bản cung Tử Tức, không xét tam hợp.",
         "cautionVi": "Ước số hai người con mang tính trung tính theo lệ cổ thư, hoàn toàn không phải dự đoán chắc chắn về con cái.",
-        "sourceExplanationVi": "Mã hóa riêng vế “Tử Vi đồng nhị nhân” trong mục Tham Lang cung Tử Tức (hai sao đồng cung tại Mão hoặc Dậu).",
+        "sourceExplanationVi": "Vế “Tử Vi đồng nhị nhân” (Mão/Dậu) theo bản chép điện tử; đối chiếu sơ bộ bản khắc gỗ thời Minh (chưa chuyên gia xác thực) ghi “Tử Vi đồng tam nhân” (ba con). Nêu song song, không tự chọn bên.",
         "relationNoticeVi": "Mục này chỉ mã hóa riêng câu luận đã trích dẫn tại cung tương ứng; khi đồng cung chính tinh khác hoặc có câu luận bổ sung cùng phát hành, hệ thống trình bày song song và không cộng trừ cực tính. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tử Tức, mục sao Tham Lang.",
-        "sourceDisclosureVi": "Diễn giải dựa trên bản chép điện tử chưa được đối chiếu với bản khắc gốc."
+        "sourceDisclosureVi": "Neo theo bản chép điện tử (hai con), chưa đối chiếu xác thực với bản khắc gốc; bản khắc thời Minh có dị bản sơ bộ ghi ba con."
       },
       "provenance": {
         "sourceAuthentication": "unverified",

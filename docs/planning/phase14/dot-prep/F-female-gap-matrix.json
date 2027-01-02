@@ -1,0 +1,3022 @@
+{
+  "schema": "dot.prep.female-major-empty-gap-matrix/1",
+  "status": "DRAFT_HISTORICAL_FLAGS_AND_CURRENT_MAJOR_RUNTIME_TRACE",
+  "baseline": "ae23a3541b53ac2646747794ada20e1301861f57",
+  "historicalBaseline": "78bac5bee56b6476227f459c8d6d2fec4cd2a65e",
+  "archive": {
+    "path": "docs/engineering/release-preparation/phase13a-baseline-and-measurement/phase13a-tet2027-624-baseline.v1.json",
+    "rawSha256": "37a048542ca5a793616008f25288ec23e710e7f0fad50cc897e3b654f85e0ba1",
+    "deterministicDigest": "4f2908abd9d89143f1809bee7b4ba4c1556ccb657335486f7f3d67227c263f5c",
+    "inputManifestDigest": "a75be6499057e8ca27550bdda495ab0b35f12220ae0b446c10c4f7ff439ed582"
+  },
+  "denominators": {
+    "primaryInputs": 624,
+    "reportingGroups": 338,
+    "canonicalKeys": 312,
+    "controlsInputs": 96,
+    "femaleGroups": 169,
+    "femaleMajorEmpty": 8,
+    "femaleMajorEmptyInputs": 14,
+    "residualFemaleGroups": 7,
+    "residualInputs": 12,
+    "historicalTop15FemaleMajorEmptyOverlap": 1
+  },
+  "localKeyRule": "F01..F07 in committed emptyMajorGroups list order after gender=-1 and removing groups intersecting the top15 cell set. No raw key, input ID, date or hour serialized.",
+  "groups": [
+    {
+      "localKey": "F01",
+      "memberCount": 2,
+      "layout": "7:10",
+      "thanHost": "menh",
+      "historicalPriorityTiers": {
+        "menh": "TIER_1_EXPLICIT_SUBSTANTIVE",
+        "tai_bach": "TIER_3_DERIVED_ONLY",
+        "quan_loc": "TIER_3_DERIVED_ONLY",
+        "phu_the": "TIER_3_DERIVED_ONLY"
+      },
+      "historicalFlaggedCells": [
+        {
+          "cell": "that_sat|no_boc",
+          "branch": "Tí",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": []
+        },
+        {
+          "cell": "thien_dong|phu_the",
+          "branch": "Tị",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": []
+        },
+        {
+          "cell": "thien_phu|huynh_de",
+          "branch": "Ngọ",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "vu_khuc",
+              "brightness": "V"
+            }
+          ],
+          "localNamedPeers": [
+            "kinh_duong"
+          ],
+          "related": [
+            {
+              "relation": "trine",
+              "branch": "Tuất",
+              "major": [
+                {
+                  "star": "tu_vi",
+                  "brightness": "V"
+                },
+                {
+                  "star": "thien_tuong",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": [
+                "van_khuc"
+              ]
+            },
+            {
+              "relation": "trine",
+              "branch": "Dần",
+              "major": [
+                {
+                  "star": "liem_trinh",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": [
+                "tieu_hao",
+                "hoa_ky"
+              ]
+            },
+            {
+              "relation": "opposite",
+              "branch": "Tí",
+              "major": [
+                {
+                  "star": "that_sat",
+                  "brightness": "M"
+                }
+              ],
+              "namedPeers": []
+            }
+          ]
+        },
+        {
+          "cell": "thai_am|menh",
+          "branch": "Mùi",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thai_duong",
+              "brightness": "Đ"
+            }
+          ]
+        },
+        {
+          "cell": "thai_duong|menh",
+          "branch": "Mùi",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thai_am",
+              "brightness": "Đ"
+            }
+          ]
+        },
+        {
+          "cell": "thien_tuong|dien_trach",
+          "branch": "Tuất",
+          "brightness": "V",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "tu_vi",
+              "brightness": "V"
+            }
+          ]
+        }
+      ],
+      "historicalFlaggedUnits": [
+        {
+          "unitId": "M3:menh:thai_am:02",
+          "artifact": "released",
+          "contentDigest": "6ddc3f77d4a3cdb58fe6270446aa34354eded60b09d84fd69686b80ac1226113",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "M3:menh:thai_duong:02a",
+          "artifact": "released",
+          "contentDigest": "f8596560f1a0aa8d3ad596ecacb6fa7d5fc25a3795a3054aedb029e30866a0b5",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "M3:menh:thai_duong:06a",
+          "artifact": "released",
+          "contentDigest": "a8a469bf24396adcaf504f66851d20d0486c5604076d9d0250c7701acb4f9b8a",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:that_sat:no_boc:1",
+          "artifact": "released",
+          "contentDigest": "8e8e37eb15040ae092a8eb2d907f33fec0f946385f04540dc721f8b70e701e51",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_dong:phu_the:1",
+          "artifact": "released",
+          "contentDigest": "4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_phu:huynh_de:1",
+          "artifact": "released",
+          "contentDigest": "d518861a03b0294b112b8acb6cab1aaef7e160d686287feb8e655aa015b4eebc",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_tuong:dien_trach:1",
+          "artifact": "released",
+          "contentDigest": "66344a268a6bb8de6676fffb45441df6fb0d3688ba593c3e0543a9fd3ecab2ee",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        }
+      ],
+      "primaryTriage": "thien_phu|huynh_de",
+      "currentStructuralCheck": "PASS",
+      "historicalRootCause": "UNKNOWN",
+      "currentEligibility": "NOT_EVALUABLE_FOR_PRIMARY_TRIAGE",
+      "actualGain": "NOT_MEASURED",
+      "currentRuntimeTrace": [
+        {
+          "cell": "that_sat|no_boc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:that_sat:no_boc:1"
+          ]
+        },
+        {
+          "cell": "liem_trinh|tat_ach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "pha_quan|tu_tuc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_dong|phu_the",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_dong:phu_the:1"
+          ]
+        },
+        {
+          "cell": "thien_phu|huynh_de",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_phu:huynh_de:1"
+          ]
+        },
+        {
+          "cell": "vu_khuc|huynh_de",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thai_am|menh",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "M3:menh:thai_am:02"
+          ]
+        },
+        {
+          "cell": "thai_duong|menh",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "M3:menh:thai_duong:02a",
+            "M3:menh:thai_duong:06a"
+          ]
+        },
+        {
+          "cell": "tham_lang|phu_mau",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_co|phuc_duc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "cu_mon|phuc_duc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "tu_vi|dien_trach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_tuong|dien_trach",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_tuong:dien_trach:1"
+          ]
+        },
+        {
+          "cell": "thien_luong|quan_loc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        }
+      ],
+      "currentCleanMajorCount": 0,
+      "currentRootCauseClassification": "UNKNOWN_EXACT_DECISION_CAUSE_WITH_DECLARED_PREDICATE_GAPS",
+      "primaryDeclaredGapClass": "MISSING_SOURCE_OR_INSUFFICIENT_AUTHORITY",
+      "historicalNotEvaluableCellsMatchCurrent": true
+    },
+    {
+      "localKey": "F02",
+      "memberCount": 1,
+      "layout": "1:4",
+      "thanHost": "menh",
+      "historicalPriorityTiers": {
+        "menh": "TIER_1_EXPLICIT_SUBSTANTIVE",
+        "tai_bach": "TIER_3_DERIVED_ONLY",
+        "quan_loc": "TIER_3_DERIVED_ONLY",
+        "phu_the": "TIER_3_DERIVED_ONLY"
+      },
+      "historicalFlaggedCells": [
+        {
+          "cell": "thien_phu|huynh_de",
+          "branch": "Tí",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "vu_khuc",
+              "brightness": "V"
+            }
+          ],
+          "localNamedPeers": [],
+          "related": [
+            {
+              "relation": "trine",
+              "branch": "Thìn",
+              "major": [
+                {
+                  "star": "tu_vi",
+                  "brightness": "V"
+                },
+                {
+                  "star": "thien_tuong",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": [
+                "van_khuc",
+                "da_la"
+              ]
+            },
+            {
+              "relation": "trine",
+              "branch": "Thân",
+              "major": [
+                {
+                  "star": "liem_trinh",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": [
+                "dai_hao",
+                "hoa_ky"
+              ]
+            },
+            {
+              "relation": "opposite",
+              "branch": "Ngọ",
+              "major": [
+                {
+                  "star": "that_sat",
+                  "brightness": "M"
+                }
+              ],
+              "namedPeers": [
+                "kinh_duong"
+              ]
+            }
+          ]
+        },
+        {
+          "cell": "thai_am|menh",
+          "branch": "Sửu",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thai_duong",
+              "brightness": "Đ"
+            }
+          ]
+        },
+        {
+          "cell": "thien_dong|phu_the",
+          "branch": "Hợi",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": []
+        }
+      ],
+      "historicalFlaggedUnits": [
+        {
+          "unitId": "M3:menh:thai_am:02",
+          "artifact": "released",
+          "contentDigest": "6ddc3f77d4a3cdb58fe6270446aa34354eded60b09d84fd69686b80ac1226113",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_dong:phu_the:1",
+          "artifact": "released",
+          "contentDigest": "4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_phu:huynh_de:1",
+          "artifact": "released",
+          "contentDigest": "d518861a03b0294b112b8acb6cab1aaef7e160d686287feb8e655aa015b4eebc",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        }
+      ],
+      "primaryTriage": "thien_phu|huynh_de",
+      "currentStructuralCheck": "PASS",
+      "historicalRootCause": "UNKNOWN",
+      "currentEligibility": "NOT_EVALUABLE_FOR_PRIMARY_TRIAGE",
+      "actualGain": "NOT_MEASURED",
+      "currentRuntimeTrace": [
+        {
+          "cell": "thien_phu|huynh_de",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_phu:huynh_de:1"
+          ]
+        },
+        {
+          "cell": "vu_khuc|huynh_de",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thai_am|menh",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "M3:menh:thai_am:02"
+          ]
+        },
+        {
+          "cell": "thai_duong|menh",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "tham_lang|phu_mau",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_co|phuc_duc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "cu_mon|phuc_duc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "tu_vi|dien_trach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_tuong|dien_trach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_luong|quan_loc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "that_sat|no_boc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "liem_trinh|tat_ach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "pha_quan|tu_tuc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_dong|phu_the",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_dong:phu_the:1"
+          ]
+        }
+      ],
+      "currentCleanMajorCount": 0,
+      "currentRootCauseClassification": "UNKNOWN_EXACT_DECISION_CAUSE_WITH_DECLARED_PREDICATE_GAPS",
+      "primaryDeclaredGapClass": "MISSING_SOURCE_OR_INSUFFICIENT_AUTHORITY",
+      "historicalNotEvaluableCellsMatchCurrent": true
+    },
+    {
+      "localKey": "F03",
+      "memberCount": 1,
+      "layout": "1:4",
+      "thanHost": "menh",
+      "historicalPriorityTiers": {
+        "menh": "TIER_1_EXPLICIT_SUBSTANTIVE",
+        "tai_bach": "TIER_3_DERIVED_ONLY",
+        "quan_loc": "TIER_3_DERIVED_ONLY",
+        "phu_the": "TIER_3_DERIVED_ONLY"
+      },
+      "historicalFlaggedCells": [
+        {
+          "cell": "thien_phu|huynh_de",
+          "branch": "Tí",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "vu_khuc",
+              "brightness": "V"
+            }
+          ],
+          "localNamedPeers": [],
+          "related": [
+            {
+              "relation": "trine",
+              "branch": "Thìn",
+              "major": [
+                {
+                  "star": "tu_vi",
+                  "brightness": "V"
+                },
+                {
+                  "star": "thien_tuong",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": [
+                "van_khuc",
+                "da_la"
+              ]
+            },
+            {
+              "relation": "trine",
+              "branch": "Thân",
+              "major": [
+                {
+                  "star": "liem_trinh",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": [
+                "dai_hao",
+                "hoa_ky"
+              ]
+            },
+            {
+              "relation": "opposite",
+              "branch": "Ngọ",
+              "major": [
+                {
+                  "star": "that_sat",
+                  "brightness": "M"
+                }
+              ],
+              "namedPeers": [
+                "kinh_duong"
+              ]
+            }
+          ]
+        },
+        {
+          "cell": "thai_am|menh",
+          "branch": "Sửu",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thai_duong",
+              "brightness": "Đ"
+            }
+          ]
+        },
+        {
+          "cell": "thien_dong|phu_the",
+          "branch": "Hợi",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": []
+        }
+      ],
+      "historicalFlaggedUnits": [
+        {
+          "unitId": "M3:menh:thai_am:02",
+          "artifact": "released",
+          "contentDigest": "6ddc3f77d4a3cdb58fe6270446aa34354eded60b09d84fd69686b80ac1226113",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_dong:phu_the:1",
+          "artifact": "released",
+          "contentDigest": "4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_phu:huynh_de:1",
+          "artifact": "released",
+          "contentDigest": "d518861a03b0294b112b8acb6cab1aaef7e160d686287feb8e655aa015b4eebc",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        }
+      ],
+      "primaryTriage": "thien_phu|huynh_de",
+      "currentStructuralCheck": "PASS",
+      "historicalRootCause": "UNKNOWN",
+      "currentEligibility": "NOT_EVALUABLE_FOR_PRIMARY_TRIAGE",
+      "actualGain": "NOT_MEASURED",
+      "currentRuntimeTrace": [
+        {
+          "cell": "thien_phu|huynh_de",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_phu:huynh_de:1"
+          ]
+        },
+        {
+          "cell": "vu_khuc|huynh_de",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thai_am|menh",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "M3:menh:thai_am:02"
+          ]
+        },
+        {
+          "cell": "thai_duong|menh",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "tham_lang|phu_mau",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_co|phuc_duc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "cu_mon|phuc_duc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "tu_vi|dien_trach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_tuong|dien_trach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_luong|quan_loc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "that_sat|no_boc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "liem_trinh|tat_ach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "pha_quan|tu_tuc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_dong|phu_the",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_dong:phu_the:1"
+          ]
+        }
+      ],
+      "currentCleanMajorCount": 0,
+      "currentRootCauseClassification": "UNKNOWN_EXACT_DECISION_CAUSE_WITH_DECLARED_PREDICATE_GAPS",
+      "primaryDeclaredGapClass": "MISSING_SOURCE_OR_INSUFFICIENT_AUTHORITY",
+      "historicalNotEvaluableCellsMatchCurrent": true
+    },
+    {
+      "localKey": "F04",
+      "memberCount": 2,
+      "layout": "11:1",
+      "thanHost": "quan_loc",
+      "historicalPriorityTiers": {
+        "menh": "TIER_1_EXPLICIT_SUBSTANTIVE",
+        "tai_bach": "TIER_3_DERIVED_ONLY",
+        "quan_loc": "TIER_3_DERIVED_ONLY",
+        "phu_the": "TIER_3_DERIVED_ONLY"
+      },
+      "historicalFlaggedCells": [
+        {
+          "cell": "thien_co|phu_mau",
+          "branch": "Tí",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": []
+        },
+        {
+          "cell": "tu_vi|phuc_duc",
+          "branch": "Sửu",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "pha_quan",
+              "brightness": "V"
+            }
+          ]
+        },
+        {
+          "cell": "thien_phu|quan_loc",
+          "branch": "Mão",
+          "brightness": "B",
+          "brightnessStatus": "known",
+          "cohosts": [],
+          "localNamedPeers": [
+            "ta_phu"
+          ],
+          "related": [
+            {
+              "relation": "trine",
+              "branch": "Mùi",
+              "major": [
+                {
+                  "star": "thien_tuong",
+                  "brightness": "Đ"
+                }
+              ],
+              "namedPeers": []
+            },
+            {
+              "relation": "trine",
+              "branch": "Hợi",
+              "major": [],
+              "namedPeers": [
+                "huu_bat",
+                "thien_khoi",
+                "hoa_tinh"
+              ]
+            },
+            {
+              "relation": "opposite",
+              "branch": "Dậu",
+              "major": [
+                {
+                  "star": "vu_khuc",
+                  "brightness": "Đ"
+                },
+                {
+                  "star": "that_sat",
+                  "brightness": "H"
+                }
+              ],
+              "namedPeers": [
+                "thien_viet",
+                "dia_khong"
+              ]
+            }
+          ]
+        },
+        {
+          "cell": "tham_lang|thien_di",
+          "branch": "Tị",
+          "brightness": "H",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "liem_trinh",
+              "brightness": "H"
+            }
+          ]
+        },
+        {
+          "cell": "cu_mon|tat_ach",
+          "branch": "Ngọ",
+          "brightness": "V",
+          "brightnessStatus": "known",
+          "cohosts": []
+        },
+        {
+          "cell": "thien_tuong|tai_bach",
+          "branch": "Mùi",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": []
+        },
+        {
+          "cell": "vu_khuc|phu_the",
+          "branch": "Dậu",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "that_sat",
+              "brightness": "H"
+            }
+          ]
+        },
+        {
+          "cell": "thai_duong|huynh_de",
+          "branch": "Tuất",
+          "brightness": "H",
+          "brightnessStatus": "known",
+          "cohosts": []
+        }
+      ],
+      "historicalFlaggedUnits": [
+        {
+          "unitId": "P2:cu_mon:tat_ach:1",
+          "artifact": "released",
+          "contentDigest": "db978285f9bbba7f1a669f05e23b8b31f48bf39602f75ffe1faeb0e5cda95699",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thai_duong:huynh_de:1",
+          "artifact": "released",
+          "contentDigest": "38770f700f95e3ecfb7c4c40abb7d29b5d5d1647bb5423cb62b6618ac0c5769b",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:tham_lang:thien_di:1",
+          "artifact": "released",
+          "contentDigest": "7e231a09021481ed8f9a7f79c52fd66a511d10fe4d93dacb70eccfcb878ed47e",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_co:phu_mau:1",
+          "artifact": "released",
+          "contentDigest": "a8f526fb6b33ceff6c4ad9bf51f6e519740390f12a5fe5289a76142febac2ffc",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_phu:quan_loc:4",
+          "artifact": "released",
+          "contentDigest": "72b8817f1146c328b08e5cb3d2f1062424b662096ef6380e69cebb763f0e07cc",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_tuong:tai_bach:2",
+          "artifact": "released",
+          "contentDigest": "32649a76359201c66522d932ac1726cdf571f89f422f3ef63603cc931f04bab9",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:tu_vi:phuc_duc:1",
+          "artifact": "released",
+          "contentDigest": "a170e7798da0af85c58f2643edda1ed3f64ed305be76dcb2d970f0d2a30db1d6",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:vu_khuc:phu_the:1",
+          "artifact": "released",
+          "contentDigest": "abcb533a3924863f8320cc59bab7847983c4762b7262cbab16559eb867ca65fc",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        }
+      ],
+      "primaryTriage": "thien_phu|quan_loc",
+      "currentStructuralCheck": "PASS",
+      "historicalRootCause": "UNKNOWN",
+      "currentEligibility": "NOT_EVALUABLE_FOR_PRIMARY_TRIAGE",
+      "actualGain": "NOT_MEASURED",
+      "currentRuntimeTrace": [
+        {
+          "cell": "thien_co|phu_mau",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_co:phu_mau:1"
+          ]
+        },
+        {
+          "cell": "tu_vi|phuc_duc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:tu_vi:phuc_duc:1"
+          ]
+        },
+        {
+          "cell": "pha_quan|phuc_duc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_phu|quan_loc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_phu:quan_loc:4"
+          ]
+        },
+        {
+          "cell": "thai_am|no_boc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "tham_lang|thien_di",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:tham_lang:thien_di:1"
+          ]
+        },
+        {
+          "cell": "liem_trinh|thien_di",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "cu_mon|tat_ach",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:cu_mon:tat_ach:1"
+          ]
+        },
+        {
+          "cell": "thien_tuong|tai_bach",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_tuong:tai_bach:2"
+          ]
+        },
+        {
+          "cell": "thien_dong|tu_tuc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_luong|tu_tuc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "vu_khuc|phu_the",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:vu_khuc:phu_the:1"
+          ]
+        },
+        {
+          "cell": "that_sat|phu_the",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thai_duong|huynh_de",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thai_duong:huynh_de:1"
+          ]
+        }
+      ],
+      "currentCleanMajorCount": 0,
+      "currentRootCauseClassification": "UNKNOWN_EXACT_DECISION_CAUSE_WITH_DECLARED_PREDICATE_GAPS",
+      "primaryDeclaredGapClass": "DECLARED_M_ONLY_RAW_B_NOT_SUFFICIENT_FOR_MATCH",
+      "historicalNotEvaluableCellsMatchCurrent": true
+    },
+    {
+      "localKey": "F05",
+      "memberCount": 2,
+      "layout": "1:4",
+      "thanHost": "phuc_duc",
+      "historicalPriorityTiers": {
+        "menh": "TIER_3_DERIVED_ONLY",
+        "tai_bach": "TIER_3_DERIVED_ONLY",
+        "quan_loc": "TIER_1_EXPLICIT_SUBSTANTIVE",
+        "phu_the": "TIER_3_DERIVED_ONLY"
+      },
+      "historicalFlaggedCells": [
+        {
+          "cell": "thien_phu|huynh_de",
+          "branch": "Tí",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "vu_khuc",
+              "brightness": "V"
+            }
+          ],
+          "localNamedPeers": [
+            "dia_kiep"
+          ],
+          "related": [
+            {
+              "relation": "trine",
+              "branch": "Thìn",
+              "major": [
+                {
+                  "star": "tu_vi",
+                  "brightness": "V"
+                },
+                {
+                  "star": "thien_tuong",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": [
+                "ta_phu"
+              ]
+            },
+            {
+              "relation": "trine",
+              "branch": "Thân",
+              "major": [
+                {
+                  "star": "liem_trinh",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": []
+            },
+            {
+              "relation": "opposite",
+              "branch": "Ngọ",
+              "major": [
+                {
+                  "star": "that_sat",
+                  "brightness": "M"
+                }
+              ],
+              "namedPeers": [
+                "loc_ton"
+              ]
+            }
+          ]
+        },
+        {
+          "cell": "thai_am|menh",
+          "branch": "Sửu",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thai_duong",
+              "brightness": "Đ"
+            }
+          ]
+        },
+        {
+          "cell": "thai_duong|menh",
+          "branch": "Sửu",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thai_am",
+              "brightness": "Đ"
+            }
+          ]
+        },
+        {
+          "cell": "thien_co|phuc_duc",
+          "branch": "Mão",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "cu_mon",
+              "brightness": "M"
+            }
+          ]
+        },
+        {
+          "cell": "cu_mon|phuc_duc",
+          "branch": "Mão",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thien_co",
+              "brightness": "M"
+            }
+          ]
+        },
+        {
+          "cell": "thien_tuong|dien_trach",
+          "branch": "Thìn",
+          "brightness": "V",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "tu_vi",
+              "brightness": "V"
+            }
+          ]
+        },
+        {
+          "cell": "thien_luong|quan_loc",
+          "branch": "Tị",
+          "brightness": "H",
+          "brightnessStatus": "known",
+          "cohosts": []
+        },
+        {
+          "cell": "that_sat|no_boc",
+          "branch": "Ngọ",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": []
+        },
+        {
+          "cell": "thien_dong|phu_the",
+          "branch": "Hợi",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": []
+        }
+      ],
+      "historicalFlaggedUnits": [
+        {
+          "unitId": "M3:menh:thai_am:02",
+          "artifact": "released",
+          "contentDigest": "6ddc3f77d4a3cdb58fe6270446aa34354eded60b09d84fd69686b80ac1226113",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "M3:menh:thai_duong:02a",
+          "artifact": "released",
+          "contentDigest": "f8596560f1a0aa8d3ad596ecacb6fa7d5fc25a3795a3054aedb029e30866a0b5",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "M3:menh:thai_duong:06a",
+          "artifact": "released",
+          "contentDigest": "a8a469bf24396adcaf504f66851d20d0486c5604076d9d0250c7701acb4f9b8a",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:cu_mon:phuc_duc:1",
+          "artifact": "released",
+          "contentDigest": "b94872b3a127c5c6627386fc5a87bba97548b8667706681b4e8abc1f13f5410c",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:that_sat:no_boc:1",
+          "artifact": "released",
+          "contentDigest": "8e8e37eb15040ae092a8eb2d907f33fec0f946385f04540dc721f8b70e701e51",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_co:phuc_duc:3",
+          "artifact": "released",
+          "contentDigest": "a55112a060ca1ce534151c6dedea0213686995ad2cee1fdc14af4a7dd74ee921",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_dong:phu_the:1",
+          "artifact": "released",
+          "contentDigest": "4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_luong:quan_loc:4",
+          "artifact": "released",
+          "contentDigest": "0c5d1a92ff42af38a7097171970d47f4b82c333768f51bfaae90de6fe6bfea3e",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_phu:huynh_de:1",
+          "artifact": "released",
+          "contentDigest": "d518861a03b0294b112b8acb6cab1aaef7e160d686287feb8e655aa015b4eebc",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_tuong:dien_trach:1",
+          "artifact": "released",
+          "contentDigest": "66344a268a6bb8de6676fffb45441df6fb0d3688ba593c3e0543a9fd3ecab2ee",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        }
+      ],
+      "primaryTriage": "thien_phu|huynh_de",
+      "currentStructuralCheck": "PASS",
+      "historicalRootCause": "UNKNOWN",
+      "currentEligibility": "NOT_EVALUABLE_FOR_PRIMARY_TRIAGE",
+      "actualGain": "NOT_MEASURED",
+      "currentRuntimeTrace": [
+        {
+          "cell": "thien_phu|huynh_de",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_phu:huynh_de:1"
+          ]
+        },
+        {
+          "cell": "vu_khuc|huynh_de",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thai_am|menh",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "M3:menh:thai_am:02"
+          ]
+        },
+        {
+          "cell": "thai_duong|menh",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "M3:menh:thai_duong:02a",
+            "M3:menh:thai_duong:06a"
+          ]
+        },
+        {
+          "cell": "tham_lang|phu_mau",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_co|phuc_duc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_co:phuc_duc:3"
+          ]
+        },
+        {
+          "cell": "cu_mon|phuc_duc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:cu_mon:phuc_duc:1"
+          ]
+        },
+        {
+          "cell": "tu_vi|dien_trach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_tuong|dien_trach",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_tuong:dien_trach:1"
+          ]
+        },
+        {
+          "cell": "thien_luong|quan_loc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_luong:quan_loc:4"
+          ]
+        },
+        {
+          "cell": "that_sat|no_boc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:that_sat:no_boc:1"
+          ]
+        },
+        {
+          "cell": "liem_trinh|tat_ach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "pha_quan|tu_tuc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_dong|phu_the",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_dong:phu_the:1"
+          ]
+        }
+      ],
+      "currentCleanMajorCount": 0,
+      "currentRootCauseClassification": "UNKNOWN_EXACT_DECISION_CAUSE_WITH_DECLARED_PREDICATE_GAPS",
+      "primaryDeclaredGapClass": "MISSING_SOURCE_OR_INSUFFICIENT_AUTHORITY",
+      "historicalNotEvaluableCellsMatchCurrent": true
+    },
+    {
+      "localKey": "F06",
+      "memberCount": 2,
+      "layout": "0:4",
+      "thanHost": "quan_loc",
+      "historicalPriorityTiers": {
+        "menh": "TIER_3_DERIVED_ONLY",
+        "tai_bach": "TIER_3_DERIVED_ONLY",
+        "quan_loc": "TIER_3_DERIVED_ONLY",
+        "phu_the": "TIER_3_DERIVED_ONLY"
+      },
+      "historicalFlaggedCells": [
+        {
+          "cell": "vu_khuc|menh",
+          "branch": "Tí",
+          "brightness": "V",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thien_phu",
+              "brightness": "M"
+            }
+          ]
+        },
+        {
+          "cell": "tham_lang|phuc_duc",
+          "branch": "Dần",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": []
+        },
+        {
+          "cell": "thien_co|dien_trach",
+          "branch": "Mão",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "cu_mon",
+              "brightness": "M"
+            }
+          ]
+        },
+        {
+          "cell": "cu_mon|dien_trach",
+          "branch": "Mão",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thien_co",
+              "brightness": "M"
+            }
+          ]
+        },
+        {
+          "cell": "tu_vi|quan_loc",
+          "branch": "Thìn",
+          "brightness": "V",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thien_tuong",
+              "brightness": "V"
+            }
+          ],
+          "localNamedPeers": [
+            "ta_phu"
+          ],
+          "related": [
+            {
+              "relation": "trine",
+              "branch": "Thân",
+              "major": [
+                {
+                  "star": "liem_trinh",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": [
+                "van_xuong",
+                "linh_tinh"
+              ]
+            },
+            {
+              "relation": "trine",
+              "branch": "Tí",
+              "major": [
+                {
+                  "star": "thien_phu",
+                  "brightness": "M"
+                },
+                {
+                  "star": "vu_khuc",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": []
+            },
+            {
+              "relation": "opposite",
+              "branch": "Tuất",
+              "major": [
+                {
+                  "star": "pha_quan",
+                  "brightness": "Đ"
+                }
+              ],
+              "namedPeers": [
+                "huu_bat"
+              ]
+            }
+          ]
+        },
+        {
+          "cell": "thien_tuong|quan_loc",
+          "branch": "Thìn",
+          "brightness": "V",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "tu_vi",
+              "brightness": "V"
+            }
+          ]
+        },
+        {
+          "cell": "that_sat|thien_di",
+          "branch": "Ngọ",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": []
+        },
+        {
+          "cell": "pha_quan|phu_the",
+          "branch": "Tuất",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": []
+        }
+      ],
+      "historicalFlaggedUnits": [
+        {
+          "unitId": "P2:cu_mon:dien_trach:5",
+          "artifact": "released",
+          "contentDigest": "6d74e4a0ede8a5f6284bde248d20840dfd2622d3248e2c2536ec8eac3c7c4b00",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:pha_quan:phu_the:4",
+          "artifact": "released",
+          "contentDigest": "4ad2f794f509f919f23b9a7db33c00d9f95478b890baa1f9867297e0783f315f",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:tham_lang:phuc_duc:4",
+          "artifact": "released",
+          "contentDigest": "a0e3c27789ad1801caf89791017001e990276bd0027f227ee07889dda9868ffc",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:that_sat:thien_di:6",
+          "artifact": "released",
+          "contentDigest": "74e9db0f5659c151e2ec5e7414193620a4a89269aa45e2be090c2e578a336cc2",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_co:dien_trach:2",
+          "artifact": "released",
+          "contentDigest": "3b0762f876025968057a5f7b372d65dd64af2ef0be43593e089e3377253435f0",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_tuong:quan_loc:6",
+          "artifact": "released",
+          "contentDigest": "8a4ef19c7292cc9619079a634c1c64ae6d16e55b1c0d09bd0c52342a5c8c2cc0",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:tu_vi:quan_loc:3",
+          "artifact": "released",
+          "contentDigest": "cab0c2e2858ebc9610305c0fa04664210b8586913b709dd2790fd3f97d9ec7fd",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2M3:vu_khuc:menh:02",
+          "artifact": "released",
+          "contentDigest": "c73a79fae162478f406b650fb70ca8a513a004048300f49a04ce73a2a6116318",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        }
+      ],
+      "primaryTriage": "tu_vi|quan_loc",
+      "currentStructuralCheck": "PASS",
+      "historicalRootCause": "UNKNOWN",
+      "currentEligibility": "NOT_EVALUABLE_FOR_PRIMARY_TRIAGE",
+      "actualGain": "NOT_MEASURED",
+      "currentRuntimeTrace": [
+        {
+          "cell": "thien_phu|menh",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "vu_khuc|menh",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2M3:vu_khuc:menh:02"
+          ]
+        },
+        {
+          "cell": "thai_am|phu_mau",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thai_duong|phu_mau",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "tham_lang|phuc_duc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:tham_lang:phuc_duc:4"
+          ]
+        },
+        {
+          "cell": "thien_co|dien_trach",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_co:dien_trach:2"
+          ]
+        },
+        {
+          "cell": "cu_mon|dien_trach",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:cu_mon:dien_trach:5"
+          ]
+        },
+        {
+          "cell": "tu_vi|quan_loc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:tu_vi:quan_loc:3"
+          ]
+        },
+        {
+          "cell": "thien_tuong|quan_loc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_tuong:quan_loc:6"
+          ]
+        },
+        {
+          "cell": "thien_luong|no_boc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "that_sat|thien_di",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:that_sat:thien_di:6"
+          ]
+        },
+        {
+          "cell": "liem_trinh|tai_bach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "pha_quan|phu_the",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:pha_quan:phu_the:4"
+          ]
+        },
+        {
+          "cell": "thien_dong|huynh_de",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        }
+      ],
+      "currentCleanMajorCount": 0,
+      "currentRootCauseClassification": "UNKNOWN_EXACT_DECISION_CAUSE_WITH_DECLARED_PREDICATE_GAPS",
+      "primaryDeclaredGapClass": "INSUFFICIENT_AUTHORITY_PEER_FORMATION",
+      "historicalNotEvaluableCellsMatchCurrent": true
+    },
+    {
+      "localKey": "F07",
+      "memberCount": 2,
+      "layout": "0:5",
+      "thanHost": "quan_loc",
+      "historicalPriorityTiers": {
+        "menh": "TIER_1_EXPLICIT_SUBSTANTIVE",
+        "tai_bach": "TIER_3_DERIVED_ONLY",
+        "quan_loc": "TIER_3_DERIVED_ONLY",
+        "phu_the": "TIER_3_DERIVED_ONLY"
+      },
+      "historicalFlaggedCells": [
+        {
+          "cell": "cu_mon|phuc_duc",
+          "branch": "Dần",
+          "brightness": "V",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thai_duong",
+              "brightness": "V"
+            }
+          ]
+        },
+        {
+          "cell": "thien_co|quan_loc",
+          "branch": "Thìn",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thien_luong",
+              "brightness": "M"
+            }
+          ]
+        },
+        {
+          "cell": "thien_luong|quan_loc",
+          "branch": "Thìn",
+          "brightness": "M",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "thien_co",
+              "brightness": "M"
+            }
+          ]
+        },
+        {
+          "cell": "that_sat|no_boc",
+          "branch": "Tị",
+          "brightness": "V",
+          "brightnessStatus": "known",
+          "cohosts": [
+            {
+              "star": "tu_vi",
+              "brightness": "M"
+            }
+          ]
+        },
+        {
+          "cell": "thien_phu|huynh_de",
+          "branch": "Hợi",
+          "brightness": "Đ",
+          "brightnessStatus": "known",
+          "cohosts": [],
+          "localNamedPeers": [
+            "thien_khoi",
+            "hoa_tinh"
+          ],
+          "related": [
+            {
+              "relation": "trine",
+              "branch": "Mão",
+              "major": [
+                {
+                  "star": "thien_tuong",
+                  "brightness": "H"
+                }
+              ],
+              "namedPeers": [
+                "dai_hao"
+              ]
+            },
+            {
+              "relation": "trine",
+              "branch": "Mùi",
+              "major": [],
+              "namedPeers": [
+                "kinh_duong"
+              ]
+            },
+            {
+              "relation": "opposite",
+              "branch": "Tị",
+              "major": [
+                {
+                  "star": "tu_vi",
+                  "brightness": "M"
+                },
+                {
+                  "star": "that_sat",
+                  "brightness": "V"
+                }
+              ],
+              "namedPeers": [
+                "da_la"
+              ]
+            }
+          ]
+        }
+      ],
+      "historicalFlaggedUnits": [
+        {
+          "unitId": "P2:cu_mon:phuc_duc:3",
+          "artifact": "released",
+          "contentDigest": "a593c05545266c9a757dee02772a2fceb54f17c7bf6689e7b4f6dfc983b50bc5",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:that_sat:no_boc:1",
+          "artifact": "released",
+          "contentDigest": "8e8e37eb15040ae092a8eb2d907f33fec0f946385f04540dc721f8b70e701e51",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_co:quan_loc:3",
+          "artifact": "released",
+          "contentDigest": "8a04dd54629d5a0471bc9ab7f360a1964f5f488020812a4a8ee559ca1f19bd8c",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_luong:quan_loc:1",
+          "artifact": "released",
+          "contentDigest": "3bb2d2a4008a483457a6cb8fa5222e53db2d08dd13dae0f361a02afab72baf53",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        },
+        {
+          "unitId": "P2:thien_phu:huynh_de:2",
+          "artifact": "released",
+          "contentDigest": "afbafc1d4a9dee4c362284a7403bd537b02f7f3d69f8807d9559ef3aae1e9790",
+          "rights": "UNRESOLVED",
+          "authentication": "UNRESOLVED"
+        }
+      ],
+      "primaryTriage": "thien_phu|huynh_de",
+      "currentStructuralCheck": "PASS",
+      "historicalRootCause": "UNKNOWN",
+      "currentEligibility": "NOT_EVALUABLE_FOR_PRIMARY_TRIAGE",
+      "actualGain": "NOT_MEASURED",
+      "currentRuntimeTrace": [
+        {
+          "cell": "thai_am|menh",
+          "availability": "released",
+          "traceStatus": "COMPLETE",
+          "served": [
+            "P3:formation:minh_chau_xuat_hai:1"
+          ],
+          "undetermined": [
+            "M3:menh:thai_am:02"
+          ]
+        },
+        {
+          "cell": "thien_dong|menh",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "tham_lang|phu_mau",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "vu_khuc|phu_mau",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thai_duong|phuc_duc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "cu_mon|phuc_duc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:cu_mon:phuc_duc:3"
+          ]
+        },
+        {
+          "cell": "thien_tuong|dien_trach",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_co|quan_loc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_co:quan_loc:3"
+          ]
+        },
+        {
+          "cell": "thien_luong|quan_loc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_luong:quan_loc:1"
+          ]
+        },
+        {
+          "cell": "tu_vi|no_boc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "that_sat|no_boc",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:that_sat:no_boc:1"
+          ]
+        },
+        {
+          "cell": "liem_trinh|tu_tuc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "pha_quan|tu_tuc",
+          "availability": "no_applicable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": []
+        },
+        {
+          "cell": "thien_phu|huynh_de",
+          "availability": "not_evaluable",
+          "traceStatus": "COMPLETE",
+          "served": [],
+          "undetermined": [
+            "P2:thien_phu:huynh_de:2"
+          ]
+        }
+      ],
+      "currentCleanMajorCount": 0,
+      "currentRootCauseClassification": "UNKNOWN_EXACT_DECISION_CAUSE_WITH_DECLARED_PREDICATE_GAPS",
+      "primaryDeclaredGapClass": "INSUFFICIENT_AUTHORITY_PEER_FORMATION",
+      "historicalNotEvaluableCellsMatchCurrent": true
+    }
+  ],
+  "ranking": [
+    {
+      "cell": "thien_phu|huynh_de",
+      "localKeys": [
+        "F01",
+        "F02",
+        "F03",
+        "F05",
+        "F07"
+      ],
+      "uniqueGroups": 5
+    },
+    {
+      "cell": "thai_am|menh",
+      "localKeys": [
+        "F01",
+        "F02",
+        "F03",
+        "F05"
+      ],
+      "uniqueGroups": 4
+    },
+    {
+      "cell": "thien_dong|phu_the",
+      "localKeys": [
+        "F01",
+        "F02",
+        "F03",
+        "F05"
+      ],
+      "uniqueGroups": 4
+    },
+    {
+      "cell": "that_sat|no_boc",
+      "localKeys": [
+        "F01",
+        "F05",
+        "F07"
+      ],
+      "uniqueGroups": 3
+    },
+    {
+      "cell": "cu_mon|phuc_duc",
+      "localKeys": [
+        "F05",
+        "F07"
+      ],
+      "uniqueGroups": 2
+    },
+    {
+      "cell": "thai_duong|menh",
+      "localKeys": [
+        "F01",
+        "F05"
+      ],
+      "uniqueGroups": 2
+    },
+    {
+      "cell": "thien_luong|quan_loc",
+      "localKeys": [
+        "F05",
+        "F07"
+      ],
+      "uniqueGroups": 2
+    },
+    {
+      "cell": "thien_tuong|dien_trach",
+      "localKeys": [
+        "F01",
+        "F05"
+      ],
+      "uniqueGroups": 2
+    },
+    {
+      "cell": "cu_mon|dien_trach",
+      "localKeys": [
+        "F06"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "cu_mon|tat_ach",
+      "localKeys": [
+        "F04"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "pha_quan|phu_the",
+      "localKeys": [
+        "F06"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "thai_duong|huynh_de",
+      "localKeys": [
+        "F04"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "tham_lang|phuc_duc",
+      "localKeys": [
+        "F06"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "tham_lang|thien_di",
+      "localKeys": [
+        "F04"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "that_sat|thien_di",
+      "localKeys": [
+        "F06"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "thien_co|dien_trach",
+      "localKeys": [
+        "F06"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "thien_co|phu_mau",
+      "localKeys": [
+        "F04"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "thien_co|phuc_duc",
+      "localKeys": [
+        "F05"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "thien_co|quan_loc",
+      "localKeys": [
+        "F07"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "thien_phu|quan_loc",
+      "localKeys": [
+        "F04"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "thien_tuong|quan_loc",
+      "localKeys": [
+        "F06"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "thien_tuong|tai_bach",
+      "localKeys": [
+        "F04"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "tu_vi|phuc_duc",
+      "localKeys": [
+        "F04"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "tu_vi|quan_loc",
+      "localKeys": [
+        "F06"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "vu_khuc|menh",
+      "localKeys": [
+        "F06"
+      ],
+      "uniqueGroups": 1
+    },
+    {
+      "cell": "vu_khuc|phu_the",
+      "localKeys": [
+        "F04"
+      ],
+      "uniqueGroups": 1
+    }
+  ],
+  "selectedSources": [
+    {
+      "unitId": "P2:thien_phu:huynh_de:1",
+      "definitionPath": "docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json",
+      "sourceLocator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 560,
+        "lfLineSha256": "2872c857201a46a7e6552ba365141167b1af3f7653650417922eabc98d4db8d5"
+      },
+      "declaredCondition": {
+        "op": "or",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "huynh_de",
+            "stars": [
+              "thien_phu"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "same_palace",
+                "target": "huynh_de",
+                "starIds": [
+                  "thien_phu",
+                  "vu_khuc"
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "declaredExclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "huynh_de",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "huynh_de",
+                        "starId": "van_khuc"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "huynh_de",
+                        "starId": "ta_phu"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "huynh_de",
+                        "starId": "huu_bat"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "loc_ton"
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [
+        "SCOPE-1",
+        "EX-1",
+        "B3-ADJ-v1-016",
+        "CO-1",
+        "R-GRADE",
+        "RU.UNDEFINED_SET"
+      ],
+      "declaredBlockers": []
+    },
+    {
+      "unitId": "P2:thien_phu:huynh_de:2",
+      "definitionPath": "docs/knowledge/research/v3-p2-major-p10e-m2/units.json",
+      "sourceLocator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 560,
+        "lfLineSha256": "2872c857201a46a7e6552ba365141167b1af3f7653650417922eabc98d4db8d5"
+      },
+      "declaredCondition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "huynh_de",
+            "stars": [
+              "thien_phu"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_kiep"
+              }
+            ]
+          }
+        ]
+      },
+      "declaredExclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "opposite",
+                    "target": "huynh_de",
+                    "starIds": [
+                      "kinh_duong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "huynh_de",
+                    "starIds": [
+                      "da_la"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "huynh_de",
+                    "starIds": [
+                      "hoa_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "huynh_de",
+                    "starIds": [
+                      "linh_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "huynh_de",
+                    "starIds": [
+                      "dia_khong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "huynh_de",
+                    "starIds": [
+                      "dia_kiep"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "loc_ton"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [],
+      "declaredBlockers": [
+        "MDC-CT13/1#OD-CT13-02",
+        "MDC-P2SETS/1#P2-KIAN",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:thien_phu:quan_loc:4",
+      "definitionPath": "docs/knowledge/research/v3-p2-major-p9c-k1/units.json",
+      "sourceLocator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 745,
+        "lfLineSha256": "1d2c54e92ab7dfa18cc191f41e8c33886f30598fa7dbaba97fa9df8896735965"
+      },
+      "declaredCondition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "quan_loc",
+            "stars": [
+              "thien_phu"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "brightness",
+            "target": "quan_loc",
+            "star": "thien_phu",
+            "grades": [
+              "M"
+            ]
+          }
+        ]
+      },
+      "declaredExclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dai_hao"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "tieu_hao"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "kinh_duong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "da_la"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "hoa_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "linh_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "dia_khong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "dia_kiep"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "loc_ton"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [],
+      "declaredBlockers": [
+        "MDC-CT13/1#OD-CT13-02",
+        "MDC-P2BR/1#P2-BR",
+        "MDC-P2SETS/1#P2-HAO",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-SISHA"
+      ]
+    },
+    {
+      "unitId": "P2:tu_vi:quan_loc:3",
+      "definitionPath": "docs/knowledge/research/v3-p2-major-p8b-depth/units.json",
+      "sourceLocator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 738,
+        "lfLineSha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2"
+      },
+      "declaredCondition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "tu_vi",
+              "thien_tuong"
+            ]
+          }
+        ]
+      },
+      "declaredExclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "kinh_duong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "da_la"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "hoa_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "linh_tinh"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "dia_khong"
+                    ]
+                  },
+                  {
+                    "op": "opposite",
+                    "target": "quan_loc",
+                    "starIds": [
+                      "dia_kiep"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "loc_ton"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "thien_khoi"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "thien_viet"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "quan_loc",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [],
+      "declaredBlockers": [
+        "MDC-CT13/1#OD-CT13-02",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-SISHA"
+      ]
+    }
+  ],
+  "actualGain": "NOT_MEASURED",
+  "runtime": {
+    "boot": {
+      "releasedCount": 1593,
+      "ready": "ready",
+      "warm": true,
+      "diagnostics": []
+    },
+    "checkStatus": "EXECUTED_EXIT0",
+    "actualRawSelections": 168,
+    "actualDistinctReportingGroups": 7,
+    "fullMemberTraceConsensus": true,
+    "rawSelectionTally": {
+      "not_evaluable": 78,
+      "no_applicable": 88,
+      "released_with_undetermined_peers": 2
+    },
+    "cleanMajorGroups": 0,
+    "releasedWithUndeterminedPeersGroups": 1,
+    "sourceEligibility": "UNRESOLVED",
+    "actualGain": "NOT_MEASURED",
+    "method": "normal temporary storage with permitted execution; existing defaultV3Release.warm, prepareCast, interpretCastIdentified on all 14 chinh_tinh placements of 12 cohort members, ordinal aggregate only"
+  }
+}

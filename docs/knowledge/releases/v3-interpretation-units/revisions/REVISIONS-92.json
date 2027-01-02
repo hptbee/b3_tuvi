@@ -1,0 +1,255 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzo0",
+      "baseDigest": "1d8f56ec154d930526ef534d2a64236e27f87a823ba1cdf0537680ff0b402a6c",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1744"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức, mục sao Tham Lang ghi khi Tham Lang đồng cung Tử Vi tại cung Tử Tức thì theo ước lệ sách cổ luận có hai người con."
+        ],
+        "conditionVi": "Chỉ áp dụng khi sao Tham Lang đồng cung với sao Tử Vi tại cung Tử Tức.",
+        "exclusionVi": "Nếu tại cung Tử Tức có một trong lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), lời luận bị loại trừ. Nếu lục sát tinh ở đối cung xung chiếu, hoặc bản cung Tử Tức có thêm Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, hệ thống giữ chưa giải quyết. Phụ tinh chỉ xét tại bản cung Tử Tức, không xét tam hợp.",
+        "cautionVi": "Ước số hai người con mang tính trung tính theo lệ cổ thư, hoàn toàn không phải dự đoán chắc chắn về con cái.",
+        "detailVi": "Vế “Tử Vi đồng nhị nhân” (Mão/Dậu) theo bản chép điện tử; đối chiếu sơ bộ bản khắc gỗ thời Minh (chưa chuyên gia xác thực) ghi “Tử Vi đồng tam nhân” (ba con). Nêu song song, không tự chọn bên.",
+        "relationNoticeVi": "Mục này chỉ mã hóa riêng câu luận đã trích dẫn tại cung tương ứng; khi đồng cung chính tinh khác hoặc có câu luận bổ sung cùng phát hành, hệ thống trình bày song song và không cộng trừ cực tính. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tử Tức, mục sao Tham Lang.",
+        "sourceDisclosureVi": "Neo theo bản chép điện tử (hai con), chưa đối chiếu xác thực với bản khắc gốc; bản khắc thời Minh có dị bản sơ bộ ghi ba con."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a3ca758337a896e397cdfbc89b17c2d2fabfef7a12e61f66f441a0f255933564",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "58c8b0a38acc36eaa0413885b1fcb577825e684baa513a36a7e78f58d11e1ca3",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "991fa6fc9c52f38217738e7d9401ca1d3838f52d43bdd0a2593de239b8fa5b98",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "aeb12bbd4c9ae31386f2a30f4cc147558ed8aea0ba15ca271056020dd4641708",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ba0a126375d724c2d50fae62152ad0010826e476840a131cb15fa1c928d6b771",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "281ded392e796bf38eab58127bdd35c3da67f4f5e6b83e27ebd365eae9d5cb63",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a0f5da6500a24c8f73b622f09a3c3ce4e1467a7e22b1b715b1f163c4a1007555",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6d1788961314dc7979beaa2f0252e5ceed7dd39bbc3805a906b5375a04d74393",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        }
+      ],
+      "rationale": "Phase 14A OD-INTERP-01 concise (<=599w) edition-discrepancy disclosure for P2:tham_lang:tu_tuc:4: preserves the DJ2/iztro reading (\"hai người con\") while disclosing the preliminary, unauthenticated Ming woodblock collation variant (\"ba người con\", expertVerified: false) without selecting a side."
+    },
+    {
+      "starId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzoz",
+      "baseDigest": "8fed5190b7ff2b100bbc7cd4a284f2c3d57c58f3ac5b63e828488ab17bfa1682",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-1745"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư, mục sao Tham Lang cung Tử Tức, ghi Tham Lang đồng cung Vũ Khúc ước chừng ba người con, tiên nan hậu dị (trước khó, sau thuận)."
+        ],
+        "conditionVi": "Chỉ áp dụng khi Tham Lang đồng cung Vũ Khúc tại Tử Tức (Sửu hoặc Mùi).",
+        "exclusionVi": "Có lục sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) tại Tử Tức thì loại trừ; lục sát ở đối cung hoặc bản cung có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt thì giữ chưa giải quyết. Chỉ xét phụ tinh tại bản cung, không xét tam hợp.",
+        "cautionVi": "Sắc thái “trước khó sau thuận” và ước số theo lệ cổ thư, không phải dự đoán chắc chắn về con cái.",
+        "detailVi": "Vế cuối mục Tham Lang theo bản chép điện tử (“Vũ Khúc đồng tam nhân”); đối chiếu sơ bộ bản khắc gỗ thời Minh (chưa chuyên gia xác thực) ghi “Vũ Khúc đồng nhị nhân” (hai con). Nêu song song, không tự chọn bên.",
+        "relationNoticeVi": "Mục sao Vũ Khúc cung Tử Tức ghi “Tham Lang vãn chiêu nhị tử” (ước số và thời điểm hơi khác); hai mục đọc độc lập, không gộp hay cộng trừ. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro), quyển 2, cung Tử Tức, mục sao Tham Lang.",
+        "sourceDisclosureVi": "Neo theo bản chép điện tử (ba con), chưa xác thực với bản khắc gốc; bản khắc thời Minh có dị bản sơ bộ ghi hai con."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a3137ba0f117b1fb0d8495086ed7a42143c08ad9f9f276e69193f3220268edac",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-609",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "81c8bf10b7706ef6baa2e3363d1a3f02ab9db4e68adeef67b4cee9804775fb84",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-609",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d2a58e02b8cd8bf9ebcc9c1e01c43b0f63dab708f86656308eeb72794f508bca",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-609",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "cccdd0b49ff77f25eadfa3507ec0a0635f35286564cca0d7b792892d0a951789",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-609",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "bec91c82a465a6b7a8dad3a57e8a0219e9c47775632c83ac3ef9e0e5dd787d9a",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-609",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "0ebd9018f686f31b41156ef1f332050851abba6cab8ebd611a2e405c99576feb",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-609",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a0f5da6500a24c8f73b622f09a3c3ce4e1467a7e22b1b715b1f163c4a1007555",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-609",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "4a9ac0d9509aaaca3adff25affb8b9f53f99bb25e505b852cfa7522b6a30ae98",
+          "sourceIds": [
+            "DECISION-RECORD:CT13",
+            "DECISION-RECORD:P2-SETS",
+            "J2-601",
+            "J2-604",
+            "J2-609",
+            "J2-616",
+            "MAJOR-CT13-UNITS"
+          ]
+        }
+      ],
+      "rationale": "Phase 14A OD-INTERP-01 concise (<=599w) edition-discrepancy disclosure for P2:tham_lang:tu_tuc:3: preserves the DJ2/iztro reading (\"ba người con, tiên nan hậu dị\") while disclosing the preliminary, unauthenticated Ming woodblock collation variant (\"hai người con\", expertVerified: false) and tightening prose to stay <= 599 served words."
+    }
+  ]
+}

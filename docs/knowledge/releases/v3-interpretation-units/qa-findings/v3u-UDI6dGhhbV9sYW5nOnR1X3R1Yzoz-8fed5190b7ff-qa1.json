@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:tham_lang:tu_tuc:3",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzoz",
+  "reviewedDigest": "8fed5190b7ff2b100bbc7cd4a284f2c3d57c58f3ac5b63e828488ab17bfa1682",
+  "allegedDefect": "Live released unit P2:tham_lang:tu_tuc:3 (digest 8fed5190b7ff2b100bbc7cd4a284f2c3d57c58f3ac5b63e828488ab17bfa1682) presents only the anchored DJ2/iztro reading ('ba người con') without disclosing the already-committed preliminary Ming woodblock collation discrepancy ('hai người con', expertVerified: false), violating OD-INTERP-01 edition-disagreement visibility.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent presents only the anchored DJ2/iztro reading (\"ba người con, tiên nan hậu dị\") and omits disclosure of the already-committed preliminary Ming woodblock collation discrepancy on the Tham Lang entry itself (NAJ v2_f0008 L6-8 reading \"Vũ Khúc đồng nhị nhân, tiên nan hậu dị\" / \"hai người con\", expertVerified: false), violating OD-INTERP-01 Rules D and H edition-disagreement visibility.",
+      "evidence": "Live v3-release.v1.json candidate v3u-UDI6dGhhbV9sYW5nOnR1X3R1Yzoz (digest 8fed5190b7ff2b100bbc7cd4a284f2c3d57c58f3ac5b63e828488ab17bfa1682) states only 'ước chừng có ba người con, diễn tiến tiên nan hậu dị' from derived-juan2.txt L616 ('武曲同三人，先難後易') and contrasts only the reciprocal Vũ Khúc entry ('Tham Lang vãn chiêu nhị tử') while stating 'bản chép điện tử chưa được đối chiếu với bản khắc gốc', omitting committed wave23-ming-quanshu-and-source-expansion.v1.json W23-C01-J4-05 (L218-235, v2_f0008 L6-8, AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH, expertVerified: false) which reads '武曲同二人先難後易' ('hai người con').",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction (revision 1) keeping the unit anchored to the DJ2/iztro transcription ('Vũ Khúc đồng tam nhân, tiên nan hậu dị' / ba người con) while disclosing in detailVi (sourceExplanationVi) and sourceDisclosureVi that a preliminary, not-yet-expert-verified reading of a Ming woodblock print records the variant 'Vũ Khúc đồng nhị nhân, tiên nan hậu dị' (hai người con) in the Tham Lang entry itself, and polishing cautionVi to clean reader-facing prose.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "bbc94a83-8a6a-49a4-9ba7-b56563284fb0"
+  },
+  "reviewedAt": "2027-01-02T14:43:02Z"
+}
