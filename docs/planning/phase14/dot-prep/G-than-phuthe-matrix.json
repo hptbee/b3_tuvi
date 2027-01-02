@@ -1,0 +1,1174 @@
+{
+  "schema": "dot.phase14.prep.than-phuthe-gap-matrix/1",
+  "baselineCommit": "ae23a3541b53ac2646747794ada20e1301861f57",
+  "historicalArchive": {
+    "rawSha256": "37a048542ca5a793616008f25288ec23e710e7f0fad50cc897e3b654f85e0ba1",
+    "deterministicDigest": "4f2908abd9d89143f1809bee7b4ba4c1556ccb657335486f7f3d67227c263f5c",
+    "historicalRuntimeBaseline": "78bac5bee56b6476227f459c8d6d2fec4cd2a65e",
+    "cohortAll": {
+      "groups": 338,
+      "inputs": 624,
+      "female": 169,
+      "male": 169
+    },
+    "canonicalKeys": 312,
+    "controlsInputs": 96,
+    "controlsReportingGroups": 52,
+    "controlsCanonicalKeys": 48,
+    "hostBreakdown": {
+      "menh": {
+        "population": {
+          "groups": 78,
+          "inputs": 104,
+          "female": 39,
+          "male": 39
+        },
+        "tiers": {
+          "TIER_1_EXPLICIT_SUBSTANTIVE": {
+            "groups": 52,
+            "inputs": 78,
+            "female": 31,
+            "male": 21
+          },
+          "TIER_2_PEER_TAINTED_EXPLICIT": {
+            "groups": 2,
+            "inputs": 2,
+            "female": 2,
+            "male": 0
+          },
+          "TIER_3_DERIVED_ONLY": {
+            "groups": 24,
+            "inputs": 24,
+            "female": 6,
+            "male": 18
+          }
+        },
+        "historicalTier1AInputs": 10
+      },
+      "phu_the": {
+        "population": {
+          "groups": 52,
+          "inputs": 104,
+          "female": 26,
+          "male": 26
+        },
+        "tiers": {
+          "TIER_1_EXPLICIT_SUBSTANTIVE": {
+            "groups": 18,
+            "inputs": 36,
+            "female": 8,
+            "male": 10
+          },
+          "TIER_2_PEER_TAINTED_EXPLICIT": {
+            "groups": 2,
+            "inputs": 4,
+            "female": 2,
+            "male": 0
+          },
+          "TIER_3_DERIVED_ONLY": {
+            "groups": 32,
+            "inputs": 64,
+            "female": 16,
+            "male": 16
+          }
+        },
+        "historicalTier1AInputs": 16
+      },
+      "phuc_duc": {
+        "population": {
+          "groups": 52,
+          "inputs": 104,
+          "female": 26,
+          "male": 26
+        },
+        "tiers": {
+          "TIER_1_EXPLICIT_SUBSTANTIVE": {
+            "groups": 28,
+            "inputs": 56,
+            "female": 10,
+            "male": 18
+          },
+          "TIER_3_DERIVED_ONLY": {
+            "groups": 24,
+            "inputs": 48,
+            "female": 16,
+            "male": 8
+          }
+        },
+        "historicalTier1AInputs": 24
+      },
+      "quan_loc": {
+        "population": {
+          "groups": 52,
+          "inputs": 104,
+          "female": 26,
+          "male": 26
+        },
+        "tiers": {
+          "TIER_1_EXPLICIT_SUBSTANTIVE": {
+            "groups": 13,
+            "inputs": 26,
+            "female": 4,
+            "male": 9
+          },
+          "TIER_3_DERIVED_ONLY": {
+            "groups": 39,
+            "inputs": 78,
+            "female": 22,
+            "male": 17
+          }
+        },
+        "historicalTier1AInputs": 12
+      },
+      "tai_bach": {
+        "population": {
+          "groups": 52,
+          "inputs": 104,
+          "female": 26,
+          "male": 26
+        },
+        "tiers": {
+          "TIER_1_EXPLICIT_SUBSTANTIVE": {
+            "groups": 32,
+            "inputs": 64,
+            "female": 13,
+            "male": 19
+          },
+          "TIER_2_PEER_TAINTED_EXPLICIT": {
+            "groups": 1,
+            "inputs": 2,
+            "female": 0,
+            "male": 1
+          },
+          "TIER_3_DERIVED_ONLY": {
+            "groups": 19,
+            "inputs": 38,
+            "female": 13,
+            "male": 6
+          }
+        },
+        "historicalTier1AInputs": 0
+      },
+      "thien_di": {
+        "population": {
+          "groups": 52,
+          "inputs": 104,
+          "female": 26,
+          "male": 26
+        },
+        "tiers": {
+          "TIER_1_EXPLICIT_SUBSTANTIVE": {
+            "groups": 19,
+            "inputs": 38,
+            "female": 6,
+            "male": 13
+          },
+          "TIER_3_DERIVED_ONLY": {
+            "groups": 33,
+            "inputs": 66,
+            "female": 20,
+            "male": 13
+          }
+        },
+        "historicalTier1AInputs": 4
+      }
+    },
+    "priorityPalaces": {
+      "menh": {
+        "all624": {
+          "tier1": 416,
+          "tier1A": 150,
+          "tier2": 26,
+          "tier3": 182,
+          "tier4": 0
+        },
+        "femaleMajorEmpty8TierCounts": {
+          "TIER_1_EXPLICIT_SUBSTANTIVE": 5,
+          "TIER_3_DERIVED_ONLY": 3
+        }
+      },
+      "tai_bach": {
+        "all624": {
+          "tier1": 246,
+          "tier1A": 36,
+          "tier2": 2,
+          "tier3": 376,
+          "tier4": 0
+        },
+        "femaleMajorEmpty8TierCounts": {
+          "TIER_3_DERIVED_ONLY": 8
+        }
+      },
+      "quan_loc": {
+        "all624": {
+          "tier1": 208,
+          "tier1A": 112,
+          "tier2": 0,
+          "tier3": 416,
+          "tier4": 0
+        },
+        "femaleMajorEmpty8TierCounts": {
+          "TIER_3_DERIVED_ONLY": 7,
+          "TIER_1_EXPLICIT_SUBSTANTIVE": 1
+        }
+      },
+      "phu_the": {
+        "all624": {
+          "tier1": 148,
+          "tier1A": 88,
+          "tier2": 16,
+          "tier3": 460,
+          "tier4": 0
+        },
+        "femaleMajorEmpty8TierCounts": {
+          "TIER_3_DERIVED_ONLY": 8
+        }
+      }
+    },
+    "femaleMajorEmpty": {
+      "groups": 8,
+      "inputs": 14,
+      "female": 8,
+      "male": 0
+    },
+    "femaleWeak": {
+      "groups": 9,
+      "inputs": 12,
+      "female": 9,
+      "male": 0
+    },
+    "femaleTier1Empty": {
+      "groups": 1,
+      "inputs": 2,
+      "female": 1,
+      "male": 0
+    },
+    "femalePhuHostMissingTier1": {
+      "groups": 18,
+      "inputs": 36,
+      "female": 18,
+      "male": 0
+    },
+    "thanTaiAllMissingHistoricalTier1A": {
+      "groups": 52,
+      "inputs": 104,
+      "female": 26,
+      "male": 26
+    },
+    "distinctUnionKnownHistoricalBTargets": {
+      "groups": 87,
+      "inputs": 166,
+      "female": 61,
+      "male": 26
+    },
+    "AOverlapFemaleMajorEmpty8": {
+      "groups": 8,
+      "inputs": 14,
+      "female": 8,
+      "male": 0
+    },
+    "AOverlapResidual7": {
+      "groups": 7,
+      "inputs": 12,
+      "female": 7,
+      "male": 0
+    },
+    "AResidualOverlapThanTai": {
+      "groups": 0,
+      "inputs": 0,
+      "female": 0,
+      "male": 0
+    },
+    "AResidualOverlapFemalePhuHost": {
+      "groups": 0,
+      "inputs": 0,
+      "female": 0,
+      "male": 0
+    },
+    "phuHistoricalFlagsFemaleMajorEmpty": {
+      "pha_quan|phu_the": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1,
+        "male": 0
+      },
+      "thien_dong|phu_the": {
+        "groups": 4,
+        "inputs": 6,
+        "female": 4,
+        "male": 0
+      },
+      "vu_khuc|phu_the": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1,
+        "male": 0
+      }
+    },
+    "phuHistoricalFlagsFemaleWeak": {
+      "thien_co|phu_the": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1,
+        "male": 0
+      },
+      "thien_dong|phu_the": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1,
+        "male": 0
+      },
+      "thien_tuong|phu_the": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1,
+        "male": 0
+      },
+      "tu_vi|phu_the": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1,
+        "male": 0
+      }
+    },
+    "phuHistoricalFlagsFemaleTier1Empty": {
+      "thien_tuong|phu_the": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1,
+        "male": 0
+      },
+      "tu_vi|phu_the": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1,
+        "male": 0
+      }
+    },
+    "femalePhuPerGroupTierStatusOutsideKnownInventory": "UNKNOWN"
+  },
+  "sourceChecks": {
+    "cu_mon|tai_bach": {
+      "sourceRecord": "KRB11-TB-CU",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-11/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 646,
+        "endLine": 647,
+        "sha256": "14ca6427abb6c6e2e1a2e814e8f19cba3147cfb909a4e6b7c8ec197dd3d0342a",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "thien_tuong|tai_bach": {
+      "sourceRecord": "KRB12-TB-TUONG",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-12/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 648,
+        "endLine": 648,
+        "sha256": "922f7cc7d6fa3b786da75d03710810b28be5ce69ec3e85cbcf05128d23bb83fb",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "thien_dong|phu_the": {
+      "sourceRecord": "KRB19-PT-DONG",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 582,
+        "endLine": 582,
+        "sha256": "bec786ffa4fa1ec126d1badbce40db10ca1fe6127ec08c012e78a11a37226949",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "vu_khuc|phu_the": {
+      "sourceRecord": "KRB27-PHU-THE-VU-KHUC",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-27/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 581,
+        "endLine": 581,
+        "sha256": "30ef84d4f89604bec8f926637cde8d7623e2be5fd62683916c8016d0c59eba2d",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "thien_tuong|phu_the": {
+      "sourceRecord": "KRB27-PHU-THE-THIEN-TUONG",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-27/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 588,
+        "endLine": 588,
+        "sha256": "37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "that_sat|phu_the": {
+      "sourceRecord": "KRB27-PHU-THE-THAT-SAT",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-27/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 590,
+        "endLine": 590,
+        "sha256": "bc6fc6cdeb4b8e1886ad29040811894a574ab97ee3039cc31790ba068221cf33",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "pha_quan|phu_the": {
+      "sourceRecord": "KRB27-PHU-THE-PHA-QUAN",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-27/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 591,
+        "endLine": 591,
+        "sha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "thai_duong|phu_the": {
+      "sourceRecord": "KRB3-PT-DUONG",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-3/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 579,
+        "endLine": 580,
+        "sha256": "9508747d30abe9b02df91b15efb139c2c3a30175d11afa440562324a8621c4bd",
+        "hashMethod": "UTF8 lines joined with LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "thien_co|tai_bach": {
+      "sourceRecord": "KRB4-TB-CO",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-4/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 636,
+        "endLine": 636,
+        "sha256": "a41e2c92935aff69625f57ffde88fa0224f0c7414e8f85502bcb5b673a138dd1",
+        "hashMethod": "UTF8 lines joined with LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "thien_co|phu_the": {
+      "sourceRecord": "KRB4-PT-CO",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-4/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 578,
+        "endLine": 578,
+        "sha256": "a77d6d3b9ee555cceb5aa01a3d911011186b516a45eeec4b9e0abe18f44dd4aa",
+        "hashMethod": "UTF8 lines joined with LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "tu_vi|phu_the": {
+      "sourceRecord": "KRB6-PT-ZIWEI",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-6/knowledge-records.json",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "locator": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 577,
+        "endLine": 577,
+        "sha256": "0283dcbe613ebda2617200c8509249c718b46a94071ef0a402ff11fbdfd432e0",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "hashVerified": true,
+      "sourceAuth": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "that_sat|tai_bach": {
+      "status": "NEEDS_SOURCE",
+      "existingReleasedUnit": "P2:that_sat:tai_bach:1",
+      "regime": "derived_rule (Level-C)",
+      "reason": "No own J2 Tài entry; coverage matrix SOURCE_LIMITED; reciprocal J2:639 Vũ Khúc pair directional only"
+    }
+  },
+  "releasedOrWithheldInventory": {
+    "pha_quan|phu_the": {
+      "P2:pha_quan:phu_the:2": {
+        "publication": "released",
+        "contentDigest": "397d28c8dfe8378cf533575dc1a061dff829bf1fd00f4b51282acf34b13fd35b"
+      },
+      "P2:pha_quan:phu_the:3": {
+        "publication": "released",
+        "contentDigest": "b6dfa568ed65c8e75ecd7d769adc7397f0fe2266181bc629eb0f4e3269092b61"
+      },
+      "P2:pha_quan:phu_the:4": {
+        "publication": "released",
+        "contentDigest": "4ad2f794f509f919f23b9a7db33c00d9f95478b890baa1f9867297e0783f315f"
+      },
+      "P2:pha_quan:phu_the:5": {
+        "publication": "released",
+        "contentDigest": "3763aec4782950a32a636f2e8c7407459b873b7dda62af0140d18ab5b87e9cb3"
+      }
+    },
+    "thien_co|tai_bach": {
+      "P2:thien_co:tai_bach:1": {
+        "publication": "released",
+        "contentDigest": "b1b873794b2d6d15fb0a0ade4c8be89b8c108503ebfcc3bb023d3f4aef10fe26"
+      },
+      "P2:thien_co:tai_bach:2": {
+        "publication": "released",
+        "contentDigest": "5481721cb06ad5f8fa7bf252b42035042655109d552c7f1d543333b5b48f7aba"
+      },
+      "P2:thien_co:tai_bach:3": {
+        "publication": "released",
+        "contentDigest": "18ff376b66dcaebc56a04458a13c046eee324318e6dc5cf382a6dfdb84b616da"
+      },
+      "P2:thien_co:tai_bach:4": {
+        "publication": "released",
+        "contentDigest": "5f5924d9a80ce174e14b19137047fe4573c8da87f8929f7fdea6a21865e94843"
+      }
+    },
+    "cu_mon|tai_bach": {
+      "P2:cu_mon:tai_bach:1": {
+        "publication": "released",
+        "contentDigest": "b69e93549e917da4d3da1e16fc9d8a800f34c05e2e9ef9157df193d8bbdf6292"
+      },
+      "P2:cu_mon:tai_bach:2": {
+        "publication": "released",
+        "contentDigest": "28cf13b4cecb7bfdd69bcf1c09ccb9791702df6a3f1caa34cbaba30af337588e"
+      },
+      "P2:cu_mon:tai_bach:3": {
+        "publication": "released",
+        "contentDigest": "d8beafcce7b7678496f5369062ae6dd6e69da7a073cdcc835711756a84248c38"
+      },
+      "P2:cu_mon:tai_bach:4": {
+        "publication": "released",
+        "contentDigest": "51793cf0cca6058bfad5096009593e64f0fb2078ce5fa15088142895ccc9d664"
+      },
+      "P2:cu_mon:tai_bach:5": {
+        "publication": "released",
+        "contentDigest": "c4e68c979807e0b14bb3f5e6ea39e2b485d632c6112aebcfa5e361fd02e5679a"
+      }
+    },
+    "that_sat|phu_the": {
+      "P2:that_sat:phu_the:1": {
+        "publication": "released",
+        "contentDigest": "38a0a5c516b282a01191731d7eb638d51635ddd1e0691c40ac0627b54bde1f3a"
+      },
+      "P2:that_sat:phu_the:2": {
+        "publication": "released",
+        "contentDigest": "9d1b526a056aa41ff39502b91c784cf6ef7e0b637cbf48241c3fc3b9180ad800"
+      },
+      "P2:that_sat:phu_the:3": {
+        "publication": "released",
+        "contentDigest": "08e128412df4339caa8dc9a4e7320ecfdb0b5f613318df4e9124d68e66886112"
+      },
+      "P2:that_sat:phu_the:4": {
+        "publication": "released",
+        "contentDigest": "78522cb077d6c41f932a57d95e7be32edfcc3d4ab28e77c4d5631b91785bb1cb"
+      }
+    },
+    "thien_co|phu_the": {
+      "P2:thien_co:phu_the:1": {
+        "publication": "released",
+        "contentDigest": "9d0feaef5e6115f9fe6c0eaad35756e2729461aed24dbde6a08aa24057ddc44d"
+      },
+      "P2:thien_co:phu_the:2": {
+        "publication": "released",
+        "contentDigest": "96bff84894353f7a783f437d29bc25c733233e5b5f12176e609219b1c0d814d4"
+      },
+      "P2:thien_co:phu_the:3": {
+        "publication": "released",
+        "contentDigest": "d9c06503a3fcf6d020d9c781349d144a4a70b4983e204587b0f62bbfc2030b4f"
+      },
+      "P2:thien_co:phu_the:4": {
+        "publication": "released",
+        "contentDigest": "d6e0c79901cbed5cc41da79ade178e325d4ff8a5a5090db44543a02c7a8d88f3"
+      }
+    },
+    "tu_vi|phu_the": {
+      "P2:tu_vi:phu_the:1": {
+        "publication": "released",
+        "contentDigest": "961ac0c0979ddeaf6a780ba9bae2ffe007ca51ab70b7e89961922b88c91a9781"
+      },
+      "P2:tu_vi:phu_the:2": {
+        "publication": "released",
+        "contentDigest": "31b97fee725ee14c287e82b03c2a393c355f1d516b1a01236b862c7285e7af62"
+      },
+      "P2:tu_vi:phu_the:3": {
+        "publication": "released",
+        "contentDigest": "15cfd9c879364db8650868e47b56e971db59a0b5e5212122c8398b6501dd43dd"
+      },
+      "P2:tu_vi:phu_the:4": {
+        "publication": "released",
+        "contentDigest": "576c6d28ce5514e3d8d1e6b0ff7891cd5ae70596dfee35aef55e0f13c3e5a3e4"
+      },
+      "P2:tu_vi:phu_the:5": {
+        "publication": "released",
+        "contentDigest": "59f441b6371a48f89722d9ca4a3c128e4fe844cc6164f90ba2a7addbf9d669be"
+      },
+      "P2:tu_vi:phu_the:6": {
+        "publication": "released",
+        "contentDigest": "4c251ff1a236eaad26c410bd5a1931055edbaf14ea8f52b22611b74d7c722d6a"
+      }
+    },
+    "thien_tuong|phu_the": {
+      "P2:thien_tuong:phu_the:1": {
+        "publication": "released",
+        "contentDigest": "e63bdab2eb91203713e3ace897443a7bb20c846f6fb9813932bcf135bdc5b511"
+      },
+      "P2:thien_tuong:phu_the:2": {
+        "publication": "released",
+        "contentDigest": "b39f13cafdf91bcc540514e01bbdf16cb70f8ebe5ed7586b5e7d70b0313da92c"
+      },
+      "P2:thien_tuong:phu_the:3": {
+        "publication": "released",
+        "contentDigest": "c7c4b1b89e846cd57e3c22719c8be22d1ed006cd99ea05ed3be1262c82f01f29"
+      },
+      "P2:thien_tuong:phu_the:4": {
+        "publication": "released",
+        "contentDigest": "186bd2fd1d5f7d7ce0deb3212e2ea00389240f52943409d212c195678f1a03a8"
+      },
+      "P2:thien_tuong:phu_the:5": {
+        "publication": "released",
+        "contentDigest": "f75f8564d3ff7574641af95654aee922932e436cd56d747dbae57faaa5e1c4e3"
+      }
+    },
+    "thien_dong|phu_the": {
+      "P2:thien_dong:phu_the:1": {
+        "publication": "released",
+        "contentDigest": "4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece"
+      },
+      "P2:thien_dong:phu_the:2": {
+        "publication": "released",
+        "contentDigest": "b5cdb20d824f563c23e4b035b0144fcdf69e265e37db47f9e07b3e2816654b2c"
+      },
+      "P2:thien_dong:phu_the:3": {
+        "publication": "released",
+        "contentDigest": "0e1735d51e0f547249a471405afa62006e277d9e96b5eb8deafb2d3c5ee0ad22"
+      },
+      "P2:thien_dong:phu_the:4": {
+        "publication": "released",
+        "contentDigest": "fc5c1a9c19cc074d74bf3342a8582532a96613e40f033d2f18f442fdfca0b068"
+      },
+      "P2:thien_dong:phu_the:5": {
+        "publication": "released",
+        "contentDigest": "a22045ba1a5bf1a530215e7c47f8474a5adc486d2df7e24045fbfa79dac65411"
+      }
+    },
+    "thien_tuong|tai_bach": {
+      "P2:thien_tuong:tai_bach:2": {
+        "publication": "released",
+        "contentDigest": "32649a76359201c66522d932ac1726cdf571f89f422f3ef63603cc931f04bab9"
+      },
+      "P2:thien_tuong:tai_bach:3": {
+        "publication": "released",
+        "contentDigest": "1f19bb88302f47cdc06b19a7241fde95c9c9a8459bc417926af8ffc558eef196"
+      },
+      "P2:thien_tuong:tai_bach:4": {
+        "publication": "released",
+        "contentDigest": "ce6f352b57cf9b4324fe73fc436fc71c0e12bf58f6626d991662e895567a0585"
+      },
+      "P2:thien_tuong:tai_bach:5": {
+        "publication": "released",
+        "contentDigest": "4e1d28f70c46b652dcd910839f8c0869461b34af55fc4283f27b528639e3428a"
+      },
+      "P2:thien_tuong:tai_bach:6": {
+        "publication": "released",
+        "contentDigest": "935543fde092ecdcb1473d34fd1e6bf1f67a46c9e9fd7a5925e2f77581b2f1c4"
+      }
+    },
+    "vu_khuc|phu_the": {
+      "P2:vu_khuc:phu_the:1": {
+        "publication": "released",
+        "contentDigest": "abcb533a3924863f8320cc59bab7847983c4762b7262cbab16559eb867ca65fc"
+      },
+      "P2:vu_khuc:phu_the:2": {
+        "publication": "released",
+        "contentDigest": "b076b0fc02eae81c7dad938e7a421d955a7b37bd89ebe233122aedf08bab0fb8"
+      },
+      "P2:vu_khuc:phu_the:3": {
+        "publication": "released",
+        "contentDigest": "c2ce6608a7256825ab0242c6a11c802782cd60c3e17cb15c8913523cb16a8896"
+      },
+      "P2:vu_khuc:phu_the:4": {
+        "publication": "released",
+        "contentDigest": "d296992ee45390499b139895b74e288831dcb9e5f1bb1dff64ff4be94dd75dfa"
+      },
+      "P2:vu_khuc:phu_the:5": {
+        "publication": "released",
+        "contentDigest": "ab52ae0ba7b0516552757cc0c2d7b7d4eb65fa3f6d767aedce28608dcad5688c"
+      }
+    },
+    "thai_duong|phu_the": {
+      "P2:thai_duong:phu_the:1": {
+        "publication": "released",
+        "contentDigest": "03794b7893077ea82421abf79fefd862dbc9da7ad1145d34035362fa69071a53"
+      },
+      "P2:thai_duong:phu_the:2": {
+        "publication": "released",
+        "contentDigest": "f7cc17f9ace99cf71ded237dbf51e89563a4590260dc63c687f9a6c408ee865c"
+      },
+      "P2:thai_duong:phu_the:3": {
+        "publication": "withheld",
+        "contentDigest": null
+      }
+    },
+    "that_sat|tai_bach": {
+      "P2:that_sat:tai_bach:1": {
+        "publication": "released",
+        "contentDigest": "e8efaa4a0922c0235fb74ae527c358c2cbb2284858737f8f6e1d57fd96da4ad8"
+      }
+    }
+  },
+  "currentRuntime": {
+    "observedInitialBootDiagnostic": "V3_BOOT_ERROR:AUTHORITY_V1_UNAVAILABLE",
+    "note": "Initial read-only execution emitted authority diagnostic; D lane confirmed unchanged trust loader ready with permitted private temp writes. B lane did not repeat runtime boot or per-selection traces. No runtime selection or eligibility gain inferred.",
+    "allUntracedGroups": "UNKNOWN",
+    "actualCoverageGain": "NOT_MEASURED",
+    "holdoutRead": false
+  },
+  "executedGeometry": {
+    "entry": "verifyTetArchiveAndPrepare -> normalizedChartCastOf; occupied major rosters and branch+host paired consensus only",
+    "target": {
+      "groups": 195,
+      "inputs": 364,
+      "female": 169
+    },
+    "castFailures": 0,
+    "pairedGeometryDisagreement": 0,
+    "thanTaiRoster": {
+      "cu_mon": {
+        "groups": 4,
+        "inputs": 8,
+        "female": 2
+      },
+      "liem_trinh+tham_lang": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 1
+      },
+      "liem_trinh+thien_tuong": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 1
+      },
+      "none": {
+        "groups": 6,
+        "inputs": 12,
+        "female": 3
+      },
+      "pha_quan": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 1
+      },
+      "thai_am+thien_dong": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 1
+      },
+      "thai_duong": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 1
+      },
+      "tham_lang": {
+        "groups": 4,
+        "inputs": 8,
+        "female": 2
+      },
+      "that_sat": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 1
+      },
+      "that_sat+tu_vi": {
+        "groups": 4,
+        "inputs": 8,
+        "female": 2
+      },
+      "thien_co": {
+        "groups": 4,
+        "inputs": 8,
+        "female": 2
+      },
+      "thien_dong": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 1
+      },
+      "thien_luong": {
+        "groups": 8,
+        "inputs": 16,
+        "female": 4
+      },
+      "thien_phu+vu_khuc": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 1
+      },
+      "thien_tuong": {
+        "groups": 6,
+        "inputs": 12,
+        "female": 3
+      }
+    },
+    "femalePhuRoster": {
+      "cu_mon": {
+        "groups": 9,
+        "inputs": 16,
+        "female": 9
+      },
+      "cu_mon+thai_duong": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      },
+      "cu_mon+thien_co": {
+        "groups": 3,
+        "inputs": 6,
+        "female": 3
+      },
+      "liem_trinh": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      },
+      "liem_trinh+pha_quan": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 2
+      },
+      "liem_trinh+tham_lang": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      },
+      "liem_trinh+that_sat": {
+        "groups": 3,
+        "inputs": 6,
+        "female": 3
+      },
+      "liem_trinh+thien_phu": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 2
+      },
+      "liem_trinh+thien_tuong": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 2
+      },
+      "none": {
+        "groups": 28,
+        "inputs": 54,
+        "female": 28
+      },
+      "pha_quan": {
+        "groups": 7,
+        "inputs": 12,
+        "female": 7
+      },
+      "pha_quan+tu_vi": {
+        "groups": 3,
+        "inputs": 6,
+        "female": 3
+      },
+      "pha_quan+vu_khuc": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      },
+      "thai_am": {
+        "groups": 9,
+        "inputs": 14,
+        "female": 9
+      },
+      "thai_am+thai_duong": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 2
+      },
+      "thai_am+thien_co": {
+        "groups": 4,
+        "inputs": 8,
+        "female": 4
+      },
+      "thai_am+thien_dong": {
+        "groups": 3,
+        "inputs": 4,
+        "female": 3
+      },
+      "thai_duong": {
+        "groups": 6,
+        "inputs": 12,
+        "female": 6
+      },
+      "thai_duong+thien_luong": {
+        "groups": 3,
+        "inputs": 6,
+        "female": 3
+      },
+      "tham_lang": {
+        "groups": 6,
+        "inputs": 12,
+        "female": 6
+      },
+      "tham_lang+tu_vi": {
+        "groups": 4,
+        "inputs": 8,
+        "female": 4
+      },
+      "tham_lang+vu_khuc": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 2
+      },
+      "that_sat": {
+        "groups": 7,
+        "inputs": 14,
+        "female": 7
+      },
+      "that_sat+tu_vi": {
+        "groups": 3,
+        "inputs": 4,
+        "female": 3
+      },
+      "that_sat+vu_khuc": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 2
+      },
+      "thien_co": {
+        "groups": 8,
+        "inputs": 14,
+        "female": 8
+      },
+      "thien_co+thien_luong": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 2
+      },
+      "thien_dong": {
+        "groups": 6,
+        "inputs": 10,
+        "female": 6
+      },
+      "thien_dong+thien_luong": {
+        "groups": 2,
+        "inputs": 4,
+        "female": 2
+      },
+      "thien_luong": {
+        "groups": 6,
+        "inputs": 12,
+        "female": 6
+      },
+      "thien_phu": {
+        "groups": 6,
+        "inputs": 10,
+        "female": 6
+      },
+      "thien_phu+tu_vi": {
+        "groups": 4,
+        "inputs": 8,
+        "female": 4
+      },
+      "thien_phu+vu_khuc": {
+        "groups": 3,
+        "inputs": 4,
+        "female": 3
+      },
+      "thien_tuong": {
+        "groups": 7,
+        "inputs": 12,
+        "female": 7
+      },
+      "thien_tuong+tu_vi": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      },
+      "thien_tuong+vu_khuc": {
+        "groups": 3,
+        "inputs": 6,
+        "female": 3
+      },
+      "tu_vi": {
+        "groups": 4,
+        "inputs": 6,
+        "female": 4
+      },
+      "vu_khuc": {
+        "groups": 3,
+        "inputs": 6,
+        "female": 3
+      }
+    },
+    "femaleMajorEmptyPhuRoster": {
+      "none": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      },
+      "pha_quan": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      },
+      "thai_duong": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      },
+      "that_sat+vu_khuc": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      },
+      "thien_dong": {
+        "groups": 4,
+        "inputs": 6,
+        "female": 4
+      }
+    },
+    "femaleWeakPhuRoster": {
+      "none": {
+        "groups": 2,
+        "inputs": 2,
+        "female": 2
+      },
+      "thai_am+thien_dong": {
+        "groups": 3,
+        "inputs": 4,
+        "female": 3
+      },
+      "thien_co": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      },
+      "thien_phu+vu_khuc": {
+        "groups": 2,
+        "inputs": 2,
+        "female": 2
+      },
+      "thien_tuong+tu_vi": {
+        "groups": 1,
+        "inputs": 2,
+        "female": 1
+      }
+    },
+    "femalePriorityPalaceMajorOccupancy": {
+      "menh": {
+        "zero": {
+          "groups": 33,
+          "inputs": 60,
+          "female": 33
+        },
+        "one": {
+          "groups": 85,
+          "inputs": 164,
+          "female": 85
+        },
+        "two": {
+          "groups": 51,
+          "inputs": 88,
+          "female": 51
+        }
+      },
+      "tai_bach": {
+        "zero": {
+          "groups": 25,
+          "inputs": 42,
+          "female": 25
+        },
+        "one": {
+          "groups": 89,
+          "inputs": 166,
+          "female": 89
+        },
+        "two": {
+          "groups": 55,
+          "inputs": 104,
+          "female": 55
+        }
+      },
+      "quan_loc": {
+        "zero": {
+          "groups": 27,
+          "inputs": 52,
+          "female": 27
+        },
+        "one": {
+          "groups": 87,
+          "inputs": 158,
+          "female": 87
+        },
+        "two": {
+          "groups": 55,
+          "inputs": 102,
+          "female": 55
+        }
+      },
+      "phu_the": {
+        "zero": {
+          "groups": 28,
+          "inputs": 54,
+          "female": 28
+        },
+        "one": {
+          "groups": 85,
+          "inputs": 152,
+          "female": 85
+        },
+        "two": {
+          "groups": 56,
+          "inputs": 106,
+          "female": 56
+        }
+      }
+    }
+  }
+}
