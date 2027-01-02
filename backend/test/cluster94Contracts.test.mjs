@@ -80,7 +80,7 @@ function assertLfOnly(relPath) {
 }
 
 describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-004 & Consolidated Decisions', () => {
-  it('enforces LF hygiene, static purity, and CONTRACTS (33) / ALL_DECISION_KEYS (77) registration', () => {
+  it('enforces LF hygiene, static purity, and CONTRACTS (41) / ALL_DECISION_KEYS (92) registration', () => {
     assertLfOnly('backend/test/cluster94Contracts.test.mjs');
     const modCode = assertLfOnly('backend/src/knowledge/domain/cluster94Contracts.js');
     const stripped = modCode.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
@@ -90,8 +90,34 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     assert.equal(/import\s*\(\s*[^'"\s)]/.test(stripped), false);
     assert.equal(/domainContracts|attestation/.test(stripped), false);
 
-    assert.equal(CONTRACTS.length, 33);
-    assert.equal(ALL_DECISION_KEYS.length, 77);
+    assert.equal(CONTRACTS.length, 41);
+    assert.equal(ALL_DECISION_KEYS.length, 92);
+    // Preserve the original 33-contract/77-key inventory boundary. Accepted
+    // main 0f96d3ff adds these eight contracts and fifteen decision keys;
+    // this does not alter the four Cluster94 decisions or any release gate.
+    assert.equal(CONTRACTS[32].id, 'MDC-SCOPE007-FORM/1');
+    assert.equal(CONTRACTS.slice(0, 33).reduce((count, c) => count + c.decisions.length, 0), 77);
+    assert.deepEqual(CONTRACTS.slice(33).map(c => c.id), [
+      'MDC-P2-SCOPE1/1', 'MDC-P2-EX1/1', 'MDC-CO1-NONNET/1', 'MDC-SCOPE009-FORM/1',
+      'MDC-LEVELC-MAJOR/2', 'MDC-MENH-RULE-E-NONNET/1', 'MDC-P2BR-DN-EXT/1', 'MDC-CT13-06-J1-SUP/1',
+    ]);
+    assert.deepEqual(ALL_DECISION_KEYS.slice(77), [
+      'MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG',
+      'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL',
+      'MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET',
+      'MDC-SCOPE009-FORM/1#S9-HOIHOP-TPTC',
+      'MDC-SCOPE009-FORM/1#S9-PREFACE-BREAKERS',
+      'MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON',
+      'MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED',
+      'MDC-SCOPE009-FORM/1#S9-COMBO19-MENH-ANCHOR',
+      'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01',
+      'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-PEER-01',
+      'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01',
+      'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-NEGCTRL-01',
+      'MDC-MENH-RULE-E-NONNET/1#OD-MENH-RULE-E-NONNET-01',
+      'MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01',
+      'MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01',
+    ]);
   });
 
   it('matches od-dom-clusters-94-and-gated-184.v1.json 1:1 across 94 cells, 96 units, 4 clusters, 11 Hao, and grounded non-192 cells', () => {

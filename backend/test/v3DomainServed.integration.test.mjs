@@ -5,15 +5,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
 import {readV3Inputs, readV3Text, deriveV3Release, V3_LIBRARY} from '../scripts/buildV3Release.mjs';
 import {servedUnderOf, V3_DECISION_FOR_BLOCKER} from '../src/knowledge/v3Release/v3Inputs.js';
 import {createV3ReleaseRuntime, createV3Interpreter, defaultV3Release, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
 import {SUPPORTING_LEVELC_BASIS_SOURCE} from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
-import {tokenOf, DECISIONS2_UNIT_IDS, BATCH_E_DECISION_UNIT_IDS, BATCH_F_DECISION_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, BATCH_H_DECISION_UNIT_IDS, TAT_ACH_G1_DECISION_UNIT_IDS, P2BR_G2_UNIT_IDS, P2BR_G3_UNIT_IDS, P2BR_BR1_UNIT_IDS, P2BR_WHB_UNIT_IDS, P2BR_DISPUTED_COHORTS_UNIT_IDS, NOD_WAVE_UNIT_IDS, TAT_ACH_WHB_UNIT_IDS, SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS, SUPPORTING_LEVELC_UNIT_IDS, TU_TUC_CM2_UNIT_IDS, P3_FORMATION_UNIT_IDS, MAJOR_COMPLETION_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {tokenOf, DECISIONS2_UNIT_IDS, BATCH_E_DECISION_UNIT_IDS, BATCH_F_DECISION_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, BATCH_H_DECISION_UNIT_IDS, TAT_ACH_G1_DECISION_UNIT_IDS, P2BR_G2_UNIT_IDS, P2BR_G3_UNIT_IDS, P2BR_BR1_UNIT_IDS, P2BR_WHB_UNIT_IDS, P2BR_DISPUTED_COHORTS_UNIT_IDS, NOD_WAVE_UNIT_IDS, TAT_ACH_WHB_UNIT_IDS, SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS, SUPPORTING_LEVELC_UNIT_IDS, TU_TUC_CM2_UNIT_IDS, P3_FORMATION_UNIT_IDS, MAJOR_COMPLETION_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {inspectAuthority, activeDecisions, COMBINED_AUTHORITY_MODE} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {createSimulatedAdoption} from '../src/knowledge/semantics/domainContracts/simulation.js';
-import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
+import {normalizedChartOf, normalizedChartCastOf} from '../src/routes/contextualRoutes.js';
+import {convertB3} from '../src/calendar/b3Calendar.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {V3_COMMITTED_UNSERVED, V3_COMMITTED_V2_CITED} from './fixtures/v3CommittedRelease.mjs';
 
@@ -118,7 +120,7 @@ test('declaration: each declared record carries exactly its own cohort decision 
         ...DECISIONS2_UNIT_IDS, ...BATCH_E_DECISION_UNIT_IDS, ...BATCH_F_DECISION_UNIT_IDS,
         ...BATCH_G_DECISION_UNIT_IDS, ...BATCH_H_DECISION_UNIT_IDS, ...TAT_ACH_G1_DECISION_UNIT_IDS,
         ...P2BR_G2_UNIT_IDS, ...P2BR_G3_UNIT_IDS, ...P2BR_BR1_UNIT_IDS, ...P2BR_WHB_UNIT_IDS,
-        ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS, ...SUPPORTING_LEVELC_UNIT_IDS, ...TU_TUC_CM2_UNIT_IDS, ...P3_FORMATION_UNIT_IDS, ...MAJOR_COMPLETION_UNIT_IDS, 'P2:tu_vi:quan_loc:1', 'P2:that_sat:quan_loc:1', 'P2:thai_am:quan_loc:1', 'P2:liem_trinh:quan_loc:1', 'M3:menh:that_sat:02', 'M3:menh:thai_duong:02a', 'M3:menh:thai_duong:06a',
+        ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS, ...SUPPORTING_LEVELC_UNIT_IDS, ...TU_TUC_CM2_UNIT_IDS, ...P3_FORMATION_UNIT_IDS, ...MAJOR_COMPLETION_UNIT_IDS, 'P2:tu_vi:quan_loc:1', 'P2:that_sat:quan_loc:1', 'P2:thai_am:quan_loc:1', 'P2:liem_trinh:quan_loc:1', 'M3:menh:that_sat:02', 'M3:menh:thai_duong:02a', 'M3:menh:thai_duong:06a',
     ]);
     assert.deepEqual(packet.records.filter(r => r.editorialDefinition.servedUnder && !OTHER_DECLARED.has(r.definition.unitId)).map(r => r.definition.unitId).sort(), [...DECLARED].sort()); // decisions-2 palace units: p2Decisions2Served.integration.test.mjs; batch E: p2BatchEServed.integration.test.mjs; batch F: p2BatchFServed.integration.test.mjs
 });
@@ -256,14 +258,32 @@ test('identity: undeclared released records give byte-identical rows under V1-on
     const ALLOWED_NEG_RESULTS = new Set(['DOES_NOT_APPLY', 'EXCLUDED']);
     const ALLOWED_NEG_CONVENTIONS = new Set(['SCOPE-1', 'EX-1']);
     const ALLOWED_NEG_KEYS = new Set(['MDC-P2-SCOPE1/1#P2-SCOPE1-LISTED-PAIR-NEG', 'MDC-P2-EX1/1#P2-EX1-ENTRY-TAIL-EXCL']);
-    let compared = 0, scope008Settled = 0;
+    let compared = 0, scope008Settled = 0, directCompared = 0;
+    assert.equal(released.length, 1593);
+    assert.equal(DECLARED.reduce((sum, id) => sum + witnesses(id).length, 0), 52);
     for (const id of DECLARED) for (const w of witnesses(id)) {
         const chart = normalizedChartOf({...w.cast, name: ''});
+        // Preparation is chart-only and does not grant authority. Use independent
+        // opaque prepared contexts for the three real executors, scoped to this
+        // exact witness (no cross-chart or cross-authority reused handles).
+        const preparedPlain = plain.prepare(chart), preparedV1 = v1Owned.prepare(chart), preparedOwned = owned.prepare(chart);
+        for (const prepared of [preparedPlain, preparedV1, preparedOwned]) assert.equal(prepared.valid, true);
+        assert.equal(new Set([preparedPlain.handle, preparedV1.handle, preparedOwned.handle]).size, 3);
+        const directParityWitness = compared === 0;
         for (const c of released) {
             const unitId = Buffer.from(c.candidateId.slice(4), 'base64url').toString();
-            const plainRow = plain(chart, unitId, 'COMPUTED');
-            const v1Row = v1Owned(chart, unitId, 'COMPUTED');
-            const ownedRow = owned(chart, unitId, 'COMPUTED');
+            const plainRow = plain(chart, unitId, 'COMPUTED', {preparedChart: preparedPlain});
+            const v1Row = v1Owned(chart, unitId, 'COMPUTED', {preparedChart: preparedV1});
+            const ownedRow = owned(chart, unitId, 'COMPUTED', {preparedChart: preparedOwned});
+            // One complete real witness covers every released identity and every
+            // named executor family on the original independent unprepared path.
+            // This is additional, not a sample substituted for the cross product.
+            if (directParityWitness) {
+                assert.deepEqual(plainRow, plain(chart, unitId, 'COMPUTED'), `prepared plain parity: ${unitId}`);
+                assert.deepEqual(v1Row, v1Owned(chart, unitId, 'COMPUTED'), `prepared v1 parity: ${unitId}`);
+                assert.deepEqual(ownedRow, owned(chart, unitId, 'COMPUTED'), `prepared combined parity: ${unitId}`);
+                directCompared++;
+            }
             assert.deepEqual(v1Row, plainRow, `v1-only ${unitId} on ${id} ${w.id}`);
             const settlement = ownedRow?.domainContracts?.details?.p2ConventionSettlement;
             if (settlement) {
@@ -285,9 +305,20 @@ test('identity: undeclared released records give byte-identical rows under V1-on
             }
             compared++;
         }
-        // underDecision without a capability fails closed.
+        // underDecision without a capability fails closed on both routes.
         assert.equal(plain(chart, id, 'COMPUTED', {underDecision: true}), null);
+        assert.equal(plain(chart, id, 'COMPUTED', {underDecision: true, preparedChart: preparedPlain}), null);
+        // An invalid prepared context cannot yield a row. A fabricated opaque
+        // handle is rejected by the cross-wave inspector, not interpreted.
+        // Genuine internal handles deliberately carry their own chart snapshot;
+        // the API does not claim to reject a different genuine chart's handle.
+        for (const executor of [plain, v1Owned, owned]) {
+            assert.equal(executor(chart, id, 'COMPUTED', {preparedChart: {valid: false, handle: null}}), null);
+            assert.throws(() => executor(chart, id, 'COMPUTED', {preparedChart: {valid: true, handle: {kind: 'v3-chart-context'}}}), /P2_UNPREPARED_INTEGRATION/);
+        }
     }
+    assert.equal(compared, 52 * 1593);
+    assert.equal(directCompared, 1593);
     assert.ok(compared > 400);
     assert.ok(scope008Settled > 0, 'at least one undeclared non-Menh witness settles under Scope-008');
 });
@@ -305,8 +336,9 @@ test('committed runtime: every AUTHORITY_V2-cited released record is served exac
     // withholding holds until Q-BR-01a or EX-1 masked-unresolved handling is adopted.
     // SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS: Wave 7.1 supporting witnesses are exercised in supportingToanThuSupCtxW7.test.mjs.
     // SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS: Tier-1 W26 supporting witnesses are exercised in tier1W26.test.mjs & regimeAndHttpAcceptance.test.mjs.
-    const NO_WITNESS_INPUTS_P2 = new Set([...P2BR_G2_UNIT_IDS, ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...TAT_ACH_WHB_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS, ...SUPPORTING_LEVELC_UNIT_IDS, ...TU_TUC_CM2_UNIT_IDS, ...MAJOR_COMPLETION_UNIT_IDS, 'P2:tu_vi:quan_loc:1', 'P2:that_sat:quan_loc:1', 'P2:thai_am:quan_loc:1']);
+    const NO_WITNESS_INPUTS_P2 = new Set([...P2BR_G2_UNIT_IDS, ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...TAT_ACH_WHB_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS, ...SUPPORTING_LEVELC_UNIT_IDS, ...TU_TUC_CM2_UNIT_IDS, ...MAJOR_COMPLETION_UNIT_IDS, 'P2:tu_vi:quan_loc:1', 'P2:that_sat:quan_loc:1', 'P2:thai_am:quan_loc:1']);
     const ids = V3_COMMITTED_V2_CITED.map(t => Buffer.from(t.slice(4), 'base64url').toString()).filter(id => id.startsWith('P2:') && !NO_WITNESS_INPUTS_P2.has(id));
+    assert.equal(ids.length, 47, 'all existing legacy witness-packet units retained');
     const CONVENTION_DECIDED = new Set(['P2:thien_tuong:tai_bach:2#opposite_only_tail_star', 'P2:thien_tuong:tai_bach:3#opposite_only_tail_star']);
     // Witnesses from each unit's research packet; the latest source successor packet (*-r2) replaces its base packet's cases for that unit.
     const research = fileURLToPath(new URL('../../docs/knowledge/research/', import.meta.url));
@@ -343,6 +375,7 @@ test('committed runtime: every AUTHORITY_V2-cited released record is served exac
         }
         assert.ok(unitPositives >= 1, `${id} served on at least one APPLIES witness`);
     }
+    assert.equal(positives + negatives, 369, 'all legacy witness-packet cases retained');
     assert.ok(positives >= ids.length && negatives > positives, `${positives} positives, ${negatives} negatives`);
     // Gate 1 Stage 1A Quan Lộc r2 successors: witnesses live under docs/engineering/release-preparation/quan-loc-*-1-r2-units/.
     for (const [uid, relFile] of [
@@ -389,6 +422,118 @@ test('committed runtime: every AUTHORITY_V2-cited released record is served exac
         }
         assert.ok(servedPos >= 1, `${uid} served on at least one EXP-4 positive witness`);
     }
+    // Phase 10E/11C/12C later supporting registrations use source-backed
+    // literal witnesses and a deterministic ENGINE_CAST corpus rather than
+    // the older witness-inputs.json format. Keep the exact 56 separately
+    // released IDs in this test and check their real lane-off counterparts.
+    const laterHeld = new Set(['P2:loc_ton:tu_tuc:2', 'P2:linh_tinh:phuc_duc:3', 'P2:van_khuc:tai_bach:3', 'P2:van_khuc:tai_bach:4']);
+    const laterIds = [...SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS,
+        ...SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS];
+    assert.equal(laterIds.length, 60);
+    assert.equal(new Set(laterIds).size, 60);
+    const laterReleased = laterIds.filter(id => !laterHeld.has(id));
+    assert.equal(laterReleased.length, 56);
+    const laterSet = new Set(laterReleased);
+    for (const id of laterIds) {
+        const token = tokenOf(id), declared = packet.records.find(r => r.starId === token);
+        assert.ok(declared?.editorialDefinition.servedUnder?.decisions.length, id);
+        assert.equal(releasedRows.some(c => c.candidateId === token), !laterHeld.has(id), id);
+        assert.equal(V3_COMMITTED_V2_CITED.includes(token), !laterHeld.has(id), id);
+    }
+    // Literal real positive controls in phase10eM2SupRev83.test.mjs and
+    // phase12cCombo58AndSupTail.test.mjs; preserve the latter's negative and
+    // UNRESOLVED controls with the same lane-off comparisons.
+    const birth = (day, month, year, hour, gender = 1) => ({day, month, year, hour, gender});
+    const laterPositive = new Map([
+        ['P2:ta_phu:tai_bach:3', birth(5, 5, 1970, 12)],
+        ['P2:huu_bat:tai_bach:3', birth(5, 5, 1970, 12)],
+        ['P2:huu_bat:phuc_duc:2', birth(9, 2, 1970, 12)],
+        ['P2:huu_bat:phuc_duc:3', birth(1, 1, 1970, 4)],
+        ['P2:van_xuong:thien_di:2', birth(9, 4, 1970, 2)],
+        ['P2:van_khuc:thien_di:2', birth(5, 6, 1970, 8)],
+        ['P2:van_khuc:thien_di:3', birth(1, 1, 1970, 2)],
+        ['P2:ta_phu:thien_di:2', birth(1, 1, 1970, 8)],
+        ['P2:huu_bat:thien_di:2', birth(9, 3, 1970, 0)],
+        ['P2:ta_phu:tu_tuc:4', birth(24, 6, 1972, 14)],
+        ['P2:ta_phu:tu_tuc:5', birth(18, 2, 1970, 14)],
+        ['P2:loc_ton:tu_tuc:3', birth(6, 2, 1970, 6)],
+        ['P2:van_xuong:tat_ach:3', birth(8, 3, 1970, 4)],
+        ['P2:linh_tinh:phuc_duc:4', birth(3, 2, 1991, 18)],
+    ]);
+    const selectionOf = id => {
+        const [, starId, palaceId] = id.split(':');
+        return {starId, palaceId};
+    };
+    const laterNegative = new Map();
+    const need = new Set(laterReleased.filter(id => !laterPositive.has(id)));
+    assert.equal(need.size, 42);
+    // Same exact deterministic cast corpus as phase11cSupportingJ2.test.mjs,
+    // skipping uncertain civil dates rather than falsely claiming COMPUTED.
+    // For each unit discover one real positive and one host-absent negative.
+    for (let year = 1970; year <= 1981 && (need.size || laterNegative.size < laterSet.size); year++) {
+        for (let month = 1; month <= 12 && (need.size || laterNegative.size < laterSet.size); month++) {
+            for (let hour = 0; hour < 24 && (need.size || laterNegative.size < laterSet.size); hour += 2) {
+                const input = birth(((year * 7 + month * 5 + (hour / 2) * 3) % 28) + 1, month, year, hour);
+                if (convertB3(input).calendar?.certainty !== 'COMPUTED') continue;
+                const cast = normalizedChartCastOf({...input, name: ''});
+                if (!cast?.chart?.ok) continue;
+                const placements = new Set(cast.chart.palaces.flatMap(p => p.stars.map(s => s.starId + ':' + p.functionId)));
+                const groups = new Map();
+                for (const id of laterReleased) {
+                    const selection = selectionOf(id), cell = selection.starId + ':' + selection.palaceId;
+                    if (!placements.has(cell)) {
+                        if (!laterNegative.has(id)) laterNegative.set(id, input);
+                    } else if (need.has(id)) groups.set(cell, selection);
+                }
+                if (!groups.size) continue;
+                const prepared = on.prepareCast(cast);
+                for (const selection of groups.values()) {
+                    const trace = on.interpretCastIdentified(cast, 'COMPUTED', selection, prepared);
+                    assert.equal(trace.traceStatus, 'COMPLETE');
+                    for (const served of trace.served) {
+                        if (!need.has(served.unitId)) continue;
+                        const row = releasedRows.find(c => c.candidateId === tokenOf(served.unitId));
+                        assert.equal(served.contentDigest, row.contentDigest);
+                        laterPositive.set(served.unitId, input);
+                        need.delete(served.unitId);
+                    }
+                }
+            }
+        }
+    }
+    assert.deepEqual([...need], [], 'every P11C released unit requires a real positive cast');
+    assert.deepEqual([...laterPositive.keys()].sort(), [...laterSet].sort());
+    assert.deepEqual([...laterNegative.keys()].sort(), [...laterSet].sort());
+    const compareLater = (id, input, expectServed) => {
+        assert.equal(convertB3(input).calendar?.certainty, 'COMPUTED', id);
+        const selection = selectionOf(id), row = releasedRows.find(c => c.candidateId === tokenOf(id));
+        const gotOn = on.interpretIdentified({...input, name: ''}, selection);
+        const gotOff = laneOff.interpretIdentified({...input, name: ''}, selection);
+        assert.equal(gotOn.traceStatus, 'COMPLETE', id);
+        assert.equal(gotOff.traceStatus, 'COMPLETE', id);
+        const matches = gotOn.served.filter(r => r.unitId === id);
+        assert.equal(matches.length, expectServed ? 1 : 0, `${id} on`);
+        if (expectServed) {
+            assert.equal(gotOn.response.availability, 'released', id);
+            assert.equal(matches[0].contentDigest, row.contentDigest, id);
+            assert.ok(gotOn.response.interpretations.some(item => {
+                const {applicability, provenance, ...content} = item;
+                return applicability === 'APPLIES' && isDeepStrictEqual(content, row.publicContent)
+                    && isDeepStrictEqual(provenance, row.provenance);
+            }), `${id} full exact served DTO`);
+        }
+        assert.equal(gotOff.served.filter(r => r.unitId === id).length, 0, `${id} lane off`);
+        assert.ok(gotOff.response.interpretations.every(item => item.paragraphs[0] !== row.publicContent.paragraphs[0]), `${id} lane-off prose`);
+    };
+    for (const id of laterReleased) {
+        compareLater(id, laterPositive.get(id), true);
+        compareLater(id, laterNegative.get(id), false);
+    }
+    for (const id of SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS.filter(id => !laterHeld.has(id))) {
+        compareLater(id, birth(20, 1, 1970, 0), false);
+    }
+    compareLater('P2:ta_phu:tu_tuc:4', birth(28, 11, 1973, 14), false);
+    console.log('56 later P10E/11C/12C supporting units: exact positive and negative on/off runtime witnesses');
     console.log(`AUTHORITY_V2-cited records served on the committed runtime: ${ids.length} units, ${positives} APPLIES witnesses served, ${negatives} non-APPLIES witnesses not served`);
 });
 

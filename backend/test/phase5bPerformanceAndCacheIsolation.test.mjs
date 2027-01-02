@@ -176,7 +176,8 @@ test('authority, source-integrity, and editorial gates remain fail-closed even w
 test('heap memory growth stays bounded and concurrent Promise.all requests match sequential baselines', async () => {
     const seqBaselines = CHARTS.map((c) => releasedChartReadings({ ...c }, defaultV3Release));
 
-    if (typeof global.gc === 'function') global.gc();
+    assert.equal(typeof global.gc, 'function', 'retained heap gate requires node --expose-gc');
+    global.gc();
     const heapBefore = process.memoryUsage().heapUsed;
 
     for (let i = 0; i < 40; i += 1) {
@@ -190,7 +191,7 @@ test('heap memory growth stays bounded and concurrent Promise.all requests match
         assert.equal(life.ok, true);
     }
 
-    if (typeof global.gc === 'function') global.gc();
+    global.gc();
     const heapAfter = process.memoryUsage().heapUsed;
     const heapDeltaMiB = (heapAfter - heapBefore) / (1024 * 1024);
     assert.ok(heapDeltaMiB < 64, `expected bounded heap delta < 64 MiB, got ${heapDeltaMiB.toFixed(2)} MiB`);

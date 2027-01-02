@@ -182,6 +182,7 @@ backend/src/knowledge/semantics/interpretationV3/applicability.js
 backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js
 backend/scripts/m3DomainContractMetrics.mjs
 backend/scripts/menhCoverageAudit.mjs
+scripts/evaluation/phase9ADiagnosisWorker.mjs
 backend/src/knowledge/semantics/interpretationV3/p2Encoding.js
 backend/src/knowledge/semantics/interpretationV3/p2UnitValidator.generated.js
 backend/src/knowledge/semantics/interpretationV3/ajvRuntime.js

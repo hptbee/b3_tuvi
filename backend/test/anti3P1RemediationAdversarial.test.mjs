@@ -603,9 +603,25 @@ test('[Anti3] WS-A.8: d3Natal never activates d3NonNatal, and Trung Châu 60 geo
 // 2. WS-B Historical Authority Regression Challenges
 // ============================================================================
 
-test('[Anti3] WS-B: Historical rewritten base 5bd73fd9 fails closed across all 18 CONTRACTS including all 5 MDC-SUP* contracts', () => {
+test('[Anti3] WS-B: Historical rewritten base 5bd73fd9 fails closed across all 41 CONTRACTS including all 6 MDC-SUP* contracts', () => {
     const rewrittenBase = '5bd73fd9deff2c33ec8e1e59680786f94ed4c44d';
-    assert.equal(CONTRACTS.length, 33, 'CONTRACTS registry must contain 33 contracts');
+    // Accepted main 0f96d3ff expanded the registry by eight contracts after
+    // this fixture was authored. Pin the exact current inventory and keep
+    // the historical base closed for every contract, not only the original 33.
+    assert.deepEqual(CONTRACTS.map(c => c.id), [
+        'MDC-D8/1', 'MDC-D1-D6/1', 'MDC-D3/1', 'MDC-D8A/1', 'MDC-P2SETS/1',
+        'MDC-P2BR/1', 'MDC-D2/1', 'MDC-D4/1', 'MDC-D7/1', 'MDC-SUPCTX/1',
+        'MDC-SUPBR/1', 'MDC-SUPGRP/1', 'MDC-SUPSET/1', 'MDC-P2-HAO/1',
+        'MDC-COSTAR/1', 'MDC-SUPBR-EXT/1', 'MDC-SPEC-AUX-VAR/1',
+        'MDC-LEVELC/1', 'MDC-D2P3/1', 'MDC-D5/1', 'MDC-SUPCTX-S4/1',
+        'MDC-CT13/1', 'MDC-LEVELC-MAJOR/1', 'MDC-D4-ENTAIL/1', 'MDC-D3-TUHOA/1',
+        'MDC-TINHHE-DERIVED/1', 'MDC-SCOPE006-FORM/2', 'MDC-D4-SUMMARY/1',
+        'MDC-D5-MENH-STRUCT/1', 'MDC-D7-ASSESS/1', 'MDC-LEVELC/2',
+        'MDC-BR-COMPLETE/1', 'MDC-SCOPE007-FORM/1', 'MDC-P2-SCOPE1/1',
+        'MDC-P2-EX1/1', 'MDC-CO1-NONNET/1', 'MDC-SCOPE009-FORM/1',
+        'MDC-LEVELC-MAJOR/2', 'MDC-MENH-RULE-E-NONNET/1', 'MDC-P2BR-DN-EXT/1',
+        'MDC-CT13-06-J1-SUP/1',
+    ], 'CONTRACTS registry must contain all 41 accepted contracts in order');
 
     const supContracts = CONTRACTS.filter((c) => c.id.startsWith('MDC-SUP')).map((c) => c.id).sort();
     assert.deepEqual(
@@ -623,7 +639,7 @@ test('[Anti3] WS-B: Historical rewritten base 5bd73fd9 fails closed across all 1
     assert.deepEqual(
         Object.keys(loaded.report.contracts),
         CONTRACTS.map((c) => c.id),
-        'Report contract keys must match all 18 CONTRACTS in order'
+        'Report contract keys must match all 41 CONTRACTS in order'
     );
 
     for (const c of CONTRACTS) {

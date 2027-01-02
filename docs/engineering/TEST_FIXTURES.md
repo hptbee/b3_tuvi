@@ -93,7 +93,7 @@ Báº£ng hoáº·c quan há»‡ cÃ³ thá»ƒ Ä‘á»‘i chiáº¿u vá»�
 
 ## Expert-verified golden case
 
-KhÃ´ng cÃ³ file expert-verified golden. ChÆ°a cÃ³ lÃ¡ sá»‘ nÃ o Ä‘Æ°á»£c má»™t chuyÃªn gia kÃ½ vÃ  khÃ³a káº¿t quáº£ tá»«ng cung.
+Không có file expert-verified golden. Chưa có lá số nào được một chuyên gia ký và khóa kết quả từng cung.
 
 ## Regression fixture
 
@@ -643,6 +643,10 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - domainContractsDelegated.test.mjs: Synthetic in-memory delegated-record/capability validation against source-bound contracts; no owner statement or publication permission created.
 
 - v3PostReleaseCorrection.test.mjs: Read-only source-bound QA-report and in-memory post-release revision/ledger controls; no committed review, decision or source byte rewritten.
+
+- v3AstraQaAuthorityPending.test.mjs: Synthetic SHA-bound QA reports in a disposable copy of the unchanged production validator with test-only registry entries, pending-model and legacy refusal/acceptance controls, and a read-only historical Carbon High report check. No authentic reviewer execution, registration, finding, decision, ledger or publication change.
+- freshReviewIntake.test.mjs: inactive native-format receipt preflight, byte/digest/role/identity binding, replay and QA-to-new digest lineage, actual private filesystem journal integrity and isolation; fictitious execution inputs only, no host authority or production activation.
+- freshReviewBase.test.mjs: real disposable Git commits, separately accepted first-parent policy/registration sequencing, raw blob pin drift, divergent branch and simultaneous merge refusal, no host/model claim.
 
 - p2Decisions2Served.integration.test.mjs: Actual ENGINE_CAST/runtime/HTTP under an isolated simulated main authority base and synthetic in-memory permissions; not genuine review or canonical publication.
 

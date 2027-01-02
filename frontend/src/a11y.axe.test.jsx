@@ -3,7 +3,7 @@
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import axe from 'axe-core';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -55,7 +55,13 @@ async function violationsAt(path) {
   await screen.findByRole('heading', { level: 1 });
   if (path.startsWith('/la-so?')) {
     await screen.findByRole('heading', { name: 'Lá số đã sẵn sàng' });
-    await screen.findByRole('heading', { name: 'Không gian đọc lá số theo 11 tầng' });
+    // The chart response is ready before the real lazy TuViWorkspace import.
+    // Settle pending dynamic imports inside React act before scanning its DOM;
+    // do not scan a Suspense placeholder or premount/mock the workspace.
+    await act(async () => { await vi.dynamicImportSettled(); });
+    const chartResults = within(screen.getByRole('region', { name: 'Kết quả lá số' }));
+    expect(chartResults.queryByText('Đang tải…', { selector: 'p[role="status"]' })).not.toBeInTheDocument();
+    await chartResults.findByRole('heading', { name: 'Không gian đọc lá số theo 11 tầng' });
   }
   const result = await axe.run(container, AXE_OPTIONS);
   return result.violations.map(v => `${v.id} (${v.impact}): ${v.nodes.map(n => n.target.join(' ') + ' ' + n.html.slice(0, 200)).join(' | ')}`);

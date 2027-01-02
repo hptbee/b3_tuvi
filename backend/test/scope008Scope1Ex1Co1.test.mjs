@@ -46,6 +46,8 @@ import {
 import { TOAN_THU_J2_SOURCE, verifyCo1NonnetEncoding } from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { V3_COMMITTED_RELEASED_DIGESTS } from './fixtures/v3CommittedRelease.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const PREV_V2_BASE = 'cef7ab004cc4688c225f8e1d76e8c8da6d89ff17';
@@ -222,11 +224,36 @@ test('Batch 1 mandatory 8 adversarial witnesses + REF001 P2:that_sat:thien_di:5 
 
     const wEx1b = { year: 2027, month: 1, day: 30, hour: 7, gender: 1, name: '' };
     const ex1bOff = rtOff.interpret(wEx1b, { starId: 'that_sat', palaceId: 'tu_tuc' });
-    const ex1bOn = rtOn.interpret(wEx1b, { starId: 'that_sat', palaceId: 'tu_tuc' });
+    const ex1bOn = rtOn.interpretIdentified(wEx1b, { starId: 'that_sat', palaceId: 'tu_tuc' });
     assert.equal(ex1bOff.availability, 'not_evaluable');
-    assert.equal(ex1bOn.availability, 'no_applicable');
-    assert.equal(ex1bOn.undetermined, false);
-    assert.deepEqual(ex1bOn.interpretations, []);
+    // Scope-008 still settles the two historical :1/:2 candidates. Phase 10E
+    // (6b8387a0) added a separate J2:621 :3 reading with an unresolved formation
+    // exclusion on a host-palace auspicious star. This chart has Thất Sát,
+    // Kình Dương and Văn Xương together at Tử Tức, so :3 cannot be settled by
+    // the older negative-tail authority. The whole live cell stays fail closed.
+    const cast = normalizedChartCastOf(wEx1b);
+    const palace = cast.chart.palaces.find(p => p.functionId === 'tu_tuc');
+    assert.equal(palace.branchId, 7);
+    assert.ok(['that_sat','kinh_duong','van_xuong'].every(s => palace.stars.some(x => x.starId === s)));
+    const later = 'P2:that_sat:tu_tuc:3';
+    const artifact = JSON.parse(readFileSync(join(root,'backend/src/knowledge/v3Release/v3-release.v1.json'),'utf8'));
+    const cell = artifact.candidates.filter(c=>c.publication==='released'&&c.publicContent?.starId==='that_sat'&&c.publicContent?.palace==='tu_tuc');
+    assert.deepEqual(cell.map(c=>c.candidateId).sort(),['P2:that_sat:tu_tuc:1','P2:that_sat:tu_tuc:2',later].map(tokenOf).sort());
+    const candidate = cell.find(c=>c.candidateId===tokenOf(later));
+    assert.equal(candidate.contentDigest,V3_COMMITTED_RELEASED_DIGESTS[tokenOf(later)]);
+    const ledger = JSON.parse(readFileSync(join(root,'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'),'utf8'));
+    const entry = ledger.entries.find(e=>e.starId===candidate.candidateId);
+    assert.equal(entry.contentDigest,candidate.contentDigest);
+    assert.equal(entry.aiVerification.at(-1).decision,'approved');
+    assert.equal(entry.aiVerification.at(-1).reviewedDigest,candidate.contentDigest);
+    assert.equal(ex1bOn.traceStatus,'COMPLETE');
+    assert.equal(ex1bOn.response.availability,'not_evaluable');
+    assert.deepEqual(ex1bOn.response.interpretations,[]);
+    assert.deepEqual(ex1bOn.served,[]);
+    // Only the later unresolved sibling may keep the live cell unevaluable:
+    // neither historical :1 nor :2 may be served or remain undetermined.
+    assert.deepEqual(ex1bOn.undetermined.map(s=>({unitId:s.unitId,contentDigest:s.contentDigest})),
+        [{unitId:later,contentDigest:candidate.contentDigest}]);
 
     // REF001 P2:that_sat:thien_di:5 (NO_TAIL EX-1 via lazy ref001CrossWave F-B1-02): Tu Vi + That Sat + Da La at Thien Di
     const wRef001 = { year: 1990, month: 1, day: 25, hour: 4, gender: 1, name: '' };

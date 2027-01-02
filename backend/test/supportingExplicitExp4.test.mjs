@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { convertB3 } from '../src/calendar/b3Calendar.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import { assertExp4HuuBatFormation } from './fixtures/supportingContextualRelease.mjs';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
 import {
   createV3Interpreter,
@@ -141,9 +142,10 @@ test('EXP-4 live runtime keeps WITHHELD with 0 leak and published executor + exp
     { day: 20, month: 11, year: 1971, hour: 20, gender: 1 },
     { starId: 'huu_bat', palaceId: 'menh' }
   );
-  assert.equal(liveHuuBat.response.availability, 'released');
-  assert.deepEqual(liveHuuBat.served.map((s) => s.unitId), ['P2:huu_bat:menh:2', 'P2:huu_bat:menh:3']);
-  assert.equal(liveHuuBat.served.some((s) => s.unitId === 'P2:huu_bat:menh:1'), false);
+  assertExp4HuuBatFormation(liveHuuBat,
+    normalizedChartCastOf({ day: 20, month: 11, year: 1971, hour: 20, gender: 1 }).chart,
+    JSON.parse(readRepo('backend/src/knowledge/v3Release/v3-release.v1.json')),
+    JSON.parse(readRepo('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json')));
 
   const liveTaPhu = defaultV3Release.interpretIdentified(
     { day: 2, month: 1, year: 1970, hour: 6, gender: 1 },

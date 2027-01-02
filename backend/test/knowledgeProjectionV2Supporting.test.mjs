@@ -13,7 +13,7 @@ import { makeSupportingRepo } from './fixtures/wave3SupportingRepo.mjs';
 
 const repos = [];
 const fixture = mutate => { const repo = makeSupportingRepo(mutate); repos.push(repo); return repo; };
-const build = (repo, extra = {}) => buildResearchProjection({ repoRoot: repo.root, version: 2, withSupportingEvidence: true, verifyBinding: () => ({ ok: false }), ...extra });
+const build = (repo, extra = {}) => buildResearchProjection({ repoRoot: repo.root, trustBase: null, version: 2, withSupportingEvidence: true, verifyBinding: () => ({ ok: false }), ...extra });
 const ALL_SUPPORTING = [...SUPPORTING_FILES.stars, ...SUPPORTING_FILES.brightness, ...SUPPORTING_FILES.tuHoa];
 const redigest = p => { p.contentDigest = digestOf(p); return p; };
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'projection-v2s-'));

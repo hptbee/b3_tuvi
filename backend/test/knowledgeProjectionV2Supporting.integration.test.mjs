@@ -124,7 +124,10 @@ for (const file of fs.readdirSync(projectionDir)) assert.ok(!/node:sqlite|db\/sq
 // replace a conventionally named V1/V2 artifact.
 const fixture = makeSupportingRepo();
 const output = fs.mkdtempSync(path.join(os.tmpdir(), 'projection-v2s-cli-'));
-const cli = (...args) => spawnSync(process.execPath, ['scripts/knowledgeProject.mjs', '--repo-root', fixture.root, ...args], { cwd: backendRoot, encoding: 'utf8' });
+// These CLI tests exercise self-attested non-Git fixture roots, not the outer CI checkout.
+const fixtureEnv = { ...process.env };
+delete fixtureEnv.RESEARCH_CI_BASE;
+const cli = (...args) => spawnSync(process.execPath, ['scripts/knowledgeProject.mjs', '--repo-root', fixture.root, ...args], { cwd: backendRoot, encoding: 'utf8', env: fixtureEnv });
 try {
     const v1Out = path.join(output, 'research-projection.v1.json');
     const v2Out = path.join(output, 'research-projection.v2.json');
@@ -133,7 +136,7 @@ try {
     const before = [fs.readFileSync(v1Out), fs.readFileSync(v2Out)];
     assert.equal(readProjectionArtifact(v2Out).supportingEvidence, undefined);
     assert.equal(cli('--version', '3', '--out', v1Out).status, 1);
-    const extension = buildResearchProjection({ repoRoot: fixture.root, version: 2, withSupportingEvidence: true }).projection;
+    const extension = buildResearchProjection({ repoRoot: fixture.root, trustBase: null, version: 2, withSupportingEvidence: true }).projection;
     for (const file of [v1Out, v2Out]) assert.throws(() => writeProjectionAtomic(file, extension), /refusing to write/);
     assert.ok(fs.readFileSync(v1Out).equals(before[0]) && fs.readFileSync(v2Out).equals(before[1]), 'the extension must not overwrite V1/V2 artifacts');
     const extensionOut = path.join(output, 'research-projection.v2-supporting.json');

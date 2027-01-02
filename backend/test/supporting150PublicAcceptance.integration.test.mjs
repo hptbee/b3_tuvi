@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { isDeepStrictEqual } from 'node:util';
 import { createApp } from '../src/app.js';
 import { getStarById } from '../src/engine/starCatalog.js';
-import { normalizedChartOf } from '../src/routes/contextualRoutes.js';
+import { normalizedChartOf, normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import { convertB3 } from '../src/calendar/b3Calendar.js';
 import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
 import { expectedOn } from './fixtures/b3Utc7References.mjs';
-import { SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, unitIdOf, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS,
+    SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS, SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS,
+    SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS, unitIdOf, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 import { SUPPORTING_LEVELC_UNIT_IDS } from '../src/knowledge/v3Release/supportingLevelCCohorts.js';
 import { V3_COMMITTED_RELEASED_DIGESTS } from './fixtures/v3CommittedRelease.mjs';
 import { supportingPublishedWitnesses } from './fixtures/supportingPublishedWitnesses.mjs';
@@ -82,6 +86,93 @@ const EXTRA_PUBLISHED_WITNESSES = new Map([
     ['P2:dia_khong:menh:2', birth(2, 11, 1970, 10, -1)],
 ]);
 const levelCSet = new Set(SUPPORTING_LEVELC_UNIT_IDS);
+// Exact accepted additions since fd2e436a: 58 explicit P2 units. Keep independently
+// withheld registrations out of the witness sweep; no synthetic permissions.
+const LATER_HELD_IDS = new Set(['P2:loc_ton:tu_tuc:2', 'P2:linh_tinh:phuc_duc:3', 'P2:van_khuc:tai_bach:3', 'P2:van_khuc:tai_bach:4']);
+const LATER_P2_IDS = [
+    ...SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS,
+    ...SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS,
+    ...SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS.filter(id => !LATER_HELD_IDS.has(id)),
+    ...SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS.filter(id => !LATER_HELD_IDS.has(id)),
+];
+// Literal positive ENGINE_CAST controls from phase9deSupportingLevelCFormations,
+// phase10eM2SupRev83, and phase12cCombo58AndSupTail (not fabricated observations).
+const LATER_LITERAL_WITNESSES = new Map([
+    ['P2:dia_kiep:menh:3', birth(5, 7, 1970, 20, 1)],
+    ['P2:ta_phu:tai_bach:3', birth(5, 5, 1970, 12, 1)],
+    ['P2:huu_bat:tai_bach:3', birth(5, 5, 1970, 12, 1)],
+    ['P2:huu_bat:phuc_duc:2', birth(9, 2, 1970, 12, 1)],
+    ['P2:huu_bat:phuc_duc:3', birth(1, 1, 1970, 4, 1)],
+    ['P2:van_xuong:thien_di:2', birth(9, 4, 1970, 2, 1)],
+    ['P2:van_khuc:thien_di:2', birth(5, 6, 1970, 8, 1)],
+    ['P2:van_khuc:thien_di:3', birth(1, 1, 1970, 2, 1)],
+    ['P2:ta_phu:thien_di:2', birth(1, 1, 1970, 8, 1)],
+    ['P2:huu_bat:thien_di:2', birth(9, 3, 1970, 0, 1)],
+    ['P2:ta_phu:tu_tuc:4', birth(24, 6, 1972, 14, 1)],
+    ['P2:ta_phu:tu_tuc:5', birth(18, 2, 1970, 14, 1)],
+    ['P2:loc_ton:tu_tuc:3', birth(6, 2, 1970, 6, 1)],
+    ['P2:van_xuong:tat_ach:3', birth(8, 3, 1970, 4, 1)],
+    ['P2:linh_tinh:phuc_duc:4', birth(3, 2, 1991, 18, 1)],
+]);
+function addLaterSupportingWitnesses(map) {
+    assert.equal(LATER_P2_IDS.length, 58);
+    assert.equal(new Set(LATER_P2_IDS).size, 58);
+    for (const id of LATER_P2_IDS) {
+        const token = tokenOf(id), record = byToken.get(token);
+        assert.equal(record?.publication, 'released', id);
+        assert.equal(record.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[token], id);
+    }
+    for (const id of LATER_HELD_IDS) assert.equal(byToken.get(tokenOf(id))?.publication, 'withheld', id);
+    for (const [id, input] of LATER_LITERAL_WITNESSES) map.set(id, input);
+    assert.equal(defaultV3Release.warm(), true);
+    const discover = (ids, inputs) => {
+        const need = new Set(ids);
+        for (const input of inputs) {
+            if (!need.size) break;
+            if (convertB3(input).calendar?.certainty !== 'COMPUTED') continue;
+            const cast = normalizedChartCastOf({ ...input, name: '' });
+            if (!cast?.chart?.ok) continue;
+            const placements = new Set(cast.chart.palaces.flatMap(p => p.stars.map(s => s.starId + ':' + p.functionId)));
+            const groups = new Map();
+            for (const id of need) {
+                const [, starId, palaceId] = id.split(':');
+                const cell = starId + ':' + palaceId;
+                if (placements.has(cell)) groups.set(cell, { starId, palaceId });
+            }
+            if (!groups.size) continue;
+            const prepared = defaultV3Release.prepareCast(cast);
+            for (const selection of groups.values()) {
+                const trace = defaultV3Release.interpretCastIdentified(cast, 'COMPUTED', selection, prepared);
+                if (trace.traceStatus !== 'COMPLETE' || trace.response.availability !== 'released') continue;
+                for (const served of trace.served) {
+                    if (!need.has(served.unitId)) continue;
+                    assert.equal(served.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[tokenOf(served.unitId)]);
+                    map.set(served.unitId, input); need.delete(served.unitId);
+                }
+            }
+        }
+        assert.deepEqual([...need], [], 'every added released unit needs an actual positive ENGINE_CAST witness');
+    };
+    // Same bounded deterministic corpus as phase11cSupportingJ2, with only
+    // COMPUTED dates and exact served identities. The HTTP loop below still
+    // independently checks the complete committed DTO for every unit.
+    function* p11cInputs() {
+        for (let year = 1970; year <= 1981; year++)
+            for (let month = 1; month <= 12; month++)
+                for (let hour = 0; hour < 24; hour += 2)
+                    yield { year, month, day: ((year * 7 + month * 5 + (hour / 2) * 3) % 28) + 1, hour, gender: 1 };
+    }
+    function* p9dInputs() {
+        for (let year = 1984; year <= 1991; year++)
+            for (let month = 1; month <= 12; month += 2)
+                for (let day = 5; day <= 25; day += 10)
+                    for (let hour = 0; hour < 24; hour += 4)
+                        yield { year, month, day, hour, gender: 1 };
+    }
+    discover(SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS.filter(id => !LATER_HELD_IDS.has(id)), p11cInputs());
+    discover(['P2:loc_ton:tai_bach:2'], p9dInputs());
+}
+
 function buildPublishedSupportingWitnesses() {
     const map = new Map(supportingPublishedWitnesses(artifact, wave9));
     for (const [unit, input] of EXTRA_PUBLISHED_WITNESSES) map.set(unit, input);
@@ -108,6 +199,7 @@ function buildPublishedSupportingWitnesses() {
         }
     }
     assert.equal(need.size, 0, `missing Level-C host witnesses: ${[...need.keys()].join(',')}`);
+    addLaterSupportingWitnesses(map);
     return map;
 }
 const positives = buildPublishedSupportingWitnesses();
@@ -146,7 +238,7 @@ test('committed public routes serve every released supporting cell and isolate p
 
     const released = artifact.candidates.filter(record => record.publication === 'released');
     const releasedPhuTinh = released.filter(record => getStarById(record.publicContent.starId)?.category === 'phu_tinh');
-    assert.equal(releasedPhuTinh.length, 1017);
+    assert.equal(releasedPhuTinh.length, 1017 + 58 + 3);
     const supporting = releasedPhuTinh.filter(record => !unitIdOf(record.candidateId).startsWith('P3:'));
     const select = ({ publicContent: { starId, palace } }) => ({ starId, palaceId: palace });
     const dto = record => ({ ...record.publicContent, applicability: 'APPLIES', provenance: record.provenance });
@@ -163,16 +255,120 @@ test('committed public routes serve every released supporting cell and isolate p
             .filter(r => !levelCSet.has(unitIdOf(r.candidateId)))
             .map(r => key(select(r))),
     );
-    assert.equal(supporting.length, 1011);
+    assert.equal(supporting.length, 1011 + 58);
     assert.deepEqual(new Set(supporting.map(row => unitIdOf(row.candidateId))), new Set(positives.keys()));
+
+    const ledger = read('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json');
+    const assertApproved = (id, contentDigest, reportDigest) => {
+        const c = byToken.get(tokenOf(id)), entry = ledger.entries.find(e => e.starId === c.candidateId);
+        assert.equal(c.publication, 'released', id);
+        assert.equal(c.contentDigest, contentDigest, id);
+        assert.equal(V3_COMMITTED_RELEASED_DIGESTS[c.candidateId], contentDigest, id);
+        assert.equal(entry.contentDigest, contentDigest, id);
+        const approval = entry.aiVerification.at(-1);
+        assert.equal(approval.decision, 'approved', id);
+        assert.equal(approval.reviewedDigest, contentDigest, id);
+        assert.equal(approval.reportSha256, reportDigest, id);
+        const text = readFileSync(new URL('../../' + approval.reportPath, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+        assert.equal(createHash('sha256').update(text).digest('hex'), reportDigest, id);
+        const report = JSON.parse(text);
+        assert.equal(report.starId, c.candidateId, id);
+        assert.equal(report.reviewedDigest, contentDigest, id);
+        assert.equal(report.decision, 'approved', id);
+        assert.equal(report.profileId, approval.profileId, id);
+        assert.equal(report.model, approval.model, id);
+        return c;
+    };
+    const identity = (id, c, servedUnder) => ({unitId: id, candidateId: c.candidateId, contentDigest: c.contentDigest, servedUnder});
 
     for (const record of supporting) {
         const unit = unitIdOf(record.candidateId);
         const selection = select(record);
         const input = { ...positives.get(unit), name: privateName };
         assert.equal(record.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[record.candidateId], unit);
-        const data = await post({ input, selection });
-        assert.deepEqual(data.selection, selection, unit);
+        const response = await post({ input, selection });
+        assert.deepEqual(response.selection, selection, unit);
+        // Exact later approved P3 coexistence on the original :3 witness. Do not
+        // treat a generic formation_peer as a P2 match or relax any other cell.
+        let data = response;
+        if (unit === 'P2:loc_ton:menh:3') {
+            assert.deepEqual(input, { ...birth(22, 3, 1970, 14, -1), name: privateName });
+            assert.equal(convertB3(input).calendar.certainty, 'COMPUTED');
+            const chart = normalizedChartOf(input);
+            const branch = n => chart.palaces.find(p => p.branchId === n);
+            const stars = n => branch(n).stars.map(s => s.starId);
+            assert.equal(branch(9).functionId, 'menh');
+            assert.ok(['loc_ton', 'tu_vi', 'thien_phu', 'thien_ma'].every(s => stars(9).includes(s)));
+            assert.equal(branch(6).functionId, 'tu_tuc');
+            assert.ok(stars(6).includes('hoa_loc'));
+            assert.ok(stars(8).includes('da_la') && stars(10).includes('kinh_duong'));
+            const amLocId = 'P3:formation:am_loc:1', kinhDaId = 'P3:formation:kinh_da_giap_menh:1';
+            const amLoc = assertApproved(amLocId,
+                'd6bc44b7d64c02b920dfb1bed95eaf26af3fc0296323d234d1bd0e81ae902bfe',
+                '8cdb6f08e92ebb0b16bfdf69552cbc630bab6419913dab5cdc81f3f01010262d');
+            const kinhDa = assertApproved(kinhDaId,
+                '5dca0366fc17ab32414b1c025885d26994aa4a0525dd0f224a0806a92ba4cef0',
+                'f5040ffa0f1043e9ed78f26bdad74d5ab5429c6834e36dfa941822df78c814b9');
+            assert.equal(record.contentDigest, '147ba55fbd649b3bda702a201d32bc685fc3a1596d73c26161f28fe2356464ee');
+            const trace = defaultV3Release.interpretIdentified(input, selection);
+            assert.equal(trace.traceStatus, 'COMPLETE');
+            assert.deepEqual(trace.response, response);
+            assert.equal(response.availability, 'released');
+            assert.equal(response.undetermined, true);
+            assert.deepEqual(trace.served, [
+                identity(amLocId, amLoc, ['MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-UNIT', 'MDC-D3/1#L-10',
+                    'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE', 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS', 'MDC-SCOPE006-FORM/2#S6-D3-NATAL']),
+                identity(unit, record, ['MDC-COSTAR/1#OD-COSTAR-PAIRING-01', 'MDC-COSTAR/1#OD-P3-COSTARS', 'MDC-SUPCTX-S4/1#PRE553-MENH',
+                    'MDC-SUPCTX/1#SUP-EX1', 'MDC-SUPCTX/1#SUP-ZONE']),
+            ]);
+            assert.deepEqual(trace.undetermined, [
+                identity(kinhDaId, kinhDa, ['MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-UNIT', 'MDC-D3/1#L-10',
+                    'MDC-SCOPE006-FORM/2#S6-D1-MENH', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE', 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS', 'MDC-SCOPE006-FORM/2#S6-D3-NATAL']),
+            ]);
+            assert.deepEqual(response.interpretations, [
+                {...dto(amLoc), regime: 'formation_peer', peerPolicy: {precedence: 'NONE', netting: false, suppression: false, polarityRead: false},
+                    formationId: 'am-loc', lifecycle: {thanhCach: 'SOURCE_BACKED', phaCach: 'UNRESOLVED', bienCach: 'UNRESOLVED', cuuGiai: 'UNRESOLVED'}},
+                dto(record),
+            ]);
+            // The P2 checks below still evaluate the exact P2 response only,
+            // after separately authenticating and checking the whole peer DTO.
+            data = {...response, interpretations: response.interpretations.slice(1)};
+        } else if (unit === 'P2:huu_bat:menh:2') {
+            // The complete 1069-witness diagnostic found exactly this other
+            // approved formation coexistence on the original EXP-4 witness.
+            assert.deepEqual(input, { ...birth(20, 11, 1971, 20, 1), name: privateName });
+            assert.equal(convertB3(input).calendar.certainty, 'COMPUTED');
+            const menh = normalizedChartOf(input).palaces.find(p => p.functionId === 'menh');
+            assert.equal(menh.branchId, 2);
+            assert.ok(['ta_phu', 'huu_bat', 'thai_duong', 'thai_am'].every(id => menh.stars.some(s => s.starId === id)));
+            const formationId = 'P3:formation:ta_huu_dong_cung:1', siblingId = 'P2:huu_bat:menh:3';
+            const taHuu = assertApproved(formationId,
+                '4c8e96427b102981c7b735809906f92a490d764e5a2795a169e344b19a19e13d',
+                '07007a576c8752cbdefdbe2cbdfcd2940e4563468debf3f56e8e60f130f9d898');
+            const sibling = byToken.get(tokenOf(siblingId));
+            assert.equal(sibling.publication, 'released');
+            assert.equal(record.contentDigest, '83a1fe883c29d35fd1c1888712397ec390d63fc3c4b28f3c0529f42e2fd98a5e');
+            assert.equal(sibling.contentDigest, '47683458db63ba3d1a903c619cb46dacd96768c486b17d2c0ced7d73734288e6');
+            assert.equal(sibling.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[sibling.candidateId]);
+            const trace = defaultV3Release.interpretIdentified(input, selection);
+            assert.equal(trace.traceStatus, 'COMPLETE');
+            assert.deepEqual(trace.response, response);
+            assert.equal(response.availability, 'released');
+            assert.equal(response.undetermined, false);
+            assert.deepEqual(trace.undetermined, []);
+            assert.deepEqual(trace.served, [
+                identity(formationId, taHuu, ['MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-UNIT', 'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE']),
+                identity(unit, record, ['MDC-D3/1#L-10', 'MDC-SUPCTX-S4/1#PRE553-MENH', 'MDC-SUPCTX/1#SUP-EX1', 'MDC-SUPCTX/1#SUP-ZONE', 'MDC-SUPSET/1#SUP-JI']),
+                identity(siblingId, sibling, ['MDC-SUPCTX-S4/1#PRE553-MENH', 'MDC-SUPCTX/1#SUP-ZONE']),
+            ]);
+            assert.deepEqual(response.interpretations, [
+                {...dto(taHuu), starId: 'huu_bat', cohostStarIds: ['ta_phu'], regime: 'formation_peer',
+                    peerPolicy: {precedence: 'NONE', netting: false, suppression: false, polarityRead: false},
+                    formationId: 'ta-huu-dong-cung', lifecycle: {thanhCach: 'SOURCE_BACKED', phaCach: 'UNRESOLVED', bienCach: 'UNRESOLVED', cuuGiai: 'UNRESOLVED'}},
+                dto(record), dto(sibling),
+            ]);
+            data = {...response, interpretations: response.interpretations.slice(1)};
+        }
         const cellRecords = supporting.filter(r => r.publicContent.starId === selection.starId && r.publicContent.palace === selection.palaceId);
         if (levelCSet.has(unit) && explicitCells.has(key(selection))) {
             assert.ok(data.interpretations.every(item => item.regime !== 'derived_rule'), `${unit}: explicit P2 suppresses derived_rule`);
@@ -205,6 +401,24 @@ test('committed public routes serve every released supporting cell and isolate p
         const data = await post({ input: { ...witnessInput, name: privateName }, selection: { starId: 'pha_quan', palaceId: 'menh' } });
         assert.equal(data.availability, 'released', unit);
         assert.ok(data.interpretations.some(item => item.regime === 'formation_peer' && item.formationName === record.publicContent.formationName), unit);
+    }
+    // Three further supporting-keyed formations have separately accepted
+    // geometry witnesses (Phase 9E-04 and Phase 12C COMBO_58).
+    for (const [unit, starId, witnessInput] of [
+        ['P3:formation:ta_huu_dong_cung:1', 'ta_phu', birth(5, 5, 1970, 20, 1)],
+        ['P3:formation:am_loc:1', 'loc_ton', birth(19, 2, 1970, 12, 1)],
+        ['P3:formation:kinh_da_giap_menh:1', 'loc_ton', birth(19, 10, 1971, 2, 1)],
+    ]) {
+        const record = byToken.get(tokenOf(unit));
+        assert.equal(record?.publication, 'released', unit);
+        assert.equal(record.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[record.candidateId], unit);
+        const data = await post({ input: { ...witnessInput, name: privateName }, selection: { starId, palaceId: 'menh' } });
+        assert.equal(data.availability, 'released', unit);
+        const item = data.interpretations.find(item => item.regime === 'formation_peer' && item.formationName === record.publicContent.formationName);
+        assert.ok(item, unit);
+        assert.deepEqual(item.paragraphs, record.publicContent.paragraphs, unit);
+        assert.deepEqual(item.provenance, record.provenance, unit);
+        assert.equal(item.polarity, record.publicContent.polarity, unit);
     }
     t.diagnostic(`${supporting.length} released supporting units served across ${releasedCells.size} distinct cells`);
 

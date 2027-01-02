@@ -57,7 +57,10 @@ const fixture = makeFormationRepo();
 const output = fs.mkdtempSync(path.join(os.tmpdir(), 'projection-v2-cli-'));
 const out1 = path.join(output, 'v1.json');
 const out2 = path.join(output, 'v2.json');
-const cli = (...args) => spawnSync(process.execPath, ['scripts/knowledgeProject.mjs', '--repo-root', fixture.root, ...args], { cwd: backendRoot, encoding: 'utf8' });
+// These CLI tests exercise self-attested non-Git fixture roots, not the outer CI checkout.
+const fixtureEnv = { ...process.env };
+delete fixtureEnv.RESEARCH_CI_BASE;
+const cli = (...args) => spawnSync(process.execPath, ['scripts/knowledgeProject.mjs', '--repo-root', fixture.root, ...args], { cwd: backendRoot, encoding: 'utf8', env: fixtureEnv });
 try {
     assert.equal(cli('--out', out1).status, 0);
     const v1Bytes = fs.readFileSync(out1);

@@ -10,6 +10,10 @@ import { SUPPORTING_LEVELC_COHORTS } from '../backend/src/knowledge/v3Release/su
 import {
   SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,
   SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,
+  SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS,
+  SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS,
+  SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS,
+  SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS,
   tokenOf,
 } from '../backend/src/knowledge/v3Release/v3Content.js';
 
@@ -126,6 +130,36 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
       .map((item) => [item.candidateId, item]),
   );
   const postLevelCPresent = postLevelCSupportingUnits.every((unitId) => liveReleasedGridCandidates.has(tokenOf(unitId)));
+  // Accepted main 0f96d3ff (full artifact LF byte SHA256
+  // 1f1dde39029863b85e0c2e52deff1a43a78d00915bd3d85cd879e8dcc2503840).
+  // The fd2e436a 1017-unit census has 58 explicit P2 and 3 supporting-keyed P3
+  // additions, no removed supporting IDs and no new cells. The full canonical
+  // artifact pin binds existing revised texts as well as the additions; this is
+  // accounting evidence only, never a release-authority grant.
+  if (sha(canonicalJson(liveRelease)) === '3e6d26cf3d35a245e13fa778f550e94c03dd8ca9869ae7b603c11e681b5912a2') {
+    const held = new Set(['P2:loc_ton:tu_tuc:2', 'P2:linh_tinh:phuc_duc:3', 'P2:van_khuc:tai_bach:3', 'P2:van_khuc:tai_bach:4']);
+    const laterUnits = [
+      ...SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS,
+      ...SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS,
+      ...SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS.filter(id => !held.has(id)),
+      ...SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS.filter(id => !held.has(id)),
+      'P3:formation:ta_huu_dong_cung:1',
+      'P3:formation:kinh_da_giap_menh:1',
+      'P3:formation:am_loc:1',
+    ];
+    requireThat(
+      laterUnits.length === 61 && new Set(laterUnits).size === 61
+        && laterUnits.every(id => liveReleasedGridCandidates.has(tokenOf(id)))
+        && [...held].every(id => !liveReleasedGridCandidates.has(tokenOf(id)))
+        && postLevelCPresent
+        && liveSum.units === histSum.units + 33 + 41 + levelCUnitsCount + postLevelCSupportingUnits.length + laterUnits.length
+        && liveSum.cells.length === histSum.cells.length + expectedPostLevelCAddedCells.length
+        && JSON.stringify(addedCells) === JSON.stringify(expectedPostLevelCAddedCells)
+        && liveSum.cells.filter(c => !levelCSet.has(c)).every(c => !wave20Cells.has(c)),
+      'current release differs from historical census; explicit reconciliation required',
+    );
+    return { mode: 'RECONCILED_POST_P12C_EXACT', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells, levelCAddedCells: levelCCells, expAddedUnitsCount: postLevelCSupportingUnits.length, laterAddedUnitsCount: laterUnits.length };
+  }
   requireThat(
     postLevelCPresent
       && liveSum.units === histSum.units + 33 + 41 + levelCUnitsCount + postLevelCSupportingUnits.length

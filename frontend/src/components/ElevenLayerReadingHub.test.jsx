@@ -3347,7 +3347,7 @@ describe('W6 P6E-T003 — Enrich Layers 2–5 (Mệnh–Thân–Cục, Nhị h�
     }
   });
 
-  it('Wave 8 (A-21 / P7B-T003C): converts fixtures via convertB3 and keeps 11-layer / 3-school parity after split', async () => {
+  it('Wave 8 (A-21 / P7B-T003C): converts fixtures via convertB3 and keeps 11-layer / 3-school navigation parity after split', async () => {
     const user = userEvent.setup();
     // A-21 witness: 1961-05-14 is lunar 1/4/1961 under UTC+7 convertB3 (not legacy 30/3)
     const a21 = realChartFixture({ day: 14, month: 5, year: 1961, hour: 8, gender: 1, name: '' });
@@ -3360,7 +3360,7 @@ describe('W6 P6E-T003 — Enrich Layers 2–5 (Mệnh–Thân–Cục, Nhị h�
     expect(boundary.chartData.calendar.certainty).toBe('BOUNDARY_UNCERTAIN');
     expect(isCalendarBoundaryUncertain(boundary.chartData)).toBe(true);
 
-    // Split parity across all 3 school tabs and all 11 layer tabs with ARIA, focus, scroll dedupe, OD-UX-01, and axe-core
+    // Split parity across all 3 school tabs and all 11 layer tabs with ARIA, focus, scroll dedupe, and OD-UX-01
     const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
     const chartReadings = makeReleasedResource(chartData);
     const originalScroll = HTMLElement.prototype.scrollIntoView;
@@ -3383,7 +3383,7 @@ describe('W6 P6E-T003 — Enrich Layers 2–5 (Mệnh–Thân–Cục, Nhị h�
       expect(scrollSpy).toHaveBeenCalledTimes(1);
       expect(scrollSpy).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
 
-      // All 11 layers render their expected heading, linked aria-controls/aria-labelledby, clean text, and zero axe violations
+      // All 11 layers render their expected heading, linked aria-controls/aria-labelledby, and clean text
       for (let i = 0; i < layerTabs.length; i += 1) {
         await user.click(layerTabs[i]);
         const tab = layerTabs[i];
@@ -3399,8 +3399,6 @@ describe('W6 P6E-T003 — Enrich Layers 2–5 (Mệnh–Thân–Cục, Nhị h�
         }
         expect(panel.textContent).not.toMatch(RAW_INTERNAL_ID_RX);
         expect(panel.textContent).not.toMatch(PRIVATE_PUBLIC_TEXT);
-        const result = await axe.run(container, AXE_OPTIONS);
-        expect(result.violations, `Layer ${i + 1} axe violations`).toEqual([]);
       }
 
       // School tabs switch aria-controls/aria-labelledby and project Lai Nhân Cung coordinates ONLY in Bắc Phái
@@ -3426,6 +3424,41 @@ describe('W6 P6E-T003 — Enrich Layers 2–5 (Mệnh–Thân–Cục, Nhị h�
       Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, writable: true, value: originalScroll });
     }
   });
+
+  // Keep real axe-core checks under the unchanged per-test deadline. Replay
+  // the original keyboard and ordered layer transitions from a fresh identical
+  // chart for each contiguous sweep, so later layers are audited in the same
+  // navigation state, not a reduced component or isolated DOM fragment.
+  it.each([[1, 3], [4, 6], [7, 9], [10, 11]])(
+    'Wave 8 (A-21 / P7B-T003C): axe parity for layers %i–%i after split',
+    async (first, last) => {
+      const user = userEvent.setup();
+      const { birth, chartData } = realChartFixture({ day: 15, month: 6, year: 1990, hour: 8, gender: 1, name: '' });
+      const chartReadings = makeReleasedResource(chartData);
+      const { container } = render(
+        <ElevenLayerReadingHub chartData={chartData} userInfo={birth} chartReadings={chartReadings} />,
+      );
+      const layerTabs = within(screen.getByRole('tablist', { name: '11 tầng đọc lá số' })).getAllByRole('tab');
+      expect(layerTabs).toHaveLength(11);
+      layerTabs[0].focus();
+      await user.keyboard('{ArrowRight}');
+      expect(layerTabs[1]).toHaveAttribute('aria-selected', 'true');
+      expect(layerTabs[1]).toHaveFocus();
+      for (let i = 0; i < last; i += 1) {
+        await user.click(layerTabs[i]);
+        if (i + 1 < first) continue;
+        const tab = layerTabs[i];
+        const panelId = tab.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        expect(tab).toHaveAttribute('aria-selected', 'true');
+        expect(panel).not.toBeNull();
+        expect(panel).toHaveAttribute('aria-labelledby', tab.id);
+        expect(within(panel).getByRole('heading', { level: 3 }).textContent).toContain(`Tầng ${i + 1}:`);
+        const result = await axe.run(container, AXE_OPTIONS);
+        expect(result.violations, `Layer ${i + 1} axe violations`).toEqual([]);
+      }
+    },
+  );
 
   it('Phase 13H/13K: surfaces Layer 2 Mệnh/Thân jumps, Layer 5 clickable Nhất Lục 1–6 / Khí số vị 1–9 geometry & evidence pills, and 6 cross-palace journeys in Layer 11 with zero axe violations', async () => {
     const user = userEvent.setup();

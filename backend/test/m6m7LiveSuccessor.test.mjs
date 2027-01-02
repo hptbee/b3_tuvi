@@ -77,6 +77,13 @@ test('rejects forged historical evidence, privacy hits and substantive live drif
 test('decouples legitimate backend/src fingerprintM6Software() drift and accepts audited W12-C06 pre/post-P6E-T001 pins', () => {
     for (const pinnedDigest of [W12_C06_PRE_P6E_T001_SYNTHESIS_DIGEST, W12_C06_POST_P6E_T001_SYNTHESIS_DIGEST]) {
         const simulated = structuredClone(live);
+        // Historic digest pins describe the pre-Scope-009 authority snapshot, not
+        // an arbitrary mixture of an earlier digest and 86 current active keys.
+        simulated.liveV3Artifact.liveActiveDecisionCount = refreshed.liveV3Artifact.liveActiveDecisionCount;
+        simulated.liveV3Artifact.liveActiveDecisions = [...refreshed.liveV3Artifact.liveActiveDecisions];
+        for (let i = 0; i < simulated.cases.length; i += 1) {
+            simulated.cases[i].synthesisDigest = refreshed.cases[i].synthesisDigest;
+        }
         simulated.staticIsolation.scannedBackendSrcFileCount += 1;
         simulated.cohortAuditDigest = '1'.repeat(64);
         simulated.unifiedEvidenceV2CrossCheck.resultDigest = '2'.repeat(64);
@@ -92,4 +99,35 @@ test('decouples legitimate backend/src fingerprintM6Software() drift and accepts
         assert.equal(result.substantiveParity, true);
         assert.equal(result.passed, true);
     }
+});
+
+test('Scope-009 successor requires the exact authorized 86-key set paired with all seven audited synthesis digests', () => {
+    assert.equal(live.liveV3Artifact.liveActiveDecisionCount, 86);
+    assert.equal(refreshed.liveV3Artifact.liveActiveDecisionCount, 74);
+    assert.equal(verifyLiveSuccessor(historical, refreshed, live).passed, true);
+    const mutate = change => {
+        const copy = structuredClone(live);
+        change(copy);
+        const result = verifyLiveSuccessor(historical, refreshed, signed(copy));
+        assert.equal(result.liveDigestValid, true);
+        assert.equal(result.substantiveParity, false);
+        assert.equal(result.passed, false);
+    };
+    mutate(r => r.liveV3Artifact.liveActiveDecisions.pop());
+    mutate(r => r.liveV3Artifact.liveActiveDecisions.push('MDC-UNAUTHORIZED/1#FORGED'));
+    mutate(r => r.liveV3Artifact.liveActiveDecisions[0] = r.liveV3Artifact.liveActiveDecisions[1]);
+    mutate(r => r.liveV3Artifact.liveActiveDecisions.reverse());
+    mutate(r => r.liveV3Artifact.liveActiveDecisionCount = 85);
+    mutate(r => {
+        r.liveV3Artifact.liveActiveDecisionCount = refreshed.liveV3Artifact.liveActiveDecisionCount;
+        r.liveV3Artifact.liveActiveDecisions = [...refreshed.liveV3Artifact.liveActiveDecisions];
+    }); // New vector cannot substitute for old keys.
+    mutate(r => {
+        for (let i = 0; i < r.cases.length; i += 1) r.cases[i].synthesisDigest = refreshed.cases[i].synthesisDigest;
+    }); // Old vector cannot substitute for new keys.
+    mutate(r => r.cases[5].synthesisDigest = refreshed.cases[5].synthesisDigest);
+    mutate(r => r.cases[0].synthesisDigest = refreshed.cases[0].synthesisDigest);
+    mutate(r => r.cases.reverse());
+    mutate(r => r.cohortSummary.distinctServedUnitCount += 1);
+    mutate(r => r.liveV3Artifact.artifactLfSha256 = 'a'.repeat(64));
 });

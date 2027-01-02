@@ -3,7 +3,7 @@
 // - chart skip link target focus: components/ChartScroll.test.jsx
 // - disclosure Enter/Space: components/CachCucPanel.test.jsx; palace/star controls: PalaceBox.test.jsx
 // - modal dialog open/close/Escape/focus: components/TuViChart.test.jsx; print control by keyboard: e2e/chart.spec.js
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -32,18 +32,26 @@ describe('keyboard: app shell', () => {
         <button onClick={() => navigate(-1)}>History back</button><App /></>;
     }
     render(<MemoryRouter initialEntries={['/kien-thuc']}><Navigation /></MemoryRouter>);
-    await screen.findByRole('heading', { name: 'Hiểu cách đọc kết quả' });
-    expect(document.title).toBe('Hiểu cách đọc kết quả · Chiêm nghiệm');
-    await user.click(screen.getByRole('button', { name: 'Numbers route' }));
-    await waitFor(() => expect(document.title).toBe('Thần số học · Chiêm nghiệm'));
-    await user.click(screen.getByRole('button', { name: 'Chart route' }));
-    await waitFor(() => expect(document.title).toBe('Lá số Tử Vi · Chiêm nghiệm'));
-    expect(document.title).not.toMatch(/Private|1990/);
-    await user.click(screen.getByRole('button', { name: 'History back' }));
-    await waitFor(() => expect(document.title).toBe('Thần số học · Chiêm nghiệm'));
-    await user.click(screen.getByRole('button', { name: 'History back' }));
-    await waitFor(() => expect(document.title).toBe('Hiểu cách đọc kết quả · Chiêm nghiệm'));
-    scrollTo.mockRestore();
+    // Router transitions can keep the old page rendered while a lazy destination
+    // imports. Require the destination itself to mount before checking its exact title.
+    const expectRoute = async (name, title) => {
+      expect(await screen.findByRole('heading', { level: 1, name }, { timeout: 3000 })).toBeVisible();
+      expect(document.title).toBe(title);
+    };
+    try {
+      await expectRoute('Hiểu cách đọc kết quả', 'Hiểu cách đọc kết quả · Chiêm nghiệm');
+      await user.click(screen.getByRole('button', { name: 'Numbers route' }));
+      await expectRoute(/Những con số/, 'Thần số học · Chiêm nghiệm');
+      await user.click(screen.getByRole('button', { name: 'Chart route' }));
+      await expectRoute('Lá số của bạn', 'Lá số Tử Vi · Chiêm nghiệm');
+      expect(document.title).not.toMatch(/Private|1990/);
+      await user.click(screen.getByRole('button', { name: 'History back' }));
+      await expectRoute(/Những con số/, 'Thần số học · Chiêm nghiệm');
+      await user.click(screen.getByRole('button', { name: 'History back' }));
+      await expectRoute('Hiểu cách đọc kết quả', 'Hiểu cách đọc kết quả · Chiêm nghiệm');
+    } finally {
+      scrollTo.mockRestore();
+    }
   });
 
   it.each([

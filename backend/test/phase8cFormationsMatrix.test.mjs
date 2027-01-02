@@ -1,5 +1,5 @@
 // Wave 8C (P8C-01..P8C-05) Comprehensive Formations & Interactions Verification Matrix:
-// - P8C-01: 22/22 registered P3 formation 4-stage inventory (source span, detector digest,
+// - P8C-01: historical registry + exact accepted additions (30/30 live) 4-stage inventory (source span, detector digest,
 //   non-null publicFormationLifecycleFor, release/ledger status, tai_loc_giap_ma:1 hold,
 //   and non-breaking Scope-007 W3-DISP-22-DINGGUI_08_V2 readiness resolution).
 // - P8C-02 & P8C-03: live ENGINE_CAST positive, single-condition near-miss, and unknown-operand
@@ -236,10 +236,50 @@ const WAVE12_WITNESS_SPECS = Object.freeze([
     },
 ]);
 
-test('P8C-01: 29/29 registered P3 formations map cleanly across source span, detector digest, presentation lifecycle metadata, and release/ledger status (tai_loc_giap_ma:1 held)', () => {
+// Freeze the exact ordered registry from the Phase 10E/10F (6b8387a0)
+// inventory: 29 registered, 28 released, one held. Phase 12C f87d22b4
+// independently approved exactly one additional unit, not a new lifecycle
+// definition or a rewrite of the historical Scope-006 readiness roster.
+const P8C_HISTORICAL_FORMATION_IDS = Object.freeze([
+    'P3:formation:phiem_thuy_dao_hoa:1',
+    'P3:formation:cu_nhat_dong_cung:1',
+    'P3:formation:tham_vu_dong_hanh:1',
+    'P3:formation:nhat_le_trung_thien:1',
+    'P3:formation:phu_bat_giap_menh:1',
+    'P3:formation:xuong_khuc_giap_menh:1',
+    'P3:formation:nguyet_sinh_thuong_hai:1',
+    'P3:formation:phu_bat_cung_chu:1',
+    'P3:formation:vu_khuc_thu_vien:1',
+    'P3:formation:tai_loc_giap_ma:1',
+    'P3:formation:nhat_nguyet_chieu_bich:1',
+    'P3:formation:luong_trung_hoa_cai:1',
+    'P3:formation:de_ngo_hung_do:1',
+    'P3:formation:nhat_nguyet_tat_ach:1',
+    'P3:formation:khoi_viet_giap_menh:1',
+    'P3:formation:hoa_linh_giap_menh:1',
+    'P3:formation:quyen_loc_sinh_phung:1',
+    'P3:formation:sinh_bat_phung_thoi:1',
+    'P3:formation:tai_du_tu_cuu:1',
+    'P3:formation:nhat_sinh_co_ban:1',
+    'P3:formation:khong_kiep_giap_menh:1',
+    'P3:formation:loc_ma_boi_an:1',
+    'P3:formation:ta_huu_dong_cung:1',
+    'P3:formation:am_loc:1',
+    'P3:formation:minh_chau_xuat_hai:1',
+    'P3:formation:nguyet_lang_thien_mon:1',
+    'P3:formation:nhat_nguyet_tat_ach_menh:1',
+    'P3:formation:minh_chau_xuat_hai_quan_loc:1',
+    'P3:formation:nguyet_lang_thien_mon_quan_loc:1',
+]);
+const PHASE12C_FORMATION_ID = 'P3:formation:kinh_da_giap_menh:1';
+test('P8C-01: historical 29 + exact Phase12C addition (30/30 registered) map cleanly across source span, detector digest, presentation lifecycle metadata, and release/ledger status (tai_loc_giap_ma:1 held)', () => {
     assert.ok(liveCap, 'live Scope-005/006/007 authority must load');
-    assert.equal(P3_FORMATION_UNIT_IDS.length, 29);
-    assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 29);
+    const expectedRegistry = [...P8C_HISTORICAL_FORMATION_IDS, PHASE12C_FORMATION_ID];
+    assert.equal(P8C_HISTORICAL_FORMATION_IDS.length, 29);
+    assert.equal(P3_FORMATION_UNIT_IDS.length, 30);
+    assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 30);
+    assert.deepEqual(P3_FORMATION_UNIT_IDS, expectedRegistry);
+    assert.deepEqual(V3_P3_FORMATION_REGISTRATIONS.map(pin => pin.unitId), expectedRegistry);
     assert.equal(FORMATION_LIFECYCLE_METADATA_23.length, 23);
     assert.equal(FORMATION_LIFECYCLE_METADATA_W1_7.length, 7);
     assert.equal(FORMATION_LIFECYCLE_METADATA_PHASE5C_12.length, 12);
@@ -250,14 +290,44 @@ test('P8C-01: 29/29 registered P3 formations map cleanly across source span, det
     const { artifact, evaluation } = deriveV3Release(inputs);
     const ledger = JSON.parse(inputs.aiLedger);
 
-    let releasedCount = 0;
-    let withheldCount = 0;
+    const releasedIds = [], withheldIds = [];
 
     for (const pin of V3_P3_FORMATION_REGISTRATIONS) {
+        if (pin.unitId === PHASE12C_FORMATION_ID) {
+            assert.deepEqual({
+                cohort: pin.cohort, cohortSha256: pin.cohortSha256, candidateId: pin.candidateId,
+                definitionId: pin.definitionId, formationId: pin.formationId, definitionDigestV1: pin.definitionDigestV1,
+                primarySourceId: pin.primarySourceId, passageDigest: pin.passageDigest,
+                comparativeWitnessIds: pin.comparativeWitnessIds, forbiddenSourceIds: pin.forbiddenSourceIds,
+                requiredDecisions: pin.requiredDecisions,
+            }, {
+                cohort: 'docs/engineering/release-preparation/p3-formations-w12/kinh-da-giap-menh/candidate.authored.json',
+                cohortSha256: 'd1fedb9ea8604d6fdcc348387616ea33c413b33c78f5d0568693b099f45ac22e',
+                candidateId: 'W4-W1-combo_58',
+                definitionId: 'W3-W1-COMBO_58',
+                formationId: 'combo_58',
+                definitionDigestV1: 'fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a',
+                primarySourceId: 'W1-SHISI-B-26-30',
+                passageDigest: 'f89951e7c107142f30daa6778836b2c64da6bdfeb3ba5e977234c8c380f94bad',
+                comparativeWitnessIds: ['COMP-W1-TONGYUAN-E-138'],
+                forbiddenSourceIds: [],
+                requiredDecisions: [
+                    'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-UNIT',
+                    'MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE', 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS',
+                    'MDC-SCOPE006-FORM/2#S6-D1-MENH', 'MDC-SCOPE006-FORM/2#S6-D3-NATAL', 'MDC-D3/1#L-10',
+                ],
+            });
+        }
         // Stage 1: Source span verification on disk
         const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, pin.cohort), 'utf8').replaceAll('\r\n', '\n'));
         const src = pkg.sources.find((s) => s.id === pin.primarySourceId);
         assert.ok(src, `missing primary source ${pin.primarySourceId} for ${pin.unitId}`);
+        if (pin.unitId === PHASE12C_FORMATION_ID) {
+            assert.deepEqual([src.path, src.startLine, src.endLine, src.hashMethod, src.fullFileSha256], [
+                'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt', 26, 30,
+                'LF_SPAN_NO_TERMINAL_LF', '5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da',
+            ]);
+        }
         const fullLf = fs.readFileSync(path.join(ROOT, src.path), 'utf8').replaceAll('\r\n', '\n');
         if (src.hashMethod === 'LF_SPAN_NO_TERMINAL_LF') {
             assert.equal(crypto.createHash('sha256').update(fullLf, 'utf8').digest('hex'), src.fullFileSha256, pin.unitId);
@@ -274,9 +344,26 @@ test('P8C-01: 29/29 registered P3 formations map cleanly across source span, det
         assert.equal(def.formationId, pin.formationId, pin.unitId);
         assert.equal(canonicalDefDigest(def), pin.definitionDigestV1, `digest mismatch for ${pin.definitionId}`);
 
-        // Stage 3: Presentation lifecycle metadata (27/27 non-null and valid 4-axis DTO)
+        // Stage 3: Presentation lifecycle metadata (every registered unit, valid 4-axis DTO)
         const meta = getFormationLifecycleMetadataByDefinitionId(pin.definitionId);
         assert.ok(meta, `missing lifecycle metadata for ${pin.definitionId}`);
+        if (pin.unitId === PHASE12C_FORMATION_ID) {
+            assert.equal(meta.definitionId, 'W3-W1-COMBO_58');
+            assert.equal(meta.historicalDefinitionId, 'FD-P58');
+            const historicalMeta = getFormationLifecycleMetadataByDefinitionId('FD-P58');
+            assert.notEqual(historicalMeta, meta);
+            assert.equal(historicalMeta.definitionId, 'FD-P58');
+            assert.equal(historicalMeta.evidenceHoldReason, 'UNSOURCED_PEER_NO_PRIMARY_SPAN');
+            assert.deepEqual(historicalMeta.sources, []);
+            assert.deepEqual(publicFormationLifecycleFor('FD-P58'), {
+                thanhCach: 'UNRESOLVED', phaCach: 'UNRESOLVED',
+                bienCach: 'UNRESOLVED', cuuGiai: 'UNRESOLVED',
+            });
+            assert.equal(meta.thanhCach.status, 'SOURCE_BACKED_PRIMARY_SPAN');
+            assert.equal(meta.phaCach.status, 'NOT_APPLICABLE_BASE_ADVERSE_FORMATION');
+            assert.equal(meta.bienCach.status, 'SOURCE_SUPPORTED_KY_AGGRAVATION_D3_GATED');
+            assert.equal(meta.cuuGiai.status, 'SOURCE_SUPPORTED_QUALIFIER_HELD_OPEN_CAT_TINH');
+        }
         const pubLc = publicFormationLifecycleFor(pin.definitionId);
         const expectedPubLc = (pin.definitionId === 'FD-P3-06' || pin.definitionId === 'FD-04')
             ? { ...EXPECTED_PUBLIC_LIFECYCLE_CLEAN, phaCach: 'QUALIFIER_HELD' }
@@ -306,18 +393,36 @@ test('P8C-01: 29/29 registered P3 formations map cleanly across source span, det
             assert.deepEqual(ev.reasons, ['AI_NO_DECISION']);
             assert.equal(art.publication, 'withheld');
             assert.deepEqual(ldg?.aiVerification ?? [], []);
-            withheldCount += 1;
+            withheldIds.push(pin.unitId);
         } else {
             assert.equal(ev.eligible, true, `${pin.unitId} should be released`);
             assert.deepEqual(ev.reasons, []);
             assert.equal(art.publication, 'released');
             assert.ok(ldg?.aiVerification?.some((v) => v.decision === 'approved'), `missing ledger approval for ${pin.unitId}`);
-            releasedCount += 1;
+            if (pin.unitId === PHASE12C_FORMATION_ID) {
+                const digest = '5dca0366fc17ab32414b1c025885d26994aa4a0525dd0f224a0806a92ba4cef0';
+                const committed = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'))
+                    .candidates.find(c => c.candidateId === token);
+                assert.equal(committed.publication, 'released');
+                assert.equal(committed.contentDigest, digest);
+                assert.equal(art.contentDigest, digest);
+                assert.equal(ldg.contentDigest, digest);
+                const review = ldg.aiVerification.at(-1);
+                assert.equal(review.decision, 'approved');
+                assert.equal(review.reviewedDigest, digest);
+                assert.equal(review.reportSha256, 'f5040ffa0f1043e9ed78f26bdad74d5ab5429c6834e36dfa941822df78c814b9');
+                const report = fs.readFileSync(path.join(ROOT, review.reportPath), 'utf8').replaceAll('\r\n', '\n');
+                assert.equal(crypto.createHash('sha256').update(report, 'utf8').digest('hex'), review.reportSha256);
+            }
+            releasedIds.push(pin.unitId);
         }
     }
 
-    assert.equal(releasedCount, 28);
-    assert.equal(withheldCount, 1);
+    const held = 'P3:formation:tai_loc_giap_ma:1';
+    assert.deepEqual(withheldIds, [held]);
+    assert.equal(releasedIds.length, 29);
+    assert.deepEqual(releasedIds.filter(id => id !== PHASE12C_FORMATION_ID), P8C_HISTORICAL_FORMATION_IDS.filter(id => id !== held));
+    assert.deepEqual(releasedIds, expectedRegistry.filter(id => id !== held));
 
     // Verify all 7 newly wired W12 metadata entries carry governance locks & exact disk passage digests
     assert.deepEqual(FORMATION_LIFECYCLE_METADATA_W12_7.map((e) => e.definitionId), [...NEWLY_WIRED_W12_7_DEF_IDS]);

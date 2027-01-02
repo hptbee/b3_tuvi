@@ -321,6 +321,38 @@ test('revision 3: a delegated registration under OD-P2-02 is authorized only wit
     assert.deepEqual(reasonsOf({ profiles: [DELEGATED_PROFILE], edit: reviewWith({ profile: DELEGATED_PROFILE, reviewedAt: '2026-10-24T00:30:00Z' }) }), [REASONS.AI_TIMESTAMP_BEFORE_PROFILE]);
 });
 
+// Pending owner authorization is not publication eligibility. These are deliberately
+// synthetic controls, not evidence of any provider, completed task or actual review.
+test('pending Astra editorial activation refuses catalog-only identity and self-asserted report provenance', () => {
+    const models = ['gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6-astra'];
+    for (const base of [FIXTURE_PROFILE, DELEGATED_PROFILE]) {
+        for (const model of models) {
+            // Test every currently allowed provider as well as an invented OpenAI claim.
+            for (const provider of [...REVIEWER_MODEL_POLICY.providers, 'openai']) {
+                for (const tier of ['default', 'escalation']) {
+                    const profile = { ...base, model, provider, tier };
+                    const read = readAiReviewers(aiReviewersText([profile]), new Map());
+                    assert.equal(read.value.get(profile.profileId).authorized, false, `${model} / ${provider} / ${tier}`);
+                }
+            }
+            for (const provider of [null, undefined]) {
+                assert.equal(readAiReviewers(aiReviewersText([{ ...base, model, provider }]), new Map()).reason,
+                    REASONS.AI_REVIEWERS_MALFORMED);
+            }
+        }
+    }
+    const astra = { ...FIXTURE_PROFILE, model: 'gpt-6.3-astra', provider: 'openai' };
+    assert.deepEqual(reasonsOf({
+        profiles: [astra], edit: ({ review }) => review(STAR, { profile: astra,
+            edit: report => { report.provenanceEvidence = 'TEST FIXTURE: claimed completed Dot task, no verified identity'; } })
+    }), [REASONS.AI_PROFILE_NOT_AUTHORIZED]);
+
+    const carbon = { ...FIXTURE_PROFILE, model: 'gemini-4-carbon-high', provider: 'google' };
+    assert.deepEqual(reasonsOf({
+        profiles: [carbon], edit: ({ review }) => review(STAR, { profile: carbon })
+    }), [], 'already allowed Carbon High default fixture remains eligible');
+});
+
 test('revision 3 review: one model policy for every basis, tiers bound to models, kind ai, agent names', () => {
     const authorization = (profile) => readAiReviewers(aiReviewersText([profile]), new Map()).value.get(profile.profileId);
     const owner = (extra) => ({ ...FIXTURE_PROFILE, ...extra });

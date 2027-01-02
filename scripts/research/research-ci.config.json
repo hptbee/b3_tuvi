@@ -336,6 +336,20 @@
    "authorizedBy": "hptbee adopted OD-RESEARCH-FREEZE-EOL-01 in https://github.com/hptbee/b3_tuvi/issues/332",
    "supersedesPin": "7a3344016b9e7f128967371ee0ddea669e91b1dbab91019d5de90e618f89949c",
    "gitBlob": "df6c2f5f152e0fb764b970e0ec2121d43e2aef66"
+  },
+  "docs/knowledge/research/v3-p2-supporting-giai-than/engine-controls.json": {
+   "sha256": "ebaa9f3634b4879b439d5c9988f978f160e950761a2686128faa4ddde0ea55e1",
+   "reason": "Prior pin reconciled after natalCast.js engine-control hash update in #985 (061310ee). Authorize the exact already-merged dependency-pin bytes only; preserve historical manifest, source text, claims and approval state.",
+   "authorizedBy": "hptbee explicitly authorized these two exact frozen overrides in ChatGPT Dot on 2026-12-31 at 11:07:40 Asia/Ho_Chi_Minh; historical pin-only change: https://github.com/hptbee/b3_tuvi/pull/985 (not the authorization itself).",
+   "supersedesPin": "066176e8f3cc9fb7ebbf72df1760c4e57b8ff7aeb2222ed271227a7698516bd8",
+   "gitBlob": "ab2b9b9bbebb32293a935918817552dd53d45c14"
+  },
+  "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/build-pins.mjs": {
+   "sha256": "a068eacdb035b0abeebcde9baf0c438fb44024fb07af8678b0b8aa84b3685286",
+   "reason": "Prior pin reconciled after engine-controls.json dependency hash update in #985 (061310ee). Authorize the exact already-merged dependency-pin bytes only; preserve historical manifest, source text, claims and approval state.",
+   "authorizedBy": "hptbee explicitly authorized these two exact frozen overrides in ChatGPT Dot on 2026-12-31 at 11:07:40 Asia/Ho_Chi_Minh; historical pin-only change: https://github.com/hptbee/b3_tuvi/pull/985 (not the authorization itself).",
+   "supersedesPin": "a04382a122d7709f02ad1d6b2a34681ba975602d4b2867ca61c593fad3631654",
+   "gitBlob": "d74859deabcbf8bc9dc28c399b7a164d1047a8b2"
   }
  },
  "policyChanges": [
@@ -353,6 +367,11 @@
    "key": "frozenOverrides",
    "reason": "OD-RESEARCH-FREEZE-EOL-01: the manifest pin is the sha256 of the CRLF working copy; the committed blob is the textually identical LF form (eol=lf). No packet byte, research claim, source or approval changes.",
    "authorizedBy": "hptbee adopted OD-RESEARCH-FREEZE-EOL-01 in https://github.com/hptbee/b3_tuvi/issues/332"
+  },
+  {
+   "key": "frozenOverrides",
+   "reason": "Authorize only the two owner-approved exact dependency-pin changes already present on main since #985. Original frozen manifest entries remain immutable; no research source or claim, editorial approval, or other policy changes.",
+   "authorizedBy": "hptbee explicitly authorized these two exact frozen overrides in ChatGPT Dot on 2026-12-31 at 11:07:40 Asia/Ho_Chi_Minh; historical pin-only change: https://github.com/hptbee/b3_tuvi/pull/985 (not the authorization itself)."
   }
  ]
 }

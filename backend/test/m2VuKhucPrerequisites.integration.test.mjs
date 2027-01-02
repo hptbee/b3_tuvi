@@ -7,6 +7,7 @@ import {M2_ROOT, M2_SELECTION, m2VuKhucCases} from './fixtures/m2VuKhucFixtures.
 import {m2SyntheticRelease} from './fixtures/m2VuKhucRuntime.mjs';
 import {V3_COMMITTED_RUNTIME_RELEASED_COUNT, V3_COMMITTED_RELEASED_DIGEST, V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
 import {readV3Text, V3_PATHS} from '../scripts/buildV3Release.mjs';
+import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 
 async function host(t, runtime) {
     const server = createApp({v3Release: runtime, publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
@@ -86,10 +87,44 @@ test('M2 DoD: the canonical committed release serves Vũ Khúc / Thiên Di only 
             assert.doesNotMatch(JSON.stringify(dto), /đơn vị|danh tính|sao chủ quản/u);
         }
     }
-    // Other function palaces / stars of the same chart never borrow the reading.
-    for (const selection of [{starId: 'vu_khuc', palaceId: 'menh'}, {starId: 'that_sat', palaceId: 'thien_di'}, {starId: 'pha_quan', palaceId: 'thien_di'}]) {
-        const {dto} = await post(m2VuKhucCases[0].input, selection);
-        assert.equal(dto.availability, 'no_applicable', JSON.stringify(selection)); assert.deepEqual(dto.interpretations, []); publicOnly(dto);
+    // Other function palaces / stars of the same chart never borrow the M2 reading.
+    // At Phase 12B a1db02c5 the distinct approved J2:700 :7 reading was added.
+    // This certain natal chart has the co-host pair but opposite Hỏa Tinh, whose
+    // formation-dependent exclusion remains unresolved. No sibling prose is served.
+    const input = m2VuKhucCases[0].input, later = 'P2:that_sat:thien_di:7';
+    const cast = castLocalChart(input);
+    assert.equal(cast.calendar.certainty, 'COMPUTED');
+    const palace = cast.normalizedChart.palaces.find(p => p.functionId === 'thien_di');
+    assert.equal(palace.branchId, 4);
+    assert.deepEqual(palace.stars.filter(s => s.list === 'major').map(s => s.starId).sort(), ['that_sat', 'vu_khuc']);
+    assert.ok(cast.normalizedChart.palaces.find(p => p.branchId === 10).stars.some(s => s.starId === 'hoa_tinh'));
+    const cell = artifact.candidates.filter(c => c.publication === 'released' && c.publicContent?.starId === 'that_sat' && c.publicContent?.palace === 'thien_di');
+    assert.deepEqual(cell.map(c => c.candidateId), ['P2:that_sat:thien_di:5', 'P2:that_sat:thien_di:6', later].map(tokenOf));
+    const candidate = cell.find(c => c.candidateId === tokenOf(later));
+    assert.equal(candidate.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[candidate.candidateId]);
+    const ledger = JSON.parse(readV3Text(M2_ROOT, V3_PATHS.aiLedger));
+    const entry = ledger.entries.find(e => e.starId === candidate.candidateId);
+    assert.equal(entry.contentDigest, candidate.contentDigest);
+    assert.equal(entry.aiVerification.at(-1).decision, 'approved');
+    assert.equal(entry.aiVerification.at(-1).reviewedDigest, candidate.contentDigest);
+    for (const [selection, expected, unresolved] of [
+        [{starId: 'vu_khuc', palaceId: 'menh'}, 'no_applicable', []],
+        [{starId: 'that_sat', palaceId: 'thien_di'}, 'not_evaluable', [{unitId: later, contentDigest: candidate.contentDigest}]],
+        [{starId: 'pha_quan', palaceId: 'thien_di'}, 'no_applicable', []],
+    ]) {
+        const {res, dto} = await post(input, selection);
+        assert.equal(res.status, 200);
+        assert.equal(dto.availability, expected, JSON.stringify(selection));
+        assert.deepEqual(dto.interpretations, []);
+        publicOnly(dto);
+        const trace = defaultV3Release.interpretIdentified({...input, name: ''}, selection);
+        assert.equal(trace.traceStatus, 'COMPLETE');
+        assert.deepEqual(trace.response, dto);
+        assert.deepEqual(trace.served, []);
+        assert.deepEqual(trace.undetermined.map(s => ({unitId: s.unitId, contentDigest: s.contentDigest})), unresolved);
+        if (selection.starId === 'that_sat') assert.deepEqual(trace.undetermined[0].servedUnder, [
+            'MDC-CT13/1#OD-CT13-02', 'MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-SISHA',
+        ]);
     }
 });
 
