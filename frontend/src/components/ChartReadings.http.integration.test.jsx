@@ -10,6 +10,7 @@ import {fileURLToPath,URL as NodeURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 import {supportingPublishedWitnesses} from '../../../backend/test/fixtures/supportingPublishedWitnesses.mjs';
 import {HISTORICAL,LIVE,NEW_UNIT_IDS,priorCheckpointRows,assertPhase13ReleaseSuccessor} from '../../../backend/scripts/testSupport/phase13ReleaseCheckpoint.mjs';
+import {RETIRED_BY_SUCCESSOR} from '../../../backend/src/knowledge/v3Release/v3Policy.js';
 import TuViWorkspace from './TuViWorkspace';
 import {committedReleasedCount,committedUnservedIds} from '../test/v3CommittedArtifact';
 import {openAdvancedTools} from '../test/uxControls';
@@ -418,8 +419,20 @@ const failClosedRuntimeCases=[
  ['M3:menh:thai_duong:02a',birth(5,1,1970,12,1),'thai_duong','menh'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
+const releasedCandidateSet=new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId));
+const resolveLiveUnitId=id=>{
+ let cur=id;
+ const visited=new Set([cur]);
+ while(RETIRED_BY_SUCCESSOR[cur]){
+  const next=RETIRED_BY_SUCCESSOR[cur];
+  if(visited.has(next)||!releasedCandidateSet.has('v3u-'+Buffer.from(next).toString('base64url')))break;
+  visited.add(next);
+  cur=next;
+ }
+ return cur;
+};
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
- const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id))),...supportingCases.map(row=>row[2])];
+ const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>resolveLiveUnitId(unitId(row[5],id)))),...supportingCases.map(row=>row[2])];
  failClosedRuntimeCases.forEach(row=>expect(witnessed).not.toContain(row[0]));
  const releasedIds=new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId));
  for(const id of [...witnessed,...failClosedRuntimeCases.map(row=>row[0])]){
@@ -521,7 +534,10 @@ it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s'
  if(ids.length){
   expect(selection.availability).toBe(availability);expect(selection.undetermined).toBe(undetermined);
   expect(singleStarItems).toHaveLength(ids.length);
-  const expected=ids.map(id=>artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(unitId(starId,id)).toString('base64url')).publicContent);
+  const expected=ids.map(id=>{
+   const liveId=resolveLiveUnitId(unitId(starId,id));
+   return artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(liveId).toString('base64url')).publicContent;
+  });
   const priorFormations=new Set();
   for(const r of batch.palaces.find(p=>p.palaceId===palaceId).readings){
    if(r.selection.starId===starId)break;

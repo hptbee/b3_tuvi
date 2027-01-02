@@ -116,6 +116,11 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
  const readings=useMemo(()=>palaceEntry?.readings??[],[palaceEntry]);
  const released=useMemo(()=>dedupePalaceReadings(readings,palaceId),[readings,palaceId]);
  const supStars=useMemo(()=>palaceEntry?.supportingSummary?.stars??[],[palaceEntry]);
+ const prehydratedExplicitByStar=useMemo(()=>new Map(
+  (palaceEntry?.explicitSupportingReadings??[])
+   .filter(r=>r?.availability==='released'&&r?.selection?.starId)
+   .map(r=>[r.selection.starId,r])
+ ),[palaceEntry]);
  const releasedNonFormationStarIds=useMemo(()=>new Set(
   released.filter(r=>r.interpretations.some(it=>it.regime!=='formation_peer')).map(r=>r.selection.starId)
  ),[released]);
@@ -123,16 +128,22 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
   ()=>supStars.filter(s=>s.regimes.includes('explicit_rule')&&!releasedNonFormationStarIds.has(s.starId)),
   [supStars,releasedNonFormationStarIds]
  );
+ const explicitSupStarsToFetch=useMemo(
+  ()=>explicitSupStars.filter(s=>!prehydratedExplicitByStar.has(s.starId)),
+  [explicitSupStars,prehydratedExplicitByStar]
+ );
  const derivedOnlySupStars=useMemo(
   ()=>supStars.filter(s=>!s.regimes.includes('explicit_rule')&&(s.regimes.includes('derived_rule')||s.regimes.includes('derived_fallback'))&&!releasedNonFormationStarIds.has(s.starId)),
   [supStars,releasedNonFormationStarIds]
  );
 
- const canFetchSupporting=enableSupportingFetch&&resource.status==='available'&&Boolean(birthKey)&&!calendarUncertain;
+ const chartWide=resource.status==='available'&&resource.availability==='not_evaluable'&&!(resource.palaces??[]).some(p=>(p.readings??[]).length>0);
+ const canFetchSupporting=enableSupportingFetch&&resource.status==='available'&&Boolean(birthKey)&&!calendarUncertain&&!chartWide;
+ const canShowExplicitSupporting=enableSupportingFetch&&resource.status==='available'&&!calendarUncertain&&!chartWide&&(Boolean(birthKey)||prehydratedExplicitByStar.size>0);
  const keyPrefix=birthKey?`${birthKey}|${palaceId}|`:'';
- const explicitKey=canFetchSupporting?explicitSupStars.map(s=>s.starId).sort().join(','):'';
+ const explicitKey=canFetchSupporting?explicitSupStarsToFetch.map(s=>s.starId).sort().join(','):'';
  const explicitRetryToken=canFetchSupporting
-  ?explicitSupStars.map(s=>{
+  ?explicitSupStarsToFetch.map(s=>{
    const k=`${keyPrefix}${s.starId}`;
    return `${s.starId}:${retryNonceByKey.get(k)||0}`;
   }).sort().join(',')
@@ -288,13 +299,16 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
    idx+=1;
   }
  }
- const explicitEntries=canFetchSupporting?explicitSupStars.map(s=>{
-  const entry=supResults.get(`${keyPrefix}${s.starId}`);
-  const dedupedItems=entry?.status==='available'&&entry.availability==='released'
-   ?dedupeSupportingItems(entry.interpretations,palaceId,seenFormations,s.starId)
-   :[];
-  return {starId:s.starId,entry,dedupedItems};
- }):[];
+ const explicitEntries=canShowExplicitSupporting?explicitSupStars
+  .filter(s=>prehydratedExplicitByStar.has(s.starId)||canFetchSupporting)
+  .map(s=>{
+   const prehydrated=prehydratedExplicitByStar.get(s.starId);
+   const entry=prehydrated??supResults.get(`${keyPrefix}${s.starId}`);
+   const dedupedItems=entry?.status==='available'&&entry.availability==='released'
+    ?dedupeSupportingItems(entry.interpretations,palaceId,seenFormations,s.starId)
+    :[];
+   return {starId:s.starId,entry,dedupedItems};
+  }):[];
  const visibleExplicitEntries=explicitEntries.filter(isVisibleSupportingEntry);
  const derivedEntries=canFetchSupporting?derivedOnlySupStars.map(s=>{
   const k=`${keyPrefix}${s.starId}`;
@@ -324,7 +338,6 @@ function PalaceReadings({resource,palaceId,chart=null,calendarUncertain=false,bi
  );
  const remainingSupportingCount=Math.max(0,(palaceEntry?.supportingSummary?.releasedCount??0)-(renderedMajorSupUnits+renderedFetchedSupUnits));
  // Top-level not_evaluable is chart-wide only when no palace lists a per-star reading; otherwise it just means some star is undetermined.
- const chartWide=resource.availability==='not_evaluable'&&!(resource.palaces??[]).some(p=>(p.readings??[]).length>0);
  const unknown=chartWide||readings.some(r=>r.availability==='not_evaluable')||(palaceEntry?.supportingSummary?.notEvaluableCount??0)>0;
  const chartPalace=chart?.palaces?Object.values(chart.palaces).find(p=>functionPalaceId(p)===palaceId):null;
  const isVcd=Boolean(chartPalace&&!chartPalace.stars.some(s=>s.list==='major'));
