@@ -1,0 +1,80 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cGh1X21hdToy",
+  "reviewedDigest": "e9fd1abd92acc6e9e65099c2a19e9cec79818dafb4dfe3c3f8d60bc7ffc88995",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T15:49:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhdF9zYXQ6cGh1X21hdToy (source_fidelity)",
+          "text": "Unauthorized silent broadening across opposite-palace 6-malefic clash (B3-ADJ-v1-016 stripped without opposite UNRESOLVED guard)."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhdF9zYXQ6cGh1X21hdToy (source_fidelity)",
+          "text": "Omission of J2:838 Tả Phù opposing clause and J2:818(e) ác sát section disclosure."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhdF9zYXQ6cGh1X21hdToy (conditional_applicability)",
+          "text": "Unauthorized silent broadening across opposite-palace 6-malefic clash (B3-ADJ-v1-016 stripped without opposite UNRESOLVED guard)."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhdF9zYXQ6cGh1X21hdToy (conditional_applicability)",
+          "text": "Omission of J2:838 Tả Phù opposing clause and J2:818(e) ác sát section disclosure."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhdF9zYXQ6cGh1X21hdToy (disputes_and_gaps)",
+          "text": "Unauthorized silent broadening across opposite-palace 6-malefic clash (B3-ADJ-v1-016 stripped without opposite UNRESOLVED guard)."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhdF9zYXQ6cGh1X21hdToy (disputes_and_gaps)",
+          "text": "Omission of J2:838 Tả Phù opposing clause and J2:818(e) ác sát section disclosure."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected at contentDigest e9fd1abd92acc6e9e65099c2a19e9cec79818dafb4dfe3c3f8d60bc7ffc88995. Silently strips predecessor B3-ADJ-v1-016 opposite-palace 6-malefic hold without an opposite UNRESOLVED guard, omits J2:838 Tả Phù opposing clause, and drops J2:818(e) undefined ác sát disclosure.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://df3c2fb2-3213-4e72-b781-219b7b48ec91 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=97279aa297ee622ea056b7c14529a001b341a8c8650134cac2f2b43af01407bc; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

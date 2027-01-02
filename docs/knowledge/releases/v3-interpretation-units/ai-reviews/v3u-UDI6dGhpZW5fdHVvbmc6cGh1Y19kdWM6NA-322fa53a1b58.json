@@ -1,0 +1,127 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA",
+  "reviewedDigest": "322fa53a1b58f97ff310d089031eea996c9bff92679759548e3323ca9796a8b8",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T15:49:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (source_fidelity)",
+          "text": "Self-contradictory exclusionVi listing excluded host malefics as non-hiding parallel entries."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (source_fidelity)",
+          "text": "Spurious CO1-NONNET opposing claim on J2:806-809 when 6 malefics are absent."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (source_fidelity)",
+          "text": "Unauthorized removal of B3-ADJ-v1-016 opposite-palace 6-malefic hold without opposite UNRESOLVED guard."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (conditional_applicability)",
+          "text": "Self-contradictory exclusionVi listing excluded host malefics as non-hiding parallel entries."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (conditional_applicability)",
+          "text": "Spurious CO1-NONNET opposing claim on J2:806-809 when 6 malefics are absent."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (conditional_applicability)",
+          "text": "Unauthorized removal of B3-ADJ-v1-016 opposite-palace 6-malefic hold without opposite UNRESOLVED guard."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (polarity_preservation)",
+          "text": "Self-contradictory exclusionVi listing excluded host malefics as non-hiding parallel entries."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (polarity_preservation)",
+          "text": "Spurious CO1-NONNET opposing claim on J2:806-809 when 6 malefics are absent."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (polarity_preservation)",
+          "text": "Unauthorized removal of B3-ADJ-v1-016 opposite-palace 6-malefic hold without opposite UNRESOLVED guard."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (vietnamese_accuracy)",
+          "text": "Self-contradictory exclusionVi listing excluded host malefics as non-hiding parallel entries."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (vietnamese_accuracy)",
+          "text": "Spurious CO1-NONNET opposing claim on J2:806-809 when 6 malefics are absent."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (vietnamese_accuracy)",
+          "text": "Unauthorized removal of B3-ADJ-v1-016 opposite-palace 6-malefic hold without opposite UNRESOLVED guard."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (disputes_and_gaps)",
+          "text": "Self-contradictory exclusionVi listing excluded host malefics as non-hiding parallel entries."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (disputes_and_gaps)",
+          "text": "Spurious CO1-NONNET opposing claim on J2:806-809 when 6 malefics are absent."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6NA (disputes_and_gaps)",
+          "text": "Unauthorized removal of B3-ADJ-v1-016 opposite-palace 6-malefic hold without opposite UNRESOLVED guard."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected at contentDigest 322fa53a1b58f97ff310d089031eea996c9bff92679759548e3323ca9796a8b8. Direct self-contradiction in exclusionVi claiming excluded 4 malefics co-serve side-by-side, spurious CO1-NONNET opposing claim on J2:806-809 when malefics are absent, and unauthorized removal of predecessor B3-ADJ-v1-016 opposite-palace 6-malefic hold.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://df3c2fb2-3213-4e72-b781-219b7b48ec91 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=97279aa297ee622ea056b7c14529a001b341a8c8650134cac2f2b43af01407bc; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

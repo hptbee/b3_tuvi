@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzp0YXRfYWNoOjM",
+  "reviewedDigest": "26985e9e997caa01bb32defb2fab444172adbdb2dc2ca4ec63bd2a7005377e21",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T16:29:44Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 b3-ai-editorial-rubric/1 dimensions: minimal Rule-G wording refinement in cautionVi ('...tuyệt đối không phải chẩn đoán hay tiên lượng y khoa; khi có vấn đề về mắt hoặc sức khỏe cần thăm khám chuyên môn.') clears CERTAIN_WITH_TOPIC regression false-positive (personalPredictionHits = [], textRegressionReasons = []) while preserving unsoftened J2-667 adverse eye-ailment polarity (OD-INTERP-02), exact OD-CT13-01 night-Tý brightness/hour gates, exact J2-678..685 side-by-side CO1-NONNET disclosure, and UNRESOLVED sourceAuthentication/rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial follow-up review session conversation://11b36f74-3017-4935-9fa4-d9a42f261115 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2fb9de265eb99dcfcbd80dfd689b7bac420dec0a27ca4fb1120dd02c77cd9123; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

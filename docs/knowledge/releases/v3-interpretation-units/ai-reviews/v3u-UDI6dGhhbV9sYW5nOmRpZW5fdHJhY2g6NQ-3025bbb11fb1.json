@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6NQ",
+  "reviewedDigest": "3025bbb11fb1d6d76d1f397f0252f84cc8772656abf3c06a3448a687a0c499ab",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T15:29:59Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6NQ (conditional_applicability)",
+          "text": "conditionVi falsely states Tuất stays unresolved while BR-MV-PAIR serves solo Tham Lang Điền Trạch at Tý, Ngọ, and Tuất."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6NQ (disputes_and_gaps)",
+          "text": "conditionVi falsely states Tuất stays unresolved while BR-MV-PAIR serves solo Tham Lang Điền Trạch at Tý, Ngọ, and Tuất."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected at contentDigest 3025bbb11fb1d6d76d1f397f0252f84cc8772656abf3c06a3448a687a0c499ab. conditionVi materially contradicts the machine AST and BR-MV-PAIR brightness bound at branch Tuất (11), claiming Tuất stays unresolved even though candidate grades {'廟', '旺'} unanimously satisfy ['M', 'V'] and serve at Tý, Ngọ, and Tuất.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://b8129e63-a01a-421d-bb0d-328826620b39 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=5d64d6d59af4dfa5ebeef199e193c54c6e821b0768c034481054911ecca2d030; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

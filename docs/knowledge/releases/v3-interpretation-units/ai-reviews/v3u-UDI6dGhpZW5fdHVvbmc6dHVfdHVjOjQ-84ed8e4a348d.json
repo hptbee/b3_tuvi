@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjQ",
+  "reviewedDigest": "84ed8e4a348dc1b5c6cefd03bceb6d27ecea288c02f3742d81d69591d67d90a9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T16:15:48Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Verified v2 digest 84ed8e4a348dc1b5c6cefd03bceb6d27ecea288c02f3742d81d69591d67d90a9 against J2:618, [623..631], and mandatory verbatim J2:601/J2:604 notices. Clean alternatives:[], live v3Runtime serves cleanly across all 7 non-excluded Tử Tức supporting stars, Liêm Trinh co-host UNRESOLVED disclosed, and exact lục sát opposite scope stated.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://f3a22e86-25c6-437b-b2a2-2c68311404ae (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c08c051d95b565de923f73ddc382116bfa746f519eed5ac4d39d596bb3b00568; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "schema": "b3.phase14b-co1-backlog-audit/1",
+  "baselineMainSha": "585f53ecf7625bd0a04be4ddea8ce9fc7e72b8a9",
+  "authorityContract": "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET",
+  "newAuthorityKeysRequired": 0,
+  "tet624Baseline": {
+    "charts": 624,
+    "majorSlots": 8736,
+    "cleanReleased": 2248,
+    "cleanRatePct": 25.73,
+    "explicitCleanRatePct": 19.23,
+    "notEvaluable": 2662,
+    "notEvaluableRatePct": 30.47,
+    "emptyMajorCharts": 10,
+    "emptyMajorReportingGroups": 7,
+    "emptyTier1Charts": 2,
+    "tier1MeanPalacesPerChart": 5.423,
+    "tier1AMeanPalacesPerChart": 2.471
+  },
+  "inventory": {
+    "alreadyMigratedCo1NonnetReleased": 58,
+    "retiredLegacySuperseded": 59,
+    "pendingP13cAiNoDecisionSuccessors": 10,
+    "supersededP13cWithheldOther": 1,
+    "unmigratedSoloCo1NewBacklog": 117,
+    "unmigratedSoloZeroEngineChangeTop20": [
+      {
+        "legacyUnitId": "P2:thien_dong:phu_the:1",
+        "successorUnitId": "P2:thien_dong:phu_the:6",
+        "starId": "thien_dong",
+        "palace": "phu_the",
+        "line": 582,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 8,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 0,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:thai_duong:huynh_de:1",
+        "successorUnitId": "P2:thai_duong:huynh_de:4",
+        "starId": "thai_duong",
+        "palace": "huynh_de",
+        "line": 556,
+        "valence": "NEUTRAL",
+        "tetEmptyMajor": 2,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 28,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:thien_tuong:tai_bach:2",
+        "successorUnitId": "P2:thien_tuong:tai_bach:8",
+        "starId": "thien_tuong",
+        "palace": "tai_bach",
+        "line": 648,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 2,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 0,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:thien_luong:huynh_de:1",
+        "successorUnitId": "P2:thien_luong:huynh_de:4",
+        "starId": "thien_luong",
+        "palace": "huynh_de",
+        "line": 565,
+        "valence": "MIXED",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 2,
+        "tetNotEval": 28,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:liem_trinh:phuc_duc:8",
+        "successorUnitId": "P2:liem_trinh:phuc_duc:9",
+        "starId": "liem_trinh",
+        "palace": "phuc_duc",
+        "line": 797,
+        "valence": "MIXED",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 2,
+        "tetNotEval": 0,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:pha_quan:quan_loc:6",
+        "successorUnitId": "P2:pha_quan:quan_loc:9",
+        "starId": "pha_quan",
+        "palace": "quan_loc",
+        "line": 754,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 2,
+        "tetNotEval": 0,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:thai_duong:tat_ach:2",
+        "successorUnitId": "P2:thai_duong:tat_ach:3",
+        "starId": "thai_duong",
+        "palace": "tat_ach",
+        "line": 667,
+        "valence": "UNFAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 40,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:vu_khuc:tat_ach:1",
+        "successorUnitId": "P2:vu_khuc:tat_ach:6",
+        "starId": "vu_khuc",
+        "palace": "tat_ach",
+        "line": 668,
+        "valence": "UNFAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 32,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:thien_luong:tai_bach:1",
+        "successorUnitId": "P2:thien_luong:tai_bach:5",
+        "starId": "thien_luong",
+        "palace": "tai_bach",
+        "line": 649,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 30,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:thien_phu:dien_trach:1",
+        "successorUnitId": "P2:thien_phu:dien_trach:6",
+        "starId": "thien_phu",
+        "palace": "dien_trach",
+        "line": 773,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 28,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:thai_duong:thien_di:1",
+        "successorUnitId": "P2:thai_duong:thien_di:4",
+        "starId": "thai_duong",
+        "palace": "thien_di",
+        "line": 690,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 26,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:pha_quan:thien_di:1",
+        "successorUnitId": "P2:pha_quan:thien_di:3",
+        "starId": "pha_quan",
+        "palace": "thien_di",
+        "line": 701,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 24,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:thien_tuong:tu_tuc:1",
+        "successorUnitId": "P2:thien_tuong:tu_tuc:4",
+        "starId": "thien_tuong",
+        "palace": "tu_tuc",
+        "line": 618,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 24,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:tu_vi:huynh_de:1",
+        "successorUnitId": "P2:tu_vi:huynh_de:5",
+        "starId": "tu_vi",
+        "palace": "huynh_de",
+        "line": 554,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 24,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:tu_vi:tat_ach:1",
+        "successorUnitId": "P2:tu_vi:tat_ach:6",
+        "starId": "tu_vi",
+        "palace": "tat_ach",
+        "line": 665,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 24,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:cu_mon:dien_trach:5",
+        "successorUnitId": "P2:cu_mon:dien_trach:9",
+        "starId": "cu_mon",
+        "palace": "dien_trach",
+        "line": 776,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 20,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:cu_mon:tai_bach:5",
+        "successorUnitId": "P2:cu_mon:tai_bach:7",
+        "starId": "cu_mon",
+        "palace": "tai_bach",
+        "line": 647,
+        "valence": "UNFAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 20,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:pha_quan:no_boc:1",
+        "successorUnitId": "P2:pha_quan:no_boc:5",
+        "starId": "pha_quan",
+        "palace": "no_boc",
+        "line": 726,
+        "valence": "FAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 20,
+        "tetUnresPeer": 0
+      },
+      {
+        "legacyUnitId": "P2:cu_mon:phu_the:5",
+        "successorUnitId": "P2:cu_mon:phu_the:7",
+        "starId": "cu_mon",
+        "palace": "phu_the",
+        "line": 587,
+        "valence": "UNFAVOURABLE",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 0,
+        "tetUnresPeer": 8
+      },
+      {
+        "legacyUnitId": "P2:vu_khuc:phu_the:3",
+        "successorUnitId": "P2:vu_khuc:phu_the:7",
+        "starId": "vu_khuc",
+        "palace": "phu_the",
+        "line": 581,
+        "valence": "MIXED",
+        "tetEmptyMajor": 0,
+        "tetEmptyTier1": 0,
+        "tetNotEval": 0,
+        "tetUnresPeer": 8
+      }
+    ],
+    "p2BrDnDeferredToBatch5": [
+      {
+        "legacyUnitId": "P2:thai_duong:no_boc:1",
+        "successorUnitId": "P2:thai_duong:no_boc:5",
+        "tetNotEval": 46,
+        "tetUnresPeer": 22
+      },
+      {
+        "legacyUnitId": "P2:thai_duong:no_boc:2",
+        "successorUnitId": "P2:thai_duong:no_boc:6",
+        "tetNotEval": 46,
+        "tetUnresPeer": 22
+      },
+      {
+        "legacyUnitId": "P2:thai_duong:tai_bach:1",
+        "successorUnitId": "P2:thai_duong:tai_bach:5",
+        "tetNotEval": 46,
+        "tetUnresPeer": 0
+      }
+    ]
+  },
+  "pending10P13cSuccessors": [
+    {
+      "unitId": "P2:tham_lang:dien_trach:5",
+      "legacy": "P2:tham_lang:dien_trach:1",
+      "legacyPub": "released",
+      "legacyNotEval": 32,
+      "legacyUnresPeer": 0,
+      "legacyEmptyMajor": 0,
+      "wave14B0Disposition": "AI_REJECTED",
+      "reviewSession": "b8129e63-a01a-421d-bb0d-328826620b39"
+    },
+    {
+      "unitId": "P2:cu_mon:tat_ach:4",
+      "legacy": "P2:cu_mon:tat_ach:1",
+      "legacyPub": "released",
+      "legacyNotEval": 32,
+      "legacyUnresPeer": 0,
+      "legacyEmptyMajor": 2,
+      "wave14B0Disposition": "AI_REJECTED",
+      "reviewSession": "b8129e63-a01a-421d-bb0d-328826620b39"
+    },
+    {
+      "unitId": "P2:thai_am:tat_ach:2",
+      "legacy": "P2:thai_am:tat_ach:1",
+      "legacyPub": "released",
+      "legacyNotEval": 0,
+      "legacyUnresPeer": 12,
+      "legacyEmptyMajor": 0,
+      "wave14B0Disposition": "AI_REJECTED",
+      "reviewSession": "b8129e63-a01a-421d-bb0d-328826620b39"
+    },
+    {
+      "unitId": "P2:that_sat:no_boc:3",
+      "legacy": "P2:that_sat:no_boc:1",
+      "legacyPub": "released",
+      "legacyNotEval": 20,
+      "legacyUnresPeer": 0,
+      "legacyEmptyMajor": 4,
+      "wave14B0Disposition": "AI_REJECTED",
+      "reviewSession": "b8129e63-a01a-421d-bb0d-328826620b39"
+    },
+    {
+      "unitId": "P2:thien_dong:tat_ach:3",
+      "legacy": "P2:thien_dong:tat_ach:1",
+      "legacyPub": "released",
+      "legacyNotEval": 0,
+      "legacyUnresPeer": 0,
+      "legacyEmptyMajor": 0,
+      "wave14B0Disposition": "AI_REJECTED",
+      "reviewSession": "b8129e63-a01a-421d-bb0d-328826620b39"
+    },
+    {
+      "unitId": "P2:tham_lang:huynh_de:5",
+      "legacy": "P2:tham_lang:huynh_de:1",
+      "legacyPub": "released",
+      "legacyNotEval": 36,
+      "legacyUnresPeer": 0,
+      "legacyEmptyMajor": 0,
+      "wave14B0Disposition": "AI_REJECTED",
+      "reviewSession": "df3c2fb2-3213-4e72-b781-219b7b48ec91"
+    },
+    {
+      "unitId": "P2:tham_lang:tu_tuc:5",
+      "legacy": "P2:tham_lang:tu_tuc:1",
+      "legacyPub": "released",
+      "legacyNotEval": 20,
+      "legacyUnresPeer": 0,
+      "legacyEmptyMajor": 0,
+      "wave14B0Disposition": "AI_REJECTED",
+      "reviewSession": "df3c2fb2-3213-4e72-b781-219b7b48ec91"
+    },
+    {
+      "unitId": "P2:thien_tuong:phuc_duc:4",
+      "legacy": "P2:thien_tuong:phuc_duc:1",
+      "legacyPub": "released",
+      "legacyNotEval": 0,
+      "legacyUnresPeer": 0,
+      "legacyEmptyMajor": 0,
+      "wave14B0Disposition": "AI_REJECTED",
+      "reviewSession": "df3c2fb2-3213-4e72-b781-219b7b48ec91"
+    },
+    {
+      "unitId": "P2:that_sat:phu_mau:2",
+      "legacy": "P2:that_sat:phu_mau:1",
+      "legacyPub": "released",
+      "legacyNotEval": 0,
+      "legacyUnresPeer": 0,
+      "legacyEmptyMajor": 0,
+      "wave14B0Disposition": "AI_REJECTED",
+      "reviewSession": "df3c2fb2-3213-4e72-b781-219b7b48ec91"
+    },
+    {
+      "unitId": "P2:thien_co:tu_tuc:9",
+      "legacy": "P2:thien_co:tu_tuc:7",
+      "legacyPub": "released",
+      "legacyNotEval": 0,
+      "legacyUnresPeer": 0,
+      "legacyEmptyMajor": 0,
+      "wave14B0Disposition": "AI_REJECTED",
+      "reviewSession": "df3c2fb2-3213-4e72-b781-219b7b48ec91"
+    }
+  ],
+  "wave14B1ExecutionSummary": {
+    "wave14B0Pending10Disposition": "10/10 REJECTED (AI_REJECTED, kept WITHHELD, zero shortcuts)",
+    "batch4CohortId": "major-p14b1-co1-nonnet",
+    "batch4ApprovedReleased": 20,
+    "batch4LegacyAtomicallyRetired": 20,
+    "remainingSoloBacklogAfterBatch4": 97
+  },
+  "remainingSoloBacklogCount": 117
+}

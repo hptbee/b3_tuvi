@@ -421,15 +421,15 @@ export function majorCompletionPendingDecisions(raw){
     const b=raw?.blockers??[];
     if(!Array.isArray(b))fail('MAJOR_COMPLETION_BLOCKERS_INVALID');
     if(raw.encodeStatus!=='READY_PENDING_DECISION')return [];
-    // The 69 clean-slate CO1 non-netting rows have separately pinned raw
-    // identities in precisely these three reviewed-source families. Only
+    // The 89 clean-slate CO1 non-netting rows have separately pinned raw
+    // identities in precisely these four reviewed-source families. Only
     // an exact digest in one of them reaches the already-existing CO1
     // allowlist; other major-completion units retain their frozen keys.
     // This does not activate any key or make a WITHHELD record public.
     const co1Family=b.includes(DK.CO1_OPPOSING_NONNET)
         ? majorCompletionFamily(raw?.unitId,reviewedDigest(raw)) : null;
     const exactCo1=co1Family?.sourceKind==='MAJOR_CT13_EXPLICIT'
-        && ['major-p13c1-co1-nonnet','major-p13c2-co1-nonnet','major-p13c3-co1-nonnet'].includes(co1Family.id);
+        && ['major-p13c1-co1-nonnet','major-p13c2-co1-nonnet','major-p13c3-co1-nonnet','major-p14b1-co1-nonnet'].includes(co1Family.id);
     const allow=exactCo1 ? MAJOR_COMPLETION_CO1_NONNET_REACHABLE_DECISION_KEYS
         : (raw?.starId==='thai_duong'&&P2BR_DN_EXT_PALACES.includes(raw?.palace))
             ? [...MAJOR_COMPLETION_REACHABLE_DECISION_KEYS,DK.OD_P2BR_DN_TY_NGO_3PAL_01]
