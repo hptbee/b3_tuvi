@@ -206,9 +206,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Inventory five prior drafts and two revisions, 24 pairs/40 transformations/7 empty/top50; identify exact remaining conditions and advance.
 - verification: Exact digest/source/registry joins with source and authoring lanes.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Five prior drafts, two revisions, source gaps and full 2,662 NE joined; 28 inactive packages. continuation-authoring.md; continuation-coverage.md.
+- blocker: none within evidenced scope
 
 ### P15W01-T04: Architecture and capability inventory
 - depends_on: []
@@ -219,9 +219,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Inventory reusable schemas, source/data builders, evaluator, selection, measurement, editorial/review; reuse before new modules.
 - verification: Inspect accepted code contracts and existing tools.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Reused installed caster, existing unbound evaluator and both editorial validators, strict public API/DTO, matched vector receipt, canonical ledger and artifact; no new framework. continuation-engineering.md.
+- blocker: none within evidenced scope
 
 ### P15W01-T05: Coverage baseline reconciliation
 - depends_on: []
@@ -245,9 +245,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Prioritize opportunity by unique group impact, available direct evidence, complexity, viable scope and risk; move authoring before documentation.
 - verification: Evidence-bound nonadditive work queue.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Prioritized new 1870 Phủ source and residual Đồng/Phủ, then source-specific major and family proposals; no additive overlap claims. continuation-sources.md; continuation-coverage.md.
+- blocker: none within evidenced scope
 
 ### P15W02-T07: Chinese primary source discovery
 - depends_on: []
@@ -258,9 +258,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Locate traceable Chinese primary editions via institution catalog/actual facsimile, alternate titles, exact locators and genealogy.
 - verification: Actual accessed pages and passage limits; differentiate catalog/scan/text.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Actual dated 1870 Quanji images inspected, including previously unavailable folios; one physical witness, rights/authentication unchanged. continuation-sources.md.
+- blocker: none within evidenced scope
 
 ### P15W02-T08: Vietnamese source discovery
 - depends_on: []
@@ -271,9 +271,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Locate Vietnamese authored/translated manuscripts and publications, lineage, exact passage/rights; distinguish secondary and derivative.
 - verification: Actual institutional/primary records and accessible passage.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: Actual Nôm R.293 images and institutional Hán/Nôm inventories inspected; no exact reliable target clause. continuation-sources.md.
+- blocker: Expert Nôm reading and institution permissions.
 
 ### P15W02-T09: Major combination sources
 - depends_on: []
@@ -284,9 +284,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Find direct pair clauses for Mệnh/Quan/Tài, exact grade, cohost, support/exclusion; deduplicate against digest-bound registry.
 - verification: Exact source span and current existing counterparts; draft only with contribution.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: J3:310/321/432/433/523/560–562 and corresponding historical comparisons; explicitly distinct propositions and gaps. continuation-authoring.md.
+- blocker: none within evidenced scope
 
 ### P15W02-T10: Female and relationship sources
 - depends_on: []
@@ -297,9 +297,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Find female, Phu/Tử/Phúc/Thân clauses with exact gender scope and direct host; no male-to-female invention.
 - verification: Compare source and modern attributed interpretation; track separate host.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: J2:194/195/265, J3:333/363, 1870 female Vũ; bounded omissions, no transferable qualifiers. continuation-authoring.md; continuation-sources.md.
+- blocker: none within evidenced scope
 
 ### P15W02-T11: Formation and interaction sources
 - depends_on: []
@@ -310,9 +310,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Investigate formations, supporting stars, natal Tứ Hóa, brightness and exact geometry; distinguish source versus technical.
 - verification: Pinned passages, existing geometry and catalog/authority; no generic score.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Six interaction proposals, exact source hashes, Quanji and Ming headwords; no invented formation. continuation-authoring.md; continuation-adjudication.md.
+- blocker: none within evidenced scope
 
 ### P15W02-T12: Edition and source genealogy
 - depends_on: [P15W02-T07, P15W02-T08]
@@ -323,9 +323,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Construct witness genealogy; distinguish prints/reprints, transcription/translation/OCR and material variants.
 - verification: Bibliographic source and publication relationship with uncertainty.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: One 1870 witness, same-print holdings/mirrors distinguished; W1 duplicate, Vietnamese copies not independent votes. continuation-sources.md.
+- blocker: Actual textual genealogy/authentication not established.
 
 ### P15W02-T13: Source admissibility analysis
 - depends_on: [P15W02-T07, P15W02-T08, P15W02-T09, P15W02-T10, P15W02-T11]
@@ -336,9 +336,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: For each promising source record access/edition/locator/authentication/rights/project decision and minimum gate.
 - verification: No unauthorized distribution; exact admission vs availability.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Institution usage terms, exact status and blocked admission mapped; no grant inferred. continuation-sources.md.
+- blocker: none within evidenced scope
 
 ### P15W02-T14: Source discovery exhaustion check
 - depends_on: [P15W02-T07, P15W02-T08]
@@ -349,9 +349,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Exhaust bounded alternate title/scripts/editions and checks for high impact units; report access failures and what remains.
 - verification: Actual successful/unsuccessful routes; no absence inference.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Bounded actual Chinese, Vietnamese and modern publisher routes exhausted; exact missing access and further expert routes documented. continuation-sources.md.
+- blocker: none within evidenced scope
 
 ### P15W03-T15: J2 and J3 edition conflicts
 - depends_on: []
@@ -362,9 +362,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Reconcile J3:562, J2:265/194, adjacent Tham/Liêm, Lương/Điền, Cự/Cơ Nô; preserve accepted REVISIONS-92.
 - verification: Compare exact text genealogy, independent source links, scope and decisions.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: New 1870 adverse Phủ clause; two field-only proposals and J3 compound limits; source comparison independently checked. continuation-adjudication.md.
+- blocker: Exact syntax and admitted source/reviewer decision.
 
 ### P15W03-T16: Brightness and day/night adjudication
 - depends_on: []
@@ -375,9 +375,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Investigate M-only/MV, DN boundary, missing hour/brightness invalidity; distinguish source holds from bug.
 - verification: Source/contract and targeted controls; no guessed MATCH.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: Dương Dần–Ngọ static grades, actual gate/host controls; day/night distinction remains. continuation-adjudication.md.
+- blocker: Accepted scope/brightness and day/night authority.
 
 ### P15W03-T17: Cohost and compound semantics
 - depends_on: []
@@ -388,9 +388,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Resolve cohost, reciprocal, compound Tài/Điền, support/exclusions as necessary/sufficient/open; no context transfer.
 - verification: Source and exact predicate consequences; proposed vs adopted.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: J3:560 OR separated from adjacent triple/compound, 1870 Phủ group and Vũ Tài/Điền not extrapolated. continuation-adjudication.md.
+- blocker: Exact encounter/compound and cohost scope.
 
 ### P15W03-T18: Tứ Hóa disagreements
 - depends_on: []
@@ -401,9 +401,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Compare four disputed Tứ Hóa entries by edition/school/stem/natal; no table replacement.
 - verification: Profile matrix and actual policy controls, exact hold or ruling.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: 36/40 common; actual dated 1870 rows corroborate common historical readings, four disputes retained. continuation-adjudication.md.
+- blocker: No admitted profile or independent textual genealogy.
 
 ### P15W03-T19: Gender and historical context
 - depends_on: []
@@ -414,9 +414,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Classify explicitly male/female/neutral/historical/ambiguous propositions; modern attributed prose preserving source.
 - verification: Gender constraints and positive/negative/unknown checks.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Five gender/grade adverse-peer arms, explicit separate source editions and non-deterministic Vietnamese prose. continuation-authoring.md.
+- blocker: none within evidenced scope
 
 ### P15W03-T20: Decision resolution and admission
 - depends_on: [P15W03-T15, P15W03-T16, P15W03-T17, P15W03-T18, P15W03-T19]
@@ -427,9 +427,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Exact proposed rulings with evidence quality, authority, predicate/interpretation impact/tests; undertake eligible admission only, never fabricate.
 - verification: Independent review and existing policy; exact blockers.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: BLOCKED_AUTHORITY
+- evidence: Proposed evidence-backed rulings, reviewer receipt registry checked, no actual operational Astra or fresh Carbon receipts. continuation-adjudication.md.
+- blocker: Actual domain authority, required rights/authentication and independent review.
 
 ### P15W04-T21: Mệnh combinations
 - depends_on: []
@@ -440,9 +440,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Author directly supported nonduplicate Mệnh combinations with authentic predicates and development witnesses.
 - verification: Natural Vietnamese core, condition, strengths/limits and adverse meaning, exact source.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: Mệnh Cơ/Lương, Cự/Cơ Mão/Dậu, Dương Kỵ, Xương/Vũ authored; actual scoped condition witnesses. continuation-authoring.md.
+- blocker: Admitted source/operand and review.
 
 ### P15W04-T22: Quan Lộc combinations
 - depends_on: []
@@ -453,9 +453,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Author supported Quan combinations with practical source-attributed meaning and exact qualifications.
 - verification: Source span and no same-pair reciprocal invention; positive/negative.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: Dương/Xương Quan draft, positive/negative/source guard verified. continuation-inactive-drafts.json.
+- blocker: Unresolved qualifier and admission.
 
 ### P15W04-T23: Tài Bạch combinations
 - depends_on: []
@@ -466,9 +466,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Author supported Tài pair interpretations without deterministic investment/financial guarantees.
 - verification: Direct source, applicability/exclusion and no age or grade inference.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: J3:560 two alternative hosts and J3:562 source-bound compound proposal; exact guarded structural controls. continuation-inactive-drafts.json.
+- blocker: Compound/host scope and admission.
 
 ### P15W04-T24: Mệnh–Tài–Quan synthesis
 - depends_on: [P15W02-T09]
@@ -479,9 +479,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Investigate Mệnh–Tài–Quan direct relationships; author only justified synthesis, otherwise keep separate contributions.
 - verification: Exact source direct relationship, no concatenation or netting.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: J3:523 narrow synthesis proposal, no invented anchor/three-palace predicate. continuation-authoring.md.
+- blocker: Accepted anchor and relation definition.
 
 ### P15W04-T25: Female and Phu Thê interpretations
 - depends_on: []
@@ -492,9 +492,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Advance two prior female research units and Đồng/Phu residual, gender qualifications, relationship source; author conditional where supported.
 - verification: Exact source predicate and peer closure; no unsupported gender expansion.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: Five female arms plus Tham/Xương/Khúc spouse proposal; actual 168 diagnostic placements, three candidate cohosts. continuation-authoring.md.
+- blocker: Exact female inherited-scope qualifier, source and editorial admission.
 
 ### P15W04-T26: Tử Tức, Phúc Đức and Thân
 - depends_on: []
@@ -505,9 +505,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Author direct Tử Tức/Phúc/Thân host coverage with attribution, no deterministic fertility; compare host and actual placement.
 - verification: Source-backed conditional content and exact limitations.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: Âm/Cơ child existing inventory, Phúc Xương/Khúc refinement, no admissible separate Thân host. continuation-authoring.md.
+- blocker: Count/formation, exact Thân source and admission.
 
 ### P15W04-T27: Formation and supporting-star meaning
 - depends_on: []
@@ -518,9 +518,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Author nonduplicate formation/supporting/natal Tứ Hóa interactions if direct; existing schema and no activation without authority.
 - verification: Source span, relation, grade, exceptions and witnesses.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: Six interaction editorials, existing structural control and all-local impossibilities; never net or suppress. continuation-authoring.md.
+- blocker: Explicit cohost/zone/group scope and source admission.
 
 ### P15W04-T28: Editorial completion and implementation
 - depends_on: [P15W04-T21, P15W04-T22, P15W04-T23, P15W04-T24, P15W04-T25, P15W04-T26, P15W04-T27]
@@ -531,9 +531,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Investigate at least 20 promising opportunities total, advance five prior proposals and two revisions, complete prose, predicates/exclusions/review/admission if eligible; no fabricated quota.
 - verification: Track exact stage per opportunity; independent review and existing gate.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: 28 unique inactive packages pass both field validators; two digest-bound field-only revisions; no official ID. continuation-inactive-drafts.json.
+- blocker: Actual admitted predicates, receipts and production integration.
 
 ### P15W05-T29: Seven major-empty group investigation
 - depends_on: []
@@ -544,9 +544,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Individually trace all seven verified distinct major-empty groups and 10 raw members, group anonymous keys only.
 - verification: Exact live selections and overlap; actual cause per group.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Seven anonymous groups, 10 raw matches, 44 NE and 96 NA, exact tier/host breakdown. continuation-coverage.md.
+- blocker: none within evidenced scope
 
 ### P15W05-T30: Tier1-empty investigation
 - depends_on: []
@@ -557,9 +557,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Trace remaining Tier1-empty group, distinguish absent eligible content, facts, source/authority and valid not-applicable.
 - verification: Actual Tier1 path and anonymous evidence.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: T01 distinct 2 female raw, 16 occupied NE; two Tier2, ten Tier3 and 77 support per raw, no clean Tier1. continuation-coverage.md.
+- blocker: none within evidenced scope
 
 ### P15W05-T31: Thiên Đồng / Phu Thê
 - depends_on: []
@@ -570,9 +570,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Assess six actual Đồng/Phu residual groups, overlap and source/legitimate predicate; no duplicate Phase14 CO1.
 - verification: Actual trace and accepted contextual scope.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: Six Đồng/Phu groups, eight raw NE; existing Anti-owned CO1 path, no duplication. continuation-coverage.md.
+- blocker: Accepted CO1, source context; no unmerged Anti dependency.
 
 ### P15W05-T32: Thiên Phủ / Huynh Đệ
 - depends_on: []
@@ -583,9 +583,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Assess four Phủ/Huynh residual groups, current source/unit/peer/facts and selection.
 - verification: Actual exact unit path and source limit.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: Four Phủ/Huynh groups, actual new 1870 adverse text and proposed wording. continuation-sources.md.
+- blocker: Syntax, group/zone and source admission.
 
 ### P15W05-T33: Alternative valid coverage paths
 - depends_on: []
@@ -596,9 +596,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Seek other valid major/support/Thân/formation coverage paths per empty group, no filler.
 - verification: Real relevant selection/evidence, nonadditive opportunity.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Actual residual support/Tier2/Tier3 and non-additive alternate candidates traced; no generic fallback. continuation-coverage.md.
+- blocker: none within evidenced scope
 
 ### P15W05-T34: Implement and verify recovery
 - depends_on: [P15W05-T29, P15W05-T30, P15W05-T31, P15W05-T32, P15W05-T33]
@@ -609,9 +609,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Implement justified available recoveries, paired measure if changed, honest per-group outcome classification.
 - verification: No forced 7/7, source/authority/technical separate.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: BLOCKED_AUTHORITY
+- evidence: No admissible recovery unit; explicit blockers found; no simulated gain. continuation-coverage.md.
+- blocker: Actual domain/source/editorial admission.
 
 ### P15W06-T35: Full primary-slot classification
 - depends_on: []
@@ -622,9 +622,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Classify all 2662 NE priority slots using prior exact vectors and only necessary trace executions; star/palace/placement/grade/condition/authority.
 - verification: Complete population and exclusive category reconciliation, no personal records.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: 2,662/2,662 exact primary NE slots; 150 cells/337 groups, zero errors/unclassified. continuation-coverage.md.
+- blocker: none within evidenced scope
 
 ### P15W06-T36: Top 50 deep investigation
 - depends_on: []
@@ -635,9 +635,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Reconcile top50 1472 incidence vs 50 representative traces, verify group-wide mechanisms without extrapolation.
 - verification: Actual per-slot cause where possible; no invented shared cause.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Top50 exact primary observed-gate category counts and overlapping tag audit; 40/50 mixed. continuation-coverage.md.
+- blocker: none within evidenced scope
 
 ### P15W06-T37: Long-tail investigation
 - depends_on: []
@@ -648,9 +648,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Inspect remaining 1190 NE slots, cluster source/fact/predicate/selection gaps; investigate technical issues.
 - verification: Actual applicable evidence, mutually exclusive primary labels.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: 100 long-tail cells and all primary occupied residual slots traced, exact totals. continuation-coverage.md.
+- blocker: none within evidenced scope
 
 ### P15W06-T38: Cross-cutting technical defects
 - depends_on: []
@@ -661,9 +661,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Find demonstrated cross-cutting technical defects, minimal existing logic fixes and exact near-miss; preserve fail-closed.
 - verification: Actual repro + proposed patch, no overengineering.
-- status: IN_PROGRESS
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: NOT_APPLICABLE_WITH_EVIDENCE
+- evidence: Actual runtime residual classification and strict public API found no new technical defect; four previous fixes retained. continuation-engineering.md.
+- blocker: No evidence to justify additional engine changes.
 
 ### P15W06-T39: Residual decomposition
 - depends_on: [P15W06-T35, P15W06-T36, P15W06-T37, P15W06-T38]
@@ -674,9 +674,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Reconcile primary mutually exclusive category totals to NE denominator; secondary overlaps separate, correctly non-applicable not NE.
 - verification: Actual measured sum and exact uncertainty; no manipulation.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: 570 owner hold, 1,520 source operand, 46 peer, 434 convention, 92 reading/grade/scope; mutually exclusive primary categories. continuation-coverage.md.
+- blocker: none within evidenced scope
 
 ### P15W07-T40: Knowledge data integration
 - depends_on: [P15W03-T20, P15W04-T28]
@@ -687,9 +687,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Integrate eligible knowledge in current schema only; inactive proposals outside active loader; never activate unsupported content.
 - verification: Exact eligibility/review, targeted schema and no official fake.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: BLOCKED_AUTHORITY
+- evidence: Inactive field-validated planning data only; no official/canonical ID, ledger or artifact mutation. continuation-inactive-drafts.json.
+- blocker: Actual authority and source approval required.
 
 ### P15W07-T41: Predicate and runtime implementation
 - depends_on: [P15W06-T38]
@@ -700,9 +700,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Implement validated predicate/runtime defects with minimal modifications and positive/negative/near-miss and regression.
 - verification: Targeted actual tests and independent review.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: NOT_APPLICABLE_WITH_EVIDENCE
+- evidence: 18/18 existing unbound geometry/near-miss/guard controls, no code defect or authorized new predicate. continuation-engineering.md.
+- blocker: Do not wire unadmitted conditions.
 
 ### P15W07-T42: Selection and rendering verification
 - depends_on: [P15W07-T40, P15W07-T41]
@@ -713,9 +713,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Verify identity/input/predicate/selection/served/renderer/disclosure/duplicate preservation; no prose parity from vector equality.
 - verification: Exact affected actual entrypoint/DTO and scoped UI test if needed.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: 46 HTTP 200/no-store, 12/12 strict chart and 34/34 single normalizer; 38 items /17 exact canonical identities, 0 mismatches; no actual React DOM replay. continuation-engineering.md.
+- blocker: No active new rule to render; full DOM/release acceptance deferred.
 
 ### P15W07-T43: Matched development measurement
 - depends_on: [P15W07-T40, P15W07-T41]
@@ -726,9 +726,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Compare accepted vs final and prior measured Phase15 if meaningful, 624+96 once when relevant dependencies changed; include served identities/transition and tier/female/host.
 - verification: Reuse 12 exact old digests if unchanged; actual paired measurement otherwise.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Protected runtime/canonical bytes unchanged; original exact 624+96 12/12 paired vectors still valid, new targeted live probes verify residuals. Zero actual transitions/gain/loss. continuation-engineering.md; tet-comparison.md.
+- blocker: none within evidenced scope
 
 ### P15W07-T44: Regression and generalization
 - depends_on: [P15W07-T41]
@@ -739,9 +739,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Generalize beyond Tết using permitted small fixtures; no hardcode, universal matches, gender/grade expansion or severe runtime regression.
 - verification: Targeted regression, immutable released artifact/ledger.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Prior 34 targeted tests unchanged; new 18/18 guarded geometry and scoped API/field checks; no sealed/full suite. continuation-engineering.md.
+- blocker: none within evidenced scope
 
 ### P15W08-T45: Independent domain and editorial review
 - depends_on: [P15W04-T28]
@@ -752,9 +752,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Independent source/domain/editorial fidelity, edition, gender, exclusions, duplication, rights, authority; no official approval claim.
 - verification: Exact artifact and source review/remediate.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Independent research/editorial source and field review after remediation PASS, not official domain/editorial reviewer attestations. continuation-sources.md; continuation-authoring.md.
+- blocker: Official authorization/separate receipts remain blocked.
 
 ### P15W08-T46: Independent engineering review
 - depends_on: [P15W07-T41]
@@ -765,9 +765,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Independent review complete original+W scope, correctness, reuse, mutation, efficiency and no duplicate infra; remove unnecessary complexity only when evidence permits.
 - verification: Review changed scope, targeted security/performance if warranted.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: Independent engineering/security/privacy review: no production change or new defect; 18 structural controls and strict actual DTO; scoped draft advancement only. continuation-engineering.md.
+- blocker: none within evidenced scope
 
 ### P15W08-T47: Remediation and targeted verification
 - depends_on: [P15W08-T45, P15W08-T46]
@@ -778,9 +778,9 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: Remediate confirmed findings, target tests and native B3 ledger/evidence; no fabricated receipts, delta review.
 - verification: Actual review evidence and final scoped B3.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: VERIFIED
+- evidence: All actionable scoped source/editorial findings fixed; final independent review PASS, both validators 28/28; protected code unchanged. continuation-inactive-drafts.json.
+- blocker: none within evidenced scope
 
 ### P15W08-T48: Final reconciliation and PR update
 - depends_on: [P15W05-T34, P15W06-T39, P15W07-T42, P15W07-T43, P15W07-T44, P15W08-T47]
@@ -791,10 +791,14 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 - acceptance_criteria:
   - AC1: 57 task reconciliation, latest main, exact remote head, compact evidence, no handoff/merge/release. Update prior HANDOFF historical marker only.
 - verification: B3 plan/check/ledger, final diff and PR metadata.
-- status: TODO
-- evidence: Pending actual lane evidence; no unverifiable PASS.
-- blocker: Not yet established; determine from actual evidence, not blanket authority hold.
+- status: PARTIAL
+- evidence: 57 tasks reconciled; final exact remote/head/B3 receipt to be checked separately after this status document is pushed.
+- blocker: Final exact-head confirmation recorded in PR body; no release/merge.
 
 ## Historical Batch 7–14 scoped verdict (preserved; not terminal under new Owner directive)
 
 All nine logical tasks across eight batches received actual scoped work. Five implementation/measurement/integration tasks completed in draft; four research tasks completed evidence and drafts but remain activation-blocked (P15B08-01, B09-01, B11-01, B13-01). At that scoped checkpoint, no unstarted task in the prior bounded campaign; W01–W08 below restore the original wider objectives. Actual four engine correctness fixes, eight diagnostic tests, source review and matched development parity. No new registered, approved, released or served units, no asserted cross-school or source permission. The full release gates are deliberately not run or waived. See [handoff](phase15/HANDOFF.md).
+
+## Current continuation reconciliation
+
+BLOCKED_AUTHORITY: 3; NOT_APPLICABLE_WITH_EVIDENCE: 2; PARTIAL: 17; VERIFIED: 26. All 48 tasks have actual scoped evidence or a specific remaining blocker; none untouched. Status VERIFIED means only its stated scoped acceptance, not release eligibility. The four prior engine fixes remain the only production changes. No transfer to Anti, no merge, no Ready, further canonical activation requires actual authority/source and release gates. Exact final head/remote verification belongs in the Draft PR body (a commit cannot self-bind its own SHA).
