@@ -22,8 +22,32 @@ D kiểm tra 338 reporting groups (312 canonical keys), 169 nữ +169 nam, 15 ma
 
 A: [A-thai-duong.md](A-thai-duong.md) — 8 released cards vẫn nguyên vẹn, M-only và giờ trung gian chưa đủ authority; vế bất lợi Nô Bộc chưa có kết quả âm độc lập nhưng scope/quantifier chưa xác định. Không nhân bản bài cũ để tăng độ phủ. Xem điều kiện và witness đề xuất trong gói.
 
-B: [B-coverage.md](B-coverage.md) — 9 released cards, 2 conditional prose drafts (Cự Môn có nguy cơ trùng Phase13). C: [C-three-cell-source-audit.md](C-three-cell-source-audit.md) — 12 released cards, 1 conditional negative draft Thiên Lương/Tài, giữ xung đột cohost. Tổng 8 ô đã rà, 29 released cards đối chiếu, 4 bài DRAFT; 0 gói bài luận đủ điều kiện tích hợp ngay, không claim gain.
+B: [B-coverage.md](B-coverage.md) — 9 released cards, 2 conditional prose drafts (Cự Môn có nguy cơ trùng Phase13). C: [C-three-cell-source-audit.md](C-three-cell-source-audit.md) — 12 released cards, 1 conditional negative draft Thiên Lương/Tài, giữ xung đột cohost. Batch 1–2: 8 ô, 29 released cards, 4 bài DRAFT. Các batch đã được review độc lập; không claim gain.
 
-B3 native 2.9.9: worktree isolated PASS, research-only plan 5 units PLAN_OK, 3 baseline files EVIDENCE_FRESH; run riêng không đụng state Phase13. Review độc lập theo từng batch; B3 review không thay QA/editorial. Không chạy full suite, benchmark 50k, Docker, holdout, không claim runtime gain.
+B3 native 2.9.9: worktree isolated PASS, research-only plan v2/8 units PLAN_OK, 6 baseline/source/policy files EVIDENCE_FRESH; run riêng không đụng state Phase13. Review độc lập theo từng batch; B3 review không thay QA/editorial. Không chạy full suite, benchmark 50k, Docker, holdout, không claim runtime gain.
 
 Chi tiết bàn giao xem [HANDOFF.md](HANDOFF.md).
+
+
+## Bảy ô còn lại trong top 15
+
+| Ô | 50k slots lịch sử | Lane | Gói / trạng thái |
+|---|---:|---|---|
+| Tham Lang / Huynh Đệ | 2691 | A2 | [A2](A2-top15.md), NEEDS_DOMAIN_DECISION |
+| Thiên Đồng / Tài Bạch | 2596 | A2 | [A2](A2-top15.md), NO_CHANGE / NEEDS_DOMAIN_DECISION |
+| Thất Sát / Mệnh | 2580 | C2 | [C2](C2-top15.md), NEEDS_DOMAIN_DECISION, reuse research unit |
+| Tham Lang / Tử Tức | 2514 | C2 | [C2](C2-top15.md), READY_FOR_ANTI review only |
+| Phá Quân / Tài Bạch | 2483 | C2 | [C2](C2-top15.md), NEEDS_DOMAIN_DECISION |
+| Tham Lang / Điền Trạch | 2437 | B2 | [B2](B2-remaining.md), NEEDS_SOURCE / NEEDS_DOMAIN_DECISION |
+| Tử Vi / Huynh Đệ | 2399 | B2 | [B2](B2-remaining.md), NO_CHANGE / NEEDS_SOURCE |
+
+**Census cuối:** 15/15 ô, 56/56 exact existing released cards, 0 exact-cell artifact WITHHELD (các nghiên cứu chưa đăng ký không phải released/withheld), 8 bài dự thảo có vế nguồn (1 có nguy cơ trùng Phase13; 1 viết prose cho unit nghiên cứu cũ). Chỉ 1 gói Tham Lang/Tử Tức + Tử Vi tại Mão/Dậu có thể giao Anti xét tiếp; quyền nguồn/nguồn xác thực vẫn UNRESOLVED, chưa có review/approval chính thức, không có gói đủ điều kiện release. Các ô khác phải giữ nguyên phần chưa quyết định.
+
+Top15 historical Tết flags (đối chiếu đúng 338 reporting groups, không cộng control):
+- 4/15 major-empty groups (1 nữ, 8 inputs), tăng 2 nam so với union tám ô đầu; 2/2 Tier1-empty (1 nữ, 4 inputs), không thêm nhóm.
+- 15/20 weak groups (8 nữ, 20 inputs), tăng 8 nhóm (5 nữ, 10 inputs) so với tám ô đầu. Tier1-empty nằm trong weak.
+- Union toàn bộ ba inventory: 19 nhóm (9 nữ, 28 inputs), không đánh dấu chúng được cải thiện. Không flag nào trong 15 ô trùng cung an Thân còn thiếu Tier1. 7/8 nữ major-empty chưa có cờ từ top15, xem ưu tiên backlog D cho Anti. Applicability/gain UNKNOWN.
+
+Kiểm tra kỹ thuật thực chạy: 15/15 pure day/night controls, 14/14 p2PalaceBrightness sau restore dependencies, 6/6 Tet protocol; 432/432 bounded synthetic development casts, 4 witness cấu trúc; chưa có positive sạch, thử query live gặp AUTHORITY_V1_UNAVAILABLE (BLOCKED). Không biến no_applicable lúc boot lỗi thành kết quả. Xem [C2-witness](C2-witness.md). Independent reviewer đối chiếu toàn bộ 56 content digests, các source spans và D union; review kỹ thuật/fidelity không phải QA/editorial. Không chạy sealed holdout hoặc large benchmark.
+
+**Trạng thái bàn giao:** một draft PR riêng, không merge. Khi Phase13 vào main, so lại từng semantic key/digest, chỉ giữ delta mới. Không thay thế kế hoạch/CI/authority của Anti.

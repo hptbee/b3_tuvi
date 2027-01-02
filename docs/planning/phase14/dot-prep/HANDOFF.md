@@ -21,3 +21,29 @@ Cần ưu tiên Tết: Tham Lang/Tài Bạch (hai Tier1-empty historical flags),
 Batch 1: independent evidence/fidelity review (A SHA e5bd210a532acd45b19b093137cfdf257c75b4a7699af0e46b8756ae1298c6e5; D a95b4fe09b0e24dc06c89f5a956ba3694b3acdfc0c7672f4b6b2603f09982a44) không có finding chặn push draft. A thực chạy 15/15 control hàm độ sáng/ngày đêm: 12 branch, giờ thiếu, 2 M-only disagreement; không phải chart witnesses. D independent join khớp toàn bộ overlap. Review không phải domain/QA/editorial.
 
 Batch 2: B độc lập phát hiện thiếu qualifier nam lịch sử J2:586, đã sửa (SHA de25ecca1f893f5c977db1d9006b6f9054d3e279f7f0fa5b46f103278eb86546); C sửa digest :2, reviewer cuối SHA 6262b42b478841b46fc85c5bed04a61e586286b09676882808bad16270554d2f, không finding chặn draft. B/C 21/21 released digests; giữ authorial source/rights UNRESOLVED. Node22 targeted p2PalaceBrightness trước thiếu ajv; cài dependency từ cache riêng, chạy lại đúng test 14/14 PASS (2.428s), không phải test rule mới/chart witness. Không mở rộng authority.
+
+
+## Batch 3 — 7 ô còn lại
+
+| Draft key | Nguồn / tệp | Kiểm chứng / trạng thái | Khả năng áp dụng | Còn thiếu / điều kiện nhận | Tiếp nhận |
+|---|---|---|---|---|---|
+| A2.HD.THAML.SIX | J2:562, [A2](A2-top15.md) | DRAFT NEEDS_DOMAIN_DECISION | 4 weak (3F) flags lịch sử | Quantifier và host geometry của vế âm sáu sát | Anti domain/editorial |
+| A2 Thiên Đồng/Tài | J2:640,644, [A2](A2-top15.md) | NO_CHANGE / NEEDS_DOMAIN_DECISION | 3 male major-empty flags, union overlap | All 4 clauses authored; peer tail/reciprocal scope, không copy bài Thái Âm | Anti domain |
+| B2.TL.DT.MV-SOLO | J2:775,772, [B2](B2-remaining.md) | DUPLICATE / NEEDS_SOURCE | 2 male major-empty flags, union overlap | BR-MV pair planned; disputed character read, reciprocal Liêm conflict | Anti research/domain |
+| B2.TL.DT.HL-TAIL | J2:775, [B2](B2-remaining.md) | DRAFT NEEDS_DOMAIN_DECISION | UNKNOWN | Hỏa/Linh group and exact scope, mixed outcomes not netted | Anti domain/editorial |
+| B2.TV.HD.HOSTS | J2:554,562, [B2](B2-remaining.md) | NO_CHANGE / NEEDS_SOURCE | UNKNOWN | Direct Tử Vi/Thất Sát quote absent, tail scope and reciprocal counts | Anti research |
+| C2-TS-M-stem-seat | J2 Mệnh, [C2](C2-top15.md) | DRAFT NEEDS_DOMAIN_DECISION (existing research unit) | 1 male Tier1-empty flag already counted in B | D8 EX-DOMAIN sentence-arm decision (:08a, :16a), do not allocate duplicate | Anti domain |
+| C2-TL-TT-ziwei | J2:616,274, [C2](C2-top15.md) + [witness](C2-witness.md) | READY_FOR_ANTI only review; actual structural 432 cast / 4 controls | UNKNOWN; live query BLOCKED at authority boot | Clean actual positive, source/rights, exact CT13/P2-SETS applicability, independent QA/editorial | Anti research/domain/engineering |
+| C2-PQ-TB-tail-scope | J2, [C2](C2-top15.md) | NEEDS_DOMAIN_DECISION / NO_CHANGE | 4 weak flags (2F) | All seven clauses authored; tail overlap scope | Anti domain |
+
+Review E độc lập đã kiểm tra 56/56 existing exact-cell RELEASED digests và tất cả 6 lane files. Findings B male qualifier, B2 reciprocal locator 772, C malformed digest, C2 sibling authority đã sửa; whitespace-only sau review, không phát sinh claim. D all15 union independent confirmed: major 4/1F/8 inputs, Tier1 2/1F/4, weak 15/8F/20, union 19/9F/28; no host flags. C2 witness note independent check method and no personal data; thêm công thức synthetic reproducibility. Không có official editorial/QA/domain decision. 8 drafts, chỉ C2-TL-TT-ziwei đủ chuẩn đưa Anti vào vòng xét; chưa đủ release hoặc serve.
+
+## Năm việc Anti nên làm trước (không tự mở Phase14)
+
+1. **B.TL.TB.MV-SOLO:** reconcile successor đã có của Phase13 vì cả hai Tier1-empty historical group flags, xác định exact [M,V], cohost/peer/exclusion. Không tạo bản thứ hai.
+2. **C2-TL-TT-ziwei:** vế J2:616 chưa có direct card; xác minh nguồn, quyền áp dụng CT13 và local group, phục hồi authority boot trên main, tìm clean eligible witness (432 search chưa có), review chính thức. Đây là gói mới rõ nhất, không phải cải thiện Tết đã đo.
+3. **B.CM.DI.INTENSIFY / C-TL-TB-fall / C-TS-TT-scope:** cùng 2 empty-major nhóm, 1 nữ; reconcile B Phase13 candidate, chỉ mở exact negative/host source limbs khi đủ domain, không cộng 3 lần. Thiên Đồng/Tài và Tham Lang/Điền thêm 2 nhóm nam hợp nhất, chỉ xét source conflict thực.
+4. **A day/night and B2/A2 unresolved clauses:** 2 ô Thái Dương volume lớn; giữ 10 giờ trung gian, M-only unresolved; phân xử adverse-tail quantifier, source scope và reciprocal polarity trước authoring/encoding tiếp. Phu Thê near-miss cần giữ lời lịch sử từ góc nhìn nam, không tự thêm gender predicate.
+5. **Coverage after integration:** recheck latest main semantic keys vs this baseline, validate actual authoritative boot, use paired 624+96 manifest and comparator, female 169+male 169 and separate Thân overlay. 7 female major-empty not flagged, no top15 flag at thiếu Thân host; cân nhắc các ô backlog D có chứng cứ, không hardcode cohort. Chỉ tính gain khi actually released/served, giữ zero regression; không mở holdout trong đợt bàn giao này.
+
+Không chuyển draft này thành candidate hoặc approvals; nguồn xác thực/quyền unverified, không phân phối source text, không sửa runtime/registry/release. Root integration là một writer duy nhất, nhánh riêng chỉ dùng latest accepted main; không phụ thuộc PR Phase13 chưa merge.
