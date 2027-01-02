@@ -112,10 +112,10 @@ test('fixed input bytes and deterministic --check preserve historical artifacts'
 test('live V3 supporting release reconciles the exact Phase13 draft and accepted post-P12C artifact while keeping both frozen successors intact', () => {
   const inputs = readPinnedInputs();
   const liveText = fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8');
-  assert.equal(digest(liveText), '86eb59d57183a0bcbcfe68d08afc48e0221a4e7e549e1b03e41020775fadcb2f');
+  assert.equal(digest(liveText), 'd631a26264fcd744832bcd557edd06aeadb3c24dbc804e7ef5c85db998c44626');
   const liveRelease = JSON.parse(liveText);
   const ledgerText = fs.readFileSync(path.join(ROOT, 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'), 'utf8');
-  assert.equal(digest(ledgerText), 'b7e0dd9850279dc878773bd5fc0e393c66b55ec6227acb956181046378fc6f80');
+  assert.equal(digest(ledgerText), '9ba1af90bb5bee3d51b954a8810c6621c00f187337a91ad68f64721d98b7ed3b');
   assert.equal(liveRelease.derivedFrom.aiLedgerSha256, digest(ledgerText));
   const reconciled = reconcileLiveSupportingRelease(liveRelease, {
     wave19: inputs.wave19,
@@ -123,8 +123,8 @@ test('live V3 supporting release reconciles the exact Phase13 draft and accepted
     grid: inputs.grid,
     histRelease: inputs.release,
   });
-  assert.equal(digest(canonicalJson(liveRelease)), 'e8ddc4effb75888895479fefb5ab68e5aa77317eb86cb73233cafd0ff9337d7f');
-  assert.equal(reconciled.mode, 'RECONCILED_PHASE14B2_RELEASE_EXACT');
+  assert.equal(digest(canonicalJson(liveRelease)), '4c998c668e7132fb2417a12d5ebf4a4aad803e641bb9aacf0ae6d089af42ee85');
+  assert.equal(reconciled.mode, 'RECONCILED_PHASE14C1_RELEASE_EXACT');
   assert.equal(reconciled.historical.cells.length, 33);
   assert.equal(reconciled.historical.units, 34);
   assert.equal(reconciled.live.cells.length, 926);
