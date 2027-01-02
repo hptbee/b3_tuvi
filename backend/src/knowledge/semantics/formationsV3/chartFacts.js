@@ -2,6 +2,7 @@
 import { DIA_CHI } from '../../../engine/constants.js';
 import { normalizeChi } from '../../../engine/starNames.js';
 import { listCatalogStars } from '../../../engine/starCatalog.js';
+import { PALACE_FUNCTION_ORDER } from '../../../engine/palaceCatalog.js';
 
 const records = new WeakMap();
 const mainStarIds = listCatalogStars().filter(star => star.category === 'chinh_tinh').map(star => star.starId);
@@ -28,7 +29,13 @@ function factConflicts(chart) {
         }
         branches.add(branch);
         if (palace.functionId != null) {
-            if (functions.has(palace.functionId)) bad(`${at}.functionId`);
+            // Uniqueness alone allows an impossible permutation of the twelve function palaces.
+            // The canonical caster labels them in order from Mệnh; a missing synthetic role can
+            // stay unknown, but a present role at the wrong branch is a contradictory fact.
+            const offset = ((branch - menh) % 12 + 12) % 12;
+            if (functions.has(palace.functionId) || palace.functionId !== PALACE_FUNCTION_ORDER[offset]) {
+                bad(`${at}.functionId`);
+            }
             functions.add(palace.functionId);
         }
         if (palace.functionId === 'menh' && (branch !== menh || ++menhLabels > 1)) bad(`${at}.functionId`);

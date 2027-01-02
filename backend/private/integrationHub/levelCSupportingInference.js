@@ -652,7 +652,7 @@ function evaluateLevelCSupportingInferenceInternal(input, options = {}, internal
         return failClosedResult('REJECTED_RUNTIME_UNAVAILABLE', 'SUPPORTING_RUNTIME_UNAVAILABLE');
     }
 
-    const resolvedChart = resolveChartAndCertainty(plainInput);
+    const resolvedChart = internalCtx?.resolvedChart ?? resolveChartAndCertainty(plainInput);
     if (!resolvedChart.ok) {
         return failClosedResult('REJECTED_INVALID_CHART_OR_CALENDAR', resolvedChart.reasonCode);
     }
@@ -1055,9 +1055,10 @@ export async function evaluateLevelC139Batch(options = {}) {
     const preparedWitnessCache = new Map();
     for (const w of CATALOG.witnessCharts) {
         const cleanInput = { ...w.input, name: '' };
-        const cast = normalizedChartCastOf(cleanInput);
+        const resolvedChart = resolveChartAndCertainty({ birthInput: cleanInput });
+        const cast = resolvedChart.ok ? resolvedChart.cast : normalizedChartCastOf(cleanInput);
         const preparedChart = typeof v3Runtime.prepareCast === 'function' ? v3Runtime.prepareCast(cast) : null;
-        preparedWitnessCache.set(w.witnessId, { witness: w, birthInput: cleanInput, cast, preparedChart });
+        preparedWitnessCache.set(w.witnessId, { witness: w, birthInput: cleanInput, resolvedChart, cast, preparedChart });
     }
 
     const results = [];
@@ -1091,6 +1092,7 @@ export async function evaluateLevelC139Batch(options = {}) {
                     supportingRuntime,
                 },
                 {
+                    resolvedChart: cached.resolvedChart,
                     preparedChart: cached.preparedChart,
                 }
             );

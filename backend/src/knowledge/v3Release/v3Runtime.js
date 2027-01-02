@@ -1,5 +1,6 @@
 // Server-side publication gate. A deploy snapshot, like existing release runtimes; no birth/result cache.
 import {types} from 'node:util';
+import {isBoundedPlainEnvelope} from '../semantics/plainSnapshot.js';
 import {readV3Inputs,readV3Text,V3_PATHS,deriveV3Release} from '../../../scripts/buildV3Release.mjs';
 import {REPO_ROOT} from '../../../scripts/buildStarRelease.mjs';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
@@ -391,6 +392,28 @@ export function createV3Interpreter(records,options={}){
   &&activeDecisionSet.has(DK.OD_MENH_RULE_E_NONNET_01)&&capLanes&&Object.hasOwn(capLanes,DK.OD_MENH_RULE_E_NONNET_01)&&capLanes[DK.OD_MENH_RULE_E_NONNET_01]===DECISION_LANES.V2);
  const majLevelC2Active=Boolean(capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false&&MAJ_LEVELC2_DECISION_KEYS.every(k=>activeDecisionSet.has(k)));
  let executor=null,executorReady=false,warmed=false;
+ // Each prepared context is an ephemeral capability issued for one server cast by this interpreter.
+ // A weak binding prevents cross-cast or cross-interpreter reuse without retaining birth input or
+ // chart snapshots beyond their caller-owned lifetime.
+ const preparedCastBindings=new WeakMap();
+ // A successful preparation snapshots the chart, so the caller-owned server facts must not
+ // change in place afterward. Validate the bounded plain graphs before freezing anything;
+ // this is done once at preparation, including already-shallow-frozen roots, not per selection.
+ // Do not freeze the wrapper: replacing its chart/identity with a newly prepared pair is supported.
+ const freezePreparedFacts=(chart,calculationIdentity)=>{
+  const limits={nodes:65536,depth:48,keys:1024,string:24000};
+  if(!isBoundedPlainEnvelope(chart,limits)
+   ||(calculationIdentity!==undefined&&!isBoundedPlainEnvelope(calculationIdentity,limits)))return false;
+  const seen=new WeakSet();
+  const deep=v=>{
+   if(!v||typeof v!=='object'||seen.has(v))return;
+   seen.add(v);
+   for(const key of Reflect.ownKeys(v))deep(Object.getOwnPropertyDescriptor(v,key).value);
+   Object.freeze(v);
+  };
+  deep(chart);deep(calculationIdentity);
+  return true;
+ };
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
  // once) instead of re-loading every pinned wave source on each request.
  const ensureExecutor=()=>{if(!executor){try{const built=executorFactory(root,{capability});if(typeof built!=='function')throw Error('V3_EXECUTOR_INVALID');executor=built;executorReady=true;}catch{addBootError(V3_BOOT_ERRORS.EXECUTOR_UNAVAILABLE);executor=()=>null;executorReady=false;}}return executor;};
@@ -403,11 +426,21 @@ export function createV3Interpreter(records,options={}){
    const rawMatches=bySelection.get(`${selection.starId}|${selection.palaceId}`);
    if(!rawMatches?.length)return response('no_applicable',selection);
    const chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
+   const calculationIdentity=cast.calculationIdentity;
+   if(preparedChart!==null){
+    const binding=preparedCastBindings.get(preparedChart);
+    if(!binding||binding.cast.deref()!==cast||binding.chart.deref()!==chart||binding.calculationIdentity!==calculationIdentity){
+     // Occupancy is checked on this chart, while the executor reads the prepared snapshot. A
+     // mismatched snapshot cannot establish either applicability or non-applicability.
+     if(trace)trace.status='EVALUATION_FAILED';
+     return response('not_evaluable',selection);
+    }
+   }
    const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
    const starInPalace=Boolean(palace?.stars.some(s=>s.starId===selection.starId));
    const evalRecord=(runFn,prepared,released,includeDynamicLifecycle=false)=>{
     const unitId=unitIdOf(released.candidateId);let actual=null;
-    try{actual=runFn(chart,unitId,certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity,...(prepared?{preparedChart:prepared}:{}),...(includeDynamicLifecycle===true?{includeDynamicLifecycle:true}:{})});}catch{actual=null;}
+    try{actual=runFn(chart,unitId,certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity,...(prepared?{preparedChart:prepared}:{}),...(includeDynamicLifecycle===true?{includeDynamicLifecycle:true}:{})});}catch{actual=null;}
     return {unitId,actual};
    };
    const isConventionFreeNeg=(actual,unitId,released=null)=>{
@@ -550,7 +583,7 @@ export function createV3Interpreter(records,options={}){
      else explicitIndexed.push({r,idx:i});
     }
     const run=ensureExecutor();
-    const prepared=preparedChart??(typeof run.prepare==='function'?run.prepare(chart,cast.calculationIdentity):null);
+    const prepared=preparedChart??(typeof run.prepare==='function'?run.prepare(chart,calculationIdentity):null);
     if(explicitIndexed.length===0){
      for(let i=0;i<rawMatches.length;i+=1){
       const released=rawMatches[i];
@@ -591,7 +624,7 @@ export function createV3Interpreter(records,options={}){
     const matches=isVcdMenh?rawMatches.filter(r=>isFlankingMenhAnchorRecord(r,selection)):[];
     if(!matches.length)return response('no_applicable',selection);
     const run=ensureExecutor();
-    const prepared=preparedChart??(typeof run.prepare==='function'?run.prepare(chart,cast.calculationIdentity):null);
+    const prepared=preparedChart??(typeof run.prepare==='function'?run.prepare(chart,calculationIdentity):null);
     for(let i=0;i<matches.length;i+=1){
      const released=matches[i];
      if(released.servedUnder&&isFormationRecord(released))evalFormationRecord(released,i,run,prepared);
@@ -634,13 +667,22 @@ export function createV3Interpreter(records,options={}){
    return executorReady;
   },
   interpret:(input,selection)=>evaluate(input,selection,null),
-  /** Server-internal only: prepares one validated chart handle once for batch interpretCast calls. */
+  /** Server-internal only: prepares one validated chart handle once for batch interpretCast calls on the same cast.
+   * Successful preparation makes the chart and producer identity read-only; caller may replace the wrapper fields only
+   * by preparing again. This never accepts a client-supplied chart.
+   */
   prepareCast:(cast)=>{
    if(!authorized.length||!cast?.chart?.ok)return null;
    const run=ensureExecutor();
-   return typeof run.prepare==='function'?run.prepare(cast.chart,cast.calculationIdentity):null;
+   const chart=cast.chart,calculationIdentity=cast.calculationIdentity;
+   const prepared=typeof run.prepare==='function'?run.prepare(chart,calculationIdentity):null;
+   if(prepared!==null&&typeof prepared==='object'&&prepared.valid===true){
+    if(!freezePreparedFacts(chart,calculationIdentity))return freeze({valid:false,errors:[{path:'/chart',code:'INVALID_CHART_CONTEXT'}],handle:null});
+    preparedCastBindings.set(prepared,{cast:new WeakRef(cast),chart:new WeakRef(chart),calculationIdentity});
+   }
+   return prepared;
   },
-  /** Server-internal only: reuses a pre-cast validated chart + COMPUTED certainty (and optional preparedChart handle) across selections in one batch request. */
+  /** Server-internal only: reuses the exact cast + COMPUTED certainty (and optional interpreter-issued preparedChart handle) across selections in one batch request. */
   interpretCast:(cast,certainty,selection,preparedChart=null)=>evaluateCast(cast,certainty,selection,null,preparedChart),
   /** Server-internal only: reuses a pre-cast validated chart + preparedChart handle for identified synthesis sweeps (zero repeated chart casting). */
   interpretCastIdentified:(cast,certainty,selection,preparedChart=null)=>{
@@ -651,7 +693,7 @@ export function createV3Interpreter(records,options={}){
    * Server-internal (not routed): the same frozen public response plus the identity of every served and undetermined record.
    * Identities are copied from the authorized set only, so a WITHHELD record can never appear. A response that is not `released`
    * carries no served identity. traceStatus discloses why a trace is incomplete: RESPONSE_BUDGET_EXCEEDED (64 KiB overflow
-   * turned a released selection into not_evaluable) or EVALUATION_FAILED (late exception; undetermined may be partial).
+   * turned a released selection into not_evaluable) or EVALUATION_FAILED (invalid prepared-context binding or late exception; undetermined may be partial).
    */
   interpretIdentified(input,selection){
    const trace={served:[],undetermined:[],status:'COMPLETE'};

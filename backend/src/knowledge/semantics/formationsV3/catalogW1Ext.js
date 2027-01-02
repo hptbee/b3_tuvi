@@ -5312,6 +5312,11 @@ function evalPlainAstNode(node, rawNode, ctx, options, pathStr, state, depth) {
             const miss = starBranches.filter((sb) => !sb.known && sb.branches.length === 0).map((sb) => ({ leafPath: pathStr, operand: sb.sid, reasonCode: 'STAR_PLACEMENT_MISSING' }));
             return { status: U, matched: [], missing: miss, blocked: [], reasonCode: 'STAR_PLACEMENT_MISSING' };
         }
+        // Thân is an overlay, not an extra physical palace. Match the existing
+        // Scope006 readiness/private evaluator: a bijection needs distinct branches.
+        if (new Set(targetBranches).size !== targetBranches.length) {
+            return { status: N, matched: [], missing: [], blocked: [], reasonCode: null };
+        }
         const used = new Set();
         const backtrack = (idx) => {
             if (idx === targetBranches.length) return true;

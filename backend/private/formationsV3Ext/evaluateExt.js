@@ -1363,9 +1363,9 @@ function referencedConventionsExt(def) {
 }
 
 function sideDecided(side) {
-    if (side.result === 'NOT_EVALUABLE') return false;
+    if (side.result.intrinsicResult === 'NOT_EVALUABLE') return false;
     if (side.possibleUnresolved.length > 0) return false;
-    return !(side.result === 'UNRESOLVED' && side.matchedAnchors.length === 0);
+    return !(side.result.intrinsicResult === 'UNRESOLVED' && side.matchedAnchors.length === 0);
 }
 
 function anchorCheck(relation, own, peer, ownIsLeft) {
