@@ -8,7 +8,7 @@ import {V3_LIBRARY,readV3Inputs,deriveV3Release} from '../scripts/buildV3Release
 import {V3_LIBRARY_ID,EDITORIAL_FIELDS,digestOf} from '../src/knowledge/v3Release/v3Content.js';
 import {applyV3Revisions,RECORDED_V3_CORRECTIONS,RECORDED_V3_QA_FINDINGS,DECISION_REQUIRED_SOURCE_REFS,reportBindsSourceRef,genesisListsDecision,AUTHORITY_V2_GENESIS_PATH,V3_POST_RELEASE_KIND,qaFindingProblem,qaFindingsFor,qaFindingReportPath} from '../src/knowledge/v3Release/v3Revisions.js';
 import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
-import {QA_FINDING_OPEN} from '../src/knowledge/v3Release/v3Policy.js';
+import {QA_FINDING_OPEN,CO1_NONNET_SUCCESSOR_RETIRED} from '../src/knowledge/v3Release/v3Policy.js';
 import {revisionFileNumber,REVISION_FILE} from '../src/knowledge/stars/recordRevisions.js';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
@@ -124,8 +124,13 @@ test('no approval carries to a corrected digest: a committed release of it needs
  for(const e of Object.values(RECORDED_V3_QA_FINDINGS)){
   const cur=curByStar.get(e.starId);assert.notEqual(cur.contentDigest,e.reviewedDigest);
   const decisions=ledgerByStar.get(e.starId);
-  const released=evalByStar.get(e.starId).eligible;
-  assert.equal(released,decisions.some(d=>d.decision==='approved'&&d.reviewedDigest===cur.contentDigest));
+  const ev=evalByStar.get(e.starId);
+  const hasOwnApproval=decisions.some(d=>d.decision==='approved'&&d.reviewedDigest===cur.contentDigest);
+  if(!ev.eligible&&ev.reasons.length===1&&ev.reasons[0]===CO1_NONNET_SUCCESSOR_RETIRED){
+   assert.equal(hasOwnApproval,true);
+  }else{
+   assert.equal(ev.eligible,hasOwnApproval);
+  }
  }
 });
 
