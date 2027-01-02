@@ -1,4 +1,6 @@
-# Phase 15 — Batch 7–14 handoff (DRAFT, no release)
+# Phase 15 — Historical Batch 7–14 checkpoint (DRAFT, no release)
+
+**Superseded operationally by Owner 2027-01-02 23:32 ICT:** preserve this prior evidence; Dot continues Phase 15 W01–W08 on #1215, not a handoff to Anti. Do not interpret below as current acceptance or authorization. See [Master Plan v3](../PHASE_15_MASTER_IMPLEMENTATION_PLAN.md).
 
 Assigned Dot independent Phase15; Anti continues Phase14. Accepted base 585f53ecf7625bd0a04be4ddea8ce9fc7e72b8a9; #1214 accepted Phase14A, REVISIONS-92 closes old J2:616 :3/:4 disclosure. One nonforce branch, Draft #1215. No merge, Ready, release, publish, rights or authority change, Docker, hosted CI or sealed access.
 
