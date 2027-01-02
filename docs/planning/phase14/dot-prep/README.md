@@ -51,3 +51,19 @@ Top15 historical Tết flags (đối chiếu đúng 338 reporting groups, không
 Kiểm tra kỹ thuật thực chạy: 15/15 pure day/night controls, 14/14 p2PalaceBrightness sau restore dependencies, 6/6 Tet protocol; 432/432 bounded synthetic development casts, 4 witness cấu trúc; chưa có positive sạch, thử query live gặp AUTHORITY_V1_UNAVAILABLE (BLOCKED). Không biến no_applicable lúc boot lỗi thành kết quả. Xem [C2-witness](C2-witness.md). Independent reviewer đối chiếu toàn bộ 56 content digests, các source spans và D union; review kỹ thuật/fidelity không phải QA/editorial. Không chạy sealed holdout hoặc large benchmark.
 
 **Trạng thái bàn giao:** một draft PR riêng, không merge. Khi Phase13 vào main, so lại từng semantic key/digest, chỉ giữ delta mới. Không thay thế kế hoạch/CI/authority của Anti.
+
+## Batch 4–6 — Owner assignment bổ sung ngày 02/01/2027
+
+Tiếp tục cùng Draft #1212 từ `c08a61f55a6b1a9b60d77b58730c5fd6443c8f98`; accepted main vẫn `ae23a3541b53ac2646747794ada20e1301861f57`. Không audit lại 15 ô hoặc đụng Phase13. Native B3 v2.9.9 worktree isolated, plan v3/13 PLAN_OK (append 5 units, 8 cũ giữ fingerprint), 6 evidence inputs FRESH; đây là structural gate, không phải domain/QA/editorial/release.
+
+| Task | Owner lane | Dependency | Status | Evidence / verification | Blocker | Commit reference |
+|---|---|---|---|---|---|---|
+| A01–A09/U009 | A | accepted main | DONE nghiên cứu | [F](F-female-major-empty.md), [matrix](F-female-gap-matrix.json), 12 cast, 168 COMPLETE selection, 7 nhóm | 7 nhóm vẫn no clean; source/authority | Batch4 commit, see PR |
+| B01–B09/U010 | B | accepted main, join A | DONE nghiên cứu | [G](G-than-phuthe-coverage.md), [matrix](G-than-phuthe-matrix.json), 364 cast/195 groups, 11 source spans | Current per-group trace ngoài F UNKNOWN; source/authority | Batch4 commit, see PR |
+| C01–C09/U011 | C | A/B incremental | Đang hoàn tất batch5 | Tám ô ngoài top15, source/candidate audit | Source/authority, không ép bài | next batch |
+| D01–D08/U012 | D | C2 witness | Đang hoàn tất batch5 | Search bounded mới, runtime boot investigation | new candidate absent; no eligibility | next batch |
+| E01–E18/U013 | E | incremental A–D | Đang review delta | Independent evidence/fidelity | no official review | final handoff |
+
+Kết quả Batch4: historical **8** nữ major-empty/14 inputs, không phải 9; top15 đánh dấu 1/2 inputs, residual 7/12. Đã cast đúng 12 input trong 7 nhóm, 168/168 live selection COMPLETE, runtime ready 1593, no diagnostics; 78 NOT_EVALUABLE, 88 NO_APPLICABLE, 2 released có undetermined peers (không clean), 0 clean. Mỗi triage unit vẫn tồn tại và undetermined, no runtime defect proven. Ba ô ngoài top15 Phủ/Huynh, Phủ/Quan, Tử Vi/Quan phủ cờ lịch sử 7/7 residual, không phải 7 nhóm đủ điều kiện.
+
+G: 52 groups/104 inputs Thân/Tài lịch sử không Tier1A; toàn bộ 169 nữ + 26 nam host Tài đã kiểm geometry (364 raw inputs), không lặp full 624. Nữ Phu 28 VCD, 85 solo, 56 pair; 8 nữ major-empty đều Phu Tier3. Historical target gap union G 87 groups/166 inputs (61F/26M), bao gồm F, không cộng lại. Per-group runtime/prose-depth bên ngoài F chưa đo; không biến geometry thành statistical gain.
