@@ -57,7 +57,7 @@ function classifyMajorOutcomeCode(identified) {
 }
 
 // Warm ONCE per persistent worker!
-defaultV3Release.warm();
+const warmSucceeded = defaultV3Release.warm();
 
 // Pre-index authorized selection universe once per worker (matches v3ChartReadings.js exactly)
 const authorizedByPalace = new Map();
@@ -446,5 +446,8 @@ parentPort.on('message', (msg) => {
 parentPort.postMessage({
   type: 'ready',
   releasedCount: defaultV3Release.releasedCount(),
-  activeDecisions: defaultV3Release.activeDecisionIds()?.length ?? 0
+  activeDecisions: defaultV3Release.activeDecisionIds()?.length ?? 0,
+  warmSucceeded,
+  readinessStatus: defaultV3Release.readinessStatus(),
+  bootDiagnostics: defaultV3Release.bootDiagnostics()
 });
