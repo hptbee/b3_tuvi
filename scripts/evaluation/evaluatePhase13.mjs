@@ -1414,6 +1414,111 @@ export function comparePhase13Baselines(baseDoc, candDoc) {
   };
 }
 
+// Purpose-limited non-holdout diagnostic for Phase 13D. No caller-provided rows,
+// corpus-generation hooks, checkpoint reuse, or access to sealed manifests.
+export async function runPhase13TetOnly({ workers = 2, expectedHead } = {}) {
+  if (!Number.isInteger(workers) || workers < 1 || workers > 4) throw new Error('Tet workers must be 1..4');
+  const head = gitHeadSha();
+  if (!/^[a-f0-9]{40}$/.test(expectedHead ?? '') || head !== expectedHead) {
+    throw new Error('Explicit expected HEAD must equal the exact current commit');
+  }
+  if (execFileSync('git', ['status', '--porcelain'], { cwd: REPO_ROOT, encoding: 'utf8' }).trim()) {
+    throw new Error('Tet diagnostic requires a clean checkout');
+  }
+  const { verifyTetArchiveAndPrepare, summarizeTetReportingGroups, sha256 } = await import('./phase13TetProtocol.mjs');
+  const manifest = verifyTetArchiveAndPrepare();
+
+  // Verify real calendar and group identity before opening any worker.
+  const dateMatrix = manifest.dateMatrix.map(d => {
+    const [year, month, day] = d.iso.split('-').map(Number);
+    const cal = convertB3({ year, month, day });
+    if (!cal?.ok || !cal?.lunar || !cal?.calendar || cal.lunar.isLeapMonth !== false) throw new Error(`Calendar/non-leap-month error: ${d.iso}`);
+    const e4b = classifyTetVsLapXuanWindow({ year, month, day }, cal.lunar.lunarYear);
+    return {
+      iso: d.iso, isControl: d.isControl,
+      lunarDate: `${cal.lunar.lunarDay}/${cal.lunar.lunarMonth}/${cal.lunar.lunarYear}`,
+      canChiYear: `${cal.lunar.canName} ${cal.lunar.chiName}`,
+      certainty: cal.calendar.certainty, e4bStatus: e4b?.windowStatus ?? null
+    };
+  });
+  if (JSON.stringify(dateMatrix) !== JSON.stringify(manifest.dateMatrix)) throw new Error('Tet calendar date matrix drift');
+  function verifiedGroupRows(rows, expectGroups, expectCanonicalGroups) {
+    const assignments = new Map();
+    const keys = new Set();
+    const canonicalKeys = new Set();
+    for (const row of rows) {
+      const cast = normalizedChartCastOf({ name: '', ...row.input });
+      if (!cast?.chart?.ok) throw new Error(`Cast error: ${row.inputId}`);
+      const canonicalGroupKey = natalFactGroupKeyOf(cast);
+      canonicalKeys.add(canonicalGroupKey);
+      const reportingKey = `${canonicalGroupKey}|lateTy:${row.input.hour === 23 ? 1 : 0}`;
+      if (row.expectedReportingKey !== undefined && row.expectedReportingKey !== reportingKey) {
+        throw new Error(`Tet archived group drift: ${row.inputId}`);
+      }
+      if (assignments.has(row.representativeId) && assignments.get(row.representativeId) !== reportingKey) {
+        throw new Error(`Tet representative grouping drift: ${row.inputId}`);
+      }
+      assignments.set(row.representativeId, reportingKey);
+      keys.add(reportingKey);
+    }
+    if (keys.size !== expectGroups || assignments.size !== expectGroups || canonicalKeys.size !== expectCanonicalGroups) throw new Error('Tet distinct group census drift');
+    return Object.fromEntries(assignments);
+  }
+  const groupAssignments = verifiedGroupRows(manifest.priority, 338, 312);
+  const controlAssignments = verifiedGroupRows(manifest.controls, 52, 48);
+
+  const releasePath = path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json');
+  const ledgerPath = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json');
+  const release = JSON.parse(fs.readFileSync(releasePath, 'utf8'));
+  const provenance = {
+    head, tree: execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { cwd: REPO_ROOT, encoding: 'utf8' }).trim(),
+    releaseSha256Raw: sha256(fs.readFileSync(releasePath)),
+    ledgerSha256Raw: sha256(fs.readFileSync(ledgerPath)),
+    authorityV1Base: V3_DOMAIN_AUTHORITY_BASE, authorityV2Base: V3_DOMAIN_AUTHORITY_V2_BASE,
+    activeAuthorityKeys: defaultV3Release.activeDecisionIds()?.length ?? 0,
+    registered: release.candidates.length,
+    released: release.candidates.filter(c => c.publication === 'released').length,
+    withheld: release.candidates.filter(c => c.publication === 'withheld').length
+  };
+  const pool = new PersistentEvalPool(workers);
+  const result = {};
+  try {
+    await pool.init();
+    // Fixed shard partition: deterministic evidence across worker-count changes.
+    for (const [label, rows, shards, assignments, expected] of [
+      ['tet624', manifest.priority, 4, groupAssignments, { reportingGroups: 338, canonicalKeys: 312 }],
+      ['tet96Controls', manifest.controls, 2, controlAssignments, { reportingGroups: 52, canonicalKeys: 48 }]
+    ]) {
+      const measured = await evaluateCohortSharded(pool, {
+        cohortId: label, entries: rows, shardCount: shards, includePerChartRows: true, resume: false
+      });
+      const { outcomeBytes, palaceIndexBytes, perChartRows } = measured._raw;
+      if (outcomeBytes.length !== rows.length * 14 || palaceIndexBytes.length !== rows.length * 14 ||
+          perChartRows?.length !== rows.length || measured.majorOverall.error !== 0 || measured.supporting.errorSelections !== 0 ||
+          outcomeBytes.some(c => c > 7) || palaceIndexBytes.some(c => c >= 12)) {
+        throw new Error(`Tet diagnostic incomplete/error: ${label}`);
+      }
+      result[label] = {
+        summary: stripRaw(measured),
+        reportingGroupSummary: summarizeTetReportingGroups(rows, assignments, measured._raw, expected),
+        inputIds: rows.map(r => r.inputId),
+        outcomeBytesBase64: Buffer.from(outcomeBytes).toString('base64'),
+        palaceIndexBytesBase64: Buffer.from(palaceIndexBytes).toString('base64'),
+        perChartRows
+      };
+    }
+  } finally { await pool.shutdown(); }
+  const body = {
+    schema: 'b3.phase13d-tet-only-diagnostic-draft/1',
+    status: 'NON_HOLDOUT_DIAGNOSTIC_ONLY_NOT_POST13C_GATE',
+    provenance, inputManifestDigest: manifest.inputManifestDigest, dateMatrix,
+    majorStarOrder: MAJOR_STAR_ORDER, palaceFunctionOrder: PALACE_FUNCTION_ORDER,
+    priorityReportingGroups: groupAssignments, controlReportingGroups: controlAssignments,
+    ...result
+  };
+  return { ...body, deterministicDigest: sha256(JSON.stringify(canonicalSort(body))) };
+}
+
 export async function runPhase13Baseline({
   workers = 8,
   size50k = DEFAULT_PHASE13_CORPUS_SIZE,
