@@ -4,6 +4,7 @@ import {
     SOURCES, ALL_STAR_IDS, SYNTH, prepEngine, prepSynthetic, syntheticDefinition, completeEvidence, rawBranchOf, rawBranchOfFunction
 } from './fixtures/formationsV3Charts.mjs';
 import { evaluateFormationBatch, evaluateFormation } from '../src/knowledge/semantics/formationsV3/evaluate.js';
+import { evaluateFormationBatchV3Ext } from '../private/formationsV3Ext/evaluateExt.js';
 import { FORMATION_RELATIONS_V1 } from '../src/knowledge/semantics/formationsV3/definitions.js';
 
 const byId = batch => new Map(batch.results.map(r => [r.definitionId, r]));
@@ -206,4 +207,64 @@ test('relation overrides must be synthetic or the frozen V1 object', () => {
     const batch = evaluateFormationBatch(['SX-A', 'SX-B'], chart.prepared.handle,
         { sources: completeEvidence(['SX-A', 'SX-B']), definitions: [SX_A, SX_B], relations: [plain] });
     assert.deepEqual(batch.results.map(r => [r.status, r.reasonCodes[0]]), [['NOT_EVALUABLE', 'DEFINITION_INVALID'], ['NOT_EVALUABLE', 'DEFINITION_INVALID']]);
+});
+
+
+// Phase 15 regression: source uncertainty must not be mistaken for a fully decided disjoint anchor.
+test('P15 Rule E: anchorless source-unresolved peer is live/UNKNOWN; malformed peer is UNKNOWN but not live, in both evaluators', () => {
+    const chart = prepSynthetic({ menh: 1, stars: { 1: { major: ['Tử Vi (M)'] } } });
+    const own = syntheticDefinition({ definitionId: 'SX-P15-A', condition: atMenh });
+    // Absolute placement is not a function-palace anchor. A geometrically matched assertion lacking
+    // complete evidence still has no resolved anchor identity; Rule E must remain conservative.
+    const peer = syntheticDefinition({
+        definitionId: 'SX-P15-B',
+        condition: { op: 'star_on_branch', starIds: ['tu_vi'], branches: ['Tí'] }
+    });
+    const relation = Object.freeze({
+        relationId: 'SREL-P15', left: own.definitionId, right: peer.definitionId,
+        peerEffect: 'LIVE_PEER', relationStatus: 'UNRESOLVED', relationClass: 'SYNTHETIC',
+        scope: 'SAME_ANCHOR', evidenceRefs: ['synthetic'], usage: SYNTH
+    });
+    const ids = [own.definitionId, peer.definitionId];
+    const sources = completeEvidence(ids);
+    sources.set(peer.definitionId, { state: 'INCOMPLETE' });
+    for (const evaluate of [evaluateFormationBatch, evaluateFormationBatchV3Ext]) {
+        const run = b => byId(evaluate(ids, chart.prepared.handle, { sources, definitions: [own, b], relations: [relation] }));
+        const live = run(peer);
+        const a = live.get(own.definitionId), b = live.get(peer.definitionId);
+        assert.equal(b.intrinsicResult, 'UNRESOLVED');
+        assert.deepEqual(b.matchedAnchors, []);
+        assert.ok(b.reasonCodes.includes('SOURCE_EVIDENCE_INCOMPLETE'));
+        assert.equal(a.intrinsicResult, 'APPLIES');
+        assert.equal(a.peers[0].anchorCheck, 'UNKNOWN');
+        assert.equal(a.peers[0].live, true);
+        assert.equal(a.status, 'CONTESTED');
+        // Uncertain anchors do not turn disclosed nonlive relations into live conflicts.
+        for (const peerEffect of ['SHOWN_TOGETHER', 'NONE']) {
+            const quiet = byId(evaluate(ids, chart.prepared.handle, {
+                sources, definitions: [own, peer], relations: [{ ...relation, peerEffect }]
+            })).get(own.definitionId);
+            assert.equal(quiet.peers[0].anchorCheck, 'UNKNOWN');
+            assert.equal(quiet.peers[0].live, false);
+            assert.equal(quiet.status, 'APPLIES');
+        }
+
+        // An invalid definition cannot support a positive claim either, but the established
+        // Rule E lattice explicitly does not make NOT_EVALUABLE a live peer result.
+        const malformed = run({ ...peer, readings: [] });
+        const aInvalid = malformed.get(own.definitionId);
+        assert.equal(malformed.get(peer.definitionId).intrinsicResult, 'NOT_EVALUABLE');
+        assert.equal(aInvalid.peers[0].anchorCheck, 'UNKNOWN');
+        assert.equal(aInvalid.peers[0].live, false);
+        assert.equal(aInvalid.status, 'APPLIES');
+
+        // A proven negative in a known other palace is fully decided and silent.
+        const negative = run(syntheticDefinition({
+            definitionId: peer.definitionId, anchors: ['quan_loc'],
+            condition: { op: 'branch', target: 'quan_loc', branches: ['Tí'] }
+        }));
+        assert.equal(negative.get(peer.definitionId).intrinsicResult, 'DOES_NOT_APPLY');
+        assert.equal(negative.get(own.definitionId).peers[0].anchorCheck, 'DISJOINT');
+        assert.equal(negative.get(own.definitionId).status, 'APPLIES');
+    }
 });

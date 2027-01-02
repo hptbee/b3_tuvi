@@ -6,6 +6,10 @@ import {
     SOURCES, ENGINE, engineChart, prepEngine, prepSynthetic
 } from './fixtures/formationsV3Charts.mjs';
 import { evaluateNormalizedFormulas } from '../src/engine/combinationMatch.js';
+import { PALACE_FUNCTION_ORDER } from '../src/engine/palaceCatalog.js';
+import { branchIndexRelations } from '../src/engine/palaceRelation.js';
+import { zoneIds } from '../src/engine/ruleEngine.js';
+import { evaluateExtAstTree } from '../src/knowledge/semantics/formationsV3/catalogW1Ext.js';
 import catalog from '../src/data/combinations.json' with { type: 'json' };
 import {
     FORMATION_STATUSES, FORMATION_DEFINITIONS_V1, prepareFormationChart, inspectFormationChart, evaluateFormation, evaluateFormationBatch
@@ -66,6 +70,116 @@ test('F2: a duplicated function identity is FACT_CONFLICT', () => {
     const synthetic = prepSynthetic({ menh: 1, labels: { 5: 'QUAN LỘC', 9: 'QUAN LỘC' } });
     assert.equal(synthetic.prepared.valid, false);
     assert.equal(synthetic.prepared.errors[0].code, 'FACT_CONFLICT');
+});
+
+test('P15: distinct but wrongly seated function labels cannot turn a real negative into a formation MATCH', () => {
+    const { chart } = prepEngine(1984, 4, 18, 1);
+    const quan = chart.palaces.find(p => p.functionId === 'quan_loc');
+    const tai = chart.palaces.find(p => p.functionId === 'tai_bach');
+    assert.equal(quan.branchId, 12);
+    assert.equal(tai.branchId, 4);
+    assert.ok(tai.stars.some(s => s.starId === 'thien_co'));
+    assert.ok(!quan.stars.some(s => s.starId === 'thien_co'));
+    const leaf = { op: 'stars_in_zone', target: 'quan_loc', starIds: ['thien_co'], at: 'target', quantifier: 'all' };
+    assert.equal(evaluateExtAstTree(leaf, chart).status, 'NO_MATCH');
+    assert.equal(evaluateExtAstTree({ ...leaf, target: 'tai_bach' }, chart).status, 'MATCH');
+
+    const swapped = structuredClone(chart);
+    const q = swapped.palaces.find(p => p.functionId === 'quan_loc');
+    const t = swapped.palaces.find(p => p.functionId === 'tai_bach');
+    // A permutation still passes the old uniqueness-only check; star facts and the branch ring remain unchanged.
+    for (const k of ['functionId', 'functionLabel']) [q[k], t[k]] = [t[k], q[k]];
+    assert.equal(new Set(swapped.palaces.map(p => p.functionId)).size, 12);
+    assert.deepEqual(swapped.byStarId, chart.byStarId);
+    const prepared = prepareFormationChart({ chart: swapped, provenance: ENGINE });
+    assert.equal(prepared.valid, false);
+    assert.ok(prepared.errors.some(e => e.code === 'FACT_CONFLICT' && e.path.endsWith('.functionId')));
+    const ext = evaluateExtAstTree(leaf, swapped);
+    assert.equal(ext.status, 'UNRESOLVED');
+    assert.equal(ext.reasonCode, 'FACT_CONFLICT');
+    assert.equal(ext.interpretationAllowed, false);
+    assert.ok(evaluateFormationBatch(ALL_IDS, prepared.handle, { sources: SOURCES }).results.every(
+        r => r.status === 'NOT_EVALUABLE' && r.reasonCodes[0] === 'FACT_CONFLICT'));
+});
+
+test('P15: twelve rotations preserve the canonical ring; missing synthetic roles stay unknown', () => {
+    const wrap = x => ((x - 1) % 12 + 12) % 12 + 1;
+    for (let menh = 1; menh <= 12; menh++) {
+        const c = prepSynthetic({ menh });
+        assert.equal(c.prepared.valid, true);
+        for (const [i, fn] of PALACE_FUNCTION_ORDER.entries()) {
+            const p = c.chart.palaces.find(x => x.functionId === fn);
+            assert.equal(p.branchId, wrap(menh + i));
+            const rel = branchIndexRelations(p.branchId);
+            assert.deepEqual(rel.tamHop, [wrap(p.branchId + 4), wrap(p.branchId - 4)]);
+            assert.equal(rel.xungChieu, wrap(p.branchId + 6));
+            assert.deepEqual(rel.giap, [wrap(p.branchId - 1), wrap(p.branchId + 1)]);
+            assert.deepEqual(zoneIds(p, 'tam_hop'), [p.branchId, ...rel.tamHop]);
+            assert.deepEqual(zoneIds(p, 'tam_hop_partners'), rel.tamHop);
+            assert.deepEqual(zoneIds(p, 'tam_phuong_tu_chinh'), [p.branchId, ...rel.tamHop, rel.xungChieu]);
+            assert.deepEqual(zoneIds(p, 'aspect'), [...rel.tamHop, rel.xungChieu]);
+            assert.deepEqual(zoneIds(p, 'opposite'), [rel.xungChieu]);
+            assert.equal(branchIndexRelations(rel.nhiHop).nhiHop, p.branchId);
+        }
+    }
+    // A fixed development cast date across all twelve hour branches rotates Mệnh through the whole ring.
+    // This is a 12-case validity check, not a coverage benchmark.
+    const realMenhBranches = new Set();
+    for (let hour = 0; hour < 24; hour += 2) {
+        const cast = prepEngine(1984, 4, hour, 1);
+        assert.equal(cast.prepared.valid, true);
+        const menh = Number(cast.chart.menhPalaceId);
+        realMenhBranches.add(menh);
+        for (const [i, fn] of PALACE_FUNCTION_ORDER.entries()) {
+            assert.equal(cast.chart.palaces.find(p => p.functionId === fn).branchId, wrap(menh + i));
+        }
+    }
+    assert.equal(realMenhBranches.size, 12);
+    const partial = prepSynthetic({ menh: 12, omitFunctions: [4] });
+    assert.equal(partial.prepared.valid, true);
+    const result = evaluateExtAstTree({ op: 'branch', target: 'quan_loc', branches: ['Mão'] }, partial.prepared.handle);
+    assert.equal(result.status, 'UNRESOLVED');
+    assert.equal(result.reasonCode, 'FUNCTION_PALACE_UNKNOWN');
+    // A named but wrongly seated role is not equivalent to missing data.
+    const misplaced = prepSynthetic({ menh: 12, omitFunctions: [8], labels: { 4: 'TÀI BẠCH' } });
+    assert.equal(misplaced.prepared.valid, false);
+    assert.ok(misplaced.prepared.errors.some(e => e.code === 'FACT_CONFLICT'));
+    const unknownId = structuredClone(partial.chart);
+    unknownId.palaces.find(p => p.functionId === 'tai_bach').functionId = 'foreign_role';
+    assert.equal(prepareFormationChart({ chart: unknownId, provenance: partial.provenance }).valid, false);
+});
+
+test('P15: one_per_palace requires distinct physical branches, not two labels overlaying one palace', () => {
+    const { chart, prepared } = prepEngine(1994, 2, 0, 1);
+    assert.equal(prepared.valid, true);
+    assert.equal(chart.menhPalaceId, chart.thanPalaceId);
+    assert.deepEqual([chart.byStarId.tu_vi[0].palaceId, chart.byStarId.thien_phu[0].palaceId],
+        [chart.menhPalaceId, chart.menhPalaceId]);
+    const node = { op: 'one_per_palace', palaces: ['menh', 'than'], starIds: ['tu_vi', 'thien_phu'] };
+    assert.equal(evaluateExtAstTree(node, prepared.handle).reasonCode, 'BLOCKED_OPERAND:than');
+    // EXT-01 fact path enabled only for this technical fixture; no authority/publication is granted.
+    const structural = evaluateExtAstTree(node, prepared.handle, { ext01ThanActive: true });
+    assert.equal(structural.status, 'NO_MATCH');
+    assert.equal(structural.interpretationAllowed, false);
+    const duplicate = evaluateExtAstTree({ ...node, palaces: ['menh', 'menh'] }, prepared.handle);
+    assert.equal(duplicate.status, 'NO_MATCH');
+
+    // Positive: two *different* cast branches with actual star placements.
+    const quan = chart.palaces.find(p => p.functionId === 'quan_loc');
+    const other = quan.stars.find(s => s.starId && s.category === 'chinh_tinh');
+    assert.ok(other);
+    assert.notEqual(String(quan.branchId), chart.menhPalaceId);
+    const positive = evaluateExtAstTree({ ...node, palaces: ['menh', 'quan_loc'], starIds: ['tu_vi', other.starId] }, prepared.handle);
+    assert.equal(positive.status, 'MATCH');
+    assert.equal(positive.interpretationAllowed, false);
+
+    const partial = prepSynthetic({ menh: 1, stars: { 1: { major: ['Tử Vi (M)'] } } });
+    const missing = evaluateExtAstTree({ ...node, palaces: ['menh', 'quan_loc'] }, partial.prepared.handle);
+    assert.equal(missing.status, 'UNRESOLVED');
+    assert.equal(missing.reasonCode, 'STAR_PLACEMENT_MISSING');
+    const hoa = evaluateExtAstTree({ ...node, starIds: ['tu_vi', 'hoa_loc'] }, prepared.handle, { ext01ThanActive: true });
+    assert.equal(hoa.status, 'UNRESOLVED');
+    assert.equal(hoa.reasonCode, 'BLOCKED_OPERAND:tu_hoa');
 });
 
 test('F3: an ENGINE_CAST claim must be a complete cast; synthetic charts must say what they cast', () => {
