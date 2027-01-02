@@ -700,6 +700,25 @@ export async function runReachabilityCheck({
                 recordServedHits(identified.served);
                 recordUndeterminedHits(identified.undetermined);
             }
+
+            // SEC-03 VCD Mệnh parity with v3ChartReadings.js: probe authorized VCD-Mệnh formation anchor stars
+            // when Mệnh has no chinh_tinh, recording formation hits without altering occupied-major palace stats.
+            if (
+                palace.functionId === 'menh'
+                && majorStars.length === 0
+                && typeof activeRuntime.authorizedVcdFlankingMenhStars === 'function'
+            ) {
+                for (const anchorStarId of activeRuntime.authorizedVcdFlankingMenhStars()) {
+                    const identified = activeRuntime.interpretCastIdentified(
+                        layout.cast,
+                        'COMPUTED',
+                        { starId: anchorStarId, palaceId: 'menh' },
+                        prepared
+                    );
+                    recordServedHits(identified.served);
+                    recordUndeterminedHits(identified.undetermined);
+                }
+            }
         }
     }
 
@@ -740,11 +759,25 @@ export async function runReachabilityCheck({
 
         const matchingSelections = [];
         for (const palace of cast.chart.palaces) {
+            let hasChinhTinh = false;
             for (const star of palace.stars) {
                 if (star.category !== 'chinh_tinh') continue;
+                hasChinhTinh = true;
                 const cellKey = `${star.starId}|${palace.functionId}`;
                 if (unhitCells.has(cellKey)) {
                     matchingSelections.push({ starId: star.starId, palaceId: palace.functionId });
+                }
+            }
+            if (
+                palace.functionId === 'menh'
+                && !hasChinhTinh
+                && typeof activeRuntime.authorizedVcdFlankingMenhStars === 'function'
+            ) {
+                for (const anchorStarId of activeRuntime.authorizedVcdFlankingMenhStars()) {
+                    const cellKey = `${anchorStarId}|menh`;
+                    if (unhitCells.has(cellKey)) {
+                        matchingSelections.push({ starId: anchorStarId, palaceId: 'menh' });
+                    }
                 }
             }
         }

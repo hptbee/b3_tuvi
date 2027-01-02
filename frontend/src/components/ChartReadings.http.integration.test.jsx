@@ -9,6 +9,7 @@ import http from 'node:http';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 import {supportingPublishedWitnesses} from '../../../backend/test/fixtures/supportingPublishedWitnesses.mjs';
+import {HISTORICAL,LIVE,NEW_UNIT_IDS,priorCheckpointRows,assertPhase13ReleaseSuccessor} from '../../../backend/scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import TuViWorkspace from './TuViWorkspace';
 import {committedReleasedCount,committedUnservedIds} from '../test/v3CommittedArtifact';
 import {openAdvancedTools} from '../test/uxControls';
@@ -208,18 +209,18 @@ const palaceCases=[
  // Scope-008 (#1185) settled the solo opening P2:tu_vi:tai_bach:2 / P2:thien_phu:tai_bach:2 listed-pair DOES_NOT_APPLY, resolving undetermined -> false.
  ['Tử Vi + Thiên Phủ at Tài Bạch',birth(7,1,1960,14,-1),['P2:tu_vi:tai_bach:1'],false,'released','tu_vi','tai_bach'],
  ['Thiên Phủ + Tử Vi at Tài Bạch (REVISIONS-9 successor; Scope-008 resolved SCOPE-1 peer)',birth(7,1,1960,14,-1),['P2:thien_phu:tai_bach:1'],false,'released','thien_phu','tai_bach'],
- // Tài Bạch batch 2 (solo openings; engine-cast witnesses of docs/knowledge/research/v3-p2-tai-bach-units-2).
+ // Tài Bạch batch 2 (solo openings; CO1-NONNET successors replace retired :1 base units).
  ['Tử Vi alone at Tài Bạch',birth(28,6,1960,6,1),['P2:tu_vi:tai_bach:2'],false,'released','tu_vi','tai_bach'],
- ['Thiên Cơ alone at Tài Bạch',birth(4,4,1960,0,1),['P2:thien_co:tai_bach:1'],false,'released','thien_co','tai_bach'],
- ['Thiên Đồng alone at Tài Bạch',birth(10,4,1960,2,1),['P2:thien_dong:tai_bach:1'],false,'released','thien_dong','tai_bach'],
- ['Cự Môn alone at Tài Bạch',birth(28,3,1960,14,1),['P2:cu_mon:tai_bach:1'],false,'released','cu_mon','tai_bach'],
+ ['Thiên Cơ alone at Tài Bạch',birth(4,4,1960,0,1),['P2:thien_co:tai_bach:5'],false,'released','thien_co','tai_bach'],
+ ['Thiên Đồng alone at Tài Bạch',birth(10,4,1960,2,1),['P2:thien_dong:tai_bach:5'],false,'released','thien_dong','tai_bach'],
+ ['Cự Môn alone at Tài Bạch',birth(28,3,1960,14,1),['P2:cu_mon:tai_bach:6'],false,'released','cu_mon','tai_bach'],
  // Tài Bạch batch 4 (engine-cast witnesses of docs/knowledge/research/v3-p2-tai-bach-units-4); Scope-008 (#1185) settled solo-opening SCOPE-1 peers -> undetermined=false.
  ['Thiên Cơ + Cự Môn at Tài Bạch',birth(16,4,1961,18,1),['P2:thien_co:tai_bach:2'],false,'released','thien_co','tai_bach'],
  ['Cự Môn + Thiên Cơ at Tài Bạch',birth(16,4,1961,18,1),['P2:cu_mon:tai_bach:2'],false,'released','cu_mon','tai_bach'],
  ['Thiên Đồng + Cự Môn at Tài Bạch',birth(25,4,1961,22,1),['P2:thien_dong:tai_bach:2'],false,'released','thien_dong','tai_bach'],
  ['Cự Môn + Thiên Đồng at Tài Bạch',birth(25,4,1961,22,1),['P2:cu_mon:tai_bach:3'],false,'released','cu_mon','tai_bach'],
- // Tài Bạch batch 5 (engine-cast witness of docs/knowledge/research/v3-p2-tai-bach-units-5).
- ['Thiên Phủ alone at Tài Bạch',birth(16,4,1960,14,1),['P2:thien_phu:tai_bach:2'],false,'released','thien_phu','tai_bach'],
+ // Tài Bạch batch 5 (CO1-NONNET successor P2:thien_phu:tai_bach:7 replaces retired :2).
+ ['Thiên Phủ alone at Tài Bạch',birth(16,4,1960,14,1),['P2:thien_phu:tai_bach:7'],false,'released','thien_phu','tai_bach'],
  // Thiên Di batch 1 (engine-cast witnesses of docs/knowledge/research/v3-p2-thien-di-units).
  ['Tử Vi + Thiên Phủ at Thiên Di',birth(28,2,1960,14,1),['P2:tu_vi:thien_di:1'],false,'released','tu_vi','thien_di'],
  ['Tử Vi + Thiên Tướng at Thiên Di',birth(16,1,1960,6,1),['P2:tu_vi:thien_di:2'],false,'released','tu_vi','thien_di'],
@@ -230,7 +231,7 @@ const palaceCases=[
  ['Liêm Trinh + Thất Sát at Quan Lộc',birth(13,2,1960,10,1),['P2:liem_trinh:quan_loc:2'],false,'released','liem_trinh','quan_loc'],
  // Nô Bộc batch 1 (engine-cast witnesses of docs/knowledge/research/v3-p2-no-boc-units).
  ['Tử Vi + Thiên Tướng at Nô Bộc',birth(16,1,1960,4,1),['P2:tu_vi:no_boc:1'],false,'released','tu_vi','no_boc'],
- ['Thiên Phủ alone at Nô Bộc',birth(16,1,1960,18,1),['P2:thien_phu:no_boc:1'],false,'released','thien_phu','no_boc'],
+ ['Thiên Phủ alone at Nô Bộc',birth(16,1,1960,18,1),['P2:thien_phu:no_boc:3'],false,'released','thien_phu','no_boc'],
  // Scope-008 (#1185) settled solo opening P2:thien_phu:no_boc:1 listed-pair DOES_NOT_APPLY -> undetermined=false.
  ['Thiên Phủ + Tử Vi at Nô Bộc',birth(22,2,1960,10,1),['P2:thien_phu:no_boc:2'],false,'released','thien_phu','no_boc'],
  ['Thiên Tướng + Tử Vi at Nô Bộc',birth(16,1,1960,4,1),['P2:thien_tuong:no_boc:1'],false,'released','thien_tuong','no_boc'],
@@ -239,9 +240,9 @@ const palaceCases=[
  ['Thiên Đồng + Thiên Lương at Phúc Đức',birth(10,1,1960,2,-1),['P2:thien_dong:phuc_duc:1'],false,'released','thien_dong','phuc_duc'],
  ['Thiên Đồng + Thái Âm at Phúc Đức',birth(28,1,1960,20,-1),['P2:thien_dong:phuc_duc:2'],false,'released','thien_dong','phuc_duc'],
  ['Thái Âm + Thiên Đồng at Phúc Đức',birth(28,1,1960,20,-1),['P2:thai_am:phuc_duc:1'],false,'released','thai_am','phuc_duc'],
- // Phu Thê batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-phu-the-units).
- ['Liêm Trinh + Thất Sát at Phu Thê',birth(10,3,1961,22,1),['P2:liem_trinh:phu_the:1'],false,'released','liem_trinh','phu_the'],
- ['Thất Sát + Liêm Trinh at Phu Thê',birth(10,3,1961,22,1),['P2:that_sat:phu_the:1'],false,'released','that_sat','phu_the'],
+ // Phu Thê batch 1 (CO1-NONNET successors :6 / :5 replace retired :1 base units).
+ ['Liêm Trinh + Thất Sát at Phu Thê',birth(10,3,1961,22,1),['P2:liem_trinh:phu_the:6'],false,'released','liem_trinh','phu_the'],
+ ['Thất Sát + Liêm Trinh at Phu Thê',birth(10,3,1961,22,1),['P2:that_sat:phu_the:5'],false,'released','that_sat','phu_the'],
  ['Thiên Cơ + Thiên Lương at Phu Thê',birth(1,3,1960,18,1),['P2:thien_co:phu_the:1'],false,'released','thien_co','phu_the'],
  ['Thiên Lương + Thiên Cơ at Phu Thê',birth(1,3,1960,18,1),['P2:thien_luong:phu_the:1'],false,'released','thien_luong','phu_the'],
  // Phúc Đức batch 2 (engine-cast positives of docs/knowledge/research/v3-p2-phuc-duc-units-2).
@@ -265,34 +266,34 @@ const palaceCases=[
  // Phụ Mẫu batch 2 solo openings (engine-cast positives; OD-H5-SCOPE-01 section notice).
  ['Vũ Khúc alone at Phụ Mẫu',birth(28,4,1960,16,-1),['P2:vu_khuc:phu_mau:1'],false,'released','vu_khuc','phu_mau'],
  ['Thất Sát alone at Phụ Mẫu',birth(13,1,1960,0,1),['P2:that_sat:phu_mau:1'],false,'released','that_sat','phu_mau'],
- ['Phá Quân alone at Phụ Mẫu',birth(10,1,1960,8,1),['P2:pha_quan:phu_mau:1'],false,'released','pha_quan','phu_mau'],
+ ['Phá Quân alone at Phụ Mẫu',birth(10,1,1960,8,1),['P2:pha_quan:phu_mau:4'],false,'released','pha_quan','phu_mau'],
  // Điền Trạch batch 3 (engine-cast positive of docs/knowledge/research/v3-p2-dien-trach-units-3).
  ['Thiên Tướng + Tử Vi at Điền Trạch',birth(1,3,1960,4,-1),['P2:thien_tuong:dien_trach:1'],false,'released','thien_tuong','dien_trach'],
- // Huynh Đệ batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-huynh-de-units).
- ['Thiên Phủ alone at Huynh Đệ',birth(25,2,1960,4,1),['P2:thien_phu:huynh_de:1'],false,'released','thien_phu','huynh_de'],
- // Huynh Đệ batch 2 (engine-cast positive of docs/knowledge/research/v3-p2-huynh-de-units-2).
- ['Thất Sát at Huynh Đệ (Tý/Ngọ/Dần/Thân)',birth(16,1,1960,0,1),['P2:that_sat:huynh_de:1'],false,'released','that_sat','huynh_de'],
- // Tật Ách batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-tat-ach-units); Thiên Phủ :1 is released below as its REVISIONS-14 successor.
+ // Huynh Đệ batch 1 (CO1-NONNET successor :4 replaces retired :1).
+ ['Thiên Phủ alone at Huynh Đệ',birth(25,2,1960,4,1),['P2:thien_phu:huynh_de:4'],false,'released','thien_phu','huynh_de'],
+ // Huynh Đệ batch 2 (CO1-NONNET successor :2 replaces retired :1).
+ ['Thất Sát at Huynh Đệ (Tý/Ngọ/Dần/Thân)',birth(16,1,1960,0,1),['P2:that_sat:huynh_de:2'],false,'released','that_sat','huynh_de'],
+ // Tật Ách batch 1 (CO1-NONNET successors :3/:2/:2 replace retired :1).
  ['Tử Vi alone at Tật Ách',birth(28,1,1960,6,1),['P2:tu_vi:tat_ach:1'],false,'released','tu_vi','tat_ach'],
- ['Thiên Tướng alone at Tật Ách',birth(1,1,1960,22,-1),['P2:thien_tuong:tat_ach:1'],false,'released','thien_tuong','tat_ach'],
- ['Thất Sát alone at Tật Ách',birth(1,1,1960,0,1),['P2:that_sat:tat_ach:1'],false,'released','that_sat','tat_ach'],
- ['Phá Quân alone at Tật Ách',birth(16,1,1960,20,1),['P2:pha_quan:tat_ach:1'],false,'released','pha_quan','tat_ach'],
- // Thiên Di batch 2 (engine-cast positives of docs/knowledge/research/v3-p2-thien-di-units-2).
+ ['Thiên Tướng alone at Tật Ách',birth(1,1,1960,22,-1),['P2:thien_tuong:tat_ach:3'],false,'released','thien_tuong','tat_ach'],
+ ['Thất Sát alone at Tật Ách',birth(1,1,1960,0,1),['P2:that_sat:tat_ach:2'],false,'released','that_sat','tat_ach'],
+ ['Phá Quân alone at Tật Ách',birth(16,1,1960,20,1),['P2:pha_quan:tat_ach:2'],false,'released','pha_quan','tat_ach'],
+ // Thiên Di batch 2 (CO1-NONNET successors replace retired :1).
  ['Thiên Cơ alone at Thiên Di',birth(10,1,1960,14,1),['P2:thien_co:thien_di:1'],false,'released','thien_co','thien_di'],
- ['Cự Môn alone at Thiên Di',birth(10,1,1960,6,1),['P2:cu_mon:thien_di:1'],false,'released','cu_mon','thien_di'],
+ ['Cự Môn alone at Thiên Di',birth(10,1,1960,6,1),['P2:cu_mon:thien_di:2'],false,'released','cu_mon','thien_di'],
  ['Thiên Tướng alone at Thiên Di',birth(19,3,1960,20,1),['P2:thien_tuong:thien_di:1'],false,'released','thien_tuong','thien_di'],
- ['Thiên Lương alone at Thiên Di',birth(13,3,1960,18,1),['P2:thien_luong:thien_di:1'],false,'released','thien_luong','thien_di'],
+ ['Thiên Lương alone at Thiên Di',birth(13,3,1960,18,1),['P2:thien_luong:thien_di:4'],false,'released','thien_luong','thien_di'],
  // Quan Lộc batch 3 (engine-cast positive of docs/knowledge/research/v3-p2-quan-loc-units-3).
  ['Tử Vi + Phá Quân at Quan Lộc',birth(19,2,1961,10,1),['P2:tu_vi:quan_loc:2'],false,'released','tu_vi','quan_loc'],
  ['Phá Quân + Tử Vi at Quan Lộc',birth(19,2,1961,10,1),['P2:pha_quan:quan_loc:4'],false,'released','pha_quan','quan_loc'],
  // Nô Bộc batch 2 (engine-cast positive of docs/knowledge/research/v3-p2-no-boc-units-2).
  ['Thất Sát alone at Nô Bộc',birth(4,1,1960,20,-1),['P2:that_sat:no_boc:1'],false,'released','that_sat','no_boc'],
- // Phu Thê batch 2 (engine-cast positives of docs/knowledge/research/v3-p2-phu-the-units-2).
+ // Phu Thê batch 2 (CO1-NONNET successor :6 replaces retired cu_mon:phu_the:1).
  ['Tử Vi alone at Phu Thê',birth(7,2,1960,12,1),['P2:tu_vi:phu_the:1'],false,'released','tu_vi','phu_the'],
- ['Cự Môn alone at Phu Thê',birth(28,1,1960,12,1),['P2:cu_mon:phu_the:1'],false,'released','cu_mon','phu_the'],
+ ['Cự Môn alone at Phu Thê',birth(28,1,1960,12,1),['P2:cu_mon:phu_the:6'],false,'released','cu_mon','phu_the'],
  ['Thiên Tướng alone at Phu Thê',birth(28,1,1960,2,1),['P2:thien_tuong:phu_the:1'],false,'released','thien_tuong','phu_the'],
- // Điền Trạch batch 4 (engine-cast positives of docs/knowledge/research/v3-p2-dien-trach-units-4).
- ['Thiên Cơ alone at Điền Trạch',birth(1,1,1960,8,1),['P2:thien_co:dien_trach:1'],false,'released','thien_co','dien_trach'],
+ // Điền Trạch batch 4 (CO1-NONNET successor :6 replaces retired thien_co:dien_trach:1).
+ ['Thiên Cơ alone at Điền Trạch',birth(1,1,1960,8,1),['P2:thien_co:dien_trach:6'],false,'released','thien_co','dien_trach'],
  ['Thiên Phủ alone at Điền Trạch',birth(4,1,1960,14,1),['P2:thien_phu:dien_trach:1'],false,'released','thien_phu','dien_trach'],
  // Withheld-unit fixes (REVISIONS-14; engine-cast positives of the units' own witness files).
  ['Tử Vi alone at Điền Trạch',birth(10,3,1960,0,1),['P2:tu_vi:dien_trach:1'],false,'released','tu_vi','dien_trach'],
@@ -309,9 +310,9 @@ const palaceCases=[
  ['AUTHORITY_V2-cited P2:thien_dong:dien_trach:1 (positive)',birth(7,3,1962,18,1),['P2:thien_dong:dien_trach:1'],false,'released','thien_dong','dien_trach'],
  ['AUTHORITY_V2-cited P2:thai_duong:phuc_duc:1 (positive)',birth(10,2,1960,8,-1),['P2:thai_duong:phuc_duc:1'],false,'released','thai_duong','phuc_duc'],
  ['AUTHORITY_V2-cited P2:thien_phu:phuc_duc:1 (positive)',birth(22,4,1961,10,1),['P2:thien_phu:phuc_duc:1'],false,'released','thien_phu','phuc_duc'],
- ['AUTHORITY_V2-cited P2:thien_tuong:huynh_de:1 (positive)',birth(1,1,1960,6,1),['P2:thien_tuong:huynh_de:1'],false,'released','thien_tuong','huynh_de'],
+ ['AUTHORITY_V2-cited P2:thien_tuong:huynh_de:4 (CO1 successor)',birth(1,1,1960,6,1),['P2:thien_tuong:huynh_de:4'],false,'released','thien_tuong','huynh_de'],
  ['AUTHORITY_V2-cited P2:thien_tuong:tu_tuc:1 (positive)',birth(19,1,1960,2,1),['P2:thien_tuong:tu_tuc:1'],false,'released','thien_tuong','tu_tuc'],
- ['AUTHORITY_V2-cited P2:that_sat:tu_tuc:1 (positive)',birth(3,3,1960,12,1),['P2:that_sat:tu_tuc:1'],false,'released','that_sat','tu_tuc'],
+ ['AUTHORITY_V2-cited P2:that_sat:tu_tuc:4 (CO1 successor)',birth(3,3,1960,12,1),['P2:that_sat:tu_tuc:4'],false,'released','that_sat','tu_tuc'],
  ['AUTHORITY_V2-cited P2:that_sat:tu_tuc:2 (positive)',birth(7,4,1961,2,-1),['P2:that_sat:tu_tuc:2'],false,'released','that_sat','tu_tuc'],
  ['AUTHORITY_V2-cited P2:vu_khuc:no_boc:3 (positive)',birth(7,1,1960,20,-1),['P2:vu_khuc:no_boc:3'],false,'released','vu_khuc','no_boc'],
  ['AUTHORITY_V2-cited P2:thien_dong:no_boc:1 (positive)',birth(16,2,1961,12,1),['P2:thien_dong:no_boc:1'],false,'released','thien_dong','no_boc'],
@@ -341,31 +342,31 @@ const palaceCases=[
  ['presence-only P2:vu_khuc:no_boc:2 (positive)',birth(28,1,1960,4,1),['P2:vu_khuc:no_boc:2'],false,'released','vu_khuc','no_boc'],
  ['presence-only P2:vu_khuc:no_boc:4 (positive)',birth(26,1,1960,18,1),['P2:vu_khuc:no_boc:4'],false,'released','vu_khuc','no_boc'],
  ['presence-only P2:vu_khuc:no_boc:5 (positive)',birth(24,2,1961,12,1),['P2:vu_khuc:no_boc:5'],false,'released','vu_khuc','no_boc'],
- ['presence-only P2:tham_lang:phu_the:1 (positive)',birth(28,1,1960,0,1),['P2:tham_lang:phu_the:1'],false,'released','tham_lang','phu_the'],
+ ['presence-only P2:tham_lang:phu_the:5 (CO1 successor)',birth(28,1,1960,0,1),['P2:tham_lang:phu_the:5'],false,'released','tham_lang','phu_the'],
  ['presence-only P2:tham_lang:phu_the:2 (positive)',birth(4,2,1960,2,1),['P2:tham_lang:phu_the:2'],false,'released','tham_lang','phu_the'],
  ['presence-only P2:thien_luong:quan_loc:1 (positive)',birth(7,3,1960,6,1),['P2:thien_luong:quan_loc:1'],false,'released','thien_luong','quan_loc'],
  ['presence-only P2:thien_luong:quan_loc:2 (positive)',birth(2,2,1960,8,1),['P2:thien_luong:quan_loc:2'],false,'released','thien_luong','quan_loc'],
  // Released Wave 4-7.2 AUTHORITY_V2 non-Mệnh Chính Tinh rendering witnesses (auto-located from live runtime):
  ['Wave 4-7.2 P2:pha_quan:tai_bach:2 (positive)',birth(20,6,1985,7,-1),["P2:pha_quan:tai_bach:2"],false,'released','pha_quan','tai_bach'],
  ['Wave 4-7.2 P2:thien_dong:tu_tuc:1 (positive)',birth(20,6,1985,7,-1),["P2:thien_dong:tu_tuc:1"],false,'released','thien_dong','tu_tuc'],
- ['Wave 4-7.2 P2:thai_am:tai_bach:3 (positive)',birth(15,6,1990,18,1),["P2:thai_am:tai_bach:3"],false,'released','thai_am','tai_bach'],
+ ['Wave 4-7.2 P2:thai_am:tai_bach:8 (CO1 successor)',birth(15,6,1990,18,1),["P2:thai_am:tai_bach:8"],false,'released','thai_am','tai_bach'],
  ['Wave 4-7.2 P2:tham_lang:quan_loc:1 (positive)',birth(15,8,1991,18,1),["P2:tham_lang:quan_loc:1"],false,'released','tham_lang','quan_loc'],
- ['Wave 4-7.2 P2:vu_khuc:phu_the:1 (positive)',birth(3,11,1992,0,-1),["P2:vu_khuc:phu_the:1"],false,'released','vu_khuc','phu_the'],
+ ['Wave 4-7.2 P2:vu_khuc:phu_the:6 (CO1 successor)',birth(3,11,1992,0,-1),["P2:vu_khuc:phu_the:6"],false,'released','vu_khuc','phu_the'],
  ['Wave 4-7.2 P2:thai_am:huynh_de:1 (positive)',birth(19,2,1996,9,-1),["P2:thai_am:huynh_de:1"],false,'released','thai_am','huynh_de'],
  ['Wave 4-7.2 P2:that_sat:phuc_duc:1 (positive)',birth(6,7,1990,12,1),["P2:that_sat:phuc_duc:1"],false,'released','that_sat','phuc_duc'],
  ['Wave 4-7.2 P2:thai_duong:no_boc:1 (positive)',birth(6,7,1990,12,1),["P2:thai_duong:no_boc:1"],false,'released','thai_duong','no_boc'],
  ['Wave 4-7.2 P2:thien_co:huynh_de:1 (positive)',birth(7,7,1990,12,1),["P2:thien_co:huynh_de:1"],false,'released','thien_co','huynh_de'],
- ['Wave 4-7.2 P2:tham_lang:tai_bach:2 (positive)',birth(12,8,1988,7,-1),["P2:tham_lang:tai_bach:2"],false,'released','tham_lang','tai_bach'],
+ ['Wave 4-7.2 P2:tham_lang:tai_bach:6 (CO1 successor)',birth(12,8,1988,7,-1),["P2:tham_lang:tai_bach:6"],false,'released','tham_lang','tai_bach'],
  ['Wave 4-7.2 P2:cu_mon:phu_mau:1 (positive)',birth(21,7,1962,0,1),["P2:cu_mon:phu_mau:1"],false,'released','cu_mon','phu_mau'],
  ['Wave 4-7.2 P2:liem_trinh:tai_bach:1 (positive)',birth(15,7,1993,0,-1),["P2:liem_trinh:tai_bach:1"],false,'released','liem_trinh','tai_bach'],
- ['Wave 4-7.2 P2:pha_quan:tai_bach:1 (positive)',birth(15,7,1990,18,-1),["P2:pha_quan:tai_bach:1"],false,'released','pha_quan','tai_bach'],
+ ['Wave 4-7.2 P2:pha_quan:tai_bach:8 (CO1 successor)',birth(15,7,1990,18,-1),["P2:pha_quan:tai_bach:8"],false,'released','pha_quan','tai_bach'],
  ['Wave 4-7.2 P2:thien_luong:huynh_de:1 (positive)',birth(15,2,1985,12,-1),["P2:thien_luong:huynh_de:1"],false,'released','thien_luong','huynh_de'],
  ['Wave 4-7.2 P2:pha_quan:no_boc:1 (positive)',birth(15,7,1984,0,-1),["P2:pha_quan:no_boc:1"],false,'released','pha_quan','no_boc'],
  ['Wave 4-7.2 P2:cu_mon:quan_loc:1 (positive)',birth(15,8,1987,18,-1),["P2:cu_mon:quan_loc:1"],false,'released','cu_mon','quan_loc'],
  ['Wave 4-7.2 P2:thai_duong:dien_trach:1 (positive)',birth(15,12,1987,0,-1),["P2:thai_duong:dien_trach:1"],false,'released','thai_duong','dien_trach'],
- ['Wave 4-7.2 P2:thien_co:phu_mau:1 (positive)',birth(15,5,1984,12,-1),["P2:thien_co:phu_mau:1"],false,'released','thien_co','phu_mau'],
- ['Wave 4-7.2 P2:thien_co:tat_ach:1 (positive)',birth(15,7,1985,12,-1),["P2:thien_co:tat_ach:1"],false,'released','thien_co','tat_ach'],
- ['Wave 4-7.2 P2:thai_am:quan_loc:2 (positive)',birth(1,3,1968,8,1),["P2:thai_am:quan_loc:2"],false,'released','thai_am','quan_loc'],
+ ['Wave 4-7.2 P2:thien_co:phu_mau:2 (CO1 successor)',birth(15,5,1984,12,-1),["P2:thien_co:phu_mau:2"],false,'released','thien_co','phu_mau'],
+ ['Wave 4-7.2 P2:thien_co:tat_ach:4+:5 (CO1 successor + P13E)',birth(15,7,1985,12,-1),["P2:thien_co:tat_ach:4","P2:thien_co:tat_ach:5"],false,'released','thien_co','tat_ach'],
+ ['Wave 4-7.2 P2:thai_am:quan_loc:4 (CO1 successor)',birth(1,3,1968,8,1),["P2:thai_am:quan_loc:4"],false,'released','thai_am','quan_loc'],
  ['Wave 4-7.2 P2:thai_duong:no_boc:2 (positive)',birth(15,6,1984,0,1),["P2:thai_duong:no_boc:2"],false,'released','thai_duong','no_boc'],
  ['Wave 4-7.2 P2:pha_quan:thien_di:1 (positive)',birth(15,6,1984,0,1),["P2:pha_quan:thien_di:1"],false,'released','pha_quan','thien_di'],
  ['Wave 4-7.2 P2:thien_dong:tat_ach:1 (positive)',birth(1,1,2000,12,1),["P2:thien_dong:tat_ach:1"],false,'released','thien_dong','tat_ach'],
@@ -376,16 +377,16 @@ const palaceCases=[
  ['Wave 4-7.2 P2:thien_luong:phu_mau:1 (positive)',birth(21,5,1980,4,-1),["P2:thien_luong:phu_mau:1"],false,'released','thien_luong','phu_mau'],
  ['Wave 4-7.2 P2:thai_duong:phu_the:1 (positive)',birth(10,4,1979,0,1),["P2:thai_duong:phu_the:1"],false,'released','thai_duong','phu_the'],
  ['Wave 4-7.2 P2:thai_duong:phu_mau:1 (positive)',birth(15,1,1981,0,1),["P2:thai_duong:phu_mau:1"],false,'released','thai_duong','phu_mau'],
- ['Wave 4-7.2 P2:liem_trinh:tat_ach:1 (positive)',birth(3,9,1980,8,-1),["P2:liem_trinh:tat_ach:1"],false,'released','liem_trinh','tat_ach'],
+ ['Wave 4-7.2 P2:liem_trinh:tat_ach:2 (CO1 successor)',birth(3,9,1980,8,-1),["P2:liem_trinh:tat_ach:2"],false,'released','liem_trinh','tat_ach'],
  ['Wave 4-7.2 P2:tham_lang:thien_di:1 (positive)',birth(3,9,1980,6,-1),["P2:tham_lang:thien_di:1"],false,'released','tham_lang','thien_di'],
- ['Wave 4-7.2 P2:thai_am:thien_di:1 (positive)',birth(3,1,1984,6,-1),["P2:thai_am:thien_di:1"],false,'released','thai_am','thien_di'],
+ ['Wave 4-7.2 P2:thai_am:thien_di:3 (CO1 successor)',birth(3,1,1984,6,-1),["P2:thai_am:thien_di:3"],false,'released','thai_am','thien_di'],
  ['Wave 4-7.2 P2:thien_dong:no_boc:2 (positive)',birth(6,1,1960,12,1),["P2:thien_dong:no_boc:2"],false,'released','thien_dong','no_boc'],
  ['Wave 4-7.2 P2:cu_mon:huynh_de:1 (positive)',birth(1,2,1960,16,1),["P2:cu_mon:huynh_de:1"],false,'released','cu_mon','huynh_de'],
  ['Wave 4-7.2 P2:thai_duong:tai_bach:1 (positive)',birth(19,4,1961,0,1),["P2:thai_duong:tai_bach:1"],false,'released','thai_duong','tai_bach'],
  ['Wave 4-7.2 P2:pha_quan:huynh_de:1 (positive)',birth(22,2,1961,12,1),["P2:pha_quan:huynh_de:1"],false,'released','pha_quan','huynh_de'],
  ['Wave 4-7.2 P2:thien_co:quan_loc:1 (positive)',birth(28,1,1960,12,1),["P2:thien_co:quan_loc:1"],false,'released','thien_co','quan_loc'],
  ['Wave 4-7.2 P2:thien_co:quan_loc:2 (positive)',birth(25,2,1961,10,1),["P2:thien_co:quan_loc:2"],false,'released','thien_co','quan_loc'],
- ['Wave 4-7.2 P2:tham_lang:phu_mau:1 (positive)',birth(25,10,1960,0,1),["P2:tham_lang:phu_mau:1"],false,'released','tham_lang','phu_mau'],
+ ['Wave 4-7.2 P2:tham_lang:phu_mau:2 (CO1 successor)',birth(25,10,1960,0,1),["P2:tham_lang:phu_mau:2"],false,'released','tham_lang','phu_mau'],
  ['Wave 4-7.2 P2:thai_am:tat_ach:1 (positive)',birth(23,6,1973,16,-1),["P2:thai_am:tat_ach:1"],false,'released','thai_am','tat_ach'],
  ['Wave 4-7.2 P2:thien_luong:tai_bach:1 (positive)',birth(15,7,1984,18,-1),["P2:thien_luong:tai_bach:1"],false,'released','thien_luong','tai_bach'],
  ['Wave 4-7.2 P2:tham_lang:tu_tuc:1 (positive)',birth(15,9,1985,12,-1),["P2:tham_lang:tu_tuc:1"],false,'released','tham_lang','tu_tuc'],
@@ -424,16 +425,22 @@ it('covers every actually released record with a literal real-chart rendering wi
  for(const id of [...witnessed,...failClosedRuntimeCases.map(row=>row[0])]){
   expect(releasedIds.has('v3u-'+Buffer.from(id).toString('base64url')),id).toBe(true);
  }
- // 23 canonical withheld units: 5 P2M3 pha_quan menh historical,
- // retired P2:cu_mon:tu_tuc:1 (superseded by :2), supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION),
- // P3:formation:tai_loc_giap_ma:1 (held on bare 祿 ambiguity),
- // P2:thien_phu:phu_the:2 (subtractively held MAJOR_LEVELC_OVERLAP_HELD), P2:cu_mon:tat_ach:2 (rejected in P10E-M2 #1188),
- // P2:loc_ton:tu_tuc:2 and P2:linh_tinh:phuc_duc:3 (honestly AI_REJECTED in Phase 11C #1191),
- // 9 honestly AI_REJECTED units in Phase 11B #1192 (major-p11b-p4),
- // plus 2 honestly AI_REJECTED units in Phase 12C #1195 (P2:van_khuc:tai_bach:3..4 on VH-B2-04 家忌).
- const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','P2:cu_mon:tu_tuc:1','P2:loc_ton:dien_trach:1','P3:formation:tai_loc_giap_ma:1','P2:thien_phu:phu_the:2','P2:cu_mon:tat_ach:2','P2:liem_trinh:tai_bach:4','P2:liem_trinh:tai_bach:6','P2:thien_co:quan_loc:5','P2:cu_mon:quan_loc:5','P2:thai_duong:phu_the:3','P2:thien_phu:phuc_duc:3','P2:thai_duong:phuc_duc:6','P2:cu_mon:phuc_duc:4','P2:thien_co:phuc_duc:4','P2:loc_ton:tu_tuc:2','P2:linh_tinh:phuc_duc:3','P2:van_khuc:tai_bach:3','P2:van_khuc:tai_bach:4'];
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
- expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
+ // Independently pinned Phase 13 release successor (1,847 registered = 1,655 RELEASED + 192 WITHHELD):
+ // verifies every released unit has digest-bound AI approval and every withheld unit is strictly identity-only (no publicContent).
+ const ledger=JSON.parse(readFileSync(new NodeURL('../../../docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json',import.meta.url),'utf8'));
+ assertPhase13ReleaseSuccessor(artifact,ledger);
+ const idOf=c=>Buffer.from(c.candidateId.slice(4),'base64url').toString();
+ const prior=priorCheckpointRows(artifact.candidates,'candidateId');
+ expect(prior).toHaveLength(HISTORICAL.registered);
+ const newIds=new Set(NEW_UNIT_IDS);
+ const added=artifact.candidates.filter(c=>newIds.has(idOf(c)));
+ expect(added.map(idOf).sort()).toEqual([...NEW_UNIT_IDS].sort());
+ const withheldRows=artifact.candidates.filter(c=>c.publication!=='released');
+ expect(withheldRows).toHaveLength(LIVE.withheld);
+ expect(withheldRows.every(c=>!('publicContent' in c))).toBe(true);
+ expect(committedReleasedCount).toBe(LIVE.released);
+ expect(artifact.candidates.length).toBe(LIVE.registered);
+ expect(committedReleasedCount+withheldRows.length).toBe(LIVE.registered);
 });
 it.each(failClosedRuntimeCases)('fail-closed released unit %s: runtime never serves its unverified/contract-held text',async(id,input,starId,palaceId)=>{
  const post=async(path,body)=>{const response=await remote(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});expect(response.status).toBe(200);return response.json();};

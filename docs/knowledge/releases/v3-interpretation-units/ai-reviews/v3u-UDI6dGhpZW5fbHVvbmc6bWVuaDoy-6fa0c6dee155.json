@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6bWVuaDoy",
+  "reviewedDigest": "6fa0c6dee155642f7879f1d4d0ab9de94ed82474c54385441ba87a9d2a25f579",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "exclusion; publicContent.exclusionVi",
+          "text": "At Dậu (branch 10), Thiên Lương occupies 閑宮 per J2-59 ('天梁在巳酉為閑宮'), so own-section male counter-verse J2-342 ('天梁遇火落閑宮，陀殺重逢更是兇，孤刑帶疾破家財，空門技藝可營工') directly opposes 財官格 when Hỏa Tinh (+ Đà/Sát) meets, yet exclusion is null; furthermore, co-host Thái Dương's J2-164 ('夜生陷…陷地雖化權祿也兇，官祿亦不顯，先勤終懶，成敗不一') opposes 財官格 on every night-birth chart at Mão/Dậu."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Omits own-section J2-342 at Dậu 閑宮, omits co-host Thái Dương's divergent Mão/Dậu row J2-166 ('卯宮廟酉宮和平，乙辛生人財官格', omitting Nhâm and grading Dậu 和平 vs 得地), and omits Thái Dương's adverse night-birth (J2-164) and female Dậu反照 (J2-177 '衣祿平常壽不長，克過良人還克子') readings (Rule D, Rule E, OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_luong:menh:2 (J2-335 '卯宮入廟酉宮得地，與太陽同度，乙壬辛生人財官格', favourable). At Dậu Thiên Lương sits in 閑宮 (J2-59) implicating own-section male counter-verse J2-342 with Hỏa/Đà/Sát, while co-host Thái Dương contradicts 財官格 on night-birth charts (J2-164), female Dậu charts (J2-177), and stem Nhâm (J2-166), none of which is gated or disclosed.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDptZW5oOjQ",
+  "reviewedDigest": "ef7f7e552ad9bca6850eead9f9d07ea2b5bfc69c949feb63499c9c035e9977fa",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:18Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "condition.items[2]; publicContent.conditionVi; publicContent.cautionVi; J2-222",
+          "text": "condition.items[2] and conditionVi fuse two distinct subclauses of J2-222's second sentence ('申宮入廟甲庚戊生人貴格' and '丙生人次之') into one undifferentiated stem set [Giáp, Canh, Mậu, Bính], even though 丙生人次之 expresses a lesser verdict ('second to 貴格') whose attachment to 申宮 alone rather than both sentences of J2-222 relies on unruled convention M3W2B-ATT-CONT."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "servedUnder.decisions[0]; exclusion; condition.items[2]; J2-222; J2-219; J2-228..232",
+          "text": "servedUnder cites MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585, conferring zero authority for Mệnh D-1, M3W2B-ATT-CONT, or D-8/EX-4 on M3:menh:liem_trinh:19-20); critically, on 100% of Bính (丙) births Liêm Trinh carries Hóa Kỵ directly in Mệnh across all 5 D-3 profiles, deterministically intersecting own-entry counter-clause J2:219 (若在諸宮逢羊陀火鈴化忌沖破，主殘疾), yet exclusion: null and zero LIVE_PEER relations serve an uncontested favourable verdict."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi; J2-219; J2-227..232",
+          "text": "relationNoticeVi and sourceExplanationVi conceal the deterministic Bính Liêm Trinh Hóa Kỵ collision with J2:219 (主殘疾), omit all own-entry Mệnh counter-clauses and peers (J2:219 入廟武職顯貴, released M3:menh:liem_trinh:08a and :09, J2:228-229, and female J2:232 刑夫克子/偏房娼婢, violating Rule E and OD-INTERP-02), and omit open disputes M3W2B-ATT-CONT and D-1/DSP-29."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "servedUnder.decisions[0]; sourceRefs[0]",
+          "text": "servedUnder.decisions[0] and sourceRefs[0] (DECISION-RECORD:CT13) misattribute decision provenance for this Mệnh unit to MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585)."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for the second sentence of J2-222 ('申宮入廟甲庚戊生人貴格，丙生人次之。'): the unit merges 貴格 (Giáp/Canh/Mậu) and 次之 (Bính) under unruled M3W2B-ATT-CONT, cites inapplicable provenance MDC-CT13/1#OD-CT13-02, and leaves exclusion: null even though 100% of Bính births place Liêm Trinh Hóa Kỵ in Mệnh directly intersecting J2:219 ('逢羊陀火鈴化忌沖破，主殘疾'). relationNoticeVi also omits own-entry disability, character, and female marriage/kin harm clauses under Rule E and OD-INTERP-02 as well as open M3W2B-ATT-CONT and D-1 disputes.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1d21d077-4ef4-4cbc-8f41-00c526a96e23 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3387900bb44c69248c771f87dcbc05017cd4925de5e31fc23a911b1b94e3c5a5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjU",
+  "reviewedDigest": "4b50ff516eca0c82eedcdc44c3b95a972dd1bad24112906f9683cf3472512ed3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "exclusion; publicContent.exclusionVi",
+          "text": "When Thiên Đồng stands solo at Thìn or Tuất, Thiên Cơ, Thái Âm, and Thiên Lương always meet in tam hợp ('天機梁月來相會') and Đà La sits deterministically in Mệnh on every Bính-Thìn chart; with exclusion: null, favourable J2-206 ('辰戌宮和平，丙丁生人利達') is served unconditionally even on male charts meeting Hỏa/Linh + Sát where J2-211 ('天同守命落閑宮，火鈴殺湊更為兇，天機梁月來相會，只好空門度歲終', open 閑宮 referent in J2:57-60) opposes 利達."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Omits own-section male counter-verse J2-211 ('火鈴殺湊更為兇，天機梁月來相會，只好空門度歲終') and its open 閑宮 scope on Thìn/Tuất charts (Rule C, Rule E, OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_dong:menh:5 (J2-206 '辰戌宮和平，丙丁生人利達', favourable). Although solo Thìn/Tuất and Bính/Đinh match the first arm of J2-206, Cơ-Nguyệt-Lương always meet in tam hợp at Thìn/Tuất and Đà La sits deterministically in Mệnh on Bính-Thìn, yet own-section counter-verse J2-211 (with open 閑宮 scope) is neither excluded/gated nor disclosed.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

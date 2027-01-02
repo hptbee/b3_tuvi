@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDox",
+  "reviewedDigest": "43bd72f83212a5a0e22377cc0881777207a3a4db76e6db5600a6f1b46adfcedb",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "exclusion; publicContent.exclusionVi",
+          "text": "Astronomically Phá Quân always sits opposite Thiên Tướng + Liêm Trinh at Tý/Ngọ, and on Quý charts (included in J2-314) Tham Lang in tam hợp carries unanimous Hóa Kỵ; with exclusion: null, favourable J2-314 ('財官格') is served unconditionally even where own-section female counter-verse J2-326 ('破軍七殺來相會，羊陀火鈴最所忌，孤刑克害六親無，只可偏房與侍婢') or co-host Liêm Trinh J2-219 ('若在諸宮逢羊陀火鈴化忌沖破，主殘疾') applies."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Discloses J2-220's omission of Quý but omits own-section female J2-326 and co-host Liêm Trinh J2-219 ('與擎羊同是非日有…若在諸宮逢羊陀火鈴化忌沖破，主殘疾') that directly counter 財官格 on malefic/Hóa Kỵ charts (Rule E, OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_tuong:menh:1 (J2-314 '子午宮入廟，與廉貞同度，丁己癸甲生人財官格', favourable). Because Phá Quân always sits opposite Tý/Ngọ and Quý places unanimous Tham Lang Hóa Kỵ in tam hợp, own-section female J2-326 and co-host Liêm Trinh J2-219 ('逢羊陀火鈴化忌沖破，主殘疾') bear directly on served charts with malefics/Hóa Kỵ, yet exclusion is null and neither counter-clause is disclosed.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

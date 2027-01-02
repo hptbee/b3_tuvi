@@ -1,5 +1,6 @@
 // Independent Wave 4 baseline, public-isolation, non-regression, and governance lock suite (WS-E1 Phase 1).
 // Zero wall-clock timing assertions; pure deterministic repository scans, artifact SHA-256 pins, and engine/runtime checks.
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -263,7 +264,7 @@ const COHORT_FIXTURES = Object.freeze([
         chartDigest: 'df8d3fa6c8ecf6a9a08a206c5840f2d50c0163edc26005fc0c7d80948ca0a341',
         calcDigest: '1c38312231ac42905f9f86f0d022d09fe8f432dbb67235e0f02605a7ef2a5bbc',
         selections: Object.freeze([
-            { starId: 'thien_dong', palaceId: 'tai_bach', availability: 'released', served: ['P2:thien_dong:tai_bach:1'], undetermined: [], responseDigest: '0ab4465797f664f50c19cbfe508e197fbebfd5ca91ca4ebb8b145e8635d6e172' },
+            { starId: 'thien_dong', palaceId: 'tai_bach', availability: 'released', served: ['P2:thien_dong:tai_bach:5'], undetermined: [], responseDigest: 'a3bbc7cd77965275030bac5ef613d877ece799956ccdcd0e8d5403bb46fb8e0d' },
             { starId: 'tu_vi', palaceId: 'phu_mau', availability: 'not_evaluable', served: [], undetermined: ['P2:tu_vi:phu_mau:1'], responseDigest: 'b92b55c5c54324d1be2d554e111ff7581dcc836ee2d7691bfda16c08e1a77ee2' },
             { starId: 'vu_khuc', palaceId: 'tu_tuc', availability: 'no_applicable', served: [], undetermined: [], responseDigest: '1c6ef66249f2a4bd8654a88f987ac5eb0f95766d2c4a7ee56979b8a2e94d8f91' },
         ]),
@@ -380,14 +381,14 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
     const v3Artifact = JSON.parse(readFileSync(join(BACKEND_DIR, 'src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
     const v3Released = v3Artifact.candidates.filter((c) => c.publication === 'released');
     const v3Withheld = v3Artifact.candidates.filter((c) => c.publication === 'withheld');
-    assert.equal(v3Artifact.candidates.length, 1616);
-    assert.equal(v3Released.length, 1593);
-    assert.equal(v3Withheld.length, 23);
+    assert.equal(v3Artifact.candidates.length, LIVE.registered);
+    assert.equal(v3Released.length, LIVE.released);
+    assert.equal(v3Withheld.length, LIVE.withheld);
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
     assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '74af4ae876120e995cf869c94bcddac5d2725d35');
-    // Full non-shallow repo authorizes all 1593 released records; shallow/Git-less repo fails closed to the 123 undeclared records.
+    // Full non-shallow repo authorizes all 1655 released records; shallow/Git-less repo fails closed to the undeclared records.
     const activeIds = defaultV3Release.activeDecisionIds();
-    assert.equal(defaultV3Release.releasedCount(), activeIds === null ? 123 : 1593);
+    assert.equal(defaultV3Release.releasedCount(), activeIds === null ? 123 : LIVE.released);
 
     const starArtifact = JSON.parse(readFileSync(join(BACKEND_DIR, 'src/knowledge/stars/star-release.v2.json'), 'utf8'));
     assert.equal(starArtifact.stars.length, 14);

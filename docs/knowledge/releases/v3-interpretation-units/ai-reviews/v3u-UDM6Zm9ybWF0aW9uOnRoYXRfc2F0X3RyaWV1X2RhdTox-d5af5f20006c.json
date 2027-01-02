@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnRoYXRfc2F0X3RyaWV1X2RhdTox",
+  "reviewedDigest": "d5af5f20006c81297c16892b7fc4e7eb2591d48cdb812365c71bc156e492aba7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:11:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions: publicContent accurately renders Tân Biên Quý cục 19.2.8 and Phụ luận 19.5 (Thất Sát seated at Mệnh in Dần or Thân with Tử Vi + Thiên Phủ co-located opposite in Thiên Di, TB-QUY-CUC-19-2-8) with favourable quý-cách polarity and non-gating Tuần/Triệt/Sát/Bại diminishing and Khoa/Quyền/Lộc toàn-mỹ disclosures. Mệnh-only anchor scoping (THAT_SAT_TRIEU_DAU_MENH), markersKnown requirement (S6-SP01-KONG), and neutral Dần/Thân vs Tý/Ngọ school comparison comply fully with FD-V11A and MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://6d31610f-413d-4d6a-9f7c-b2da7c315437 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=b7dceaf322bd9e5d9c1ab827be74158e0d10081eca9cf874c5219c213480d930; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

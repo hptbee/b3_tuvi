@@ -2,6 +2,7 @@
 // - Backend/frontend leak-guard regex parity across validPublicContent, validPublicEditorial, and normalizeV3PublicInterpretations
 // - Deterministic idempotent fail-closed warm() contract on createV3Interpreter
 // - Full 218/218 RELEASED real ENGINE_CAST chart serving audit (215 served + exact 3 contract-held not_evaluable; 0/11 WITHHELD served)
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -256,6 +257,26 @@ function collectSeedInputs() {
         { year: 1972, month: 6, day: 20, hour: 0, gender: 1 },  // P3:formation:de_ngo_hung_do:1
         { year: 1971, month: 10, day: 19, hour: 10, gender: 1 }, // P3:formation:khong_kiep_giap_menh:1
         { year: 1993, month: 6, day: 5, hour: 12, gender: 1 },  // P3:formation:loc_ma_boi_an:1
+        // Phase 13 newly released major & Scope-009 P3 formation ENGINE_CAST witnesses:
+        { day: 14, month: 1, year: 1984, hour: 14, gender: 1 }, // P2:thien_luong:menh:1
+        { day: 2, month: 6, year: 1985, hour: 8, gender: 1 },   // P2:thien_luong:menh:4
+        { day: 8, month: 6, year: 1984, hour: 12, gender: 1 },  // P2:tu_vi:thien_di:4
+        { day: 14, month: 9, year: 1985, hour: 14, gender: 1 }, // P2:tu_vi:no_boc:5
+        { day: 14, month: 9, year: 1984, hour: 20, gender: 1 }, // P2:vu_khuc:tu_tuc:4
+        { day: 8, month: 2, year: 1984, hour: 18, gender: 1 },  // P2:tu_vi:phu_mau:3
+        { day: 14, month: 5, year: 1984, hour: 12, gender: 1 }, // P2:thien_tuong:phu_mau:2
+        { day: 15, month: 6, year: 1992, hour: 18, gender: 1 }, // P2:thien_co:thien_di:4
+        { day: 8, month: 6, year: 1984, hour: 18, gender: 1 },  // P2:tu_vi:tu_tuc:2
+        { day: 20, month: 3, year: 1986, hour: 18, gender: 1 }, // P2:tham_lang:tu_tuc:4
+        { day: 14, month: 5, year: 1990, hour: 16, gender: 1 }, // P2:thien_dong:tu_tuc:5
+        { day: 2, month: 1, year: 1989, hour: 2, gender: 1 },   // P2:thien_dong:tu_tuc:6
+        { day: 2, month: 8, year: 1985, hour: 14, gender: 1 },  // P2:cu_mon:phu_mau:2
+        { day: 14, month: 6, year: 1985, hour: 2, gender: 1 },  // P2:thai_duong:dien_trach:3
+        { day: 8, month: 6, year: 1985, hour: 6, gender: 1 },   // P2:liem_trinh:tat_ach:5
+        { day: 20, month: 3, year: 1986, hour: 2, gender: 1 },  // P2:thien_co:phu_mau:5
+        { day: 5, month: 2, year: 1973, hour: 6, gender: 1 },   // P3:formation:tai_loc_giap_ma:1
+        { day: 12, month: 2, year: 1970, hour: 14, gender: 1 }, // P3:formation:nhat_nguyet_tinh_minh:1
+        { day: 3, month: 2, year: 1970, hour: 12, gender: 1 },  // P3:formation:nhat_nguyet_dong_lam:1
     ]) addInput(input);
     // W12-3 (P6C-T006B) pure-J2 Tài Bạch & Quan Lộc major units
     for (const input of [
@@ -614,12 +635,12 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1593/1593 released V3 units serve on real ENGINE_CAST charts (withheld 23/23 unserved; 0/23 WITHHELD served)', () => {
+test('full 1655/1655 released V3 units serve on real ENGINE_CAST charts (withheld 192/192 unserved; 0/192 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 1593);
-    assert.equal(releasedCandidates.length, 1593);
-    assert.equal(withheldCandidates.length, 23);
+    assert.equal(defaultV3Release.releasedCount(), LIVE.released);
+    assert.equal(releasedCandidates.length, LIVE.released);
+    assert.equal(withheldCandidates.length, LIVE.withheld);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);
@@ -664,9 +685,12 @@ test('full 1593/1593 released V3 units serve on real ENGINE_CAST charts (withhel
             const entry = selectionByCell.get(cellKey);
             const palace = chart.palaces.find((p) => p.functionId === entry.palaceId);
             if (!palace) continue;
-            const starId = entry.peerStars
+            let starId = entry.peerStars
                 ? entry.peerStars.find((sid) => palace.stars.some((s) => s.starId === sid))
                 : (palace.stars.some((s) => s.starId === entry.starId) ? entry.starId : null);
+            if (!starId && entry.peerStars && entry.palaceId === 'menh' && palace.stars.every((s) => s.list !== 'major')) {
+                starId = entry.starId;
+            }
             if (!starId) continue;
             const sel = { starId, palaceId: entry.palaceId };
 
@@ -697,7 +721,8 @@ test('full 1593/1593 released V3 units serve on real ENGINE_CAST charts (withhel
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 1582, `expected 1582 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    const expectedServed = LIVE.released - EXPECTED_HELD_UNITS.length;
+    assert.equal(servedUnits.size, expectedServed, `expected ${expectedServed} served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify Rule-E CONTESTED OD-PP-1 r2 Phá Quân × Mệnh units (:25..:28) evaluate honestly in undetermined (0 served) on canonical witnesses

@@ -38,10 +38,16 @@ it.each(fixture.cases)('FD06 public API/React boundary: $id',async f=>{
  expect(resource.status).toBe('available');
  render(<ChartReadings resource={resource}/>);
  await userEvent.click(screen.getByText('Cách cục và tổng hợp lá số'));
- expect(screen.getByText(/Chưa có bản luận cách cục hoặc tổng hợp đã phát hành/)).toBeVisible();
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
  const formationPanel=screen.getByText('Cách cục và tổng hợp lá số').closest('details');
- for(const prose of [fixture.outcomeLiteral,fixture.conditionLiteral])expect(formationPanel.textContent).not.toContain(prose);
+ if(f.id==='positive_structure_only'){
+  // Phase 13G (MDC-SCOPE009-FORM/1): FD-06 Cơ Nguyệt Đồng Lương is now legitimately released under Carbon High review;
+  // private internal identifiers and unpromoted raw source strings remain strictly absent.
+  expect(formationPanel.textContent).toContain('Cơ Nguyệt Đồng Lương');
+ }else{
+  expect(screen.getByText(/Chưa có bản luận cách cục hoặc tổng hợp đã phát hành/)).toBeVisible();
+  for(const prose of [fixture.outcomeLiteral,fixture.conditionLiteral])expect(formationPanel.textContent).not.toContain(prose);
+ }
  for(const secret of [fixture.definitionId,fixture.definitionDigest,fixture.passageDigest,fixture.passagePath])expect(panel.textContent).not.toContain(secret);
  expect(calls).toEqual(['/api/released-interpretations/v3/chart']);
  if(f.calendar!=='COMPUTED'){

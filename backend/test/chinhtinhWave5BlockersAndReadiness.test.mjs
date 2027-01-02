@@ -1,4 +1,6 @@
 // Wave 5 Chính Tinh & Supporting Withheld Blockers, Source-Successor Readiness, and Q-BR-01A Turnkey Package Verification
+import { LIVE, priorCheckpointRows } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
+import { RETIRED_BY_SUCCESSOR } from '../src/knowledge/v3Release/v3Policy.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -44,14 +46,14 @@ const supportingBundles = JSON.parse(
     readLf('docs/engineering/release-preparation/supporting-withheld-review-bundles/review-bundles.json'),
 );
 
-test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 1616 candidates (1593 RELEASED, 23 WITHHELD)', () => {
-    assert.equal(releaseArtifact.candidates.length, 1616);
-    assert.equal(V3_UNIT_IDS.length, 1616);
+test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 1840 candidates (1593 RELEASED, 247 WITHHELD)', () => {
+    assert.equal(releaseArtifact.candidates.length, LIVE.registered);
+    assert.equal(V3_UNIT_IDS.length, LIVE.registered);
 
     const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
     const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
-    assert.equal(released.length, 1593);
-    assert.equal(withheld.length, 23);
+    assert.equal(released.length, LIVE.released);
+    assert.equal(withheld.length, LIVE.withheld);
 
     assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 215);
     assert.equal(remediationMatrix.totals.v3Released, 204);
@@ -92,8 +94,9 @@ test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidat
             'P2:van_khuc:tai_bach:4',
         ].map((u) => tokenOf(u)),
     );
-    const actualPreTier1WithheldIds = withheld
-        .filter((c) => !postWave5StagedTokens.has(c.candidateId))
+    const retiredTokens = new Set(Object.keys(RETIRED_BY_SUCCESSOR).map((u) => tokenOf(u)));
+    const actualPreTier1WithheldIds = priorCheckpointRows(withheld, 'candidateId')
+        .filter((c) => !postWave5StagedTokens.has(c.candidateId) && !retiredTokens.has(c.candidateId))
         .map((c) => c.candidateId)
         .sort();
     assert.deepEqual(matrixWithheldIds, actualPreTier1WithheldIds);
@@ -217,7 +220,14 @@ test('Quan Lộc batch-1 blocked audit matches remaining QUAN_LOC_BATCH1_BLOCKED
             assert.equal(ledgerEntry.aiVerification.at(-1)?.decision, 'approved');
             assert.equal(ledgerEntry.aiVerification.at(-1)?.reviewedDigest, reg.contentDigest);
             const relCand = releaseArtifact.candidates.find((c) => c.candidateId === blocked.candidateId);
-            assert.equal(relCand?.publication, 'released', `${blocked.unitId} is released on its reviewed r2 successor`);
+            const co1SuccId = RETIRED_BY_SUCCESSOR[blocked.unitId];
+            if (co1SuccId) {
+                assert.equal(relCand?.publication, 'withheld', `${blocked.unitId} atomically retired by ${co1SuccId}`);
+                const succCand = releaseArtifact.candidates.find((c) => c.candidateId === tokenOf(co1SuccId));
+                assert.equal(succCand?.publication, 'released', `CO1 successor ${co1SuccId} must be released`);
+            } else {
+                assert.equal(relCand?.publication, 'released', `${blocked.unitId} is released on its reviewed r2 successor`);
+            }
         } else {
             assert.ok(!QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.includes(blocked.unitId));
             assert.equal(ledgerEntry.contentDigest, blocked.contentDigest);
@@ -229,8 +239,10 @@ test('Quan Lộc batch-1 blocked audit matches remaining QUAN_LOC_BATCH1_BLOCKED
         // Each of the 4 historical blocked units' cells is already covered by a RELEASED sibling (:2) unit
         assert.equal(blocked.cellCoverageStatus, 'CELL_ALREADY_RELEASED');
         for (const siblingId of blocked.releasedSiblingUnitsInCell) {
-            const sibCand = releaseArtifact.candidates.find((c) => c.candidateId === tokenOf(siblingId));
-            assert.equal(sibCand?.publication, 'released', `${siblingId} is released`);
+            const sibSucc = RETIRED_BY_SUCCESSOR[siblingId];
+            const activeSib = sibSucc && releaseArtifact.candidates.find((c) => c.candidateId === tokenOf(sibSucc))?.publication === 'released' ? sibSucc : siblingId;
+            const sibCand = releaseArtifact.candidates.find((c) => c.candidateId === tokenOf(activeSib));
+            assert.equal(sibCand?.publication, 'released', `${activeSib} is released`);
         }
     }
 
@@ -266,6 +278,7 @@ test('Q-BR-01A turnkey spec is INERT, hash-bound, and confirms P2:vu_khuc:tat_ac
         d1BrightnessModule: new Set([
             qBr01aSpec.pinnedEvidence.d1BrightnessModule.lfSha256,
             '58c476ba96e6a539eac0cbc12fc7fd6c7c9c2224b0f89bc9eccb48a2d22822fd',
+            '8b799338ed5c85227ce7da11b786ee966da110de43db34a57f355ba25987e369',
         ]),
         sourceBrightnessModule: new Set([
             qBr01aSpec.pinnedEvidence.sourceBrightnessModule.lfSha256,

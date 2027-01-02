@@ -1,0 +1,96 @@
+{
+  "schema": "b3.v3-p3-formation-witnesses/1",
+  "cohortId": "p3-p13g-thach-trung-an-ngoc",
+  "unitId": "P3:formation:thach_trung_an_ngoc:1",
+  "definitionId": "W3-GATED-01-COMBO_15",
+  "formationId": "combo_15",
+  "definitionDigestV1": "177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "P13G-COMBO15-POS-MENH",
+      "kind": "POSITIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 3,
+        "day": 5,
+        "hour": 16,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Mệnh tại Ngọ có Cự Môn, Hóa Lộc đồng thuận trong tam hợp, can Canh (không phải Bính/Mậu)."
+    },
+    {
+      "witnessId": "P13G-COMBO15-NEARMISS-BINH-EXCL",
+      "kind": "NEAR_MISS_STEM_EXCLUDED",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1976,
+        "month": 2,
+        "day": 5,
+        "hour": 4,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Can Bính bị loại trừ theo lời chú bản Minh (Bính Mậu chủ khốn)."
+    },
+    {
+      "witnessId": "P13G-COMBO15-NEARMISS-THAN-ONLY",
+      "kind": "NEAR_MISS_NON_MENH_ANCHOR",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 3,
+        "day": 27,
+        "hour": 18,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "A-CORR-05: Chỉ thỏa nhánh Thân, không thỏa Mệnh -> THACH_TRUNG_AN_NGOC_MENH trả về DOES_NOT_APPLY."
+    },
+    {
+      "witnessId": "P13G-COMBO15-DISPUTED-L10-NHAM",
+      "kind": "UNRESOLVED_L10_STEM",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1972,
+        "month": 3,
+        "day": 10,
+        "hour": 16,
+        "gender": 1
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "Can Nhâm: Mệnh tại Ngọ có Cự Môn, Hóa Lộc/Hóa Quyền không vào tam hợp, Hóa Khoa dị biệt L-10 -> UNRESOLVED."
+    },
+    {
+      "witnessId": "P13G-COMBO15-NEG",
+      "kind": "NEGATIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Cự Môn không tọa thủ cung Mệnh tại Tý/Ngọ."
+    },
+    {
+      "witnessId": "P13G-COMBO15-UNCERTAIN-CAL",
+      "kind": "UNCERTAIN_CALENDAR",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 2117,
+        "month": 2,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "Ranh giới âm lịch chưa chắc chắn (BOUNDARY_UNCERTAIN)."
+    }
+  ]
+}

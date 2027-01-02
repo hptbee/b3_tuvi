@@ -6,6 +6,7 @@
 //    while SCOPE006_DEFINITION_PROFILES (29) and isScope006CapabilityAuthorized remain untouched.
 // 3. Negative controls reject tampered spec/doc/evidence digests, unregistered delegations, and non-independent agentIds; j1-contract-proposal.v1.json
 //    stays byte-identical and INERT; frozen P2_REACHABLE_DECISION_KEYS and SUPPORTING_REACHABLE_DECISION_KEYS remain untouched.
+import { LIVE, assertWithheldOnlySuccessor } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -127,11 +128,12 @@ test('Base-Move PR B live activation: V3_DOMAIN_AUTHORITY_V2_BASE is 74af4ae8 wi
     const releaseDoc = JSON.parse(readRepo('backend/src/knowledge/v3Release/v3-release.v1.json'));
     const releasedCount = releaseDoc.candidates.filter((c) => c.publication === 'released').length;
     const withheldCount = releaseDoc.candidates.filter((c) => c.publication === 'withheld').length;
-    assert.ok(releaseDoc.candidates.length >= 1616, 'Committed release must retain >= 1,616 registered units');
-    assert.ok(releasedCount >= 1593, 'Committed release must retain >= 1,593 released units');
+    assert.equal(releaseDoc.candidates.length,LIVE.registered);
+    assert.equal(releasedCount,LIVE.released);
     assert.equal(releasedCount + withheldCount, releaseDoc.candidates.length);
     const ledgerDoc = JSON.parse(readRepo('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
     assert.equal(ledgerDoc.entries.length, releaseDoc.candidates.length);
+    assertWithheldOnlySuccessor(releaseDoc,ledgerDoc);
     const baseReleaseDoc = JSON.parse(execFileSync('git', ['-C', root, 'show', `${ACTIVATED_SCOPE009_V2_BASE}:backend/src/knowledge/v3Release/v3-release.v1.json`], { maxBuffer: 64 * 1024 * 1024, encoding: 'utf8' }));
     assert.equal(baseReleaseDoc.candidates.filter((c) => c.publication === 'released').length, 1593);
     assert.equal(baseReleaseDoc.candidates.filter((c) => c.publication === 'withheld').length, 23);

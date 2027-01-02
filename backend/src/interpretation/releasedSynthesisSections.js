@@ -43,6 +43,7 @@ import { evaluateSharedTuHoaPhiTinh, findDatedEventProblems } from '../knowledge
 import { PHASE_H3_DOCTRINAL_LOCKS, TEMPORAL_DISPLAY_FILTERED_OUT_SURFACES } from '../time/sharedTemporalDisplay.js';
 import {
     DERIVED_MAJOR_DECISION_KEY,
+    DERIVED_MAJOR_FALLBACK_DECISION_KEY,
     DERIVED_MAJOR_UNIT_IDS,
     isDerivedMajorRecord,
 } from './derivedMajorBasis.js';
@@ -185,14 +186,15 @@ export function countervailingGroup(evidence, functionId) {
 const unitFamilyOf = (unitId) => (typeof unitId === 'string' ? unitId.split(':')[0] || 'UNKNOWN' : 'UNKNOWN');
 
 export const OD_MAJ_DERIVED_01_KEY = DERIVED_MAJOR_DECISION_KEY;
+export const OD_MAJ_FALLBACK_01_KEY = DERIVED_MAJOR_FALLBACK_DECISION_KEY;
 export const OD_SUP_DERIVED_01_KEY = 'MDC-LEVELC/1#OD-SUP-DERIVED-01';
 export const OD_SUP_FALLBACK_01_KEY = 'MDC-LEVELC/2#OD-SUP-FALLBACK-01';
 export const OD_MAJ_DERIVED_UNIT_IDS = DERIVED_MAJOR_UNIT_IDS;
 
 /**
  * Classifies a served V3 unit's rule basis with strict `derivedMajorBasis.js` canonical identity.
- * Explicitly preserves `MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01` (and the 8 derived Major cells)
- * as `derived_rule` rather than collapsing all Major Stars into `classical_rule`.
+ * Explicitly preserves `MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01` and `MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01`
+ * (and the 8 derived Major cells) as `derived_rule` rather than collapsing all Major Stars into `classical_rule`.
  */
 export function classifyUnitRuleBasis(entry) {
     const servedUnder = Array.isArray(entry?.servedUnder)
@@ -207,11 +209,12 @@ export function classifyUnitRuleBasis(entry) {
         })
         || (entry?.hostCategory === 'chinh_tinh' && (explicitRegime === 'derived_rule' || explicitRegime === 'derived_fallback'))
     ) {
+        const isMajFallback = servedUnder.includes(OD_MAJ_FALLBACK_01_KEY) || explicitRegime === 'derived_fallback';
         return {
             ruleBasis: 'derived_rule',
-            ruleBasisSource: 'OD_MAJ_DERIVED_01',
+            ruleBasisSource: isMajFallback ? 'OD_MAJ_FALLBACK_01' : 'OD_MAJ_DERIVED_01',
             isDerivedMajorRule: true,
-            derivedDecisionKey: OD_MAJ_DERIVED_01_KEY,
+            derivedDecisionKey: isMajFallback ? OD_MAJ_FALLBACK_01_KEY : OD_MAJ_DERIVED_01_KEY,
         };
     }
     if (explicitRegime === 'explicit_rule') {
@@ -2443,7 +2446,12 @@ function buildD4TraceableSummaryFromData(rawOpts) {
             axisIds: [...(axesByPalace.get(palaceId) ?? [])],
         };
 
-        if (item.hostCategory === 'chinh_tinh') {
+        if (basis.ruleBasis === 'formation_peer') {
+            supportingEvidence.push({
+                ...baseRef,
+                summaryLabelVi: `Cung ${palaceVi}: cách cục liên đới — ${polLabel}.`,
+            });
+        } else if (item.hostCategory === 'chinh_tinh') {
             primaryStructuralThemes.push({
                 ...baseRef,
                 summaryLabelVi: `Cung ${palaceVi}: chính tinh tọa thủ — ${polLabel}.`,

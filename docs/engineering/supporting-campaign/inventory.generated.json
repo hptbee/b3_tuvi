@@ -23,7 +23,7 @@
     },
     "contextualAuthoredPrivateProposals": 9,
     "contextualCompiledSourceUnits": 13,
-    "contextualCanonicalUnits": 1084,
+    "contextualCanonicalUnits": 1091,
     "contextualReleasedUnits": 1078,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -5611,7 +5611,8 @@
       "canonicalUnitIds": [
         "P2:hoa_tinh:thien_di:1",
         "P2:hoa_tinh:thien_di:2",
-        "P2:hoa_tinh:thien_di:3"
+        "P2:hoa_tinh:thien_di:3",
+        "P2:hoa_tinh:thien_di:4"
       ],
       "releasedUnitIds": [
         "P2:hoa_tinh:thien_di:1",
@@ -5883,7 +5884,8 @@
       },
       "canonicalUnitIds": [
         "P2:linh_tinh:thien_di:1",
-        "P2:linh_tinh:thien_di:2"
+        "P2:linh_tinh:thien_di:2",
+        "P2:linh_tinh:thien_di:3"
       ],
       "releasedUnitIds": [
         "P2:linh_tinh:thien_di:1",
@@ -6050,7 +6052,8 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:dia_khong:phuc_duc:1"
+        "P2:dia_khong:phuc_duc:1",
+        "P2:dia_khong:phuc_duc:2"
       ],
       "releasedUnitIds": [
         "P2:dia_khong:phuc_duc:1"
@@ -6292,7 +6295,8 @@
         "groupHeadingIds": []
       },
       "canonicalUnitIds": [
-        "P2:dia_kiep:phuc_duc:1"
+        "P2:dia_kiep:phuc_duc:1",
+        "P2:dia_kiep:phuc_duc:2"
       ],
       "releasedUnitIds": [
         "P2:dia_kiep:phuc_duc:1"
@@ -13902,7 +13906,8 @@
         "P3:formation:ta_huu_dong_cung:1",
         "P2:ta_phu:menh:2",
         "P2:ta_phu:menh:3",
-        "P2:ta_phu:menh:4"
+        "P2:ta_phu:menh:4",
+        "P2:ta_phu:menh:5"
       ],
       "releasedUnitIds": [
         "P2:ta_phu:menh:1",
@@ -14187,7 +14192,9 @@
       "canonicalUnitIds": [
         "P2:huu_bat:menh:1",
         "P2:huu_bat:menh:2",
-        "P2:huu_bat:menh:3"
+        "P2:huu_bat:menh:3",
+        "P2:huu_bat:menh:4",
+        "P2:huu_bat:menh:5"
       ],
       "releasedUnitIds": [
         "P2:huu_bat:menh:1",
@@ -24314,7 +24321,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "07684f1b4316856817796608a7f265abc2bf0abe22f2dc246abe0e8d49b0e64a",
-    "effectiveV3PacketSha256": "2e114aebd94aa9b46b257d88e0f886266c96875d5ff8f2416cd0cb04a7744f79",
+    "effectiveV3PacketSha256": "4ab9b910148a28b7e33e2aaa0fbef211f4b7bac6b25d63821e01ddef561ed721",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -24346,11 +24353,11 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "74a5fd6bcd4b890a8f4a15e1ab960560650f2974ba0547bac9dbc2a4de235deb"
+        "sha256": "a5bbb9c44783cd2839de2ccf49d05270e908ae0e1825d99a054b2e89720e14fa"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "sha256": "70d4832728d58c551f6c223ea335e04159299963b930c9b3b3444b7da4f71d60"
+        "sha256": "ad24f45b6b203855f3a45bc111ef292624de1ecb36f8771b24b62b16db094be9"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-context-registry-pins.v1.json",
@@ -24398,7 +24405,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "1f1dde39029863b85e0c2e52deff1a43a78d00915bd3d85cd879e8dcc2503840"
+        "sha256": "db99224699b9870ed966fb02b439f5267e823c68849a6e7638fc989e989e81a2"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",

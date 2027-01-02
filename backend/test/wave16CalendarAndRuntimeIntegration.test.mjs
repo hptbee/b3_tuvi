@@ -1,5 +1,6 @@
 // Wave 16 Workstream E — PR #932 Calendar-Certainty Shared-Runtime Integration,
 // Post-Merge M6/M7 Zero-Gap Consistency Refresh & Canonical Docs Reconciliation Test Suite.
+import { HISTORICAL, LIVE, readHistoricalArtifact, readHistoricalLedger, assertHistoricalReleaseCheckpoint, assertWithheldOnlySuccessor } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -54,7 +55,9 @@ const EXPECTED_NORMALIZE_CHART_SHA256 = '403af468b1f152f1b5689e4955852788b26895c
 const HISTORICAL_WAVE16_V3_RELEASE_LF_SHA256 = 'ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421';
 const HISTORICAL_PR968_MAIN_SHA = '08e1a05ee135646a977c67fa5675e7d0e131824f';
 const EXPECTED_V3_RELEASE_LF_SHA256 = 'd5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e';
-const LIVE_V3_RELEASE_LF_SHA256 = '1f1dde39029863b85e0c2e52deff1a43a78d00915bd3d85cd879e8dcc2503840';
+const HISTORICAL_PHASE13_DRAFT_V3_RELEASE_LF_SHA256 = '461c5a4207fab97748ae4f314fbd921f209b04c297b3dff005dab30df27dd16e';
+const LIVE_V3_RELEASE_LF_SHA256 = '3dfc3b90b97f11b47cb485e2f9e73eb9670b35dd11f36bef8aa6295ee4ed0a85';
+const LIVE_V3_LEDGER_LF_SHA256 = 'f3f91260d31b4161cc8a3f54bfb6817ffaf801712614e5b8f15ce99236e3a422';
 const BASELINE_WAVE15_MAIN_SHA = '3455a3672e571b9e18ffac226bb292e1a1b15724';
 
 const lf = (s) => String(s).replaceAll('\r\n', '\n');
@@ -106,15 +109,28 @@ test('1: verify-anti1-calendar-patch.mjs reports ALREADY_APPLIED cleanly while p
     });
     assert.equal(sha256Lf(pr968V3Raw), EXPECTED_V3_RELEASE_LF_SHA256);
 
-    // Live v3-release.v1.json invariant on disk (1,608 registered = 1,587 RELEASED + 23 WITHHELD)
+    // Preserve the prior Phase13 draft artifact/ledger and exact row inventory.
+    // The later draft only adds 224 blank WITHHELD registrations; this is not
+    // publication or a claim that the earlier 60 draft revisions are accepted main.
+    assert.equal(HISTORICAL.base, 'bc00046fcd3ffe5e7d07348f2c9566fc94506798');
+    assert.equal(HISTORICAL.artifactPath, v3RelPath);
+    assert.equal(HISTORICAL.artifactSha256, HISTORICAL_PHASE13_DRAFT_V3_RELEASE_LF_SHA256);
+    assertHistoricalReleaseCheckpoint(readHistoricalArtifact(), readHistoricalLedger());
+
+    // Live exact Phase13 release successor: 1,847 registered = 1,655 RELEASED + 192 WITHHELD.
     const v3Raw = fs.readFileSync(path.join(REPO_ROOT, v3RelPath), 'utf8');
     assert.equal(v3Raw.includes('\r'), false, 'Live v3-release.v1.json must remain LF-only');
     assert.equal(sha256Lf(v3Raw), LIVE_V3_RELEASE_LF_SHA256);
     const liveV3 = JSON.parse(v3Raw);
-    assert.equal(liveV3.candidates.length, 1616);
-    assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 1593);
-    assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, 23);
-    assert.equal(defaultV3Release.releasedCount(), 1593);
+    const ledgerRaw = fs.readFileSync(path.join(REPO_ROOT, HISTORICAL.ledgerPath), 'utf8');
+    assert.equal(ledgerRaw.includes('\r'), false, 'Live ledger must remain LF-only');
+    assert.equal(sha256Lf(ledgerRaw), LIVE_V3_LEDGER_LF_SHA256);
+    assert.equal(liveV3.derivedFrom.aiLedgerSha256, LIVE_V3_LEDGER_LF_SHA256);
+    assertWithheldOnlySuccessor(liveV3, JSON.parse(ledgerRaw));
+    assert.equal(liveV3.candidates.length, LIVE.registered);
+    assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, LIVE.released);
+    assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, LIVE.withheld);
+    assert.equal(defaultV3Release.releasedCount(), LIVE.released);
 });
 
 test('2: castLocalChart propagates normalizedChart.calendar certainty across 2117-02-01, 1967-07-07, 1990 leap months, late-Ti, and COMPUTED charts while keeping chartDigest bit-identical', () => {

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjc",
+  "reviewedDigest": "2dacb1900e4871dd998c6fdd916e00ec9d37c903544ac279415001677d4131ff",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "exclusion; publicContent.exclusionVi",
+          "text": "On Giáp-Sửu and Canh-Mùi charts Đà La sits deterministically inside Mệnh alongside Thiên Đồng + Cự Môn (不得地), yet exclusion: null serves favourable J2-207 ('財官格') unconditionally even where own-section J2-211 or co-host Cự Môn's malefic/female counter-clauses (J2-293, J2-302, J2-303, J2-306) apply."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Omits the reciprocal stem-list divergence (DSP-22, Rule D) with co-host Cự Môn's Sửu/Mùi row J2-299 ('丑未宮不得地，癸辛丙生人財官格', which agrees only on Tân and omits Ất, Nhâm, Giáp, Canh) as well as Cự Môn's adverse female/malefic clauses at Sửu/Mùi (OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_dong:menh:7 (J2-207 '丑未宮不得地，與巨門同度，乙壬甲辛庚生人財官格', favourable). Unlike sibling co-hosted units, relationNoticeVi omits co-host Cự Môn's divergent J2-299 stem list (Quý, Tân, Bính — agreeing only on Tân), and exclusion: null plus publicContent omit malefic/female counter-clauses (J2-211, J2-293, J2-302/303/306) even where Đà La sits deterministically in Mệnh on Giáp-Sửu and Canh-Mùi.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

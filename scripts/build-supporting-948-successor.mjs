@@ -136,8 +136,28 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
   // additions, no removed supporting IDs and no new cells. The full canonical
   // artifact pin binds existing revised texts as well as the additions; this is
   // accounting evidence only, never a release-authority grant.
-  if (sha(canonicalJson(liveRelease)) === '3e6d26cf3d35a245e13fa778f550e94c03dd8ca9869ae7b603c11e681b5912a2') {
+  const liveCanonicalSha256 = sha(canonicalJson(liveRelease));
+  const acceptedPostP12C = liveCanonicalSha256 === '3e6d26cf3d35a245e13fa778f550e94c03dd8ca9869ae7b603c11e681b5912a2';
+  // Draft-only Phase13 accounting snapshot at 42bfab29 (LF SHA256
+  // db99224699b9870ed966fb02b439f5267e823c68849a6e7638fc989e989e81a2).
+  // All 1,616 prior WIP rows from bc00046f are retained exactly, with 224
+  // identity-only withheld additions; no released IDs or cells are added.
+  // The 60 existing revised texts are WIP, not a publication/authority grant.
+  // Bind the complete artifact, never just its unchanged supporting census.
+  const phase13Draft = liveCanonicalSha256 === '244c130722fc8319613aa9af4c4e2011d3ff87c40ea2a4e27280965b1299acb0';
+  const phase13Release = liveCanonicalSha256 === 'c16d9e8b930894fba08e6da12756216cdc026202ccc88cc7e1c30a52be4fbfd3';
+  if (acceptedPostP12C || phase13Draft || phase13Release) {
     const held = new Set(['P2:loc_ton:tu_tuc:2', 'P2:linh_tinh:phuc_duc:3', 'P2:van_khuc:tai_bach:3', 'P2:van_khuc:tai_bach:4']);
+    const phase13AddedSupportingUnits = phase13Release ? [
+      'P2:hoa_tinh:thien_di:4',
+      'P2:huu_bat:menh:4',
+      'P2:huu_bat:menh:5',
+      'P2:linh_tinh:thien_di:3',
+      'P2:ta_phu:menh:5',
+      'P3:formation:loc_ma_giao_tri:1',
+      'P3:formation:minh_loc_am_loc_w1:1',
+      'P3:formation:tai_loc_giap_ma:1',
+    ] : [];
     const laterUnits = [
       ...SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS,
       ...SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS,
@@ -146,9 +166,11 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
       'P3:formation:ta_huu_dong_cung:1',
       'P3:formation:kinh_da_giap_menh:1',
       'P3:formation:am_loc:1',
+      ...phase13AddedSupportingUnits,
     ];
+    const expectedLaterCount = 61 + phase13AddedSupportingUnits.length;
     requireThat(
-      laterUnits.length === 61 && new Set(laterUnits).size === 61
+      laterUnits.length === expectedLaterCount && new Set(laterUnits).size === expectedLaterCount
         && laterUnits.every(id => liveReleasedGridCandidates.has(tokenOf(id)))
         && [...held].every(id => !liveReleasedGridCandidates.has(tokenOf(id)))
         && postLevelCPresent
@@ -158,7 +180,10 @@ export function reconcileLiveSupportingRelease(liveRelease, { wave19, wave20, gr
         && liveSum.cells.filter(c => !levelCSet.has(c)).every(c => !wave20Cells.has(c)),
       'current release differs from historical census; explicit reconciliation required',
     );
-    return { mode: 'RECONCILED_POST_P12C_EXACT', historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells, levelCAddedCells: levelCCells, expAddedUnitsCount: postLevelCSupportingUnits.length, laterAddedUnitsCount: laterUnits.length };
+    const mode = phase13Release
+      ? 'RECONCILED_PHASE13_RELEASE_EXACT'
+      : phase13Draft ? 'RECONCILED_PHASE13_DRAFT_EXACT' : 'RECONCILED_POST_P12C_EXACT';
+    return { mode, historical: histSum, live: liveSum, tier1AddedCells: expectedTier1Cells, explicitS004AddedCells: explicitS004Cells, levelCAddedCells: levelCCells, expAddedUnitsCount: postLevelCSupportingUnits.length, laterAddedUnitsCount: laterUnits.length };
   }
   requireThat(
     postLevelCPresent

@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpkaWVuX3RyYWNoOjQ",
+  "reviewedDigest": "faccb075004829dd555d5cdee29a8a8458096060076f9305642e78b0fbdabf9e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "sourceRefs; publicContent.paragraphs[0]; publicContent.exclusionVi",
+          "text": "sourceRefs cites only continuation line J2-770 ('天相同先見破後方有，七殺同心不欲，天府同守見成家業，貪狼同晚置，見火鈴星同極美，田產茂盛，同空劫有進有退。'), omitting both the Vũ Khúc entry header J2-769 ('武曲單居旺地…') and any 羊陀 exclusion source line (J2-777 or J2-784..785), so neither host star 武曲 nor excluded kinh_duong/da_la appear in any cited J2-* span."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:vu_khuc:dien_trach:4 (J2-770 天相同先見破後方有) on source_fidelity (HIGH). sourceRefs cites continuation line J2-770 without J2-769 or J2-777/J2-784..785, leaving both host star 武曲 and excluded malefics Kình Dương / Đà La absent from all cited J2-* spans.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://73338608-3dcc-441a-ba9d-21f01b27704f (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=28cfcdf08b3b647ec600c11074cf3d0a5d8b769a855d7606d8a828f9751cfcaf; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

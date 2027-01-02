@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjU",
+  "reviewedDigest": "619b7ed7d7c06d2a2c2eec272c74373432ecc0808ccc684143f2984e4e5d717c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:16:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; sourceRefs",
+          "text": "Juan 2 contains a hard reciprocal contradiction (CSI-D-060) on Liêm Trinh + Tham Lang in Điền Trạch (Tỵ/Hợi): J2-772 (Liêm Trinh entry) states 貪狼同有祖業，不耐久 (has ancestral estate, not lasting; mixed), whereas J2-775 (Tham Lang entry in the same Điền Trạch section) states 廉貞同無分 (no share; unfavourable). Under OD-UX-01 per-star selection, selecting Liêm Trinh shows only starId='liem_trinh' prose, so omitting J2-775 from sourceRefs and publicContent.relationNoticeVi silently hides the harsher unfavourable reciprocal reading 無分 (violating Rubric disputes_and_gaps and Policy Rules D & E / OD-INTERP-02)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:liem_trinh:dien_trach:5 (J2-772 貪狼同有祖業，不耐久): while the mixed inheritance/impermanence rendering and AST conditions/exclusions match J2-772, publicContent.relationNoticeVi and sourceRefs omit the direct hard reciprocal contradiction in J2-775 (貪狼...廉貞同無分, unfavourable). Failing to disclose the harsher 'vô phần' reciprocal reading when Liêm Trinh is selected violates disputes_and_gaps and Policy Rules D & E.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ed6aca4f-b7f9-4100-8e6b-daf7aea54559 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=333a91e9512d9d020e8d082761f5d2d9ab02f32ec403812b800e20419110020d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

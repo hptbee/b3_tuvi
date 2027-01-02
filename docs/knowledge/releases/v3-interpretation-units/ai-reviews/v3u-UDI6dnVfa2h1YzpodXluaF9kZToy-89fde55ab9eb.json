@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpodXluaF9kZToy",
+  "reviewedDigest": "89fde55ab9ebab110df8472d1fb892ae05bbc599a7c520e3804f4129bd3b8de3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:15:13Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Violates Rule E and MDC-P2SETS/1#P2-RECIPROCAL under OD-UX-01 by presenting only the unfavourable 1-sibling disharmonious reading on the Vũ Khúc card while omitting the neutral 2-sibling reciprocal reading in J2-567."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; publicContent.paragraphs; sourceRefs",
+          "text": "Vũ Khúc + Phá Quân in Huynh Đệ (Tỵ/Hợi) is one of the five explicit contested reciprocal contradictions governed by MDC-P2SETS/1#P2-RECIPROCAL (S9 of DECISION-RECORD:P2-SETS, cited in sourceRefs): J2-557 states unfavourable 'Phá Quân Thất Sát đồng hữu nhất nhân, bất hòa mục' (1 sibling, disharmonious), whereas J2-567 (already released as P2:pha_quan:huynh_de:2) states neutral 'Vũ Khúc đồng nhị nhân' (2 siblings, without disharmony). Unlike P2:pha_quan:huynh_de:2, this candidate omits J2-567 from sourceRefs and gives zero disclosure of the conflicting count and polarity in publicContent."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected on disputes_and_gaps and polarity_preservation: Vũ Khúc + Phá Quân in Huynh Đệ is one of the five explicit MDC-P2SETS/1#P2-RECIPROCAL contested pairs (J2-557 “Phá Quân Thất Sát đồng hữu nhất nhân, bất hòa mục” vs J2-567 “Vũ Khúc đồng nhị nhân”, already disclosed on released peer P2:pha_quan:huynh_de:2), yet this candidate omits J2-567 and conceals the conflicting count and polarity.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e2fd7868-7381-4283-80d5-7c5c3fdf9b41 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=e2e9cf094bc270764938834957aaa07457fc5f8baeb999172ad230ecaa320d96; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

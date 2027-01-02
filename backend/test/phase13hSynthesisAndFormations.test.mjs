@@ -1,5 +1,6 @@
 // Phase 13H & 13K — Deep Cross-Palace Synthesis, All 29 Released P3 Formations,
 // Supporting Explicit Metadata, and Backend/Frontend Structural Parity Test Suite.
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -49,15 +50,15 @@ async function startServer(t) {
     return `http://127.0.0.1:${port}`;
 }
 
-test('P13H-01: all 29/29 released P3:formation:* units are bound in releasedSynthesisSections.js and tai_loc_giap_ma:1 stays strictly excluded', () => {
+test('P13H-01: all 37/37 released P3:formation:* units are bound in releasedSynthesisSections.js and 5 held Cat-C definitions stay strictly excluded', () => {
     const byCandidateId = new Map(V3_ARTIFACT.candidates.map((c) => [c.candidateId, c]));
     const releasedP3UnitIds = P3_FORMATION_UNIT_IDS.filter((uid) => byCandidateId.get(tokenOf(uid))?.publication === 'released');
     const withheldP3UnitIds = P3_FORMATION_UNIT_IDS.filter((uid) => byCandidateId.get(tokenOf(uid))?.publication !== 'released');
 
-    assert.equal(P3_FORMATION_UNIT_IDS.length, 30);
-    assert.equal(releasedP3UnitIds.length, 29);
-    assert.deepEqual(withheldP3UnitIds, ['P3:formation:tai_loc_giap_ma:1']);
-    assert.equal(Object.keys(P3_FORMATION_BINDINGS).length, 30);
+    assert.equal(P3_FORMATION_UNIT_IDS.length, 37);
+    assert.equal(releasedP3UnitIds.length, 37);
+    assert.deepEqual(withheldP3UnitIds, []);
+    assert.equal(Object.keys(P3_FORMATION_BINDINGS).length, 37);
 
     const byDef = getReleasedP3FormationCatalog();
     const byUnit = getReleasedP3FormationUnitsCatalog();
@@ -66,10 +67,10 @@ test('P13H-01: all 29/29 released P3:formation:* units are bound in releasedSynt
     assert.equal(Object.isFrozen(byUnit), true);
     assert.equal(Object.getPrototypeOf(byUnit), null);
 
-    // All 29 released units across 26 distinct definitionIds (3 dual-anchor pairs: FD-P3-06, FD-04, W3-GATED-03-COMBO_45)
-    assert.equal(Object.keys(byUnit).length, 29);
-    assert.equal(Object.keys(byDef).length, 26);
-    assert.equal(Object.values(byDef).flatMap((entry) => entry.units).length, 29);
+    // All 37 released units across 34 distinct definitionIds (3 dual-anchor pairs: FD-P3-06, FD-04, W3-GATED-03-COMBO_45)
+    assert.equal(Object.keys(byUnit).length, 37);
+    assert.equal(Object.keys(byDef).length, 34);
+    assert.equal(Object.values(byDef).flatMap((entry) => entry.units).length, 37);
 
     // Spot-check key previously-invisible Scope-006 / Scope-007 / Phase 10F / Phase 12C formations
     for (const requiredUnitId of [
@@ -120,21 +121,22 @@ test('P13H-01: all 29/29 released P3:formation:* units are bound in releasedSynt
         }), null);
     }
 
-    // Withheld tai_loc_giap_ma:1 must NEVER appear in either catalog or matchTrustedReleasedFormation
-    assert.equal(Object.hasOwn(byUnit, 'P3:formation:tai_loc_giap_ma:1'), false);
-    assert.equal(Object.hasOwn(byDef, 'W3-PURE-06-DINGFU-03'), false);
-    assert.equal(matchTrustedReleasedFormation({
-        formationId: 'dingfu-03',
-        definitionId: 'W3-PURE-06-DINGFU-03',
-        contentDigest: 'a'.repeat(64),
-        sourceAttribution: 'Tử Vi Đẩu Số Toàn Thư',
-    }), null);
+    // Scope-009 held Cat-C definitions (5/13) must NEVER appear in either catalog or matchTrustedReleasedFormation
+    for (const heldDefId of ['FD-01', 'FD-P3-27', 'W3-GATED-04-DINGGUI-01', 'FD-P3-25', 'W3-DISP-24-DINGFU_02']) {
+        assert.equal(Object.hasOwn(byDef, heldDefId), false, `${heldDefId} must stay excluded`);
+        assert.equal(matchTrustedReleasedFormation({
+            formationId: heldDefId.toLowerCase(),
+            definitionId: heldDefId,
+            contentDigest: 'a'.repeat(64),
+            sourceAttribution: 'Tử Vi Đẩu Số Toàn Thư',
+        }), null);
+    }
 });
 
-test('P13H-01: evaluateTrustedReleasedFormationsOnChart, getCachedFormationEvaluator, buildFormationLinkage & buildControlledFormationLinkage cover all 26 released definitions and fail closed on withheld/unmatched', () => {
+test('P13H-01: evaluateTrustedReleasedFormationsOnChart, getCachedFormationEvaluator, buildFormationLinkage & buildControlledFormationLinkage cover all 34 released definitions and fail closed on withheld/unmatched', () => {
     const byDef = getReleasedP3FormationCatalog();
     const byUnit = getReleasedP3FormationUnitsCatalog();
-    const all26DefIds = Object.keys(byDef);
+    const all34DefIds = Object.keys(byDef);
     const liveAuthority = getCachedPublishedDomainAuthority();
     assert.ok(liveAuthority);
     assert.equal(grantedAuthorityKeys(liveAuthority).size, 86, 'Live published authority base 74af4ae8 (86 active keys)');
@@ -142,23 +144,23 @@ test('P13H-01: evaluateTrustedReleasedFormationsOnChart, getCachedFormationEvalu
     const sampleBirth = { day: 15, month: 8, year: 1982, hour: 16, gender: 1 };
     const sampleChart = normalizedChartCastOf({ ...sampleBirth, name: '' }).chart;
 
-    const directAll = evaluateTrustedReleasedFormationsOnChart(sampleChart, all26DefIds);
+    const directAll = evaluateTrustedReleasedFormationsOnChart(sampleChart, all34DefIds);
     assert.equal(directAll.status, 'EVALUATED');
-    assert.equal(directAll.results.length, 26);
+    assert.equal(directAll.results.length, 34);
     assert.ok(directAll.results.every((r) => r.status !== 'NOT_EVALUABLE'));
 
     const cachedEval = getCachedFormationEvaluator()(sampleChart);
     assert.equal(cachedEval.status, 'EVALUATED');
-    for (const defId of all26DefIds) {
+    for (const defId of all34DefIds) {
         assert.ok(
             cachedEval.results.some((r) => r.definitionId === defId),
             `getCachedFormationEvaluator must evaluate ${defId}`,
         );
     }
     assert.equal(
-        cachedEval.results.some((r) => r.definitionId === 'W3-PURE-06-DINGFU-03'),
+        cachedEval.results.some((r) => r.definitionId === 'W3-GATED-04-DINGGUI-01'),
         false,
-        'Withheld W3-PURE-06-DINGFU-03 must never be evaluated as released',
+        'Held Cat-C W3-GATED-04-DINGGUI-01 must never be evaluated as released',
     );
 
     // Real ENGINE_CAST witness where newly-bound W3-DISP-22-DINGGUI_08_V2 (Lộc Mã Bội Ấn) genuinely APPLIES
@@ -243,10 +245,10 @@ test('P13H-01: evaluateTrustedReleasedFormationsOnChart, getCachedFormationEvalu
     assert.equal(matchTrustedReleasedFormation(mcQuan)?.unitId, 'P3:formation:minh_chau_xuat_hai_quan_loc:1');
 });
 
-test('P13K-01 & zero-leak: /api/released-interpretations/v3/chart stays well below 256 KiB, surfaces supportingSummary.explicitStars, and never leaks any of the 23 withheld units', async (t) => {
+test('P13K-01 & zero-leak: /api/released-interpretations/v3/chart stays well below 256 KiB, surfaces supportingSummary.explicitStars, and never leaks any of the 247 withheld units', async (t) => {
     const baseUrl = await startServer(t);
     const withheldCandidates = V3_ARTIFACT.candidates.filter((c) => c.publication !== 'released');
-    assert.equal(withheldCandidates.length, 23, 'Canonical artifact has 23 withheld units');
+    assert.equal(withheldCandidates.length, LIVE.withheld, 'Canonical artifact has 247 withheld units');
     const withheldDigests = new Set(withheldCandidates.map((c) => c.contentDigest).filter(Boolean));
     const withheldCandidateIds = new Set(withheldCandidates.map((c) => c.candidateId).filter(Boolean));
 
@@ -275,7 +277,7 @@ test('P13K-01 & zero-leak: /api/released-interpretations/v3/chart stays well bel
         // Zero withheld candidateId / digest / private token leaks
         for (const cid of withheldCandidateIds) assert.equal(text.includes(cid), false, `withheld candidateId leaked: ${cid}`);
         for (const dig of withheldDigests) assert.equal(text.includes(dig), false, `withheld digest leaked: ${dig}`);
-        assert.doesNotMatch(text, /tai_loc_giap_ma|W3-PURE-06-DINGFU-03|P2:|CSI-v|docs\/|reviewer|sourceRevision|interpretationAllowed|semanticSupport/);
+        assert.doesNotMatch(text, /W3-PURE-06-DINGFU-03|FD-01|P2:|CSI-v|docs\/|reviewer|sourceRevision|interpretationAllowed|semanticSupport/);
 
         const body = JSON.parse(text);
         const normalized = normalizeChartReadings(body);
@@ -339,7 +341,7 @@ test('P13H/P13K parity: /api/v3/structural-synthesis and frontend readingLayers.
     assert.equal(structBody.netting, false);
     assert.equal(structBody.winner, null);
     assert.equal(validatePublicStructuralResponse(structBody).ok, true);
-    assert.equal(JSON.stringify(structBody).includes('tai_loc_giap_ma'), false);
+    assert.equal(JSON.stringify(structBody).includes('FD-01'), false);
 
     // Frontend readingLayers.js model on the exact same birth chart
     const chart = mapChart(rawChart);

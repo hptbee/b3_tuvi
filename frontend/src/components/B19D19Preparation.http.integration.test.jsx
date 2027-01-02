@@ -64,7 +64,9 @@ it.each(fixture.cases)('B19D19: the corrected, re-reviewed 04a Hợi/Canh prose 
  // When body.availability is not_evaluable while some palace has per-star readings, undetermined status is scoped to the affected palaces rather than Mệnh alone.
  // Whole-chart availability is the committed release state of feature/chinhtinh: other palaces' released readings
  // (e.g. Thiên Lương at Thiên Di, Thất Sát at Tật Ách, Thiên Phủ at Nô Bộc) or not_evaluable cells set it, never 04a.
- const expectedAvailability={hoi_canh_female:'released',hoi_canh_male_peer:'released',hoi_non_canh:'not_evaluable',dau_canh_not_prose:'released'};
+ // Phase 13 CO1-NONNET & Scope-009 releases unlocked readings on other palaces of hoi_non_canh (now 'released'),
+ // while Mệnh Thiên Đồng 04a remains strictly absent on non-Canh and Dậu/Canh charts.
+ const expectedAvailability={hoi_canh_female:'released',hoi_canh_male_peer:'released',hoi_non_canh:'released',dau_canh_not_prose:'released'};
  expect(body.availability).toBe(expectedAvailability[f.id]);
  const unknown=body.availability==='not_evaluable';
  const menhPalace=body.palaces.find(p=>p.palaceId==='menh');

@@ -9,10 +9,10 @@ import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '
 import {DECISIONS2_UNIT_IDS,NOD_WAVE_UNIT_IDS,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent,rightsWordingIn} from '../src/knowledge/v3Release/v3Content.js';
 import {SUPPORTING_LEVELC_COHORTS} from '../src/knowledge/v3Release/supportingLevelCCohorts.js';
 import {MAJOR_COMPLETION_COHORTS} from '../src/knowledge/v3Release/majorCompletionCohorts.js';
-import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_PALACE_SOURCE_SUCCESSORS,V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS,V3_SUPPORTING_KIEP_SAT_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_B_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_C_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_SUPCTX_W7_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_TIER1_W26_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_S004_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP1_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP23_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP4_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_P9D_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_P10E_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_P11C_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_P12C_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_P12C_REM3_REGISTRATIONS,V3_PHA_QUAN_MENH_R2_REGISTRATION,V3_P3_FORMATION_REGISTRATIONS,V3_V2_SCOPE_EXTENSIONS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_PALACE_SOURCE_SUCCESSORS,V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS,V3_SUPPORTING_KIEP_SAT_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_B_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_WAVE3_C_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_SUPCTX_W7_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_TIER1_W26_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_S004_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP1_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP23_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP4_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_P9D_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_P10E_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_P11C_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_P12C_REGISTRATIONS,V3_SUPPORTING_TOAN_THU_EXPLICIT_P12C_REM3_REGISTRATIONS,V3_PHA_QUAN_MENH_R2_REGISTRATION,V3_P3_FORMATION_REGISTRATIONS,V3_V2_SCOPE_EXTENSIONS,P13F_J1_DRAFT_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
-import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
+import {v3AiReleaseEvaluator,RETIRED_BY_SUCCESSOR,CU_MON_TU_TUC_RETIRED,CO1_NONNET_SUCCESSOR_RETIRED} from '../src/knowledge/v3Release/v3Policy.js';
 import {buildBundle,runPrepare} from '../../scripts/release/prepare-ai-review.mjs';
 import {recordReview} from '../../scripts/release/record-ai-review.mjs';
 import {compareAiLedgers,compareRevisionFiles,headRegistries} from '../../scripts/release/check-star-ledger.mjs';
@@ -50,8 +50,19 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
 // Batch-H Thien Co / Tu Tuc 7 was rejected at e1a4c906 and is released on its approved REVISIONS-24 text successor (ff0480aa).
  // The 8 nod-wave units are bound to their r2 source-successor definitions (V3_PALACE_SOURCE_SUCCESSORS) with #728 base rejections preserved; all 8 successors stay withheld (AI_NO_DECISION) pending fresh review.
  const BATCH_E_REJECTED=['P2:cu_mon:tat_ach:2','P2:loc_ton:tu_tuc:2','P2:linh_tinh:phuc_duc:3','P2:liem_trinh:tai_bach:4','P2:liem_trinh:tai_bach:6','P2:thien_co:quan_loc:5','P2:cu_mon:quan_loc:5','P2:thai_duong:phu_the:3','P2:thien_phu:phuc_duc:3','P2:thai_duong:phuc_duc:6','P2:cu_mon:phuc_duc:4','P2:thien_co:phuc_duc:4','P2:van_khuc:tai_bach:3','P2:van_khuc:tai_bach:4'].map(tokenOf); // the four rejected batch-F units are released on their approved REVISIONS-22 text successors; the two rejected batch-G units are released on their approved REVISIONS-23 text successors
-const DECISIONS2_TOKENS=DECISIONS2_UNIT_IDS.map(tokenOf); // decisions-2 palace units: WITHHELD (rejected, no decision, or regression gate)
- assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:[...PP1_REJECTED,...BATCH_E_REJECTED].includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':[REJECTED,TA_REJECTED].includes(r.starId)||DECISIONS2_TOKENS.includes(r.starId)?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.starId===tokenOf('P2:cu_mon:tu_tuc:1')?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='SUPERSEDED_BY_CU_MON_TU_TUC_2':r.starId===tokenOf('P2:thien_phu:phu_the:2')?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ // Phase 13 release breakdown (192 withheld = 118 AI_REJECTED + 58 SUPERSEDED_BY_CO1_NONNET_SUCCESSOR + 1 SUPERSEDED_BY_CU_MON_TU_TUC_2 + 14 AI_NO_DECISION + 1 MAJOR_LEVELC_OVERLAP_HELD).
+ const CO1_NONNET_RETIRED_TOKENS=new Set(Object.keys(RETIRED_BY_SUCCESSOR).filter(id=>id!=='P2:cu_mon:tu_tuc:1').map(tokenOf));
+ const ALLOWED_WITHHELD_REASONS=new Set(['AI_REJECTED','AI_NO_DECISION',CU_MON_TU_TUC_RETIRED,CO1_NONNET_SUCCESSOR_RETIRED,'MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK']);
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:!r.eligible&&r.reasons.length===1&&ALLOWED_WITHHELD_REASONS.has(r.reasons[0])));
+ assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]==='AI_REJECTED').length,118);
+ assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]===CO1_NONNET_SUCCESSOR_RETIRED).length,58);
+ assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]===CU_MON_TU_TUC_RETIRED).length,1);
+ assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]==='AI_NO_DECISION').length,14);
+ assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]==='MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK').length,1);
+ for(const id of [...PP1_REJECTED,...BATCH_E_REJECTED])assert.deepEqual(evaluation.records.find(r=>r.starId===id).reasons,['AI_REJECTED']);
+ assert.deepEqual(evaluation.records.find(r=>r.starId===tokenOf('P2:cu_mon:tu_tuc:1')).reasons,[CU_MON_TU_TUC_RETIRED]);
+ assert.deepEqual(evaluation.records.find(r=>r.starId===tokenOf('P2:thien_dong:quan_loc:2')).reasons,['MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK']);
+ assert.ok(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]===CO1_NONNET_SUCCESSOR_RETIRED).every(r=>CO1_NONNET_RETIRED_TOKENS.has(r.starId)));
  // The Quan Lộc Thất Sát:2 (r2 successor) / Liêm Trinh:2 pair is released on fresh reviews of its current digests.
  // P2:thai_duong:quan_loc:1 was revised and its stale pre-revision approval dropped from this branch: it has no decision and stays withheld (AI_NO_DECISION).
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
@@ -174,7 +185,7 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  const taiBach2Cohort='docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json';put(taiBach2Cohort,read(taiBach2Cohort));
  for(const ref of JSON.parse(read(taiBach2Cohort)).sources)put(ref.path,read(ref.path));
  // Registered supporting records are mandatory inputs even when their publication is WITHHELD.
- const supportingPins=[V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,...V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,...V3_SUPPORTING_LUU_PHA_REGISTRATIONS,...V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS,...V3_SUPPORTING_KIEP_SAT_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_WAVE3_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_WAVE3_B_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_WAVE3_C_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_SUPCTX_W7_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_TIER1_W26_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_S004_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP1_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP23_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP4_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_P9D_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_P10E_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_P11C_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_P12C_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_P12C_REM3_REGISTRATIONS,V3_PHA_QUAN_MENH_R2_REGISTRATION,...SUPPORTING_LEVELC_COHORTS,...MAJOR_COMPLETION_COHORTS];
+ const supportingPins=[V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,...V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,...V3_SUPPORTING_LUU_PHA_REGISTRATIONS,...V3_SUPPORTING_LUU_PHA_SUCCESSOR_REGISTRATIONS,...V3_SUPPORTING_KIEP_SAT_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_WAVE3_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_WAVE3_B_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_WAVE3_C_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_SUPCTX_W7_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_TIER1_W26_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_S004_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP1_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP23_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_EXP4_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_P9D_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_P10E_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_P11C_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_P12C_REGISTRATIONS,...V3_SUPPORTING_TOAN_THU_EXPLICIT_P12C_REM3_REGISTRATIONS,V3_PHA_QUAN_MENH_R2_REGISTRATION,...SUPPORTING_LEVELC_COHORTS,...MAJOR_COMPLETION_COHORTS,...P13F_J1_DRAFT_REGISTRATIONS];
  for(const pin of supportingPins){
   put(pin.cohort,read(pin.cohort));put(pin.units,read(pin.units));
   // A hash-only external citation (OD-SRC-TB-01) has no file to read.
@@ -193,6 +204,19 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  const incomplete=deriveV3Packet(p=>{if(p===supportingSource){missingSourceRead=true;return undefined;}return scratchRead(p);});
  assert.equal(missingSourceRead,true,'derivation verifies the registered supporting source');
  assert.equal(incomplete.packet,null);assert.equal(incomplete.problem,'V3_SOURCE_OR_DEFINITION_INVALID');
+ // The seven Scope009 J1 drafts are part of source closure, not approval.
+ // They must still fail closed on absent or tampered registered unit bytes.
+ assert.equal(P13F_J1_DRAFT_REGISTRATIONS.length,2);
+ const j1Ids=P13F_J1_DRAFT_REGISTRATIONS.flatMap(pin=>pin.unitIds).map(tokenOf);
+ assert.deepEqual(j1Ids,['P2:ta_phu:menh:5','P2:huu_bat:menh:4','P2:huu_bat:menh:5','P2:hoa_tinh:thien_di:4','P2:linh_tinh:thien_di:3','P2:dia_khong:phuc_duc:2','P2:dia_kiep:phuc_duc:2'].map(tokenOf));
+ assert.equal(new Set(j1Ids).size,7);
+ for(const pin of P13F_J1_DRAFT_REGISTRATIONS){
+  for(const replacement of [undefined,scratchRead(pin.units)+' ']){
+   let called=false;
+   const broken=deriveV3Packet(p=>{if(p===pin.units){called=true;return replacement;}return scratchRead(p);});
+   assert.equal(called,true,pin.units);assert.equal(broken.packet,null);assert.equal(broken.problem,'V3_SOURCE_OR_DEFINITION_INVALID');
+  }
+ }
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
  // A source successor requires the record's ledger to start with exactly its declared baseDecisions: carry those committed decisions
  // (and their committed reports) into the fixture ledger unchanged.
@@ -200,6 +224,13 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  const successorHistory=({entry})=>{for(const pin of V3_PALACE_SOURCE_SUCCESSORS){const tok=realLedger.entries.find(e=>e.recordId.endsWith('.'+tokenOf(pin.unitId))).starId,
   history=realLedger.entries.find(e=>e.starId===tok).aiVerification.slice(0,pin.baseDecisions.length);entry(tok).aiVerification.push(...history);for(const d of history)put(d.reportPath,read(d.reportPath));}};
  const initial=aiFixtureTexts(V3_LIBRARY,unrevised,{edit:successorHistory});put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
+ const scratchLedger=JSON.parse(initial.aiLedger);
+ for(const id of j1Ids){
+  const row=scratchLedger.entries.find(e=>e.starId===id);
+  assert.deepEqual(row.aiVerification,[]);
+  assert.deepEqual(row.sourceAuthentication,{status:'UNRESOLVED'});
+  assert.deepEqual(row.rights,{status:'UNRESOLVED'});
+ }
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
  written.delete(V3_PATHS.aiLedger);
@@ -211,6 +242,8 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  const revised=readV3Inputs(V3_LIBRARY,dir);assert.equal(revised.revisionProblem,null);const next=JSON.parse(revised.packet).records[0];assert.notEqual(next.contentDigest,rec0.contentDigest);
  put(V3_PATHS.aiLedger,serialize(syncAiLedger(V3_LIBRARY,revised.packet,before)));
  const current=readV3Inputs(V3_LIBRARY,dir);assert.equal(evaluate(current).eligible,false);assert.ok(evaluate(current).reasons.includes('AI_NO_DECISION'));
+ const scratchArtifact=deriveV3Release(current,{now:NOW}).artifact;
+ for(const id of j1Ids)assert.deepEqual(scratchArtifact.candidates.find(c=>c.candidateId===id),{candidateId:id,publication:'withheld'});
  assert.throws(()=>recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}));
  const registries=headRegistries({...initial},NOW),records=new Map(JSON.parse(revised.packet).records.map(r=>[r.starId,r.contentDigest])),head=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
  assert.deepEqual(compareAiLedgers(before,head,V3_PATHS.aiLedger,{libraryId:V3_LIBRARY_ID,records,registries,baseRegistries:registries,reports:{[rejected.path]:rejected.text},now:NOW,superseded:new Map([[PILOT_TOKEN,revised.superseded]])}),[]);

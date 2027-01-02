@@ -3,10 +3,11 @@ import {types} from 'node:util';
 import {readV3Inputs,readV3Text,V3_PATHS,deriveV3Release} from '../../../scripts/buildV3Release.mjs';
 import {REPO_ROOT} from '../../../scripts/buildStarRelease.mjs';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,PRIVATE_PUBLIC_TEXT,unitIdOf,requiredPairPeerOf,tokenOf} from './v3Content.js';
+import {V3_RECORD_IDS,P3_FORMATION_UNIT_IDS,P3_FORMATION_PEER_STARS,P3_SCOPE009_FORMATION_UNIT_IDS,P3_SCOPE009_FORMATION_PEER_STARS,PRIVATE_PUBLIC_TEXT,unitIdOf,requiredPairPeerOf,tokenOf} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';
-import {inspectAuthority,activeDecisions,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
+import {inspectAuthority,activeDecisions,decisionLanes,DECISION_LANES,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
+import {DK} from '../semantics/domainContracts/contracts.js';
 import {loadDomainContractAuthorityV2} from '../semantics/domainContracts/loadAuthorityV2.js';
 import {combineDomainAuthority} from '../semantics/domainContracts/authorityCombined.js';
 // The trust adapter lives under the repository's scripts/, which a packaged image may omit (DEPLOYMENT.md). Loaded
@@ -74,23 +75,44 @@ export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f'
 // No environment variable, flag, option or request input sets or overrides it.
 export const V3_DOMAIN_AUTHORITY_V2_BASE='74af4ae876120e995cf869c94bcddac5d2725d35';
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
-const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC/2#OD-SUP-FALLBACK-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01']);
-// MDC-LEVELC/2 authorizes derived_fallback strictly for supporting-star Level-C records, never MDC-LEVELC-MAJOR/1.
+const DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC/2#OD-SUP-FALLBACK-01','MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01','MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01']);
+// MDC-LEVELC/2 authorizes derived_fallback strictly for supporting-star Level-C records; MDC-LEVELC-MAJOR/2 authorizes derived_fallback strictly for major-star Level-C records when all 4 keys are active.
 const SUPPORTING_FALLBACK_DERIVED_KEYS=new Set(['MDC-LEVELC/1#OD-SUP-DERIVED-01','MDC-LEVELC/2#OD-SUP-FALLBACK-01']);
-const MAJOR_DERIVED_DECISION_KEY='MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01';
+const MAJOR_DERIVED_DECISION_KEYS=new Set(['MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01','MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01']);
 const LEVELC2_DECISION_KEYS=Object.freeze([
  'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
  'MDC-LEVELC/2#OD-SUP-FALLBACK-PEER-01',
  'MDC-LEVELC/2#OD-SUP-FALLBACK-CLEANROOM-01',
  'MDC-LEVELC/2#OD-SUP-FALLBACK-NEGCTRL-01'
 ]);
+const OD_PP1_PERMANENTLY_REJECTED_MENH_UNITS=Object.freeze(new Set([
+ 'P2M3:pha_quan:menh:04a',
+ 'P2M3:pha_quan:menh:05',
+ 'P2M3:pha_quan:menh:07',
+ 'P2M3:pha_quan:menh:12',
+ 'P2M3:pha_quan:menh:14'
+]));
+const MENH_RULE_E_NONNET_META=Object.freeze({netting:false,scoring:'NONE',winner:null});
+const MENH_RULE_E_POSITIVE_RESULTS=new Set(['APPLIES','APPLIES_UNDER_CONVENTION']);
+const MENH_RULE_E_CLEAN_PEER_RESULTS=new Set(['APPLIES','APPLIES_UNDER_CONVENTION','DOES_NOT_APPLY','EXCLUDED']);
+const MAJ_LEVELC2_DECISION_KEYS=Object.freeze([
+ 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01',
+ 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-PEER-01',
+ 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01',
+ 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-NEGCTRL-01'
+]);
 const isDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>DERIVED_DECISION_KEYS.has(d)));
-const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
+const P3_FORMATION_UNIT_SET=new Set([...P3_FORMATION_UNIT_IDS,...P3_SCOPE009_FORMATION_UNIT_IDS]);
 const P3_FLANKING_MENH_ANCHOR_STARS=Object.freeze({
  'P3:formation:phu_bat_giap_menh:1':'ta_phu',
  'P3:formation:xuong_khuc_giap_menh:1':'van_xuong',
  'P3:formation:khoi_viet_giap_menh:1':'thien_khoi',
- 'P3:formation:hoa_linh_giap_menh:1':'hoa_tinh'
+ 'P3:formation:hoa_linh_giap_menh:1':'hoa_tinh',
+ // Phase 13G Scope-009 (A-CORR-03 & A-CORR-04): SEC-03 VCD Mệnh non-resident anchor stars
+ // (activated only for legitimately authorized records; never mutates Mệnh occupancy).
+ 'P3:formation:co_nguyet_dong_luong:1':'thien_co',
+ 'P3:formation:nhat_nguyet_tinh_minh:1':'thai_duong',
+ 'P3:formation:nhat_nguyet_dong_lam:1':'thai_duong'
 });
 const P3_FLANKING_MENH_UNIT_SET=new Set(Object.keys(P3_FLANKING_MENH_ANCHOR_STARS));
 const publicFormationIdOf=unitId=>{
@@ -111,7 +133,7 @@ const isFlankingMenhAnchorRecord=(r,selection)=>{
    &&r.publicContent?.starId===selection.starId;
  }catch{return false;}
 };
-const formationPeerStarsOf=r=>{try{return P3_FORMATION_PEER_STARS[unitIdOf(r.candidateId)]??[r.publicContent.starId];}catch{return [r.publicContent.starId];}};
+const formationPeerStarsOf=r=>{try{const uid=unitIdOf(r.candidateId);return P3_FORMATION_PEER_STARS[uid]??P3_SCOPE009_FORMATION_PEER_STARS[uid]??[r.publicContent.starId];}catch{return [r.publicContent.starId];}};
 const validFormationAttachment=(actual,palaceId)=>{
  const a=actual?.formationAttachment,p=a?.peerPolicy;
  return Boolean(a&&a.matchedAnchor===palaceId&&p&&p.precedence==='NONE'&&p.netting===false&&p.suppression===false&&p.polarityRead===false);
@@ -363,7 +385,11 @@ export function createV3Interpreter(records,options={}){
  const activeDecisionSet=capability?activeDecisions(capability):new Set();
  const cachedActiveDecisionIds=capability?freeze([...activeDecisionSet].sort()):null;
  const capReport=capability?inspectAuthority(capability):null;
+ const capLanes=capability?decisionLanes(capability):null;
  const levelC2Active=Boolean(capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false&&LEVELC2_DECISION_KEYS.every(k=>activeDecisionSet.has(k)));
+ const menhRuleENonnetActive=Boolean(capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false
+  &&activeDecisionSet.has(DK.OD_MENH_RULE_E_NONNET_01)&&capLanes&&Object.hasOwn(capLanes,DK.OD_MENH_RULE_E_NONNET_01)&&capLanes[DK.OD_MENH_RULE_E_NONNET_01]===DECISION_LANES.V2);
+ const majLevelC2Active=Boolean(capReport&&OWNER_MODES.has(capReport.mode)&&capReport.adopted===true&&capReport.simulated===false&&MAJ_LEVELC2_DECISION_KEYS.every(k=>activeDecisionSet.has(k)));
  let executor=null,executorReady=false,warmed=false;
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
  // once) instead of re-loading every pinned wave source on each request.
@@ -393,7 +419,9 @@ export function createV3Interpreter(records,options={}){
    };
    const isCleanFallbackNeg=(actual)=>Boolean(!(actual?.domainContracts?.flags?.length)&&!(actual?.domainContracts?.reasons?.length));
    const isLevelC2Record=r=>Boolean(r.servedUnder?.decisions?.some(d=>LEVELC2_DECISION_KEYS.includes(d)));
-   const isSupportingFallbackDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>SUPPORTING_FALLBACK_DERIVED_KEYS.has(d)))&&!r.servedUnder?.decisions?.includes(MAJOR_DERIVED_DECISION_KEY);
+   const isMajLevelC2Record=r=>Boolean(r.servedUnder?.decisions?.some(d=>MAJ_LEVELC2_DECISION_KEYS.includes(d)));
+   const isSupportingFallbackDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>SUPPORTING_FALLBACK_DERIVED_KEYS.has(d)))&&!r.servedUnder?.decisions?.some(d=>MAJOR_DERIVED_DECISION_KEYS.has(d));
+   const isMajorFallbackDerivedRecord=r=>Boolean(r.servedUnder?.decisions?.some(d=>MAJOR_DERIVED_DECISION_KEYS.has(d)))&&!r.servedUnder?.decisions?.some(d=>SUPPORTING_FALLBACK_DERIVED_KEYS.has(d));
    const items=[];let undetermined=false;
    const servedEntries=[];
    const evalFormationRecord=(released,idx,runFn,prepared)=>{
@@ -405,19 +433,29 @@ export function createV3Interpreter(records,options={}){
      servedEntries.push({idx,item:{...released.publicContent,starId:selection.starId,cohostStarIds:peerCohosts,applicability:'APPLIES',provenance:released.provenance,regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false},...(formationId?{formationId}:{}),...(lifecycle?{lifecycle}:{})},identity:identityOf(released,unitId)});
     }else if(!isConventionFreeNeg(actual,unitId,released)){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
    };
-   const evalStandardRecord=(released,idx,runFn,prepared,derivedRegime='derived_rule')=>{
-    const {unitId,actual}=evalRecord(runFn,prepared,released);
-    // SEC-01: MDC-LEVELC/2 records require active levelC2Active in both explicit-present and explicit-absent branches.
-    if(isLevelC2Record(released)&&!levelC2Active){
+   const evalStandardRecord=(released,idx,runFn,prepared,derivedRegime='derived_rule',preEvaluated=null,ruleEOpts=null)=>{
+    const {unitId,actual}=preEvaluated??evalRecord(runFn,prepared,released);
+    // SEC-01: MDC-LEVELC/2 and MDC-LEVELC-MAJOR/2 records require their 4-key authority gates in both explicit-present and explicit-absent branches.
+    if((isLevelC2Record(released)&&!levelC2Active)||(isMajLevelC2Record(released)&&!majLevelC2Active)){
      if(isConventionFreeNeg(actual,unitId,released))return {conventionFree:true,result:actual.result,fallbackEligible:false};
      undetermined=true;trace?.undetermined.push(identityOf(released,unitId));
      return {conventionFree:false,result:'UNDETERMINED',fallbackEligible:false};
+    }
+    const nonNettingField=ruleEOpts?.coServedUnitIds?.has(unitId)?{nonNetting:MENH_RULE_E_NONNET_META}:{};
+    // MDC-MENH-RULE-E-NONNET/1#OD-MENH-RULE-E-NONNET-01: lift CONTESTED Menh STAR_PLACEMENT unit ONLY when all 5 invariants (I1)-(I5) hold.
+    if(ruleEOpts?.liftedContestedUnitIds?.has(unitId)){
+     servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance,nonNetting:MENH_RULE_E_NONNET_META},identity:identityOf(released,unitId)});
+     return {conventionFree:true,result:'APPLIES',fallbackEligible:false};
     }
     // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
     // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
     if(released.servedUnder){
      if(servedUnderDecision(actual,unitId,released.servedUnder,capability)){
-      servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...(isDerivedRecord(released)?{regime:derivedRegime}:{})},identity:identityOf(released,unitId)});
+      const idBase=identityOf(released,unitId);
+      const identity=(derivedRegime==='derived_fallback'&&isMajorFallbackDerivedRecord(released))
+       ?{...idBase,servedUnder:[...new Set([...(idBase.servedUnder??[]),'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01'])].sort()}
+       :idBase;
+      servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...(isDerivedRecord(released)?{regime:derivedRegime}:{}),...nonNettingField},identity});
       return {conventionFree:true,result:'APPLIES',fallbackEligible:false};
      }
      if(isConventionFreeNeg(actual,unitId,released))return {conventionFree:true,result:actual.result,fallbackEligible:actual.result==='DOES_NOT_APPLY'&&isCleanFallbackNeg(actual)};
@@ -430,12 +468,78 @@ export function createV3Interpreter(records,options={}){
     // whose alternative reading applies) leaves the record undetermined, never a settled DOES_NOT_APPLY/EXCLUDED.
     const conventionFree=Boolean(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length);
     if(conventionFree&&actual.result==='APPLIES'){
-     servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance},identity:identityOf(released,unitId)});
+     servedEntries.push({idx,item:{...released.publicContent,applicability:'APPLIES',provenance:released.provenance,...nonNettingField},identity:identityOf(released,unitId)});
      return {conventionFree:true,result:'APPLIES',fallbackEligible:false};
     }
     if(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))return {conventionFree:true,result:actual.result,fallbackEligible:actual.result==='DOES_NOT_APPLY'&&isCleanFallbackNeg(actual)};
     undetermined=true;trace?.undetermined.push(identityOf(released,unitId));
     return {conventionFree:false,result:'UNDETERMINED',fallbackEligible:false};
+   };
+   const resolveMenhRuleECoServing=(evaluatedExplicit)=>{
+    const liftedContestedUnitIds=new Set();
+    const coServedUnitIds=new Set();
+    if(selection.palaceId!=='menh'||!menhRuleENonnetActive||!evaluatedExplicit.length)return {liftedContestedUnitIds,coServedUnitIds};
+    const byUnitId=new Map();
+    for(const entry of evaluatedExplicit){
+     if(!entry.unitId||byUnitId.has(entry.unitId))continue;
+     byUnitId.set(entry.unitId,entry);
+    }
+    const passesI2=(r,unitId,actual)=>{
+     if(!actual||actual.unitId!==unitId)return false;
+     if(!Array.isArray(actual.conventions)||actual.conventions.length!==0)return false;
+     if(r.servedUnder){
+      return servedUnderDecision({...actual,result:actual.intrinsicResult},unitId,r.servedUnder,capability);
+     }
+     if(actual.intrinsicResult!=='APPLIES')return false;
+     if(actual.domainContracts!==undefined){
+      const dc=actual.domainContracts;
+      if(!dc||typeof dc!=='object'||!capReport||dc.authorityMode!==capReport.mode||dc.adopted!==true||dc.simulated!==false||!Array.isArray(dc.flags)||dc.flags.length!==0||!Array.isArray(dc.reasons)||dc.reasons.length!==0)return false;
+     }
+     return true;
+    };
+    const passesI3=(actual)=>{
+     if(!Array.isArray(actual?.peers))return false;
+     for(const p of actual.peers){
+      if(!p||p.peerEffect!=='LIVE_PEER')continue;
+      const availOk=p.availability==='EVALUATED'
+       ||(p.availability==='MISSING_ENCODING_OR_BATCH_MEMBER'&&p.result==='DOES_NOT_APPLY'&&p.absenceProof?.status==='NO_MATCH');
+      if(!availOk||!MENH_RULE_E_CLEAN_PEER_RESULTS.has(p.result))return false;
+     }
+     return true;
+    };
+    const closureFor=(startUnitId)=>{
+     const start=byUnitId.get(startUnitId);
+     if(!start||start.actual?.result!=='CONTESTED')return null;
+     const visited=new Set([startUnitId]);
+     const queue=[startUnitId];
+     while(queue.length){
+      const curId=queue.shift();
+      const cur=byUnitId.get(curId);
+      if(!cur||OD_PP1_PERMANENTLY_REJECTED_MENH_UNITS.has(curId))return null;
+      if(isFormationRecord(cur.r)||isDerivedRecord(cur.r)||isLevelC2Record(cur.r))return null;
+      if(cur.r.publicContent?.palace!=='menh'||cur.r.publicContent?.starId!==selection.starId)return null;
+      if(!(cur.actual?.result==='CONTESTED'||MENH_RULE_E_POSITIVE_RESULTS.has(cur.actual?.result)))return null;
+      if(!passesI2(cur.r,curId,cur.actual)||!passesI3(cur.actual))return null;
+      const posPeers=cur.actual.peers.filter(p=>p&&p.peerEffect==='LIVE_PEER'&&MENH_RULE_E_POSITIVE_RESULTS.has(p.result));
+      if(cur.actual.result==='CONTESTED'&&posPeers.length===0)return null;
+      for(const p of posPeers){
+       if(typeof p.unitId!=='string'||p.unitId===curId||OD_PP1_PERMANENTLY_REJECTED_MENH_UNITS.has(p.unitId))return null;
+       const peerEntry=byUnitId.get(p.unitId);
+       if(!peerEntry||!MENH_RULE_E_POSITIVE_RESULTS.has(peerEntry.actual?.intrinsicResult))return null;
+       if(!visited.has(p.unitId)){visited.add(p.unitId);queue.push(p.unitId);}
+      }
+     }
+     return visited.size>=2?visited:null;
+    };
+    for(const entry of evaluatedExplicit){
+     if(entry.actual?.result!=='CONTESTED')continue;
+     const closed=closureFor(entry.unitId);
+     if(closed){
+      liftedContestedUnitIds.add(entry.unitId);
+      for(const uid of closed)coServedUnitIds.add(uid);
+     }
+    }
+    return {liftedContestedUnitIds,coServedUnitIds};
    };
    if(starInPalace){
     const explicitIndexed=[],derivedIndexed=[],formationIndexed=[];
@@ -455,15 +559,25 @@ export function createV3Interpreter(records,options={}){
      }
     }else{
      const explicitResults=[];
-     for(const {r,idx} of explicitIndexed)explicitResults.push(evalStandardRecord(r,idx,run,prepared,'derived_rule'));
-     const derivedFallbackIndexed=derivedIndexed.filter(({r})=>isSupportingFallbackDerivedRecord(r));
-     const canTriggerDerivedFallback=levelC2Active
-      &&derivedFallbackIndexed.length>0
-      &&explicitResults.length===explicitIndexed.length
+     if(selection.palaceId==='menh'&&menhRuleENonnetActive){
+      const evaluatedExplicit=explicitIndexed.map(({r,idx})=>({r,idx,...evalRecord(run,prepared,r)}));
+      const ruleEOpts=resolveMenhRuleECoServing(evaluatedExplicit);
+      for(const entry of evaluatedExplicit){
+       explicitResults.push(evalStandardRecord(entry.r,entry.idx,run,prepared,'derived_rule',entry,ruleEOpts));
+      }
+     }else{
+      for(const {r,idx} of explicitIndexed)explicitResults.push(evalStandardRecord(r,idx,run,prepared,'derived_rule'));
+     }
+     const allExplicitCleanDoesNotApply=explicitResults.length===explicitIndexed.length
       &&explicitResults.length>0
       &&explicitResults.every(res=>res.conventionFree===true&&res.result==='DOES_NOT_APPLY'&&res.fallbackEligible===true);
-     if(canTriggerDerivedFallback){
+     const derivedFallbackIndexed=derivedIndexed.filter(({r})=>isSupportingFallbackDerivedRecord(r));
+     if(levelC2Active&&derivedFallbackIndexed.length>0&&allExplicitCleanDoesNotApply){
       for(const {r,idx} of derivedFallbackIndexed)evalStandardRecord(r,idx,run,prepared,'derived_fallback');
+     }
+     const majorFallbackIndexed=derivedIndexed.filter(({r})=>isMajorFallbackDerivedRecord(r));
+     if(majLevelC2Active&&majorFallbackIndexed.length>0&&allExplicitCleanDoesNotApply){
+      for(const {r,idx} of majorFallbackIndexed)evalStandardRecord(r,idx,run,prepared,'derived_fallback');
      }
      for(const {r,idx} of formationIndexed){
       if(r.servedUnder)evalFormationRecord(r,idx,run,prepared);

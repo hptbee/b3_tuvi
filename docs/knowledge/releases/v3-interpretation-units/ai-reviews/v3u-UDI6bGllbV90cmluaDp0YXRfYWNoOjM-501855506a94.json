@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjM",
+  "reviewedDigest": "501855506a94e5be6dd7913a190828d15d796077ae0ae972e60d9520ec7bcf2a",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:670 / exclusion / conditionVi / exclusionVi",
+          "text": "J2:670 (‘廉貞繈褓災瘡腰足之疾，入廟加吉和平…’) immediately qualifies the solo opening with the mitigating counter-clause ‘入廟加吉和平’ (‘at a temple seat with auspicious stars added, peaceful’). At Thân (br=9, where J2:223 grades solo Liêm Trinh ‘申宮入廟’), exclusion only holds {van_xuong, van_khuc, ta_phu, huu_bat, loc_ton} UNRESOLVED and omits the remaining MDC-P2SETS/1#P2-JI auspicious members {thien_khoi, thien_viet, thien_ma}, causing real server-cast Thân charts such as 1989-12-03 h=22 (Liêm Trinh + Thiên Việt) and 1994-09-11 h=16 (Liêm Trinh + Thiên Mã) to falsely serve APPLIES_UNDER_CONVENTION for the unmitigated adverse opening."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "J2:670 / exclusionVi / sourceExplanationVi",
+          "text": "Neither exclusionVi nor sourceExplanationVi discloses J2:670’s immediately adjacent mitigating clause ‘入廟加吉和平’ or explains how brightness (‘入廟’ at Thân vs ‘和平’ at Dần under J2:223) and ‘加吉’ interact with solo Liêm Trinh in Tật Ách (Rule E)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:liem_trinh:tat_ach:3 (J2:670 ‘廉貞繈褓災瘡腰足之疾’) on conditional_applicability (HIGH) and disputes_and_gaps (MEDIUM). Its exclusion omits MDC-P2SETS/1#P2-JI members Thiên Khôi, Thiên Việt, and Thiên Mã and fails to gate or disclose J2:670’s immediate mitigating clause ‘入廟加吉和平’, causing live Thân (‘申宮入廟’) charts such as 1989-12-03 h=22 and 1994-09-11 h=16 to serve the unmitigated adverse reading.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

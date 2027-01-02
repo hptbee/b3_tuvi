@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6NQ",
+  "reviewedDigest": "cd9deb819c91a630f2c6af768ac68b6e44e24eedb0b50dde46fc654ac2b8f622",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:cu_mon:tat_ach:5",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:cu_mon:tat_ach:5: accurately encodes J2:674 ‘天同同下部主有瘋癥’ (unfavourable lower-body wind-illness symbolism, unsoftened under Rule A/G non-medical framing) for Cự Môn + Thiên Đồng at Tật Ách (Sửu/Mùi). Properly gates J2:674’s trailing ‘加忌有耳目之憂’ under MDC-D3/1#L-10 (excluding unanimous natal Hóa Kỵ, holding disputed stems UNRESOLVED, and disclosing the external 5-table comparison and minority Đà La reading) alongside 6-malefic and 5-auxiliary CO-1 holds.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

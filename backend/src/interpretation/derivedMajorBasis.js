@@ -12,6 +12,11 @@ import { tokenOf, unitIdOf } from '../knowledge/v3Release/v3Content.js';
 
 export const DERIVED_MAJOR_BASIS_SCHEMA = 'b3.interpretation.derived-major-basis/1';
 export const DERIVED_MAJOR_DECISION_KEY = 'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01';
+export const DERIVED_MAJOR_FALLBACK_DECISION_KEY = 'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01';
+const DERIVED_MAJOR_DECISION_SET = Object.freeze(new Set([
+    DERIVED_MAJOR_DECISION_KEY,
+    DERIVED_MAJOR_FALLBACK_DECISION_KEY,
+]));
 
 export const DERIVED_MAJOR_UNIT_IDS = Object.freeze([...MAJOR_LEVELC_DERIVED_UNIT_IDS]);
 export const EXPLICIT_MAJOR_COMPLETION_UNIT_IDS = Object.freeze([...MAJOR_CT13_EXPLICIT_UNIT_IDS]);
@@ -67,8 +72,8 @@ export function isDerivedMajorRecord({ unitId = null, candidateId = null, served
     const resolvedId = resolveMajorUnitId({ unitId, candidateId });
     if (resolvedId && DERIVED_MAJOR_UNIT_SET.has(resolvedId)) return true;
     if (typeof candidateId === 'string' && DERIVED_MAJOR_TOKEN_SET.has(candidateId)) return true;
-    if (Array.isArray(servedUnder) && servedUnder.includes(DERIVED_MAJOR_DECISION_KEY)) return true;
-    if (Array.isArray(servedUnder?.decisions) && servedUnder.decisions.includes(DERIVED_MAJOR_DECISION_KEY)) {
+    if (Array.isArray(servedUnder) && servedUnder.some((k) => DERIVED_MAJOR_DECISION_SET.has(k))) return true;
+    if (Array.isArray(servedUnder?.decisions) && servedUnder.decisions.some((k) => DERIVED_MAJOR_DECISION_SET.has(k))) {
         return true;
     }
     return false;
@@ -95,13 +100,16 @@ export function classifyMajorContextualRuleBasis({
     unitId = null,
     candidateId = null,
     servedUnder = null,
+    regime = null,
     starId = null,
     palaceId = null,
     hasExplicitAuthorized = false,
     explicitBasisLabel = 'classical_rule',
 } = {}) {
     if (isDerivedMajorRecord({ unitId, candidateId, servedUnder })) {
-        return 'derived_rule';
+        const hasFallbackKey = (Array.isArray(servedUnder) && servedUnder.includes(DERIVED_MAJOR_FALLBACK_DECISION_KEY))
+            || (Array.isArray(servedUnder?.decisions) && servedUnder.decisions.includes(DERIVED_MAJOR_FALLBACK_DECISION_KEY));
+        return hasFallbackKey || regime === 'derived_fallback' ? 'derived_fallback' : 'derived_rule';
     }
     const resolvedId = resolveMajorUnitId({ unitId, candidateId });
     if (!resolvedId && isDerivedMajorCell(starId, palaceId)) {
@@ -134,8 +142,13 @@ export function resolveMajorCellEffectiveBasis(records = []) {
         });
     }
     if (derivedRecords.length > 0) {
+        const isFallback = derivedRecords.some((rec) =>
+            rec?.regime === 'derived_fallback'
+            || (Array.isArray(rec?.servedUnder) && rec.servedUnder.includes(DERIVED_MAJOR_FALLBACK_DECISION_KEY))
+            || (Array.isArray(rec?.servedUnder?.decisions) && rec.servedUnder.decisions.includes(DERIVED_MAJOR_FALLBACK_DECISION_KEY)),
+        );
         return Object.freeze({
-            ruleBasis: 'derived_rule',
+            ruleBasis: isFallback ? 'derived_fallback' : 'derived_rule',
             explicitRulePresent: false,
             suppressedDerivedCount: 0,
             activeRecords: Object.freeze(derivedRecords),

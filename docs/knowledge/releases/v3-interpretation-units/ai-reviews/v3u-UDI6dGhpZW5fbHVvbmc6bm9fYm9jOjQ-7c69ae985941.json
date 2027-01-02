@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjQ",
+  "reviewedDigest": "7c69ae98594104f216fdc05e79f892cda9ebdd7ac564f03671dfd967ffce5bfa",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:15:13Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:thien_luong:no_boc:4",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions: faithfully renders J2-724 “Thiên Đồng đồng hữu vệ gia chi nô” with favourable polarity under exact Thiên Lương + Thiên Đồng co-location in Nô Bộc (Dần/Thân, aligned in favourable direction with reciprocal J2-717 “Thiên Lương đồng trợ chủ” and free of any hãm-grade clause in Nô Bộc). Maintains 1:1 AST-to-prose parity across all condition and exclusion/UNRESOLVED arms, satisfies Rule G non-certainty framing, and preserves UNRESOLVED sourceAuthentication and rights.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e2fd7868-7381-4283-80d5-7c5c3fdf9b41 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=e2e9cf094bc270764938834957aaa07457fc5f8baeb999172ad230ecaa320d96; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

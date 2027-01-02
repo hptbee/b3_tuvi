@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjM",
+  "reviewedDigest": "8d06d6fd6afe85e896b275e04f6ebcf2d65386f6a60a4d569eb7c2d2b333b1cd",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "sourceRefs (missing J2-672)",
+          "text": "sourceRefs cites only continuation line J2-673 (‘若太陽同加吉美一生災少…’), omitting opening line J2-672 (‘太陰廟旺無災，陷地災多主勞傷之癥，女人主大傷殘，’) where the host star subject ‘太陰’ (Thái Âm) is actually named."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:673 vs J2:667 / servedUnder / exclusion / exclusionVi",
+          "text": "For Thái Âm + Thái Dương in Tật Ách (Sửu/Mùi), reciprocal J2:667 (‘太陽頭風，太陰同加化忌，羊陀主眼目有傷’) explicitly assigns eye injury when natal Hóa Kỵ is present with the Thái Dương + Thái Âm pair. Because P2:thai_am:tat_ach:3 omits MDC-D3/1#L-10 and hoa_ky from exclusion, real server-cast charts where unanimous natal Hóa Kỵ sits directly on Thái Âm or Thái Dương in Tật Ách (e.g. Ất Hợi chart 1995-05-25 h=10 at Mùi br=8, Thái Âm Hóa Kỵ + Thái Dương + Tả Phù + Hữu Bật, where released UNFAVOURABLE P3:formation:nhat_nguyet_tat_ach:1 also fires) falsely serve an unqualified favourable ‘rất tốt đẹp, cả đời ít gặp tai ương bệnh tật’ reading."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "J2:667 / publicContent.exclusionVi / publicContent.relationNoticeVi",
+          "text": "Fails to cite or disclose reciprocal J2:667 (‘太陰同加化忌，羊陀主眼目有傷’) when Hóa Kỵ co-occupies Tật Ách."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thai_am:tat_ach:3 (J2:673 ‘若太陽同加吉美一生災少’) on conditional_applicability (HIGH), source_fidelity (MEDIUM), and disputes_and_gaps (MEDIUM). It omits J2-672 (naming host star ‘太陰’) from sourceRefs and omits any natal Hóa Kỵ (MDC-D3/1#L-10) exclusion or reciprocal J2:667 (‘太陰同加化忌…主眼目有傷’) disclosure, serving unqualified favourable ‘cả đời ít gặp tai ương bệnh tật’ on live Thái Âm Hóa Kỵ charts such as 1995-05-25 h=10.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

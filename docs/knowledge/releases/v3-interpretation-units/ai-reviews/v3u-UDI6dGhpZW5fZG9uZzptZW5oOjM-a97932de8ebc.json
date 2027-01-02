@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjM",
+  "reviewedDigest": "a97932de8ebcfdbc8ac42f6b7e245b2cc23029ad0a260506a666d668cc002f3c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "exclusion; publicContent.exclusionVi",
+          "text": "With exclusion: null and zero Rule E peer gating, favourable J2-204 ('寅宮利申宮旺，與天梁同度，乙甲丁生人福厚') is served unconditionally on male Dần/Thân charts (where Thiên Cơ and Thái Âm always meet in tam hợp and Đà La sits deterministically in Mệnh on Ất-Dần charts) even when own-section male counter-verse J2-211 ('天同守命落閑宮，火鈴殺湊更為兇，天機梁月來相會，只好空門度歲終', whose 閑宮 referent is undefined/open in J2:57-60) or co-host Thiên Lương's Thân 陷地 malefic counter-clauses (J2-332, J2-333) apply."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "relationNoticeVi cites co-host Thiên Lương's Dần/Thân row (J2-338) for its Đinh, Kỷ, Giáp, Canh tài quan cách stem list while omitting that J2-338 grades Thân as 申宮陷地 (opposing J2-204's 申宮旺 and implicating Thiên Lương's J2-332/J2-333 陷地 malefic counter-clauses at Thân) and omitting J2-211's open 落閑宮 counter-verse."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_dong:menh:3 (J2-204 '寅宮利申宮旺，與天梁同度，乙甲丁生人福厚', favourable). Although the Dần/Thân co-host AST and stem list match J2-204, exclusion: null and publicContent omit own-section male counter-verse J2-211 (where Cơ-Nguyệt-Lương always meet in tam hợp and Đà La sits in Mệnh on Ất-Dần) and omit co-host J2-338's opposing 申宮陷地 grade and J2-332/J2-333 malefic counter-clauses at Thân.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

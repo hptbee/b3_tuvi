@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjY",
+  "reviewedDigest": "9617545dfc02a68c244a0ab5c15a8342ded07575a15a320b81e706cedb4c7cb2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:670 vs J2:671 / servedUnder / exclusion",
+          "text": "For the Liêm Trinh + Thiên Phủ pair in Tật Ách (Thìn/Tuất), reciprocal J2:671 specifies ‘廉貞同加劫殺空亡，半途傷殘’, and MDC-P2SETS/1#P2-KONG (Statement S6, which this unit cites in servedUnder) explicitly leaves ‘J2:671 劫殺空亡’ UNRESOLVED (RECOMMENDED_DECISIONS: ‘KONG does not cover tat_ach:liem_trinh’). Because exclusion only checks dia_khong/dia_kiep and ignores Tuần Không / Triệt Lộ markers for ‘空亡’, real server-cast charts with Tuần/Triệt at Tật Ách (e.g. 1990-12-15 h=16 at Tuất) falsely evaluate to APPLIES_UNDER_CONVENTION and serve an unqualified favourable ‘ít tai họa bệnh tật’ reading."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "J2:671 / sourceRefs / publicContent.exclusionVi / publicContent.relationNoticeVi",
+          "text": "Omits J2-671 from sourceRefs and completely conceals the co-host adverse counter-clause ‘廉貞同加劫殺空亡，半途傷殘’ and the unresolved ‘劫殺空亡’ (Tuần/Triệt vs Địa Không) status required under MDC-P2SETS/1#P2-KONG."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:liem_trinh:tat_ach:6 (J2:670 ‘…天府同災少’) on conditional_applicability (HIGH) and disputes_and_gaps (MEDIUM). Under MDC-P2SETS/1#P2-KONG (S6), reciprocal J2:671 ‘廉貞同加劫殺空亡，半途傷殘’ is explicitly UNRESOLVED for ‘劫殺空亡’, yet this unit neither holds Tuần/Triệt charts UNRESOLVED (serving favourable ‘ít tai họa bệnh tật’ on live Tuần/Triệt chart 1990-12-15 h=16 at Tuất) nor discloses J2:671.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

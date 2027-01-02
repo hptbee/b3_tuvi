@@ -100,18 +100,27 @@ export function normalizeChartReadings(rawValue){
    ||!['none_released','no_applicable','not_evaluable','released'].includes(value.availability)
    ||!Array.isArray(value.palaces)||value.palaces.length!==12)throw Error();
   for(const hold of [value.formations,value.synthesis])if(!exact(hold,['availability','interpretation','method'])||hold.availability!=='withheld'||hold.interpretation!==null||hold.method!=='NONE')throw Error();
-  let count=0,released=0,unknown=0,totalSupportingStars=0,totalSupportingReleased=0,totalSupportingUnknown=0;const stars=new Set();
+  let count=0,released=0,unknown=0,totalSupportingStars=0,totalSupportingReleased=0,totalSupportingUnknown=0;const residentStars=new Set();
   const palaces=value.palaces.map((p,i)=>{
    const hasSummary=Object.hasOwn(p??{},'supportingSummary');
    const validPalace=hasSummary?exact(p,['palaceId','readings','supportingSummary']):exact(p,['palaceId','readings']);
    if(!validPalace||p.palaceId!==PALACES[i]||!Array.isArray(p.readings)||p.readings.length>64)throw Error();
+   const palaceStars=new Set();
    const readings=p.readings.map(item=>{
     const selection=item?.selection;
-    if(selection?.palaceId!==p.palaceId||stars.has(selection.starId)||++count>64)throw Error();
+    if(selection?.palaceId!==p.palaceId||palaceStars.has(selection.starId)||++count>64)throw Error();
     const normalized=normalizeV3PublicInterpretations(item,selection);
     if(normalized.status!=='available'||!['released','not_evaluable'].includes(normalized.availability))throw Error();
+    const isMenhNonResidentProbe=p.palaceId==='menh'&&(
+     (normalized.availability==='released'&&normalized.interpretations.length>0&&normalized.interpretations.every(x=>x.regime==='formation_peer'))
+     ||normalized.availability==='not_evaluable'
+    );
+    if(!isMenhNonResidentProbe){
+     if(residentStars.has(selection.starId))throw Error();
+     residentStars.add(selection.starId);
+    }
     if(normalized.availability==='released')released++;else unknown++;
-    stars.add(selection.starId);return normalized;
+    palaceStars.add(selection.starId);return normalized;
    });
    const supportingSummary=hasSummary?normalizeSupportingSummary(p.supportingSummary):null;
    if(supportingSummary){

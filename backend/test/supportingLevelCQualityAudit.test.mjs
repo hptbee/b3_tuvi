@@ -131,16 +131,21 @@ test('zero false J2:120 or J2:162 citations across all 839 Level-C units', () =>
     }
   }
   // Also guard against inherited false Toàn Thư quyển 2 placement citations on giai_than (10) & thien_quy (12).
-  for (const [star, expectedCount, expectedSection] of [
-    ['giai_than', 10, 'Thiên Giải – Địa Giải – Giải Thần'],
-    ['thien_quy', 12, 'Ân Quang – Thiên Quý'],
+  for (const [star, expectedCount, expectedSection, expectTanBien] of [
+    ['giai_than', 10, 'Thiên Giải – Địa Giải – Giải Thần', true],
+    ['thien_quy', 12, 'Ân Quang – Thiên Quý', false],
   ]) {
     const list = byStar.get(star) ?? [];
     assert.equal(list.length, expectedCount);
     for (const r of list) {
       assert.equal(/Toàn Thư\s+quyển\s*2/iu.test(r.publicContent.sourceExplanationVi), false, `${r.definition.unitId} sourceExplanationVi must not cite Toàn Thư quyển 2`);
       assert.equal(/Toàn Thư\s+quyển\s*2/iu.test(r.publicContent.attributionVi), false, `${r.definition.unitId} attributionVi must not cite Toàn Thư quyển 2`);
-      assert.ok(r.publicContent.attributionVi.includes(`Tử Vi Đẩu Số Tân Biên, mục ${expectedSection}`), `${r.definition.unitId} attributionVi cites Tân Biên ${expectedSection}`);
+      if (expectTanBien) {
+        assert.ok(r.publicContent.attributionVi.includes(`Tử Vi Đẩu Số Tân Biên, mục ${expectedSection}`), `${r.definition.unitId} attributionVi cites Tân Biên ${expectedSection}`);
+      } else {
+        assert.equal(r.publicContent.attributionVi.includes('Toàn Thư'), false, `${r.definition.unitId} attributionVi must not cite Toàn Thư`);
+        assert.ok(r.publicContent.attributionVi.includes(expectedSection), `${r.definition.unitId} attributionVi cites ${expectedSection}`);
+      }
     }
   }
 });

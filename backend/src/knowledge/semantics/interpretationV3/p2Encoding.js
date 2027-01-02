@@ -10,7 +10,7 @@ import { getStarById } from '../../../engine/starCatalog.js';
 import {calculationDependencies} from './calculationDependencies.js';
 import { quanLocR2Family } from './quanLocSuccessors.js';
 import { palaceSuccessorFamily } from './palaceSuccessors.js';
-import { DK, P2_REACHABLE_DECISION_KEYS, QUAN_LOC_R2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
+import { DK, P2_REACHABLE_DECISION_KEYS, QUAN_LOC_R2_REACHABLE_DECISION_KEYS, SUPPORTING_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_REACHABLE_DECISION_KEYS, MAJOR_COMPLETION_CO1_NONNET_REACHABLE_DECISION_KEYS, P2BR_DN_EXT_PALACES, P2BR_DN_EXT_REACHABLE_DECISION_KEYS, J1_SUP_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
 // private Wave1 filesystem loader or research packets, even without calling it.
@@ -108,11 +108,28 @@ if(supportingP12cExplicitPins.families.some(f=>f.sourceKind!=='TOAN_THU_J2'))thr
 const supportingLevelCPins = JSON.parse(readFileSync(new URL('./supporting-levelc-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingLevelCPins);
 if(supportingLevelCPins.families.some(f=>f.sourceKind!=='SUPPORTING_LEVEL_C_DERIVED'))throw Error('SUPPORTING_LEVELC_FAMILY_INVALID');
-const supportingContextFamilyMap = indexFamilies([...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families,...supportingToanThuExplicitExp1Pins.families,...supportingToanThuExplicitExp23Pins.families,...supportingP9dExplicitPins.families,...supportingP10eExplicitPins.families,...supportingP11cExplicitPins.families,...supportingP12cExplicitPins.families,...supportingLevelCPins.families]);
+// Phase 13F bounded local MIT iztro J1 supporting excerpts (MDC-CT13-06-J1-SUP/1#OD-J1-IZTRO-SUP-EXCERPTS-01; 0 major-star authority).
+const supportingP13fJ1SupPins = JSON.parse(readFileSync(new URL('./supporting-p13f-j1-sup-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingP13fJ1SupPins);
+if(supportingP13fJ1SupPins.families.some(f=>f.sourceKind!=='TOAN_THU_J1_SUP'))throw Error('SUPPORTING_TOAN_THU_J1_SUP_FAMILY_INVALID');
+const supportingContextFamilyMap = indexFamilies([...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families,...supportingKiepSatPins.families,...supportingToanThu3Pins.families,...supportingToanThu3BPins.families,...supportingToanThu3CPins.families,...supportingToanThuSupCtxW7Pins.families,...supportingToanThuTier1W26Pins.families,...supportingToanThuExplicitS004Pins.families,...supportingToanThuExplicitExp1Pins.families,...supportingToanThuExplicitExp23Pins.families,...supportingP9dExplicitPins.families,...supportingP10eExplicitPins.families,...supportingP11cExplicitPins.families,...supportingP12cExplicitPins.families,...supportingLevelCPins.families,...supportingP13fJ1SupPins.families]);
 export function supportingContextFamily(unitId){return supportingContextFamilyMap.get(unitId)??null;}
 // The one J2 witness a TOAN_THU_J2 family may cite: fixed source id, edition, path and full LF file SHA-256 (never taken from the packet).
 export const TOAN_THU_J2_SOURCE=Object.freeze({sourceId:'ziwei-quanshu-iztro-transcription',editionId:'iztro-juan2-2f00e2ab0c80',
     path:'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt',fileLfSha256:'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7'});
+// The two MIT iztro@2f00e2ab local J1 excerpt witnesses a TOAN_THU_J1_SUP family may cite (MDC-CT13-06-J1-SUP/1).
+export const TOAN_THU_J1_SUP_SOURCES=Object.freeze({
+    'docs/knowledge/research/knowledge-first-batch-9/qa-assistants-excerpt.txt':Object.freeze({
+        sourceId:'ziwei-quanshu-iztro-j1-qa-assistants',editionId:'iztro-juan1-2f00e2ab0c80',
+        path:'docs/knowledge/research/knowledge-first-batch-9/qa-assistants-excerpt.txt',
+        fileLfSha256:'e86b5411a65688e22d39d9a81d92a7427b081ba9f12899f3eb6c33f6d1247661'
+    }),
+    'docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt':Object.freeze({
+        sourceId:'ziwei-quanshu-iztro-j1-fawei',editionId:'iztro-juan1-2f00e2ab0c80',
+        path:'docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt',
+        fileLfSha256:'d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf'
+    })
+});
 // Canonical 79-star Level-C general-basis source for SUPPORTING_LEVEL_C_DERIVED units (OD-SUP-DERIVED-01).
 export const SUPPORTING_LEVELC_BASIS_SOURCE=Object.freeze({sourceId:'b3-supporting-star-release-v1-basis',editionId:'supporting-star-release.v1',
     path:'docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt',fileLfSha256:'b2b0c57619d380dcdbe7a5105b7c8072b14ebba90c8cb77e4337a0d78aec5c51'});
@@ -325,6 +342,13 @@ function checkedContext(input) {
             if(source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||textInfo.lfSha!==w.fileLfSha256
                 ||raw.locator.source!=='J2'||hash(span)!==lfSpanSha256||span!==raw.clause||!raw.clause)fail('SOURCE_INTEGRITY_FAILURE');
             if(!Array.isArray(supportingFamily.cells)||!supportingFamily.cells.includes(`${raw.starId}:${raw.palace}`))fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
+        }else if(supportingFamily.sourceKind==='TOAN_THU_J1_SUP'){
+            const w=Object.hasOwn(TOAN_THU_J1_SUP_SOURCES,source.path)?TOAN_THU_J1_SUP_SOURCES[source.path]:null;
+            const starMeta=typeof raw.starId==='string'?getStarById(raw.starId):null;
+            if(!w||!starMeta||starMeta.category==='chinh_tinh'||source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||textInfo.lfSha!==w.fileLfSha256
+                ||raw.locator.source!=='J1'||hash(span)!==lfSpanSha256||span!==raw.clause||!raw.clause
+                ||raw.encodeStatus!=='READY_PENDING_DECISION'||!Array.isArray(raw.blockers)||!raw.blockers.includes(DK.OD_J1_IZTRO_SUP_EXCERPTS_01))fail('SOURCE_INTEGRITY_FAILURE');
+            if(!Array.isArray(supportingFamily.cells)||!supportingFamily.cells.includes(`${raw.starId}:${raw.palace}`))fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
         }else if(supportingFamily.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'){
             const w=SUPPORTING_LEVELC_BASIS_SOURCE;
             if(source.path!==w.path||raw.locator.path!==w.path||source.sourceId!==w.sourceId||source.editionId!==w.editionId||source.fileLfSha256!==w.fileLfSha256||textInfo.lfSha!==w.fileLfSha256
@@ -365,7 +389,7 @@ function checkedContext(input) {
     return {...c,textInfo,registration,expectedUnitDigest,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,supportingContext:!!supportingFamily,
         majorCompletion:!!majorCompFamily,
         majorCompletionSourceFamily:majorCompFamily?majorCompFamily.sourceKind:null,
-        supportingSourceFamily:supportingFamily?(supportingFamily.sourceKind==='TOAN_THU_J2'?'SUPPORTING_TOAN_THU':supportingFamily.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'?'SUPPORTING_LEVEL_C_DERIVED':'SUPPORTING_T1'):null,quanLocR2:!!familyR2};
+        supportingSourceFamily:supportingFamily?(supportingFamily.sourceKind==='TOAN_THU_J2'?'SUPPORTING_TOAN_THU':supportingFamily.sourceKind==='TOAN_THU_J1_SUP'?'SUPPORTING_TOAN_THU_J1_SUP':supportingFamily.sourceKind==='SUPPORTING_LEVEL_C_DERIVED'?'SUPPORTING_LEVEL_C_DERIVED':'SUPPORTING_T1'):null,quanLocR2:!!familyR2};
 }
 /**
  * Decision keys a palace-family (wave 5) source unit waits on. READY with no blockers -> []. READY_PENDING_DECISION -> its blockers, which
@@ -377,22 +401,40 @@ export function palacePendingDecisions(raw){
     const b=raw?.blockers;
     if(!Array.isArray(b))fail('PALACE_BLOCKERS_INVALID');
     if(raw.encodeStatus!=='READY_PENDING_DECISION'){if(b.length)fail('PALACE_BLOCKERS_NOT_EXECUTABLE');return [];}
-    const allow=raw?.unitId==='P2:liem_trinh:quan_loc:1'?QUAN_LOC_R2_REACHABLE_DECISION_KEYS:P2_REACHABLE_DECISION_KEYS;
+    const allow=raw?.unitId==='P2:liem_trinh:quan_loc:1'
+        ?QUAN_LOC_R2_REACHABLE_DECISION_KEYS
+        :(raw?.starId==='thai_duong'&&P2BR_DN_EXT_PALACES.includes(raw?.palace))
+            ?P2BR_DN_EXT_REACHABLE_DECISION_KEYS
+            :P2_REACHABLE_DECISION_KEYS;
     if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!allow.includes(k)))fail('PALACE_DECISION_BLOCKER_INVALID');
     return [...b].sort();
 }
-export function supportingPendingDecisions(raw){
+export function supportingPendingDecisions(raw,{j1Sup=false}={}){
     const b=raw?.blockers??[];
     if(!Array.isArray(b))fail('SUPPORTING_BLOCKERS_INVALID');
     if(raw.encodeStatus!=='READY_PENDING_DECISION')return [];
-    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!SUPPORTING_REACHABLE_DECISION_KEYS.includes(k)))fail('SUPPORTING_DECISION_BLOCKER_INVALID');
+    const allow=j1Sup===true?J1_SUP_REACHABLE_DECISION_KEYS:SUPPORTING_REACHABLE_DECISION_KEYS;
+    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!allow.includes(k)))fail('SUPPORTING_DECISION_BLOCKER_INVALID');
     return [...b].sort();
 }
 export function majorCompletionPendingDecisions(raw){
     const b=raw?.blockers??[];
     if(!Array.isArray(b))fail('MAJOR_COMPLETION_BLOCKERS_INVALID');
     if(raw.encodeStatus!=='READY_PENDING_DECISION')return [];
-    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!MAJOR_COMPLETION_REACHABLE_DECISION_KEYS.includes(k)))fail('MAJOR_COMPLETION_DECISION_BLOCKER_INVALID');
+    // The 69 clean-slate CO1 non-netting rows have separately pinned raw
+    // identities in precisely these three reviewed-source families. Only
+    // an exact digest in one of them reaches the already-existing CO1
+    // allowlist; other major-completion units retain their frozen keys.
+    // This does not activate any key or make a WITHHELD record public.
+    const co1Family=b.includes(DK.CO1_OPPOSING_NONNET)
+        ? majorCompletionFamily(raw?.unitId,reviewedDigest(raw)) : null;
+    const exactCo1=co1Family?.sourceKind==='MAJOR_CT13_EXPLICIT'
+        && ['major-p13c1-co1-nonnet','major-p13c2-co1-nonnet','major-p13c3-co1-nonnet'].includes(co1Family.id);
+    const allow=exactCo1 ? MAJOR_COMPLETION_CO1_NONNET_REACHABLE_DECISION_KEYS
+        : (raw?.starId==='thai_duong'&&P2BR_DN_EXT_PALACES.includes(raw?.palace))
+            ? [...MAJOR_COMPLETION_REACHABLE_DECISION_KEYS,DK.OD_P2BR_DN_TY_NGO_3PAL_01]
+            : MAJOR_COMPLETION_REACHABLE_DECISION_KEYS;
+    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!allow.includes(k)))fail('MAJOR_COMPLETION_DECISION_BLOCKER_INVALID');
     return [...b].sort();
 }
 export function validateP2SourceRecord(input){
@@ -497,7 +539,7 @@ function compile(c) {
     }
     inspect(r.condition, 'condition'); inspect(r.exclusion, 'exclusion');
     r.alternatives.forEach((alternative, i) => { if (Object.hasOwn(alternative, 'condition')) inspect(alternative.condition, 'condition', '$', i); if (Object.hasOwn(alternative, 'exclusion')) inspect(alternative.exclusion, 'exclusion', '$', i); });
-    const pendingDecisions = (c.wave===5 || c.quanLocR2) ? palacePendingDecisions(r) : c.supportingContext ? supportingPendingDecisions(r) : c.majorCompletion ? majorCompletionPendingDecisions(r) : [];
+    const pendingDecisions = (c.wave===5 || c.quanLocR2) ? palacePendingDecisions(r) : c.supportingContext ? supportingPendingDecisions(r,{j1Sup:c.supportingSourceFamily==='SUPPORTING_TOAN_THU_J1_SUP'}) : c.majorCompletion ? majorCompletionPendingDecisions(r) : [];
     const unit = { schemaVersion: 'b3.interpretation-v3/3', unitId: r.unitId, scope: 'STAR_PLACEMENT', executionStatus: 'STAGED_NOT_EXECUTABLE', calculationLayer: 'NATAL',
         anchors: { stars: [{ starId: r.starId, role: 'host' }], palace: { functionPalaceId: r.palace } },
         binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', sources: [{ sourceId: source.sourceId, editionId: source.editionId, locator, role: 'primary', witnessFamily: source.sourceId }], witnessIndependence: 'UNKNOWN' },

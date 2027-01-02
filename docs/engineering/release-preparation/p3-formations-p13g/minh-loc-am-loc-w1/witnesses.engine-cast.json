@@ -1,0 +1,96 @@
+{
+  "schema": "b3.v3-p3-formation-witnesses/1",
+  "cohortId": "p3-p13g-minh-loc-am-loc-w1",
+  "unitId": "P3:formation:minh_loc_am_loc_w1:1",
+  "definitionId": "W3-DISP-23-DINGGUI_25",
+  "formationId": "dinggui-25",
+  "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "P13G-DINGGUI25-POS-NHIHOP-1",
+      "kind": "POSITIVE_NHI_HOP_LOCTON_MENH",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 2,
+        "day": 20,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Verified disk POS witness: Lộc Tồn tại Mệnh + Hóa Lộc tại cung nhị hợp (cùng hiển thị song song với am_loc:1)."
+    },
+    {
+      "witnessId": "P13G-DINGGUI25-POS-NHIHOP-2",
+      "kind": "POSITIVE_NHI_HOP_HOALOC_MENH",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 3,
+        "day": 25,
+        "hour": 20,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Nhánh 2 nhị hợp: Hóa Lộc tại Mệnh + Lộc Tồn tại cung nhị hợp."
+    },
+    {
+      "witnessId": "P13G-DINGGUI25-POS-AT-MAO-COHOST",
+      "kind": "POSITIVE_AT_MAO_COHOST",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1975,
+        "month": 2,
+        "day": 13,
+        "hour": 22,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Nhánh 3 tiểu chú bản Minh: tuổi Ất Mệnh tại Mão, Lộc Tồn đồng cung Thiên Cơ Hóa Lộc (tách biệt với am_loc:1)."
+    },
+    {
+      "witnessId": "P13G-DINGGUI25-NEARMISS",
+      "kind": "NEAR_MISS",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 12,
+        "hour": 10,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Verified disk near-miss: Lộc Tồn và Hóa Lộc không kết hợp theo nhị hợp hoặc đồng cung Thiên Cơ."
+    },
+    {
+      "witnessId": "P13G-DINGGUI25-NEG",
+      "kind": "NEGATIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Không có Lộc Tồn hay Hóa Lộc tại cung Mệnh."
+    },
+    {
+      "witnessId": "P13G-DINGGUI25-UNCERTAIN-CAL",
+      "kind": "UNCERTAIN_CALENDAR",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 2117,
+        "month": 2,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "Ranh giới âm lịch chưa chắc chắn (BOUNDARY_UNCERTAIN)."
+    }
+  ]
+}

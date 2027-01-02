@@ -1,3 +1,4 @@
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -7,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { countFrontendTests, verifyEditorialBundles, verifyReconciliation } from '../../docs/engineering/release-preparation/phase5d-autonomous-completion/verify.mjs';
 import { validateRegistry } from '../scripts/runTests.mjs';
-import { sha256Hex } from '../src/knowledge/stars/starContent.js';
+import { canonicalJson, sha256Hex } from '../src/knowledge/stars/starContent.js';
 import { isLegitimatelyPromotedLedgerEntry, isLegitimatelyRevisedFromHistoricalDigest, verifyHistoricalJsonDigest } from '../../scripts/qa/liveReleaseInvariants.mjs';
 import { readV3Inputs, deriveV3Release } from '../scripts/buildV3Release.mjs';
 import { derivePhaQuanMenhR2Records } from '../src/knowledge/v3Release/v3Inputs.js';
@@ -294,15 +295,45 @@ test('Phase 5D reconciliation rejects cross-release substitution of the reported
         rel === phase5aPath ? JSON.stringify(wrongBaseline) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
 });
 
-test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legitimately RELEASED while 8 historical units stay WITHHELD', () => {
-    assert.equal(artifact.candidates.length, 1616);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1593);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, 23);
+test('Phase 5D exact accepted Wave12 intermediate lineage cannot be forged or regress its census', () => {
+    const reportPath = 'docs/engineering/research-wave12/m6m7-private-consistency/m6m7-consistency-report.v1.json';
+    const report = JSON.parse(fixtureRead(reportPath));
+    assert.equal(report.reportDigest, '00bfc9d4906e33c87875a06e880ab0f0eae30d699d5dfefee6f9784760f9e78c');
+    assert.equal(report.liveV3Artifact.artifactLfSha256, '1f1dde39029863b85e0c2e52deff1a43a78d00915bd3d85cd879e8dcc2503840');
+    assert.equal(verifyReconciliation(reconciliation, fixtureRead).ok, true);
+    for (const change of [
+        r => r.cohortSummary.distinctServedUnitCount += 1,
+        r => r.liveV3Artifact.artifactLfSha256 = 'f'.repeat(64),
+        r => r.liveV3Artifact.totalRegisteredCandidates += 1,
+    ]) {
+        const forged = structuredClone(report);
+        change(forged);
+        const { reportDigest: _, ...body } = forged;
+        forged.reportDigest = sha256Hex(canonicalJson(body));
+        assert.equal(verifyHistoricalJsonDigest(forged, 'reportDigest').ok, true);
+        assert.throws(() => verifyReconciliation(reconciliation, rel =>
+            rel === reportPath ? JSON.stringify(forged) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
+    }
+    // Still above Phase5D's own historical floor, but below the exact accepted
+    // intermediate: a synthetic census regression must not use this exception.
+    const v3Path = 'backend/src/knowledge/v3Release/v3-release.v1.json';
+    const incomplete = structuredClone(artifact);
+    const released = incomplete.candidates.filter(c => c.publication === 'released');
+    incomplete.candidates = released.slice(0, 1615);
+    assert.equal(incomplete.candidates.length, 1615);
+    assert.throws(() => verifyReconciliation(reconciliation, rel =>
+        rel === v3Path ? JSON.stringify(incomplete) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
+});
+
+test('Phase 5D all 7 actionable r2 successors (or their live CO1-NONNET successors) + 3 EXP-4 Stage-1B units are legitimately RELEASED while historical holds stay WITHHELD', () => {
+    assert.equal(artifact.candidates.length, LIVE.registered);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, LIVE.released);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, LIVE.withheld);
 
     const expectedReleased = [
         ...PHA_QUAN_MENH_R2_UNIT_IDS,
-        'P2:that_sat:quan_loc:1',
-        'P2:thai_am:quan_loc:1',
+        'P2:that_sat:quan_loc:4',
+        'P2:thai_am:quan_loc:3',
         'P2:huu_bat:menh:2',
         'P2:huu_bat:menh:3',
         'P2:ta_phu:no_boc:2',
@@ -311,7 +342,7 @@ test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legit
         const token = tokenOf(unitId);
         const cand = artifact.candidates.find((c) => c.candidateId === token);
         assert.ok(cand, `missing candidate ${unitId}`);
-        assert.equal(cand.publication, 'released', `${unitId} must be RELEASED after Gate 1 Stage 1A`);
+        assert.equal(cand.publication, 'released', `${unitId} must be RELEASED`);
     }
 
     const expectedWithheld = [
@@ -322,7 +353,8 @@ test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legit
         'P2M3:pha_quan:menh:14',
         'P2:cu_mon:tu_tuc:1',
         'P2:loc_ton:dien_trach:1',
-        'P3:formation:tai_loc_giap_ma:1',
+        'P2:that_sat:quan_loc:1',
+        'P2:thai_am:quan_loc:1',
     ];
     for (const unitId of expectedWithheld) {
         const token = tokenOf(unitId);
@@ -363,7 +395,13 @@ test('Phase 5D all 7 actionable r2 successors pass public content gates and deri
             assert.equal(/[\u4E00-\u9FFF]/u.test(txt), false, `${id} no Han chars`);
         }
         const ev = evalByToken.get(tokenOf(id));
-        assert.equal(ev?.eligible, true, `${id} must be eligible after Gate 1 Stage 1A carbon-high review`);
+        if (id === 'P2:that_sat:quan_loc:1' || id === 'P2:thai_am:quan_loc:1') {
+            assert.deepEqual(ev?.reasons, ['SUPERSEDED_BY_CO1_NONNET_SUCCESSOR'], `${id} atomically retired by CO1-NONNET successor`);
+            const succId = id === 'P2:that_sat:quan_loc:1' ? 'P2:that_sat:quan_loc:4' : 'P2:thai_am:quan_loc:3';
+            assert.equal(evalByToken.get(tokenOf(succId))?.eligible, true, `${succId} must be eligible`);
+        } else {
+            assert.equal(ev?.eligible, true, `${id} must be eligible after Gate 1 Stage 1A carbon-high review`);
+        }
     }
 });
 
@@ -492,9 +530,9 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
         registry: { ...baseReg, serialCount: 14 },
     });
     assert.equal(posRes.ok, true);
-    assert.equal(posRes.v3Total, 1616);
-    assert.equal(posRes.v3Released, 1593);
-    assert.equal(posRes.v3Withheld, 23);
+    assert.equal(posRes.v3Total, LIVE.registered);
+    assert.equal(posRes.v3Released, LIVE.released);
+    assert.equal(posRes.v3Withheld, LIVE.withheld);
 
     // Negative control: unmotivated editorial revision (no motivating rejection on historical digest) must be rejected.
     const huuBat3Bundle = reconciliation.actionableEditorialBundles.find((b) => b.unitId === 'P2:huu_bat:menh:3');

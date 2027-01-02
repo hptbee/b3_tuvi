@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { RETIRED_BY_SUCCESSOR } from '../../../../backend/src/knowledge/v3Release/v3Policy.js';
 import { canonicalJson } from '../../../../backend/src/knowledge/stars/starContent.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -145,13 +146,18 @@ export function buildSuccessorV2Payload() {
       const liveBaselineWithheldIds = new Set(
         liveBaseline.unitIds.map((uid) => `v3u-${Buffer.from(uid, 'utf8').toString('base64url')}`),
       );
+      const liveRetiredBySuccessorIds = new Set(
+        Object.entries(RETIRED_BY_SUCCESSOR)
+          .filter(([, succUid]) => liveReleasedIds.has(`v3u-${Buffer.from(succUid, 'utf8').toString('base64url')}`))
+          .map(([baseUid]) => `v3u-${Buffer.from(baseUid, 'utf8').toString('base64url')}`),
+      );
       assert(
         Array.isArray(liveV3.candidates)
           && liveV3.candidates.length >= 1162
           && liveReleasedIds.size >= 1151
           && histV3.candidates.every((c) => liveCandidateIds.has(c.candidateId))
           && histV3.candidates
-            .filter((c) => c.publication === 'released' && !liveBaselineWithheldIds.has(c.candidateId))
+            .filter((c) => c.publication === 'released' && !liveBaselineWithheldIds.has(c.candidateId) && !liveRetiredBySuccessorIds.has(c.candidateId))
             .every((c) => liveReleasedIds.has(c.candidateId)),
         'Live v3-release.v1.json baseline count drift',
       );

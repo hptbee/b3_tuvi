@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOmRpZW5fdHJhY2g6NA",
+  "reviewedDigest": "1aacbf7e05ddf4563a7b25ab6c66053a7bfcdab64e4a9f1ddee0a333c559814e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:16:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; publicContent.exclusionVi; sourceRefs",
+          "text": "Two undisclosed intratextual conflicts: (1) Juan 2 has a hard reciprocal contradiction (CSI-D-060) on Tham Lang + Liêm Trinh in Điền Trạch (Tỵ/Hợi) between J2-775 廉貞同無分 (unfavourable) and J2-772 貪狼同有祖業，不耐久 (mixed), yet J2-772 is omitted from sourceRefs and publicContent.relationNoticeVi despite per-star display under OD-UX-01; (2) J2-775 itself contains the auspicious/mixed Hỏa/Linh clause 見火鈴星守祖業，有自創，但恐火焚屋宅, which exclusion overrides by excluding Hỏa Tinh and Linh Tinh without disclosing J2-775's own Hỏa/Linh reading."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:tham_lang:dien_trach:4 (J2-775 廉貞同無分): publicContent.relationNoticeVi and sourceRefs omit the direct hard reciprocal contradiction in J2-772 (廉貞...貪狼同有祖業，不耐久, CSI-D-060), and exclusionVi excludes Hỏa Tinh/Linh Tinh as generic malefics without disclosing J2-775's own 見火鈴星守祖業，有自創，但恐火焚屋宅 clause on the same line.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ed6aca4f-b7f9-4100-8e6b-daf7aea54559 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=333a91e9512d9d020e8d082761f5d2d9ab02f32ec403812b800e20419110020d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

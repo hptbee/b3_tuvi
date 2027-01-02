@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDM6Zm9ybWF0aW9uOnRhaV9sb2NfZ2lhcF9tYTox",
+  "reviewedDigest": "5bac434b5dee255daad9133703136018b1f1553dfa7701417c63e7d080469917",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:11:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions: publicContent faithfully paraphrases Ming Toàn Thư Định Phú Cục ('Tài Lộc Giáp Mã: Mã thủ Mệnh, Vũ Lộc lai giáp thị dã, phùng Sinh Vượng vưu diệu', W1-DINGJU-C-30) with favourable phú-cách polarity, non-gating Sinh Vượng grade disclosure, and zero raw Han or internal tokens. Exact split-flanking applicability (Thiên Mã at Mệnh flanked 1-and-1 by Vũ Khúc and pure Lộc Tồn) and competing Hóa Lộc school disclosure comply strictly with W3-PURE-06-DINGFU-03 and MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://6d31610f-413d-4d6a-9f7c-b2da7c315437 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=b7dceaf322bd9e5d9c1ab827be74158e0d10081eca9cf874c5219c213480d930; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

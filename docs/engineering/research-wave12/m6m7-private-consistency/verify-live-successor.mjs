@@ -57,7 +57,7 @@ const SCOPE009_ADDED_KEYS = Object.freeze([
     'MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED',
     'MDC-SCOPE009-FORM/1#S9-PREFACE-BREAKERS',
 ]);
-const SCOPE009_SYNTHESIS_VECTOR = Object.freeze([
+export const SCOPE009_SYNTHESIS_VECTOR = Object.freeze([
     Object.freeze(['W12-C01-SAME-PALACE-COUNTERVAILING', '9864ddd2579900d4bb81e9ea9f7da826ecbf156542a9574df3d707afc4f247f5']),
     Object.freeze(['W12-C02-CROSS-PALACE-COUNTERVAILING-VCD', 'a68bdfcfc3ecbfc96db6be99eb22307df23fef528cfaf1621d1eeec68ecadf56']),
     Object.freeze(['W12-C03-MENH-THAN-COLOCATED', '249a9b23470cb1bf340597972e805914dd3ddab54cb49e983a8da91ae77597cf']),
@@ -66,11 +66,33 @@ const SCOPE009_SYNTHESIS_VECTOR = Object.freeze([
     Object.freeze(['W12-C06-1990-LEAP-DAYS-1-TO-14', '675a5ec4879c67e893f50924f906eb3990d2f7996b0ff36909d91f7574ceb7dc']),
     Object.freeze(['W12-C07-PRE-TET-BOUNDARY-VIEW', 'd1a05ae16b22b38af6c515a1711cdb41985c0a0a48cf29cfd3b40209824163d3']),
 ]);
+// Private Phase13 draft integration snapshot (not an accepted main publication):
+// real Wave12 report f776b7387cf313da61791543be4a2bdb225390de9d667ef9aec9094006d8f845
+// at fa7d2ee1. The seven synthesis hashes independently repeat the REV88 WIP
+// vector recorded at bc00046f. The 224 added registrations are WITHHELD only;
+// the 1593 released unit IDs and all 366 distinct served-unit counts remain.
+// The 60 WIP revised contents have internal ledger/report digest binding; the
+// snapshot does not establish provider execution, new approval or publication.
+// Admit only the exact complete private artifact + 86-key + case-vector tuple.
+const PHASE13_DRAFT_ARTIFACT = Object.freeze({
+    artifactLfSha256: 'db99224699b9870ed966fb02b439f5267e823c68849a6e7638fc989e989e81a2',
+    totalRegisteredCandidates: 1840,
+    withheldCount: 247,
+});
+const PHASE13_DRAFT_SYNTHESIS_VECTOR = Object.freeze([
+    Object.freeze(['W12-C01-SAME-PALACE-COUNTERVAILING', '247f0b5a4a56403db2798397ade77b83c31cd7c7834ed7af9a169d7e0c1ad507']),
+    Object.freeze(['W12-C02-CROSS-PALACE-COUNTERVAILING-VCD', '6b664a33c8700b73d4c244ed6960acdf6f63ff662f3311c40e8a3e41bc9baab2']),
+    Object.freeze(['W12-C03-MENH-THAN-COLOCATED', 'cc258dbb7ad3eaad081b5e289d083921c3b573b1e99c5850d4c527252edae648']),
+    Object.freeze(['W12-C04-FULL-PHUC-TAI-QUAN-TRIAD', '7219a41563eb66a8d9d3bfa36dcd91885b2978e6929662fdd5dd42044577b3e5']),
+    Object.freeze(['W12-C05-1984-UTC-SENSITIVE-WINDOW', '5f2fd3eade7b54b25f87cd6810acc4558c5e2799b1f3ec2bc2e002a1b3c91026']),
+    Object.freeze(['W12-C06-1990-LEAP-DAYS-1-TO-14', '600d357a3fcf94a3b57ac73e56ddfd80d8f76bd7e4c03c8abaa7dc3a05c66174']),
+    Object.freeze(['W12-C07-PRE-TET-BOUNDARY-VIEW', 'd4445b85513709d314806fc3588e88a941c94076cf106acd4d378b7cdc19d431']),
+]);
 const W12_C06_CASE_ID = 'W12-C06-1990-LEAP-DAYS-1-TO-14';
 
 // The original PR #986 snapshot and refreshed report are authenticated separately.
 // Live comparison excludes only the file scan counts and fingerprintM6Software()-derived digests (plus enclosing reportDigest),
-// and accepts only the historical W12-C06 pins or the exact Scope-009 authority/vector pair above.
+// and accepts only historical W12-C06 pins or the exact audited Scope-009 / private Phase13 draft tuples above.
 // Neither object is modified, and no historical digest is attributed to the live report.
 export function verifyLiveSuccessor(historical, refreshed, live) {
     const historicalAuthentic = historical?.reportDigest === HISTORICAL_DIGEST
@@ -91,15 +113,23 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
     const priorAuthority = refreshed?.liveV3Artifact;
     const liveAuthority = live?.liveV3Artifact;
     const priorKeys = priorAuthority?.liveActiveDecisions;
-    const scope009Pair = refreshedAuthentic
+    const scope009Authority = refreshedAuthentic
         && priorAuthority?.liveActiveDecisionCount === 74
         && Array.isArray(priorKeys) && priorKeys.length === 74 && new Set(priorKeys).size === 74
         && SCOPE009_ADDED_KEYS.every(k => !priorKeys.includes(k))
         && liveAuthority?.liveActiveDecisionCount === 86
         && isDeepStrictEqual(liveAuthority.liveActiveDecisions, [...priorKeys, ...SCOPE009_ADDED_KEYS].sort())
-        && Array.isArray(live?.cases)
-        && isDeepStrictEqual(live.cases.map(c => [c?.caseId, c?.synthesisDigest]), SCOPE009_SYNTHESIS_VECTOR);
-    const comparable = (report, exactScope009Pair = false) => {
+        && Array.isArray(live?.cases);
+    const actualVector = Array.isArray(live?.cases) ? live.cases.map(c => [c?.caseId, c?.synthesisDigest]) : null;
+    const scope009Pair = scope009Authority && isDeepStrictEqual(actualVector, SCOPE009_SYNTHESIS_VECTOR);
+    const phase13DraftPair = scope009Authority
+        && isDeepStrictEqual(actualVector, PHASE13_DRAFT_SYNTHESIS_VECTOR)
+        && isDeepStrictEqual(liveAuthority, {
+            ...priorAuthority, ...PHASE13_DRAFT_ARTIFACT,
+            liveActiveDecisionCount: 86,
+            liveActiveDecisions: [...priorKeys, ...SCOPE009_ADDED_KEYS].sort(),
+        });
+    const comparable = (report, exactScope009Pair = false, exactPhase13DraftPair = false) => {
         const {
             reportDigest: _reportDigest,
             cohortAuditDigest: _cohortAuditDigest,
@@ -120,7 +150,7 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
         } = unifiedEvidenceV2CrossCheck ?? {};
         const comparableCases = Array.isArray(cases)
             ? cases.map(({ auditDigest: _auditDigest, bridgeDigest: _bridgeDigest, ...caseRest }, index) => {
-                if (exactScope009Pair) { caseRest.synthesisDigest = refreshed.cases[index].synthesisDigest; }
+                if (exactScope009Pair || exactPhase13DraftPair) { caseRest.synthesisDigest = refreshed.cases[index].synthesisDigest; }
                 if (
                     caseRest.caseId === W12_C06_CASE_ID
                     && (
@@ -145,7 +175,12 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
             : cases;
         return {
             ...rest,
-            liveV3Artifact: exactScope009Pair ? { ...liveV3Artifact,
+            liveV3Artifact: exactScope009Pair || exactPhase13DraftPair ? { ...liveV3Artifact,
+                ...(exactPhase13DraftPair ? {
+                    artifactLfSha256: priorAuthority.artifactLfSha256,
+                    totalRegisteredCandidates: priorAuthority.totalRegisteredCandidates,
+                    withheldCount: priorAuthority.withheldCount,
+                } : {}),
                 liveActiveDecisionCount: priorAuthority.liveActiveDecisionCount,
                 liveActiveDecisions: priorKeys } : liveV3Artifact,
             staticIsolation: isolation,
@@ -154,7 +189,7 @@ export function verifyLiveSuccessor(historical, refreshed, live) {
         };
     };
     const substantiveParity = refreshedAuthentic && liveDigestValid
-        && isDeepStrictEqual(comparable(refreshed), comparable(live, scope009Pair));
+        && isDeepStrictEqual(comparable(refreshed), comparable(live, scope009Pair, phase13DraftPair));
     return {
         schema: 'b3.wave12-live-successor-verification/2',
         historicalAuthentic, refreshedAuthentic, liveDigestValid, liveIsolationPassed, liveDigestShapesValid, substantiveParity,

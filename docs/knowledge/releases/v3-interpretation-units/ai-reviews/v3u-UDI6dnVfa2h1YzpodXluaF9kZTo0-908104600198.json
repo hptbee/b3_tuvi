@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpodXluaF9kZTo0",
+  "reviewedDigest": "90810460019828420908648dfdf148c44d2ac8f9fead73f7446e66e386ed2748",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:15:13Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi",
+          "text": "In J2-557 ('武曲廟旺有二人，不合，陷宮加殺只一人，天相同二人，破軍七殺同有一人，不和睦，加昌曲左右有三人，見羊陀火鈴空劫孤單。'), 'gia Xương Khúc Tả Hữu hữu tam nhân' sits immediately after 'Phá Quân Thất Sát đồng hữu nhất nhân, bất hòa mục' rather than after the solo opening, yet paragraphs[0] attributes the solo-only restriction directly to the book ('mục sao Vũ Khúc ghi khi Vũ Khúc đứng đơn thủ mà bản cung có thêm...') instead of separating B3's encoding convention from the literal text."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi",
+          "text": "Conceals both (1) the syntactic attachment dispute in J2-557 over whether 'gia Xương Khúc Tả Hữu hữu tam nhân' modifies the immediately preceding 'Phá Quân Thất Sát đồng' clause (parallel to J2-567), the whole Vũ Khúc entry, or solo Vũ Khúc, and (2) the intra-line opening adverse clause 'Vũ Khúc miếu vượng hữu nhị nhân, bất hợp' (2 siblings and disharmonious) at solo Thìn/Tuất (both Nhập miếu in Juan 2), as well as the J2-570 Hữu Bật count/polarity overlap."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected on source_fidelity and disputes_and_gaps: J2-557 places “gia Xương Khúc Tả Hữu hữu tam nhân” immediately after “Phá Quân Thất Sát đồng hữu nhất nhân, bất hòa mục”, yet paragraphs[0] attributes a solo-only restriction directly to the book while concealing both the clause-attachment ambiguity and the same line's adverse “Vũ Khúc miếu vượng hữu nhị nhân, bất hợp” reading at solo Thìn/Tuất.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e2fd7868-7381-4283-80d5-7c5c3fdf9b41 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=e2e9cf094bc270764938834957aaa07457fc5f8baeb999172ad230ecaa320d96; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

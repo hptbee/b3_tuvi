@@ -55,9 +55,9 @@ it('committed release: matching chart renders mixed source-bound text; changing 
     expect(screen.queryByRole('region', {name: regionName})).not.toBeInTheDocument();
     await clickStar(view);
     await waitFor(() => expect(requests.some(r => r.input.day === 10)).toBe(true));
-    // Phase 10E-M2 (#1188) added P2:thien_tuong:quan_loc:10 which evaluates fail-closed
-    // not_evaluable on this solo Thiên Tướng chart; the co-host biên di reading remains absent.
-    await screen.findByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.');
+    // Phase 13C-1 CO1-NONNET successor P2:thien_tuong:quan_loc:12 (retiring :10) unlocked this solo Thiên Tướng
+    // chart to released; the co-host biên di reading remains strictly absent on the solo host chart.
+    await screen.findByRole('region', {name: regionName});
     expect(view.container.textContent).not.toMatch(/biên di|biên viễn/);
     view.unmount();
 });

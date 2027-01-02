@@ -7,6 +7,8 @@
 //   - Nô Bộc (+5): thai_duong:3..4, thien_dong:4, tham_lang:2 (P2-BR + BR-ATTRIBUTION/1), thien_luong:3
 //   - Phúc Đức (+5): tu_vi:2, thien_dong:3, thien_co:2, cu_mon:2, thien_tuong:2
 //   - Điền Trạch (+3), Thiên Di (+3), Tật Ách (+1): thien_luong:2, tham_lang:3, liem_trinh:3; thai_duong:2, tham_lang:2 (P2-HAO), that_sat:6; tu_vi:2
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
+import { RETIRED_BY_SUCCESSOR } from '../src/knowledge/v3Release/v3Policy.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -91,12 +93,22 @@ const K2_CASES = Object.freeze([
 
 test('1: all 46 major-p9c-k2-phuthe-secondary8-depth units are RELEASED with digest-bound carbon-high-editorial approvals and clean hygiene', () => {
   assert.equal(K2_COHORT.unitIds.length, 46);
-  assert.equal(RELEASE_DOC.candidates.length, 1616);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1593);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, 23);
-  assert.equal(LEDGER_DOC.entries.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, LIVE.released);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, LIVE.withheld);
+  assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
 
   for (const sc of K2_CASES) {
+    const succId = RETIRED_BY_SUCCESSOR[sc.unitId];
+    const succCand = succId ? CANDIDATES_BY_ID.get(tokenOf(succId)) : null;
+    if (succCand?.publication === 'released') {
+      const legacyCand = CANDIDATES_BY_ID.get(tokenOf(sc.unitId));
+      assert.equal(legacyCand?.publication, 'withheld', `retired ${sc.unitId} must be withheld`);
+      assert.equal(Object.hasOwn(legacyCand, 'publicContent'), false);
+      const succEntry = LEDGER_BY_ID.get(tokenOf(succId));
+      assert.ok(succEntry?.aiVerification?.some((v) => v.decision === 'approved' && v.reviewedDigest === succEntry.contentDigest), `missing approval for successor ${succId}`);
+      continue;
+    }
     const token = tokenOf(sc.unitId);
     const cand = CANDIDATES_BY_ID.get(token);
     const entry = LEDGER_BY_ID.get(token);
@@ -142,12 +154,14 @@ test('1: all 46 major-p9c-k2-phuthe-secondary8-depth units are RELEASED with dig
 });
 
 test('2: real ENGINE_CAST witnesses fire all 46 K2 units cleanly (closing 24/24 global dual-major symmetry), with BR-ATTRIBUTION/1 & absent-star negative controls', () => {
-  assert.equal(defaultV3Release.releasedCount(), 1593);
+  assert.equal(defaultV3Release.releasedCount(), LIVE.released);
 
   for (const sc of K2_CASES) {
+    const succId = RETIRED_BY_SUCCESSOR[sc.unitId];
+    const activeId = succId && CANDIDATES_BY_ID.get(tokenOf(succId))?.publication === 'released' ? succId : sc.unitId;
     const res = defaultV3Release.interpretIdentified(sc.pos, { starId: sc.starId, palaceId: sc.palaceId });
-    assert.equal(res.response.availability, 'released', `expected released for ${sc.unitId}`);
-    assert.equal(res.served.some((row) => row.unitId === sc.unitId), true, `expected ${sc.unitId} to serve on witness chart`);
+    assert.equal(res.response.availability, 'released', `expected released for ${activeId}`);
+    assert.equal(res.served.some((row) => row.unitId === activeId), true, `expected ${activeId} to serve on witness chart`);
   }
 
   // BR-ATTRIBUTION/1 separation on both brightness-gated K2 units
@@ -175,10 +189,10 @@ test('2: real ENGINE_CAST witnesses fire all 46 K2 units cleanly (closing 24/24 
 test('3: live HTTP POST /api/released-interpretations/v3 serves key K2 units & fails closed on uncertain calendar; strict prose hygiene passes', async (t) => {
   const hygiene = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(hygiene.ok, true);
-  assert.equal(hygiene.counts.released, 1593);
-  assert.equal(hygiene.counts.withheld, 23);
+  assert.equal(hygiene.counts.released, LIVE.released);
+  assert.equal(hygiene.counts.withheld, LIVE.withheld);
   assert.equal(hygiene.counts.offendingUnits, 0);
-  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
+  assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, LIVE.majExp);
 
   const server = createApp({ v3Release: defaultV3Release, publicRateLimit: { maxRequests: 100 } }).listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));
@@ -211,8 +225,8 @@ test('3: live HTTP POST /api/released-interpretations/v3 serves key K2 units & f
   assert.equal(uncertain.availability, 'not_evaluable');
   assert.deepEqual(uncertain.interpretations, []);
 
-  // Confirm tai_loc_giap_ma:1 remains WITHHELD
-  const held = CANDIDATES_BY_ID.get(tokenOf('P3:formation:tai_loc_giap_ma:1'));
+  // Confirm honestly withheld P2:loc_ton:dien_trach:1 remains WITHHELD
+  const held = CANDIDATES_BY_ID.get(tokenOf('P2:loc_ton:dien_trach:1'));
   assert.equal(held.publication, 'withheld');
   assert.deepEqual(Object.keys(held).sort(), ['candidateId', 'publication']);
 });

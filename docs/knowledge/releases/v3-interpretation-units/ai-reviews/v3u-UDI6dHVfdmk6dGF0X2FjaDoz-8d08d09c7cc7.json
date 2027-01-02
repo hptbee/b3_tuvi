@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6dGF0X2FjaDoz",
+  "reviewedDigest": "8d08d09c7cc7b825c09ea32adf5c75d93a97b048de21a09bc628b05c6e6e5c7c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:15:13Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Violates Rule E of INTERPRETATION_EDITORIAL_POLICY.md by serving only the unfavourable 'bì thai lao' reading on the Tử Vi card while omitting the directly opposite favourable 'Tử Vi đồng tai thiểu' reading from the same Tật Ách chapter of Juan 2."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; sourceRefs",
+          "text": "For Tử Vi + Thiên Tướng co-hosted in Tật Ách (Thìn/Tuất), J2-665 states unfavourable 'Thiên Tướng đồng bì thai lao', whereas the reciprocal Thiên Tướng entry in the same Tật Ách chapter (J2-675, already released as P2:thien_tuong:tat_ach:2) directly contradicts it with favourable 'Tử Vi đồng tai thiểu'. Unlike P2:thien_tuong:tat_ach:2 (which cites both J2-665 and J2-675 and discloses the opposing clause), this candidate omits J2-675 from sourceRefs and conceals the intra-chapter contradiction under OD-UX-01."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected on disputes_and_gaps and polarity_preservation: although J2-665 “Thiên Tướng đồng bì thai lao” and its AST gates are accurate, the candidate omits J2-675 and fails to disclose the directly opposite favourable reciprocal reading “Tử Vi đồng tai thiểu” in the same Tật Ách chapter (already disclosed on released peer P2:thien_tuong:tat_ach:2).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e2fd7868-7381-4283-80d5-7c5c3fdf9b41 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=e2e9cf094bc270764938834957aaa07457fc5f8baeb999172ad230ecaa320d96; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

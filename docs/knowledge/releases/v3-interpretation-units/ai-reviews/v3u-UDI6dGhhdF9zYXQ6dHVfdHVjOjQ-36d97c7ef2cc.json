@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6dHVfdHVjOjQ",
+  "reviewedDigest": "36d97c7ef2cc9d481ca5973c8f6c35ba5c947459a6f03b7e0b72ce886015cbd7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:13:35Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:that_sat:tu_tuc:4",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved across all 7 rubric dimensions: accurately renders J2-621 opening clause 'Thất Sát chủ cô, nhất nhân chi phận' for solo Thất Sát in Tử Tức (Tý, Dần, Thìn, Ngọ, Thân, Tuất) at unfavourable polarity with non-predictive Rule G framing. Condition and exclusion prose match the AST 1:1 (Tử Vi pair separated, omitted Vũ Khúc/Liêm Trinh pairs and opposite-palace 6 malefics held UNRESOLVED, host 6 malefics excluded, J2-623..627 presented side-by-side, and verbatim J2-601 + J2-604 notices included).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ca3ba4f4-7752-4f70-8a28-d62fd3c3d9c4 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2c9b66980e5beba28766ec2942ec1c67cb0ee89eda29fb7f7c2968ffb6a6754a; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

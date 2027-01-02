@@ -15,7 +15,10 @@ const HISTORICAL_EXECUTOR_DIGEST = 'e0afdc825730772978f83337ef9366cd644719db5514
 // Accepted Phase 13H/K (ebeee2c1), identical executor bytes at accepted main 0f96d3ff.
 // Later supporting/formation wiring changed this one of the seven input pins;
 // the four literal M2 cases and their fixture generator were not changed.
-const CURRENT_EXECUTOR_DIGEST = '48ba2a46cda0d2145cb14bd30051c537798b57410f00aaa5cbda1d1f88974d18';
+const ACCEPTED_EXECUTOR_DIGEST = '48ba2a46cda0d2145cb14bd30051c537798b57410f00aaa5cbda1d1f88974d18';
+// Exact private Phase13 draft at 36cb2160; the current generated observations
+// match the historical four literal cases in every field.
+const CURRENT_EXECUTOR_DIGEST = 'e0ba6b4c3d1f6c4fe083d25cc96c25e8f1e6cb62203fdd240f0257f904efa6f0';
 
 test('authenticates the historical ENGINE_CAST fixture separately from live regeneration', () => {
     assert.equal(createHash('sha256').update(historicalFixture).digest('hex'),
@@ -33,6 +36,8 @@ test('real engine-cast positive OR arms, host-present negative and uncertain nom
     const expectedCurrent = historicalFixture.replace(HISTORICAL_EXECUTOR_DIGEST, CURRENT_EXECUTOR_DIGEST);
     const first = buildM2VuKhucFixtures();
     assert.equal(first, expectedCurrent);
+    assert.equal(createHash('sha256').update(first).digest('hex'),
+        'b84c04af99c63aef00570635c2247503975837fb5fbf7899059cfe2001b3c567');
     verifyM2FixtureSuccessor(historicalFixture, first);
     assert.equal(buildM2VuKhucFixtures(), first);
     const result = JSON.parse(first);
@@ -49,24 +54,31 @@ test('real engine-cast positive OR arms, host-present negative and uncertain nom
 });
 
 test('CLI successor proof rejects historical mutation, source pin drift, changed evidence and historical overwrite', () => {
-    const acceptedLive = historicalFixture.replace(HISTORICAL_EXECUTOR_DIGEST, CURRENT_EXECUTOR_DIGEST);
-    verifyM2FixtureSuccessor(historicalFixture, acceptedLive);
+    const acceptedLive = historicalFixture.replace(HISTORICAL_EXECUTOR_DIGEST, ACCEPTED_EXECUTOR_DIGEST);
+    const currentLive = historicalFixture.replace(HISTORICAL_EXECUTOR_DIGEST, CURRENT_EXECUTOR_DIGEST);
+    assert.equal(createHash('sha256').update(acceptedLive).digest('hex'),
+        '5788b3128eb673b5f138cfa05870b873a311544aff1bd840a402cfc33d3bed15');
+    assert.equal(createHash('sha256').update(currentLive).digest('hex'),
+        'b84c04af99c63aef00570635c2247503975837fb5fbf7899059cfe2001b3c567');
     verifyM2FixtureWrite(historicalFixture, historicalFixture);
-    assert.throws(() => verifyM2FixtureWrite(historicalFixture, acceptedLive), /HISTORICAL_WRITE_REFUSED/);
-    assert.throws(() => verifyM2FixtureWrite(acceptedLive, acceptedLive), /HISTORICAL_FIXTURE_CHANGED/);
-    assert.throws(() => verifyM2FixtureSuccessor(acceptedLive, acceptedLive), /HISTORICAL_FIXTURE_CHANGED/);
-    assert.throws(() => verifyM2FixtureSuccessor(historicalFixture + ' ', acceptedLive), /HISTORICAL_FIXTURE_CHANGED/);
-    const altered = JSON.parse(acceptedLive);
-    // Change only a non-executor input pin, or only an observed case/limitation.
-    const pin = altered.inputHashes.find(item => item.path !== EXECUTOR_PATH);
-    for (const invalid of [
-        historicalFixture,
-        acceptedLive.replace(CURRENT_EXECUTOR_DIGEST, '0'.repeat(64)),
-        acceptedLive.replace(pin.sha256, '1'.repeat(64)),
-        acceptedLive.replace('"evidenceClass": "ENGINE_CAST"', '"evidenceClass": "INDEPENDENT"'),
-        acceptedLive.replace('NO_PUBLICATION_AUTHORITY', 'PUBLICATION_AUTHORITY'),
-        acceptedLive + ' ',
-    ]) assert.throws(() => verifyM2FixtureSuccessor(historicalFixture, invalid), /FIXTURE_STALE/);
+    for (const [successor, executorDigest] of [[acceptedLive, ACCEPTED_EXECUTOR_DIGEST], [currentLive, CURRENT_EXECUTOR_DIGEST]]) {
+        verifyM2FixtureSuccessor(historicalFixture, successor);
+        assert.throws(() => verifyM2FixtureWrite(historicalFixture, successor), /HISTORICAL_WRITE_REFUSED/);
+        assert.throws(() => verifyM2FixtureWrite(successor, successor), /HISTORICAL_FIXTURE_CHANGED/);
+        assert.throws(() => verifyM2FixtureSuccessor(successor, successor), /HISTORICAL_FIXTURE_CHANGED/);
+        assert.throws(() => verifyM2FixtureSuccessor(historicalFixture + ' ', successor), /HISTORICAL_FIXTURE_CHANGED/);
+        const altered = JSON.parse(successor);
+        // Change only a non-executor input pin, or only an observed case/limitation.
+        const pin = altered.inputHashes.find(item => item.path !== EXECUTOR_PATH);
+        for (const invalid of [
+            historicalFixture,
+            successor.replace(executorDigest, '0'.repeat(64)),
+            successor.replace(pin.sha256, '1'.repeat(64)),
+            successor.replace('"evidenceClass": "ENGINE_CAST"', '"evidenceClass": "INDEPENDENT"'),
+            successor.replace('NO_PUBLICATION_AUTHORITY', 'PUBLICATION_AUTHORITY'),
+            successor + ' ',
+        ]) assert.throws(() => verifyM2FixtureSuccessor(historicalFixture, invalid), /FIXTURE_STALE/);
+    }
 });
 
 test('future V3 publication output names only the eligible record and its exact review; current withholding has no release warning', () => {

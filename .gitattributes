@@ -628,6 +628,7 @@ docs/engineering/quality/V3_P4_DOSSIERS_REF001.json text eol=lf
 /docs/engineering/research-wave12/trung-chau-formations/wave12-formations-coverage-and-witnesses.v1.json text eol=lf
 /docs/engineering/research-wave12/tuhoa-phitinh-cross-school/cross-school-tuhoa-matrix.v1.json text eol=lf
 /docs/engineering/research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch text eol=lf
+/docs/engineering/research-wave15/anti1-calendar-certainty-handoff/anti1-calendar-certainty-propagation.patch text eol=lf
 /docs/engineering/research-wave14/four-layer-golden-hardening/four-layer-verification-summary.v1.json text eol=lf
 /docs/engineering/research-wave14/phi-tinh-cross-school-hardening/README.md text eol=lf
 /docs/engineering/research-wave14/phi-tinh-cross-school-hardening/build-and-verify.mjs text eol=lf
@@ -1033,3 +1034,25 @@ docs/engineering/quality/V3_P4_DOSSIERS_REF001.json text eol=lf
 
 # Phase 13D prep verifies the frozen Phase 13A archive by raw SHA-256.
 docs/engineering/release-preparation/phase13a-baseline-and-measurement/phase13a-tet2027-624-baseline.v1.json text eol=lf
+
+# Exact Phase 13 Scope/CO1 delegated records referenced by raw file SHA-256.
+/docs/planning/adoption/v2/CO1-NONNET.ai-delegated.v2.json text eol=lf
+/docs/planning/adoption/v2/CT13-06-J1-SUP.ai-delegated.v2.json text eol=lf
+/docs/planning/adoption/v2/P2BR-DN-EXT.ai-delegated.v2.json text eol=lf
+/docs/planning/adoption/v2/SCOPE009-FORM.ai-delegated.v2.json text eol=lf
+
+# Exact Phase13 draft accounting raw-byte artifact and ledger pins on Windows.
+/backend/src/knowledge/v3Release/v3-release.v1.json text eol=lf
+/docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json text eol=lf
+
+# Native Windows LF pins for raw-byte historical snapshots and spec corpus JSONs.
+/docs/engineering/TEST_FIXTURES.md text eol=lf
+/docs/engineering/classical-source-research/classical-formations-predicates-v2/formation-predicate-specs.json text eol=lf
+/docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/boundary-negative-witnesses-and-histograms.json text eol=lf
+/docs/engineering/release-preparation/supporting-wave19-canonical-948-census/successor.v1.json text eol=lf
+/docs/engineering/research-wave12/m6m7-private-consistency/m6m7-consistency-report.pr986.snapshot.json text eol=lf
+/docs/engineering/supporting-campaign/contextual-wave-14/census-wave14.generated.json text eol=lf
+/docs/planning/adoption/v2/AUTHORITY_V2.scope-008.json text eol=lf
+/docs/planning/adoption/v2/AUTHORITY_V2.scope-009.json text eol=lf
+/backend/src/engine/normalizeChart.js text eol=lf
+/docs/engineering/research-wave15/anti1-calendar-certainty-handoff/anti1-calendar-certainty-propagation.patch text eol=lf

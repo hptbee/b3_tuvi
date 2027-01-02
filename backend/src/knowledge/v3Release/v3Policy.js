@@ -157,7 +157,7 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "c27e09adabd2ebb050dad7d085578deca97d8e2dae651127346d1b9caa17d768",
  "1b065b2a788868ffaf66b6df32dae957c3eb28f0a5a15be415aa771c2d669878",
  "20d480d41969de13f22752ffcc0588c826a9b3fe793d1fad6979eaf21a853e6d",
- "5ab7416607733e2fadb745e887da335c2b1311b0fff45faf0c8a80f1a0d19307",
+ "1985356fa736e96c5d9696a611d4e27e87bf95d3fc941d08ed9c158eb6d1099b",
  "4b639613b874af09d98c96cb3b69eb42f7a675a27ba38d304b1f534fed78b569",
  // Wave 12.1 pure Ming W1 Scope-006/007 formations (11 units; zero new Tan Bien text per OD-SRC-TB-01).
  "8e3e69d8b66f9acd70b841bfd3d5bc14ecbcb37b4f8ad7c89d328f339c891a7b",
@@ -182,6 +182,14 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "e85d6a394718f64414527df6df2c9f828e62c63b71f5acca70556ae28b9831d6",
  // Phase 12C 15th/15 Category-B Scope-006 P3 formation (W3-W1-COMBO_58, P3:formation:kinh_da_giap_menh:1).
  "47a079c6df3d52dc3aecac43f19a82e7aa33757671b1a7f94dba6f1db700f5c5",
+ // Phase 13G Scope-009 Category-C P3 formations (7 net-new units promoted alongside tai_loc_giap_ma:1 Scope-009 successor).
+ "c879d6646aeafcb5637129d5842656293e210b3ddf3baab707a89ecd933ec4de",
+ "9f490dcdbff7d7773eec6364d0619ba26006be5c7b11194e9141331764529b9f",
+ "374f93aa52aa4c7f42e6142abbe2607bdda6ef043a5de1a18d95a0d7d0d58d19",
+ "6d1c7e85d1262076beed9ef8040f1fe1cd606a04fe95ef9482a19611b2b94a61",
+ "aeebf45c9e9f35149828b7c473cb0970886566490d0a04bd89a7d4cc50d67c19",
+ "94f22edbb416100cb1df1386cb79331fdcceb7ea97377cb0f4062476eab234dc",
+ "f549a8732458fd5101ab8dbbcd142a411a93f6b4e669034494020abad573881c",
  // Phase C2 Wave EXP-1 explicit pure-J2 supporting contextual upgrade units unlocked under Scope-004 (9 registered atomic units / 5 cells).
  "5d31b0ccd2bf4f8a4860f1b90c2991558ad5ca0a6141d37c52cecce599384404","5d0ec88007e103c905816ed0bc7e5cb457d486cfef15cf874a8066d13df50f6d","2a2338e0502c59c2674700e6f3ca7fd5b370aaea27c89762f6a0eadbf68a9302","f7cdff33364ac4f760da873ae00a6474e0633ad702d084c21e2c517c0290e8be","228f727630d0f0466c447f4e790e60e9265a0206494287f9d71f1298e0a5d10b","bd434dab4be02810fcaa5c994823c8c89424cb8deb55155158b7304b74ef9751","cf6ab3e2a393b3fbb5247e9833a9a0317daac1af7970c135734982fbbe2cfbb2","3ee36bd1a41bc3c99d7d8c9a0be3102439ad63245c314350361221137f7046bd","6b5689b005a00b465f2ca0569509d624ab5ff37ae243cc4d1a5badf85d080c79",
  // Phase B1-B2 Major-Star Completion cohorts (MDC-CT13/1 explicit + MDC-LEVELC-MAJOR/1 clean-room derived), table-driven via majorCompletionCohorts.js.
@@ -199,7 +207,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Clean-slate additive r2 Phá Quân × Mệnh successor units (P2M3:pha_quan:menh:25..29; registered WITHHELD).
  "4446bbc80301047b677e40ca2bf0b2ffac6092532a6e11c682c9ab26ad87ef0e","7895d531b535538585401aa4e4722f00f6243dfa3f930b527f46c3bd0b33b15f","65a0e70014555197245fbd15b79b5dd36191c8b517514877a75cbf547ff1a4fe","27a496dbd61198358c550f1218c44afd4d3dea511b19a58c880f88487911b698","0b97ae6bcc9a3f94fa69549aa0fc368c5e88855e729cfe3405b5023914562156",
  // Phase 12C final pure-J2 supporting explicit tail cohort (7 contract-clean atomic units across tai_bach, tu_tuc, tat_ach, phuc_duc).
- "6c10414225bd632bdd1dabfdccb4667edbfab0c01286b2c54d2a8e0b3cb7c418","739f17d10555dd7c4b7d6a1e25f8e4f0a332a05acdec5f72c45d6d9df0fd6520","cc5944745277385cf2343e3ae11f5b4cf18e4eef4db41d36451816e3260c7f74","32d7916423b180539648a72f811027dcc1bc46841dfe6b11c18f207e768e7225","004228a02e806de03419fe1c5d845918fd2a02a2562bdce1c350d0d78843035e","26f259860a986a156094dfab2b9582acbb5ab432fed4903a09e60e70ee59078c","a0469734a44cfa6d4376d7b684f94bfd13ffe52c7f8cb76882dade1566847fc9"]);
+ "6c10414225bd632bdd1dabfdccb4667edbfab0c01286b2c54d2a8e0b3cb7c418","739f17d10555dd7c4b7d6a1e25f8e4f0a332a05acdec5f72c45d6d9df0fd6520","cc5944745277385cf2343e3ae11f5b4cf18e4eef4db41d36451816e3260c7f74","32d7916423b180539648a72f811027dcc1bc46841dfe6b11c18f207e768e7225","004228a02e806de03419fe1c5d845918fd2a02a2562bdce1c350d0d78843035e","26f259860a986a156094dfab2b9582acbb5ab432fed4903a09e60e70ee59078c","a0469734a44cfa6d4376d7b684f94bfd13ffe52c7f8cb76882dade1566847fc9",
+ // Phase 13F bounded local MIT iztro J1 supporting explicit cohort (7 atomic units under MDC-CT13-06-J1-SUP/1; registered WITHHELD).
+ "2ca91f5c5908991385cb6e7379ce585b82d6202a8e4fb4fd9ef6301eefaaf974","966561c2209c937cab50eb76e3825ac283d876327de3836eeb1abec3d98936ec","5a30ae925a13acf6c04865a34b5ca266815595cdd2aec777de8ac8fa8234f2db","176107da26bb92a465d87f17dff6888b720dae80f39dd7158d23051b5cbfa480","b46729f8b7480c7a5c520fdc9c5c14dd4f4d10eafca478241b4a8e87a39b89d5","dccc58caa814f87feaead180b7f66f979a2fc912f6e78345b43f129f7d6f6743","2fd0c2f5f0ff57b58801713240d21e2fb7634a3ed4054c6019c47d00148938b4"]);
 const P3_FORMATION_DEFINITION_DIGESTS=Object.freeze({
  'P3:formation:phiem_thuy_dao_hoa:1':'3bfde274f0571f11f7dacf17f8fa0729f87b1abdcbd990ecdde49b3067a4e8cd',
  'P3:formation:cu_nhat_dong_cung:1':'8efc1e4d77394a4b83a29221a76565129db1a43a11737274cb1cf4041cbf967f',
@@ -230,7 +240,14 @@ const P3_FORMATION_DEFINITION_DIGESTS=Object.freeze({
  'P3:formation:nhat_nguyet_tat_ach_menh:1':'55704730bccb9da05ed58a1d9c2ec40a66a1edbf30e3076ba37b5193b6d9422a',
  'P3:formation:minh_chau_xuat_hai_quan_loc:1':'b4ee569b68590cd9ded44d2236178226b09dbc87cee9e136afc9467c58f1421b',
  'P3:formation:nguyet_lang_thien_mon_quan_loc:1':'7dba51cab569f0e8d61bfc3680311bf80df91abf22ba10ac170ec26a669185de',
- 'P3:formation:kinh_da_giap_menh:1':'fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a'
+ 'P3:formation:kinh_da_giap_menh:1':'fcdcabad9fd33a0fbd89d8e90dc1ee22c929fff001ec6e39417e4bb05dd78a5a',
+ 'P3:formation:co_nguyet_dong_luong:1':'c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672',
+ 'P3:formation:thach_trung_an_ngoc:1':'177824e88fa6a2cdda0eb4faf9a56f504e7cc9a7d07efbb14e18afd9c378cd98',
+ 'P3:formation:minh_loc_am_loc_w1:1':'3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674',
+ 'P3:formation:that_sat_trieu_dau:1':'b69defc831ef6cf5b6788b77fc392468f65c2f43dc05baf547aa546c81f0198e',
+ 'P3:formation:loc_ma_giao_tri:1':'d41d3beeb94e4f0a4d9afbae682d91bf2a617a9dd5b42e578c2855ddf3a15212',
+ 'P3:formation:nhat_nguyet_tinh_minh:1':'1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed',
+ 'P3:formation:nhat_nguyet_dong_lam:1':'531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a'
 });
 const P3_D2_BASE_DECISIONS=Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT']);
 const P3_D2P3_DECISIONS=Object.freeze([...P3_D2_BASE_DECISIONS,'MDC-D2P3/1#D2P-3']);
@@ -244,7 +261,7 @@ const P3_FORMATION_REQUIRED_DECISIONS_BY_UNIT=Object.freeze({
  'P3:formation:nguyet_sinh_thuong_hai:1':P3_D2_BASE_DECISIONS,
  'P3:formation:phu_bat_cung_chu:1':P3_D2_BASE_DECISIONS,
  'P3:formation:vu_khuc_thu_vien:1':P3_D2_BASE_DECISIONS,
- 'P3:formation:tai_loc_giap_ma:1':P3_D2_BASE_DECISIONS,
+ 'P3:formation:tai_loc_giap_ma:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON']),
  'P3:formation:nhat_nguyet_chieu_bich:1':P3_D2_BASE_DECISIONS,
  'P3:formation:luong_trung_hoa_cai:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-D3/1#L-10']),
  'P3:formation:de_ngo_hung_do:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-D3/1#L-10']),
@@ -264,7 +281,14 @@ const P3_FORMATION_REQUIRED_DECISIONS_BY_UNIT=Object.freeze({
  'P3:formation:nhat_nguyet_tat_ach_menh:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),
  'P3:formation:minh_chau_xuat_hai_quan_loc:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),
  'P3:formation:nguyet_lang_thien_mon_quan_loc:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG']),
- 'P3:formation:kinh_da_giap_menh:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D1-MENH','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-D3/1#L-10'])
+ 'P3:formation:kinh_da_giap_menh:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D1-MENH','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-D3/1#L-10']),
+ 'P3:formation:co_nguyet_dong_luong:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P5-HOIHOP','MDC-SCOPE009-FORM/1#S9-HOIHOP-TPTC']),
+ 'P3:formation:thach_trung_an_ngoc:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED','MDC-D3/1#L-10']),
+ 'P3:formation:minh_loc_am_loc_w1:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-D3-NATAL','MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED','MDC-D3/1#L-10']),
+ 'P3:formation:that_sat_trieu_dau:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG','MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED']),
+ 'P3:formation:loc_ma_giao_tri:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE009-FORM/1#S9-COMBO19-MENH-ANCHOR']),
+ 'P3:formation:nhat_nguyet_tinh_minh:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG','MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED']),
+ 'P3:formation:nhat_nguyet_dong_lam:1':Object.freeze(['MDC-D2/1#D2-DIGEST','MDC-D2/1#D2-STRUCT','MDC-D2/1#D2-UNIT','MDC-SCOPE006-FORM/2#S6-D2P3-EXT','MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE','MDC-SCOPE006-FORM/2#S6-D2P8-OPS','MDC-SCOPE006-FORM/2#S6-SP01-KONG','MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED'])
 });
 const P3_FORMATION_UNIT_SET=new Set(P3_FORMATION_UNIT_IDS);
 const FROZEN_RECORD_PROBLEM=new WeakMap();
@@ -414,7 +438,143 @@ export const SPLIT_SIBLING_NOT_RELEASED='TIER1_SPLIT_SIBLING_NOT_RELEASED';
 export const RIGHTS_WORDING_SERVED='V3_PUBLIC_RIGHTS_WORDING';
 export const QA_FINDING_OPEN='V3_QA_FINDING_OPEN';
 export const CU_MON_TU_TUC_RETIRED='SUPERSEDED_BY_CU_MON_TU_TUC_2';
+export const CO1_NONNET_SUCCESSOR_RETIRED='SUPERSEDED_BY_CO1_NONNET_SUCCESSOR';
+export const RETIRED_BY_SUCCESSOR=Object.freeze({
+ // OD-CU-MON-TU-TUC-RETIRE-01 (preserved verbatim)
+ 'P2:cu_mon:tu_tuc:1':'P2:cu_mon:tu_tuc:2',
+ // Phase 13C-1 (major-p13c1-co1-nonnet): 24 active clean-slate CO1-NONNET successors atomically retiring frozen legacy units
+ // (P2:cu_mon:quan_loc:7 stays AI_REJECTED/WITHHELD; legacy P2:cu_mon:quan_loc:6 stays active until P2:cu_mon:quan_loc:8 in 13C-2)
+ 'P2:tham_lang:tai_bach:2':'P2:tham_lang:tai_bach:6',
+ 'P2:cu_mon:phu_the:1':'P2:cu_mon:phu_the:6',
+ 'P2:thai_am:quan_loc:2':'P2:thai_am:quan_loc:4',
+ 'P2:thai_am:quan_loc:1':'P2:thai_am:quan_loc:5',
+ 'P2:thai_am:tai_bach:3':'P2:thai_am:tai_bach:8',
+ 'P2:thien_phu:tai_bach:2':'P2:thien_phu:tai_bach:7',
+ 'P2:thien_phu:tai_bach:5':'P2:thien_phu:tai_bach:8',
+ 'P2:thien_dong:tai_bach:1':'P2:thien_dong:tai_bach:5',
+ 'P2:cu_mon:tai_bach:1':'P2:cu_mon:tai_bach:6',
+ 'P2:thien_co:tai_bach:1':'P2:thien_co:tai_bach:5',
+ 'P2:thien_co:tai_bach:4':'P2:thien_co:tai_bach:6',
+ 'P2:thai_am:phu_the:3':'P2:thai_am:phu_the:4',
+ 'P2:tham_lang:phu_the:1':'P2:tham_lang:phu_the:5',
+ 'P2:thien_tuong:quan_loc:10':'P2:thien_tuong:quan_loc:12',
+ 'P2:liem_trinh:phu_the:1':'P2:liem_trinh:phu_the:6',
+ 'P2:that_sat:phu_the:1':'P2:that_sat:phu_the:5',
+ 'P2:that_sat:phu_the:3':'P2:that_sat:phu_the:6',
+ 'P2:thien_tuong:phu_the:5':'P2:thien_tuong:phu_the:6',
+ 'P2:thien_luong:quan_loc:4':'P2:thien_luong:quan_loc:5',
+ 'P2:pha_quan:phu_the:4':'P2:pha_quan:phu_the:6',
+ 'P2:pha_quan:tai_bach:1':'P2:pha_quan:tai_bach:8',
+ 'P2:that_sat:quan_loc:1':'P2:that_sat:quan_loc:4',
+ 'P2:thien_tuong:tai_bach:6':'P2:thien_tuong:tai_bach:7',
+ 'P2:vu_khuc:phu_the:1':'P2:vu_khuc:phu_the:6',
+ // Phase 13C-2 (major-p13c2-co1-nonnet): 20 clean-slate CO1-NONNET successors atomically retiring frozen legacy units
+ 'P2:pha_quan:tat_ach:1':'P2:pha_quan:tat_ach:2',
+ 'P2:tham_lang:dien_trach:1':'P2:tham_lang:dien_trach:5',
+ 'P2:that_sat:tat_ach:1':'P2:that_sat:tat_ach:2',
+ 'P2:thien_tuong:tat_ach:1':'P2:thien_tuong:tat_ach:3',
+ 'P2:cu_mon:tat_ach:1':'P2:cu_mon:tat_ach:4',
+ 'P2:that_sat:huynh_de:1':'P2:that_sat:huynh_de:2',
+ 'P2:thien_co:dien_trach:1':'P2:thien_co:dien_trach:6',
+ 'P2:thai_am:tat_ach:1':'P2:thai_am:tat_ach:2',
+ 'P2:that_sat:no_boc:1':'P2:that_sat:no_boc:3',
+ 'P2:thien_phu:huynh_de:1':'P2:thien_phu:huynh_de:4',
+ 'P2:liem_trinh:tat_ach:1':'P2:liem_trinh:tat_ach:2',
+ 'P2:thien_tuong:huynh_de:1':'P2:thien_tuong:huynh_de:4',
+ 'P2:thien_phu:no_boc:1':'P2:thien_phu:no_boc:3',
+ 'P2:thien_dong:no_boc:4':'P2:thien_dong:no_boc:5',
+ 'P2:thien_dong:tat_ach:1':'P2:thien_dong:tat_ach:3',
+ 'P2:cu_mon:dien_trach:6':'P2:cu_mon:dien_trach:8',
+ 'P2:thien_tuong:no_boc:2':'P2:thien_tuong:no_boc:4',
+ 'P2:thien_co:tat_ach:1':'P2:thien_co:tat_ach:4',
+ 'P2:tham_lang:huynh_de:1':'P2:tham_lang:huynh_de:5',
+ 'P2:cu_mon:quan_loc:6':'P2:cu_mon:quan_loc:8',
+ // Phase 13C-3 (major-p13c3-co1-nonnet): 24 clean-slate CO1-NONNET successors atomically retiring frozen legacy units
+ 'P2:tham_lang:tu_tuc:1':'P2:tham_lang:tu_tuc:5',
+ 'P2:thien_luong:thien_di:1':'P2:thien_luong:thien_di:4',
+ 'P2:pha_quan:phu_mau:1':'P2:pha_quan:phu_mau:4',
+ 'P2:cu_mon:thien_di:1':'P2:cu_mon:thien_di:2',
+ 'P2:thai_am:thien_di:1':'P2:thai_am:thien_di:3',
+ 'P2:thien_co:phu_mau:1':'P2:thien_co:phu_mau:2',
+ 'P2:thien_co:phuc_duc:5':'P2:thien_co:phuc_duc:7',
+ 'P2:thien_co:phuc_duc:2':'P2:thien_co:phuc_duc:8',
+ 'P2:thien_phu:tu_tuc:3':'P2:thien_phu:tu_tuc:6',
+ 'P2:thien_phu:phuc_duc:4':'P2:thien_phu:phuc_duc:7',
+ 'P2:thai_duong:phuc_duc:7':'P2:thai_duong:phuc_duc:9',
+ 'P2:cu_mon:phuc_duc:5':'P2:cu_mon:phuc_duc:7',
+ 'P2:cu_mon:phuc_duc:2':'P2:cu_mon:phuc_duc:8',
+ 'P2:that_sat:tu_tuc:1':'P2:that_sat:tu_tuc:4',
+ 'P2:that_sat:tu_tuc:3':'P2:that_sat:tu_tuc:5',
+ 'P2:thien_tuong:phuc_duc:2':'P2:thien_tuong:phuc_duc:3',
+ 'P2:thien_tuong:phuc_duc:1':'P2:thien_tuong:phuc_duc:4',
+ 'P2:pha_quan:phuc_duc:2':'P2:pha_quan:phuc_duc:4',
+ 'P2:thien_phu:phu_mau:2':'P2:thien_phu:phu_mau:3',
+ 'P2:that_sat:phu_mau:1':'P2:that_sat:phu_mau:2',
+ 'P2:thien_co:tu_tuc:7':'P2:thien_co:tu_tuc:9',
+ 'P2:thien_dong:phuc_duc:3':'P2:thien_dong:phuc_duc:5',
+ 'P2:that_sat:thien_di:6':'P2:that_sat:thien_di:9',
+ 'P2:tham_lang:phu_mau:1':'P2:tham_lang:phu_mau:2',
+});
 export const MAJOR_LEVELC_OVERLAP_HELD='MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK';
+// Frozen pre-fallback contentDigests of the 8 MDC-LEVELC-MAJOR/1 derived :1 units (MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01).
+export const PRE_FALLBACK_MAJOR_LEVELC_CONTENT_DIGESTS=Object.freeze({
+ 'P2:that_sat:tai_bach:1':'e8efaa4a0922c0235fb74ae527c358c2cbb2284858737f8f6e1d57fd96da4ad8',
+ 'P2:thien_luong:phuc_duc:1':'6b1b8ff6c50ef51b9c7c5eb3d2d2aa190854b5ff0e9c125347a4b7e18396ca74',
+ 'P2:that_sat:dien_trach:1':'30728bf97d6b4273e32c272156926541e72d88bb9070669c873303d98cd4d111',
+ 'P2:tham_lang:tat_ach:1':'09f806c812f8142979f0911c7a0b651fdef9217de85f22dc3d1bb5272496f559',
+ 'P2:thien_luong:tat_ach:1':'3a5e0a696a95d51edf05d22f16eb760ea939b230f03642bf1661a41a88d036e8',
+ 'P2:thien_dong:quan_loc:1':'9768c0dbabfa02e7708b010570016aeeef1243b8ec107a8da54f5aec19520805',
+ 'P2:thien_phu:thien_di:1':'bbe70b1615181d6dffa527e46efdd2357b7618e6d11c0ca1080beccbe2c6dac0',
+ 'P2:thien_phu:phu_the:1':'bfc753f52840b879ca197e0a0147f10313123b588762672dfb423e91a3859ac3'
+});
+const PRE_FALLBACK_MAJOR_LEVELC_DIGEST_SET=new Set(Object.values(PRE_FALLBACK_MAJOR_LEVELC_CONTENT_DIGESTS));
+export const MAJOR_LEVELC_ABSENCE_CLAIM_RE=/không ghi mục riêng trực tiếp|chưa có diễn giải sách cổ riêng|chưa có mục riêng(?: được)? phát hành|không ghi câu luận trực tiếp|không ghi câu luận riêng|không có câu luận riêng|không có mục riêng|chưa tìm thấy câu luận|chưa có lời luận trực tiếp/iu;
+export const MAJOR_LEVELC_MAX_WORDS=599;
+/**
+ * Pure zero-I/O per-cell truthfulness check (MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01):
+ * returns true ONLY when a major Level-C :1 record is eligible at a contentDigest that has moved off all 8
+ * frozen pre-fallback digests, stays concise (<= 599 served words), and has zero absence-claim matches across
+ * ALL servedTexts(publicContent) (including paragraphs, conditionVi, exclusionVi, cautionVi, sourceExplanationVi,
+ * relationNoticeVi, attributionVi, sourceDisclosureVi, and optional summaryVi). Fail closed on any missing/malformed input.
+ */
+export function isMajorLevelCComplementUpgraded(evalRecord,packetRecord){
+ if(!evalRecord||evalRecord.eligible!==true)return false;
+ const digest=packetRecord?.contentDigest;
+ if(typeof digest!=='string'||!digest.length||digest!==evalRecord.contentDigest)return false;
+ if(PRE_FALLBACK_MAJOR_LEVELC_DIGEST_SET.has(digest))return false;
+ const pc=packetRecord?.publicContent;
+ if(!pc||typeof pc!=='object')return false;
+ const texts=servedTexts(pc);
+ if(typeof pc.summaryVi==='string')texts.push(pc.summaryVi);
+ if(!texts.length||texts.some(t=>typeof t!=='string'))return false;
+ const totalWords=texts.join(' ').trim().split(/\s+/u).filter(Boolean).length;
+ if(totalWords>MAJOR_LEVELC_MAX_WORDS)return false;
+ return texts.every(t=>!MAJOR_LEVELC_ABSENCE_CLAIM_RE.test(t.normalize('NFC')));
+}
+// Scope-009 J1-SUP-05: both existing Phúc Đức complements must have
+// independently eligible revised content, before either new :2 may be served.
+// This is a necessary runtime prerequisite; same-PR integration is a separate
+// review gate and cannot be inferred from an eligible digest.
+export const J1_SUP_COMPLEMENT_HELD='MDC_CT13_06_J1_SUP_COMPLEMENT_HELD';
+export const PRE_J1_SUP_COMPLEMENT_DIGESTS=Object.freeze({
+ 'P2:dia_khong:phuc_duc:1':'0685ca2c8a688eb557e309ea13f2a2b0a05d3aa922f39b809464b0596b31f774',
+ 'P2:dia_kiep:phuc_duc:1':'db2808efb1477bf82c3345dc191e2aae4c7d288b2c986da61f1609ab6aee2bdf'
+});
+// Empty by design: no approved same-PR complement revision evidence exists
+// at the checkpoint. Populate only when the exact pair has been independently
+// approved and same-PR integration verified. Draft hashes are NOT evidence.
+const J1_SUP_APPROVED_COMPLEMENT_DIGESTS=Object.freeze({});
+const J1_SUP_COMPLEMENT_TARGETS=new Set(['P2:dia_khong:phuc_duc:2','P2:dia_kiep:phuc_duc:2']);
+const J1_SUP_ABSENCE_CLAIM_RE=/(?:không|chưa)\s+(?:có|ghi|tìm thấy)\s+(?:câu|mục|lời|diễn giải)\s+(?:luận\s+)?riêng/iu;
+export function j1SupComplementsUpgraded(evaluated,packet,approvedDigests=J1_SUP_APPROVED_COMPLEMENT_DIGESTS){
+ return Object.entries(PRE_J1_SUP_COMPLEMENT_DIGESTS).every(([uid,old])=>{
+  const key=tokenOf(uid),e=evaluated?.get(key),r=packet?.get(key);
+  if(!e?.eligible||r?.definition?.unitId!==uid||!r.editorialDefinition?.revision||r.contentDigest===old||e.contentDigest!==r.contentDigest||!Object.hasOwn(approvedDigests,uid)||approvedDigests[uid]!==r.contentDigest||!r.publicContent)return false;
+  const texts=servedTexts(r.publicContent);
+  return texts.length>0&&texts.every(t=>typeof t==='string'&&!MAJOR_LEVELC_ABSENCE_CLAIM_RE.test(t.normalize('NFC'))&&!J1_SUP_ABSENCE_CLAIM_RE.test(t.normalize('NFC')))
+   &&texts.join(' ').trim().split(/\s+/u).filter(Boolean).length<=599;
+ });
+}
 /**
  * Atomic pair release: a unit whose same-chart pair is read from two entries (Thất Sát + Liêm Trinh in Quan Lộc) is eligible only while
  * its peer is eligible at the peer's current digest too. Otherwise it is withheld with an additional reason; both-withheld records are unchanged.
@@ -440,27 +600,46 @@ function evaluate(args){
   if(siblings&&siblings.some(s=>s!==uId&&!byId.get(tokenOf(s))?.eligible))return {...r,eligible:false,reasons:[...r.reasons,SPLIT_SIBLING_NOT_RELEASED]};
   return r;
  });
- // OD-CU-MON-TU-TUC-RETIRE-01: atomic subtractive retirement of P2:cu_mon:tu_tuc:1 once P2:cu_mon:tu_tuc:2 is eligible.
+ // Purely subtractive atomic retirement: each legacy unit in RETIRED_BY_SUCCESSOR is withheld IF AND ONLY IF its clean-slate
+ // successor is eligible. Preserves OD-CU-MON-TU-TUC-RETIRE-01 (SUPERSEDED_BY_CU_MON_TU_TUC_2) verbatim.
  const pairedById=new Map(paired.map(r=>[r.starId,r]));
- const cm1Token=tokenOf('P2:cu_mon:tu_tuc:1'),cm2Eligible=pairedById.get(tokenOf('P2:cu_mon:tu_tuc:2'))?.eligible===true;
- const cmRetired=cm2Eligible?paired.map(r=>r.starId===cm1Token&&r.eligible?{...r,eligible:false,reasons:[...r.reasons,CU_MON_TU_TUC_RETIRED]}:r):paired;
- // MDC-LEVELC-MAJOR/1 invariant 2 (purely subtractive, fail closed): while an MDC-LEVELC-MAJOR/1 derived major record
- // is eligible for a (starId, palace) cell, hold any eligible non-derived star-placement record targeting that same cell.
+ const retiredByToken=new Map(Object.entries(RETIRED_BY_SUCCESSOR).map(([legacyId,succId])=>[
+  tokenOf(legacyId),
+  {successorToken:tokenOf(succId),reason:legacyId==='P2:cu_mon:tu_tuc:1'?CU_MON_TU_TUC_RETIRED:CO1_NONNET_SUCCESSOR_RETIRED},
+ ]));
+ const cmRetired=paired.map(r=>{
+  if(!r.eligible)return r;
+  const spec=retiredByToken.get(r.starId);
+  if(spec&&pairedById.get(spec.successorToken)?.eligible===true){
+   return {...r,eligible:false,reasons:[...r.reasons,spec.reason]};
+  }
+  return r;
+ });
+ // MDC-LEVELC-MAJOR/1 invariant 2 + MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01 (pure, zero-I/O, subtractive, fail closed):
+ // for each of the 8 major Level-C derived cells, hold any eligible non-derived star-placement record targeting that cell
+ // unless the cell's :1 record is eligible, off all 8 frozen pre-fallback digests, <= 599 words, and free of absence claims across all servedTexts.
  const majorDerivedTokens=new Set(MAJOR_LEVELC_DERIVED_UNIT_IDS.map(tokenOf));
- const activeMajorDerivedCells=new Set();
- for(const r of cmRetired){
-  if(!r.eligible||!majorDerivedTokens.has(r.starId))continue;
-  const pc=packet?.get(r.starId)?.publicContent;
-  if(pc?.starId&&pc?.palace)activeMajorDerivedCells.add(`${pc.starId}:${pc.palace}`);
+ const cmRetiredById=new Map(cmRetired.map(r=>[r.starId,r]));
+ const heldMajorDerivedCells=new Set();
+ for(const uid of MAJOR_LEVELC_DERIVED_UNIT_IDS){
+  const tok=tokenOf(uid);
+  const evalRec=cmRetiredById.get(tok);
+  const packRec=packet?.get(tok);
+  const pc=packRec?.publicContent;
+  const parts=uid.split(':');
+  const cellKey=pc?.starId&&pc?.palace?`${pc.starId}:${pc.palace}`:`${parts[1]}:${parts[2]}`;
+  if(!isMajorLevelCComplementUpgraded(evalRec,packRec))heldMajorDerivedCells.add(cellKey);
  }
- const records=activeMajorDerivedCells.size?cmRetired.map(r=>{
+ const majorChecked=heldMajorDerivedCells.size?cmRetired.map(r=>{
   if(!r.eligible||majorDerivedTokens.has(r.starId)||P3_FORMATION_UNIT_SET.has(unitIdOf(r.starId)))return r;
   const pc=packet?.get(r.starId)?.publicContent;
-  if(pc?.starId&&pc?.palace&&activeMajorDerivedCells.has(`${pc.starId}:${pc.palace}`)){
+  if(pc?.starId&&pc?.palace&&heldMajorDerivedCells.has(`${pc.starId}:${pc.palace}`)){
    return {...r,eligible:false,reasons:[...r.reasons,MAJOR_LEVELC_OVERLAP_HELD]};
   }
   return r;
  }):cmRetired;
+ const complementsReady=j1SupComplementsUpgraded(new Map(majorChecked.map(r=>[r.starId,r])),packet);
+ const records=complementsReady?majorChecked:majorChecked.map(r=>r.eligible&&J1_SUP_COMPLEMENT_TARGETS.has(unitIdOf(r.starId))?{...r,eligible:false,reasons:[...r.reasons,J1_SUP_COMPLEMENT_HELD]}:r);
  return {...out,records,eligibleStarIds:records.filter(r=>r.eligible).map(r=>r.starId),eligibleRecordKeys:records.filter(r=>r.eligible).map(r=>r.recordKey)};
 }
 export const v3AiReleaseEvaluator=Object.freeze({...baseEvaluator,evaluate});

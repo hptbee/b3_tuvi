@@ -1,6 +1,6 @@
 // Test-only successor proof. The two archived Wave 26 builders are also
 // executed unchanged at their accepted fd2e436a snapshot by the parent suite.
-// This runner verifies the separate, actually observed Scope-009 successor;
+// This runner verifies the separate Scope-009 and Phase13 private draft successors;
 // no historical artifact or current publication authority is modified.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -18,6 +18,7 @@ import {datedEventProblems} from '../../src/knowledge/semantics/interpretationV3
 import {evaluateTenLevelControlledSynthesis} from '../../private/integrationHub/multiLevelSynthesisV26.js';
 import {reconcile63FormationCatalogLifecycle} from '../../private/formationsV3Ext/canonicalLifecycleEngine.js';
 import {defaultV3Release, loadPublishedDomainAuthority} from '../../src/knowledge/v3Release/v3Runtime.js';
+import {HISTORICAL, LIVE, NEW_CANDIDATE_IDS, readHistoricalArtifact, readHistoricalLedger, assertHistoricalReleaseCheckpoint, assertWithheldOnlySuccessor} from './phase13ReleaseCheckpoint.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const read = p => readFileSync(path.join(ROOT,p));
@@ -37,24 +38,64 @@ const releasePath='backend/src/knowledge/v3Release/v3-release.v1.json';
 const ledgerPath='docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json';
 const oldRelease=git('show',expectLive.historicalHead+':'+releasePath);
 assert.equal(sha(oldRelease),expectLive.historicalReleaseSha256);
-assert.equal(sha(read(releasePath)),expectLive.liveReleaseSha256);
-assert.equal(sha(read(ledgerPath)),expectLive.liveLedgerSha256);
+// Authenticate the original accepted-main live successor separately. Do not
+// replace its JSON, figures, or review provenance with a private draft.
+const acceptedHead='0f96d3ff79fc2c26bf278a2ceb37cdaecead7dbc';
+git('merge-base','--is-ancestor',acceptedHead,'HEAD');
+const acceptedReleaseRaw=git('show',acceptedHead+':'+releasePath);
+const acceptedLedgerRaw=git('show',acceptedHead+':'+ledgerPath);
+assert.equal(sha(acceptedReleaseRaw),expectLive.liveReleaseSha256);
+assert.equal(sha(acceptedLedgerRaw),expectLive.liveLedgerSha256);
+const actualReleaseRaw=read(releasePath), actualLedgerRaw=read(ledgerPath);
+const draftReleaseSha='db99224699b9870ed966fb02b439f5267e823c68849a6e7638fc989e989e81a2';
+const draftLedgerSha='5a3ab98a9c6a46075e5c368b1f79f5c2b87491f3344a16907b133ac774b5afbb';
+const isDraft=sha(actualReleaseRaw)===draftReleaseSha;
+assert.equal(sha(actualReleaseRaw),isDraft?draftReleaseSha:expectLive.liveReleaseSha256);
+assert.equal(sha(actualLedgerRaw),isDraft?draftLedgerSha:expectLive.liveLedgerSha256);
+const liveArtifact=JSON.parse(actualReleaseRaw), liveLedger=JSON.parse(actualLedgerRaw);
+assert.equal(liveArtifact.derivedFrom.aiLedgerSha256,sha(actualLedgerRaw));
 const token=id=>'v3u-'+Buffer.from(id).toString('base64url');
 const decoded=cid=>Buffer.from(cid.slice(4),'base64url').toString('utf8');
 const byCandidate=artifact=>new Map(artifact.candidates.map(c=>[c.candidateId,c]));
-const oldById=byCandidate(JSON.parse(oldRelease)), liveById=byCandidate(json(releasePath));
-const ledger=new Map(json(ledgerPath).entries.map(e=>[e.starId,e]));
+const oldById=byCandidate(JSON.parse(oldRelease)), acceptedById=byCandidate(JSON.parse(acceptedReleaseRaw)), liveById=byCandidate(liveArtifact);
+const acceptedLedger=new Map(JSON.parse(acceptedLedgerRaw).entries.map(e=>[e.starId,e]));
+const ledger=new Map(liveLedger.entries.map(e=>[e.starId,e]));
 const releasedIds=map=>[...map.values()].filter(c=>c.publication==='released').map(c=>decoded(c.candidateId)).sort();
-const oldIds=releasedIds(oldById), liveIds=releasedIds(liveById);
+const oldIds=releasedIds(oldById), acceptedIds=releasedIds(acceptedById), liveIds=releasedIds(liveById);
 assert.equal(oldIds.length,1266);
-assert.equal(liveIds.length,1593);
-assert.equal(oldIds.filter(id=>!liveIds.includes(id)).length,0);
-assert.equal(liveIds.filter(id=>!oldIds.includes(id)).length,327);
-assert.equal(oldIds.filter(id=>oldById.get(token(id)).contentDigest!==liveById.get(token(id)).contentDigest).length,328);
-assert.equal([...liveById.values()].filter(c=>c.publication==='withheld').length,23);
+assert.equal(acceptedIds.length,1593);
+assert.equal(oldIds.filter(id=>!acceptedIds.includes(id)).length,0);
+assert.equal(acceptedIds.filter(id=>!oldIds.includes(id)).length,327);
+assert.equal(oldIds.filter(id=>oldById.get(token(id)).contentDigest!==acceptedById.get(token(id)).contentDigest).length,328);
+assert.equal([...acceptedById.values()].filter(c=>c.publication==='withheld').length,23);
+assert.equal(acceptedById.size,1616);
+assert.deepEqual(liveIds,acceptedIds);
+const draftChangedIds=new Set();
+if(isDraft){
+    // 224 registrations are exact blank holds, not new released units. The
+    // pre-existing 60 WIP revision texts are bound to their historical draft
+    // checkpoint, never represented as accepted-main editorial approval.
+    assert.equal(HISTORICAL.base,'bc00046fcd3ffe5e7d07348f2c9566fc94506798');
+    assert.equal(NEW_CANDIDATE_IDS.length,224);
+    assertHistoricalReleaseCheckpoint(readHistoricalArtifact(),readHistoricalLedger());
+    assertWithheldOnlySuccessor(liveArtifact,liveLedger);
+    const revised=acceptedIds.map(token).filter(id=>acceptedById.get(id).contentDigest!==liveById.get(id).contentDigest).sort();
+    assert.equal(revised.length,60);
+    const delta=revised.map(id=>[id,acceptedById.get(id).contentDigest,liveById.get(id).contentDigest]);
+    assert.equal(sha(JSON.stringify(delta)),'d9b9484125b201dbac4819beee7e23c7686bb28be951d13253955357f6610c2d');
+    for(const id of revised)draftChangedIds.add(id);
+    assert.equal(oldIds.filter(id=>oldById.get(token(id)).contentDigest!==liveById.get(token(id)).contentDigest).length,388);
+    assert.equal(liveById.size,LIVE.registered);
+}
+assert.equal([...liveById.values()].filter(c=>c.publication==='withheld').length,isDraft?247:23);
 
+// These 5 actual sampled trace records have exact historical->WIP digest
+// changes, which are separately pinned below. No new candidate can serve.
+const expectedDraftTraceIds=['P2:an_quang:phu_the:1','P2:bat_toa:menh:1','P2:quoc_an:tat_ach:1','P2:tam_thai:tai_bach:1','P2:thien_quy:phu_the:1'];
+const expectedLiveTen=isDraft?'34597dc984167de052fc948f745d504db0434a03f6c1a2cb36de77f06abccce7':expectLive.liveDigests.liveTen;
+const expectedGolden=isDraft?'c0bad3ec7a1a4d0eefac1ac94528f9e187c46dbbaa82f268961eb4221eab0142':expectLive.liveDigests.golden;
 const verified=new Set();
-const approved=(id,digest)=>{
+const recordedEvidence=(id,digest)=>{
     const candidateId=token(id),c=liveById.get(candidateId),e=ledger.get(candidateId);
     assert.equal(c.publication,'released',id);
     assert.equal(c.contentDigest,digest,id);
@@ -64,6 +105,16 @@ const approved=(id,digest)=>{
     assert.equal(r.reviewedDigest,digest,id);
     if(!verified.has(id)){
         assert.equal(sha(read(r.reportPath)),r.reportSha256,id);
+        if(draftChangedIds.has(candidateId)){
+            // Keep the accepted-main receipt too, and bind existing WIP
+            // recorded bytes to the historical draft. This cannot establish
+            // an actual new independent QA/editorial reviewer identity.
+            const ar=acceptedLedger.get(candidateId).aiVerification.at(-1);
+            assert.equal(ar.decision,'approved',id);
+            assert.equal(ar.reviewedDigest,acceptedById.get(candidateId).contentDigest,id);
+            assert.equal(sha(git('show',acceptedHead+':'+ar.reportPath)),ar.reportSha256,id);
+            assert.equal(sha(git('show',HISTORICAL.base+':'+r.reportPath)),r.reportSha256,id);
+        }
         verified.add(id);
     }
 };
@@ -83,13 +134,13 @@ assert.deepEqual(p3Live.filter(id=>!p3Old.includes(id)),expectLive.addedFormatio
 assert.deepEqual([...liveById.values()].filter(c=>c.publication==='withheld'&&decoded(c.candidateId).startsWith('P3:')).map(c=>decoded(c.candidateId)),['P3:formation:tai_loc_giap_ma:1']);
 for(const r of expectLive.addedFormations){
     acceptedRelease(r.acceptedCommit,r.unitId,r.digest);
-    approved(r.unitId,r.digest);
+    recordedEvidence(r.unitId,r.digest);
 }
 assert.equal(expectLive.revisedServed.length,28);
 for(const r of expectLive.revisedServed){
     assert.equal(oldById.get(token(r.unitId)).contentDigest,r.oldDigest,r.unitId);
     acceptedRelease(r.acceptedCommit,r.unitId,r.newDigest);
-    approved(r.unitId,r.newDigest);
+    recordedEvidence(r.unitId,r.newDigest);
 }
 
 // Reproduce every original Phase B hygiene check on the live returned objects,
@@ -161,14 +212,14 @@ verifyCanonical(g);
 assert.equal(g.allChecksPassed,true);
 const expectedG=structuredClone(archivedG);
 const G1='phaseG1_tenLevelControlledSynthesis', H='phaseH_goldenChartCorpusPhase2', hygieneKey='hygieneAndIsolation';
-expectedG.sections[G1].liveSynthesisDigestSha256=expectLive.liveDigests.liveTen;
+expectedG.sections[G1].liveSynthesisDigestSha256=expectedLiveTen;
 expectedG.sections[G1].defaultSynthesisDigestSha256=expectLive.liveDigests.defaultTen;
 Object.assign(expectedG.sections[G1].liveV3Counts,{releasedV3UnitCount:1593,servedContextualUnitCount:77,undeterminedContextualUnitCount:9});
-expectedG.sections[H].corpusPhase2DigestSha256=expectLive.liveDigests.golden;
+expectedG.sections[H].corpusPhase2DigestSha256=expectedGolden;
 const dims=expectedG.sections[H].dimensionStatuses;
 dims.H02_FORMATIONS_COHORTS_AND_PERTURBATIONS.metrics.catalog63Released=29;
 dims.H10_CROSS_SCHOOL_AND_SCOPE004_PARITY.metrics.liveActiveKeyCount=86;
-Object.assign(dims.H11_NEGATIVE_MUTATION_AND_ADVERSARIAL_CONTROLS.metrics,{v3ReleasedUnitsCount:1593,v3WithheldCheckedCount:23});
+Object.assign(dims.H11_NEGATIVE_MUTATION_AND_ADVERSARIAL_CONTROLS.metrics,{v3ReleasedUnitsCount:1593,v3WithheldCheckedCount:isDraft?247:23});
 assert.deepEqual(Object.keys(g).sort(),Object.keys(expectedG).sort());
 for(const k of Object.keys(expectedG)){
     if(k==='artifactSha256'||k==='sections')continue;
@@ -202,7 +253,7 @@ assert.equal(authorized.length,expectLive.authorizedCellCount);
 assert.equal(sha(JSON.stringify(authorized)),expectLive.authorizedCellsSha256);
 const td=evaluateTenLevelControlledSynthesis(birth,{viewDate,v3Runtime});
 const tl=evaluateTenLevelControlledSynthesis(birth,{viewDate,authority,v3Runtime,includeV3SelectionEvaluation:true});
-for(const [actual,digest] of [[td,expectLive.liveDigests.defaultTen],[tl,expectLive.liveDigests.liveTen]]){
+for(const [actual,digest] of [[td,expectLive.liveDigests.defaultTen],[tl,expectedLiveTen]]){
     assert.equal(actual.ok,true);
     assert.equal(actual.synthesisV26DigestSha256,digest);
     const {synthesisV26DigestSha256,...body}=actual;
@@ -213,7 +264,7 @@ const l1=tl.levels.L1_INDIVIDUAL_STAR, palaces=l1.perPalace;
 const sampleCells=Object.values(palaces).flatMap(p=>p.stars.filter(s=>s.hasAuthorizedV3ContextualCell).map(s=>s.starId+'|'+s.palaceId)).sort();
 assert.deepEqual(sampleCells,Object.keys(expectLive.traceCells).sort());
 assert.equal(sampleCells.length,93);
-const actualTraces=new Map();
+const actualTraces=new Map(), draftTraceSeen=new Set();
 for(const cell of sampleCells){
     const [starId,palaceId]=cell.split('|');
     const trace=v3Runtime.interpretIdentified(birth,{starId,palaceId});
@@ -223,11 +274,14 @@ for(const cell of sampleCells){
     assert.deepEqual(actual,expectLive.traceCells[cell],cell);
     for(const row of [...trace.served,...trace.undetermined]){
         assert.equal(row.candidateId,token(row.unitId),cell);
-        approved(row.unitId,row.contentDigest);
+        recordedEvidence(row.unitId,row.contentDigest);
+        if(draftChangedIds.has(row.candidateId))draftTraceSeen.add(row.unitId);
+        assert.ok(!NEW_CANDIDATE_IDS.includes(row.candidateId),'new held-only registry cannot appear in runtime traces');
         assert.ok((row.servedUnder??[]).every(k=>expectLive.authorityKeys.includes(k)),cell);
     }
     actualTraces.set(cell,actual);
 }
+assert.deepEqual([...draftTraceSeen].sort(),isDraft?expectedDraftTraceIds:[]);
 assert.deepEqual(l1.servedUnitIds,[...expectLive.historicalServedIds,'P2:van_xuong:thien_di:2'].sort());
 assert.deepEqual(l1.undeterminedUnitIds,[...expectLive.historicalUndeterminedIds.filter(id=>id!=='P2:thien_phu:tu_tuc:1'),'P2:ta_phu:dien_trach:2','P2:tham_lang:huynh_de:4'].sort());
 
@@ -244,7 +298,7 @@ for(const spec of expectLive.changedStatusControls){
     assert.deepEqual(unit.locator,spec.sourceLocator,spec.unitId);
     const loc=unit.locator, source=read(loc.path).toString('utf8').replaceAll('\r\n','\n');
     assert.equal(sha(source.split('\n').slice(loc.line-1,loc.endLine??loc.line).join('\n')),loc.lfSpanSha256??loc.lfLineSha256,spec.unitId);
-    approved(spec.unitId,spec.digest);
+    recordedEvidence(spec.unitId,spec.digest);
     if(spec.unitId!=='P2:thien_phu:tu_tuc:1'){
         assert.notEqual(oldById.get(token(spec.unitId))?.publication,'released');
         acceptedRelease(spec.acceptedCommit,spec.unitId,spec.digest);

@@ -1,0 +1,252 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p13g-minh-loc-am-loc-w1",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 13G Scope-009 clean-room pure Ming W1 formation release-preparation package for W3-DISP-23-DINGGUI_25 (dinggui-25, Minh Lộc Ám Lộc (Toàn Thư)). Distinct formationName and cohostStarIds per A-CORR-02, zero Tân Biên text, zero internal tokens.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-DISP-23-DINGGUI_25",
+    "formationId": "dinggui-25",
+    "formationName": "Minh Lộc Ám Lộc (Toàn Thư)",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js",
+    "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
+    "tier": "TIER_4_SCOPE009_W1EXT"
+  },
+  "sources": [
+    {
+      "id": "W1-GUSUI-G-118-119",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+      "startLine": 118,
+      "endLine": 119,
+      "sha256": "2eef57d9869aa60d0fc77e37abfe947a1ff33df4ace9897b0249d16237cd0739",
+      "fullFileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "6 明祿暗祿錦上添花\n7 〔如甲生人立命亥宮得化祿坐守又得寅祿來合蓋寅與 / 亥合之謂也與前科明祿暗祿格同断〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Cốt Tủy Phú, Minh Lộc Ám Lộc)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-DINGJU-C-49",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 49,
+      "endLine": 49,
+      "sha256": "f1346acc933817c9a50655639b92db6e4d5d540e2b5152e4c01c1d436e03585f",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "4 明祿暗祿〔見前註解〕科明祿暗〔見前註解〕",
+      "role": "comparative W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Quý Cục: Minh Lộc Ám Lộc)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-SHISI-A-13",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+      "startLine": 13,
+      "endLine": 13,
+      "sha256": "5d07d6d27a097d51b80876589ca1dd4cf6202951a6c12382f99ee21572878e6d",
+      "fullFileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "1 〔生人命在卯天机化祿此為明祿暗祿也丙辛生人安命｜在巳酉為僧禪教主富不可言〕",
+      "role": "comparative W1 transcription span (Tử Vi Đẩu Số Toàn Thư, tiểu chú trước Nhất Thập Tứ Đẳng Quyết: tuổi Ất lập Mệnh tại Mão Thiên Cơ Hóa Lộc đồng cung Lộc Tồn)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-DINGJU-C-55",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 55,
+      "endLine": 55,
+      "sha256": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "10 君子在野〔謂四殺守身命而吉臨陷地是也〕两重華蓋〔謂祿存化祿坐命遇空刼是也〕",
+      "role": "comparative W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Bần Tiện Cục: Lưỡng Trùng Hoa Cái contrast)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "SCOPE009-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE009-FORM.ai-delegated.v2.json",
+      "sha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-009 AI-delegated adoption record for MDC-SCOPE009-FORM/1"
+    },
+    {
+      "id": "M3-D3-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+      "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live AI-delegated adoption record for MDC-D3/1#L-10 (5-profile unanimity)"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P13G-W1-dinggui-25",
+      "unitId": "P3:formation:minh_loc_am_loc_w1:1",
+      "definitionId": "W3-DISP-23-DINGGUI_25",
+      "formationId": "dinggui-25",
+      "formationName": "Minh Lộc Ám Lộc (Toàn Thư)",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "loc_ton",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "hoa_loc"
+        ],
+        "cohostMode": "NHI_HOP_OR_COHOST_AT_MENH"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "3337c3f6835ac209326fa40181a9a5db59aef61ba5cd64a2b3870c6e1f28f674",
+      "passageDigest": "2eef57d9869aa60d0fc77e37abfe947a1ff33df4ace9897b0249d16237cd0739",
+      "comparativeWitnesses": [
+        "W1-DINGJU-C-49",
+        "W1-SHISI-A-13",
+        "W1-DINGJU-C-55"
+      ],
+      "editorialVersion": "p3-p13g-w1-dinggui-25-minh-loc-am-loc-toan-thu-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-D3-NATAL",
+          "MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED",
+          "MDC-D3/1#L-10"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "scope006AdoptionRecordSha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+        "scope009AdoptionRecordSha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb",
+        "m3D3AdoptionRecordSha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư bản Minh (Cốt Tủy Phú và Định Quý Cục), Minh Lộc Ám Lộc được ví như gấm thêm hoa (cẩm thượng thiêm hoa) và xếp vào quý cách khi cung Mệnh kết hợp hai sao Lộc Tồn và Hóa Lộc bản mệnh qua cung nhị hợp (một sao thủ Mệnh, sao kia ở cung lục hợp chiếu về), hoặc theo tiểu chú bản Minh khi người tuổi Ất lập Mệnh tại Mão có Lộc Tồn đồng cung Thiên Cơ Hóa Lộc."
+        ],
+        "conditionVi": "Áp dụng cho cung Mệnh theo ba nhánh cấu trúc của bản Minh: (1) Lộc Tồn tọa thủ tại Mệnh và Hóa Lộc bản mệnh ở cung nhị hợp của Mệnh; (2) Hóa Lộc bản mệnh tọa thủ tại Mệnh và Lộc Tồn ở cung nhị hợp của Mệnh; hoặc (3) Lộc Tồn đồng cung với Thiên Cơ Hóa Lộc ngay tại cung Mệnh (xảy ra ở tuổi Ất lập Mệnh tại Mão). Hóa Lộc được xác định theo đồng thuận cả năm bảng Tứ Hóa bản mệnh; hệ thống không áp dụng cách mở rộng hiện đại lấy hai cung xung chiếu đối diện.",
+        "exclusionVi": "Đoạn Cốt Tủy Phú và Định Quý Cục không ghi điều kiện phá cách riêng. Khi Lộc Tồn và Hóa Lộc đồng cung tại Mệnh lại gặp Địa Không hoặc Địa Kiếp, bản Minh ghi nhận riêng cách bất lợi Lưỡng Trùng Hoa Cái; hai cách cục hiển thị song song mà không tự động triệt tiêu nhau.",
+        "cautionVi": "Đây là quý cách cổ truyền theo Tử Vi Đẩu Số Toàn Thư bản Minh, không phải lời khẳng định hay dự báo chắc chắn về tài lộc, địa vị hay vận may tài chính của cá nhân.",
+        "detailVi": "Bản Minh lưu giữ hai tuyến chứng cứ song hành cho Minh Lộc Ám Lộc: Cốt Tủy Phú nêu ví dụ người tuổi Giáp lập Mệnh tại Hợi có Hóa Lộc tọa thủ lại được Lộc Tồn tại Dần nhị hợp (Dần Hợi hợp), còn tiểu chú trước Nhất Thập Tứ Đẳng Quyết nêu trường hợp tuổi Ất lập Mệnh tại Mão có Thiên Cơ Hóa Lộc đồng cung Lộc Tồn. Đơn vị này giữ trọn cả hai tuyến bản Minh và loại trừ cách đọc đời sau thay nhị hợp bằng xung chiếu đối cung. Nội dung thuần nguồn bản Minh.",
+        "relationNoticeVi": "Mang tên riêng Minh Lộc Ám Lộc (Toàn Thư) để phân biệt với đơn vị Minh Lộc Ám Lộc theo nguồn khác khi cả hai cùng thỏa trên một lá số: hai đơn vị hiển thị song song, không gộp trùng, không chấm điểm và không triệt tiêu với các lời luận đơn tinh của Lộc Tồn, Hóa Lộc hoặc Lưỡng Trùng Hoa Cái.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc Minh, Cốt Tủy Phú, Định Quý Cục và tiểu chú Nhất Thập Tứ Đẳng Quyết).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi bản Minh; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e5d1cad6e8e0e755d6cc9f725d39355d87b1d7e46bbc15109680587e8b4080be",
+          "sourceIds": [
+            "W1-GUSUI-G-118-119"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1a9722ccbc7766d4356627437371bcc4d084977c64d02290c5c0e69d26ec1b66",
+          "sourceIds": [
+            "W1-GUSUI-G-118-119",
+            "W1-EXEC-SPECS",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE009-ADOPTION-V2",
+            "M3-D3-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "203a68244a75b6537f08cef12cfbea667fc01d2b4520df71e7ecb54dcb4dea3d",
+          "sourceIds": [
+            "W1-GUSUI-G-118-119",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "9c5fefac764401418e49735118813172f2702d2b4c699e5cea0087450f1fe716",
+          "sourceIds": [
+            "W1-GUSUI-G-118-119",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "1aa16c8b415599821e583c264047f913eec8d6bd72c4a40de431983d660b3892",
+          "sourceIds": [
+            "W1-GUSUI-G-118-119",
+            "W1-DINGJU-C-49",
+            "W1-SHISI-A-13",
+            "W1-DINGJU-C-55",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "8089ac48df08ab37f999915f6db690d1daee8d1dc8e01aaefb465f521e4becb8",
+          "sourceIds": [
+            "W1-GUSUI-G-118-119",
+            "W1-DINGJU-C-55",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6ce18da1bdd1bc7cb58f6415a8bf07a5a1276ceb482a9331cd069919153f8d83",
+          "sourceIds": [
+            "W1-GUSUI-G-118-119"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "4add8e4e83fc0fe29b807b0c3f9a5c6eff5ea27ab3e1f164bab2f26b4a7aa39c",
+          "sourceIds": [
+            "W1-GUSUI-G-118-119",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

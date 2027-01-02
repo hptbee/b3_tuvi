@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjM",
+  "reviewedDigest": "fa2d7b920b565dc61a00c47bea8fe65fc7bd8ccbb32a35e4aabd98afdcd64d0e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:46:21Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "exclusion; servedUnder; publicContent.exclusionVi; publicContent.conditionVi",
+          "text": "Direct AST-vs-prose falsity plus missing B3-ADJ-v1-016 and CO-1 guards: publicContent.exclusionVi claims 'Khi các sát tinh này chỉ ở đối cung (cung xung chiếu) thì lời luận không được đưa ra', which is false at runtime — because exclusion is null and condition.items[2] only checks not(or(star_present phu_mau 6 malefics)), charts with solo Thái Dương hãm at hour Tý, zero malefics in Phụ Mẫu, and >= 1 malefic in opposite palace Tật Ách (e.g. 1978-09-03 00:00 with Đà La opposite, 1978-11-05 00:00 with Kình Dương opposite) evaluate to APPLIES and DO serve this reading instead of holding UNRESOLVED against J2-822 Limb 3 ('khắc phụ mẫu tảo'). Furthermore, exclusion: null lacks CO-1 UNRESOLVED guards or MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET registration/disclosure for opposing same-palace Phụ Mẫu entries J2:836-845 (e.g. 1973-11-23 00:00 co-resident Lộc Tồn 'vô khắc' J2:840, Khôi Việt 'song toàn' J2:845, Văn Xương/Văn Khúc/Tả Phù/Hữu Bật 'vô hình'), and conditionVi omits hour Ngọ evaluation and DN_GRADE_DISAGREE UNRESOLVED outcomes (hour Ngọ on solo {Tý, Tuất, Hợi} without malefics and hour Tý on solo {Thìn, Tỵ, Ngọ} without malefics)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi",
+          "text": "Omits (1) opposing Phụ Mẫu supporting-star testimonies J2:836-845 (notably J2:840 'Lộc Tồn vô khắc' and J2:845 'Khôi Việt chủ phụ mẫu vinh quý đồng cát tinh song toàn') and the B3-ADJ-v1-016 opposite-palace malefic convergence dispute with J2-822 Limb 3 ('khắc phụ mẫu tảo'); and (2) the intra-source J2-164 vs J2:165-170 DN_GRADE_DISAGREE conflict and BR-ATTRIBUTION/1 (MDC-P2BR/1#P2-BR) naming Tân Biên ('theo Tân Biên') as the displayed UI brightness grade and disclosing Toàn Thư quyển 2 vs Tân Biên grade divergence."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected on conditional_applicability and disputes_and_gaps: exclusionVi falsely states that the reading is not served when the 6 malefics sit only in the opposite palace ('khi các sát tinh này chỉ ở đối cung...thì lời luận không được đưa ra'), whereas exclusion: null causes solo Thái Dương hãm Tý-hour charts with opposite-palace malefics (e.g. 1978-09-03 00:00, 1978-11-05 00:00) to serve APPLIES rather than holding UNRESOLVED against J2-822 Limb 3. The unit also lacks CO-1 guards or MDC-CO1-NONNET/1 non-netting metadata/disclosure for opposing Phụ Mẫu clauses J2:836-845 (e.g. J2:840 Lộc Tồn vô khắc on 1973-11-23 00:00), and omits DN_GRADE_DISAGREE UNRESOLVED behavior and BR-ATTRIBUTION/1 Tân Biên grade-divergence disclosure.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://3b7f1dc6-02a0-478a-b368-77769df4b746 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=455f5d301908479b055a7b08913f1ca72d713ead33e3cfdf370c75070a200a2b; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

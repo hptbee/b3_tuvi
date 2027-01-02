@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzo4",
+  "reviewedDigest": "8ebf11b51b521b0c88c851d0a4d9e32ce6d7b45674538aa54dafd3070bac7dba",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:16:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "sourceRefs",
+          "text": "sourceRefs cites only continuation line J2-793 (女人會吉星，招賢明之夫，享福，加羊陀火鈴空劫忌耗，終身不美之論。) and omits J2-792 (太陽忙中發福，太陰同快樂，巨門同費力欠安，天梁同快樂，); J2-793 alone does not even name the host star 太陽 (Thái Dương) or its co-host clauses."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "condition; publicContent.conditionVi",
+          "text": "Two condition defects: (1) invents an unstated solo restriction host_stars=['thai_duong'] mode='exact' ('khi sao Thái Dương đứng đơn thủ'), whereas J2-793 女人會吉星 has no 獨守/單居 marker and follows 天梁同快樂， on J2-792; (2) for the verb 會 in 女人會吉星 (not ruled to host-only by P2-KIAN, which rules bare tail 見), condition lacks an UNRESOLVED guard when a P2-JI star sits only in 對宮/三方, returning FALSE (DOES_NOT_APPLY) instead of UNRESOLVED (violating Policy Rule C)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.conditionVi; publicContent.sourceExplanationVi",
+          "text": "Presents both the solo-only restriction and the host-palace-only evaluation of 會 as settled rules, omitting the J2-792/793 clause-attachment ambiguity (entry-wide vs following 天梁同) and failing to hold 對宮/三方 P2-JI presence UNRESOLVED."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thai_duong:phuc_duc:8 (J2-793 女人會吉星，招賢明之夫，享福): sourceRefs omits J2-792 so the cited classical line J2-793 does not even name 太陽 (Thái Dương). Furthermore, condition invents an unsupported solo-only restriction ('đứng đơn thủ') absent from 女人會吉星 and evaluates 對宮/三方 auspicious stars under 會 to DOES_NOT_APPLY instead of UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ed6aca4f-b7f9-4100-8e6b-daf7aea54559 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=333a91e9512d9d020e8d082761f5d2d9ab02f32ec403812b800e20419110020d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

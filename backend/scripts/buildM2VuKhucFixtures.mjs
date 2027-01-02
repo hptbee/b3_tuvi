@@ -7,12 +7,16 @@ import {M2_ROOT, M2_UNIT_ID, castM2Evidence} from '../test/fixtures/m2VuKhucFixt
 
 export const M2_FIXTURE_PATH = 'backend/test/fixtures/m2-vu-khuc.engine-cast.json';
 // Authenticated W13-4 (fd2e436a) ENGINE_CAST evidence. Only the executor
-// pin changes at the accepted Phase 13H/K successor (ebeee2c1; 0f96d3ff).
+// pin changes at the accepted Phase 13H/K successor (ebeee2c1; 0f96d3ff)
+// and the private Phase13 draft successor (36cb2160). Both successors are
+// exact whole-fixture snapshots; neither confers publication authority.
 const HISTORICAL_FIXTURE_DIGEST = '7b7858250066215f3956c85e16fe5940fa61a97174b5147e561e2b80c9d4abfd';
-const LIVE_FIXTURE_DIGEST = '5788b3128eb673b5f138cfa05870b873a311544aff1bd840a402cfc33d3bed15';
+const ACCEPTED_FIXTURE_DIGEST = '5788b3128eb673b5f138cfa05870b873a311544aff1bd840a402cfc33d3bed15';
 const EXECUTOR_PATH = 'backend/src/knowledge/v3Release/v3Execution.js';
 const HISTORICAL_EXECUTOR_DIGEST = 'e0afdc825730772978f83337ef9366cd644719db55140d1ff063253687be01de';
-const CURRENT_EXECUTOR_DIGEST = '48ba2a46cda0d2145cb14bd30051c537798b57410f00aaa5cbda1d1f88974d18';
+const ACCEPTED_EXECUTOR_DIGEST = '48ba2a46cda0d2145cb14bd30051c537798b57410f00aaa5cbda1d1f88974d18';
+const DRAFT_EXECUTOR_DIGEST = 'e0ba6b4c3d1f6c4fe083d25cc96c25e8f1e6cb62203fdd240f0257f904efa6f0';
+const DRAFT_FIXTURE_DIGEST = 'b84c04af99c63aef00570635c2247503975837fb5fbf7899059cfe2001b3c567';
 const digest = text => createHash('sha256').update(text).digest('hex');
 
 export function authenticateHistoricalM2Fixture(historical) {
@@ -25,8 +29,11 @@ export function authenticateHistoricalM2Fixture(historical) {
 
 export function verifyM2FixtureSuccessor(historical, generated) {
     authenticateHistoricalM2Fixture(historical);
-    const expected = historical.replace(HISTORICAL_EXECUTOR_DIGEST, CURRENT_EXECUTOR_DIGEST);
-    if (digest(generated) !== LIVE_FIXTURE_DIGEST || generated !== expected) throw Error('M2_ENGINE_CAST_FIXTURE_STALE');
+    const accepted = historical.replace(HISTORICAL_EXECUTOR_DIGEST, ACCEPTED_EXECUTOR_DIGEST);
+    const draft = historical.replace(HISTORICAL_EXECUTOR_DIGEST, DRAFT_EXECUTOR_DIGEST);
+    const generatedDigest = digest(generated);
+    if (!(generatedDigest === ACCEPTED_FIXTURE_DIGEST && generated === accepted)
+        && !(generatedDigest === DRAFT_FIXTURE_DIGEST && generated === draft)) throw Error('M2_ENGINE_CAST_FIXTURE_STALE');
 }
 
 export function verifyM2FixtureWrite(historical, generated) {

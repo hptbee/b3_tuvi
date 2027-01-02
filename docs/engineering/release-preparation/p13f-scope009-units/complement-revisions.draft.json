@@ -1,0 +1,417 @@
+{
+  "schema": "b3.v3-complement-revisions-draft/1",
+  "status": "DRAFT_AWAITING_CARBON_HIGH_REVIEW",
+  "note": "Staged outside docs/knowledge/releases/v3-interpretation-units/revisions/ so v3-release.v1.json and ai-release-ledger.json stay untouched until independent Gemini Carbon (High) editorial review and integration.",
+  "revisions": [
+    {
+      "unitId": "P2:thien_phu:phu_the:1",
+      "starId": "v3u-UDI6dGhpZW5fcGh1OnBodV90aGU6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fcGh1OnBodV90aGU6MQ",
+      "baseDigest": "bfc753f52840b879ca197e0a0147f10313123b588762672dfb423e91a3859ac3",
+      "newContentDigest": "eb59ba0ca305457b18a672927e94c1454ff119ac55a75651c9b93417d64bcd34",
+      "sourceRevision": "7300ba82424bebe471a448eaaa32d0562463d71c5513117110ab58d0020df1ef",
+      "revision": 3,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-13F-01"
+      },
+      "rationale": "Phase 13F / MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01: remove false absence claims from P2:thien_phu:phu_the:1 across all servedTexts and frame :1 strictly as a controlled general-profile fallback when condition-specific Phu The readings do not apply (<= 599 words).",
+      "editorial": {
+        "paragraphs": [
+          "Đây là luận giải suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao Thiên Phủ ở chế độ dự phòng cho cung Phu Thê (khi câu luận chuyên biệt theo tổ hợp sao của cung này không ứng với lá số). Theo hồ sơ nguồn, Thiên Phủ thuộc Nam đẩu, hành Thổ; các lớp nguồn có cách đọc khác nhau về hóa khí (Lệnh tức hiệu lệnh, danh hiệu Lệnh tinh, hoặc chỉ mô tả vai trò đứng đầu giữ hiệu lệnh Nam đẩu); về cung chủ quản, bảng tra ghi Tài Bạch và Điền Trạch còn phần mô tả riêng nêu Tài Bạch (chủ quản không đồng nghĩa tọa thủ); phần mô tả riêng ghi tính nền ôn hòa, thông minh, tuấn tú, học rộng và cơ biến.",
+          "Đặt nền hành Thổ, khí tượng giữ hiệu lệnh Nam đẩu cùng nét ôn hòa, thông minh, học rộng và cơ biến vào cung Phu Thê (hôn nhân và đời sống chung), suy dẫn đơn sao gợi mở khuynh hướng vợ chồng đề cao sự chững chạc, ổn định, quán xuyến và ứng xử điềm đạm. Phạm vi này chỉ xét đơn sao Thiên Phủ tọa thủ, chưa gộp chính tinh đồng cung hay các điều kiện hội sát tinh chuyên biệt."
+        ],
+        "conditionVi": "Áp dụng ở chế độ suy dẫn nền khi Thiên Phủ tọa thủ tại cung Phu Thê trên lá số gốc (không tính chiếu, hội hay giáp cung) và không có câu luận chuyên biệt có điều kiện nào tại cung này áp dụng cho lá số.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; khi câu chuyên biệt ứng với lá số thì ưu tiên câu đó và luôn cần xét tổng thể lá số.",
+        "cautionVi": "Dù nét nền trong phần mô tả riêng thiên về ôn hòa, thông minh, tuấn tú, học rộng và cơ biến, hồ sơ chung ghi nhận tranh luận chưa ngã ngũ giữa các nguồn khi hội đủ Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (một lớp nguồn nêu khuynh hướng gian trá, lớp nguồn khác ghi chiều hướng chế hóa); tổ hợp tranh luận này không tự động mã hóa ở chế độ nền nên cần đối chiếu toàn lá số. Chỉ tham khảo truyền thống, không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Luận giải suy dẫn có kiểm soát làm tầng tham khảo bổ sung từ cơ sở cấu trúc nền đã lọc sạch trong hồ sơ chung chính tinh khi câu chuyên biệt tại cung này không áp dụng; không trộn vấn đáp hay bản chờ kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ chung chính tinh Thiên Phủ, cung Phu Thê.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "8ad851bc3caf10ef770331b8dc122b36541750709ca6b7944acf9c14b29be0c9",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2bd4a91883da4bdc9e346936f13f055e55905ff499731d626b4d55d63c43863c",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "4e8019d72ca849cef5dc43d8fd048c50bc2c706f261b096faa570a8040096c6a",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e01bda6492200c23cf408baf982ff218e1d500ee7ff7032b5422daa136117938",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3309b8edb7e3acb0aa609e0a7d94a06c551027dc73bb87d38ae4115fb8f24ede",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "484be22bbc6919a2ba78389cfe4c3519291be817a323030e8771ee27cf973b8d",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:MAJ-LEVELC",
+            "LEVELC-MAJOR-BASIS-THIEN_PHU",
+            "LEVELC-MAJOR-UNITS",
+            "MAJOR-STAR-RELEASE-V2",
+            "PALACE-CATALOG"
+          ]
+        }
+      ],
+      "publicContent": {
+        "starId": "thien_phu",
+        "palace": "phu_the",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Đây là luận giải suy dẫn có kiểm soát từ cơ sở cấu trúc nền của sao Thiên Phủ ở chế độ dự phòng cho cung Phu Thê (khi câu luận chuyên biệt theo tổ hợp sao của cung này không ứng với lá số). Theo hồ sơ nguồn, Thiên Phủ thuộc Nam đẩu, hành Thổ; các lớp nguồn có cách đọc khác nhau về hóa khí (Lệnh tức hiệu lệnh, danh hiệu Lệnh tinh, hoặc chỉ mô tả vai trò đứng đầu giữ hiệu lệnh Nam đẩu); về cung chủ quản, bảng tra ghi Tài Bạch và Điền Trạch còn phần mô tả riêng nêu Tài Bạch (chủ quản không đồng nghĩa tọa thủ); phần mô tả riêng ghi tính nền ôn hòa, thông minh, tuấn tú, học rộng và cơ biến.",
+          "Đặt nền hành Thổ, khí tượng giữ hiệu lệnh Nam đẩu cùng nét ôn hòa, thông minh, học rộng và cơ biến vào cung Phu Thê (hôn nhân và đời sống chung), suy dẫn đơn sao gợi mở khuynh hướng vợ chồng đề cao sự chững chạc, ổn định, quán xuyến và ứng xử điềm đạm. Phạm vi này chỉ xét đơn sao Thiên Phủ tọa thủ, chưa gộp chính tinh đồng cung hay các điều kiện hội sát tinh chuyên biệt."
+        ],
+        "conditionVi": "Áp dụng ở chế độ suy dẫn nền khi Thiên Phủ tọa thủ tại cung Phu Thê trên lá số gốc (không tính chiếu, hội hay giáp cung) và không có câu luận chuyên biệt có điều kiện nào tại cung này áp dụng cho lá số.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh, độ sáng, Tuần/Triệt hay Tứ Hóa; khi câu chuyên biệt ứng với lá số thì ưu tiên câu đó và luôn cần xét tổng thể lá số.",
+        "cautionVi": "Dù nét nền trong phần mô tả riêng thiên về ôn hòa, thông minh, tuấn tú, học rộng và cơ biến, hồ sơ chung ghi nhận tranh luận chưa ngã ngũ giữa các nguồn khi hội đủ Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (một lớp nguồn nêu khuynh hướng gian trá, lớp nguồn khác ghi chiều hướng chế hóa); tổ hợp tranh luận này không tự động mã hóa ở chế độ nền nên cần đối chiếu toàn lá số. Chỉ tham khảo truyền thống, không phải kết luận hay dự đoán chắc chắn.",
+        "sourceExplanationVi": "Luận giải suy dẫn có kiểm soát làm tầng tham khảo bổ sung từ cơ sở cấu trúc nền đã lọc sạch trong hồ sơ chung chính tinh khi câu chuyên biệt tại cung này không áp dụng; không trộn vấn đáp hay bản chờ kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn có kiểm soát từ cơ sở cấu trúc nền của hồ sơ chung chính tinh Thiên Phủ, cung Phu Thê.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "servedWordCount": 525
+    },
+    {
+      "unitId": "P2:dia_khong:phuc_duc:1",
+      "starId": "v3u-UDI6ZGlhX2tob25nOnBodWNfZHVjOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGlhX2tob25nOnBodWNfZHVjOjE",
+      "baseDigest": "0685ca2c8a688eb557e309ea13f2a2b0a05d3aa922f39b809464b0596b31f774",
+      "newContentDigest": "277d35a7cf60abf82353ddc4285b9614e78eb209f8eaa5517527f2e1292cbe79",
+      "sourceRevision": "01e42e8a0fbf1ea27f9ec593294470a4251834a6efda05984325ad813703a0b1",
+      "revision": 4,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-13F-02"
+      },
+      "rationale": "Phase 13F / MDC-CT13-06-J1-SUP/1 same-PR complement revision: remove false absence claims from P2:dia_khong:phuc_duc:1 across all servedTexts so :1 cleanly complements P2:dia_khong:phuc_duc:2 (J1 co-host dia_khong+dia_kiep at phuc_duc) as controlled general-profile fallback when dia_kiep does not co-host (<= 599 words).",
+      "editorial": {
+        "paragraphs": [
+          "Đây là luận giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung của sao Địa Không khi áp dụng ở chế độ dự phòng nền cho cung Phúc Đức (khi câu luận đồng cung chuyên biệt với Địa Kiếp không ứng với lá số). Theo Toàn Thư, Địa Không (cầu gãy, thần không vong) tính ác, việc trống rỗng, không đi đường ngay, đời nhiều thành bại, của khó tụ; có cát tinh thì họa nhẹ hơn, rời quê tổ thì lại vinh hiển. Hồ sơ chung còn ghi cặp câu về bộ Không – Kiếp ở Tài Bạch hoặc Phúc Đức dễ sinh nghèo hèn, và Phúc Đức gặp Không, Kiếp thì bôn ba mà kém sức lực.",
+          "Sách ghi gặp ít Tứ sát thì tầm thường, gặp nhiều thì hèn kém; nữ mệnh Địa Không đơn thủ chỉ làm thiếp, kỹ nữ hoặc tì nữ (không ghi riêng cung). Kiếp, Không giáp Mệnh thành bại cục; lời chú giáp Kỵ (cô độc, nghèo, hình thương) nằm ngay sau câu vận hạn nên chưa rõ áp lá số gốc hay chỉ vận hạn.",
+          "Các bản chép cổ còn dị bản ở bài phú về Địa Không thủ Mệnh (khác nhau giữa Tứ sát và Văn Khúc ở Thân, Mệnh) và chưa phân định dứt khoát danh xưng Thiên Không – Địa Không trong một số câu chú ngũ hành hay hình ảnh cánh gãy giữa trời."
+        ],
+        "conditionVi": "Áp dụng ở chế độ suy dẫn nền có kiểm soát khi sao Địa Không tọa thủ tại cung Phúc Đức trên lá số gốc (không tính chiếu, hội hoặc giáp cung) và câu luận đồng cung chuyên biệt tại cung này không áp dụng. Địa Không được an theo giờ sinh (khởi Hợi đếm nghịch), tách biệt rõ với sao Thiên Không an theo địa chi năm sinh đứng trước Thái Tuế.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; khi Địa Không đồng cung Địa Kiếp tại cung Phúc Đức thì câu đồng cung chuyên biệt sẽ áp dụng; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Luận giải suy dẫn có kiểm soát đóng vai trò tầng tham khảo bổ sung từ hồ sơ chung đã công bố khi câu đồng cung chuyên biệt tại cung này không áp dụng, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Địa Không (Tử Vi Đẩu Số Toàn Thư, phần mô tả sao và phú chú) sang cung Phúc Đức.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "ec2261d112dc3c69ecbb6a3a1720f79c835e3d24c564f4162a27ff2e5e7c0de6",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KHONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "54efa5b6ca7ef84a1aca8f85303d38963795307ede5534cebd3e4cda1c984d42",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KHONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "83479209ccec95e1eb073be075b0eb9d8cd9d1fa990941acf05614291232ef66",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KHONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KHONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3313a5df3fc2eb4192d7aa7c67c39fb14dd501adaa441ad97814cb482f7aea67",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KHONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KHONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "e25351ad47f42d9281c87ab0a4001a50743904e154ba579815f8146b95fb8940",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KHONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KHONG",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "publicContent": {
+        "starId": "dia_khong",
+        "palace": "phuc_duc",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Đây là luận giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung của sao Địa Không khi áp dụng ở chế độ dự phòng nền cho cung Phúc Đức (khi câu luận đồng cung chuyên biệt với Địa Kiếp không ứng với lá số). Theo Toàn Thư, Địa Không (cầu gãy, thần không vong) tính ác, việc trống rỗng, không đi đường ngay, đời nhiều thành bại, của khó tụ; có cát tinh thì họa nhẹ hơn, rời quê tổ thì lại vinh hiển. Hồ sơ chung còn ghi cặp câu về bộ Không – Kiếp ở Tài Bạch hoặc Phúc Đức dễ sinh nghèo hèn, và Phúc Đức gặp Không, Kiếp thì bôn ba mà kém sức lực.",
+          "Sách ghi gặp ít Tứ sát thì tầm thường, gặp nhiều thì hèn kém; nữ mệnh Địa Không đơn thủ chỉ làm thiếp, kỹ nữ hoặc tì nữ (không ghi riêng cung). Kiếp, Không giáp Mệnh thành bại cục; lời chú giáp Kỵ (cô độc, nghèo, hình thương) nằm ngay sau câu vận hạn nên chưa rõ áp lá số gốc hay chỉ vận hạn.",
+          "Các bản chép cổ còn dị bản ở bài phú về Địa Không thủ Mệnh (khác nhau giữa Tứ sát và Văn Khúc ở Thân, Mệnh) và chưa phân định dứt khoát danh xưng Thiên Không – Địa Không trong một số câu chú ngũ hành hay hình ảnh cánh gãy giữa trời."
+        ],
+        "conditionVi": "Áp dụng ở chế độ suy dẫn nền có kiểm soát khi sao Địa Không tọa thủ tại cung Phúc Đức trên lá số gốc (không tính chiếu, hội hoặc giáp cung) và câu luận đồng cung chuyên biệt tại cung này không áp dụng. Địa Không được an theo giờ sinh (khởi Hợi đếm nghịch), tách biệt rõ với sao Thiên Không an theo địa chi năm sinh đứng trước Thái Tuế.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; khi Địa Không đồng cung Địa Kiếp tại cung Phúc Đức thì câu đồng cung chuyên biệt sẽ áp dụng; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "sourceExplanationVi": "Luận giải suy dẫn có kiểm soát đóng vai trò tầng tham khảo bổ sung từ hồ sơ chung đã công bố khi câu đồng cung chuyên biệt tại cung này không áp dụng, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Địa Không (Tử Vi Đẩu Số Toàn Thư, phần mô tả sao và phú chú) sang cung Phúc Đức.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "servedWordCount": 510
+    },
+    {
+      "unitId": "P2:dia_kiep:phuc_duc:1",
+      "starId": "v3u-UDI6ZGlhX2tpZXA6cGh1Y19kdWM6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGlhX2tpZXA6cGh1Y19kdWM6MQ",
+      "baseDigest": "db2808efb1477bf82c3345dc191e2aae4c7d288b2c986da61f1609ab6aee2bdf",
+      "newContentDigest": "75dfe1cb858516c7e5ffec44b15c6bdd0f04877ea2a0c3ed490f103c9593c667",
+      "sourceRevision": "daf38637a49bbe156c3e792eeb9ac36d66a53add2d1a03215707d57aaa079162",
+      "revision": 3,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-13F-03"
+      },
+      "rationale": "Phase 13F / MDC-CT13-06-J1-SUP/1 same-PR complement revision: remove false absence claims from P2:dia_kiep:phuc_duc:1 across all servedTexts while preserving polarityCorrection=mixed so :1 cleanly complements P2:dia_kiep:phuc_duc:2 (J1 co-host dia_kiep+dia_khong at phuc_duc) as controlled general-profile fallback (<= 599 words).",
+      "polarityCorrection": "mixed",
+      "editorial": {
+        "paragraphs": [
+          "Đây là luận giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung của sao Địa Kiếp khi áp dụng ở chế độ dự phòng nền cho cung Phúc Đức (khi câu luận đồng cung chuyên biệt với Địa Không không ứng với lá số). Theo sách cổ trong hồ sơ chung đã công bố, Địa Kiếp hành Hỏa, là sát tinh đi đôi với Địa Không, được sách cổ gọi là thần của sự cướp đoạt và sát hại, mang sắc thái bất lợi rõ rệt về sự liều lĩnh, biến động sóng gió, phiền nhiễu và hao tổn khó giữ.",
+          "Theo sách cổ, Địa Kiếp không tự đem lại phúc lộc mà ví như thuyền trên sóng, gợi mở trắc trở, hao hụt, bất ổn; gặp cát tinh thì họa giảm nhẹ nhưng vẫn giữ đủ chiều bất lợi.",
+          "Giữa các bản chép cổ vẫn còn điểm chưa thống nhất ở nửa câu ví lúc sinh như cánh gãy giữa trời (gán cho cả cặp Kiếp – Không hay chỉ một sao), trong khi hình ảnh thuyền trên sóng đều thống nhất gắn với Địa Kiếp."
+        ],
+        "conditionVi": "Áp dụng ở chế độ suy dẫn nền có kiểm soát khi sao Địa Kiếp tọa thủ tại cung Phúc Đức trên lá số gốc (không tính chiếu, hội hoặc giáp cung) và câu luận đồng cung chuyên biệt tại cung này không áp dụng. Địa Kiếp được an theo giờ sinh (khởi Hợi đếm thuận đến giờ sinh); điều kiện hiện tại chỉ xét sự hiện diện của Địa Kiếp tại bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; khi Địa Kiếp đồng cung Địa Không tại cung Phúc Đức thì câu đồng cung chuyên biệt sẽ áp dụng; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "detailVi": "Luận giải suy dẫn có kiểm soát đóng vai trò tầng tham khảo bổ sung từ hồ sơ chung đã công bố khi câu đồng cung chuyên biệt tại cung này không áp dụng, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Địa Kiếp (Tử Vi Đẩu Số Toàn Thư, phần mô tả sao và chú giải) sang cung Phúc Đức.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a0042da4b7fcc63f4e1a06310b178e7eba3dacb45d7d998533f16cf5327c4d01",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KIEP",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "d81ebadb831c04a7b92d626230cf319df806e9177ec476202a0492df426154df",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KIEP",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "7e2161db6078c85265842d05f0bd631c47b1768b92f22e589d6c506447a76279",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KIEP",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2dfc1dba73c1a2b60688993a2cbe42e088fa5d2653ce2051dacac8f23afcafd7",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KIEP",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3313a5df3fc2eb4192d7aa7c67c39fb14dd501adaa441ad97814cb482f7aea67",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KIEP",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "261b8a6a72ef7ae60e77aa240736759ea0a344a8ed98766f3c5c936b99774129",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KIEP",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1ba841d7b122ca09a775e0efa64675b464cdd2638dc2e5a77fae35f7c96878f9",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KIEP",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "16f26d3e1b13c10617c15c83db975496336dd5fd50d0678679d0e0b067a9abca",
+          "sourceIds": [
+            "DECISION-RECORD:SUP-LEVELC",
+            "LEVELC-BASIS-DIA_KIEP",
+            "LEVELC-UNITS",
+            "PALACE-CATALOG",
+            "SUPPORTING-STAR-RELEASE-V1"
+          ]
+        }
+      ],
+      "publicContent": {
+        "starId": "dia_kiep",
+        "palace": "phuc_duc",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Đây là luận giải suy dẫn có kiểm soát từ hồ sơ kiến thức chung của sao Địa Kiếp khi áp dụng ở chế độ dự phòng nền cho cung Phúc Đức (khi câu luận đồng cung chuyên biệt với Địa Không không ứng với lá số). Theo sách cổ trong hồ sơ chung đã công bố, Địa Kiếp hành Hỏa, là sát tinh đi đôi với Địa Không, được sách cổ gọi là thần của sự cướp đoạt và sát hại, mang sắc thái bất lợi rõ rệt về sự liều lĩnh, biến động sóng gió, phiền nhiễu và hao tổn khó giữ.",
+          "Theo sách cổ, Địa Kiếp không tự đem lại phúc lộc mà ví như thuyền trên sóng, gợi mở trắc trở, hao hụt, bất ổn; gặp cát tinh thì họa giảm nhẹ nhưng vẫn giữ đủ chiều bất lợi.",
+          "Giữa các bản chép cổ vẫn còn điểm chưa thống nhất ở nửa câu ví lúc sinh như cánh gãy giữa trời (gán cho cả cặp Kiếp – Không hay chỉ một sao), trong khi hình ảnh thuyền trên sóng đều thống nhất gắn với Địa Kiếp."
+        ],
+        "conditionVi": "Áp dụng ở chế độ suy dẫn nền có kiểm soát khi sao Địa Kiếp tọa thủ tại cung Phúc Đức trên lá số gốc (không tính chiếu, hội hoặc giáp cung) và câu luận đồng cung chuyên biệt tại cung này không áp dụng. Địa Kiếp được an theo giờ sinh (khởi Hợi đếm thuận đến giờ sinh); điều kiện hiện tại chỉ xét sự hiện diện của Địa Kiếp tại bản cung.",
+        "exclusionVi": "Không mã hóa loại trừ tự động; khi Địa Kiếp đồng cung Địa Không tại cung Phúc Đức thì câu đồng cung chuyên biệt sẽ áp dụng; độ sáng, Tuần/Triệt và cát/sát tinh hội chiếu cần xét tổng thể lá số.",
+        "cautionVi": "Suy dẫn tham khảo giữ đủ chiều thuận nghịch của hồ sơ sao; không phải kết luận hay dự đoán chắc chắn.",
+        "sourceExplanationVi": "Luận giải suy dẫn có kiểm soát đóng vai trò tầng tham khảo bổ sung từ hồ sơ chung đã công bố khi câu đồng cung chuyên biệt tại cung này không áp dụng, giữ đủ chiều thuận nghịch và không trích văn bản chưa kiểm định.",
+        "relationNoticeVi": "Chỉ xét sao tọa thủ bản cung; chiếu, hội, giáp và chủ quản cung không đồng nghĩa tọa thủ.",
+        "attributionVi": "Suy dẫn từ hồ sơ chung sao Địa Kiếp (Tử Vi Đẩu Số Toàn Thư, phần mô tả sao và chú giải) sang cung Phúc Đức.",
+        "sourceDisclosureVi": "Suy dẫn có kiểm soát từ hồ sơ sao đã công bố; giữ đủ thuận nghịch; bản chép chưa đối chiếu bản khắc gốc."
+      },
+      "servedWordCount": 461
+    }
+  ]
+}

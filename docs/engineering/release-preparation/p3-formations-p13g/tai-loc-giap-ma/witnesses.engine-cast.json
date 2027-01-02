@@ -1,0 +1,96 @@
+{
+  "schema": "b3.v3-p3-formation-witnesses/1",
+  "cohortId": "p3-p13g-tai-loc-giap-ma",
+  "unitId": "P3:formation:tai_loc_giap_ma:1",
+  "definitionId": "W3-PURE-06-DINGFU-03",
+  "formationId": "dingfu-03",
+  "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "P13G-DINGFU03-POS-1",
+      "kind": "POSITIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1973,
+        "month": 2,
+        "day": 5,
+        "hour": 6,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Verified disk POS witness: Thiên Mã thủ Mệnh, Vũ Khúc và Lộc Tồn chia hai cung giáp."
+    },
+    {
+      "witnessId": "P13G-DINGFU03-POS-2",
+      "kind": "POSITIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1988,
+        "month": 2,
+        "day": 15,
+        "hour": 16,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Secondary POS witness: Thiên Mã thủ Mệnh + Vũ Khúc/Lộc Tồn giáp cung."
+    },
+    {
+      "witnessId": "P13G-DINGFU03-NEARMISS-HOALOC-FLANK",
+      "kind": "NEAR_MISS_COMPETING_READING",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1973,
+        "month": 2,
+        "day": 8,
+        "hour": 6,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "A-CORR-02 Hóa Lộc flank separation: Thiên Mã thủ Mệnh với Vũ Khúc + Hóa Lộc giáp nhưng thiếu Lộc Tồn -> DOES_NOT_APPLY."
+    },
+    {
+      "witnessId": "P13G-DINGFU03-NEARMISS-NO-FLANK",
+      "kind": "NEAR_MISS",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 2,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Thiên Mã thủ Mệnh nhưng thiếu thế Vũ Khúc và Lộc Tồn giáp hai bên."
+    },
+    {
+      "witnessId": "P13G-DINGFU03-NEG",
+      "kind": "NEGATIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 5,
+        "hour": 0,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Không có Thiên Mã thủ Mệnh."
+    },
+    {
+      "witnessId": "P13G-DINGFU03-UNCERTAIN-CAL",
+      "kind": "UNCERTAIN_CALENDAR",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 2117,
+        "month": 2,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "Ranh giới âm lịch chưa chắc chắn (BOUNDARY_UNCERTAIN)."
+    }
+  ]
+}

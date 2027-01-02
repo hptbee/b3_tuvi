@@ -1,0 +1,764 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "major-p13f-p2br-dn-ext-4",
+  "about": "Phase 13F pure-J2 major starxpalace explicit cohort (4 units across phu_the, dien_trach, phu_mau) under MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01 (Ty/Ngo hours only; quan_loc excluded; zero [M]->[M,V] inflation). WITHHELD pending independent Carbon High editorial review.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-major-p13f-p2br-dn-ext/units.json",
+    "sha256": "39da418ceeddef78be0deb7a1b0a6fe901aa71d13feb74d2817d7a363e54c12b"
+  },
+  "sources": [
+    {
+      "id": "J2-164",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 164,
+      "endLine": 164,
+      "sha256": "0f273aed82bde6120ea5f705d4471857df0807f63858e595deb8d3694a06fbb5",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陽火，南北鬥化貴，為官祿主。太陽入廟形貌堂堂，雄壯面方圓滿，夜生陷日生廟旺，心慈面紫色，好濟施。 若會左右昌曲魁鉞太陰祿存守照官祿，財官昭著，極品之論，文武皆宜之。 身逢吉聚貴人門下客，否則公卿走卒，六庚生人命坐卯宮，第一廟所，六壬次之。 命在亥，申生人下局，否則夭壽貧窮，雖發不耐久。 廟旺終身富貴，陷地雖化權祿也兇，官祿亦不顯，先勤終懶，成敗不一，出外離祖可吉。 與羊陀沖破又陷下局，橫發橫破不耐久，若經商巧藝，辛苦勞力而禍輕延生矣，加兇殺帶疾，化忌目疾。 女命入廟旺夫益子，若陷地又見羊陀火鈴忌劫，貧賤殘疾，亦為貞潔之婦，僧道亦清潔。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-576",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 576,
+      "endLine": 576,
+      "sha256": "1ee5c0bb025c4412e10aa22dc76650942a4ea2cc7dc1a0909d3b7f42c714d7f0",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "夫妻宮 ​",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-579",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 579,
+      "endLine": 579,
+      "sha256": "021d77094df3c67587679f2d9ee2f65ab5b5392d8badd8513b37207eac734ffa",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陽廟旺遲娶吉，早娶克，因妻得貴，與天梁同加左右招賢明之妻，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-580",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 580,
+      "endLine": 580,
+      "sha256": "e4f585daaf4926453b06200d467e75c70114f0d08a0f43f79439e7ca22b1e03a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陰同內助，巨門同無羊陀火鈴空劫不克，有此四殺，反空劫定克，遇耗非禮成婚。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-765",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 765,
+      "endLine": 765,
+      "sha256": "4a71f884825f64af3a95f11537eed5675bfe0de688934fa29aa82958f4674ab9",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "田宅宮 ​",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-768",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 768,
+      "endLine": 768,
+      "sha256": "0e346e8297fcfbd9bdbb617aa3aa3e9855b4e26a1c0993e0d4a7f0b1fcfe1acd",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陽入廟得祖業，初旺未平，太陰同加吉星田多，巨門同在寅宮旺盛，在申宮退祖，不為無田產，陷地逢羊陀火鈴空劫全無。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-817",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 817,
+      "endLine": 817,
+      "sha256": "64c5b0faddc145d98c6730f71d578ab89dc007026ad0c728ca3f4d694c224e5f",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "父母宮 ​",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-818",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 818,
+      "endLine": 818,
+      "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "凡看父母以太陽星為父，太陰星為母。太陽在陷宮主先克父，太陰星在陷宮主先克母。 如二星具在陷地，只以人之本生時，日生者主父存，夜生者主母在。若夜生者太陰星主母存，反背不明主母先克。 日生時者主父在，反背暗晦主父先克。余試之屢驗矣，學者宜細心識之。先有本宮某星主刑克，又加惡殺的以刑克斷之， 據理參詳，在乎人之自悟耳。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-822",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 822,
+      "endLine": 822,
+      "sha256": "8d8109a3417ce78f4a6c63c9e3aa8a9a6f16dd8f4d278548675f39cb2c4d5e66",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陽入廟無克，陷地克父，加羊陀火鈴空劫克父母早，",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-823",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 823,
+      "endLine": 823,
+      "sha256": "2bbf604e52f8cc42f44a8d4ec8074583a0257faf3e5ea611df6ec020d03a6e79",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陰同看無，羊陀湊父母全遲刑，巨門同加四殺空劫早克，天梁同無刑。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "MAJOR-CT13-UNITS",
+      "path": "docs/knowledge/research/v3-p2-major-p13f-p2br-dn-ext/units.json",
+      "sha256": "39da418ceeddef78be0deb7a1b0a6fe901aa71d13feb74d2817d7a363e54c12b",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "DECISION-RECORD:P2-BR",
+      "path": "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+      "sha256": "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "owner_adoption_record"
+    },
+    {
+      "id": "DECISION-RECORD:P2-SETS",
+      "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+      "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    },
+    {
+      "id": "DECISION-RECORD:P2BR-DN-EXT",
+      "path": "docs/planning/adoption/v2/P2BR-DN-EXT.ai-delegated.v2.json",
+      "sha256": "93c8eb6ec0cbd95df4de66aa5b24c23dc489af366eb1d2bb4043816df8286ccd",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "ai_delegated_decision_record"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:thai_duong:phu_the:4",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p13f-p2br-dn-ext-4.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê, mục sao Thái Dương mở đầu bằng vế “Thái Dương miếu vượng trì thú cát, tảo thú khắc, nhân thê đắc quý”: khi Thái Dương đơn thủ cung Phu Thê ở vị trí miếu hoặc vượng, sách cổ luận kết hôn muộn thì tốt lành, kết hôn sớm thì có hình khắc, đồng thời nhờ người vợ mà có phần tôn quý."
+        ],
+        "conditionVi": "Áp dụng khi Thái Dương đứng một mình tại cung Phu Thê (không đồng cung chính tinh khác) và đạt mức miếu hoặc vượng theo bảng độ sáng quyển 2 của Toàn Thư kết hợp quy ước ngày đêm giới hạn theo giờ sinh (chỉ xét đồng thuận giờ Ngọ ban ngày ở các cung Thìn, Tị, Ngọ; giờ Tý ban đêm là đất hãm nên không ứng; mười giờ sinh trung gian để mở chưa kết luận). Độ sáng hiển thị mặc định trên lá số chỉ để tham khảo, không dùng làm căn cứ xét câu này.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo sát tinh hoặc cát tinh phụ; các vế đồng cung Thái Dương với Thiên Lương, Thái Âm hay Cự Môn thuộc phạm vi câu riêng và không gộp vào câu đơn thủ này.",
+        "cautionVi": "Câu sách giữ nguyên cả hai chiều thuận lợi (kết hôn muộn tốt lành, nhờ vợ được quý) và bất lợi (kết hôn sớm bị hình khắc), không giản lược hay cộng trừ. Đây là lời luận truyền thống theo sách cổ, không phải khẳng định hay dự đoán chắc chắn về hôn nhân thực tế.",
+        "detailVi": "Mục Thái Dương tại cung Phu Thê tách riêng vế đơn thủ ở vị trí miếu vượng với các vế đồng cung Thiên Lương (có thêm Tả Hữu), Thái Âm và Cự Môn (có điều kiện về bốn sát tinh, Địa Không, Địa Kiếp và sao Hao). Câu này chỉ phục vụ vế mở đầu đơn thủ khi giờ sinh và bảng độ sáng quyển 2 cùng đồng thuận.",
+        "relationNoticeVi": "Chỉ xét Thái Dương đơn thủ tọa thủ ngay tại cung Phu Thê; không gộp trường hợp đồng cung Thiên Lương, Thái Âm hay Cự Môn và không coi sao ở cung khác chiếu hội là tọa thủ bản cung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phu Thê, mục Thái Dương (đối chiếu quy tắc ngày đêm của Thái Dương ở phần cung Mệnh quyển 2).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, bản chép iztro); áp dụng quy ước độ sáng ngày đêm giới hạn theo giờ Tý và giờ Ngọ; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "7f737ed30e45f4138b23685230c28472ecbf4d9e205da2c788a8c29c8ff572c9",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-576",
+            "J2-579",
+            "J2-580",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "0518ff0372e312ab5f83216425006570ce4260d56661e74f41af5f466c7e82cc",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-576",
+            "J2-579",
+            "J2-580",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "511d3f01df088745cecf5ee2b33475795aee627070857b15ad6d23ec5fbd04ad",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-576",
+            "J2-579",
+            "J2-580",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "a43d4c7ea68a3fe49d9d25f5ee4fa47d0f19c9fe3a47fccbd601e30aebe4701c",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-576",
+            "J2-579",
+            "J2-580",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "21846f06998bcc7a944620d09b5a6cf7811754714665c494ab776c511995b548",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-576",
+            "J2-579",
+            "J2-580",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ffb5bdf9856ba3c4ed219648ff729bb08ca8f76389ec78cacc9cc5462c1f94a0",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-576",
+            "J2-579",
+            "J2-580",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "9f90baac125ff6b3dfed57b5aacce3f3b88ada068456705b35e323cc43794cf6",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-576",
+            "J2-579",
+            "J2-580",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "db2790cfc3233d3ea050a18f52a2e15c9b19af2ec080beca2ce813b80267fb03",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-576",
+            "J2-579",
+            "J2-580",
+            "MAJOR-CT13-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01",
+          "MDC-P2BR/1#P2-BR"
+        ],
+        "adoptionRecordSha256s": [
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "93c8eb6ec0cbd95df4de66aa5b24c23dc489af366eb1d2bb4043816df8286ccd"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:thai_duong:dien_trach:4",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p13f-p2br-dn-ext-4.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, mục sao Thái Dương ghi vế cuối “hãm địa phùng Dương Đà Hỏa Linh Không Kiếp toàn vô”: khi Thái Dương ở đất hãm tại cung Điền Trạch mà gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp, sách cổ luận là hoàn toàn không có điền sản."
+        ],
+        "conditionVi": "Áp dụng khi Thái Dương đứng một mình tại cung Điền Trạch (không đồng cung chính tinh khác), ở vị trí hãm theo bảng độ sáng quyển 2 của Toàn Thư đồng thuận với giờ sinh Tý ban đêm (tại Tý, Tuất hoặc Hợi; mười giờ sinh trung gian để mở chưa kết luận), đồng thời bản cung Điền Trạch có ít nhất một trong sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp. Độ sáng hiển thị mặc định trên lá số chỉ để tham khảo, không dùng làm căn cứ xét câu này.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo cát tinh hội chiếu hay Tứ Hóa; khi Thái Dương đồng cung Thái Âm hoặc Cự Môn thì không thuộc phạm vi câu đơn thủ này. Điều kiện sáu sát tinh chỉ xét đồng cung tại bản cung Điền Trạch: khi các sát tinh này chỉ ở đối cung (cung xung chiếu) thì lời luận không được đưa ra; hai cung tam hợp không được tự động xét đến trong quy ước này.",
+        "cautionVi": "Lời luận giữ nguyên sắc thái bất lợi nghiêm khắc của sách cổ về việc không giữ được điền sản, không làm nhẹ ý nghĩa nguồn. Đây là tham khảo theo truyền thống cổ học, không phải kết luận hay dự đoán chắc chắn về tài sản nhà đất thực tế.",
+        "detailVi": "Trong cùng mục Thái Dương cung Điền Trạch, vế mở đầu chỉ ghi một mức nhập miếu nên chưa mở mã hóa tự động do quy ước ngày đêm không tự nới rộng sang vượng; các vế đồng cung Thái Âm và Cự Môn (tại Dần, Thân) cũng được tách riêng. Bản luận giải này chỉ mã hóa vế đất hãm gặp sáu sát tinh.",
+        "relationNoticeVi": "Chỉ xét Thái Dương đơn thủ cùng ít nhất một trong sáu sát tinh tọa thủ ngay tại cung Điền Trạch; không đồng nhất chiếu hội với tọa thủ bản cung và không gộp các vế đồng cung Thái Âm hay Cự Môn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, mục Thái Dương (đối chiếu quy tắc ngày đêm của Thái Dương ở phần cung Mệnh quyển 2).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, bản chép iztro); áp dụng quy ước độ sáng ngày đêm giới hạn theo giờ Tý và giờ Ngọ; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b72a90ef530158819dc104bfede4ed3ac0cce48e13cc72558dece775312b17d6",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-765",
+            "J2-768",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "92ff730d4567d33b7846127a87a2e3f73966cbe2444ec1f97525211b27e94901",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-765",
+            "J2-768",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "04d32a0fef44354db031879348494f44f17ff45e2c295921e2e6db11162bf165",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-765",
+            "J2-768",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "540740f11489059591323ceaf42df1a95134a2d30cb30d67c01ddc9a723d14d1",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-765",
+            "J2-768",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "88b1ad7b33ff266845ee4fda597accff2c1f4639049e92645c7e3f03ade01915",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-765",
+            "J2-768",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "8d6b0549ebdfaf3179cd92e84be54fa2e0fdcf33b0c5894f8880c4740ada37d5",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-765",
+            "J2-768",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "5a6d8e419b0455c29131d1186abdc77b219a75ed778113ad5f454b1b54d2749e",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-765",
+            "J2-768",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "db2790cfc3233d3ea050a18f52a2e15c9b19af2ec080beca2ce813b80267fb03",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-765",
+            "J2-768",
+            "MAJOR-CT13-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01",
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+          "93c8eb6ec0cbd95df4de66aa5b24c23dc489af366eb1d2bb4043816df8286ccd"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:thai_duong:phu_mau:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p13f-p2br-dn-ext-4.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, cung Phụ Mẫu, mục Thái Dương ghi vế “hãm địa khắc phụ”: khi Thái Dương đơn thủ cung Phụ Mẫu ở đất hãm, sách cổ luận có chiều hướng hình khắc cha."
+        ],
+        "conditionVi": "Áp dụng khi Thái Dương đơn thủ cung Phụ Mẫu ở đất hãm theo bảng độ sáng quyển 2 đồng thuận giờ sinh Tý ban đêm (tại Tý, Tuất hoặc Hợi; mười giờ trung gian để mở chưa kết luận) và bản cung không có sáu sát tinh Dương, Đà, Hỏa, Linh, Không, Kiếp. Độ sáng hiển thị mặc định chỉ để tham khảo.",
+        "exclusionVi": "Khi bản cung có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì chuyển sang xét vế gặp sáu sát tinh, không áp dụng câu này. Khi các sát tinh này chỉ ở đối cung (cung xung chiếu) thì lời luận không được đưa ra; hai cung tam hợp không được tự động xét đến trong quy ước này.",
+        "cautionVi": "Giữ nguyên sắc thái bất lợi về hình khắc cha theo sách cổ, không làm nhẹ hay che giấu; đây chỉ là tham khảo truyền thống theo cổ thư, không phải kết luận hay dự đoán chắc chắn. Đoạn mở đầu cung Phụ Mẫu về hai sao Nhật Nguyệt cùng hãm và phản bối không được cộng trừ với câu này.",
+        "detailVi": "Vế nhập miếu đầu mục chưa mở mã hóa tự động (không nới rộng sang vượng); vế thêm sáu sát tinh và các vế đồng cung Thái Âm, Cự Môn, Thiên Lương được tách riêng. Quy tắc liên cung Nhật Nguyệt phản bối ở câu mở đầu cung Phụ Mẫu chưa được hệ thống tự động đánh giá.",
+        "relationNoticeVi": "Chỉ xét Thái Dương đơn thủ tại cung Phụ Mẫu không đồng cung sáu sát tinh. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 2, cung Phụ Mẫu, mục Thái Dương (đối chiếu câu mở đầu cung Phụ Mẫu và quy tắc ngày đêm phần Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, bản chép iztro); áp dụng quy ước độ sáng ngày đêm giới hạn theo giờ Tý và giờ Ngọ; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "12f1dbdd067aeb9b4e37d1a4ac9d4cf204572ccb1e4e4f1f86d27c19e94d1d5f",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1ad68983ccbb48a60901637024921ccb58fa8e6a5faca333215dcbd07292c9ce",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "f8ecb7a74bff9bcc8e39ee1cf31cd4a6c9179e7785bcd187ecf4043bea5a0c7d",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e54cfcebe120ce173bff7241aca24faf68a27148263c0701ad5da85946d9fce5",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "635c99c0111a13e7bc6618f86a896330f6684e4d1823c8c36f0c1856e1b350bd",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "c6d3ece8aa8242f94d47ef58d2b9bcb878e7220e55208be6451edb0f60470fad",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "efda46de7aa22458f69deee21174770276708480e899ea71e0799bc7e7ca3307",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "db2790cfc3233d3ea050a18f52a2e15c9b19af2ec080beca2ce813b80267fb03",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01",
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+          "93c8eb6ec0cbd95df4de66aa5b24c23dc489af366eb1d2bb4043816df8286ccd"
+        ]
+      }
+    },
+    {
+      "unitId": "P2:thai_duong:phu_mau:4",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "major-p13f-p2br-dn-ext-4.1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, quyển 2, cung Phụ Mẫu, mục Thái Dương ghi vế “gia Dương Đà Hỏa Linh Không Kiếp khắc phụ mẫu tảo”: khi Thái Dương đơn thủ ở đất hãm tại cung Phụ Mẫu gặp một trong sáu sát tinh trên, sách cổ luận có chiều hướng sớm khắc cha mẹ."
+        ],
+        "conditionVi": "Áp dụng khi Thái Dương đơn thủ cung Phụ Mẫu ở đất hãm theo bảng độ sáng quyển 2 đồng thuận giờ sinh Tý ban đêm (tại Tý, Tuất hoặc Hợi; mười giờ trung gian để mở chưa kết luận) và bản cung có ít nhất một trong sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp. Độ sáng hiển thị mặc định chỉ để tham khảo.",
+        "exclusionVi": "Không mã hóa loại trừ tự động theo cát tinh hay Tứ Hóa; trường hợp không có sáu sát tinh thuộc vế đất hãm riêng, còn đồng cung Thái Âm, Cự Môn, Thiên Lương thuộc các vế riêng. Điều kiện sáu sát tinh chỉ xét đồng cung tại bản cung Phụ Mẫu: khi các sát tinh này chỉ ở đối cung (cung xung chiếu) thì lời luận không được đưa ra; hai cung tam hợp không được tự động xét đến trong quy ước này.",
+        "cautionVi": "Giữ nguyên sắc thái bất lợi về sớm khắc cha mẹ theo sách cổ, không giảm nhẹ; đây chỉ là tham khảo truyền thống theo cổ thư, không phải kết luận hay dự đoán chắc chắn. Đoạn mở đầu cung Phụ Mẫu về Nhật Nguyệt cùng hãm và phản bối không được cộng trừ với câu này.",
+        "detailVi": "Câu này tách riêng khỏi vế đất hãm không có sát tinh để tránh trùng lặp; vế nhập miếu đầu mục chưa mở mã hóa tự động (không nới rộng sang vượng). Quy tắc liên cung Nhật Nguyệt phản bối ở câu mở đầu cung Phụ Mẫu chưa được hệ thống tự động đánh giá.",
+        "relationNoticeVi": "Chỉ xét Thái Dương đơn thủ đồng cung ít nhất một trong sáu sát tinh tại cung Phụ Mẫu. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, quyển 2, cung Phụ Mẫu, mục Thái Dương (đối chiếu câu mở đầu cung Phụ Mẫu và quy tắc ngày đêm phần Mệnh).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, bản chép iztro); áp dụng quy ước độ sáng ngày đêm giới hạn theo giờ Tý và giờ Ngọ; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "5f5a15c763b708dded8e97d867f295bc716e978c2539335ad02b5a10cd76a639",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "df6a77672254f4dcee4245d2279cb8a4632fc14dd8069fb869734ac532b22759",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "307485a627952547148af72c512be75992cc7114db761bfcb7ac7325bc1185af",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "ca69da4e253dc85a61bc4bfff12ca9791a62dda0796ba2e7c3f61d8db03f56d1",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "024e67c0e815f1a774f6a4863f23c339c9e4a8ff745847bdbc799c2b8c31224a",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "395ca52a46f087fbc7c3abc5143355aa09482ef0870dddd66e372994f3297ef0",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "efda46de7aa22458f69deee21174770276708480e899ea71e0799bc7e7ca3307",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "db2790cfc3233d3ea050a18f52a2e15c9b19af2ec080beca2ce813b80267fb03",
+          "sourceIds": [
+            "DECISION-RECORD:P2-BR",
+            "DECISION-RECORD:P2-SETS",
+            "DECISION-RECORD:P2BR-DN-EXT",
+            "J2-164",
+            "J2-817",
+            "J2-818",
+            "J2-822",
+            "J2-823",
+            "MAJOR-CT13-UNITS"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01",
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA"
+        ],
+        "adoptionRecordSha256s": [
+          "9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da",
+          "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
+          "93c8eb6ec0cbd95df4de66aa5b24c23dc489af366eb1d2bb4043816df8286ccd"
+        ]
+      }
+    }
+  ]
+}

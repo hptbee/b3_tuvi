@@ -1,0 +1,614 @@
+{
+  "schema": "b3.major-completion-p2-source-units/1",
+  "scope": "PROPOSED_NOT_REGISTERED_WITHHELD",
+  "method": "EXPLICIT_P2BR_DN_EXT_PURE_J2",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "witnessFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "independentOfJ2": null
+  },
+  "units": [
+    {
+      "unitId": "P2:thai_duong:phu_the:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thai_duong",
+      "palace": "phu_the",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_OPENING",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 579,
+        "lfLineSha256": "021d77094df3c67587679f2d9ee2f65ab5b5392d8badd8513b37207eac734ffa"
+      },
+      "clause": "太陽廟旺遲娶吉，早娶克，因妻得貴",
+      "gloss": "Thái Dương đơn thủ cung Phu Thê ở vị trí miếu hoặc vượng (xét theo giờ Ngọ ban ngày và bảng Toàn Thư quyển 2): sách cổ luận kết hôn muộn thì tốt lành, kết hôn sớm thì có hình khắc, và nhờ vợ mà được tôn quý.",
+      "valence": "MIXED",
+      "domains": [
+        "MARRIAGE",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "phu_the",
+            "stars": [
+              "thai_duong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "brightness",
+            "target": "phu_the",
+            "star": "thai_duong",
+            "grades": [
+              "M",
+              "V"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01",
+        "MDC-P2BR/1#P2-BR"
+      ],
+      "notes": "Pure-J2 solo Thái Dương opening clause at phu_the (J2:579) under MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01 + MDC-P2BR/1#P2-BR. Exact solo host_stars separates co-hosted Thiên Lương (Mão/Dậu), Thái Âm (Sửu/Mùi), and Cự Môn (Dần/Thân) limbs on J2:579-580. Intermediate birth hours stay UNRESOLVED (DN_BOUNDARY_OPEN). Source authentication and rights remain UNRESOLVED.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:thai_duong:dien_trach:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thai_duong",
+      "palace": "dien_trach",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_ADVERSE_BRIGHTNESS_MALEFIC",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 768,
+        "lfLineSha256": "0e346e8297fcfbd9bdbb617aa3aa3e9855b4e26a1c0993e0d4a7f0b1fcfe1acd"
+      },
+      "clause": "陷地逢羊陀火鈴空劫全無",
+      "gloss": "Thái Dương đơn thủ cung Điền Trạch ở đất hãm (xét theo giờ Tý ban đêm và bảng Toàn Thư quyển 2) lại đồng cung gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp: sách cổ luận hoàn toàn không có điền sản.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "PROPERTY"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "dien_trach",
+            "stars": [
+              "thai_duong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "brightness",
+            "target": "dien_trach",
+            "star": "thai_duong",
+            "grades": [
+              "H"
+            ]
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "dia_kiep"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01",
+        "MDC-P2BR/1#P2-BR",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-SISHA"
+      ],
+      "notes": "Pure-J2 solo Thái Dương Limb 4 at dien_trach (J2:768) under MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01 + MDC-P2BR/1#P2-BR + MDC-P2SETS/1#P2-SISHA + P2-KONG. Limb 1 (太陽入廟得祖業, single-letter M) stays unencoded/fail-closed (no [M]->[M,V] inflation). Exact solo host_stars separates co-hosted Thái Âm (Sửu) and Cự Môn (Dần/Thân). Intermediate hours stay UNRESOLVED (DN_BOUNDARY_OPEN).",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:thai_duong:phu_mau:3",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thai_duong",
+      "palace": "phu_mau",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_ADVERSE_BRIGHTNESS",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 822,
+        "lfLineSha256": "8d8109a3417ce78f4a6c63c9e3aa8a9a6f16dd8f4d278548675f39cb2c4d5e66"
+      },
+      "clause": "陷地克父",
+      "gloss": "Thái Dương đơn thủ cung Phụ Mẫu ở đất hãm (xét theo giờ Tý ban đêm và bảng Toàn Thư quyển 2) và bản cung không đồng cung sáu sát tinh: sách cổ luận là khắc cha.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN"
+      ],
+      "kinRole": "PARENTS",
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "phu_mau",
+            "stars": [
+              "thai_duong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "brightness",
+            "target": "phu_mau",
+            "star": "thai_duong",
+            "grades": [
+              "H"
+            ]
+          },
+          {
+            "op": "not",
+            "item": {
+              "op": "or",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "phu_mau",
+                  "starId": "kinh_duong"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phu_mau",
+                  "starId": "da_la"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phu_mau",
+                  "starId": "hoa_tinh"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phu_mau",
+                  "starId": "linh_tinh"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phu_mau",
+                  "starId": "dia_khong"
+                },
+                {
+                  "op": "star_present",
+                  "target": "phu_mau",
+                  "starId": "dia_kiep"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "not",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].item",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].item.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].item.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].item.items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].item.items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].item.items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].item.items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01",
+        "MDC-P2BR/1#P2-BR",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-SISHA"
+      ],
+      "notes": "Pure-J2 solo Thái Dương Limb 2 at phu_mau (J2:822) under MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01 + MDC-P2BR/1#P2-BR + MDC-P2SETS/1#P2-SISHA + P2-KONG. Zero-overlap partition with P2:thai_duong:phu_mau:4 (Limb 3 when any of 6 malefics co-hosts). Limb 1 (太陽入廟無克, single-letter M) stays unencoded/fail-closed. Requires verbatim SECTION_SCOPE_NOTICES.phu_mau + J2:818 disclosure.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:thai_duong:phu_mau:4",
+      "source": "MAJOR_CT13_EXPLICIT",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thai_duong",
+      "palace": "phu_mau",
+      "supporting": false,
+      "cohostStarId": null,
+      "kind": "SOLO_ADVERSE_BRIGHTNESS_MALEFIC",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 822,
+        "lfLineSha256": "8d8109a3417ce78f4a6c63c9e3aa8a9a6f16dd8f4d278548675f39cb2c4d5e66"
+      },
+      "clause": "加羊陀火鈴空劫克父母早",
+      "gloss": "Thái Dương đơn thủ cung Phụ Mẫu ở đất hãm (xét theo giờ Tý ban đêm và bảng Toàn Thư quyển 2) lại đồng cung gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp: sách cổ luận là sớm khắc cha mẹ.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN"
+      ],
+      "kinRole": "PARENTS",
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "phu_mau",
+            "stars": [
+              "thai_duong"
+            ],
+            "mode": "exact"
+          },
+          {
+            "op": "brightness",
+            "target": "phu_mau",
+            "star": "thai_duong",
+            "grades": [
+              "H"
+            ]
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "dia_kiep"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "host_stars",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "brightness",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01",
+        "MDC-P2BR/1#P2-BR",
+        "MDC-P2SETS/1#P2-KONG",
+        "MDC-P2SETS/1#P2-SISHA"
+      ],
+      "notes": "Pure-J2 solo Thái Dương Limb 3 at phu_mau (J2:822) under MDC-P2BR-DN-EXT/1#OD-P2BR-DN-TY-NGO-3PAL-01 + MDC-P2BR/1#P2-BR + MDC-P2SETS/1#P2-SISHA + P2-KONG. Zero-overlap partition with P2:thai_duong:phu_mau:3. Limb 1 (太陽入廟無克, single-letter M) stays unencoded/fail-closed. Requires verbatim SECTION_SCOPE_NOTICES.phu_mau + J2:818 disclosure.",
+      "status": {
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    }
+  ]
+}

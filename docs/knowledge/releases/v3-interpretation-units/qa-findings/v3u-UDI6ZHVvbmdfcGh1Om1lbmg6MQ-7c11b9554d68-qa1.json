@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:duong_phu:menh:1",
+  "starId": "v3u-UDI6ZHVvbmdfcGh1Om1lbmg6MQ",
+  "reviewedDigest": "7c11b9554d68fc238007603cf2152560ffbbf9f4db3b0a17bd774ac0b33c435e",
+  "allegedDefect": "Phase 13I-4 Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:duong_phu:menh:1 (duong_phu at menh): base template shares pairwise Dice >= 0.80 across palaces and carries boilerplate attribution/exclusion wording outside clean-room style.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 13I-4 Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:duong_phu:menh:1 (duong_phu at menh): base template shares pairwise Dice >= 0.80 across palaces and carries boilerplate attribution/exclusion wording outside clean-room style.",
+      "evidence": "Independent Gemini Carbon High Phase 13I-4 quality audit (0ba8c0ff-e719-48f7-85c7-7efa8c1c56ac) verified v3-release.v1.json record v3u-UDI6ZHVvbmdfcGh1Om1lbmg6MQ at base digest 7c11b9554d68fc238007603cf2152560ffbbf9f4db3b0a17bd774ac0b33c435e.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a clean-room text-only post_release_correction differentiating duong_phu at menh concretely within the released general star basis while preserving classical polarity and zero unattested Tuần/Triệt so within-family Dice stays strictly <= 0.50 within <= 599 served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "0ba8c0ff-e719-48f7-85c7-7efa8c1c56ac"
+  },
+  "reviewedAt": "2027-01-02T09:37:29Z"
+}

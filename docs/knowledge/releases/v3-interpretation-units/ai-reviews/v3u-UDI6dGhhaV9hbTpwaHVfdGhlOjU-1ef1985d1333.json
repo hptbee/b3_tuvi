@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpwaHVfdGhlOjU",
+  "reviewedDigest": "1ef1985d1333aaf6f002520147d17f9761f66399372c066a9e73560d4a116e0b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:585 & J2:592-593 / condition / exclusion / conditionVi",
+          "text": "On J2:585 (‘太陰入廟男女皆貴美夫婦，加昌曲極美…’), ‘加昌曲極美’ immediately intensifies ‘太陰入廟男女皆貴美夫婦’, and in the same Phu Thê section J2:592 (‘文昌…天機太陰同主美容，不宜陷地’) explicitly warns against hãm seats while J2:593 (‘文曲相生會太陰諸吉星諧老…’) requires ‘相生’. Dropping ‘入廟’ (MDC-P2BR/1#P2-BR, under which solo Thái Âm is 入廟 only at Dậu/Tuất/Hợi and 陷地 at Mão/Thìn/Tỵ per J2:261-264) while removing van_xuong/van_khuc from Phu Thê’s CO-1 UNRESOLVED guard causes real hãm-seat charts (e.g. 1986-05-05 h=22, Phu Thê at Mão br=4 陷地) to falsely serve APPLIES_UNDER_CONVENTION (‘hôn phối cực kỳ tốt đẹp’)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:585 & J2:592-593 / conditionVi / exclusionVi / sourceExplanationVi",
+          "text": "Conceals both the syntactic attachment of ‘加昌曲極美’ to ‘太陰入廟’ on J2:585 and the unguarded Phu Thê CO-1 counter-conditions on J2:592 (‘文昌…太陰同…不宜陷地’) and J2:593 (‘文曲相生…同昌曲妻妾多’)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thai_am:phu_the:5 (J2:585 ‘加昌曲極美’) on conditional_applicability (HIGH) and disputes_and_gaps (HIGH). It drops J2:585’s preceding ‘太陰入廟’ brightness precondition and lifts Phu Thê’s CO-1 hold on Văn Xương/Văn Khúc without guarding J2:592 ‘不宜陷地’ or J2:593 ‘相生’, causing live hãm-seat charts such as 1986-05-05 h=22 (Thái Âm at Mão 陷地) to serve an unqualified ‘hôn phối cực kỳ tốt đẹp’ reading.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

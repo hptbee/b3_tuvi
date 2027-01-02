@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDptZW5oOjM",
+  "reviewedDigest": "bd19fb3cbf92b315eaf75d1cbb2de49489b95f019e296e588a8020b8f36a0c3f",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:18Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "servedUnder.decisions[0]; exclusion; condition; J2-222; J2-219; J2-228..232",
+          "text": "servedUnder cites MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585, conferring zero Mệnh D-1 or D-8/EX-4 authority on M3:menh:liem_trinh:18), and exclusion: null with zero LIVE_PEER relations serves 貴格 unconditionally for solo Liêm Trinh at Dần on Giáp/Canh/Kỷ even when own-entry adverse counter-clauses in J2:219 (與擎羊同是非日有; 若在諸宮逢羊陀火鈴化忌沖破，主殘疾), J2:228-229, or J2:232 apply under Rule E."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; publicContent.conditionVi; J2-219; J2-227..232",
+          "text": "relationNoticeVi mentions only the sibling Thân sentence of J2-222 while omitting all co-applicable own-entry Mệnh readings—including released M3:menh:liem_trinh:08a (J2:219), released M3:menh:liem_trinh:09 vs J2:227 character polarity tension, disability warning J2:219 (主殘疾), male adverse verses J2:228-229, and female J2:232 (刑夫克子，偏房娼婢, violating Rule E and OD-INTERP-02)—and conceals the open D-1/DSP-29 seat-label dispute."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "servedUnder.decisions[0]; sourceRefs[0]",
+          "text": "servedUnder.decisions[0] and sourceRefs[0] (DECISION-RECORD:CT13) misattribute decision provenance for this Mệnh unit to MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585)."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for the first sentence of J2-222 ('寅宮和平，甲庚己生人貴格。'): while the favourable 貴格 reading for solo Liêm Trinh at Dần on stems Giáp/Canh/Kỷ is rendered clearly, the unit relies on inapplicable provenance MDC-CT13/1#OD-CT13-02 and leaves exclusion: null with zero LIVE_PEER gating against own-entry malefic counter-clauses (J2:219 主殘疾, J2:228-232). relationNoticeVi also omits co-applicable own-entry disability, character, and female marriage/kin harm clauses under Rule E and OD-INTERP-02 as well as the open D-1 seat-label dispute.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1d21d077-4ef4-4cbc-8f41-00c526a96e23 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3387900bb44c69248c771f87dcbc05017cd4925de5e31fc23a911b1b94e3c5a5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

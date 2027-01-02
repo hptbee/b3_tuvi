@@ -1,0 +1,97 @@
+{
+  "schema": "b3.v3-p3-formation-witnesses/1",
+  "cohortId": "p3-p13g-nhat-nguyet-tinh-minh",
+  "unitId": "P3:formation:nhat_nguyet_tinh_minh:1",
+  "definitionId": "FD-V05A",
+  "formationId": "combo_05",
+  "definitionDigestV1": "1426bc310accbdc34912eb4270187b99257ee333efa421c0a61f8792b3af8fed",
+  "publication": "WITHHELD",
+  "interpretationAllowed": false,
+  "witnesses": [
+    {
+      "witnessId": "P13G-FDV05A-POS-VCD-MENH-1",
+      "kind": "POSITIVE_VCD_MENH",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 2,
+        "day": 12,
+        "hour": 14,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "A-CORR-04: Mệnh VCD tại Mùi, Thái Dương tại Mão và Thái Âm tại Hợi hợp chiếu (non-occupancy preserved)."
+    },
+    {
+      "witnessId": "P13G-FDV05A-POS-VCD-MENH-2",
+      "kind": "POSITIVE_VCD_MENH",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 2,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "APPLIES",
+      "note": "Secondary POS witness: Mệnh VCD tại Mùi với Nhật@Mão, Nguyệt@Hợi."
+    },
+    {
+      "witnessId": "P13G-FDV05A-NEARMISS-QUANLOC-NONVCD",
+      "kind": "NEAR_MISS_NON_VCD_QUANLOC",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 7,
+        "hour": 18,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "A-CORR-04: Mệnh tại Mão có Thái Dương (non-VCD), chỉ Quan Lộc tại Mùi thỏa -> DOES_NOT_APPLY trên Mệnh, không gây undetermined."
+    },
+    {
+      "witnessId": "P13G-FDV05A-NEG",
+      "kind": "NEGATIVE",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 1970,
+        "month": 1,
+        "day": 15,
+        "hour": 8,
+        "gender": 1
+      },
+      "expectedStatus": "DOES_NOT_APPLY",
+      "note": "Mệnh không phải VCD tại Mùi với Nhật@Mão, Nguyệt@Hợi."
+    },
+    {
+      "witnessId": "P13G-FDV05A-SP01-MARKERS-UNKNOWN",
+      "kind": "UNRESOLVED_SP01_MARKERS",
+      "provenance": "SYNTHETIC_PARTIAL",
+      "input": {
+        "year": 1970,
+        "month": 2,
+        "day": 12,
+        "hour": 14,
+        "gender": 1,
+        "markersCast": false
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "SP-01 fail-closed: thiếu dấu Tuần/Triệt (markersKnown: false) -> UNRESOLVED / fail-closed."
+    },
+    {
+      "witnessId": "P13G-FDV05A-UNCERTAIN-CAL",
+      "kind": "UNCERTAIN_CALENDAR",
+      "provenance": "ENGINE_CAST",
+      "input": {
+        "year": 2117,
+        "month": 2,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "expectedStatus": "UNRESOLVED",
+      "note": "Ranh giới âm lịch chưa chắc chắn (BOUNDARY_UNCERTAIN)."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6bWVuaDo1",
+  "reviewedDigest": "724ebc36bbc5620c077d78ff4b87919685cbb5ad92b10466af90355193134a63",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:27:58Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "exclusion; publicContent.exclusionVi",
+          "text": "At Dần/Thân Thiên Tướng co-hosts Vũ Khúc with Phá Quân always opposite ('武破'); exclusion: null serves favourable J2-318 ('財官格') unconditionally even where own-section counter-clauses J2-312 ('與武破羊陀同行則為巧藝，更加火鈴巨機，則傷刑不善終'), male J2-323 ('天相之星武破同，羊陀火鈴更為兇'), female J2-326, or co-host Vũ Khúc's unconditional adverse female verse J2-195 ('女命逢之性異常，衣祿滔滔終有破，不然壽夭或兇亡') apply."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Omits own-section 武破/malefic counter-clauses (J2-312, J2-323, J2-326), omits co-host Vũ Khúc's unconditional adverse female verse J2-195 (OD-INTERP-02), and omits reciprocal row divergence J2-186 ('寅申宮得地，與天相同度，丁己甲庚生人財官格', adding Kỷ and grading 得地 vs 入廟)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:thien_tuong:menh:5 (J2-318 '寅申宮入廟，與武曲同度，丁甲庚生人財官格', favourable). Because Vũ Khúc co-hosts and Phá Quân always sits opposite at Dần/Thân, own-section 武破 malefic counter-clauses (J2-312, J2-323, J2-326), co-host Vũ Khúc's unconditional female verse J2-195 ('衣祿滔滔終有破，不然壽夭或兇亡'), and J2-186's Kỷ/得地 divergence bear directly on served charts without exclusion or disclosure.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://83b9cc12-3b48-4dd8-9d3d-f582544cb138 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=0312569830bb876d68b4f3fc3ec16853bad68ede4c5867a51c72858c6884ef79; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

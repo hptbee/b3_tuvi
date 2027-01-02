@@ -1,0 +1,26 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:van_tinh:phu_mau:1",
+  "starId": "v3u-UDI6dmFuX3Rpbmg6cGh1X21hdTox",
+  "reviewedDigest": "e5a079dccc365d56b4182fe60466e568afbc713f78b67cbffa163590277832f0",
+  "allegedDefect": "Phase 13I-4 Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:van_tinh:phu_mau:1 (van_tinh at phu_mau): base template shares pairwise Dice >= 0.80 across palaces and carries boilerplate attribution/exclusion wording outside clean-room style.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Phase 13I-4 Tier-C Level-C cross-palace repetition and clean-room QA flagged P2:van_tinh:phu_mau:1 (van_tinh at phu_mau): base template shares pairwise Dice >= 0.80 across palaces and carries boilerplate attribution/exclusion wording outside clean-room style.",
+      "evidence": "Independent Gemini Carbon High Phase 13I-4 quality audit (0ba8c0ff-e719-48f7-85c7-7efa8c1c56ac) verified v3-release.v1.json record v3u-UDI6dmFuX3Rpbmg6cGh1X21hdTox at base digest e5a079dccc365d56b4182fe60466e568afbc713f78b67cbffa163590277832f0.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a clean-room text-only post_release_correction differentiating van_tinh at phu_mau concretely within the released general star basis while preserving classical polarity and zero unattested Tuần/Triệt so within-family Dice stays strictly <= 0.50 within <= 599 served words.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "0ba8c0ff-e719-48f7-85c7-7efa8c1c56ac"
+  },
+  "reviewedAt": "2027-01-02T09:37:29Z"
+}

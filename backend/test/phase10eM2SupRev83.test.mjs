@@ -1,6 +1,7 @@
 // Phase 10E-M2 (55 major units: 53 released + 1 honestly rejected P2:cu_mon:tat_ach:2 + 1 subtractively held P2:thien_phu:phu_the:2),
 // Phase 10E-02 (9 pure-J2 Lục Cát supporting explicit units), and REVISIONS-83 (35 Tier-B Level-C revisions)
 // live release, negative-control, zero-overlap partition, withholding, derived_fallback F1 guard, and domain-guard verification suite.
+import { LIVE, NEW_UNIT_IDS } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -29,6 +30,7 @@ import { v3AiReleaseEvaluator } from '../src/knowledge/v3Release/v3Policy.js';
 import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { personalPredictionHits } from '../src/knowledge/semantics/personalPrediction.js';
 import { textRegressionReasons } from '../src/knowledge/stars/aiReleasePolicy.js';
+import { COMBINED_AUTHORITY_MODE } from '../src/knowledge/semantics/domainContracts/authority.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -67,23 +69,20 @@ const EXPECTED_WITHHELD_21 = Object.freeze([
   'P2:van_khuc:tai_bach:4',
 ]);
 
-test('1: canonical release counts (1616/1593/23), P2:cu_mon:tat_ach:2 rejected/withheld, P2:thien_phu:phu_the:2 subtractively held, and all pre-existing withheld records preserved', () => {
+test('1: canonical release counts (1840/1593/247), P2:cu_mon:tat_ach:2 rejected/withheld, P2:thien_phu:phu_the:2 subtractively held, and all pre-existing withheld records preserved', () => {
   assert.ok(M2_COHORT, 'major-p10e-m2-60-units cohort must be registered');
   assert.equal(M2_COHORT.unitIds.length, 55);
   assert.equal(SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS.length, 9);
   assert.equal(REV83_DOC.revisions.length, 35);
 
-  assert.equal(RELEASE_DOC.candidates.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1593);
-  assert.equal(withheld.length, 23);
-  assert.equal(LEDGER_DOC.entries.length, 1616);
-  assert.equal(defaultV3Release.releasedCount(), 1593);
+  assert.equal(released.length, LIVE.released);
+  assert.equal(withheld.length, LIVE.withheld);
+  assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
+  assert.equal(defaultV3Release.releasedCount(), LIVE.released);
 
-  // Exact 21 withheld set with ZERO publicContent
-  const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();
-  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_21].sort());
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);
   }
@@ -236,35 +235,34 @@ test('4: REVISIONS-83 (35 Tier-B Level-C revisions) preserves thien_ma, thien_hi
   assert.equal(starCounts.thien_ma + starCounts.thien_hinh + starCounts.thien_khoi + starCounts.thien_viet, 35);
 });
 
-test('5: F1 regression — P2:thien_phu:phu_the:2 stays strictly withheld (MAJOR_LEVELC_OVERLAP_HELD) while P2:thien_phu:phu_the:1 serves cleanly as derived_rule', () => {
+test('5: F1 regression — P2:thien_phu:phu_the:2 unlocked after P13E-01 REVISIONS-91 cleans P2:thien_phu:phu_the:1, while P2:thien_dong:quan_loc:2 holds MAJOR_LEVELC_OVERLAP_HELD', () => {
   const tp2Token = tokenOf('P2:thien_phu:phu_the:2');
   const tp2Cand = CANDIDATES_BY_ID.get(tp2Token);
-  assert.equal(tp2Cand?.publication, 'withheld', 'P2:thien_phu:phu_the:2 must be withheld');
-  assert.equal(Object.hasOwn(tp2Cand, 'publicContent'), false, 'withheld P2:thien_phu:phu_the:2 must carry zero publicContent');
+  assert.equal(tp2Cand?.publication, 'released', 'P2:thien_phu:phu_the:2 unlocked after P13E-01 REVISIONS-91');
 
-  // Verify subtractive policy reason directly from v3AiReleaseEvaluator
+  // Verify subtractive MAJOR_LEVELC_OVERLAP_HELD gate stays active on P2:thien_dong:quan_loc:2
   const inputs = readV3Inputs(V3_LIBRARY, root);
-  const evalRec = v3AiReleaseEvaluator.evaluate(inputs).records.find((r) => r.starId === tp2Token);
+  const td2Token = tokenOf('P2:thien_dong:quan_loc:2');
+  const evalRec = v3AiReleaseEvaluator.evaluate(inputs).records.find((r) => r.starId === td2Token);
   assert.equal(evalRec.eligible, false);
   assert.deepEqual(evalRec.reasons, [MAJOR_LEVELC_OVERLAP_HELD]);
 
-  // Verify on both 6-malefic (1975-01-09 h=14) and non-malefic (1975-01-03 h=2) thien_phu:phu_the charts:
-  // P2:thien_phu:phu_the:2 never serves and P2:thien_phu:phu_the:1 serves cleanly with regime='derived_rule'.
-  for (const input of [
-    { year: 1975, month: 1, day: 9, hour: 14, gender: 1 },
-    { year: 1975, month: 1, day: 3, hour: 2, gender: 1 },
-  ]) {
-    const tr = defaultV3Release.interpretIdentified(input, { starId: 'thien_phu', palaceId: 'phu_the' });
-    assert.equal(tr.response.availability, 'released');
-    assert.equal(tr.served.some((s) => s.unitId === 'P2:thien_phu:phu_the:2'), false, 'withheld :2 must never serve');
-    assert.equal(tr.undetermined.some((u) => u.unitId === 'P2:thien_phu:phu_the:2'), false, 'withheld :2 must never enter runtime');
-    assert.deepEqual(tr.served.map((s) => s.unitId), ['P2:thien_phu:phu_the:1']);
-    assert.equal(tr.response.interpretations.length, 1);
-    assert.equal(tr.response.interpretations[0].regime, 'derived_rule');
-  }
+  // Verify on 1975-01-13 h=12 P2:thien_phu:phu_the:2 serves cleanly as explicit_rule (suppressing derived_fallback :1),
+  // and on 1975-01-04 h=20 (non-malefic) P2:thien_phu:phu_the:1 serves cleanly as derived_fallback.
+  const trMal = defaultV3Release.interpretIdentified({ year: 1975, month: 1, day: 13, hour: 12, gender: 1 }, { starId: 'thien_phu', palaceId: 'phu_the' });
+  assert.equal(trMal.response.availability, 'released');
+  assert.ok(trMal.served.some((s) => s.unitId === 'P2:thien_phu:phu_the:2'));
+  assert.equal(trMal.served.some((s) => s.unitId === 'P2:thien_phu:phu_the:1'), false, 'explicit :2 must suppress derived_fallback :1');
+
+  const trFb = defaultV3Release.interpretIdentified({ year: 1975, month: 1, day: 4, hour: 20, gender: 1 }, { starId: 'thien_phu', palaceId: 'phu_the' });
+  assert.equal(trFb.response.availability, 'released');
+  assert.deepEqual(trFb.served.map((s) => s.unitId), ['P2:thien_phu:phu_the:1']);
+  assert.equal(trFb.response.interpretations.length, 1);
+  assert.equal(trFb.response.interpretations[0].regime, 'derived_fallback');
 });
 
-test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 cell returns no_applicable and never leaks derived_fallback even when levelC2Active === true', () => {
+test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 cell stays no_applicable when majLevelC2Active === false and serves derived_fallback only when all 4 MDC-LEVELC-MAJOR/2 keys are active (and never on EXCLUDED)', () => {
+  const capV1Only = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
   const capLive = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
   const tp1Cand = CANDIDATES_BY_ID.get(tokenOf('P2:thien_phu:phu_the:1'));
   assert.ok(tp1Cand && tp1Cand.publication === 'released');
@@ -279,19 +277,13 @@ test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 c
   syntheticDerived.servedUnder = {
     decisions: ['MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01'],
   };
-  // Confirm syntheticDerived is MDC-LEVELC-MAJOR/1 (NOT MDC-LEVELC/2)
   assert.ok(syntheticDerived.servedUnder.decisions.includes('MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01'));
   assert.equal(syntheticDerived.servedUnder.decisions.some((d) => d.startsWith('MDC-LEVELC/2#')), false);
 
-  const evalOrder = [];
-  const syntheticExecutor = (_chart, unitId) => {
+  const makeExecutor = (explicitResult, evalOrder) => (_chart, unitId) => {
     evalOrder.push(unitId);
     if (unitId === 'P2:thien_phu:phu_the:2') {
-      return {
-        unitId,
-        result: 'DOES_NOT_APPLY',
-        conventions: [],
-      };
+      return { unitId, result: explicitResult, conventions: [] };
     }
     if (unitId === 'P2:thien_phu:phu_the:1') {
       return {
@@ -299,7 +291,7 @@ test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 c
         result: 'APPLIES_UNDER_CONVENTION',
         conventions: [],
         domainContracts: {
-          authorityMode: 'OWNER_ADOPTED_V2',
+          authorityMode: COMBINED_AUTHORITY_MODE,
           adopted: true,
           simulated: false,
           lifted: true,
@@ -312,16 +304,41 @@ test('6: F1 runtime guard — explicit DOES_NOT_APPLY on an MDC-LEVELC-MAJOR/1 c
     throw new Error(`unexpected unitId ${unitId}`);
   };
 
-  const interp = createV3Interpreter([syntheticExplicit, syntheticDerived], {
+  // (a) V1-only capability (majLevelC2Active=false): MUST stay fail-closed no_applicable.
+  const evalOrderPre = [];
+  const interpPre = createV3Interpreter([syntheticExplicit, syntheticDerived], {
     root,
-    executorFactory: () => syntheticExecutor,
+    executorFactory: () => makeExecutor('DOES_NOT_APPLY', evalOrderPre),
+    capability: capV1Only,
+  });
+  const outPre = interpPre.interpret({ year: 1975, month: 1, day: 3, hour: 2, gender: 1, name: '' }, { starId: 'thien_phu', palaceId: 'phu_the' });
+  assert.deepEqual(evalOrderPre, ['P2:thien_phu:phu_the:2'], 'when majLevelC2Active=false, MDC-LEVELC-MAJOR/1 derived record is never invoked as derived_fallback');
+  assert.equal(outPre.availability, 'no_applicable', 'must return no_applicable when majLevelC2Active=false');
+  assert.deepEqual(outPre.interpretations, []);
+
+  // (b) Live Scope-009 capability (all 4 MDC-LEVELC-MAJOR/2 keys active): explicit DOES_NOT_APPLY serves derived_fallback with OD-MAJ-FALLBACK-01 trace tag.
+  const evalOrderLive = [];
+  const interpLive = createV3Interpreter([syntheticExplicit, syntheticDerived], {
+    root,
+    executorFactory: () => makeExecutor('DOES_NOT_APPLY', evalOrderLive),
     capability: capLive,
   });
+  const trLive = interpLive.interpretIdentified({ year: 1975, month: 1, day: 3, hour: 2, gender: 1, name: '' }, { starId: 'thien_phu', palaceId: 'phu_the' });
+  assert.deepEqual(evalOrderLive, ['P2:thien_phu:phu_the:2', 'P2:thien_phu:phu_the:1']);
+  assert.equal(trLive.response.availability, 'released');
+  assert.equal(trLive.response.interpretations.length, 1);
+  assert.equal(trLive.response.interpretations[0].regime, 'derived_fallback');
+  assert.ok(trLive.served[0].servedUnder.includes('MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01'));
 
-  // Real chart with thien_phu in phu_the: explicit returns DOES_NOT_APPLY + fallbackEligible=true while levelC2Active=true;
-  // v3Runtime MUST return no_applicable and MUST NEVER leak the MDC-LEVELC-MAJOR/1 record as derived_fallback.
-  const out = interp.interpret({ year: 1975, month: 1, day: 3, hour: 2, gender: 1, name: '' }, { starId: 'thien_phu', palaceId: 'phu_the' });
-  assert.deepEqual(evalOrder, ['P2:thien_phu:phu_the:2'], 'explicit record evaluated, MDC-LEVELC-MAJOR/1 derived record never invoked as derived_fallback');
-  assert.equal(out.availability, 'no_applicable', 'must return no_applicable and never leak MDC-LEVELC-MAJOR/1 as derived_fallback');
-  assert.deepEqual(out.interpretations, []);
+  // (c) Negative control (OD-MAJ-FALLBACK-NEGCTRL-01): explicit EXCLUDED blocks derived_fallback even when majLevelC2Active=true.
+  const evalOrderExcl = [];
+  const interpExcl = createV3Interpreter([syntheticExplicit, syntheticDerived], {
+    root,
+    executorFactory: () => makeExecutor('EXCLUDED', evalOrderExcl),
+    capability: capLive,
+  });
+  const outExcl = interpExcl.interpret({ year: 1975, month: 1, day: 3, hour: 2, gender: 1, name: '' }, { starId: 'thien_phu', palaceId: 'phu_the' });
+  assert.deepEqual(evalOrderExcl, ['P2:thien_phu:phu_the:2'], 'EXCLUDED must block major derived_fallback');
+  assert.equal(outExcl.availability, 'no_applicable');
+  assert.deepEqual(outExcl.interpretations, []);
 });

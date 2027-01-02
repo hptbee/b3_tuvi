@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzoz",
+  "reviewedDigest": "1cc05d32967d06ec939384f002768560d04c698c8b05105febdca163aef4f3db",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:16:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi; sourceRefs",
+          "text": "Juan 2 contains an explicit hard reciprocal count contradiction (CSI-D-029) on Cự Môn + Thái Dương in Tử Tức (Dần/Thân): J2-617 (Cự Môn entry) gives 太陽同居一二子易養 (one or two children, easy to raise, favourable), whereas J2-608 (Thái Dương entry in the same Tử Tức section, published as P2:thai_duong:tu_tuc:2) gives 巨門同三人 (three children, neutral). Because selecting Cự Môn (OD-UX-01) displays only starId='cu_mon' units, omitting J2-608 from sourceRefs and publicContent.relationNoticeVi fails to show the conflicting classical testimony neutrally (violating Rubric disputes_and_gaps and Policy Rule D)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:cu_mon:tu_tuc:3 (J2-617 太陽同居一二子易養): although the favourable 'dễ nuôi' polarity, AST parity, and verbatim J2-601/J2-604 notices are intact, publicContent.relationNoticeVi and sourceRefs omit the conflicting reciprocal Thái Dương Tử Tức clause at J2-608 (巨門同三人, CSI-D-029: three children vs one or two). Disclosing both conflicting Juan 2 entries neutrally is required under disputes_and_gaps and Policy Rule D.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ed6aca4f-b7f9-4100-8e6b-daf7aea54559 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=333a91e9512d9d020e8d082761f5d2d9ab02f32ec403812b800e20419110020d; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

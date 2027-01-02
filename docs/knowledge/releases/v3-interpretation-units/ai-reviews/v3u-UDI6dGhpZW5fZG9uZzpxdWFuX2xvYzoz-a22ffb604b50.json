@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpxdWFuX2xvYzoz",
+  "reviewedDigest": "a22ffb604b50fc0521969a5f4f97e877d83d2e27e5c6e67f1e26000ce7f7fee3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:15:13Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.sourceExplanationVi; sourceRefs",
+          "text": "publicContent.sourceExplanationVi falsely asserts 'thế nhập miếu (cung Mão theo bảng quyển 2) khi Thiên Đồng đứng đơn thủ': in Juan 2's position lines (derived-juan2.txt lines 203 and 205; w2-iztro-juan2.v1.json cells.thien_dong), Mão (branch 4) is explicitly graded 'Mão Dậu cung hòa bình' (Bình hòa, not Nhập miếu), whereas solo Thiên Đồng 'Nhập miếu' ('M') occurs strictly at Tỵ and Hợi ('Tỵ Hợi cung nhập miếu', line 205, uncited in sourceRefs)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.sourceExplanationVi; publicContent.conditionVi",
+          "text": "Direct AST-to-prose branch mismatch: condition encodes solo Thiên Đồng with brightness ['M'] under w2-iztro-juan2, which evaluates to DOES_NOT_APPLY on 100% of solo Mão charts and matches exclusively at Tỵ and Hợi, directly contradicting sourceExplanationVi's '(cung Mão theo bảng quyển 2)'."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.conditionVi; publicContent.sourceDisclosureVi",
+          "text": "Violates MDC-P2BR/1#P2-BR (BR-ATTRIBUTION/1) by omitting disclosure that the evaluated Juan 2 brightness table differs from the displayed Tân Biên chart brightness label (where Tỵ and Hợi display 'Đ' rather than 'M', while Tân Biên places 'M' at Dần/Thân)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "Asserts an uncited and factually incorrect Juan 2 brightness assignment ('cung Mão theo bảng quyển 2') unsupported by J2-743 or any cited sourceRef."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected on source_fidelity, conditional_applicability, disputes_and_gaps, and unsupported_assertions: publicContent.sourceExplanationVi falsely claims solo Thiên Đồng Nhập miếu in Juan 2 is at cung Mão (where Juan 2 line 203 grades Mão/Dậu as Hòa bình and the AST evaluates to DOES_NOT_APPLY), whereas the encoded brightness ['M'] condition actually matches Tỵ and Hợi (Juan 2 line 205, uncited), and the prose omits mandatory BR-ATTRIBUTION/1 Tân Biên vs Toàn Thư brightness disclosure.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://e2fd7868-7381-4283-80d5-7c5c3fdf9b41 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=e2e9cf094bc270764938834957aaa07457fc5f8baeb999172ad230ecaa320d96; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

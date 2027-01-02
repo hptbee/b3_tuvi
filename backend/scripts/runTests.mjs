@@ -454,6 +454,10 @@ export const unitTests = [
     'test/scope007BrMvAndDinggui08.test.mjs',
     'test/scope008Scope1Ex1Co1.test.mjs',
     'test/phase13bScope009Authority.test.mjs',
+    'test/phase13c4MenhRuleENonnet.test.mjs',
+    'test/phase13fDnSourceBinding.test.mjs',
+    'test/phase13fMajorLevelcOldDigestHold.test.mjs',
+    'test/phase13fJ1DraftSourceBinding.test.mjs',
     'test/phase6aFormationLifecycleHardening.test.mjs',
     'test/stratifiedWitnessCorpus.test.mjs',
     'test/temporalBoundaryMatrix.test.mjs',
@@ -643,9 +647,14 @@ export const integrationTests = [
     'test/phase12bMajorJ2.test.mjs',
     'test/phase12cCombo58AndSupTail.test.mjs',
     'test/phase13aBaselineMeasurement.test.mjs',
+    'test/phase13gScope009Formations.test.mjs',
+    'test/phase13WithheldRegistration.test.mjs',
+    'test/phase13MajorCompletionRegistry.test.mjs',
     'test/phase13hSynthesisAndFormations.test.mjs',
     'test/phase13iRev86Quality.test.mjs',
     'test/phase13iRev87Quality.test.mjs',
+    'test/phase13iRev88Quality.test.mjs',
+    'test/phase13iRev899091Quality.test.mjs',
 ];
 
 // B3_TEST_PHASE selects which part of the registry one invocation runs. `all` (the default) is the original behaviour. The parallel QA

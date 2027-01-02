@@ -206,3 +206,73 @@ it('abort and fifteen-second deadline terminate public reads, with no raw respon
  const controller=new AbortController(),fetcher=vi.fn(()=>new Promise(()=>{}));const request=loadV3PublicInterpretations(birth,selection,{fetcher,signal:controller.signal});controller.abort();expect((await request).status).toBe('unavailable');
  vi.useFakeTimers();try{const timed=loadV3PublicInterpretations(birth,selection,{fetcher});await vi.advanceTimersByTimeAsync(15001);expect((await timed).status).toBe('unavailable');}finally{vi.useRealTimers();}
 });
+
+it('P13 public boundary: accepts and freezes exact nonNetting metadata with optional standard regime',()=>{
+ const nonNetting={netting:false,scoring:'NONE',winner:null};
+ for(const regime of [undefined,'explicit_rule','derived_rule','derived_fallback']){
+  const c={...item(),nonNetting:{...nonNetting},...(regime===undefined?{}:{regime})};
+  const result=normalizeV3PublicInterpretations(payload('released',[c]),selection);
+  expect(result.status, String(regime)).toBe('available');
+  const normalized=result.interpretations[0];
+  expect(normalized.nonNetting).toEqual(nonNetting);
+  expect(Object.keys(normalized.nonNetting).sort()).toEqual(['netting','scoring','winner']);
+  expect(Object.isFrozen(normalized.nonNetting)).toBe(true);
+  expect(Object.isFrozen(normalized)).toBe(true);
+  expect(normalized.nonNetting).not.toBe(c.nonNetting);
+  expect(Object.hasOwn(normalized,'regime')).toBe(regime!==undefined);
+  if(regime!==undefined)expect(normalized.regime).toBe(regime);
+  c.nonNetting.netting=true;
+  expect(normalized.nonNetting).toEqual(nonNetting);
+ }
+});
+
+it('P13 public boundary: rejects malformed nonNetting and formation peers carrying extra nonNetting',()=>{
+ const nonNetting={netting:false,scoring:'NONE',winner:null};
+ const invalid=[
+  undefined,null,[],false,'NONE',{},
+  {scoring:'NONE',winner:null},{netting:false,winner:null},{netting:false,scoring:'NONE'},
+  {...nonNetting,netting:true},{...nonNetting,netting:'false'},{...nonNetting,netting:0},
+  {...nonNetting,scoring:'SCORE'},{...nonNetting,scoring:'none'},{...nonNetting,scoring:0},{...nonNetting,scoring:null},
+  {...nonNetting,winner:'positive'},{...nonNetting,winner:false},{...nonNetting,winner:0},
+  {...nonNetting,score:0},{...nonNetting,extra:'leak'},
+ ];
+ for(const value of invalid){
+  const c={...item(),nonNetting:value};
+  expect(normalizeV3PublicInterpretations(payload('released',[c]),selection),JSON.stringify(value)).toEqual({status:'invalid_response'});
+ }
+ const peer={...item(),formationName:'Cự Nhật Đồng Cung',regime:'formation_peer',peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false}};
+ expect(normalizeV3PublicInterpretations(payload('released',[peer]),selection).status).toBe('available');
+ expect(normalizeV3PublicInterpretations(payload('released',[{...peer,nonNetting}]),selection)).toEqual({status:'invalid_response'});
+ expect(normalizeV3PublicInterpretations(payload('released',[{...item(),regime:'formation_peer',nonNetting}]),selection)).toEqual({status:'invalid_response'});
+});
+
+it('P13 public boundary: rejects nonNetting getters without reading either parent or nested metadata',()=>{
+ const nonNetting={netting:false,scoring:'NONE',winner:null};
+ let reads=0;
+ const parent=item();
+ Object.defineProperty(parent,'nonNetting',{enumerable:true,get(){reads++;return nonNetting;}});
+ expect(normalizeV3PublicInterpretations(payload('released',[parent]),selection)).toEqual({status:'invalid_response'});
+ for(const key of Object.keys(nonNetting)){
+  const trapped={...nonNetting};
+  Object.defineProperty(trapped,key,{enumerable:true,get(){reads++;return nonNetting[key];}});
+  expect(normalizeV3PublicInterpretations(payload('released',[{...item(),nonNetting:trapped}]),selection),key).toEqual({status:'invalid_response'});
+ }
+ expect(reads).toBe(0);
+});
+
+it('P13 public boundary: blocks every expanded private token family in all served prose fields',()=>{
+ const tokens=[
+  'W3-GATED-04-DINGGUI-01','W3-DISP-24-DINGFU_02','W3-W1-01',
+  'OD-S6-PRIVATE-01','W1_QUANSHU','T1_TAN_BIEN','tu_hoa_on_star','S6-D3-NATAL',
+  ...Array.from({length:9},(_,i)=>`EXT-0${i+1}`),
+ ];
+ const fields=['paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi'];
+ for(const token of tokens)for(const field of fields)for(const text of [token,`Theo hồ sơ (${token.toLowerCase()}) đã ghi.`]){
+  const d=payload();
+  d.interpretations[0][field]=field==='paragraphs'?[text]:text;
+  expect(normalizeV3PublicInterpretations(d,selection),`${field}: ${text}`).toEqual({status:'invalid_response'});
+ }
+ const valid=payload();
+ for(const field of fields)valid.interpretations[0][field]=field==='paragraphs'?['Tứ Hóa, cát/hung và “phúc mỏng” là lời luận truyền thống.']:'Tứ Hóa, cát/hung và “phúc mỏng” là lời luận truyền thống.';
+ expect(normalizeV3PublicInterpretations(valid,selection).status).toBe('available');
+});

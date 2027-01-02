@@ -1,0 +1,92 @@
+{
+  "schema": "b3.p13-review-queue-r64-trine-addendum/1",
+  "state": "PRIVATE_DRAFT_CORRECTION_HOLD_METADATA_ONLY",
+  "queueManifestSha256": "600a758c0ffa0043196119e24d05d57648f4175fc801da020fdc7a46f7dcc1d9",
+  "r59AddendumSha256": "5d8961b5f2c9101b21c8b13436ead2f11383e1fcbd99a83bdbfec417c5e80820",
+  "finding": {
+    "testPath": "backend/test/v3TrineDisclosure.test.mjs",
+    "testName": "every committed P2-KIAN / SISHA / SHA candidate discloses the opposite palace and the unevaluated tam hợp palaces",
+    "classification": "ACTUAL_R64_HARD_TEST_FAILURE",
+    "integratedHead": "5aa6fb3cce83f32d4895a35d6177f748997dd644",
+    "failureExcerptSha256": "f5df29b50efb13b0c931e3205e7c311620a44e2a07287888b0866a3d53c1d27e",
+    "offenderCount": 3
+  },
+  "privateDraftEvidence": {
+    "correctionsPacketSha256": "757b9f79fa581e727cc19eb3e83b2f479569ea7c55d757e6bac4ec2777e40d74",
+    "revisionShapePacketSha256": "1e991b085853ee1913fd263ad90376559fb9e8ffc420cee79786abf3f41ad6b5",
+    "revisionShapeBase": "cb8ef99820a40f4068357a20c9564d664fc81ff8",
+    "projectionLogSha256": "a8672995f6b134121f671bb9dc62022e7f839b0a6d98b72fbfea79a8db11c21e",
+    "revisionShapePreflightLogSha256": "150a76b5f968aad94a0db41179bafb0297e684828e68d72ad478c1d1dd71fa4c",
+    "independentDraftFidelityReportSha256": "8fca6101132280719fa2afd513490ee5ccd8fc78b96c8af2a51455acc9b10942",
+    "independentReviewScope": "SOURCE_AND_ENGINEERING_DRAFT_FIDELITY_ONLY_NO_QA_OR_EDITORIAL_APPROVAL",
+    "projectionHardFindingsBefore": 3,
+    "projectionHardFindingsAfter": 0
+  },
+  "revisionSequence": {
+    "status": "UNALLOCATED_RESERVED_89_90_91",
+    "reservedRequiredRevisions": [
+      89,
+      90
+    ],
+    "reservedOptionalRevision": 91
+  },
+  "rows": [
+    {
+      "unitId": "P2:thai_duong:dien_trach:4",
+      "baseCandidateDigest": "c792bc3ef12b388cc02783f922763ca7299d0ee6c65a6e2644a70bf166cfa10e",
+      "sourceRevision": "0583511dbf181086747a6f384cf0069ff62cb848a0a57f5c50760c6cb2cba912",
+      "editorialVersion": "8fc16c6709832363e69db1f58d35a5ce1235954e2befeaf7252fc6df19f0deac",
+      "draftExclusionSha256": "e3e5dfaa597d388315e44df59e3e551fbf2b416625bb54aa3a146068b498b1f8",
+      "draftServedWords": 485,
+      "status": "PRE_PUBLICATION_CORRECTION_REQUIRED",
+      "sequenceStatus": "BLOCKED_REVISION_SEQUENCE",
+      "approveBaseDigest": false,
+      "allocatedCorrectionId": null,
+      "allocatedRevisionNumber": null,
+      "newReleaseDigest": null,
+      "actualReviewReceipt": null,
+      "approval": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:phu_mau:3",
+      "baseCandidateDigest": "2576d61dd334dd5c406f71767c130e82b952877999e13e2bf8398703b9d296ff",
+      "sourceRevision": "69ae9ca78cb48dcefbb39cd2b5578e49a862d9de73a195aae5bc06936ce9718c",
+      "editorialVersion": "0f5a5c35eb02ff7889b5a792343ea5886aed046f9542638440274ba5879ab759",
+      "draftExclusionSha256": "830ed2b4f514dea21a84b321095146dac61e6424554e63917beaa6b5cf5e9440",
+      "draftServedWords": 549,
+      "status": "PRE_PUBLICATION_CORRECTION_REQUIRED",
+      "sequenceStatus": "BLOCKED_REVISION_SEQUENCE",
+      "approveBaseDigest": false,
+      "allocatedCorrectionId": null,
+      "allocatedRevisionNumber": null,
+      "newReleaseDigest": null,
+      "actualReviewReceipt": null,
+      "approval": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "unitId": "P2:thai_duong:phu_mau:4",
+      "baseCandidateDigest": "1d44414ef0f397d40713d348d9b06634c284b7a05aacf80f85d7c97c4304647c",
+      "sourceRevision": "a2bf92648c2c09a30efa2a57258b86a5e8b5e8df10d3206021df90cf831f6d54",
+      "editorialVersion": "1078ee1510876e391cfa4018c0b7c07287026683541ee6226207135f44b48ea6",
+      "draftExclusionSha256": "3597cc4677867df7b8580e283c862a8e6ccf8f9ae54dcc670bddeaae0a3f60d7",
+      "draftServedWords": 577,
+      "status": "PRE_PUBLICATION_CORRECTION_REQUIRED",
+      "sequenceStatus": "BLOCKED_REVISION_SEQUENCE",
+      "approveBaseDigest": false,
+      "allocatedCorrectionId": null,
+      "allocatedRevisionNumber": null,
+      "newReleaseDigest": null,
+      "actualReviewReceipt": null,
+      "approval": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p13g-nhat-nguyet-dong-lam",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 13G Scope-009 clean-room formation release-preparation package for FD-V38B (combo_38, Nhật Nguyệt Đồng Lâm — menh VCD ONLY; quan_loc remains strictly WITHHELD). Enforces A-CORR-04 SEC-03 VCD-Mệnh non-occupancy guard.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "FD-V38B",
+    "formationId": "combo_38",
+    "formationName": "Nhật Nguyệt Đồng Lâm",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogV1.js",
+    "definitionDigestV1": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
+    "tier": "TIER_4_SCOPE009_TB",
+    "menhVcdOnly": true,
+    "quanLocAnchorStatus": "WITHHELD"
+  },
+  "sources": [
+    {
+      "id": "TB-QUY-CUC-19-2-14",
+      "path": "docs/knowledge/passages/nhat-nguyet-dong-lam/span.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "sha256": "772523f5fecb776b9c291b82447b1099ddbec216755396c9a054898a433010c4",
+      "fullFileSha256": "b964ea2bee6e813055a6988164beb9871d0052c25194b62b18c2c69667090af4",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "19.2.14. Nhật Nguyệt Đồng Lâm\nCung Mệnh hay Quan Lộc an tại Sửu, có Nhật tọa thủ tại Tý và Nguyệt tọa thủ tại Hợi xung chiếu hay an tại Mùi có Nhật, Nguyệt tọa thủ đồng cung tại Sửu xung chiếu.\n19.5. Phụ luận\nPhú cục và Qúy cục trình bày sơ lược ở trên rất cần phải xa lánh Tuần, Triệt, Sát tinh và Bại tinh. Ngoại trừ Qúy cục 19.2.9 - 19.2.16 - 19.2.22 gặp Sát tinh cũng không bị chiết giảm mất sự tốt đẹp. Nếu Sát tinh sáng sủa, dĩ nhiên lại càng thêm rực rỡ.\nPhú cục và Qúy cục rất cần gặp Khoa, Quyền, Lộc hội hợp, như vậy mới được toàn mỹ.",
+      "role": "primary Tân Biên span (Quý cục 19.2.14 và Phụ luận 19.5: Nhật Nguyệt Đồng Lâm)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "SCOPE009-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE009-FORM.ai-delegated.v2.json",
+      "sha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-009 AI-delegated adoption record for MDC-SCOPE009-FORM/1"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P13G-combo_38",
+      "unitId": "P3:formation:nhat_nguyet_dong_lam:1",
+      "definitionId": "FD-V38B",
+      "formationId": "combo_38",
+      "formationName": "Nhật Nguyệt Đồng Lâm",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "cohostMode": "VCD_MENH_SUU_MUI_OPPOSITE_NHAT_NGUYET"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "531814c1ffe276054d73d36086634d9d5348a225a520adea70f6cbbfefa4e17a",
+      "passageDigest": "772523f5fecb776b9c291b82447b1099ddbec216755396c9a054898a433010c4",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-p13g-tb-combo-38-nhat-nguyet-dong-lam-vi/1",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P7-PREFACE",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE006-FORM/2#S6-SP01-KONG",
+          "MDC-SCOPE009-FORM/1#S9-MULTI-SCHOOL-CONTESTED"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "scope006AdoptionRecordSha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+        "scope009AdoptionRecordSha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Tân Biên (mục Quý cục, Nhật Nguyệt Đồng Lâm), khi cung Mệnh an tại Mùi hoặc Sửu ở thế Vô Chính Diệu và được bộ Thái Dương, Thái Âm tọa thủ đồng cung tại cung đối diện (Thiên Di tại Sửu hoặc Mùi) xung chiếu thì nhập quý cách Nhật Nguyệt Đồng Lâm."
+        ],
+        "conditionVi": "Đơn vị này chỉ áp dụng riêng cho nhánh cung Mệnh ở trạng thái Vô Chính Diệu (không có chính tinh tọa thủ trong cung Mệnh): cung Mệnh an tại Sửu hoặc Mùi không có chính tinh, đồng thời cung Thiên Di đối diện (Mùi hoặc Sửu) có cả Thái Dương và Thái Âm đồng cung xung chiếu, và lá số đã tính đủ vị trí Tuần, Triệt. Thái Dương và Thái Âm chỉ xung chiếu ở tầng cách cục liên đới và tuyệt đối không được sao chép thành chính tinh tọa thủ trong cung Mệnh; nhánh cung Quan Lộc của đoạn nguồn hiện vẫn được giữ lại chưa phát hành.",
+        "exclusionVi": "Phần Phụ luận nêu quý cục rất cần xa lánh Tuần, Triệt, sát tinh và bại tinh để tránh bị chiết giảm vẻ tốt đẹp, đồng thời rất cần Khoa Quyền Lộc hội hợp mới được toàn mỹ. Các yếu tố chiết giảm và tăng cường này được ghi nhận ở tầng lưu ý phụ trợ mà không tự động loại trừ cấu trúc lõi.",
+        "cautionVi": "Đây là quý cục cổ truyền trong Tử Vi Đẩu Số Tân Biên được giữ nguyên sắc thái văn bản nguồn, không phải lời khẳng định chắc chắn về địa vị, tài lộc hay thành công của cá nhân.",
+        "detailVi": "Trong đoạn nguồn Nhật Nguyệt Đồng Lâm, vế Mệnh tại Mùi có Thái Dương, Thái Âm đồng cung tại Sửu xung chiếu được ghi trực tiếp, còn câu mở đầu về cung Sửu trong bản in lại chép lẫn Nhật tại Tý và Nguyệt tại Hợi xung chiếu (bất khả thi về hình học). Cách đọc đối xứng được chọn áp dụng thống nhất thế Thái Dương, Thái Âm đồng cung đối chiếu cho cả cung Mệnh Vô Chính Diệu tại Mùi lẫn tại Sửu, đồng thời giữ minh bạch dị biệt bản chép, không mượn sao Thiên Di làm chính tinh tọa thủ tại Mệnh và giữ nhánh cung Quan Lộc chưa phát hành.",
+        "relationNoticeVi": "Lời luận cách cục này gắn ở tầng cách cục liên đới cho cung Mệnh Vô Chính Diệu, không thay thế hay tạo thêm chính tinh tọa thủ tại Mệnh, và đứng song song độc lập với các lời luận đã phát hành của phụ tinh tại Mệnh hay của Thái Dương, Thái Âm tại Thiên Di; hệ thống không chấm điểm và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, mục Quý cục, cách Nhật Nguyệt Đồng Lâm và Phụ luận).",
+        "sourceDisclosureVi": "Diễn giải theo sách Tử Vi Đẩu Số Tân Biên; bản chép nguồn dùng đối chiếu chưa được thẩm định bản in gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d596ad1252287e53a0fa675a99493514e6575812e1543b6b6db75372e52f16c2",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-14"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "cfb79b31985b0319e1be233d33d83ee3d88ea38ec6dd293d776b11d90e4c103f",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-14",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9022551188ecac4b3b1dd09cc5a2c11a6ceb22edee2f1d7ebd66999f4f04e9ea",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-14",
+            "D2-CONTRACT",
+            "SCOPE006-ADOPTION-V2",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "9dfbe943a40dadbe831ce33100743ea4b7161db2b4fa226626c6b951e0b62908",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-14",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ec0bf99e0bd7ee055ec64b470ba5c759e4be74cca34eafaba838231636999963",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-14",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "3b821abbd6c502e607100b2acff8fa99546f39fd17fe733c593cf98fd06562d2",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-14",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "573130e14edc032d0875882b3ba90a2feb930e64ff7aece345d0760b68eba43d",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-14"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6547cbf00bcae5c7b7ddf7faadc1ded02e8dc289a9e5a094828823e33cc019ce",
+          "sourceIds": [
+            "TB-QUY-CUC-19-2-14",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

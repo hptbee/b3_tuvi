@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzptZW5oOjI",
+  "reviewedDigest": "e173695b2855bb31d92a9964b21e7670de0c10a930e14f89cc902e4d1142bcb5",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:18Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "servedUnder.decisions[0]; exclusion; condition; J2-203; J2-201; J2-211",
+          "text": "servedUnder cites MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585, conferring zero authority over Mệnh D-1 seat-label conditions or D-8 M3W2A-EX-DOMAIN arm selection on M3:menh:thien_dong:07); with exclusion: null and zero LIVE_PEER relations, the unit serves 財官格 unconditionally even on malefic-afflicted Mão/Dậu charts where unruled own-entry adverse counter-clauses J2:211 ('天同守命落閑宮，火鈴殺湊更為兇，天機梁月來相會，只好空門度歲終', where Thiên Cơ is always in tam hợp and Thái Âm is always opposite Mão/Dậu while DSP-52/M3W2B-IDLE-DEF and LITERAL_EX4 remain unruled) or J2:201 ('更遇羊陀火鈴忌沖合，則孤單破相目疾' under ATT-CONT: INDEPENDENT) may apply under Rule E."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi; J2-201; J2-203; J2-211",
+          "text": "relationNoticeVi is a one-sentence disclaimer that omits own-entry adverse counter-clauses J2:211 ('火鈴殺湊更為兇...只好空門度歲終' under open 落閑宮 dispute DSP-52/M3W2B-IDLE-DEF, with Thiên Cơ always in tam hợp and Thái Âm always opposite) and J2:201 ('更遇羊陀火鈴忌沖合，則孤單破相目疾' under open ATT-CONT attachment scope, violating Rule E and OD-INTERP-02), omits qualifying J2:201 ('與天梁左右嘉會丙生人於巳亥酉宮安命，財官雙美' on Bính at Dậu), leaves sourceExplanationVi claiming 'Câu cổ gắn cụ thể Thiên Đồng đơn thủ' when solo occupancy is an astronomical inference rather than stated text, and omits open D-1/DSP-29."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "servedUnder.decisions[0]; sourceRefs[0]",
+          "text": "servedUnder.decisions[0] and sourceRefs[0] (DECISION-RECORD:CT13) misattribute decision provenance for this Mệnh unit to MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585)."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for J2-203 ('卯酉宮和平，乙丙辛生人財官格。'): the unit binds inapplicable decision provenance MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585) with zero Mệnh D-1 or D-8 (M3W2A-EX-DOMAIN) authority and serves 財官格 unconditionally (exclusion: null, zero LIVE_PEER relations) even where unruled own-entry adverse counter-clauses J2:211 ('天同守命落閑宮，火鈴殺湊更為兇，天機梁月來相會，只好空門度歲終', with Thiên Cơ always in tam hợp and Thái Âm always opposite) and J2:201 ('更遇羊陀火鈴忌沖合，則孤單破相目疾') may apply under Rule E. relationNoticeVi also omits those own-entry monastic/disability warnings under OD-INTERP-02, qualifying J2:201 for Bính at Dậu, and open DSP-52/ATT-CONT/D-1 disputes.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1d21d077-4ef4-4cbc-8f41-00c526a96e23 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3387900bb44c69248c771f87dcbc05017cd4925de5e31fc23a911b1b94e3c5a5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

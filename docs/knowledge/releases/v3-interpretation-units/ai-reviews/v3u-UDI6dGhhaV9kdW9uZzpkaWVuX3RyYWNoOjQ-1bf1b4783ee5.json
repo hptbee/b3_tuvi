@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjQ",
+  "reviewedDigest": "1bf1b4783ee59df71f05fc3854da5e46bd26a94b4ba127e2812673a9542ae061",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:46:21Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "exclusion; servedUnder; publicContent.conditionVi; publicContent.exclusionVi",
+          "text": "Encodes exclusion: null without CO-1 UNRESOLVED guards for opposing same-palace Điền Trạch supporting-star clauses J2:782-785 (e.g. co-resident Văn Khúc + malefics J2:783 'hữu tiến hữu thoái', Tả Phù + malefics J2:784 'thoái tổ, điền địa thiểu, hội cát tinh đa', Lộc Tồn + malefics J2:785 'điền trạch thiểu', which contradict 'toàn vô') and without declaring or satisfying MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET (missing exclusionSourceLines, nonNetting metadata, and side-by-side opposing-testimony disclosure), while settling opposite-palace-only malefics to DOES_NOT_APPLY rather than UNRESOLVED (B3-ADJ-v1-016). In addition, conditionVi mentions only hour Tý agreement on {Tý, Tuất, Hợi} and the 10 intermediate hours, omitting hour Ngọ evaluation and the DN_GRADE_DISAGREE UNRESOLVED behavior when J2-164 and J2:165-170 disagree (at hour Ngọ on solo {Tý, Tuất, Hợi} with a host malefic and at hour Tý on solo {Thìn, Tỵ, Ngọ} with a host malefic)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi",
+          "text": "Omits (1) opposing Điền Trạch supporting-star testimonies J2:782-785, the B3-ADJ-v1-016 'phùng'/opposite-palace convergence dispute, co-hosted Thiên Lương (Mão/Dậu), and the SCOPE-1 alternative reading where hãm địa at Sửu applies alongside Thái Âm; and (2) the intra-source J2-164 vs J2:165-170 DN_GRADE_DISAGREE conflict and BR-ATTRIBUTION/1 (MDC-P2BR/1#P2-BR) naming Tân Biên ('theo Tân Biên') as the source of the displayed UI brightness grade and disclosing cross-book grade divergence between Toàn Thư quyển 2 and Tân Biên."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected on conditional_applicability and disputes_and_gaps: although J2-768 Limb 4 ('hãm địa phùng Dương Đà Hỏa Linh Không Kiếp toàn vô') is rendered with unsoftened unfavourable polarity, the unit encodes exclusion: null without CO-1 guards or MDC-CO1-NONNET/1 non-netting metadata/disclosure for opposing Điền Trạch clauses J2:782-785 and without a B3-ADJ-v1-016 opposite-palace malefic UNRESOLVED arm, omits hour Ngọ and DN_GRADE_DISAGREE UNRESOLVED runtime behavior under DN-AGREE/1 + COMBINED, and omits BR-ATTRIBUTION/1 Tân Biên UI grade attribution and cross-book divergence disclosure.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://3b7f1dc6-02a0-478a-b368-77769df4b746 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=455f5d301908479b055a7b08913f1ca72d713ead33e3cfdf370c75070a200a2b; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

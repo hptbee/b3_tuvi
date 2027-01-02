@@ -98,7 +98,8 @@ const ADVERSE_TRINE_STARS = new Set(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_ti
 const DERIVED_DECISION_KEYS = new Set([
   'MDC-LEVELC/1#OD-SUP-DERIVED-01',
   'MDC-LEVELC/2#OD-SUP-FALLBACK-01',
-  'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01'
+  'MDC-LEVELC-MAJOR/1#OD-MAJ-DERIVED-01',
+  'MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-01'
 ]);
 
 const semanticUnit = (u) =>

@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodV9tYXU6Mw",
+  "reviewedDigest": "63aafa130bf7df34387095efec8089096b953f2497f71d9e72e5cd70e1eca8ae",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:28:12Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "J2:829 / servedUnder / exclusion / conditionVi",
+          "text": "J2:829 (‘貪狼狼陷地早棄祖，重拜過房，入贅，廉貞同早刑主孤單，紫微同無殺加雙全。’) contains zero ‘羊陀火鈴’ (四殺) and zero ‘空劫’ tokens anywhere on the line; its sole malefic predicate is bare ‘殺’ after ‘無’ (‘無殺加’, DS-SHA row 829, governed by MDC-P2SETS/1#P2-SHA). P2:tham_lang:phu_mau:3 omits MDC-P2SETS/1#P2-SHA from servedUnder (claiming P2-KONG and P2-SISHA without citing reciprocal J2-819), drops ‘無殺加’ from conditionVi, and hard-excludes dia_khong and dia_kiep (EXCLUDED) instead of holding P2-SHA’s wider arm ({that_sat, dia_khong, dia_kiep, kiep_sat}) UNRESOLVED."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "J2:829 / exclusionVi",
+          "text": "exclusionVi presents a 6-malefic hard exclusion without disclosing the MDC-P2SETS/1#P2-SHA bare-‘殺’ ruling or the UNRESOLVED wider-arm ambiguity of ‘無殺加’ on J2:829 (and without citing J2-819 if importing Tử Vi’s malefic tail)."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected P2:tham_lang:phu_mau:3 (J2:829 ‘紫微同無殺加雙全’) on conditional_applicability (HIGH) and disputes_and_gaps (MEDIUM). J2:829 has no ‘四殺’ or ‘空劫’ list—only bare ‘無殺加’ under MDC-P2SETS/1#P2-SHA—yet the unit omits MDC-P2SETS/1#P2-SHA, converts dia_khong/dia_kiep from P2-SHA’s UNRESOLVED wider arm into a hard exclusion without citing J2-819, and omits ‘無殺加’ and P2-SHA disclosures.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://ebacde33-9643-4496-95df-5e188638b88a (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=2561ea9b7927f02a8067f51293aba3cd8a4c630a34da8624d9174a7a36bb73e5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

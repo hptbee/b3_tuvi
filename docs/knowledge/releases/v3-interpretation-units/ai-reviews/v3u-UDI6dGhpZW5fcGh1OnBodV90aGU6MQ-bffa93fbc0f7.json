@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnBodV90aGU6MQ",
+  "reviewedDigest": "bffa93fbc0f77f442cd9e5882b6ba3502ef18a63dca7fd7de0073d433df3a0f8",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:53:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Revision 3 (post_release_correction V3-QA-1743) passes all seven b3-ai-editorial-rubric/1 dimensions, INTERPRETATION_EDITORIAL_POLICY.md (Rules A–H), MDC-LEVELC-MAJOR/1 clean-room J1-stripped basis constraints, and MDC-LEVELC-MAJOR/2#OD-MAJ-FALLBACK-CLEANROOM-01 complement truthfulness checks with exact contentDigest match (bffa93fbc0f77f442cd9e5882b6ba3502ef18a63dca7fd7de0073d433df3a0f8), 0 absence-claim matches across all servedTexts, and 516/599 served words, cleanly unlocking P2:thien_phu:phu_the:2.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://42978ba7-b311-40a6-a616-ec1305ebedfb (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3fbe4eb123be29d1c822b8628264c5737cd344e4d0abe825dd0d6b734c63af41; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0aGllbl9kaTo0",
+  "reviewedDigest": "ddf456ddf48dfbe9870d6481512de789add0acc51a55db2702e7170d9bb8e574",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:25Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent; P2:vu_khuc:thien_di:4",
+          "text": "Verified directly against cited classical source span and definition/AST contract."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:vu_khuc:thien_di:4 across all 7 b3-ai-editorial-rubric/1 dimensions: faithfully renders the J2-691 solo opening (武曲鬧忙中進少不宜靜守…加羊陀火鈴在外招是非) for solo Vũ Khúc (Thìn/Tuất) in Thiên Di with mixed polarity preserving both limbs, exact 1:1 AST-to-prose parity on conservative 6-malefic host exclusion and opposite-malefic / 5-auxiliary UNRESOLVED guards, and UNRESOLVED source/rights posture.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://73338608-3dcc-441a-ba9d-21f01b27704f (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=28cfcdf08b3b647ec600c11074cf3d0a5d8b769a855d7606d8a828f9751cfcaf; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

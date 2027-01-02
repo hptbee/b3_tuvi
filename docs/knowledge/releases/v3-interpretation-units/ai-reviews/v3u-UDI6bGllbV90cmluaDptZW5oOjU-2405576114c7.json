@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDptZW5oOjU",
+  "reviewedDigest": "2405576114c71bbf5c85e1523af13997161cea6c3bcbfdfb6e6897e9db4fc91e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T09:26:18Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "servedUnder.decisions[0]; exclusion; condition; J2-223; J2-219; J2-229..232; J2-546",
+          "text": "servedUnder cites MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585, conferring zero Mệnh D-1 or Rule E authority on M3:menh:liem_trinh:21), and exclusion: null with zero LIVE_PEER relations serves a one-sided adverse reading even where contrary favourable clauses apply (Giáp puts Hóa Lộc on Liêm Trinh in Mệnh; female J2:219 女命三合吉拱主封贈，雖惡殺沖破不為下局 and J2:231; Water-native Bính at Hợi J2:546 廉貞在亥化忌...水命人化忌也不為害) while failing to link deterministic Kỷ@Tỵ Đà La and Bính Hóa Kỵ collisions with J2:219 (六丙生人有禍, 主殘疾) and J2:232."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.polarity; publicContent.cautionVi; J2-223",
+          "text": "publicContent.polarity is tagged 'unfavourable' rather than 'mixed' for 福不耐久, dropping the positive 福 ('có phúc') pole that cautionVi itself acknowledges ('có phúc nhưng khó bền lâu') and contradicting both wave2b M3:menh:liem_trinh:21 (MIXED) and co-host counterpart P2:tham_lang:menh:4 (J2-276 為福不耐久, tagged 'mixed')."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "publicContent.relationNoticeVi; J2-219; J2-227..232; J2-272; J2-276; J2-284..285; J2-546",
+          "text": "relationNoticeVi withholds all co-applicable favourable and severe adverse clauses at Tỵ/Hợi—including J2:219 abandonment/vocation (巳亥陷宮棄祖孤單，巧藝僧道軍旅之流), J2:219 Xương/Khúc/Kỵ calamity on Bính/Giáp and disability (主殘疾), J2:229 mortality symbolism (命該終), J2:232 & co-host Tham Lang J2:272/285 female marriage/kin/status harm (刑夫克子/偏房娼婢, 傷夫克子且不正), J2:546 Water-native Hợi exception, and DSP-22 stem contrast with J2:276 (丙戊壬)—violating Rule E and OD-INTERP-02."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "servedUnder.decisions[0]; sourceRefs[0]",
+          "text": "servedUnder.decisions[0] and sourceRefs[0] (DECISION-RECORD:CT13) misattribute decision provenance for this Mệnh unit to MDC-CT13/1#OD-CT13-02 (phu_the:thai_am J2:585)."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for J2-223 ('巳亥宮陷地，甲己丙戊生人福不耐久。'): publicContent.polarity misclassifies two-sided 福不耐久 ('có phúc nhưng khó bền lâu') as 'unfavourable' instead of 'mixed' (contradicting M3:menh:liem_trinh:21 and co-host P2:tham_lang:menh:4), while servedUnder cites inapplicable MDC-CT13/1#OD-CT13-02 and omits Rule E LIVE_PEER gating against contrary favourable clauses (female J2:219/231, Water-native Hợi J2:546) and deterministic Kỷ@Tỵ Đà La / Bính Hóa Kỵ hazards. relationNoticeVi also omits co-applicable abandonment, disability, mortality, and female kin/status readings in J2:219, J2:229-232, and J2:272/285 under OD-INTERP-02.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://1d21d077-4ef4-4cbc-8f41-00c526a96e23 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=3387900bb44c69248c771f87dcbc05017cd4925de5e31fc23a911b1b94e3c5a5; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

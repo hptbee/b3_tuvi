@@ -1,0 +1,194 @@
+{
+  "schema": "b3.v3-p3-formation-pilot-candidates/1",
+  "cohortId": "p3-p13g-tai-loc-giap-ma",
+  "publication": "WITHHELD",
+  "reviewStatus": "NOT_REVIEWED",
+  "interpretationAllowed": false,
+  "about": "Phase 13G Scope-009 clean-room pure Ming W1 successor package for W3-PURE-06-DINGFU-03 (Tài Lộc Giáp Mã) adding mandatory #S9-BARE-LOC-TON Hóa Lộc competing-reading disclosure and verified disk ENGINE_CAST witnesses. Historical Phase A2 frozen package under p3-formations-a2/tai-loc-giap-ma/ remains untouched and WITHHELD until Carbon High editorial review.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "antigravity-anti1",
+    "model": "gemini-4-argon-high"
+  },
+  "definitionRef": {
+    "definitionId": "W3-PURE-06-DINGFU-03",
+    "formationId": "dingfu-03",
+    "formationName": "Tài Lộc Giáp Mã",
+    "catalogPath": "backend/src/knowledge/semantics/formationsV3/catalogW1.js",
+    "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+    "tier": "TIER_2_W1",
+    "supersedesPhaseA2ContentDigest": "04cdbb2649440892720b08fcdf54470faf98d643a3e374c98c6f1d11199a9293"
+  },
+  "sources": [
+    {
+      "id": "W1-DINGJU-C-30",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "startLine": 30,
+      "endLine": 30,
+      "sha256": "b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c",
+      "fullFileSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "9 財祿夾馬〔馬守命武祿來夾是也逢生旺尤妙〕蔭印拱身〔身臨田宅梁相拱沖是也勿坐空亡〕",
+      "role": "primary W1 transcription span (Tử Vi Đẩu Số Toàn Thư, Định Phú Cục, Tài Lộc Giáp Mã)",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "W1-EXEC-SPECS",
+      "path": "docs/engineering/classical-source-research/formations-ast-ext-and-executable-specs-v1/ast-v3-ext-executable-specs.json",
+      "sha256": "8ee863f097f83d931604d6c3e902344204f1cf7b0bc0b3e61ea6edd7d0b2c81c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "machine-verified formation executable specs (ast-v3-ext-executable-specs.json)"
+    },
+    {
+      "id": "D2-CONTRACT",
+      "path": "docs/planning/adoption/pending/D2/D2.decision-record.md",
+      "sha256": "f50e46fc429666eceac4ce37b4305a2598944f3613224d8fcadcb60a63643c97",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "staged minimal D-2 formation authority contract (MDC-D2/1 S1, S2, S3)"
+    },
+    {
+      "id": "D2-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/D2.ai-delegated.v2.json",
+      "sha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-004 AI-delegated adoption record for MDC-D2/1 (D2-DIGEST, D2-STRUCT, D2-UNIT)"
+    },
+    {
+      "id": "SCOPE006-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE006-FORM.ai-delegated.v2.json",
+      "sha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-006 AI-delegated adoption record for MDC-SCOPE006-FORM/2"
+    },
+    {
+      "id": "SCOPE009-ADOPTION-V2",
+      "path": "docs/planning/adoption/v2/SCOPE009-FORM.ai-delegated.v2.json",
+      "sha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "live Scope-009 AI-delegated adoption record for MDC-SCOPE009-FORM/1"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product interpretation and editorial policy (OD-INTERP-01, OD-INTERP-02)"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "RF-P13G-W1-dingfu-03",
+      "unitId": "P3:formation:tai_loc_giap_ma:1",
+      "definitionId": "W3-PURE-06-DINGFU-03",
+      "formationId": "dingfu-03",
+      "formationName": "Tài Lộc Giáp Mã",
+      "scope": "FORMATION",
+      "anchors": {
+        "hostStarId": "thien_ma",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "vu_khuc",
+          "loc_ton"
+        ],
+        "cohostMode": "HOST_AND_FLANK_SPLIT"
+      },
+      "valence": "FAVOURABLE",
+      "polarity": "FAVOURABLE",
+      "definitionDigestV1": "838244b8092337f42eb37c62aaac8bea5e9112c13ff40155d7f67688a359d3f8",
+      "passageDigest": "b6c4080478fe221c08497caa7393e3e2feecc6298d3a0c70ad7aa170380d045c",
+      "comparativeWitnesses": [],
+      "editorialVersion": "p3-p13g-w1-dingfu-03-tai-loc-giap-ma-vi/2",
+      "servedUnder": {
+        "decisions": [
+          "MDC-D2/1#D2-DIGEST",
+          "MDC-D2/1#D2-STRUCT",
+          "MDC-D2/1#D2-UNIT",
+          "MDC-SCOPE006-FORM/2#S6-D2P3-EXT",
+          "MDC-SCOPE006-FORM/2#S6-D2P8-OPS",
+          "MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON"
+        ],
+        "d2AdoptionRecordSha256": "4b686f3e72503d80aadc39d19e15880a11f1b9b01c4780005024f9a76e2c761c",
+        "scope006AdoptionRecordSha256": "4552d72db51dcda5fc1918c888d23ed453250f047cede013f3630c5caae7e16c",
+        "scope009AdoptionRecordSha256": "e204aadea4fa392f44d1d7ab88bb05fbe910927dee209c11b3570cfab77e93eb"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư bản Minh (mục Định Phú Cục), khi Thiên Mã tọa thủ tại cung Mệnh và có Vũ Khúc cùng Lộc Tồn chia nhau giáp ở hai cung liền kề thì thành phú cách Tài Lộc Giáp Mã; cổ văn còn ghi thêm rằng gặp đất Sinh Vượng thì càng hay."
+        ],
+        "conditionVi": "Áp dụng khi Thiên Mã tọa thủ tại cung Mệnh, đồng thời Vũ Khúc và Lộc Tồn chia nhau đóng ở hai cung liền kề phía trước và phía sau cung Mệnh, mỗi bên một sao. Chữ Lộc trong câu cổ văn bản Minh này được quy ước đúng bằng Lộc Tồn thuần, không thay thế bằng Hóa Lộc; lời khen gặp đất Sinh Vượng là phần tăng sắc thái tốt đẹp, chưa mã hóa thành điều kiện sàng lọc bắt buộc.",
+        "exclusionVi": "Đoạn nguồn mục Định Phú Cục không ghi điều kiện phá cách riêng hay ngoại lệ loại trừ; các trạng thái phá cách, biến cách hoặc cứu giải hiện chưa được xác định từ đoạn nguồn này.",
+        "cautionVi": "Đây là lời phân loại phú cách theo mục Định Phú Cục trong Tử Vi Đẩu Số Toàn Thư bản Minh, không phải lời khẳng định hay dự báo chắc chắn về tài chính hay sự giàu có của một cá nhân cụ thể.",
+        "detailVi": "Nguyên văn mục Định Phú Cục định nghĩa Tài Lộc Giáp Mã là Thiên Mã thủ Mệnh có Vũ Khúc (tài tinh) và Lộc Tồn (lộc tinh) giáp hai bên cung Mệnh, kèm lời khen gặp đất Sinh Vượng càng diệu. Một số dòng phái hậu thế mở rộng cách hiểu chữ Lộc sang Hóa Lộc khi giáp cung Mệnh cùng Vũ Khúc; hệ thống ghi nhận rõ sự khác biệt trường phái này và giữ chặt quy tắc bản Minh dùng Lộc Tồn thuần, không kích hoạt khi cung giáp chỉ có Hóa Lộc thay cho Lộc Tồn.",
+        "relationNoticeVi": "Lời luận cách cục này gắn với cung Mệnh theo bản Minh và đứng độc lập song song với các lời luận đơn tinh đã phát hành của Thiên Mã cùng chính tinh tọa thủ tại cung Mệnh; hệ thống không chấm điểm và không triệt tiêu cát hung.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc Minh, mục Định Phú Cục, cách Tài Lộc Giáp Mã).",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi bản Minh; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "0efe48bd0c2ac955e97be13a7d87839571b5a5d108f9f3bba41a10e837375296",
+          "sourceIds": [
+            "W1-DINGJU-C-30"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7b79d2ba5ca9a8d469eff1c265f8ab6214e16406bf92ce115d4d5d8c942ef61c",
+          "sourceIds": [
+            "W1-DINGJU-C-30",
+            "W1-EXEC-SPECS",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "b2b2e9d28cc9434f831812b71d5d09c2f210f301214abe124b5b98a31bedfc05",
+          "sourceIds": [
+            "W1-DINGJU-C-30"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "9159ebff60254dfdf8b346b2c618bfd8b41fe6ab3121c071b693a1af9270fb84",
+          "sourceIds": [
+            "W1-DINGJU-C-30",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3029cd5ddfa1d74f82221a08fb8613a93a1456bacd55b2dd791e38cd77630441",
+          "sourceIds": [
+            "W1-DINGJU-C-30",
+            "SCOPE009-ADOPTION-V2"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "90150518092284d5b1cddf2ab26b93b40d3e38a518f9020b4917c8a14f5932f8",
+          "sourceIds": [
+            "W1-DINGJU-C-30",
+            "D2-CONTRACT",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "8f579cfb263e75509db7c7b4e10d87f92a89ed0b9198c8df616843a2489ffd99",
+          "sourceIds": [
+            "W1-DINGJU-C-30"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "4add8e4e83fc0fe29b807b0c3f9a5c6eff5ea27ab3e1f164bab2f26b4a7aa39c",
+          "sourceIds": [
+            "W1-DINGJU-C-30",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

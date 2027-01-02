@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PALACE_FUNCTION_ORDER } from '../../../../backend/src/engine/palaceCatalog.js';
 import { canonicalJson, sha256Hex } from '../../../../backend/src/knowledge/stars/starContent.js';
 import { P3_FORMATION_UNIT_IDS, V3_LIBRARY_ID, tokenOf } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
+import { RETIRED_BY_SUCCESSOR } from '../../../../backend/src/knowledge/v3Release/v3Policy.js';
 import { defaultV3Release } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import { validateRegistry } from '../../../../backend/scripts/runTests.mjs';
 import {
@@ -149,11 +150,27 @@ export function verifyEditorialBundles(bundles, candidates, ledgerEntries) {
       }
     }
     const isRevised = isLegitimatelyRevisedFromHistoricalDigest(entry, item, matches[0]);
+    const successorUnitId = Object.hasOwn(RETIRED_BY_SUCCESSOR, unitId) ? RETIRED_BY_SUCCESSOR[unitId] : null;
+    const isRetiredByCO1Successor = Boolean(
+      successorUnitId
+      && matches[0].publication === 'withheld'
+      && (() => {
+        const succToken = tokenOf(successorUnitId);
+        const succCand = candidates.find((c) => c?.candidateId === succToken);
+        const succEntry = ledgerEntries.find((e) => e?.starId === succToken);
+        return succCand?.publication === 'released'
+          && isLegitimatelyPromotedLedgerEntry(succEntry, succCand)
+          && Array.isArray(entry.aiVerification)
+          && entry.aiVerification.length > 0
+          && entry.aiVerification.at(-1)?.decision === 'approved'
+          && entry.aiVerification.at(-1)?.reviewedDigest === entry.contentDigest;
+      })(),
+    );
     if (['contentDigest', 'sourceRevision', 'editorialVersion'].some((key) =>
       typeof item[key] !== 'string' || !SHA256.test(item[key]) || (!isRevised && entry[key] !== item[key]))) {
       throw new Error(`PHASE5D_DIGEST_MISMATCH:${unitId}`);
     }
-    if (!isPromoted && !isRevised && (!Array.isArray(entry.aiVerification) || entry.aiVerification.length !== 0)) {
+    if (!isPromoted && !isRevised && !isRetiredByCO1Successor && (!Array.isArray(entry.aiVerification) || entry.aiVerification.length !== 0)) {
       throw new Error(`PHASE5D_UNEXPECTED_AI_VERIFICATION:${unitId}`);
     }
     if (entry.sourceAuthentication?.status !== 'UNRESOLVED' || entry.rights?.status !== 'UNRESOLVED') {
@@ -185,6 +202,38 @@ const HISTORICAL_PHASE5D_REPORT_PINS = {
   wave24Sha256: '7f55275c90f03cfdd7471c33e395bdf38d3e0518dd4234336e4beba4d9cf9485',
   wave25Sha256: '576519aa0906925211655ee343f89dcca7c42348a92a9787e9a73034242cd276',
 };
+
+// Accepted-main intermediate documentary lineage: 0f96d3ff contains the
+// exact REV87 Wave12 report (74-key report snapshot, before Scope009 live
+// activation) and the release artifact it names. Phase13 private draft
+// registration may advance the live artifact without rewriting that history.
+// This tuple extends only the original Phase5D documentary lineage, never
+// grants approval, authority or source rights, and is not a new live pin.
+const PHASE5D_WAVE12_INTERMEDIATE = Object.freeze({
+  phase5dReleaseSha256: 'b4faf5b7a1526a962e28d309c5f506c9c5562db6760fa92a892e602ca77a6b90',
+  phase5dLedgerSha256: 'f6902ec0b3c2d029bf9e17429b12e7f04882e6cc25c8ce8839f202dd56ac0b43',
+  reportDigest: '00bfc9d4906e33c87875a06e880ab0f0eae30d699d5dfefee6f9784760f9e78c',
+  artifactLfSha256: '1f1dde39029863b85e0c2e52deff1a43a78d00915bd3d85cd879e8dcc2503840',
+  registered: 1616,
+  released: 1593,
+  distinctCells: 1096,
+});
+function matchesAcceptedWave12Intermediate(pins, wave12, v3) {
+  const known = PHASE5D_WAVE12_INTERMEDIATE;
+  const summary = wave12.liveV3Artifact;
+  // verifyReportPins already verified the document's own canonical digest.
+  // Bind that exact body, not merely a self-rehashed artifact/path/metric claim.
+  if (pins.v3ReleaseLfSha256 !== known.phase5dReleaseSha256
+    || pins.aiReleaseLedgerLfSha256 !== known.phase5dLedgerSha256
+    || pins.wave12ReportDigest !== HISTORICAL_PHASE5D_REPORT_PINS.wave12ReportDigest
+    || sha256Hex(canonicalJson(wave12)) !== known.reportDigest
+    || summary?.artifactLfSha256 !== known.artifactLfSha256) return false;
+  const released = v3.candidates.filter(c => c.publication === 'released');
+  const distinct = new Set(released.map(c => c.publicContent?.starId + '|' + c.publicContent?.palace));
+  return v3.candidates.length >= known.registered
+    && released.length >= known.released
+    && distinct.size >= known.distinctCells;
+}
 
 function verifyReportPins(pins, readJson) {
   const reports = {};
@@ -286,7 +335,8 @@ export function verifyReconciliation(recon, readText = lfRead, options = {}) {
     || (v3ShaChanged
       ? (wave12.liveV3Artifact.artifactLfSha256 !== pins.v3ReleaseLfSha256
         && wave12.liveV3Artifact.artifactLfSha256 !== sha256Hex(v3Text)
-        && (readText === lfRead || wave12.liveV3Artifact.artifactLfSha256 !== sha256Hex(lfRead(V3_RELEASE_PATH))))
+        && (readText === lfRead || wave12.liveV3Artifact.artifactLfSha256 !== sha256Hex(lfRead(V3_RELEASE_PATH)))
+        && !matchesAcceptedWave12Intermediate(pins, wave12, v3))
       : wave12.liveV3Artifact.artifactLfSha256 !== pins.v3ReleaseLfSha256)) {
     throw new Error('PHASE5D_CENSUS_LINEAGE');
   }

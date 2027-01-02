@@ -24,6 +24,7 @@ import { V3_LIBRARY, deriveV3Release, readV3Inputs } from '../scripts/buildV3Rel
 import {
     P3_FORMATION_PEER_STARS,
     P3_FORMATION_UNIT_IDS,
+    P3_SCOPE009_FORMATION_UNIT_IDS,
     PRIVATE_PUBLIC_TEXT,
     tokenOf,
 } from '../src/knowledge/v3Release/v3Content.js';
@@ -274,10 +275,10 @@ const P8C_HISTORICAL_FORMATION_IDS = Object.freeze([
 const PHASE12C_FORMATION_ID = 'P3:formation:kinh_da_giap_menh:1';
 test('P8C-01: historical 29 + exact Phase12C addition (30/30 registered) map cleanly across source span, detector digest, presentation lifecycle metadata, and release/ledger status (tai_loc_giap_ma:1 held)', () => {
     assert.ok(liveCap, 'live Scope-005/006/007 authority must load');
-    const expectedRegistry = [...P8C_HISTORICAL_FORMATION_IDS, PHASE12C_FORMATION_ID];
+    const expectedRegistry = [...P8C_HISTORICAL_FORMATION_IDS, PHASE12C_FORMATION_ID, ...P3_SCOPE009_FORMATION_UNIT_IDS];
     assert.equal(P8C_HISTORICAL_FORMATION_IDS.length, 29);
-    assert.equal(P3_FORMATION_UNIT_IDS.length, 30);
-    assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 30);
+    assert.equal(P3_FORMATION_UNIT_IDS.length, 37);
+    assert.equal(V3_P3_FORMATION_REGISTRATIONS.length, 37);
     assert.deepEqual(P3_FORMATION_UNIT_IDS, expectedRegistry);
     assert.deepEqual(V3_P3_FORMATION_REGISTRATIONS.map(pin => pin.unitId), expectedRegistry);
     assert.equal(FORMATION_LIFECYCLE_METADATA_23.length, 23);
@@ -365,10 +366,12 @@ test('P8C-01: historical 29 + exact Phase12C addition (30/30 registered) map cle
             assert.equal(meta.cuuGiai.status, 'SOURCE_SUPPORTED_QUALIFIER_HELD_OPEN_CAT_TINH');
         }
         const pubLc = publicFormationLifecycleFor(pin.definitionId);
-        const expectedPubLc = (pin.definitionId === 'FD-P3-06' || pin.definitionId === 'FD-04')
-            ? { ...EXPECTED_PUBLIC_LIFECYCLE_CLEAN, phaCach: 'QUALIFIER_HELD' }
-            : EXPECTED_PUBLIC_LIFECYCLE_CLEAN;
-        assert.deepEqual(pubLc, expectedPubLc, `unexpected publicLifecycle for ${pin.definitionId}`);
+        if (!P3_SCOPE009_FORMATION_UNIT_IDS.includes(pin.unitId)) {
+            const expectedPubLc = (pin.definitionId === 'FD-P3-06' || pin.definitionId === 'FD-04')
+                ? { ...EXPECTED_PUBLIC_LIFECYCLE_CLEAN, phaCach: 'QUALIFIER_HELD' }
+                : EXPECTED_PUBLIC_LIFECYCLE_CLEAN;
+            assert.deepEqual(pubLc, expectedPubLc, `unexpected publicLifecycle for ${pin.definitionId}`);
+        }
         const dtoCheck = validateScope006FourAxisLifecycleDto({
             ...pubLc,
             witnessIds: [`P8C:${pin.definitionId}`],
@@ -388,41 +391,31 @@ test('P8C-01: historical 29 + exact Phase12C addition (30/30 registered) map cle
         assert.ok(ev && art, `missing evaluation/artifact for ${pin.unitId}`);
         assert.equal(ev.checks.integrity, true, pin.unitId);
 
-        if (pin.unitId === 'P3:formation:tai_loc_giap_ma:1') {
-            assert.equal(ev.eligible, false);
-            assert.deepEqual(ev.reasons, ['AI_NO_DECISION']);
-            assert.equal(art.publication, 'withheld');
-            assert.deepEqual(ldg?.aiVerification ?? [], []);
-            withheldIds.push(pin.unitId);
-        } else {
-            assert.equal(ev.eligible, true, `${pin.unitId} should be released`);
-            assert.deepEqual(ev.reasons, []);
-            assert.equal(art.publication, 'released');
-            assert.ok(ldg?.aiVerification?.some((v) => v.decision === 'approved'), `missing ledger approval for ${pin.unitId}`);
-            if (pin.unitId === PHASE12C_FORMATION_ID) {
-                const digest = '5dca0366fc17ab32414b1c025885d26994aa4a0525dd0f224a0806a92ba4cef0';
-                const committed = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'))
-                    .candidates.find(c => c.candidateId === token);
-                assert.equal(committed.publication, 'released');
-                assert.equal(committed.contentDigest, digest);
-                assert.equal(art.contentDigest, digest);
-                assert.equal(ldg.contentDigest, digest);
-                const review = ldg.aiVerification.at(-1);
-                assert.equal(review.decision, 'approved');
-                assert.equal(review.reviewedDigest, digest);
-                assert.equal(review.reportSha256, 'f5040ffa0f1043e9ed78f26bdad74d5ab5429c6834e36dfa941822df78c814b9');
-                const report = fs.readFileSync(path.join(ROOT, review.reportPath), 'utf8').replaceAll('\r\n', '\n');
-                assert.equal(crypto.createHash('sha256').update(report, 'utf8').digest('hex'), review.reportSha256);
-            }
-            releasedIds.push(pin.unitId);
+        assert.equal(ev.eligible, true, `${pin.unitId} should be released`);
+        assert.deepEqual(ev.reasons, []);
+        assert.equal(art.publication, 'released');
+        assert.ok(ldg?.aiVerification?.some((v) => v.decision === 'approved'), `missing ledger approval for ${pin.unitId}`);
+        if (pin.unitId === PHASE12C_FORMATION_ID) {
+            const digest = '5dca0366fc17ab32414b1c025885d26994aa4a0525dd0f224a0806a92ba4cef0';
+            const committed = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'))
+                .candidates.find(c => c.candidateId === token);
+            assert.equal(committed.publication, 'released');
+            assert.equal(committed.contentDigest, digest);
+            assert.equal(art.contentDigest, digest);
+            assert.equal(ldg.contentDigest, digest);
+            const review = ldg.aiVerification.at(-1);
+            assert.equal(review.decision, 'approved');
+            assert.equal(review.reviewedDigest, digest);
+            assert.equal(review.reportSha256, 'f5040ffa0f1043e9ed78f26bdad74d5ab5429c6834e36dfa941822df78c814b9');
+            const report = fs.readFileSync(path.join(ROOT, review.reportPath), 'utf8').replaceAll('\r\n', '\n');
+            assert.equal(crypto.createHash('sha256').update(report, 'utf8').digest('hex'), review.reportSha256);
         }
+        releasedIds.push(pin.unitId);
     }
 
-    const held = 'P3:formation:tai_loc_giap_ma:1';
-    assert.deepEqual(withheldIds, [held]);
-    assert.equal(releasedIds.length, 29);
-    assert.deepEqual(releasedIds.filter(id => id !== PHASE12C_FORMATION_ID), P8C_HISTORICAL_FORMATION_IDS.filter(id => id !== held));
-    assert.deepEqual(releasedIds, expectedRegistry.filter(id => id !== held));
+    assert.deepEqual(withheldIds, []);
+    assert.equal(releasedIds.length, 37);
+    assert.deepEqual(releasedIds, expectedRegistry);
 
     // Verify all 7 newly wired W12 metadata entries carry governance locks & exact disk passage digests
     assert.deepEqual(FORMATION_LIFECYCLE_METADATA_W12_7.map((e) => e.definitionId), [...NEWLY_WIRED_W12_7_DEF_IDS]);
@@ -761,8 +754,8 @@ test('P8C-05: live HTTP public boundary checks (P3 positives/negatives, legacy /
         );
     }
 
-    // Honestly withheld tai_loc_giap_ma:1 must stay unserved over live HTTP
-    const heldResp = await fetch(`${base}/api/released-interpretations/v3`, {
+    // Scope-009 Carbon-High-approved tai_loc_giap_ma:1 now serves cleanly on its positive witness over HTTP
+    const taiLocResp = await fetch(`${base}/api/released-interpretations/v3`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
@@ -770,12 +763,12 @@ test('P8C-05: live HTTP public boundary checks (P3 positives/negatives, legacy /
             selection: { starId: 'thien_ma', palaceId: 'menh' },
         }),
     });
-    assert.equal(heldResp.status, 200);
-    const heldBody = await heldResp.json();
+    assert.equal(taiLocResp.status, 200);
+    const taiLocBody = await taiLocResp.json();
     assert.equal(
-        heldBody.interpretations.some((i) => i.regime === 'formation_peer' && i.formationId === 'tai-loc-giap-ma'),
-        false,
-        'withheld tai_loc_giap_ma:1 must never be served over HTTP',
+        taiLocBody.interpretations.some((i) => i.regime === 'formation_peer' && i.formationId === 'tai-loc-giap-ma'),
+        true,
+        'Scope-009 approved tai_loc_giap_ma:1 should serve on its positive witness over HTTP',
     );
 
     // 2. Legacy /api/combinations and /api/combinations/match redaction

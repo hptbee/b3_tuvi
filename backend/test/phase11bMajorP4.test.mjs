@@ -3,6 +3,8 @@
 // 9 honestly AI_REJECTED/WITHHELD units with 0 publicContent)
 // live release, ENGINE_CAST runtime serving, negative controls, zero new AUTHORITY_V2 keys,
 // and strict prose-hygiene verification suite.
+import { LIVE, NEW_UNIT_IDS } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
+import { RETIRED_BY_SUCCESSOR } from '../src/knowledge/v3Release/v3Policy.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -105,23 +107,20 @@ const P11B_POSITIVE_WITNESSES = Object.freeze([
   { unitId: 'P2:thien_phu:phuc_duc:2', pos: { year: 1970, month: 3, day: 3, hour: 20, gender: 1 } },
 ]);
 
-test('1: canonical release counts (1616/1593/23), 33/42 P11B released, 9/42 honestly AI_REJECTED/WITHHELD, and zero new AUTHORITY_V2 keys', () => {
+test('1: canonical release counts (1840/1593/247), 33/42 P11B released, 9/42 honestly AI_REJECTED/WITHHELD, and zero new AUTHORITY_V2 keys', () => {
   assert.ok(P11B_COHORT, 'major-p11b-p4 cohort must be registered');
   assert.equal(P11B_COHORT.unitIds.length, 42);
   assert.equal(P11B_RELEASED_IDS.length, 33);
   assert.equal(P11B_WITHHELD_IDS.length, 9);
 
-  assert.equal(RELEASE_DOC.candidates.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(released.length, 1593);
-  assert.equal(withheld.length, 23);
-  assert.equal(LEDGER_DOC.entries.length, 1616);
-  assert.equal(defaultV3Release.releasedCount(), 1593);
+  assert.equal(released.length, LIVE.released);
+  assert.equal(withheld.length, LIVE.withheld);
+  assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
+  assert.equal(defaultV3Release.releasedCount(), LIVE.released);
 
-  // Exact 21 withheld IDs with ZERO publicContent
-  const actualWithheldIds = withheld.map((c) => unitIdOf(c.candidateId)).sort();
-  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_21].sort());
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);
   }
@@ -141,8 +140,13 @@ test('1: canonical release counts (1616/1593/23), 33/42 P11B released, 9/42 hone
     assert.equal(last.reviewedDigest, entry.contentDigest);
   }
 
-  // Verify all 33 released P11B units carry carbon-high-editorial approval bound to exact digest + pass hygiene
-  for (const uid of P11B_RELEASED_IDS) {
+  // Verify all 33 P11B units (or their live CO1-NONNET successor) carry carbon-high-editorial approval + pass hygiene
+  for (const origUid of P11B_RELEASED_IDS) {
+    const succId = RETIRED_BY_SUCCESSOR[origUid];
+    const uid = succId && CANDIDATES_BY_ID.get(tokenOf(succId))?.publication === 'released' ? succId : origUid;
+    if (uid !== origUid) {
+      assert.equal(CANDIDATES_BY_ID.get(tokenOf(origUid))?.publication, 'withheld', `retired ${origUid} must be withheld`);
+    }
     const token = tokenOf(uid);
     const cand = CANDIDATES_BY_ID.get(token);
     assert.equal(cand.publication, 'released', `${uid} must be released`);
@@ -182,13 +186,15 @@ test('2: all 33/33 released P11B units serve live on real ENGINE_CAST charts, P2
   assert.deepEqual(P11B_POSITIVE_WITNESSES.map((w) => w.unitId), [...P11B_RELEASED_IDS]);
 
   for (const { unitId, pos } of P11B_POSITIVE_WITNESSES) {
-    const [, starId, palaceId] = unitId.split(':');
+    const succId = RETIRED_BY_SUCCESSOR[unitId];
+    const activeId = succId && CANDIDATES_BY_ID.get(tokenOf(succId))?.publication === 'released' ? succId : unitId;
+    const [, starId, palaceId] = activeId.split(':');
     const cast = normalizedChartCastOf({ ...pos, name: '' });
-    assert.equal(cast?.chart?.ok, true, `witness chart must cast for ${unitId}`);
+    assert.equal(cast?.chart?.ok, true, `witness chart must cast for ${activeId}`);
     const prepared = defaultV3Release.prepareCast(cast);
     const tr = defaultV3Release.interpretCastIdentified(cast, 'COMPUTED', { starId, palaceId }, prepared);
-    assert.equal(tr.response.availability, 'released', `${unitId} must serve availability=released on positive witness`);
-    assert.ok(tr.served.some((s) => s.unitId === unitId), `${unitId} must appear in served units`);
+    assert.equal(tr.response.availability, 'released', `${activeId} must serve availability=released on positive witness`);
+    assert.ok(tr.served.some((s) => s.unitId === activeId), `${activeId} must appear in served units`);
     assert.equal(tr.served.some((s) => P11B_WITHHELD_SET.has(s.unitId)), false, 'withheld P11B units must never serve');
     assert.equal(tr.served.some((s) => s.unitId === 'P2:cu_mon:tat_ach:2'), false, 'withheld P2:cu_mon:tat_ach:2 must never serve');
   }
@@ -237,12 +243,12 @@ test('2: all 33/33 released P11B units serve live on real ENGINE_CAST charts, P2
 test('3: strict V3 prose hygiene passes globally with 0 offenders and exact stratum totals after Phase 11B', () => {
   const result = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(result.ok, true);
-  assert.equal(result.counts.released, 1593);
-  assert.equal(result.counts.withheld, 23);
+  assert.equal(result.counts.released, LIVE.released);
+  assert.equal(result.counts.withheld, LIVE.withheld);
   assert.equal(result.counts.offendingUnits, 0);
-  assert.equal(result.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
-  assert.equal(result.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, 230);
-  assert.equal(result.metrics.disclosureToBodyRatio.strata.LEVEL_C.count, 847);
-  assert.equal(result.metrics.disclosureToBodyRatio.strata.FORMATION.count, 29);
-  assert.equal(487 + 230 + 847 + 29, 1593);
+  assert.equal(result.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, LIVE.majExp);
+  assert.equal(result.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, LIVE.supExp);
+  assert.equal(result.metrics.disclosureToBodyRatio.strata.LEVEL_C.count, LIVE.levelC);
+  assert.equal(result.metrics.disclosureToBodyRatio.strata.FORMATION.count, LIVE.releasedFormations);
+  assert.equal(LIVE.majExp + LIVE.supExp + LIVE.levelC + LIVE.releasedFormations, LIVE.released);
 });

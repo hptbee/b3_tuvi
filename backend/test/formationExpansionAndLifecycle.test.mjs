@@ -779,12 +779,10 @@ test('formation-master-inventory.v1.json reconciles 92 formations, 10 RELEASED, 
         .filter((x) => x.unitId.startsWith('P3:'));
     assert.deepEqual(v3P3.map(x => x.unitId).sort(), [...P3_FORMATION_UNIT_IDS].sort());
     const liveReleased = v3P3.filter((x) => x.publication === 'released');
-    // The prior 28 released units at 6b8387a0 were unchanged by Phase 12C (f87d22b4),
-    // which registered and independently approved W3-W1-COMBO_58. Preserve that
-    // historical subset while checking the one exact additional live release.
+    // All 37 registered P3 formations (28 historical + Phase 12C combo_58 + 8 Scope-009 Carbon-High-approved formations) are RELEASED.
     const phase12c = 'P3:formation:kinh_da_giap_menh:1';
-    assert.equal(liveReleased.filter(x => x.unitId !== phase12c).length, 28);
-    assert.equal(liveReleased.length, 29);
+    assert.equal(liveReleased.filter(x => x.unitId !== phase12c).length, 36);
+    assert.equal(liveReleased.length, 37);
     const candidate = rel.candidates.find(c => c.candidateId === tokenOf(phase12c));
     assert.equal(candidate.publication, 'released');
     assert.equal(candidate.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[tokenOf(phase12c)]);
@@ -793,7 +791,7 @@ test('formation-master-inventory.v1.json reconciles 92 formations, 10 RELEASED, 
     assert.equal(entry.contentDigest, candidate.contentDigest);
     assert.equal(entry.aiVerification.at(-1).decision, 'approved');
     assert.equal(entry.aiVerification.at(-1).reviewedDigest, candidate.contentDigest);
-    assert.deepEqual(v3P3.filter((x) => x.publication === 'withheld').map((x) => x.unitId), ['P3:formation:tai_loc_giap_ma:1']);
+    assert.deepEqual(v3P3.filter((x) => x.publication === 'withheld').map((x) => x.unitId), []);
 
     const c55 = inv.formations.find((e) => e.canonicalId === 'combo_55');
     assert.equal(c55.releaseStatus, 'RELEASED');
