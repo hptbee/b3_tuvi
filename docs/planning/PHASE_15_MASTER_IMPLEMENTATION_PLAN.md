@@ -1,7 +1,7 @@
 # B3 Tử Vi — Phase 15 Master Implementation Plan
 
 - plan_id: phase-15-master-implementation-plan
-- version: 1
+- version: 2
 - risk: HIGH
 - size: XL
 
@@ -23,7 +23,7 @@
 ### P15B07-01: Batch 7 — top 50 current development coverage and root causes
 - depends_on: []
 - reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
-- scope: docs/planning/phase15/coverage-evidence.md, scripts/evaluation/phase15CoverageDiagnostic.mjs
+- scope: docs/planning/phase15/coverage-evidence.md, docs/planning/phase15/coverage-baseline.aggregate.json, docs/planning/phase15/coverage-top50-probe.aggregate.json, scripts/evaluation/phase13EvalWorker.mjs, scripts/evaluation/phase15TetCoverage.mjs, scripts/evaluation/phase15TetCoverageReducer.mjs, backend/test/phase15TetCoverageReducer.test.mjs
 - watched_paths: scripts/evaluation/phase13EvalWorker.mjs, docs/planning/phase14/PHASE_14_DOT_HANDOFF_RECONCILIATION.md
 - interfaces:
   - Produces: 50 investigated cells or explicit measured population; no claimed hypothetical gain.
@@ -33,13 +33,13 @@
 - acceptance_criteria:
   - AC1: Exact denominator, top50 deterministic ranking (or available cells), new-vs-historical segregation, privacy-safe per-group overlap and confirmed root-cause/unknown classes; technical fixes linked to specific repro.
 - verification: Targeted diagnostic/aggregation tests and actual development receipt
-- status: IN_PROGRESS
-- evidence: Pending scoped execution (no false PASS).
+- status: DONE_SCOPED
+- evidence: 50/50 representative traces, 55 exact released digest joins, 1,472/2,662 NE top50, reusable strict diagnostic 8/8; coverage-evidence.md and aggregate receipts.
 
 ### P15B07-02: Batch 7 — verify and correct demonstrated runtime root causes
 - depends_on: []
 - reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
-- scope: backend/src/knowledge, backend/test, docs/planning/phase15/runtime-evidence.md
+- scope: backend/src/knowledge/v3Release/v3Runtime.js, backend/test/v3PreparedCastBinding.test.mjs, docs/planning/phase15/runtime-prepared-cast-binding.md
 - watched_paths: docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md, backend/src/knowledge/v3Release
 - interfaces:
   - Produces: Confirmed and corrected root causes, zero fabricated MATCH.
@@ -49,8 +49,8 @@
 - acceptance_criteria:
   - AC1: Positive, negative, near-miss and unknown controls; exact affected release parity; no unproven runtime defect claims.
 - verification: Changed-scope Node tests, actual entry-point where relevant
-- status: IN_PROGRESS
-- evidence: Pending scoped execution (no false PASS).
+- status: DONE_SCOPED
+- evidence: Prepared-cast binding fixed; nested mutation finding closed; real 5/5 and independent 4/4; combined caller 1/1. runtime-prepared-cast-binding.md.
 
 ### P15B08-01: Batch 8 — directly supported nonduplicate major combinations
 - depends_on: []
@@ -65,8 +65,8 @@
 - acceptance_criteria:
   - AC1: Inventory and exact direct clauses, positive/negative/near-miss; blocked if source or official review absent.
 - verification: Source/predicate boundary and duplicate audit
-- status: IN_PROGRESS
-- evidence: Pending scoped execution (no false PASS).
+- status: DONE_RESEARCH / BLOCKED_ACTIVATION
+- evidence: 24 pairs 48 seats, 144 directional metadata joins, J3:562 1 conditional draft and 294 casts/9 selected. Exact source family/compound/KONG admission pending. major-combinations.md.
 
 ### P15B09-01: Batch 9 — female and cross-palace reasoning
 - depends_on: []
@@ -81,13 +81,13 @@
 - acceptance_criteria:
   - AC1: Exact gender/brightness/host/peers and source bounds; drafts only with substantive support; do not duplicate Phase14 tasks.
 - verification: Selected witnesses and source fidelity checks
-- status: IN_PROGRESS
-- evidence: Pending scoped execution (no false PASS).
+- status: DONE_RESEARCH / BLOCKED_ACTIVATION
+- evidence: 3F residual, two conditional drafts for existing research IDs; 12 anchors/16 controls. Exact edition/gender/grade/peer adjudication pending. female-multipalace.md.
 
 ### P15B10-01: Batch 10 — formation topology and evaluator
 - depends_on: []
 - reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
-- scope: docs/planning/phase15/formation-interactions.md, backend/src/knowledge/semantics/formationsV3, backend/test
+- scope: docs/planning/phase15/formation-interactions.md, backend/src/knowledge/semantics/formationsV3/chartFacts.js, backend/src/knowledge/semantics/formationsV3/evaluate.js, backend/src/knowledge/semantics/formationsV3/catalogW1Ext.js, backend/private/formationsV3Ext/evaluateExt.js, backend/test/formationsV3Boundary.test.mjs, backend/test/formationsV3Peers.test.mjs
 - watched_paths: docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md, backend/src/knowledge/semantics/formationsV3
 - interfaces:
   - Produces: Technical fixes with verified effect; no authority expansion.
@@ -97,13 +97,13 @@
 - acceptance_criteria:
   - AC1: Rotation/opposite/partial/unknown/nearmiss and current released behavior unchanged except proven error.
 - verification: Focused formation evaluator regression and relevant actual witnesses
-- status: IN_PROGRESS
-- evidence: Pending scoped execution (no false PASS).
+- status: DONE_SCOPED
+- evidence: Three technical fixes, 20 distinct targeted tests, 108 nested matrix, 12 rotations. Five held formations remain Anti-owned. formation-interactions.md.
 
 ### P15B11-01: Batch 11 — star interaction and natal Tứ Hóa
 - depends_on: [P15B10-01]
 - reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
-- scope: docs/planning/phase15/star-interactions.md
+- scope: docs/planning/phase15/formation-interactions.md
 - watched_paths: docs/knowledge/research, backend/src/knowledge/semantics
 - interfaces:
   - Produces: New source-supported proposals, no guessed coverage.
@@ -113,13 +113,13 @@
 - acceptance_criteria:
   - AC1: Source identity and exact scope; interaction precedence/unknowns; preserve existing release.
 - verification: Targeted interaction controls / source review
-- status: IN_PROGRESS
-- evidence: Pending scoped execution (no false PASS).
+- status: DONE_RESEARCH / BLOCKED_ACTIVATION
+- evidence: 36/40 unanimous, four disputes preserved. One source-supported conditional Thái Âm/Hóa Kỵ proposition and bounded structural controls; contextual authority remains pending. formation-interactions.md.
 
 ### P15B12-01: Batch 12 — matched Tết development outcome
 - depends_on: [P15B07-01, P15B07-02, P15B10-01]
 - reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
-- scope: docs/planning/phase15/tet-comparison.md
+- scope: docs/planning/phase15/tet-comparison.md, docs/planning/phase15/tet-matched-vector-comparison.aggregate.json
 - watched_paths: scripts/evaluation, docs/engineering/release-preparation/phase13l-final-evaluation
 - interfaces:
   - Produces: Available matched development deltas, actual vs hypothetical separate.
@@ -129,8 +129,8 @@
 - acceptance_criteria:
   - AC1: Measure actual before/after only if dependent code changes serving, report raw losses/errors and no-regression explicitly.
 - verification: Bounded same-population run or justified reuse; exact group reconciliation
-- status: IN_PROGRESS
-- evidence: Pending scoped execution (no false PASS).
+- status: DONE_SCOPED
+- evidence: Exact immutable base and clean candidate e32c1aa5: all six ordered digest checks equal per 624+96; 10,080 major slots zero transitions; seven distinct major-empty, one Tier1-empty unchanged; actual new gain 0. tet-comparison.md.
 
 ### P15B13-01: Batch 13 — edition conflicts and proposed adjudication
 - depends_on: []
@@ -145,8 +145,8 @@
 - acceptance_criteria:
   - AC1: Exact pinned edition/locator/digest, genealogy, conflict, condition, proposed ruling and source authentication status; no duplicate IDs.
 - verification: Independent evidence and editorial fidelity review
-- status: IN_PROGRESS
-- evidence: Pending scoped execution (no false PASS).
+- status: DONE_RESEARCH / BLOCKED_ACTIVATION
+- evidence: REVISIONS-92 accepted no duplicate; two field-only proposals with exact field digests; Cự–Cơ Nô Bộc source proposal, source/QA/editorial gate. source-adjudication.md.
 
 ### P15B14-01: Batch 14 — integrate, independent review and fixes
 - depends_on: [P15B07-01, P15B07-02, P15B08-01, P15B09-01, P15B10-01, P15B11-01, P15B12-01, P15B13-01]
@@ -161,5 +161,9 @@
 - acceptance_criteria:
   - AC1: All feasible tasks done or exact blocker; test counts/heads, accepted delta and risk handoff; maintain one draft PR.
 - verification: B3 plan/evidence/verify/ledger, git diff, docs links, relevant focused tests
-- status: IN_PROGRESS
-- evidence: Pending scoped execution (no false PASS).
+- status: DONE_SCOPED_DRAFT
+- evidence: Independent technical, source, security, performance review; exact engine + diagnostic B3 VERIFY_VALID/LEDGER_GATE_PASS; handoff; latest accepted main checked, no release or merge. HANDOFF.md.
+
+## Scope terminal verdict
+
+All nine logical tasks across eight batches received actual scoped work. Five implementation/measurement/integration tasks completed in draft; four research tasks completed evidence and drafts but remain activation-blocked (P15B08-01, B09-01, B11-01, B13-01). No unstarted independent task in the bounded campaign. Actual four engine correctness fixes, eight diagnostic tests, source review and matched development parity. No new registered, approved, released or served units, no asserted cross-school or source permission. The full release gates are deliberately not run or waived. See [handoff](phase15/HANDOFF.md).

@@ -1,0 +1,677 @@
+{
+  "schema": "dot.phase15.tet-matched-vector-comparison/1",
+  "baselineHead": "585f53ecf7625bd0a04be4ddea8ce9fc7e72b8a9",
+  "candidateHead": "e32c1aa5f494d437a46a0542a3451a3b0c4340dc",
+  "candidateTree": "2fd52213b568dbf115094ff6cedf56497eaedb1f",
+  "candidateProvenance": {
+    "releasedCount": 1655,
+    "activeDecisions": 86,
+    "warmSucceeded": true,
+    "readinessStatus": "ready",
+    "bootDiagnostics": [],
+    "artifactSha256Lf": "0de19b1455a28bf7ee4a79d34d5faac66fa63c3219b0d84fb4d7e01a3a153b13",
+    "ledgerSha256Lf": "bf40d209fe9218a8ae42e591069a81541948f66874668bd6a4fa33ea7f2ad4c6",
+    "historicalTetSha256Lf": "fc6f525153284612e1c21fc48a8af1e3dfd539d3fa39261b817b7911dce8570a",
+    "historicalTetDigest": "df44f0b720127b1bf047c2790ae0f781f4247e45c1909a12421eb9fc69d2c8e1",
+    "workerSha256Lf": "ce722e9c68686594ed10cbf1fbdb7db4a4a03a95f991f669b97d96622331bf56",
+    "reducerSha256Lf": "0fd8b20dbe23ff12e65b33a4e40829e265a9c3da3c0410dff844154d6cc0a4ae",
+    "cliSha256Lf": "f690ecdbce609694991c11b2a549bca0f72e4433c8bffb7ffb4c326bf667a60f",
+    "snapshotStartEndIdentical": true,
+    "cleanTrackedAndNonIgnoredUntrackedAtBothEnds": true
+  },
+  "baselineQualification": "Immutable accepted checkout clean before/after; old worker READY counts 1655/86 and all 10080 COMPLETE major selections; independent top50 exact warm readiness; old handshake lacked individual warm metadata. Additional bounded run captures exact aligned vectors only, no holdout.",
+  "scope": "TET2027_NONHOLDOUT_ONLY; major outcome, palace index, ordered synthetic input/member and Tier1/Tier1A vectors. Not served-prose or per-member Thân-host identity diff, not deployment/performance parity.",
+  "baselineVectorLogSha256": "939a11a723c08b098d36c66e3f3a5857f8dbaa5b4d12438df39fa98147fc1363",
+  "baselineDigestJsonSha256": "e9693da5ecf7dea361a2c1f1ca3c68b9526e90dedd422a3dfaabaab6adf6a8a5",
+  "candidateRawAggregateSha256": "87c8eaa29ad93123e4708d33c0492ec5ad762c44e07a77ec5366fe7faff01cec",
+  "results": [
+    {
+      "label": "priority",
+      "inputs": 624,
+      "slots": 8736,
+      "outcomeCounts": [
+        1680,
+        400,
+        38,
+        130,
+        212,
+        3614,
+        2662,
+        0,
+        0
+      ],
+      "allSixDigestsEqual": true,
+      "baselineVectorDigests": {
+        "encoding": "raw-major-u8-and-tier-u16le/1",
+        "outcomeSha256": "dc7edba72ef7d49f35730384abc4e5d14df36e9f1802dd5b79dc84b35c4b2374",
+        "palaceIndexSha256": "6e29d7e032c4470d796b9e269f8ecb7064df498136713a8bcafdc0935602e2a0",
+        "tier1BitmaskSha256": "75e2256f1c75dc1c272943e6987c61cc40b57161d56ced052b18bfcd1a851aa5",
+        "tier1ABitmaskSha256": "c0d720a33ad705005e682008dfd8b3cdaf17ebf86c1a76e635068c3a4cf85203",
+        "memberOrderSha256": "0a812ff7b123b2f7cbb01f5fd05a1c9c9649ac345530773dd9e907b7744b46d1",
+        "orderedSyntheticInputSha256": "1fce1d1a8b7228563d658787c1e5dfe1d8c5fda5993effe937fdddbd2362cb21"
+      },
+      "candidateVectorDigests": {
+        "encoding": "raw-major-u8-and-tier-u16le/1",
+        "outcomeSha256": "dc7edba72ef7d49f35730384abc4e5d14df36e9f1802dd5b79dc84b35c4b2374",
+        "palaceIndexSha256": "6e29d7e032c4470d796b9e269f8ecb7064df498136713a8bcafdc0935602e2a0",
+        "tier1BitmaskSha256": "75e2256f1c75dc1c272943e6987c61cc40b57161d56ced052b18bfcd1a851aa5",
+        "tier1ABitmaskSha256": "c0d720a33ad705005e682008dfd8b3cdaf17ebf86c1a76e635068c3a4cf85203",
+        "memberOrderSha256": "0a812ff7b123b2f7cbb01f5fd05a1c9c9649ac345530773dd9e907b7744b46d1",
+        "orderedSyntheticInputSha256": "1fce1d1a8b7228563d658787c1e5dfe1d8c5fda5993effe937fdddbd2362cb21"
+      },
+      "groupCounts": {
+        "reporting": 338,
+        "canonical": 312,
+        "femaleReporting": 169,
+        "maleReporting": 169,
+        "emptyMajorAll": 7,
+        "emptyMajorAny": 7,
+        "emptyTier1All": 1,
+        "emptyTier1Any": 1,
+        "memberMajorVectorDisagreement": 0,
+        "memberTierVectorDisagreement": 0,
+        "femaleEmptyMajorAll": 3,
+        "femaleEmptyMajorAny": 3,
+        "maleEmptyMajorAll": 4,
+        "maleEmptyMajorAny": 4,
+        "femaleEmptyTier1All": 1,
+        "femaleEmptyTier1Any": 1,
+        "maleEmptyTier1All": 0,
+        "maleEmptyTier1Any": 0,
+        "fourTier1GroupsAny": 5,
+        "fourTier1GroupsAll": 5,
+        "fourTier1AGroupsAny": 0,
+        "fourTier1AGroupsAll": 0,
+        "hist15Seen": 15,
+        "hist15StillEmptyAll": 7,
+        "hist15StillEmptyAny": 7,
+        "hist15LiftedAll": 8,
+        "hist15LiftedAny": 8,
+        "hist15EmptyFemaleInputs": 4,
+        "hist15EmptyMaleInputs": 6
+      },
+      "gender": {
+        "female": {
+          "inputs": 312,
+          "codes": [
+            860,
+            200,
+            20,
+            56,
+            118,
+            1782,
+            1332,
+            0,
+            0
+          ],
+          "emptyMajor": 4,
+          "emptyTier1": 2,
+          "tier1Sum": 1676,
+          "tier1ASum": 790,
+          "fourTier1": 4,
+          "fourTier1A": 0,
+          "thanTier1": 142,
+          "thanTier1A": 64
+        },
+        "male": {
+          "inputs": 312,
+          "codes": [
+            820,
+            200,
+            18,
+            74,
+            94,
+            1832,
+            1330,
+            0,
+            0
+          ],
+          "emptyMajor": 6,
+          "emptyTier1": 0,
+          "tier1Sum": 1708,
+          "tier1ASum": 752,
+          "fourTier1": 6,
+          "fourTier1A": 0,
+          "thanTier1": 190,
+          "thanTier1A": 54
+        }
+      },
+      "host": {
+        "menh": {
+          "inputs": 104,
+          "tier1": 82,
+          "tier1A": 10,
+          "femaleInputs": 52,
+          "femaleTier1": 46,
+          "femaleTier1A": 6,
+          "reportingGroups": 78,
+          "femaleReportingGroups": 39,
+          "tier1GroupsAny": 56,
+          "tier1GroupsAll": 56,
+          "tier1AGroupsAny": 10,
+          "tier1AGroupsAll": 10,
+          "femaleTier1GroupsAny": 33,
+          "femaleTier1GroupsAll": 33,
+          "femaleTier1AGroupsAny": 6,
+          "femaleTier1AGroupsAll": 6
+        },
+        "phuc_duc": {
+          "inputs": 104,
+          "tier1": 60,
+          "tier1A": 28,
+          "femaleInputs": 52,
+          "femaleTier1": 20,
+          "femaleTier1A": 16,
+          "reportingGroups": 52,
+          "femaleReportingGroups": 26,
+          "tier1GroupsAny": 30,
+          "tier1GroupsAll": 30,
+          "tier1AGroupsAny": 14,
+          "tier1AGroupsAll": 14,
+          "femaleTier1GroupsAny": 10,
+          "femaleTier1GroupsAll": 10,
+          "femaleTier1AGroupsAny": 8,
+          "femaleTier1AGroupsAll": 8
+        },
+        "quan_loc": {
+          "inputs": 104,
+          "tier1": 34,
+          "tier1A": 20,
+          "femaleInputs": 52,
+          "femaleTier1": 10,
+          "femaleTier1A": 10,
+          "reportingGroups": 52,
+          "femaleReportingGroups": 26,
+          "tier1GroupsAny": 17,
+          "tier1GroupsAll": 17,
+          "tier1AGroupsAny": 10,
+          "tier1AGroupsAll": 10,
+          "femaleTier1GroupsAny": 5,
+          "femaleTier1GroupsAll": 5,
+          "femaleTier1AGroupsAny": 5,
+          "femaleTier1AGroupsAll": 5
+        },
+        "thien_di": {
+          "inputs": 104,
+          "tier1": 40,
+          "tier1A": 16,
+          "femaleInputs": 52,
+          "femaleTier1": 14,
+          "femaleTier1A": 8,
+          "reportingGroups": 52,
+          "femaleReportingGroups": 26,
+          "tier1GroupsAny": 20,
+          "tier1GroupsAll": 20,
+          "tier1AGroupsAny": 8,
+          "tier1AGroupsAll": 8,
+          "femaleTier1GroupsAny": 7,
+          "femaleTier1GroupsAll": 7,
+          "femaleTier1AGroupsAny": 4,
+          "femaleTier1AGroupsAll": 4
+        },
+        "tai_bach": {
+          "inputs": 104,
+          "tier1": 80,
+          "tier1A": 24,
+          "femaleInputs": 52,
+          "femaleTier1": 36,
+          "femaleTier1A": 14,
+          "reportingGroups": 52,
+          "femaleReportingGroups": 26,
+          "tier1GroupsAny": 40,
+          "tier1GroupsAll": 40,
+          "tier1AGroupsAny": 12,
+          "tier1AGroupsAll": 12,
+          "femaleTier1GroupsAny": 18,
+          "femaleTier1GroupsAll": 18,
+          "femaleTier1AGroupsAny": 7,
+          "femaleTier1AGroupsAll": 7
+        },
+        "phu_the": {
+          "inputs": 104,
+          "tier1": 36,
+          "tier1A": 20,
+          "femaleInputs": 52,
+          "femaleTier1": 16,
+          "femaleTier1A": 10,
+          "reportingGroups": 52,
+          "femaleReportingGroups": 26,
+          "tier1GroupsAny": 18,
+          "tier1GroupsAll": 18,
+          "tier1AGroupsAny": 10,
+          "tier1AGroupsAll": 10,
+          "femaleTier1GroupsAny": 8,
+          "femaleTier1GroupsAll": 8,
+          "femaleTier1AGroupsAny": 5,
+          "femaleTier1AGroupsAll": 5
+        }
+      },
+      "palace": {
+        "menh": {
+          "tier1": 426,
+          "tier1A": 150,
+          "femaleTier1": 246,
+          "femaleTier1A": 90
+        },
+        "phu_mau": {
+          "tier1": 188,
+          "tier1A": 96,
+          "femaleTier1": 108,
+          "femaleTier1A": 54
+        },
+        "phuc_duc": {
+          "tier1": 322,
+          "tier1A": 116,
+          "femaleTier1": 110,
+          "femaleTier1A": 46
+        },
+        "dien_trach": {
+          "tier1": 206,
+          "tier1A": 116,
+          "femaleTier1": 104,
+          "femaleTier1A": 58
+        },
+        "quan_loc": {
+          "tier1": 220,
+          "tier1A": 140,
+          "femaleTier1": 106,
+          "femaleTier1A": 78
+        },
+        "no_boc": {
+          "tier1": 308,
+          "tier1A": 154,
+          "femaleTier1": 150,
+          "femaleTier1A": 70
+        },
+        "thien_di": {
+          "tier1": 322,
+          "tier1A": 170,
+          "femaleTier1": 150,
+          "femaleTier1A": 78
+        },
+        "tat_ach": {
+          "tier1": 364,
+          "tier1A": 184,
+          "femaleTier1": 180,
+          "femaleTier1A": 96
+        },
+        "tai_bach": {
+          "tier1": 274,
+          "tier1A": 110,
+          "femaleTier1": 140,
+          "femaleTier1A": 66
+        },
+        "tu_tuc": {
+          "tier1": 352,
+          "tier1A": 48,
+          "femaleTier1": 176,
+          "femaleTier1A": 24
+        },
+        "phu_the": {
+          "tier1": 202,
+          "tier1A": 154,
+          "femaleTier1": 106,
+          "femaleTier1A": 80
+        },
+        "huynh_de": {
+          "tier1": 200,
+          "tier1A": 104,
+          "femaleTier1": 100,
+          "femaleTier1A": 50
+        }
+      },
+      "traceStatusCounts": {
+        "COMPLETE": 8736
+      },
+      "majorOutcomeTransitions": 0,
+      "rawCleanLosses": 0,
+      "tierMaskTransitions": 0,
+      "palaceIndexDrift": 0
+    },
+    {
+      "label": "controls",
+      "inputs": 96,
+      "slots": 1344,
+      "outcomeCounts": [
+        246,
+        44,
+        4,
+        16,
+        26,
+        602,
+        406,
+        0,
+        0
+      ],
+      "allSixDigestsEqual": true,
+      "baselineVectorDigests": {
+        "encoding": "raw-major-u8-and-tier-u16le/1",
+        "outcomeSha256": "5cb46e38ea6fde7089af99e80cbe25eaddcb6ddb81b6a0bbe61ce6d743aec082",
+        "palaceIndexSha256": "2e2f744815ffdf7167e1d8c975894575ee9a8634fdd04f21e8329fecef4f5194",
+        "tier1BitmaskSha256": "589e8fb3e05ed8efa23f04f20c55a08c445d121ad8b12d4a2200c5064aa03d59",
+        "tier1ABitmaskSha256": "f1a3ebc20ca5c425e3815cdff0f1b5583743462566b46b1ab45e3a8d9382bad9",
+        "memberOrderSha256": "2a19696915376b1d8c94a30f1339bbda58d66b0512742547e09c1ba52c2e1cbc",
+        "orderedSyntheticInputSha256": "e994c4ce160618f963323505ddd5e9c2d920f7c756f39205091faa4d60274bf4"
+      },
+      "candidateVectorDigests": {
+        "encoding": "raw-major-u8-and-tier-u16le/1",
+        "outcomeSha256": "5cb46e38ea6fde7089af99e80cbe25eaddcb6ddb81b6a0bbe61ce6d743aec082",
+        "palaceIndexSha256": "2e2f744815ffdf7167e1d8c975894575ee9a8634fdd04f21e8329fecef4f5194",
+        "tier1BitmaskSha256": "589e8fb3e05ed8efa23f04f20c55a08c445d121ad8b12d4a2200c5064aa03d59",
+        "tier1ABitmaskSha256": "f1a3ebc20ca5c425e3815cdff0f1b5583743462566b46b1ab45e3a8d9382bad9",
+        "memberOrderSha256": "2a19696915376b1d8c94a30f1339bbda58d66b0512742547e09c1ba52c2e1cbc",
+        "orderedSyntheticInputSha256": "e994c4ce160618f963323505ddd5e9c2d920f7c756f39205091faa4d60274bf4"
+      },
+      "groupCounts": {
+        "reporting": 52,
+        "canonical": 48,
+        "femaleReporting": 26,
+        "maleReporting": 26,
+        "emptyMajorAll": 0,
+        "emptyMajorAny": 0,
+        "emptyTier1All": 1,
+        "emptyTier1Any": 1,
+        "memberMajorVectorDisagreement": 0,
+        "memberTierVectorDisagreement": 0,
+        "femaleEmptyMajorAll": 0,
+        "femaleEmptyMajorAny": 0,
+        "maleEmptyMajorAll": 0,
+        "maleEmptyMajorAny": 0,
+        "femaleEmptyTier1All": 1,
+        "femaleEmptyTier1Any": 1,
+        "maleEmptyTier1All": 0,
+        "maleEmptyTier1Any": 0,
+        "fourTier1GroupsAny": 1,
+        "fourTier1GroupsAll": 1,
+        "fourTier1AGroupsAny": 0,
+        "fourTier1AGroupsAll": 0,
+        "hist15Seen": 0,
+        "hist15StillEmptyAll": 0,
+        "hist15StillEmptyAny": 0,
+        "hist15LiftedAll": 0,
+        "hist15LiftedAny": 0,
+        "hist15EmptyFemaleInputs": 0,
+        "hist15EmptyMaleInputs": 0
+      },
+      "gender": {
+        "female": {
+          "inputs": 48,
+          "codes": [
+            120,
+            22,
+            2,
+            8,
+            14,
+            298,
+            208,
+            0,
+            0
+          ],
+          "emptyMajor": 0,
+          "emptyTier1": 2,
+          "tier1Sum": 250,
+          "tier1ASum": 114,
+          "fourTier1": 2,
+          "fourTier1A": 0,
+          "thanTier1": 22,
+          "thanTier1A": 8
+        },
+        "male": {
+          "inputs": 48,
+          "codes": [
+            126,
+            22,
+            2,
+            8,
+            12,
+            304,
+            198,
+            0,
+            0
+          ],
+          "emptyMajor": 0,
+          "emptyTier1": 0,
+          "tier1Sum": 256,
+          "tier1ASum": 120,
+          "fourTier1": 0,
+          "fourTier1A": 0,
+          "thanTier1": 24,
+          "thanTier1A": 4
+        }
+      },
+      "host": {
+        "menh": {
+          "inputs": 16,
+          "tier1": 10,
+          "tier1A": 0,
+          "femaleInputs": 8,
+          "femaleTier1": 6,
+          "femaleTier1A": 0,
+          "reportingGroups": 12,
+          "femaleReportingGroups": 6,
+          "tier1GroupsAny": 6,
+          "tier1GroupsAll": 6,
+          "tier1AGroupsAny": 0,
+          "tier1AGroupsAll": 0,
+          "femaleTier1GroupsAny": 4,
+          "femaleTier1GroupsAll": 4,
+          "femaleTier1AGroupsAny": 0,
+          "femaleTier1AGroupsAll": 0
+        },
+        "phuc_duc": {
+          "inputs": 16,
+          "tier1": 8,
+          "tier1A": 4,
+          "femaleInputs": 8,
+          "femaleTier1": 4,
+          "femaleTier1A": 4,
+          "reportingGroups": 8,
+          "femaleReportingGroups": 4,
+          "tier1GroupsAny": 4,
+          "tier1GroupsAll": 4,
+          "tier1AGroupsAny": 2,
+          "tier1AGroupsAll": 2,
+          "femaleTier1GroupsAny": 2,
+          "femaleTier1GroupsAll": 2,
+          "femaleTier1AGroupsAny": 2,
+          "femaleTier1AGroupsAll": 2
+        },
+        "quan_loc": {
+          "inputs": 16,
+          "tier1": 2,
+          "tier1A": 0,
+          "femaleInputs": 8,
+          "femaleTier1": 0,
+          "femaleTier1A": 0,
+          "reportingGroups": 8,
+          "femaleReportingGroups": 4,
+          "tier1GroupsAny": 1,
+          "tier1GroupsAll": 1,
+          "tier1AGroupsAny": 0,
+          "tier1AGroupsAll": 0,
+          "femaleTier1GroupsAny": 0,
+          "femaleTier1GroupsAll": 0,
+          "femaleTier1AGroupsAny": 0,
+          "femaleTier1AGroupsAll": 0
+        },
+        "thien_di": {
+          "inputs": 16,
+          "tier1": 8,
+          "tier1A": 4,
+          "femaleInputs": 8,
+          "femaleTier1": 4,
+          "femaleTier1A": 2,
+          "reportingGroups": 8,
+          "femaleReportingGroups": 4,
+          "tier1GroupsAny": 4,
+          "tier1GroupsAll": 4,
+          "tier1AGroupsAny": 2,
+          "tier1AGroupsAll": 2,
+          "femaleTier1GroupsAny": 2,
+          "femaleTier1GroupsAll": 2,
+          "femaleTier1AGroupsAny": 1,
+          "femaleTier1AGroupsAll": 1
+        },
+        "tai_bach": {
+          "inputs": 16,
+          "tier1": 10,
+          "tier1A": 0,
+          "femaleInputs": 8,
+          "femaleTier1": 4,
+          "femaleTier1A": 0,
+          "reportingGroups": 8,
+          "femaleReportingGroups": 4,
+          "tier1GroupsAny": 5,
+          "tier1GroupsAll": 5,
+          "tier1AGroupsAny": 0,
+          "tier1AGroupsAll": 0,
+          "femaleTier1GroupsAny": 2,
+          "femaleTier1GroupsAll": 2,
+          "femaleTier1AGroupsAny": 0,
+          "femaleTier1AGroupsAll": 0
+        },
+        "phu_the": {
+          "inputs": 16,
+          "tier1": 8,
+          "tier1A": 4,
+          "femaleInputs": 8,
+          "femaleTier1": 4,
+          "femaleTier1A": 2,
+          "reportingGroups": 8,
+          "femaleReportingGroups": 4,
+          "tier1GroupsAny": 4,
+          "tier1GroupsAll": 4,
+          "tier1AGroupsAny": 2,
+          "tier1AGroupsAll": 2,
+          "femaleTier1GroupsAny": 2,
+          "femaleTier1GroupsAll": 2,
+          "femaleTier1AGroupsAny": 1,
+          "femaleTier1AGroupsAll": 1
+        }
+      },
+      "palace": {
+        "menh": {
+          "tier1": 64,
+          "tier1A": 22,
+          "femaleTier1": 36,
+          "femaleTier1A": 12
+        },
+        "phu_mau": {
+          "tier1": 38,
+          "tier1A": 16,
+          "femaleTier1": 20,
+          "femaleTier1A": 8
+        },
+        "phuc_duc": {
+          "tier1": 44,
+          "tier1A": 26,
+          "femaleTier1": 18,
+          "femaleTier1A": 12
+        },
+        "dien_trach": {
+          "tier1": 36,
+          "tier1A": 24,
+          "femaleTier1": 18,
+          "femaleTier1A": 12
+        },
+        "quan_loc": {
+          "tier1": 24,
+          "tier1A": 18,
+          "femaleTier1": 12,
+          "femaleTier1A": 10
+        },
+        "no_boc": {
+          "tier1": 46,
+          "tier1A": 26,
+          "femaleTier1": 22,
+          "femaleTier1A": 12
+        },
+        "thien_di": {
+          "tier1": 58,
+          "tier1A": 38,
+          "femaleTier1": 28,
+          "femaleTier1A": 16
+        },
+        "tat_ach": {
+          "tier1": 42,
+          "tier1A": 12,
+          "femaleTier1": 20,
+          "femaleTier1A": 6
+        },
+        "tai_bach": {
+          "tier1": 34,
+          "tier1A": 4,
+          "femaleTier1": 16,
+          "femaleTier1A": 2
+        },
+        "tu_tuc": {
+          "tier1": 52,
+          "tier1A": 4,
+          "femaleTier1": 26,
+          "femaleTier1A": 2
+        },
+        "phu_the": {
+          "tier1": 36,
+          "tier1A": 28,
+          "femaleTier1": 20,
+          "femaleTier1A": 16
+        },
+        "huynh_de": {
+          "tier1": 32,
+          "tier1A": 16,
+          "femaleTier1": 14,
+          "femaleTier1A": 6
+        }
+      },
+      "traceStatusCounts": {
+        "COMPLETE": 1344
+      },
+      "majorOutcomeTransitions": 0,
+      "rawCleanLosses": 0,
+      "tierMaskTransitions": 0,
+      "palaceIndexDrift": 0
+    }
+  ],
+  "actualNewCoverageGain": 0,
+  "counterfactualIncidenceCeiling": {
+    "scope": "Historical/actual NE incidence ceiling, not eligible or gain; both is union of top50 and prior23",
+    "priority": {
+      "top50": {
+        "raw": 566,
+        "reporting": 309,
+        "canon": 283,
+        "female": 154,
+        "male": 155,
+        "residual": 7,
+        "slots": 1472
+      },
+      "prior23": {
+        "raw": 410,
+        "reporting": 227,
+        "canon": 205,
+        "female": 107,
+        "male": 120,
+        "residual": 7,
+        "slots": 692
+      },
+      "both": {
+        "raw": 570,
+        "reporting": 311,
+        "canon": 285,
+        "female": 155,
+        "male": 156,
+        "residual": 7,
+        "slots": 1518
+      },
+      "allNE": {
+        "raw": 622,
+        "reporting": 337,
+        "canon": 311,
+        "female": 169,
+        "male": 168,
+        "residual": 7,
+        "slots": 2662
+      }
+    }
+  }
+}

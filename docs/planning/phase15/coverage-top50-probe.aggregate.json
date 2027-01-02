@@ -1,0 +1,3807 @@
+{
+  "schema": "b3.phase15-top50-representative-probe/1",
+  "acceptedBase": "585f53ecf7625bd0a04be4ddea8ce9fc7e72b8a9",
+  "scope": "TET2027_NONHOLDOUT_PRIMARY_REPRESENTATIVE_ONLY",
+  "boot": {
+    "ready": "ready",
+    "released": 1655,
+    "keys": 86,
+    "diagnostics": []
+  },
+  "probeCount": 50,
+  "runtimeServedCount": 0,
+  "exactReleasedArtifactLedgerJoins": 55,
+  "actualResultCounts": {
+    "UNRESOLVED": 50,
+    "EXCLUDED": 1,
+    "APPLIES_UNDER_CONVENTION": 3,
+    "DOES_NOT_APPLY": 1
+  },
+  "representativeGenderCounts": {
+    "male": 49,
+    "female": 1
+  },
+  "traceStatusCounts": {
+    "COMPLETE": 50
+  },
+  "executorErrors": 0,
+  "technicalDefectsConfirmedByThisProbe": 0,
+  "sourcePolicy": "All 55 exact runtime-authorized unit identities remain sourceAuthentication/rights UNRESOLVED; no new rights or source authority. Actual rule evaluation returned unresolved/decisive conventions; not an absent artifact or missing chart placement. Formation-related code is an explicit unsupported source operand, not evidence of a geometry bug.",
+  "limitations": "One first actual NE synthetic development witness per ranked cell, 49 male/1 female due deterministic order; mechanism tags are nonadditive, not full-population incidence, not gender-generalization or exact missing-source diagnosis. The internal synthetic ordinal and raw chart inputs are omitted. Geometry uses canonical display grade, not source-grade equivalence.",
+  "provenance": {
+    "probeLogSha256": "efe79eaa0a3c93b12de38cc5817efe9ced326c760a76a2a41d43e30e909ff3d0",
+    "probeScriptSha256": "df73666f2a36f1bfbc573564180aa2d9722635b542b91e0db46b6992e38d8e01",
+    "baselineAggregateSha256": "3acb9a1bae7af47e9d39b17335773c485ed03626d39ef4260d483fceb2d2170c",
+    "actualExecutor": "createV3ReleaseRuntime + unchanged createPublishedP2Executor with same genuine capability, observational wrapper only"
+  },
+  "mechanismTagCounts": {
+    "CONVENTION_OPEN": {
+      "representativeCells": 9,
+      "distinctUndeterminedUnits": 9
+    },
+    "CROSS_LINE_GRADE_CONTEST": {
+      "representativeCells": 2,
+      "distinctUndeterminedUnits": 2
+    },
+    "DN_BOUNDARY_OPEN": {
+      "representativeCells": 4,
+      "distinctUndeterminedUnits": 5
+    },
+    "FORMATION_UNDEFINED": {
+      "representativeCells": 37,
+      "distinctUndeterminedUnits": 40
+    },
+    "OVERLAY_ONLY": {
+      "representativeCells": 2,
+      "distinctUndeterminedUnits": 2
+    },
+    "OVERLAY_PENDING_QBR01A": {
+      "representativeCells": 2,
+      "distinctUndeterminedUnits": 2
+    },
+    "READING_OPEN": {
+      "representativeCells": 3,
+      "distinctUndeterminedUnits": 3
+    },
+    "UNKNOWN_CELL": {
+      "representativeCells": 4,
+      "distinctUndeterminedUnits": 4
+    },
+    "UNMARKED_IN_SOURCE": {
+      "representativeCells": 2,
+      "distinctUndeterminedUnits": 2
+    },
+    "convention:B3-ADJ-v1-016": {
+      "representativeCells": 4,
+      "distinctUndeterminedUnits": 4
+    },
+    "convention:CO-1": {
+      "representativeCells": 4,
+      "distinctUndeterminedUnits": 4
+    },
+    "convention:EX-1": {
+      "representativeCells": 1,
+      "distinctUndeterminedUnits": 1
+    },
+    "convention:SCOPE-1": {
+      "representativeCells": 5,
+      "distinctUndeterminedUnits": 5
+    },
+    "peer:UNRESOLVED": {
+      "representativeCells": 1,
+      "distinctUndeterminedUnits": 1
+    }
+  },
+  "mechanismClassCellCounts": {
+    "DECISIVE_CONVENTION": 10,
+    "EXPLICIT_REJECTED_CONVENTION": 4,
+    "EXPLICIT_UNRESOLVED_SOURCE_OPERAND": 37,
+    "LIVE_PEER_UNRESOLVED": 1,
+    "OPEN_DOMAIN_CONVENTION": 9,
+    "OWNER_BOUND_DAY_NIGHT_HOLD": 4,
+    "SOURCE_GRADE_OR_OVERLAY_UNRESOLVED": 8,
+    "SOURCE_READING_OR_QUALIFIER_AMBIGUITY": 3
+  },
+  "results": [
+    {
+      "rank": 1,
+      "cell": "thai_duong|no_boc",
+      "populationNeSlots": 46,
+      "populationNeGroupsAny": 25,
+      "representativeGeometry": {
+        "cell": "thai_duong|no_boc",
+        "branch": "Tị",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "DN_BOUNDARY_OPEN",
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "OWNER_BOUND_DAY_NIGHT_HOLD"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thai_duong:no_boc:1",
+          "contentDigest": "fe603f6906a266c92fe64984fb9d1e7c2e1eea32ff59f95e68882d51beee2da8",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2BR/1#P2-BR-DN"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "brightness",
+                "side": "condition",
+                "path": "$.items[0].items[1]",
+                "reasonCode": "DN_BOUNDARY_OPEN"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "DN_BOUNDARY_OPEN"
+              ],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2BR/1#P2-BR-DN"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "DN_BOUNDARY_OPEN",
+            "FORMATION_UNDEFINED"
+          ]
+        },
+        {
+          "unitId": "P2:thai_duong:no_boc:2",
+          "contentDigest": "0d4053b520efa9e019dca143cf33ebbe8dce8df91725c240c460401d1deb9190",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2BR/1#P2-BR-DN"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "brightness",
+                "side": "condition",
+                "path": "$.items[0].items[1]",
+                "reasonCode": "DN_BOUNDARY_OPEN"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "DN_BOUNDARY_OPEN"
+              ],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2BR/1#P2-BR-DN"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "DN_BOUNDARY_OPEN",
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "cell": "thai_duong|tai_bach",
+      "populationNeSlots": 46,
+      "populationNeGroupsAny": 25,
+      "representativeGeometry": {
+        "cell": "thai_duong|tai_bach",
+        "branch": "Ngọ",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "DN_BOUNDARY_OPEN",
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "OWNER_BOUND_DAY_NIGHT_HOLD"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thai_duong:tai_bach:1",
+          "contentDigest": "477bbfc60317d87a103b0f2a173ff9872f8e2241c26267c7df26c62db65094f7",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2BR/1#P2-BR-DN"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "brightness",
+                "side": "condition",
+                "path": "$.items[0].items[1]",
+                "reasonCode": "DN_BOUNDARY_OPEN"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "DN_BOUNDARY_OPEN"
+              ],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2BR/1#P2-BR-DN"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "DN_BOUNDARY_OPEN",
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "cell": "tu_vi|huynh_de",
+      "populationNeSlots": 46,
+      "populationNeGroupsAny": 25,
+      "representativeGeometry": {
+        "cell": "tu_vi|huynh_de",
+        "branch": "Dậu",
+        "displayBrightness": "B",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "tham_lang"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "convention:SCOPE-1"
+      ],
+      "mechanismClasses": [
+        "DECISIVE_CONVENTION",
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tu_vi:huynh_de:1",
+          "contentDigest": "f162fd0ceed3be7a5bf62962684f253975d23ca41287db4e8a9fbdd68e687808",
+          "servedUnder": null,
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [
+              "SCOPE-1"
+            ],
+            "peers": [],
+            "domainContracts": null
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "convention:SCOPE-1"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "cell": "tham_lang|huynh_de",
+      "populationNeSlots": 44,
+      "populationNeGroupsAny": 28,
+      "representativeGeometry": {
+        "cell": "tham_lang|huynh_de",
+        "branch": "Tuất",
+        "displayBrightness": "V",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CROSS_LINE_GRADE_CONTEST",
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "SOURCE_GRADE_OR_OVERLAY_UNRESOLVED"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tham_lang:huynh_de:1",
+          "contentDigest": "368ae4a4db805f34ed305fe1397ff8ebb46b53223a13e2cdf31c701ba6963634",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "CROSS_LINE_GRADE_CONTEST"
+              ],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CROSS_LINE_GRADE_CONTEST",
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "cell": "cu_mon|thien_di",
+      "populationNeSlots": 40,
+      "populationNeGroupsAny": 22,
+      "representativeGeometry": {
+        "cell": "cu_mon|thien_di",
+        "branch": "Mão",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "thien_co"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CONVENTION_OPEN",
+        "READING_OPEN"
+      ],
+      "mechanismClasses": [
+        "OPEN_DOMAIN_CONVENTION",
+        "SOURCE_READING_OR_QUALIFIER_AMBIGUITY"
+      ],
+      "units": [
+        {
+          "unitId": "P2:cu_mon:thien_di:2",
+          "contentDigest": "ec68a72a378d41e7c555a9db1f8c6709164712c64035a5b2bf990b0489225045",
+          "servedUnder": [
+            "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "CONVENTION_OPEN"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1]",
+                "reasonCode": "READING_OPEN"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CONVENTION_OPEN",
+            "READING_OPEN"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "cell": "thai_duong|tat_ach",
+      "populationNeSlots": 40,
+      "populationNeGroupsAny": 20,
+      "representativeGeometry": {
+        "cell": "thai_duong|tat_ach",
+        "branch": "Ngọ",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "DN_BOUNDARY_OPEN",
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "OWNER_BOUND_DAY_NIGHT_HOLD"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thai_duong:tat_ach:2",
+          "contentDigest": "8f582f29439524e5f56a394287403088bc3379646cb5d41f65f830215b4557c0",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-01",
+            "MDC-P2BR/1#P2-BR"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "brightness",
+                "side": "condition",
+                "path": "$.items[1]",
+                "reasonCode": "DN_BOUNDARY_OPEN"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "DN_BOUNDARY_OPEN"
+              ],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-01",
+                "MDC-P2BR/1#P2-BR"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "DN_BOUNDARY_OPEN",
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "cell": "thien_luong|tai_bach",
+      "populationNeSlots": 40,
+      "populationNeGroupsAny": 20,
+      "representativeGeometry": {
+        "cell": "thien_luong|tai_bach",
+        "branch": "Tị",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "OVERLAY_ONLY",
+        "UNKNOWN_CELL",
+        "convention:EX-1"
+      ],
+      "mechanismClasses": [
+        "DECISIVE_CONVENTION",
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "SOURCE_GRADE_OR_OVERLAY_UNRESOLVED"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_luong:tai_bach:1",
+          "contentDigest": "aa6de8a5c35f9b902e76399bc6d6961028637c29e649d7ae4d0858cb53990dcb",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR"
+          ],
+          "actual": {
+            "result": "EXCLUDED",
+            "intrinsicResult": "EXCLUDED",
+            "errors": [],
+            "unresolved": [],
+            "conventions": [
+              "EX-1"
+            ],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "OVERLAY_ONLY",
+                "UNKNOWN_CELL"
+              ],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "OVERLAY_ONLY",
+            "UNKNOWN_CELL",
+            "convention:EX-1"
+          ]
+        },
+        {
+          "unitId": "P2:thien_luong:tai_bach:4",
+          "contentDigest": "d9cf7f0336d19f001f28dc18e562b8524cc5700d0eda86b21656bc6555403700",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KIAN",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[0].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KIAN",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "cell": "tham_lang|dien_trach",
+      "populationNeSlots": 36,
+      "populationNeGroupsAny": 18,
+      "representativeGeometry": {
+        "cell": "tham_lang|dien_trach",
+        "branch": "Ngọ",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "convention:CO-1"
+      ],
+      "mechanismClasses": [
+        "DECISIVE_CONVENTION",
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tham_lang:dien_trach:1",
+          "contentDigest": "e512aa262e4da0db94bdd71e35ef4a41a81dc29cf62d39a06359cbac96e565c3",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [
+              "CO-1"
+            ],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "convention:CO-1"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "cell": "that_sat|tu_tuc",
+      "populationNeSlots": 36,
+      "populationNeGroupsAny": 20,
+      "representativeGeometry": {
+        "cell": "that_sat|tu_tuc",
+        "branch": "Tị",
+        "displayBrightness": "V",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "tu_vi"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "convention:CO-1"
+      ],
+      "mechanismClasses": [
+        "DECISIVE_CONVENTION",
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:that_sat:tu_tuc:2",
+          "contentDigest": "7e9978271998a77b8ba08cfe48be139aebf3ef1ef0f0f0dea4f1ae0a891e134b",
+          "servedUnder": [
+            "MDC-P2SETS/1#P2-J2-604",
+            "MDC-P2SETS/1#P2-JI",
+            "MDC-P2SETS/1#P2-KIAN"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[0].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [
+              "CO-1"
+            ],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-P2SETS/1#P2-J2-604",
+                "MDC-P2SETS/1#P2-JI",
+                "MDC-P2SETS/1#P2-KIAN"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "convention:CO-1"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "cell": "thien_phu|dien_trach",
+      "populationNeSlots": 36,
+      "populationNeGroupsAny": 20,
+      "representativeGeometry": {
+        "cell": "thien_phu|dien_trach",
+        "branch": "Tí",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "vu_khuc"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "convention:SCOPE-1"
+      ],
+      "mechanismClasses": [
+        "DECISIVE_CONVENTION",
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_phu:dien_trach:1",
+          "contentDigest": "ec52346e9c870a481ca5998739cde8f26ead680dfb6aa33bf8eb99eac25b2f43",
+          "servedUnder": null,
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [
+              "SCOPE-1"
+            ],
+            "peers": [],
+            "domainContracts": null
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "convention:SCOPE-1"
+          ]
+        },
+        {
+          "unitId": "P2:thien_phu:dien_trach:5",
+          "contentDigest": "9fe75255f22eeeeb6cab34e69a9a937fc0c34be5cb4a5f8279b61b752dd74d52",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "cell": "thai_duong|thien_di",
+      "populationNeSlots": 34,
+      "populationNeGroupsAny": 17,
+      "representativeGeometry": {
+        "cell": "thai_duong|thien_di",
+        "branch": "Tị",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "READING_OPEN",
+        "convention:CO-1"
+      ],
+      "mechanismClasses": [
+        "DECISIVE_CONVENTION",
+        "SOURCE_READING_OR_QUALIFIER_AMBIGUITY"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thai_duong:thien_di:1",
+          "contentDigest": "f02e200e553b181ff6b99ab098e10b57e50ba9d7a1d5d413f80baa7de08899a7",
+          "servedUnder": null,
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[0].items[1]",
+                "reasonCode": "READING_OPEN"
+              }
+            ],
+            "conventions": [
+              "CO-1"
+            ],
+            "peers": [],
+            "domainContracts": null
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "READING_OPEN",
+            "convention:CO-1"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "cell": "cu_mon|tai_bach",
+      "populationNeSlots": 32,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "cu_mon|tai_bach",
+        "branch": "Hợi",
+        "displayBrightness": "Đ",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:cu_mon:tai_bach:5",
+          "contentDigest": "c4e68c979807e0b14bb3f5e6ea39e2b485d632c6112aebcfa5e361fd02e5679a",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KIAN",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[0].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KIAN",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "cell": "cu_mon|tat_ach",
+      "populationNeSlots": 32,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "cu_mon|tat_ach",
+        "branch": "Mão",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "thien_co"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "READING_OPEN"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "SOURCE_READING_OR_QUALIFIER_AMBIGUITY"
+      ],
+      "units": [
+        {
+          "unitId": "P2:cu_mon:tat_ach:1",
+          "contentDigest": "db978285f9bbba7f1a669f05e23b8b31f48bf39602f75ffe1faeb0e5cda95699",
+          "servedUnder": [
+            "MDC-D3/1#L-10"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[0].items[1]",
+                "reasonCode": "READING_OPEN"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-D3/1#L-10"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "READING_OPEN"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "cell": "pha_quan|tai_bach",
+      "populationNeSlots": 32,
+      "populationNeGroupsAny": 20,
+      "representativeGeometry": {
+        "cell": "pha_quan|tai_bach",
+        "branch": "Dậu",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "liem_trinh"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:pha_quan:tai_bach:5",
+          "contentDigest": "418c53efd44c600624a6c5ca387f7e68ab672ca9195331382d2801f60fd231a9",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        },
+        {
+          "unitId": "P2:pha_quan:tai_bach:6",
+          "contentDigest": "47d05b293891fddbb3ef00e03ffb5cb2c1363a8c7de00052765355ecbbf93b2f",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "cell": "thai_duong|huynh_de",
+      "populationNeSlots": 32,
+      "populationNeGroupsAny": 18,
+      "representativeGeometry": {
+        "cell": "thai_duong|huynh_de",
+        "branch": "Dậu",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "thien_luong"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "DN_BOUNDARY_OPEN",
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "OWNER_BOUND_DAY_NIGHT_HOLD"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thai_duong:huynh_de:1",
+          "contentDigest": "38770f700f95e3ecfb7c4c40abb7d29b5d5d1647bb5423cb62b6618ac0c5769b",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-01",
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "brightness",
+                "side": "condition",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "DN_BOUNDARY_OPEN"
+              },
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[1].items[2]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "DN_BOUNDARY_OPEN"
+              ],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-01",
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "DN_BOUNDARY_OPEN",
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "cell": "thien_co|tai_bach",
+      "populationNeSlots": 32,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "thien_co|tai_bach",
+        "branch": "Mùi",
+        "displayBrightness": "Đ",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CONVENTION_OPEN"
+      ],
+      "mechanismClasses": [
+        "OPEN_DOMAIN_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_co:tai_bach:5",
+          "contentDigest": "fa2902d755184f9f177c2930c3dcd5e74a4709c0b96bbb6d5b6958fdd49dc35d",
+          "servedUnder": [
+            "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "CONVENTION_OPEN"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CONVENTION_OPEN"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "cell": "thien_luong|huynh_de",
+      "populationNeSlots": 32,
+      "populationNeGroupsAny": 18,
+      "representativeGeometry": {
+        "cell": "thien_luong|huynh_de",
+        "branch": "Dậu",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "thai_duong"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "OVERLAY_PENDING_QBR01A"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "SOURCE_GRADE_OR_OVERLAY_UNRESOLVED"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_luong:huynh_de:1",
+          "contentDigest": "ca451d8b0a1277cf751a14008a22659cf353c126a747b897fcbd19a9fbf57de3",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2SETS/1#P2-KIAN"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "brightness",
+                "side": "exclusion",
+                "path": "$.items[0]",
+                "reasonCode": "OVERLAY_PENDING_QBR01A"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "OVERLAY_PENDING_QBR01A"
+              ],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2SETS/1#P2-KIAN"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "OVERLAY_PENDING_QBR01A"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "cell": "vu_khuc|tat_ach",
+      "populationNeSlots": 32,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "vu_khuc|tat_ach",
+        "branch": "Tị",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "pha_quan"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:vu_khuc:tat_ach:1",
+          "contentDigest": "cfef2a45e4c61caa208d18d4d4ec327e25b7ac75628f593925230e3256822e46",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "cell": "liem_trinh|phu_mau",
+      "populationNeSlots": 28,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "liem_trinh|phu_mau",
+        "branch": "Dậu",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "pha_quan"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:liem_trinh:phu_mau:3",
+          "contentDigest": "4cbe5e1cfb645bb77b354d6269c0d687c63806077bf1b19a36ed2320e211a71c",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "cell": "pha_quan|thien_di",
+      "populationNeSlots": 28,
+      "populationNeGroupsAny": 14,
+      "representativeGeometry": {
+        "cell": "pha_quan|thien_di",
+        "branch": "Tị",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "vu_khuc"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "UNKNOWN_CELL",
+        "UNMARKED_IN_SOURCE"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "SOURCE_GRADE_OR_OVERLAY_UNRESOLVED"
+      ],
+      "units": [
+        {
+          "unitId": "P2:pha_quan:thien_di:1",
+          "contentDigest": "60b47eb5a6efa933a5618a4ea0d397b664e6a1cd9e79c9e195f4e7e4cc01f476",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "brightness",
+                "side": "exclusion",
+                "path": "$.items[0]",
+                "reasonCode": "UNKNOWN_CELL"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[3].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "UNKNOWN_CELL",
+                "UNMARKED_IN_SOURCE"
+              ],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "UNKNOWN_CELL",
+            "UNMARKED_IN_SOURCE"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "cell": "tham_lang|tu_tuc",
+      "populationNeSlots": 28,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "tham_lang|tu_tuc",
+        "branch": "Tuất",
+        "displayBrightness": "V",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CROSS_LINE_GRADE_CONTEST",
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "SOURCE_GRADE_OR_OVERLAY_UNRESOLVED"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tham_lang:tu_tuc:1",
+          "contentDigest": "f21b0d0d1913bbfb89d32f6372f51246d7817b24a73ce6361ae1d8f308b0c7fd",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2SETS/1#P2-J2-604"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "CROSS_LINE_GRADE_CONTEST"
+              ],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2SETS/1#P2-J2-604"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CROSS_LINE_GRADE_CONTEST",
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "cell": "that_sat|menh",
+      "populationNeSlots": 28,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "that_sat|menh",
+        "branch": "Dậu",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "vu_khuc"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CONVENTION_OPEN",
+        "convention:SCOPE-1",
+        "peer:UNRESOLVED"
+      ],
+      "mechanismClasses": [
+        "DECISIVE_CONVENTION",
+        "LIVE_PEER_UNRESOLVED",
+        "OPEN_DOMAIN_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "M3:menh:that_sat:02",
+          "contentDigest": "9484d251342a3d5f13a2f29afe1c9adcb9fc2e0ffffb1c137c30345d46777cb7",
+          "servedUnder": [
+            "MDC-D8A/1#D8A-SOLO"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "CONVENTION_OPEN"
+              }
+            ],
+            "conventions": [
+              "SCOPE-1"
+            ],
+            "peers": [
+              {
+                "unitId": "M3:menh:that_sat:03a",
+                "result": "UNRESOLVED",
+                "availability": "EVALUATED",
+                "live": true,
+                "peerEffect": "LIVE_PEER",
+                "relationStatus": "UNRESOLVED",
+                "relationType": null
+              }
+            ],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": []
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CONVENTION_OPEN",
+            "convention:SCOPE-1",
+            "peer:UNRESOLVED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "cell": "thien_co|thien_di",
+      "populationNeSlots": 28,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "thien_co|thien_di",
+        "branch": "Mùi",
+        "displayBrightness": "Đ",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "convention:B3-ADJ-v1-016"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_REJECTED_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_co:thien_di:1",
+          "contentDigest": "4d0feee0bb7d70e3a1d462a341f25b4ed88fce816798cf440c7ebae128ab47e7",
+          "servedUnder": null,
+          "actual": {
+            "result": "APPLIES_UNDER_CONVENTION",
+            "intrinsicResult": "APPLIES_UNDER_CONVENTION",
+            "errors": [],
+            "unresolved": [],
+            "conventions": [
+              "B3-ADJ-v1-016"
+            ],
+            "peers": [],
+            "domainContracts": null
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "convention:B3-ADJ-v1-016"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "cell": "thien_dong|tai_bach",
+      "populationNeSlots": 28,
+      "populationNeGroupsAny": 14,
+      "representativeGeometry": {
+        "cell": "thien_dong|tai_bach",
+        "branch": "Dần",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "thien_luong"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_dong:tai_bach:3",
+          "contentDigest": "1336c01c9c91b144207849adfd2fcb6cf278435c22f5b3c622724126381e7f82",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "cell": "thien_phu|tu_tuc",
+      "populationNeSlots": 28,
+      "populationNeGroupsAny": 20,
+      "representativeGeometry": {
+        "cell": "thien_phu|tu_tuc",
+        "branch": "Thân",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "tu_vi"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_phu:tu_tuc:4",
+          "contentDigest": "5fbe91922c44ae2cae1bc80ff4f30a4788b0273bfe4ab82e1e666a7e72272e42",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-J2-604",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-J2-604",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "cell": "thien_tuong|tai_bach",
+      "populationNeSlots": 28,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "thien_tuong|tai_bach",
+        "branch": "Hợi",
+        "displayBrightness": "Đ",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CONVENTION_OPEN"
+      ],
+      "mechanismClasses": [
+        "OPEN_DOMAIN_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_tuong:tai_bach:7",
+          "contentDigest": "28906768f378a4ef62d1b6396af69bf7ed702d53523ad8df15fa65d400f5022e",
+          "servedUnder": [
+            "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET",
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-D3/1#L-10",
+            "MDC-P2SETS/1#P2-HAO",
+            "MDC-P2SETS/1#P2-KIAN",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1]",
+                "reasonCode": "CONVENTION_OPEN"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET",
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-D3/1#L-10",
+                "MDC-P2SETS/1#P2-HAO",
+                "MDC-P2SETS/1#P2-KIAN",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CONVENTION_OPEN"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "cell": "tu_vi|tai_bach",
+      "populationNeSlots": 28,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "tu_vi|tai_bach",
+        "branch": "Tí",
+        "displayBrightness": "B",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "convention:B3-ADJ-v1-016"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_REJECTED_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tu_vi:tai_bach:2",
+          "contentDigest": "cc8a0e82f982474642efb4175cb0b810f617b16f1c1eab977820bfbc3ac98236",
+          "servedUnder": null,
+          "actual": {
+            "result": "APPLIES_UNDER_CONVENTION",
+            "intrinsicResult": "APPLIES_UNDER_CONVENTION",
+            "errors": [],
+            "unresolved": [],
+            "conventions": [
+              "B3-ADJ-v1-016"
+            ],
+            "peers": [],
+            "domainContracts": null
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "convention:B3-ADJ-v1-016"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "cell": "tham_lang|no_boc",
+      "populationNeSlots": 26,
+      "populationNeGroupsAny": 13,
+      "representativeGeometry": {
+        "cell": "tham_lang|no_boc",
+        "branch": "Dần",
+        "displayBrightness": "Đ",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "OVERLAY_PENDING_QBR01A"
+      ],
+      "mechanismClasses": [
+        "SOURCE_GRADE_OR_OVERLAY_UNRESOLVED"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tham_lang:no_boc:2",
+          "contentDigest": "1b182dd0b3028be2186ea5da1b4ba630ba386e39d79755ae805d8597bd5b3e5c",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "brightness",
+                "side": "exclusion",
+                "path": "$.items[0]",
+                "reasonCode": "OVERLAY_PENDING_QBR01A"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "OVERLAY_PENDING_QBR01A"
+              ],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "OVERLAY_PENDING_QBR01A"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "cell": "tham_lang|phu_the",
+      "populationNeSlots": 26,
+      "populationNeGroupsAny": 13,
+      "representativeGeometry": {
+        "cell": "tham_lang|phu_the",
+        "branch": "Tuất",
+        "displayBrightness": "V",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CONVENTION_OPEN"
+      ],
+      "mechanismClasses": [
+        "OPEN_DOMAIN_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tham_lang:phu_the:5",
+          "contentDigest": "338e0312e63fbe7c4b8d3297b78526634a629722e7c1e07a6e7648bce7764ef8",
+          "servedUnder": [
+            "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "CONVENTION_OPEN"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[2]",
+                "reasonCode": "CONVENTION_OPEN"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CONVENTION_OPEN"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "cell": "thien_co|tat_ach",
+      "populationNeSlots": 26,
+      "populationNeGroupsAny": 13,
+      "representativeGeometry": {
+        "cell": "thien_co|tat_ach",
+        "branch": "Mão",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "cu_mon"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_co:tat_ach:2",
+          "contentDigest": "20a8bcfade2c076521476b607a5157e7acfe94327c8c474c16335b140b3ee503",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 31,
+      "cell": "thien_dong|thien_di",
+      "populationNeSlots": 26,
+      "populationNeGroupsAny": 13,
+      "representativeGeometry": {
+        "cell": "thien_dong|thien_di",
+        "branch": "Sửu",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "cu_mon"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_dong:thien_di:2",
+          "contentDigest": "6280b227ab1ad610ff53425d4c44767801a8d099555c467ebff0fb5b02c607f0",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 32,
+      "cell": "tu_vi|phu_the",
+      "populationNeSlots": 26,
+      "populationNeGroupsAny": 15,
+      "representativeGeometry": {
+        "cell": "tu_vi|phu_the",
+        "branch": "Tị",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "that_sat"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tu_vi:phu_the:1",
+          "contentDigest": "961ac0c0979ddeaf6a780ba9bae2ffe007ca51ab70b7e89961922b88c91a9781",
+          "servedUnder": null,
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": null
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 33,
+      "cell": "tu_vi|phuc_duc",
+      "populationNeSlots": 26,
+      "populationNeGroupsAny": 15,
+      "representativeGeometry": {
+        "cell": "tu_vi|phuc_duc",
+        "branch": "Tí",
+        "displayBrightness": "B",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tu_vi:phuc_duc:5",
+          "contentDigest": "0ae7a87de129f238aa299a3f5175849c8a2350b469408e0656273978caca13c4",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 34,
+      "cell": "cu_mon|dien_trach",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 14,
+      "representativeGeometry": {
+        "cell": "cu_mon|dien_trach",
+        "branch": "Dậu",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "thien_co"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "convention:SCOPE-1"
+      ],
+      "mechanismClasses": [
+        "DECISIVE_CONVENTION",
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:cu_mon:dien_trach:5",
+          "contentDigest": "6d74e4a0ede8a5f6284bde248d20840dfd2622d3248e2c2536ec8eac3c7c4b00",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [
+              "SCOPE-1"
+            ],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "convention:SCOPE-1"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 35,
+      "cell": "pha_quan|no_boc",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 12,
+      "representativeGeometry": {
+        "cell": "pha_quan|no_boc",
+        "branch": "Tị",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "vu_khuc"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "UNKNOWN_CELL",
+        "UNMARKED_IN_SOURCE",
+        "convention:SCOPE-1"
+      ],
+      "mechanismClasses": [
+        "DECISIVE_CONVENTION",
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "SOURCE_GRADE_OR_OVERLAY_UNRESOLVED"
+      ],
+      "units": [
+        {
+          "unitId": "P2:pha_quan:no_boc:1",
+          "contentDigest": "4003adf04d777b97195daae1e153bf6827835d7db12d087fd5c902b638b0d986",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR"
+          ],
+          "actual": {
+            "result": "DOES_NOT_APPLY",
+            "intrinsicResult": "DOES_NOT_APPLY",
+            "errors": [],
+            "unresolved": [],
+            "conventions": [
+              "SCOPE-1"
+            ],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "UNKNOWN_CELL",
+                "UNMARKED_IN_SOURCE"
+              ],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "UNKNOWN_CELL",
+            "UNMARKED_IN_SOURCE",
+            "convention:SCOPE-1"
+          ]
+        },
+        {
+          "unitId": "P2:pha_quan:no_boc:3",
+          "contentDigest": "0a31e67a80518cb920531f6f80e35a584be52b21d92031ec57b75c7c70f26577",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 36,
+      "cell": "pha_quan|quan_loc",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 12,
+      "representativeGeometry": {
+        "cell": "pha_quan|quan_loc",
+        "branch": "Ngọ",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:pha_quan:quan_loc:7",
+          "contentDigest": "737c6109b80bd6c177a91d194091230964f8b673a6d1c978970ac976b3ca2170",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KIAN",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KIAN",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 37,
+      "cell": "thai_am|tu_tuc",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 12,
+      "representativeGeometry": {
+        "cell": "thai_am|tu_tuc",
+        "branch": "Thân",
+        "displayBrightness": "V",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "thien_co"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "convention:CO-1"
+      ],
+      "mechanismClasses": [
+        "DECISIVE_CONVENTION",
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thai_am:tu_tuc:1",
+          "contentDigest": "c3712584b9d0c8bc70876644a2a5b5580bcf3ac86918a477d097050a9209e97d",
+          "servedUnder": [
+            "MDC-P2SETS/1#P2-J2-604",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [
+              "CO-1"
+            ],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-P2SETS/1#P2-J2-604",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "convention:CO-1"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 38,
+      "cell": "thien_co|quan_loc",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 16,
+      "representativeGeometry": {
+        "cell": "thien_co|quan_loc",
+        "branch": "Mùi",
+        "displayBrightness": "Đ",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "convention:B3-ADJ-v1-016"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_REJECTED_CONVENTION",
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_co:quan_loc:2",
+          "contentDigest": "b404dc086c652edffe4faeec7bbf9c035c616131d8f8842bd3e700c1e2cbd47e",
+          "servedUnder": [
+            "MDC-P2BR/1#P2-BR"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [
+              "B3-ADJ-v1-016"
+            ],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-P2BR/1#P2-BR"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "convention:B3-ADJ-v1-016"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 39,
+      "cell": "thien_dong|phu_the",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 14,
+      "representativeGeometry": {
+        "cell": "thien_dong|phu_the",
+        "branch": "Tị",
+        "displayBrightness": "Đ",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_dong:phu_the:1",
+          "contentDigest": "4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece",
+          "servedUnder": [
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[0].items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "cell": "thien_luong|tu_tuc",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 14,
+      "representativeGeometry": {
+        "cell": "thien_luong|tu_tuc",
+        "branch": "Tị",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED",
+        "OVERLAY_ONLY",
+        "UNKNOWN_CELL"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "SOURCE_GRADE_OR_OVERLAY_UNRESOLVED"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_luong:tu_tuc:2",
+          "contentDigest": "79ff18c6e0a6484f69a5dfb4c72f0f68e8d7ef96ff6263ed8bb6b47bf4db5cbb",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2SETS/1#P2-J2-604",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "brightness",
+                "side": "condition",
+                "path": "$.items[1]",
+                "reasonCode": "UNKNOWN_CELL"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [
+                "OVERLAY_ONLY",
+                "UNKNOWN_CELL"
+              ],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2SETS/1#P2-J2-604",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED",
+            "OVERLAY_ONLY",
+            "UNKNOWN_CELL"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 41,
+      "cell": "thien_phu|phuc_duc",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 14,
+      "representativeGeometry": {
+        "cell": "thien_phu|phuc_duc",
+        "branch": "Hợi",
+        "displayBrightness": "Đ",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CONVENTION_OPEN"
+      ],
+      "mechanismClasses": [
+        "OPEN_DOMAIN_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_phu:phuc_duc:7",
+          "contentDigest": "f4e5e8d5893ef6e5a95b8191783e576452550d0cd0e178a574ac20401665cc18",
+          "servedUnder": [
+            "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET",
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-D3/1#L-10",
+            "MDC-P2SETS/1#P2-HAO",
+            "MDC-P2SETS/1#P2-KIAN",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1]",
+                "reasonCode": "CONVENTION_OPEN"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET",
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-D3/1#L-10",
+                "MDC-P2SETS/1#P2-HAO",
+                "MDC-P2SETS/1#P2-KIAN",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CONVENTION_OPEN"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 42,
+      "cell": "thien_tuong|tu_tuc",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 12,
+      "representativeGeometry": {
+        "cell": "thien_tuong|tu_tuc",
+        "branch": "Tí",
+        "displayBrightness": "V",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "liem_trinh"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CONVENTION_OPEN",
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND",
+        "OPEN_DOMAIN_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_tuong:tu_tuc:1",
+          "contentDigest": "a3c373280323d125721c1a797cb64801df0b1dad58f6e4f2609268bf2c194562",
+          "servedUnder": [
+            "MDC-P2SETS/1#P2-J2-604",
+            "MDC-P2SETS/1#P2-KIAN",
+            "MDC-P2SETS/1#P2-SHA",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[0].items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1].items[1]",
+                "reasonCode": "CONVENTION_OPEN"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-P2SETS/1#P2-J2-604",
+                "MDC-P2SETS/1#P2-KIAN",
+                "MDC-P2SETS/1#P2-SHA",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CONVENTION_OPEN",
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 43,
+      "cell": "tu_vi|tat_ach",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 12,
+      "representativeGeometry": {
+        "cell": "tu_vi|tat_ach",
+        "branch": "Tí",
+        "displayBrightness": "B",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "convention:B3-ADJ-v1-016"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_REJECTED_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tu_vi:tat_ach:1",
+          "contentDigest": "628daa9f442baa6f3590dcf56f320e9038161190f228d64add6c5ef1609fcebd",
+          "servedUnder": null,
+          "actual": {
+            "result": "APPLIES_UNDER_CONVENTION",
+            "intrinsicResult": "APPLIES_UNDER_CONVENTION",
+            "errors": [],
+            "unresolved": [],
+            "conventions": [
+              "B3-ADJ-v1-016"
+            ],
+            "peers": [],
+            "domainContracts": null
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "convention:B3-ADJ-v1-016"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 44,
+      "cell": "vu_khuc|quan_loc",
+      "populationNeSlots": 24,
+      "populationNeGroupsAny": 14,
+      "representativeGeometry": {
+        "cell": "vu_khuc|quan_loc",
+        "branch": "Sửu",
+        "displayBrightness": "M",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "tham_lang"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:vu_khuc:quan_loc:2",
+          "contentDigest": "c986dce499055621ad8bf91307956e5995ad2323dbaaa9fae9832bcd94507d44",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-D3/1#L-10",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-D3/1#L-10",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 45,
+      "cell": "tham_lang|quan_loc",
+      "populationNeSlots": 22,
+      "populationNeGroupsAny": 11,
+      "representativeGeometry": {
+        "cell": "tham_lang|quan_loc",
+        "branch": "Hợi",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "liem_trinh"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tham_lang:quan_loc:2",
+          "contentDigest": "450229a27007b07de408cf03cc49a2e0e9003569ee257da47ae3c0ab6cd36904",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              },
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 46,
+      "cell": "tham_lang|tai_bach",
+      "populationNeSlots": 22,
+      "populationNeGroupsAny": 13,
+      "representativeGeometry": {
+        "cell": "tham_lang|tai_bach",
+        "branch": "Tị",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "liem_trinh"
+        ],
+        "gender": "female"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tham_lang:tai_bach:4",
+          "contentDigest": "36fb0b23d45f7e118fc2e3f892ba6bc2c210100b5a5723bcfa639b8231424ec2",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2SETS/1#P2-KIAN",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2BR/1#P2-BR",
+                "MDC-P2SETS/1#P2-KIAN",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 47,
+      "cell": "tham_lang|thien_di",
+      "populationNeSlots": 22,
+      "populationNeGroupsAny": 13,
+      "representativeGeometry": {
+        "cell": "tham_lang|thien_di",
+        "branch": "Tí",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:tham_lang:thien_di:3",
+          "contentDigest": "f667b114dec50d4b904d53ce27ca698b7a053eb394ac9cbee81a142a8f50f174",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-HAO",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-HAO",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 48,
+      "cell": "that_sat|phu_mau",
+      "populationNeSlots": 22,
+      "populationNeGroupsAny": 11,
+      "representativeGeometry": {
+        "cell": "that_sat|phu_mau",
+        "branch": "Dậu",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "vu_khuc"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "FORMATION_UNDEFINED"
+      ],
+      "mechanismClasses": [
+        "EXPLICIT_UNRESOLVED_SOURCE_OPERAND"
+      ],
+      "units": [
+        {
+          "unitId": "P2:that_sat:phu_mau:3",
+          "contentDigest": "17a706ee564f464384d66c734113531eea8cabcb02a6cf1e21549dda8617e76d",
+          "servedUnder": [
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[2].items[1]",
+                "reasonCode": "FORMATION_UNDEFINED"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "FORMATION_UNDEFINED"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 49,
+      "cell": "thien_co|phuc_duc",
+      "populationNeSlots": 22,
+      "populationNeGroupsAny": 13,
+      "representativeGeometry": {
+        "cell": "thien_co|phuc_duc",
+        "branch": "Tí",
+        "displayBrightness": "Đ",
+        "brightnessStatus": "known",
+        "cohostMajors": [],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CONVENTION_OPEN"
+      ],
+      "mechanismClasses": [
+        "OPEN_DOMAIN_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_co:phuc_duc:7",
+          "contentDigest": "5682b75999bae5f0650af2a1ba72447b2176edb98bc7e720be1d63ac59470440",
+          "servedUnder": [
+            "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET",
+            "MDC-CT13/1#OD-CT13-02",
+            "MDC-P2SETS/1#P2-KIAN",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "exclusion",
+                "path": "$.items[1]",
+                "reasonCode": "CONVENTION_OPEN"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET",
+                "MDC-CT13/1#OD-CT13-02",
+                "MDC-P2SETS/1#P2-KIAN",
+                "MDC-P2SETS/1#P2-KONG",
+                "MDC-P2SETS/1#P2-SISHA"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CONVENTION_OPEN"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 50,
+      "cell": "thien_luong|thien_di",
+      "populationNeSlots": 22,
+      "populationNeGroupsAny": 11,
+      "representativeGeometry": {
+        "cell": "thien_luong|thien_di",
+        "branch": "Dậu",
+        "displayBrightness": "H",
+        "brightnessStatus": "known",
+        "cohostMajors": [
+          "thai_duong"
+        ],
+        "gender": "male"
+      },
+      "representativePublicAvailability": "not_evaluable",
+      "traceStatus": "COMPLETE",
+      "servedCount": 0,
+      "mechanismTags": [
+        "CONVENTION_OPEN"
+      ],
+      "mechanismClasses": [
+        "OPEN_DOMAIN_CONVENTION"
+      ],
+      "units": [
+        {
+          "unitId": "P2:thien_luong:thien_di:4",
+          "contentDigest": "e791f208d53fe198131c863913f3eec6c5d90d18406a06d018d1a9fb65122141",
+          "servedUnder": [
+            "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET"
+          ],
+          "actual": {
+            "result": "UNRESOLVED",
+            "intrinsicResult": "UNRESOLVED",
+            "errors": [],
+            "unresolved": [
+              {
+                "op": "unresolved",
+                "side": "condition",
+                "path": "$.items[1].items[1]",
+                "reasonCode": "CONVENTION_OPEN"
+              }
+            ],
+            "conventions": [],
+            "peers": [],
+            "domainContracts": {
+              "authorityMode": "OWNER_ADOPTION_V1_V2",
+              "flags": [],
+              "reasons": [],
+              "decisions": [
+                "MDC-CO1-NONNET/1#CO1-OPPOSING-NONNET"
+              ]
+            }
+          },
+          "artifactPublication": "released",
+          "ledgerContentDigestMatches": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "mechanismTags": [
+            "CONVENTION_OPEN"
+          ]
+        }
+      ]
+    }
+  ]
+}
