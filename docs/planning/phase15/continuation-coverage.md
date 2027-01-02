@@ -59,3 +59,32 @@ Exact recurrent blocker identities by pattern:
 
 
 New source evidence developed in W02: the 1870 Quanji V5/024b names Thất Sát/Vũ in the Phủ Huynh adverse context, but contains neither an explicit cohost nor OR marker; it does not resolve the exact relation condition and cannot legitimize automatic coverage recovery of the four groups. See [source record](continuation-sources.md).
+
+## Late accepted-main movement (#1216; not a Dot gain)
+
+During finalization, origin/main advanced from 585f53ec to `f7086a523eeda1f68602ee71d0d663d8ac089250`. Independent exact artifact/ledger audit: 1,847 → 1,867 candidates, 1,655 released unchanged, 192 → 212 withheld. 20 new released successors and their 20 exact retired predecessor records, no removal; all 192 previous withheld records are identical. 20/20 new registry→artifact→ledger digest joins; new rights and sourceAuthentication unresolved. No overlap across 50 accepted-main changed paths and 30 Dot paths; the private clean integration preview `72f42329ba7b8d33f4bc840a8d6f05077e50f832`, tree `2100d10b115e994e2ce4e986ddc5e86cd0feb552`, carries byte-identical current canonical artifact and ledger. Main artifact SHA-256 `6fe740e30cdbbef32cce757af9b2fd676b47df4073b6152f37a52ddb892c8a03`, ledger `3ff257000674c677825b2d2d4545c935c3b96d11f0d6cd9cfbf9208c95c153f8`. Both older field-only revisions' old digests still match current public cards; none of our inactive source locators duplicate new J2 successor rows. No branch/PR merge or release by Dot.
+
+Important T31 update: J2:582 Đồng/Phu :1→:6 now exists in accepted main. The exact solo condition, local four-sát exclusion, and nonlocal tam-phương conjunction with explicit unresolved formation remain; no regression of source scope or assumption of new coverage. Historical 2,662-slot trace and E01–E07 tables above remain pinned to the actual earlier snapshot, not falsely presented as current after #1216. Newly measured outcome below separates external baseline movement and Dot contribution.
+
+### Three-snapshot actual updated development comparison
+
+Two private immutable worktrees (new main and the local integration preview above), identical deterministic existing synthetic 624+96 nonholdout input recipe, actual worker run in two parallel single-worker processes, both exit 0. Node 22.24.0; READY 1,655/86 and preview warmSucceeded=true, ready, diagnostics=[]; old main worker handshake has only census, actual complete execution. Each snapshot 10,080 COMPLETE ordered major placements, no error. Old vector from already verified 585f53ec; no rerun of the historical baseline. Both new result JSONs identical SHA-256 `e6783fd65087852973eaffba5ec950c474ff88bedcb6845e93f08c531431c822`. Private three-way comparison aggregate SHA-256 `8f34ce42943f68ec31801de3e3dbb44d158eb10fcaea62bcbd3caab7622bcf4f` (raw ordered artifacts not committed).
+
+| Metric | Historical 585f53ec | Accepted f7086a52 | Dot integrated preview | Dot delta vs current |
+|---|---:|---:|---:|---:|
+| Priority raw / reporting groups | 624 / 338 | 624 / 338 | 624 / 338 | 0 |
+| Controls raw / reporting groups | 96 / 52 | 96 / 52 | 96 / 52 | 0 |
+| Priority clean major | 2248 | 2294 | 2294 | 0 |
+| Priority major NE | 2662 | 2586 | 2586 | 0 |
+| Control clean / NE | 310 / 406 | 316 / 396 | 316 / 396 | 0 / 0 |
+| Priority major-empty groups (raw) | 7 (10) | 7 (10) | 7 (10) | 0 |
+| Priority Tier1-empty groups (raw) | 1 (2) | 0 (0) | 0 (0) | 0 |
+| Control Tier1-empty groups (raw) | 1 (2) | 0 (0) | 0 (0) | 0 |
+| Female clean / NE | 1136 / 1332 | 1164 / 1286 | 1164 / 1286 | 0 / 0 |
+| Male clean / NE | 1112 / 1330 | 1130 / 1300 | 1130 / 1300 | 0 / 0 |
+| Priority Thân Tier1 (raw) | 332 | 342 | 342 | 0 |
+| Priority four-palace Tier1 / Tier1A (raw) | 10 / 0 | 10 / 0 | 10 / 0 | 0 / 0 |
+
+Old→new main transitions: priority 34 NE→clean explicit, 42 NE→determinate no-applicable, 12 tainted→clean; control 6 NE→clean and 4 NE→determinate no-applicable. No newly NE, lost clean or palace drift. The +46/+6 clean, −76/−10 NE and recovered priority/control Tier1-empty are **accepted #1216 gains only**. Main→Dot preview all ordered outcomes, palace indices and complete [Tier1 mask, Tier1A mask, Thân host] vectors exactly equal on both cohorts (6/6 equality), not net-only. Priority outcome SHA `88aa54812892778934e499ade0f725f18093394f893c3892cc454541901f25b0`, palace `6e29d7e032c4470d796b9e269f8ecb7064df498136713a8bcafdc0935602e2a0`, tier `d3c16cf9324dcbb6b60aa2f937c567be8fdc7083dbb3863a57c47b65f9cf4a63`; controls outcome `87d83ca2ce42b446fdeb6b7bcebbcfaa8932b1a63f63fb626795d5ea4fdf4231`, palace `2e2f744815ffdf7167e1d8c975894575ee9a8634fdd04f21e8329fecef4f5194`, tier `629c0b45956ea6127c41fe7e8da4943ea7f48352e98b780a82329d3e69e10982`.
+
+Every E01–E07 raw member retains its exact prior major clean/NE counts and still has Tier1 elsewhere. T01 two female raw members improve each from 1 clean/8 NE/no Tier1 to 2 clean/6 NE/has Tier1 on accepted main; same in Dot preview. Do not credit the prior missing Tier1 recovery to Dot or claim that all four NE reductions are clean. The 2,662-slot gate decomposition above was directly observed on the historical pin; after the 76 actual NE resolutions the current population is 2,586. No unmeasured current category totals or causal attribution beyond these measured outcomes are claimed. No duplicate broader research probe solely to reclassify already traced unaffected historical slots; exact new-current category distribution remains unmeasured. No sealed or full-corpus replay.

@@ -558,7 +558,7 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
   - AC1: Trace remaining Tier1-empty group, distinguish absent eligible content, facts, source/authority and valid not-applicable.
 - verification: Actual Tier1 path and anonymous evidence.
 - status: VERIFIED
-- evidence: T01 distinct 2 female raw, 16 occupied NE; two Tier2, ten Tier3 and 77 support per raw, no clean Tier1. continuation-coverage.md.
+- evidence: T01 historical 2 female raw, 16 occupied NE, no Tier1; new accepted #1216 now 12 NE and Tier1 on both raw, no Dot claim. continuation-coverage.md.
 - blocker: none within evidenced scope
 
 ### P15W05-T31: Thiên Đồng / Phu Thê
@@ -571,8 +571,8 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
   - AC1: Assess six actual Đồng/Phu residual groups, overlap and source/legitimate predicate; no duplicate Phase14 CO1.
 - verification: Actual trace and accepted contextual scope.
 - status: PARTIAL
-- evidence: Six Đồng/Phu groups, eight raw NE; existing Anti-owned CO1 path, no duplication. continuation-coverage.md.
-- blocker: Accepted CO1, source context; no unmerged Anti dependency.
+- evidence: Six historical Đồng/Phu groups, eight raw NE on 585f53ec; #1216 now accepted :1→:6, no duplicate. New exact current-main vector comparison in continuation-coverage.md.
+- blocker: Accepted CO1 successor is now present; precise unresolved source operand and actual current result, not an unmerged Anti dependency.
 
 ### P15W05-T32: Thiên Phủ / Huynh Đệ
 - depends_on: []
@@ -727,7 +727,7 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
   - AC1: Compare accepted vs final and prior measured Phase15 if meaningful, 624+96 once when relevant dependencies changed; include served identities/transition and tier/female/host.
 - verification: Reuse 12 exact old digests if unchanged; actual paired measurement otherwise.
 - status: VERIFIED
-- evidence: Protected runtime/canonical bytes unchanged; original exact 624+96 12/12 paired vectors still valid, new targeted live probes verify residuals. Zero actual transitions/gain/loss. continuation-engineering.md; tet-comparison.md.
+- evidence: Original historical exact 624+96 12/12 paired vectors preserved. New accepted main f7086a52 and private Dot preview 72f42329 measured: all 10,080 COMPLETE per snapshot, 6/6 outcome/palace/tier vectors equal; Anti gains +46/+6 clean, −76/−10 NE, Dot zero gain/loss. continuation-coverage.md.
 - blocker: none within evidenced scope
 
 ### P15W07-T44: Regression and generalization
@@ -792,7 +792,7 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
   - AC1: 57 task reconciliation, latest main, exact remote head, compact evidence, no handoff/merge/release. Update prior HANDOFF historical marker only.
 - verification: B3 plan/check/ledger, final diff and PR metadata.
 - status: PARTIAL
-- evidence: 57 tasks reconciled; final exact remote/head/B3 receipt to be checked separately after this status document is pushed.
+- evidence: 57 tasks reconciled; actual latest accepted-main and Dot preview comparison completed; final exact remote/head/B3 receipt to be checked separately after this status document is pushed.
 - blocker: Final exact-head confirmation recorded in PR body; no release/merge.
 
 ## Historical Batch 7–14 scoped verdict (preserved; not terminal under new Owner directive)
@@ -800,5 +800,7 @@ Prioritized queue: actual seven empty groups and NE full categorization (E); dir
 All nine logical tasks across eight batches received actual scoped work. Five implementation/measurement/integration tasks completed in draft; four research tasks completed evidence and drafts but remain activation-blocked (P15B08-01, B09-01, B11-01, B13-01). At that scoped checkpoint, no unstarted task in the prior bounded campaign; W01–W08 below restore the original wider objectives. Actual four engine correctness fixes, eight diagnostic tests, source review and matched development parity. No new registered, approved, released or served units, no asserted cross-school or source permission. The full release gates are deliberately not run or waived. See [handoff](phase15/HANDOFF.md).
 
 ## Current continuation reconciliation
+
+Accepted main advanced during finalization to `f7086a523eeda1f68602ee71d0d663d8ac089250` (#1216, 20 successors/20 retirements, unchanged 1,655 released, 212 withheld). Private preview `72f42329ba7b8d33f4bc840a8d6f05077e50f832` retained identical accepted artifact and ledger; zero overlapping paths and exact paired current development parity. Historical scoped evidence is explicitly pinned; current coverage and Anti-only gains in [continuation coverage](phase15/continuation-coverage.md).
 
 BLOCKED_AUTHORITY: 3; NOT_APPLICABLE_WITH_EVIDENCE: 2; PARTIAL: 17; VERIFIED: 26. All 48 tasks have actual scoped evidence or a specific remaining blocker; none untouched. Status VERIFIED means only its stated scoped acceptance, not release eligibility. The four prior engine fixes remain the only production changes. No transfer to Anti, no merge, no Ready, further canonical activation requires actual authority/source and release gates. Exact final head/remote verification belongs in the Draft PR body (a commit cannot self-bind its own SHA).
