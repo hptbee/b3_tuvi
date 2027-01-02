@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inactive normalized fresh review proposal (NOT host receipt or authority)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "role",
+    "phase",
+    "repo",
+    "queue",
+    "unit",
+    "libraryId",
+    "starId",
+    "commit",
+    "digest",
+    "source",
+    "bundle",
+    "rubric",
+    "rubricVersion",
+    "profileId",
+    "provider",
+    "model",
+    "identity",
+    "assignment",
+    "session",
+    "task",
+    "turn",
+    "execution",
+    "reviewedAt",
+    "verdict",
+    "reportSha256",
+    "qaReceipt"
+  ],
+  "properties": {
+    "schema": {
+      "const": "b3.fresh-review-proposal/1"
+    },
+    "role": {
+      "enum": [
+        "qa",
+        "editorial",
+        "domain"
+      ]
+    },
+    "phase": {
+      "enum": [
+        "old_digest",
+        "candidate_digest",
+        "new_digest",
+        "domain_primary",
+        "domain_adversarial"
+      ]
+    },
+    "repo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "queue": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "libraryId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "starId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "bundle": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rubric": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rubricVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profileId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor",
+        "accountableActor",
+        "canonicalIdentity",
+        "aliases"
+      ],
+      "properties": {
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accountableActor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonicalIdentity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "assignment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1
+    },
+    "turn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{3})?Z$"
+    },
+    "verdict": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reportSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "qaReceipt": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "role": {
+          "const": "qa"
+        },
+        "phase": {
+          "const": "old_digest"
+        },
+        "verdict": {
+          "const": "defect_confirmed"
+        },
+        "libraryId": {
+          "const": "v3-interpretation-units"
+        },
+        "starId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qaReceipt": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "role": {
+          "const": "editorial"
+        },
+        "phase": {
+          "const": "candidate_digest"
+        },
+        "verdict": {
+          "enum": [
+            "approved",
+            "rejected"
+          ]
+        },
+        "libraryId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "starId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qaReceipt": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "role": {
+          "const": "editorial"
+        },
+        "phase": {
+          "const": "new_digest"
+        },
+        "verdict": {
+          "enum": [
+            "approved",
+            "rejected"
+          ]
+        },
+        "libraryId": {
+          "const": "v3-interpretation-units"
+        },
+        "starId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qaReceipt": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "role": {
+          "const": "domain"
+        },
+        "phase": {
+          "enum": [
+            "domain_primary",
+            "domain_adversarial"
+          ]
+        },
+        "verdict": {
+          "const": "analysis_only"
+        },
+        "libraryId": {
+          "type": "null"
+        },
+        "starId": {
+          "type": "null"
+        },
+        "qaReceipt": {
+          "type": "null"
+        }
+      }
+    }
+  ]
+}
