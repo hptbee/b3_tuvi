@@ -193,7 +193,7 @@ export function resolveDomainContractAuthority({ readText, now, trustedBase = nu
             // AI_DELEGATED_DOMAIN_DECISION (docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md section 'Delegated'). Same pin, same trusted
             // base (origin/main), same immutable history; its evidence files must be on the base too. Owner + delegated record => closed.
             const own = headText !== null ? { problems: [{ code: P.DELEGATED_CONFLICTS_WITH_OWNER_RECORD, detail: adoptionPathFor(c.id) }], decisions: [] }
-                : delegatedRecordProblems(c, delegatedText, { readText: read, docText: read(c.docPath), specText: read(specOf(c).path), now, trusted: TRUSTED_ADOPTION_RECORD_SHA256,
+                : delegatedRecordProblems(c, delegatedText, { recordPath: delegatedPathFor(c.id), verifyDotHistory: trustedBase?.verifyDotHistory, readText: read, docText: read(c.docPath), specText: read(specOf(c).path), now, trusted: TRUSTED_ADOPTION_RECORD_SHA256,
                     baseReadText: isObj(trustedBase) && typeof trustedBase.readText === 'function' ? (rel) => trustedBase.readText(rel) : null });
             const base = trustedBaseProblems(c, delegatedText, trustedBase, delegatedPathFor(c.id));
             const problems = [...own.problems, ...base];

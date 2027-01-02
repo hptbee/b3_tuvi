@@ -222,7 +222,7 @@ export function resolveDomainContractAuthorityV2(options) {
         const isDelegated = delegatedText !== null;
         if (isDelegated && schema !== DELEGATED_SCHEMA) add('DELEGATED_SCHEMA_UNKNOWN', path);
         const ctx = { docText: read(c.docPath), specText: read(specOf(c).path), now, trusted: pins ?? [] };
-        const own = isDelegated ? delegatedRecordProblems(c, text, { ...ctx, readText: read, baseReadText: v2Base ? baseRead : () => null }) : adoptionRecordProblems(c, text, ctx);
+        const own = isDelegated ? delegatedRecordProblems(c, text, { ...ctx, recordPath: delegatedPath, verifyDotHistory: v2Base ? trustedBase.verifyDotHistory : null, readText: read, baseReadText: v2Base ? baseRead : () => null }) : adoptionRecordProblems(c, text, ctx);
         problems.push(...own.problems.map((p) => (p.code === 'ADOPTION_RECORD_NOT_TRUSTED' ? { ...p, detail: V2_PINS_PATH } : p)));
         if (view) problems.push(...trustedBaseProblems(c, text, view, path).map((p) => (p.detail === ADOPTION_PINS_PATH ? { ...p, detail: V2_PINS_PATH } : p)));
         if (scope && own.decisions.some((d) => !scope.decisions.includes(d))) add(P.V2_DECISION_OUT_OF_SCOPE, c.id);

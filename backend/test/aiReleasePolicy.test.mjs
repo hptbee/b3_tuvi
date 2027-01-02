@@ -219,6 +219,7 @@ test('each single decision defect withholds the record with its own reason', () 
         ['invalid time', { reviewedAt: '2026-02-30T00:00:00Z' }, REASONS.AI_TIMESTAMP_INVALID],
         ['before the profile', { reviewedAt: '2025-12-31T00:00:00Z' }, REASONS.AI_TIMESTAMP_BEFORE_PROFILE],
         ['dimension failed', { report: (r) => { r.dimensions.polarity_preservation = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'Softened.' }] }; } }, REASONS.AI_DIMENSION_FAILED],
+        ['domain-only Astra cannot replace the editorial reviewer', { report: (r) => { r.model = 'gpt-6.3-astra'; } }, REASONS.AI_MODEL_MISMATCH],
         ['model mismatch', { report: (r) => { r.model = 'fixture-model-2'; } }, REASONS.AI_MODEL_MISMATCH],
         ['digest mismatch', { report: (r) => { r.reviewedDigest = 'f'.repeat(64); } }, REASONS.AI_DIGEST_MISMATCH],
         ['report path', { decision: (d) => { d.reportPath = 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/other.json'; } }, REASONS.AI_REPORT_PATH_INVALID],
@@ -365,6 +366,14 @@ test('revision 3 review: one model policy for every basis, tiers bound to models
         assert.equal(bad.authorized, false, label);
         assert.match(bad.authorizationProblem, /provider openai is not covered by the reviewer model policy/, label);
         assert.match(authorization(make({ model: 'claude-haiku-4-5' })).authorizationProblem, /model claude-haiku-4-5 is not on the allowlist of the reviewer model policy/, label);
+        // No Astra slug can enter the official registry through any already eligible editorial provider.
+        for (const model of ['gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6-astra']) {
+            for (const provider of REVIEWER_MODEL_POLICY.providers) {
+                const candidate = authorization(make({ model, provider }));
+                assert.equal(candidate.authorized, false);
+                assert.match(candidate.authorizationProblem, /not on the allowlist|not covered/);
+            }
+        }
         // M2: every bad pairing refused, both good ones accepted.
         for (const [tier, model, ok] of [['default', 'claude-opus-5-5', true], ['default', 'claude-sonnet-5-5', true], ['escalation', 'claude-fable-5-1', true],
             ['default', 'claude-fable-5-1', false], ['escalation', 'claude-opus-5-5', false], ['escalation', 'claude-sonnet-5-5', false]]) {

@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { SHA_RE, makeGit, repoIntegrityProblem } from './verify-owner-range.mjs';
 import { CONTRACTS, adoptionPathFor } from '../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 import { parseAdoptionPins, ADOPTION_PINS_PATH } from '../../backend/src/knowledge/semantics/domainContracts/authority.js';
+import { DOT_REGISTER, parseDotRegister } from '../../backend/src/knowledge/semantics/domainContracts/dotReceipts.js';
 import { delegatedPathFor } from '../../backend/src/knowledge/semantics/domainContracts/delegatedDecision.js';
 
 const hash = text => createHash('sha256').update(text.replaceAll('\r\n', '\n')).digest('hex');
@@ -113,6 +114,40 @@ export function makeTrustedBase({ repoRoot, revision, trustedRef = 'refs/remotes
         const result = git(['rev-list', '--parents', '-n', '1', sha]);
         return result.status === 0 ? Object.freeze(result.out.trim().split(' ').slice(1)) : null;
     });
+    // Receipts must have reached trusted main before the decision, never in its own adoption PR.
+    const registryHistory = memo(() => {
+        const result = git(['log', '--full-history', '--root', '-m', '--no-renames', '--format=%H', accepted, '--', `:(literal)${DOT_REGISTER}`]);
+        const commits = result.status === 0 ? [...new Set(result.out.split('\n').filter(Boolean))] : [];
+        if (!commits.length) return null;
+        for (const sha of commits) {
+            const next = parseDotRegister(blobAt(sha, DOT_REGISTER));
+            const ps = parents(sha);
+            if (!ps) return null;
+            for (const parent of ps) {
+                const prev = blobAt(parent, DOT_REGISTER);
+                if (prev !== null && !parseDotRegister(prev).every((r, i) => JSON.stringify(r) === JSON.stringify(next[i]))) return null;
+            }
+        }
+        return parseDotRegister(blobAt(accepted, DOT_REGISTER));
+    });
+    const verifyDotHistory = (row, candidateRegister) => {
+        try {
+            // A runtime pin authorizes only its rows, but newer accepted history must also be intact.
+            const acceptedRegister = registryHistory();
+            if (!acceptedRegister || !Array.isArray(candidateRegister)
+                || !acceptedRegister.every((r, i) => JSON.stringify(r) === JSON.stringify(candidateRegister[i]))
+                || !isAncestor(row.reviewedCommit)) return false;
+            const raw = git(['cat-file', 'commit', row.reviewedCommit], { binary: true });
+            if (raw.status !== 0 || createHash('sha256').update(raw.out).digest('hex') !== row.commitSha256) return false;
+            const path = row.recordPath;
+            const intro = git(['log', '--first-parent', '--diff-filter=A', '--format=%H', accepted, '--', `:(literal)${path}`]);
+            const sha = intro.out.trim();
+            if (intro.status !== 0 || !SHA_RE.test(sha) || !isAncestor(sha)) return false;
+            const prior = parents(sha)?.[0];
+            return !!prior && ancestor(row.reviewedCommit, prior)
+                && parseDotRegister(blobAt(prior, DOT_REGISTER)).some(x => JSON.stringify(x) === JSON.stringify(row));
+        } catch { return false; }
+    };
     const historyCache = new Map();
     const recordHistoryProblems = (recordPath, recordSha256) => {
         if (!paths.has(recordPath) || !/^[a-f0-9]{64}$/.test(recordSha256)) return ['INVALID_RECORD_IDENTITY'];
@@ -149,5 +184,5 @@ export function makeTrustedBase({ repoRoot, revision, trustedRef = 'refs/remotes
         historyCache.set(cacheKey, result);
         return [...result];
     };
-    return Object.freeze({revision, evaluatedRevision: evaluated, readText, readTextAt, isAncestor, recordHistoryProblems});
+    return Object.freeze({revision, evaluatedRevision: evaluated, readText, readTextAt, isAncestor, verifyDotHistory, recordHistoryProblems});
 }

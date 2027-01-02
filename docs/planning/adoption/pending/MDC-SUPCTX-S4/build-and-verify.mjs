@@ -48,6 +48,15 @@ const EXPECTED_SUPCTX_CONTRACT_SHA256 =
 const EXPECTED_SUPCTX_SPEC_SHA256 =
   '7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4';
 
+// Preserve the exact Phase 13B historical spec/memo (b35aca445). The
+// subsequent domain-governance PR adds a bounded delegated history callback to
+// authorityV2.js outside BOTH audited anchors. Admit that exact whole-file
+// successor only; no generic authority file hash or anchor normalization.
+const S4_HISTORICAL_SPEC_SHA256 = 'fa00443048f1653412c8f2939abf419501e1f1beb0feffb819d17a809b720305';
+const S4_HISTORICAL_MEMO_SHA256 = 'ccdd347739eaf33b10760e1c8648ed9dfe82dbf1385a9a219aba7e4c24d238c3';
+const S4_HISTORICAL_AUTHORITY_SHA256 = '2be27f87866140ca06ec7c4696f4901744fa1df171f79f129b7383016eb6f946';
+const S4_DOMAIN_HISTORY_CALLBACK_SUCCESSOR_SHA256 = 'ccd3e147e21c8247f1b94218ec1b7ae2b10326776de48cca42a0b6a3b63f1568';
+
 const lfNormalize = (text) => String(text).replace(/\r\n/g, '\n');
 
 export function sha256Lf(text) {
@@ -377,6 +386,7 @@ export function writeSupCtxS4Spec(repoRoot = DEFAULT_REPO_ROOT) {
   const absPath = path.join(repoRoot, S4_SPEC_PATH);
   fs.mkdirSync(path.dirname(absPath), { recursive: true });
   const serialized = serializeDeterministicJson(spec);
+  assertCondition(sha256Lf(serialized) === S4_HISTORICAL_SPEC_SHA256, 'Historical S4 spec is immutable; a new version requires separate review.');
   fs.writeFileSync(absPath, serialized, 'utf8');
   return {
     path: S4_SPEC_PATH,
@@ -414,6 +424,7 @@ export function verifySupCtxS4Spec(repoRoot = DEFAULT_REPO_ROOT, options = {}) {
     if (!raw.endsWith('\n') || raw.endsWith('\n\n')) {
       errors.push(`${S4_SPEC_PATH} must end with single LF`);
     }
+    if (sha256Lf(raw) !== S4_HISTORICAL_SPEC_SHA256) errors.push(`${S4_SPEC_PATH} immutable historical bytes mismatch`);
     const parsed = JSON.parse(raw);
     if (raw !== serializeDeterministicJson(parsed)) {
       errors.push(`${S4_SPEC_PATH} formatting mismatch (must match deterministic 2-space LF JSON)`);
@@ -431,7 +442,16 @@ export function verifySupCtxS4Spec(repoRoot = DEFAULT_REPO_ROOT, options = {}) {
     if (!pinnedSnippetSha || pinnedSnippetSha !== liveSnippetSha) {
       errors.push(`${S4_SPEC_PATH} V3_V2_SCOPE_EXTENSIONS snippetLfSha256 mismatch vs live v3Inputs.js`);
     }
-    if (canonicalJson(normalizeSpecForLiveDrift(withoutHash)) !== canonicalJson(normalizeSpecForLiveDrift(expectedWithoutHash))) {
+    const normalizedExpected = normalizeSpecForLiveDrift(expectedWithoutHash);
+    const historicalAuthority = withoutHash.deadlockRootCause?.enforcingCodeAnchors?.authorityV2Js;
+    const liveAuthority = normalizedExpected.deadlockRootCause?.enforcingCodeAnchors?.authorityV2Js;
+    if (historicalAuthority?.fileLfSha256 === S4_HISTORICAL_AUTHORITY_SHA256
+        && liveAuthority?.fileLfSha256 === S4_DOMAIN_HISTORY_CALLBACK_SUCCESSOR_SHA256) {
+      // Still compare exact anchor objects (line ranges and snippet digests)
+      // in the complete semantic comparison below.
+      liveAuthority.fileLfSha256 = S4_HISTORICAL_AUTHORITY_SHA256;
+    }
+    if (canonicalJson(normalizeSpecForLiveDrift(withoutHash)) !== canonicalJson(normalizedExpected)) {
       errors.push(`${S4_SPEC_PATH} semantic mismatch vs live repository inputs`);
     }
     if (
@@ -450,6 +470,7 @@ export function verifySupCtxS4Spec(repoRoot = DEFAULT_REPO_ROOT, options = {}) {
       errors.push(`Missing decision memo: ${S4_MEMO_PATH}`);
     } else {
       const rawMemo = fs.readFileSync(absMemo, 'utf8');
+      if (sha256Lf(rawMemo) !== S4_HISTORICAL_MEMO_SHA256) errors.push(`${S4_MEMO_PATH} immutable historical bytes mismatch`);
       if (rawMemo.includes('\r')) errors.push(`${S4_MEMO_PATH} contains CR (\\r)`);
       if (!rawMemo.endsWith('\n') || rawMemo.endsWith('\n\n')) {
         errors.push(`${S4_MEMO_PATH} must end with single LF`);
