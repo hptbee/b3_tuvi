@@ -128,6 +128,8 @@ export function loadPublishedP2MajorCompletion(root) {
     const raw = sources.contexts.flatMap((c) => c.packet.units);
     const closure = verifyMajorCompletionClosure(relations, raw);
     const { handles, inventory } = prepareSources(sources, relations);
-    const registry = createP2Integration(handles);
-    return freeze({ sources, relations, handles, inventory, closure, registry, registries: [registry] });
+    const registries = [];
+    for (let i = 0; i < handles.length; i += 512) registries.push(createP2Integration(handles.slice(i, i + 512)));
+    const registry = registries.length === 1 ? registries[0] : null;
+    return freeze({ sources, relations, handles, inventory, closure, registry, registries });
 }

@@ -1,0 +1,80 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjk",
+  "reviewedDigest": "9077cf21b840a0e5a6da72b7f2ac5f9ddcd99437c5e122da27cde9a775c702f1",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T15:49:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjk (source_fidelity)",
+          "text": "Erasure of J2:607 segmentation dispute and adverse fertility clause at the sole served branch Thân (OD-INTERP-01/02)."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjk (source_fidelity)",
+          "text": "Omission of cited reciprocal J2:615 discrepancy and inaccurate characterization of Dần cross-table brightness hold."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjk (conditional_applicability)",
+          "text": "Erasure of J2:607 segmentation dispute and adverse fertility clause at the sole served branch Thân (OD-INTERP-01/02)."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjk (conditional_applicability)",
+          "text": "Omission of cited reciprocal J2:615 discrepancy and inaccurate characterization of Dần cross-table brightness hold."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjk (polarity_preservation)",
+          "text": "Erasure of J2:607 segmentation dispute and adverse fertility clause at the sole served branch Thân (OD-INTERP-01/02)."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhpZW5fY286dHVfdHVjOjk (polarity_preservation)",
+          "text": "Omission of cited reciprocal J2:615 discrepancy and inaccurate characterization of Dần cross-table brightness hold."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected at contentDigest 9077cf21b840a0e5a6da72b7f2ac5f9ddcd99437c5e122da27cde9a775c702f1. Erases CSI-D-032 J2:607 segmentation dispute and adverse fertility limb at the sole served branch Thân, omits cited reciprocal J2:615 competing child count, and mischaracterizes Dần R-GRADE hold.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://df3c2fb2-3213-4e72-b781-219b7b48ec91 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=97279aa297ee622ea056b7c14529a001b341a8c8650134cac2f2b43af01407bc; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

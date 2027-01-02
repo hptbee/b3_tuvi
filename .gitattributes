@@ -1056,3 +1056,11 @@ docs/engineering/release-preparation/phase13a-baseline-and-measurement/phase13a-
 /docs/planning/adoption/v2/AUTHORITY_V2.scope-009.json text eol=lf
 /backend/src/engine/normalizeChart.js text eol=lf
 /docs/engineering/research-wave15/anti1-calendar-certainty-handoff/anti1-calendar-certainty-propagation.patch text eol=lf
+
+# Phase 13I/13J closure audits and Phase 14B-1 authored cohort/audit artifacts require exact LF bytes on Windows.
+/docs/engineering/release-preparation/phase13c5-tham-lang-audit/** text eol=lf
+/docs/engineering/release-preparation/phase13i-levelc-audit/** text eol=lf
+/docs/engineering/release-preparation/phase13j-withheld-closure/** text eol=lf
+/docs/engineering/release-preparation/major-p14b1-co1-nonnet/** text eol=lf
+/docs/knowledge/releases/v3-interpretation-units/ai-reviews/** text eol=lf
+/docs/planning/phase14/phase14b-co1-backlog-audit.v1.json text eol=lf

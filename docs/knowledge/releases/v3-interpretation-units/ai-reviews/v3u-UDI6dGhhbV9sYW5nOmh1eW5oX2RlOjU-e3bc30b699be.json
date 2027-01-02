@@ -1,0 +1,91 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjU",
+  "reviewedDigest": "e3bc30b699be71f7892918f8b4daf6b8ba67f6f323675a4bfc4aa7fabd99f18d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T15:49:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjU (source_fidelity)",
+          "text": "conditionVi contradicts BR-MV-PAIR AST at branch Tuất."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjU (source_fidelity)",
+          "text": "Silent deletion of same-book Toàn Thư Q&A adverse counter-statement disclosed in live predecessor P2:tham_lang:huynh_de:1."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjU (conditional_applicability)",
+          "text": "conditionVi contradicts BR-MV-PAIR AST at branch Tuất."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjU (conditional_applicability)",
+          "text": "Silent deletion of same-book Toàn Thư Q&A adverse counter-statement disclosed in live predecessor P2:tham_lang:huynh_de:1."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjU (polarity_preservation)",
+          "text": "conditionVi contradicts BR-MV-PAIR AST at branch Tuất."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjU (polarity_preservation)",
+          "text": "Silent deletion of same-book Toàn Thư Q&A adverse counter-statement disclosed in live predecessor P2:tham_lang:huynh_de:1."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjU (disputes_and_gaps)",
+          "text": "conditionVi contradicts BR-MV-PAIR AST at branch Tuất."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhbV9sYW5nOmh1eW5oX2RlOjU (disputes_and_gaps)",
+          "text": "Silent deletion of same-book Toàn Thư Q&A adverse counter-statement disclosed in live predecessor P2:tham_lang:huynh_de:1."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected at contentDigest e3bc30b699be71f7892918f8b4daf6b8ba67f6f323675a4bfc4aa7fabd99f18d. Hard AST-vs-prose contradiction at branch Tuất (BR-MV-PAIR serves Tý, Ngọ, and Tuất while conditionVi claims Tuất stays unresolved), and retiring P2:tham_lang:huynh_de:1 silently deletes Toàn Thư Q&A counter-testimony (qa-tham_lang-excerpt.txt:3).",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://df3c2fb2-3213-4e72-b781-219b7b48ec91 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=97279aa297ee622ea056b7c14529a001b341a8c8650134cac2f2b43af01407bc; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

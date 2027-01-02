@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6NA",
+  "reviewedDigest": "82305c24eef7bd83f12804477669a7d026ac3d597acb4b7eb284bca50a232319",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T15:29:59Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6NA (conditional_applicability)",
+          "text": "exclusionVi falsely asserts Đà La withholds the unit as unresolved and omits Đà La (J2:683) from the side-by-side CO1-NONNET list."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6NA (disputes_and_gaps)",
+          "text": "exclusionVi falsely asserts Đà La withholds the unit as unresolved and omits Đà La (J2:683) from the side-by-side CO1-NONNET list."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected at contentDigest 82305c24eef7bd83f12804477669a7d026ac3d597acb4b7eb284bca50a232319. exclusionVi falsely claims Đà La withholds the unit as unresolved and omits Đà La from the co-present CO1-NONNET list, whereas under MDC-D3/1#L-10 da_la is not in the exclusion AST and J2:683 co-displays side-by-side.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://b8129e63-a01a-421d-bb0d-328826620b39 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=5d64d6d59af4dfa5ebeef199e193c54c6e821b0768c034481054911ecca2d030; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

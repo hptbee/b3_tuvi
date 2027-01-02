@@ -1,0 +1,80 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjI",
+  "reviewedDigest": "a8625b262253a9e5cc780f2e314431ea6ef403d4b25f3d8336c8dc87852581f2",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T15:29:59Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjI (source_fidelity)",
+          "text": "conditionVi misstates Thái Âm + Thiên Cơ as UNRESOLVED instead of EXCLUDED."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjI (source_fidelity)",
+          "text": "Silent omission of adjacent severe clause 'nữ nhân chủ đại thương tàn' on J2:672 while retiring live predecessor P2:thai_am:tat_ach:1 (OD-INTERP-01/02)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjI (conditional_applicability)",
+          "text": "conditionVi misstates Thái Âm + Thiên Cơ as UNRESOLVED instead of EXCLUDED."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjI (conditional_applicability)",
+          "text": "Silent omission of adjacent severe clause 'nữ nhân chủ đại thương tàn' on J2:672 while retiring live predecessor P2:thai_am:tat_ach:1 (OD-INTERP-01/02)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjI (polarity_preservation)",
+          "text": "conditionVi misstates Thái Âm + Thiên Cơ as UNRESOLVED instead of EXCLUDED."
+        },
+        {
+          "severity": "HIGH",
+          "locator": "v3u-UDI6dGhhaV9hbTp0YXRfYWNoOjI (polarity_preservation)",
+          "text": "Silent omission of adjacent severe clause 'nữ nhân chủ đại thương tàn' on J2:672 while retiring live predecessor P2:thai_am:tat_ach:1 (OD-INTERP-01/02)."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected at contentDigest a8625b262253a9e5cc780f2e314431ea6ef403d4b25f3d8336c8dc87852581f2 on two blocking defects: (1) conditionVi misstates Thái Âm + Thiên Cơ (Dần/Thân only) as UNRESOLVED whereas exclusion.items[0] returns EXCLUDED; (2) silently omits adjacent severe clause 女人主大傷殘 on J2:672 while atomically retiring P2:thai_am:tat_ach:1 which disclosed it.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://b8129e63-a01a-421d-bb0d-328826620b39 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=5d64d6d59af4dfa5ebeef199e193c54c6e821b0768c034481054911ecca2d030; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

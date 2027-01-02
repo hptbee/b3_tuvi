@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzp0aGllbl9kaTo0",
+  "reviewedDigest": "520b566aef46dbc4d329512a14ea68e50e4c62f83c5d4b8207f34701a3127177",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T16:15:48Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Verified v2 digest 520b566aef46dbc4d329512a14ea68e50e4c62f83c5d4b8207f34701a3127177 against J2:690 and exclusionSourceLines [702..710]. Clean alternatives:[], live v3Runtime serves across all auspicious supporting stars, opposite lục sát UNRESOLVED preserved in u.exclusion & exclusionVi, and exact 5 non-excluded Thiên Di entries named.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://f3a22e86-25c6-437b-b2a2-2c68311404ae (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=c08c051d95b565de923f73ddc382116bfa746f519eed5ac4d39d596bb3b00568; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
