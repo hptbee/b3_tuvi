@@ -1,0 +1,153 @@
+{
+  "schema": "b3.scope010-research-inventory/1",
+  "status": "INERT_RESEARCH_ONLY",
+  "preparedAt": "2027-01-03",
+  "baselineMainSha": "03f13ed4704526d2dff0876b3b3471138d96ba00",
+  "authorityBaseSha": "74af4ae8",
+  "activeAuthorityKeyCount": 86,
+  "v3ReleaseLfSha256": "d631a26264fcd744832bcd557edd06aeadb3c24dbc804e7ef5c85db998c44626",
+  "governanceLocks": {
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false
+  },
+  "groups": {
+    "dotConditionalDomainDecisions": [
+      {
+        "id": "S10-A1",
+        "dotKey": "A.NB.ADVERSE-TAIL",
+        "cell": "thai_duong|no_boc",
+        "sourceLocator": "J2:715",
+        "status": "NEEDS_DOMAIN_DECISION",
+        "releasedSiblings": ["P2:thai_duong:no_boc:3", "P2:thai_duong:no_boc:4", "P2:thai_duong:no_boc:5", "P2:thai_duong:no_boc:6"],
+        "question": "Adverse-tail quantifier and host/zone geometry while preserving existing branches non-netted."
+      },
+      {
+        "id": "S10-A2",
+        "dotKey": "B.TL.PT.M-TIME",
+        "cell": "tham_lang|phu_the",
+        "sourceLocator": "J2:586",
+        "status": "NEEDS_DOMAIN_DECISION",
+        "releasedSiblings": ["P2:tham_lang:phu_the:2", "P2:tham_lang:phu_the:3", "P2:tham_lang:phu_the:4", "P2:tham_lang:phu_the:5"],
+        "question": "Single-M brightness applicability and historical male-perspective qualifier without inventing a gender predicate."
+      },
+      {
+        "id": "S10-A3",
+        "dotKey": "C-TL-TB-fall",
+        "cell": "thien_luong|tai_bach",
+        "sourceLocator": "J2:649",
+        "status": "NEEDS_DOMAIN_DECISION",
+        "releasedSiblings": ["P2:thien_luong:tai_bach:2", "P2:thien_luong:tai_bach:3", "P2:thien_luong:tai_bach:4", "P2:thien_luong:tai_bach:5"],
+        "question": "Ham at Than plus Thien Dong co-host adverse limb while keeping positive peer separate."
+      },
+      {
+        "id": "S10-A4",
+        "dotKey": "A2.HD.THAML.SIX",
+        "cell": "tham_lang|huynh_de",
+        "sourceLocator": "J2:562",
+        "status": "NEEDS_DOMAIN_DECISION",
+        "releasedSiblings": ["P2:tham_lang:huynh_de:2", "P2:tham_lang:huynh_de:3", "P2:tham_lang:huynh_de:4", "P2:tham_lang:huynh_de:6"],
+        "question": "Six-malefic adverse tail quantifier and host geometry."
+      },
+      {
+        "id": "S10-A5",
+        "dotKey": "B2.TL.DT.HL-TAIL",
+        "cell": "tham_lang|dien_trach",
+        "sourceLocator": "J2:775",
+        "status": "NEEDS_DOMAIN_DECISION",
+        "releasedSiblings": ["P2:tham_lang:dien_trach:2", "P2:tham_lang:dien_trach:3", "P2:tham_lang:dien_trach:6"],
+        "question": "Hoa/Linh adverse tail group and mixed non-netted scope."
+      },
+      {
+        "id": "S10-A6",
+        "dotKey": "C2-TS-M-stem-seat",
+        "cell": "that_sat|menh",
+        "sourceLocator": "J2:menh",
+        "status": "NEEDS_DOMAIN_DECISION",
+        "releasedSiblings": ["M3:menh:that_sat:19", "M3:menh:that_sat:02"],
+        "question": "D8 EX-DOMAIN sentence-arm boundary (:08a, :16a); zero duplicate unit allocation."
+      },
+      {
+        "id": "S10-A7",
+        "dotKey": "B.CM.DI.INTENSIFY",
+        "cell": "cu_mon|thien_di",
+        "sourceLocator": "J2:697",
+        "status": "NEEDS_DOMAIN_DECISION",
+        "releasedSiblings": ["P2:cu_mon:thien_di:2"],
+        "question": "Non-CO1 six-malefic intensification tail scope and co-host/group quantifier."
+      }
+    ],
+    "boundaryRulings": [
+      {
+        "id": "S10-B1",
+        "topic": "A.TB.DN-M-ONLY / DN_BOUNDARY_OPEN",
+        "cells": ["thai_duong|tai_bach", "thai_duong|no_boc"],
+        "sourceLocators": ["J2:637", "J2:715"],
+        "status": "NEEDS_DOMAIN_DECISION"
+      },
+      {
+        "id": "S10-B2",
+        "topic": "H02 thien_phu|quan_loc :4 M-only vs raw B & peer scope (F04)",
+        "cells": ["thien_phu|quan_loc"],
+        "sourceLocators": ["J2:745"],
+        "status": "NEEDS_DOMAIN_DECISION"
+      },
+      {
+        "id": "S10-B3",
+        "topic": "H03 tu_vi|quan_loc :3 Tu-Tuong Thin/Tuat Ta Phu peer scope (F06)",
+        "cells": ["tu_vi|quan_loc"],
+        "sourceLocators": ["J2:738"],
+        "status": "NEEDS_DOMAIN_DECISION"
+      },
+      {
+        "id": "S10-B4",
+        "topic": "H01 thien_phu|huynh_de :2 opposite Da La / peer scope (F07)",
+        "cells": ["thien_phu|huynh_de"],
+        "sourceLocators": ["J2:560"],
+        "status": "NEEDS_DOMAIN_DECISION"
+      },
+      {
+        "id": "S10-B5",
+        "topic": "Q-BR-01a tham_lang BR_CONTEST audit",
+        "cells": ["tham_lang|contested_brightness"],
+        "sourceLocators": ["docs/engineering/release-preparation/phase13c5-tham-lang-audit/PHASE13C5_THAM_LANG_BR_CONTEST_AUDIT.md"],
+        "status": "NEEDS_DOMAIN_DECISION"
+      }
+    ],
+    "scope009HeldCategoryCFormations": [
+      "FD-01",
+      "FD-P3-27",
+      "W3-GATED-04-DINGGUI-01",
+      "FD-P3-25",
+      "W3-DISP-24-DINGFU_02"
+    ],
+    "nonScopeNeedsSource": [
+      { "key": "C-VK-TA-gaps", "cell": "vu_khuc|tat_ach", "reason": "J2:668 has no ham seat or Phu/Pha direct host clause." },
+      { "key": "B2.TV.HD.HOSTS", "cell": "tu_vi|huynh_de", "reason": "Direct Tu Vi / That Sat host clause absent in J2:554/562." },
+      { "key": "H01-PHU-VU", "cell": "thien_phu|huynh_de", "reason": "Phu-Vu direct host clause absent in J2:560/557 (F01/02/03/05)." },
+      { "key": "H06-TS-TB", "cell": "that_sat|tai_bach", "reason": "Direct That Sat solo host clause absent in J2:633-661." },
+      { "key": "J1-WEN-TIANLIANG", "cell": "thien_luong|j1", "reason": "Absent local J1 primary capture." }
+    ],
+    "preservedExternalHolds": [
+      "J2:616 vs NAJ v2_f0008.jpg paleographic adjudication (expertVerified=false)",
+      "GATE-PLATE-NAJ-03",
+      "GATE-HIST-AUTH-04",
+      "OD-RIGHTS-WIKISOURCE-02",
+      "OD-SRC-TB-01",
+      "OD-SUP-KV-01",
+      "OD-SUPBR-EXT-01",
+      "OD-SUP-QUANTITY-01",
+      "B3-ADJ-v1-016 (REJECT)",
+      "sourceAuthentication=UNRESOLVED",
+      "rights=UNRESOLVED",
+      "Astra operational runtime activation (awaiting authenticated native Astra receipts)",
+      "Docker / M0 / M1 / P6C-T001C / P7B-T005 (DEFERRED)"
+    ]
+  }
+}

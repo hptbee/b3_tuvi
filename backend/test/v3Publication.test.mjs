@@ -50,14 +50,14 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
 // Batch-H Thien Co / Tu Tuc 7 was rejected at e1a4c906 and is released on its approved REVISIONS-24 text successor (ff0480aa).
  // The 8 nod-wave units are bound to their r2 source-successor definitions (V3_PALACE_SOURCE_SUCCESSORS) with #728 base rejections preserved; all 8 successors stay withheld (AI_NO_DECISION) pending fresh review.
  const BATCH_E_REJECTED=['P2:cu_mon:tat_ach:2','P2:loc_ton:tu_tuc:2','P2:linh_tinh:phuc_duc:3','P2:liem_trinh:tai_bach:4','P2:liem_trinh:tai_bach:6','P2:thien_co:quan_loc:5','P2:cu_mon:quan_loc:5','P2:thai_duong:phu_the:3','P2:thien_phu:phuc_duc:3','P2:thai_duong:phuc_duc:6','P2:cu_mon:phuc_duc:4','P2:thien_co:phuc_duc:4','P2:van_khuc:tai_bach:3','P2:van_khuc:tai_bach:4'].map(tokenOf); // the four rejected batch-F units are released on their approved REVISIONS-22 text successors; the two rejected batch-G units are released on their approved REVISIONS-23 text successors
- // Phase 13 release breakdown (192 withheld = 118 AI_REJECTED + 58 SUPERSEDED_BY_CO1_NONNET_SUCCESSOR + 1 SUPERSEDED_BY_CU_MON_TU_TUC_2 + 14 AI_NO_DECISION + 1 MAJOR_LEVELC_OVERLAP_HELD).
+ // Phase 14B release breakdown (224 withheld = 128 AI_REJECTED + 90 SUPERSEDED_BY_CO1_NONNET_SUCCESSOR + 1 SUPERSEDED_BY_CU_MON_TU_TUC_2 + 4 AI_NO_DECISION + 1 MAJOR_LEVELC_OVERLAP_HELD).
  const CO1_NONNET_RETIRED_TOKENS=new Set(Object.keys(RETIRED_BY_SUCCESSOR).filter(id=>id!=='P2:cu_mon:tu_tuc:1').map(tokenOf));
  const ALLOWED_WITHHELD_REASONS=new Set(['AI_REJECTED','AI_NO_DECISION',CU_MON_TU_TUC_RETIRED,CO1_NONNET_SUCCESSOR_RETIRED,'MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK']);
  assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:!r.eligible&&r.reasons.length===1&&ALLOWED_WITHHELD_REASONS.has(r.reasons[0])));
- assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]==='AI_REJECTED').length,118);
- assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]===CO1_NONNET_SUCCESSOR_RETIRED).length,58);
+ assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]==='AI_REJECTED').length,128);
+ assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]===CO1_NONNET_SUCCESSOR_RETIRED).length,90);
  assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]===CU_MON_TU_TUC_RETIRED).length,1);
- assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]==='AI_NO_DECISION').length,14);
+ assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]==='AI_NO_DECISION').length,4);
  assert.equal(evaluation.records.filter(r=>!r.eligible&&r.reasons[0]==='MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK').length,1);
  for(const id of [...PP1_REJECTED,...BATCH_E_REJECTED])assert.deepEqual(evaluation.records.find(r=>r.starId===id).reasons,['AI_REJECTED']);
  assert.deepEqual(evaluation.records.find(r=>r.starId===tokenOf('P2:cu_mon:tu_tuc:1')).reasons,[CU_MON_TU_TUC_RETIRED]);

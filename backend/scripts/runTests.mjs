@@ -656,6 +656,7 @@ export const integrationTests = [
     'test/phase13iRev88Quality.test.mjs',
     'test/phase13iRev899091Quality.test.mjs',
     'test/phase13jWithheldDisposition.test.mjs',
+    'test/phase14cRev93Quality.test.mjs',
     'test/v3PreparedCastBinding.test.mjs',
     'test/phase15InactiveWitnesses.test.mjs',
 ];

@@ -63,10 +63,18 @@ export function SupportingStarContextualPanel({
   const palaceId = functionPalaceId(palace);
   const selected = useMemo(() => ({ starId, palaceId }), [starId, palaceId]);
   const batchStatus = chartReadings?.status ?? 'idle';
-  const batchEntry = batchStatus === 'available'
-    ? (chartReadings.palaces?.find((p) => p.palaceId === palaceId)
-      ?.readings?.find((r) => r.selection?.starId === starId) || null)
+  const batchPalace = batchStatus === 'available'
+    ? (chartReadings.palaces?.find((p) => p.palaceId === palaceId) || null)
     : null;
+  const batchEntry = batchPalace?.readings?.find((r) => r.selection?.starId === starId) || null;
+  const prehydratedExplicitEntry = batchPalace?.explicitSupportingReadings?.find((r) => r.selection?.starId === starId) || null;
+  const summaryStarEntry = batchPalace?.supportingSummary?.stars?.find((s) => s.starId === starId) || null;
+  const prehydratedExplicitCoversAllIndividual = Boolean(
+    prehydratedExplicitEntry
+    && prehydratedExplicitEntry.availability === 'released'
+    && (prehydratedExplicitEntry.interpretations?.length ?? 0) > 0
+    && (!summaryStarEntry || summaryStarEntry.regimes.every((reg) => reg === 'explicit_rule')),
+  );
   const batchOnlyFormationPeers = Boolean(
     batchEntry
     && batchEntry.availability === 'released'
@@ -79,7 +87,8 @@ export function SupportingStarContextualPanel({
   const batchFailed = batchStatus === 'unavailable' || batchStatus === 'error';
   const batchIdle = chartReadings != null && batchStatus === 'idle';
   const needSingle = Boolean(
-    star && palace && (!batchEntry || batchOnlyFormationPeers) && !batchLoading && !batchInvalid && !batchFailed && !batchIdle
+    star && palace && (!batchEntry || batchOnlyFormationPeers) && !prehydratedExplicitCoversAllIndividual
+    && !batchLoading && !batchInvalid && !batchFailed && !batchIdle
     && !natalUncertain && starId && palaceId,
   );
   const single = useV3PublicInterpretations(needSingle ? committedChart : null, needSingle ? committedBirth : null, selected);
@@ -87,6 +96,21 @@ export function SupportingStarContextualPanel({
   const interpretations = useMemo(() => {
     if (natalUncertain) return [];
     if (batchEntry && !batchOnlyFormationPeers) return batchEntry.interpretations ?? [];
+    if (prehydratedExplicitCoversAllIndividual) {
+      if (!batchOnlyFormationPeers) return prehydratedExplicitEntry.interpretations ?? [];
+      const merged = [];
+      const seen = new Set();
+      const pushItem = (it, idx) => {
+        if (!it) return;
+        const k = readingMergeDedupeKey(palaceId, it, idx);
+        if (seen.has(k)) return;
+        seen.add(k);
+        merged.push(it);
+      };
+      (prehydratedExplicitEntry.interpretations ?? []).forEach((it, idx) => pushItem(it, `p${idx}`));
+      (batchEntry?.interpretations ?? []).forEach((peer, idx) => pushItem(peer, `b${idx}`));
+      return merged;
+    }
     if (!batchOnlyFormationPeers) return single.interpretations ?? [];
     const merged = [];
     const seen = new Set();
@@ -100,11 +124,13 @@ export function SupportingStarContextualPanel({
     (single.interpretations ?? []).forEach((it, idx) => pushItem(it, `s${idx}`));
     (batchEntry?.interpretations ?? []).forEach((peer, idx) => pushItem(peer, `b${idx}`));
     return merged;
-  }, [natalUncertain, batchEntry, batchOnlyFormationPeers, single.interpretations, palaceId]);
+  }, [natalUncertain, batchEntry, batchOnlyFormationPeers, prehydratedExplicitCoversAllIndividual, prehydratedExplicitEntry, single.interpretations, palaceId]);
 
   const undetermined = batchEntry && !batchOnlyFormationPeers
     ? batchEntry.undetermined === true
-    : single.undetermined === true || (batchOnlyFormationPeers && batchEntry?.undetermined === true);
+    : prehydratedExplicitCoversAllIndividual
+      ? prehydratedExplicitEntry.undetermined === true || (batchOnlyFormationPeers && batchEntry?.undetermined === true)
+      : single.undetermined === true || (batchOnlyFormationPeers && batchEntry?.undetermined === true);
   const loading = batchLoading || (needSingle && single.status === 'loading');
   const invalidResponse = batchInvalid || (needSingle && single.status === 'invalid_response');
   const fetchError = batchFailed || (needSingle && (single.status === 'error' || single.status === 'unavailable'));

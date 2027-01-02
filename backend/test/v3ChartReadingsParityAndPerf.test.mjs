@@ -379,3 +379,85 @@ test('direct 1-hop peerClosure matches unfiltered evaluateP2CrossWaveCells for t
         /P2_INVALID_PEER_CLOSURE/,
     );
 });
+
+test('P14C-2 (P13K-01): releasedChartReadings hydrates explicitSupportingReadings (incl. Menh supporting stars without formation hit), excludes derived cards, and strips deterministically on >256KiB overflow', async () => {
+    const { defaultV3Release } = await import('../src/knowledge/v3Release/v3Runtime.js');
+    // Scan a small deterministic sample to cover both non-Menh and Menh supporting explicit stars whose P3 formation did not fire (F1 regression guard).
+    const samples = [
+        { day: 15, month: 5, year: 1986, hour: 12, gender: -1, name: '' },
+        { day: 10, month: 3, year: 1993, hour: 12, gender: 1, name: '' },
+        { day: 15, month: 1, year: 1984, hour: 0, gender: 1, name: '' },
+        { day: 15, month: 4, year: 1985, hour: 6, gender: 1, name: '' },
+        { day: 15, month: 7, year: 1987, hour: 14, gender: -1, name: '' },
+        { day: 15, month: 11, year: 1990, hour: 20, gender: 1, name: '' },
+    ];
+    let sawMenhExplicitSup = false;
+    let totalExplicitSup = 0;
+    for (const input of samples) {
+        const out = releasedChartReadings(input, defaultV3Release);
+        assert.ok(Buffer.byteLength(JSON.stringify(out)) <= 256 * 1024);
+        assert.equal(normalizeChartReadings(JSON.parse(JSON.stringify(out))).status, 'available');
+        for (const p of out.palaces) {
+            const pushedInReadings = new Set(p.readings.map((r) => r.selection.starId));
+            const expList = p.explicitSupportingReadings ?? [];
+            const expStarIds = new Set(expList.map((r) => r.selection.starId));
+            // Every explicitStar in supportingSummary not already pushed into p.readings MUST be pre-hydrated (F1 invariant).
+            for (const es of p.supportingSummary.explicitStars) {
+                if (!pushedInReadings.has(es.starId)) {
+                    assert.equal(expStarIds.has(es.starId), true, `${p.palaceId}:${es.starId} must be pre-hydrated in explicitSupportingReadings`);
+                }
+            }
+            for (const r of expList) {
+                totalExplicitSup += 1;
+                if (p.palaceId === 'menh') sawMenhExplicitSup = true;
+                assert.equal(pushedInReadings.has(r.selection.starId), false, 'no duplicate across readings and explicitSupportingReadings');
+                for (const it of r.interpretations) {
+                    assert.ok(it.regime === undefined || it.regime === 'explicit_rule', `derived/formation leaked into explicitSupportingReadings: ${it.regime}`);
+                }
+                const single = defaultV3Release.interpret(input, r.selection);
+                assert.equal(single.availability, 'released');
+                const expectedExplicit = single.interpretations.filter((it) => it.regime !== 'formation_peer' && it.regime !== 'derived_rule' && it.regime !== 'derived_fallback');
+                assert.deepEqual(r.interpretations, expectedExplicit);
+            }
+        }
+    }
+    assert.ok(totalExplicitSup > 0, 'expected pre-hydrated explicit supporting readings across sample charts');
+    assert.equal(sawMenhExplicitSup, true, 'expected at least one Menh supporting star pre-hydrated in explicitSupportingReadings (F1 guard)');
+
+    // Deterministic >256 KiB overflow fallback: wraps defaultV3Release with an oversized explicit supporting paragraph (>260 KiB)
+    // and confirms releasedChartReadings strips explicitSupportingReadings cleanly while preserving readings & supportingSummary <= 256 KiB.
+    const hugeParagraph = 'x'.repeat(270 * 1024);
+    const sample = samples[0];
+    const baseOut = releasedChartReadings(sample, defaultV3Release);
+    const targetPalace = baseOut.palaces.find((p) => (p.explicitSupportingReadings?.length ?? 0) > 0);
+    assert.ok(targetPalace, 'need a palace with explicitSupportingReadings for overflow test');
+    const targetStar = targetPalace.explicitSupportingReadings[0].selection.starId;
+    const inflate = (res) => {
+        if (res?.selection?.palaceId === targetPalace.palaceId && res?.selection?.starId === targetStar && res?.availability === 'released') {
+            return {
+                ...res,
+                interpretations: res.interpretations.map((it, idx) => (idx === 0 ? { ...it, paragraphs: [hugeParagraph] } : it)),
+            };
+        }
+        return res;
+    };
+    const overflowRuntime = {
+        releasedCount: () => defaultV3Release.releasedCount(),
+        prepareCast: (c) => defaultV3Release.prepareCast(c),
+        authorizedFormationSelections: () => defaultV3Release.authorizedFormationSelections(),
+        authorizedSelections: () => defaultV3Release.authorizedSelections(),
+        authorizedVcdFlankingMenhStars: () => defaultV3Release.authorizedVcdFlankingMenhStars(),
+        interpretCast: (c, cert, sel, prep) => inflate(defaultV3Release.interpretCast(c, cert, sel, prep)),
+        interpret: (inp, sel) => inflate(defaultV3Release.interpret(inp, sel)),
+    };
+    const overflowOut = releasedChartReadings(sample, overflowRuntime);
+    assert.equal(overflowOut.availability, 'released');
+    assert.ok(Buffer.byteLength(JSON.stringify(overflowOut)) <= 256 * 1024);
+    assert.equal(overflowOut.palaces.every((p) => !Object.hasOwn(p, 'explicitSupportingReadings')), true, 'overflow must strip explicitSupportingReadings');
+    assert.equal(
+        overflowOut.palaces.find((p) => p.palaceId === targetPalace.palaceId).supportingSummary.explicitCount,
+        targetPalace.supportingSummary.explicitCount,
+        'supportingSummary counts stay intact for client /v3 fallback',
+    );
+    assert.equal(normalizeChartReadings(JSON.parse(JSON.stringify(overflowOut))).status, 'available');
+});

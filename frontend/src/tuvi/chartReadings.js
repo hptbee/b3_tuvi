@@ -100,10 +100,12 @@ export function normalizeChartReadings(rawValue){
    ||!['none_released','no_applicable','not_evaluable','released'].includes(value.availability)
    ||!Array.isArray(value.palaces)||value.palaces.length!==12)throw Error();
   for(const hold of [value.formations,value.synthesis])if(!exact(hold,['availability','interpretation','method'])||hold.availability!=='withheld'||hold.interpretation!==null||hold.method!=='NONE')throw Error();
-  let count=0,released=0,unknown=0,totalSupportingStars=0,totalSupportingReleased=0,totalSupportingUnknown=0;const residentStars=new Set();
+  let count=0,released=0,unknown=0,totalSupportingStars=0,totalSupportingReleased=0,totalSupportingUnknown=0,totalExplicitSup=0;const residentStars=new Set(),explicitSupStars=new Set();
   const palaces=value.palaces.map((p,i)=>{
    const hasSummary=Object.hasOwn(p??{},'supportingSummary');
-   const validPalace=hasSummary?exact(p,['palaceId','readings','supportingSummary']):exact(p,['palaceId','readings']);
+   const hasExplicitSup=Object.hasOwn(p??{},'explicitSupportingReadings');
+   const expectedKeys=['palaceId','readings',...(hasSummary?['supportingSummary']:[]),...(hasExplicitSup?['explicitSupportingReadings']:[])];
+   const validPalace=exact(p,expectedKeys);
    if(!validPalace||p.palaceId!==PALACES[i]||!Array.isArray(p.readings)||p.readings.length>64)throw Error();
    const palaceStars=new Set();
    const readings=p.readings.map(item=>{
@@ -116,7 +118,7 @@ export function normalizeChartReadings(rawValue){
      ||normalized.availability==='not_evaluable'
     );
     if(!isMenhNonResidentProbe){
-     if(residentStars.has(selection.starId))throw Error();
+     if(residentStars.has(selection.starId)||explicitSupStars.has(selection.starId))throw Error();
      residentStars.add(selection.starId);
     }
     if(normalized.availability==='released')released++;else unknown++;
@@ -129,12 +131,32 @@ export function normalizeChartReadings(rawValue){
     totalSupportingUnknown+=supportingSummary.notEvaluableCount;
     if(totalSupportingStars>128)throw Error();
    }
-   return Object.freeze(hasSummary
-    ?{palaceId:p.palaceId,readings:Object.freeze(readings),supportingSummary}
-    :{palaceId:p.palaceId,readings:Object.freeze(readings)});
+   let explicitSupportingReadings=[];
+   if(hasExplicitSup){
+    if(!Array.isArray(p.explicitSupportingReadings)||p.explicitSupportingReadings.length>64)throw Error();
+    const palaceExpStars=new Set();
+    explicitSupportingReadings=p.explicitSupportingReadings.map(item=>{
+     const selection=item?.selection;
+     if(selection?.palaceId!==p.palaceId||typeof selection?.starId!=='string'||!Object.hasOwn(CONTEXT_STAR_NAMES,selection.starId)
+      ||MAJOR_STAR_IDS.has(selection.starId)||palaceStars.has(selection.starId)||palaceExpStars.has(selection.starId)
+      ||residentStars.has(selection.starId)||explicitSupStars.has(selection.starId)||++totalExplicitSup>128)throw Error();
+     const normalized=normalizeV3PublicInterpretations(item,selection);
+     if(normalized.status!=='available'||normalized.availability!=='released'||normalized.interpretations.length<1
+      ||!normalized.interpretations.every(x=>x.regime===undefined||x.regime==='explicit_rule'))throw Error();
+     palaceExpStars.add(selection.starId);explicitSupStars.add(selection.starId);
+     return normalized;
+    });
+   }
+   return Object.freeze({
+    palaceId:p.palaceId,
+    readings:Object.freeze(readings),
+    ...(hasSummary?{supportingSummary}:{}),
+    ...(hasExplicitSup?{explicitSupportingReadings:Object.freeze(explicitSupportingReadings)}:{})
+   });
   });
   if((value.availability==='released')!==Boolean(released)||unknown&&value.availability!=='released'&&value.availability!=='not_evaluable')throw Error();
-  if(value.availability==='none_released'&&(totalSupportingReleased>0||totalSupportingUnknown>0))throw Error();
+  if(value.availability==='none_released'&&(totalSupportingReleased>0||totalSupportingUnknown>0||totalExplicitSup>0))throw Error();
+  if(value.availability==='not_evaluable'&&!unknown&&totalExplicitSup>0)throw Error();
   return Object.freeze({status:'available',availability:value.availability,palaces:Object.freeze(palaces)});
  }catch{return Object.freeze({status:'invalid_response'});}
 }
