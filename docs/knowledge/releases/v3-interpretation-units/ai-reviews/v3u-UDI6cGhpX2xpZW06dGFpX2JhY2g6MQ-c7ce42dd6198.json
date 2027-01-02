@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhpX2xpZW06dGFpX2JhY2g6MQ",
+  "reviewedDigest": "c7ce42dd6198b6b7a8ae36f1ab5a0122eff5e48739c3073ec39e7c226b7768e8",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2027-01-02T18:11:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved (Round-1) under b3-ai-editorial-rubric/1 across all 7 dimensions for P2:phi_liem:tai_bach:1 (V3-QA-1802, REVISIONS-93). Clean-room Level-C palace differentiation for phi_liem at tai_bach faithfully reflects the released general star basis, preserves exact star_present condition and classical polarity, passes strict prose hygiene, Rule-G, <= 599w, 0 Tân Biên, and intra-star Dice <= 0.50 checks, binds exact contentDigest, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity carbon-high-editorial review session conversation://8581ca2a-4c9f-456e-bb87-e0504aad61c1 (parent=conversation://d7dc4636-2c53-4230-bbf0-81c32f4355a9; hostVerifiedModel=gemini-4-carbon-high; transcriptJsonlSha256=8b358064068f7ec7190d14f3cc3672e6f8ce532f88744385611b498bffbeaf73; apiRequestId=NOT_EXPOSED_BY_ANTIGRAVITY_HOST_RUNTIME per RELEASE_GOVERNANCE_V2 §6.3/§7 & OD-REV-DEFAULT-AGY-01).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
