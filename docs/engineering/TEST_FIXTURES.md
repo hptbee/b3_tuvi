@@ -989,6 +989,7 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 
 - `phase13MajorCompletionRegistry.test.mjs`: Property/invariant source-registry regression: exact CO1-NONNET cohort families, accepted source and decision pins, loader/compiled predicate fail-closed controls, and preservation of historical released units. No new authority or publication.
 - `phase13WithheldRegistration.test.mjs`: Property/invariant checkpoint regression: exact historical Git artifact/ledger identities, 224 source-bound additions, blank review and rights/authentication states, WITHHELD-only successor and actual runtime readiness checks. Engineering registration evidence, not new editorial approval or release.
+- `v3PreparedCastBinding.test.mjs`: Phase 15 prepared-cast binding and nested-immutability regression suite verifying `prepareCast` handle identity (`WeakMap`/`WeakRef`), cross-cast and cross-interpreter fail-closed rejection (`not_evaluable`/`EVALUATION_FAILED`), bounded plain-envelope deep-freeze against post-prepare nested mutation, non-invocation of accessor getters, and legitimate cast-replacement caller compatibility. Engineering runtime regression; no new editorial approval or release.
 
 ### R52/R58 Phase 13 WITHHELD-only registration
 `backend/private/integrationHub/phase13-withheld-registration-roster.v1.json`

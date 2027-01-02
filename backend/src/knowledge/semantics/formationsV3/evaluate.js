@@ -197,9 +197,9 @@ const referencedConventions = def => [...new Set([...def.readings.flatMap(r => [
 // parent decided) counts as a possible anchor, and anything not fully decided is UNKNOWN, which is live. This is an M5
 // extension beyond V3, not a V3 behaviour.
 function sideDecided(side) {
-    if (side.result === 'NOT_EVALUABLE') return false;
+    if (side.result.intrinsicResult === 'NOT_EVALUABLE') return false;
     if (side.possibleUnresolved.length) return false;
-    return !(side.result === 'UNRESOLVED' && side.matchedAnchors.length === 0);
+    return !(side.result.intrinsicResult === 'UNRESOLVED' && side.matchedAnchors.length === 0);
 }
 
 function anchorCheck(relation, own, peer, ownIsLeft) {
