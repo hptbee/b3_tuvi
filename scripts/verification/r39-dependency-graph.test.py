@@ -44,9 +44,15 @@ COPY . .
             repo = pathlib.Path(tmp).resolve()
             source = repo / "safe.txt"
             source.write_text("safe")
-            (repo / "alias.txt").symlink_to(source)
             self.assertEqual(graph.safe_path(repo, "safe.txt"), source)
-            for invalid in ["../safe.txt", str(source), "./safe.txt", "alias.txt"]:
+            invalid_paths = ["../safe.txt", str(source), "./safe.txt"]
+            try:
+                (repo / "alias.txt").symlink_to(source)
+                invalid_paths.append("alias.txt")
+            except OSError as exc:
+                if getattr(exc, "winerror", None) != 1314:
+                    raise
+            for invalid in invalid_paths:
                 with self.subTest(invalid=invalid):
                     with self.assertRaises(ValueError):
                         graph.safe_path(repo, invalid)
