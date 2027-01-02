@@ -1,5 +1,8 @@
 # Tử Vi current status
 
+> **2027-01-02 owner handover (draft operational note, not canonical main promotion):** See [Phase 13 final handover to Antigravity](../PHASE_13_HANDOVER.md) and locked [Master Plan v2](PHASE_13_MASTER_IMPLEMENTATION_PLAN.md). Accepted main 0f96d3ff79fc2c26bf278a2ceb37cdaecead7dbc has 1,616 registered / 1,593 released / 23 withheld; current #1210 draft artifact has 1,840 / 1,593 / 247 (224 new blank WITHHELD; no new release). Existing #1203–#1211 remain open with unchanged ancestry/targets. No new authority activation or final gate acceptance. Dot implementation stopped; raw private prior evidence not fully recovered. Historical sections below remain historical.
+
+
 ## Phase 13 Planning Ready — Post-Phase-12 Canonical Baseline (`78bac5be`, `1,593/1,616` `RELEASED`, `23` `WITHHELD`, `74` Active Authority Keys, `0` Prose-Hygiene Offenders) — 2026-12-30
 
 > **Active Next Campaign (`Phase 13`, planned off `origin/main` `78bac5bee56b6476227f459c8d6d2fec4cd2a65e` — `0` live mutations from planning docs):** See [Phase 13 Master Implementation Plan (`72` tasks, Waves `13A`–`13L`)](PHASE_13_MASTER_IMPLEMENTATION_PLAN.md), [Domain Gap Audit](PHASE_13_DOMAIN_GAP_AUDIT.md), [Chart Coverage Matrix](PHASE_13_CHART_COVERAGE_MATRIX.md), [Tết 2027 Priority Cohort](PHASE_13_TET_2027_PRIORITY_COHORT.md), [Research & Decision Backlog](PHASE_13_RESEARCH_AND_DECISION_BACKLOG.md), and [Evaluation & Exit Criteria](PHASE_13_EVALUATION_AND_EXIT_CRITERIA.md).
