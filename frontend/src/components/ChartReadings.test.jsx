@@ -4,6 +4,7 @@ import {cleanup,render,screen,within,waitFor,renderHook,act} from '@testing-libr
 import {StrictMode} from 'react';
 import userEvent from '@testing-library/user-event';
 import ChartReadings from './ChartReadings';
+import {SupportingStarContextualPanel} from './readingHub/StarPalaceLayers.jsx';
 import StarQuickView from './StarQuickView';
 import {PALACE_LABELS} from './structuredAnalysisContract.js';
 import {UNVERIFIED_SOURCE_NOTE} from '../tuvi/publicProvenance.js';
@@ -579,5 +580,142 @@ describe('ChartReadings retry focus & idle state',()=>{
   const dupSamePalace=structuredClone(payload);
   dupSamePalace.palaces.find(p=>p.palaceId==='menh').readings.push(structuredClone(menh.readings[0]));
   expect(normalizeChartReadings(dupSamePalace).status).toBe('invalid_response');
+ });
+
+ it('P14C-2 (P13K-01): hydrates explicitSupportingReadings with zero network round-trips and rejects forged derived_rule items',()=>{
+  const mkSupDto=(starId,palaceId,polarity,paragraph,regime='explicit_rule')=>({
+   schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,
+   selection:{starId,palaceId},
+   interpretations:[{
+    starId,palace:palaceId,cohostStarIds:[],polarity,applicability:'APPLIES',regime,
+    paragraphs:[paragraph],
+    conditionVi:`SYN điều kiện ${starId} ${palaceId}.`,
+    exclusionVi:`SYN loại trừ ${starId} ${palaceId}.`,
+    cautionVi:`SYN lưu ý ${starId} ${palaceId}.`,
+    sourceExplanationVi:`SYN giải thích ${starId} ${palaceId}.`,
+    relationNoticeVi:`SYN phạm vi ${starId} ${palaceId}.`,
+    attributionVi:`SYN trích nguồn ${starId} ${palaceId}.`,
+    sourceDisclosureVi:UNVERIFIED_SOURCE_NOTE,
+    provenance:{sourceAuthentication:'unverified',noteVi:UNVERIFIED_SOURCE_NOTE}
+   }]
+  });
+  const payload=body();
+  const taiBach=payload.palaces.find(p=>p.palaceId==='tai_bach');
+  const taPhuExplicit=mkSupDto('ta_phu','tai_bach','favourable','SYN_PREHYDRATED_TA_PHU_EXPLICIT');
+  taiBach.supportingSummary={
+   releasedCount:2,explicitCount:1,derivedCount:1,
+   favourableCount:1,unfavourableCount:1,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:[
+    {starId:'ta_phu',releasedCount:1,regimes:['explicit_rule']},
+    {starId:'huu_bat',releasedCount:1,regimes:['derived_rule']}
+   ],
+   explicitStars:[{starId:'ta_phu',releasedCount:1,polarities:['favourable']}]
+  };
+  taiBach.explicitSupportingReadings=[taPhuExplicit];
+
+  const fetcher=vi.fn();
+  vi.stubGlobal('fetch',fetcher);
+  const resource=normalizeChartReadings(payload);
+  expect(resource.status).toBe('available');
+  render(<ChartReadings resource={resource} palaceId="tai_bach" userInfo={birth}/>);
+
+  // Instant rendering without any /api/released-interpretations/v3 fetch; derived_rule stays lazy.
+  expect(screen.getByText('SYN_PREHYDRATED_TA_PHU_EXPLICIT')).toBeVisible();
+  expect(screen.getByRole('button',{name:'Xem diễn giải suy dẫn: Hữu Bật'})).toBeVisible();
+  expect(fetcher).not.toHaveBeenCalled();
+
+  // Negative control: derived_rule item smuggled into explicitSupportingReadings fails closed.
+  const forgedDerived=structuredClone(payload);
+  forgedDerived.palaces.find(p=>p.palaceId==='tai_bach').explicitSupportingReadings=[
+   mkSupDto('huu_bat','tai_bach','unfavourable','SYN_FORGED_DERIVED','derived_rule')
+  ];
+  expect(normalizeChartReadings(forgedDerived).status).toBe('invalid_response');
+
+  // Negative control: derived_fallback item smuggled into explicitSupportingReadings fails closed.
+  const forgedFallback=structuredClone(payload);
+  forgedFallback.palaces.find(p=>p.palaceId==='tai_bach').explicitSupportingReadings=[
+   mkSupDto('huu_bat','tai_bach','unfavourable','SYN_FORGED_FALLBACK','derived_fallback')
+  ];
+  expect(normalizeChartReadings(forgedFallback).status).toBe('invalid_response');
+
+  // Negative control: formation_peer item smuggled into explicitSupportingReadings fails closed.
+  const forgedPeer=structuredClone(payload);
+  forgedPeer.palaces.find(p=>p.palaceId==='tai_bach').explicitSupportingReadings=[{
+   ...taPhuExplicit,
+   interpretations:[{
+    ...taPhuExplicit.interpretations[0],
+    regime:'formation_peer',formationName:'SYN Formation',
+    peerPolicy:{precedence:'NONE',netting:false,suppression:false,polarityRead:false}
+   }]
+  }];
+  expect(normalizeChartReadings(forgedPeer).status).toBe('invalid_response');
+
+  // Negative control: major star smuggled into explicitSupportingReadings fails closed.
+  const forgedMajor=structuredClone(payload);
+  forgedMajor.palaces.find(p=>p.palaceId==='tai_bach').explicitSupportingReadings=[
+   mkSupDto('tu_vi','tai_bach','favourable','SYN_FORGED_MAJOR')
+  ];
+  expect(normalizeChartReadings(forgedMajor).status).toBe('invalid_response');
+
+  // Negative control: wrong palaceId inside explicitSupportingReadings fails closed.
+  const wrongPalace=structuredClone(payload);
+  wrongPalace.palaces.find(p=>p.palaceId==='tai_bach').explicitSupportingReadings=[
+   mkSupDto('ta_phu','quan_loc','favourable','SYN_WRONG_PALACE')
+  ];
+  expect(normalizeChartReadings(wrongPalace).status).toBe('invalid_response');
+
+  // Negative control (F2): cross-palace duplicate between palace A readings and palace B explicitSupportingReadings fails closed.
+  const crossDup=structuredClone(payload);
+  crossDup.palaces.find(p=>p.palaceId==='menh').readings=[mkSupDto('ta_phu','menh','favourable','SYN_TA_PHU_MENH')];
+  expect(normalizeChartReadings(crossDup).status).toBe('invalid_response');
+
+  // Negative control: none_released with non-empty explicitSupportingReadings fails closed.
+  const noneWithExp=structuredClone(payload);
+  noneWithExp.availability='none_released';
+  noneWithExp.palaces.forEach(p=>{p.readings=[];delete p.supportingSummary;delete p.explicitSupportingReadings;});
+  noneWithExp.palaces.find(p=>p.palaceId==='tai_bach').explicitSupportingReadings=[taPhuExplicit];
+  expect(normalizeChartReadings(noneWithExp).status).toBe('invalid_response');
+
+  // Negative control (F5): chart-wide not_evaluable (unknown===0, all readings:[]) with non-empty explicitSupportingReadings fails closed.
+  const chartWideNotEval=structuredClone(payload);
+  chartWideNotEval.availability='not_evaluable';
+  chartWideNotEval.palaces.forEach(p=>{p.readings=[];delete p.supportingSummary;delete p.explicitSupportingReadings;});
+  chartWideNotEval.palaces.find(p=>p.palaceId==='tai_bach').explicitSupportingReadings=[taPhuExplicit];
+  expect(normalizeChartReadings(chartWideNotEval).status).toBe('invalid_response');
+
+  // Uncertain calendar suppresses pre-hydrated explicitSupportingReadings rendering and makes zero fetches.
+  cleanup();
+  fetcher.mockClear();
+  const uncertainChart={calendar:{certainty:'BOUNDARY_UNCERTAIN'},lunarInfo:{yearCertainty:'UNCERTAIN'},tuviInfo:{menh:1,boxes:{}}};
+  render(<ChartReadings resource={resource} palaceId="tai_bach" chartData={uncertainChart} userInfo={birth}/>);
+  expect(screen.queryByText('SYN_PREHYDRATED_TA_PHU_EXPLICIT')).not.toBeInTheDocument();
+  expect(fetcher).not.toHaveBeenCalled();
+
+  // Layer 4 SupportingStarContextualPanel also hydrates from explicitSupportingReadings with zero fetches and merges formation_peer items cleanly.
+  cleanup();
+  fetcher.mockClear();
+  const hubPayload=body();
+  const hubMenh=hubPayload.palaces.find(p=>p.palaceId==='menh');
+  const taPhuMenhExp=mkSupDto('ta_phu','menh','favourable','SYN_LAYER4_PREHYDRATED_TA_PHU');
+  hubMenh.supportingSummary={
+   releasedCount:1,explicitCount:1,derivedCount:0,
+   favourableCount:1,unfavourableCount:0,mixedOrNeutralCount:0,notEvaluableCount:0,
+   stars:[{starId:'ta_phu',releasedCount:1,regimes:['explicit_rule']}],
+   explicitStars:[{starId:'ta_phu',releasedCount:1,polarities:['favourable']}]
+  };
+  hubMenh.explicitSupportingReadings=[taPhuMenhExp];
+  const hubResource=normalizeChartReadings(hubPayload);
+  expect(hubResource.status).toBe('available');
+  render(
+   <SupportingStarContextualPanel
+    star={{key:'good:ta_phu:0',name:'Tả Phù',starId:'ta_phu'}}
+    palace={{id:1,cungName:'MỆNH',functionId:'menh',stars:[]}}
+    committedChart={{calendar:{certainty:'COMPUTED'},lunarInfo:{yearCertainty:'CERTAIN'}}}
+    committedBirth={birth}
+    chartReadings={hubResource}
+   />
+  );
+  expect(screen.getByText('SYN_LAYER4_PREHYDRATED_TA_PHU')).toBeVisible();
+  expect(fetcher).not.toHaveBeenCalled();
  });
 });
