@@ -62,7 +62,7 @@ Tiếp tục cùng Draft #1212 từ `c08a61f55a6b1a9b60d77b58730c5fd6443c8f98`; 
 | B01–B09/U010 | B | accepted main, join A | DONE nghiên cứu | [G](G-than-phuthe-coverage.md), [matrix](G-than-phuthe-matrix.json), 364 cast/195 groups, 11 source spans | Current per-group trace ngoài F UNKNOWN; source/authority | Batch4 commit, see PR |
 | C01–C09/U011 | C | A/B incremental | DONE nghiên cứu, 8/8 | [H](H-source-expansion.md), [witness matrix](H-witness-matrix.json), 33 exact released digests | 2 direct source gaps; other clauses existing/authority | Batch5 commit, see PR |
 | D01–D08/U012 | D | C2 witness | DONE điều tra | [I](I-j2616-investigation.md), [witnesses](I-j2616-witnesses.json), 696 cases, 2 search-proxy-clear, actual boot ready | candidate/authority absent, not verified eligibility | Batch5 commit, see PR |
-| E01–E18/U013 | E | incremental A–D | Independent review delta A–D complete; final handoff pending | Exact source joins/measurements/witness and resolved findings | no official review | Batch6 final handoff |
+| E01–E18/U013 | E | incremental A–D | DONE independent technical review | [J](J-independent-review.md): 2 medium, 1 low fixed, 0 outstanding | no official domain/QA/editorial | Batch6 final handoff |
 
 Kết quả Batch4: historical **8** nữ major-empty/14 inputs, không phải 9; top15 đánh dấu 1/2 inputs, residual 7/12. Đã cast đúng 12 input trong 7 nhóm, 168/168 live selection COMPLETE, runtime ready 1593, no diagnostics; 78 NOT_EVALUABLE, 88 NO_APPLICABLE, 2 released có undetermined peers (không clean), 0 clean. Mỗi triage unit vẫn tồn tại và undetermined, no runtime defect proven. Ba ô ngoài top15 Phủ/Huynh, Phủ/Quan, Tử Vi/Quan phủ cờ lịch sử 7/7 residual, không phải 7 nhóm đủ điều kiện.
 
@@ -84,3 +84,8 @@ Historical union top15 + H8 (same archive, actual group key set union, no raw ID
 | Unique union | 19 (9,28) | 13 (8,22) | 11 (7,18) | 30 (16,46) |
 
 **Mọi số trên là historical flags, không phải verified eligibility hay actual gain.** Tier1-empty ⊂ weak. G 87 group/166 tập mục tiêu historical riêng, không cộng với union 30. Current F 7/7 still no clean, source-ready new groups 0, true coverage gain NOT_MEASURED.
+
+
+### Batch 6 — handoff và review
+
+[J-independent-review.md](J-independent-review.md) nêu exact reviewed digest, findings root cause/remediation, E01–E18 scope, combined metrics. F/G/H/I và index được review độc lập, 0 critical/high, 2 medium +1 low fixed. Bốn lane đã trả kết quả; không còn task độc lập khả thi theo phạm vi 8 cells và bounded witness. No actual gains. Accepted origin/main vẫn ae23a354 sau Batch5, reconcile semantic keys với accepted post-Phase13 trước tích hợp, không chờ Anti hoặc tự mở Phase14. Final SHA is verified in PR (self-referential commit not embedded in file).
