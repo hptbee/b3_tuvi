@@ -2,6 +2,7 @@
 // REVISIONS-31 ledger proof, and real HTTP /api/released-interpretations/v3 serving + fail-closed checks.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { isDeepStrictEqual } from 'node:util';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -20,6 +21,10 @@ import {
 } from '../src/knowledge/v3Release/v3Inputs.js';
 import {
   SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS as IDS,
+  SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS,
+  SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS,
+  SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS,
+  unitIdOf,
   V3_RECORD_IDS,
   tokenOf,
   validPublicContent,
@@ -45,6 +50,7 @@ import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
 import {
   V3_COMMITTED_RELEASED,
+  V3_COMMITTED_RELEASED_DIGESTS,
   V3_COMMITTED_V2_CITED,
 } from './fixtures/v3CommittedRelease.mjs';
 import {
@@ -122,6 +128,74 @@ function loadBatchControls() {
 const BATCH_DATA_BY_UNIT = loadBatchControls();
 const CONTROLS_BY_UNIT = new Map([...BATCH_DATA_BY_UNIT.entries()].map(([k, v]) => [k, v.controls]));
 const P2_UNIT_BY_ID = new Map([...BATCH_DATA_BY_UNIT.entries()].map(([k, v]) => [k, v.p2Unit]));
+// Independent host/opposite witness oracle from MDC-SUPCTX S1/S2/S3 and
+// MDC-SUPSET S1 (SUPPORTING_DECISION_CONTRACT_SUPCTX.md / SUPSET.md).
+// These are explicit expectations for the committed 40 controls, not a
+// call into the published executor or a dynamic default for unknown controls.
+// Positive Huu Bat/Tu Tuc has Van Xuong on host; positive Loc Ton/Phuc Duc
+// & Dien Trach have Thien Ma without adverse host/opposite tail; Thien Di
+// exclusion has Loc Ton + Thien Ma + Dia Khong on host.
+const EXPECTED_SIBLINGS = Object.freeze({
+  'P2:da_la:quan_loc:1:positive': [],
+  'P2:da_la:quan_loc:1:negative': [],
+  'P2:huu_bat:huynh_de:1:positive': [],
+  'P2:huu_bat:huynh_de:1:negative': [],
+  'P2:huu_bat:phu_mau:1:positive': [],
+  'P2:huu_bat:phu_mau:1:negative': [],
+  'P2:huu_bat:phuc_duc:1:positive': [],
+  'P2:huu_bat:phuc_duc:1:negative': [],
+  'P2:huu_bat:tat_ach:1:positive': [],
+  'P2:huu_bat:tat_ach:1:negative': [],
+  'P2:huu_bat:thien_di:1:positive': [],
+  'P2:huu_bat:thien_di:1:negative': [],
+  'P2:huu_bat:tu_tuc:1:positive': ['P2:huu_bat:tu_tuc:2'],
+  'P2:huu_bat:tu_tuc:1:negative': [],
+  'P2:loc_ton:dien_trach:2:positive': ['P2:loc_ton:dien_trach:3'],
+  'P2:loc_ton:dien_trach:2:negative': [],
+  'P2:loc_ton:phu_mau:1:positive': [],
+  'P2:loc_ton:phu_mau:1:negative': [],
+  'P2:loc_ton:phuc_duc:1:positive': ['P2:loc_ton:phuc_duc:2'],
+  'P2:loc_ton:phuc_duc:1:negative': [],
+  'P2:loc_ton:thien_di:1:positive': [],
+  'P2:loc_ton:thien_di:1:negative': [],
+  'P2:loc_ton:thien_di:1:exclusion': ['P2:loc_ton:thien_di:2'],
+  'P2:loc_ton:thien_di:1:tamPhuongUnresolved': [],
+  'P2:ta_phu:dien_trach:1:positive': [],
+  'P2:ta_phu:dien_trach:1:negative': [],
+  'P2:ta_phu:huynh_de:1:positive': [],
+  'P2:ta_phu:huynh_de:1:negative': [],
+  'P2:ta_phu:phu_mau:1:positive': [],
+  'P2:ta_phu:phu_mau:1:negative': [],
+  'P2:ta_phu:tat_ach:1:positive': [],
+  'P2:ta_phu:tat_ach:1:negative': [],
+  'P2:ta_phu:thien_di:1:positive': [],
+  'P2:ta_phu:thien_di:1:negative': [],
+  'P2:van_khuc:thien_di:1:positive': [],
+  'P2:van_khuc:thien_di:1:negative': [],
+  'P2:van_xuong:tat_ach:1:positive': [],
+  'P2:van_xuong:tat_ach:1:negative': [],
+  'P2:van_xuong:thien_di:1:positive': [],
+  'P2:van_xuong:thien_di:1:negative': [],
+});
+
+function assertExactDtoSet(actual, expected, key) {
+  const unmatched = [...actual];
+  assert.equal(unmatched.length, expected.length, `${key}: exact authorized DTO count`);
+  for (const item of expected) {
+    const index = unmatched.findIndex(row => isDeepStrictEqual(row, item));
+    assert.ok(index >= 0, `${key}: exact authorized DTO missing`);
+    unmatched.splice(index, 1);
+  }
+  assert.deepEqual(unmatched, [], `${key}: unexpected/duplicate DTO`);
+}
+test('independent DTO oracle detects missing, substituted and duplicate siblings', () => {
+  const original = { unit: 'W7' }, sibling = { unit: 'later' }, unrelated = { unit: 'unrelated' };
+  assert.doesNotThrow(() => assertExactDtoSet([sibling, original], [original, sibling], 'positive'));
+  assert.throws(() => assertExactDtoSet([original], [original, sibling], 'missing'), /exact authorized DTO count/);
+  assert.throws(() => assertExactDtoSet([original, unrelated], [original, sibling], 'substitute'), /exact authorized DTO missing/);
+  assert.throws(() => assertExactDtoSet([original, original], [original, sibling], 'duplicate'), /exact authorized DTO missing/);
+});
+
 const SENTINEL = 'PRIVATE_BIRTH_SENTINEL';
 const FORBIDDEN = new RegExp(`${SENTINEL}|${INTERNALS.source}|reviewer|"year"|"month"|"day"|"hour"|"gender"`, 'u');
 
@@ -160,13 +234,19 @@ test('pins and /3 closure: all 19 WAVE_7_1_SUPCTX_CLEAN_J2 units compile with LF
     fs.rmSync(dir, { recursive: true, force: true });
   }
 
-  // Mutual exclusion on LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES
+  // The historical Wave 7.1 alternative selection remains pinned. Phase 11C later
+  // registered distinct explicit J2 clauses :3 and :4 (ff76641d), not additional W7 alternatives.
   assert.equal(IDS.includes('P2:loc_ton:dien_trach:2'), true);
   assert.equal(IDS.includes('P2:loc_ton:dien_trach:1'), false);
   assert.equal(IDS.includes('P2:loc_ton:dien_trach:3'), false);
   assert.equal(IDS.includes('P2:loc_ton:dien_trach:4'), false);
-  assert.equal(V3_RECORD_IDS.includes(tokenOf('P2:loc_ton:dien_trach:3')), false);
-  assert.equal(V3_RECORD_IDS.includes(tokenOf('P2:loc_ton:dien_trach:4')), false);
+  for (const id of ['P2:loc_ton:dien_trach:3', 'P2:loc_ton:dien_trach:4']) {
+    assert.ok(SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS.includes(id), id);
+    assert.ok(V3_RECORD_IDS.includes(tokenOf(id)), id);
+    const candidate = artifact.candidates.find(c => c.candidateId === tokenOf(id));
+    assert.equal(candidate.publication, 'released', id);
+    assert.equal(candidate.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[tokenOf(id)], id);
+  }
 });
 
 test('canonical V3 registration, REVISIONS-31 chain, and editorial integrity: 19/19 RELEASED and P2:loc_ton:dien_trach:1 stays WITHHELD', () => {
@@ -189,6 +269,8 @@ test('canonical V3 registration, REVISIONS-31 chain, and editorial integrity: 19
   const rev32Tokens = new Set(rev32.revisions.map((r) => r.starId));
   const rev34 = JSON.parse(read('docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-34.json'));
   const rev34Tokens = new Set(rev34.revisions.map((r) => r.starId));
+  const rev84 = JSON.parse(read('docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-84.json'));
+  const rev84ByToken = new Map(rev84.revisions.map(r => [r.starId, r]));
 
   for (const baseRec of derivedRecords) {
     const unitId = baseRec.definition.unitId;
@@ -212,7 +294,14 @@ test('canonical V3 registration, REVISIONS-31 chain, and editorial integrity: 19
 
     assertGenuinelyReleased({ record: eff, evaluation, ledger, artifact, postReleaseBases: raw.postReleaseBases });
     const entry = ledger.entries.find((e) => e.starId === tok);
-    if (rev31Tokens.has(tok) && rev32Tokens.has(tok)) {
+    if (rev31Tokens.has(tok) && rev84ByToken.has(tok)) {
+      assert.equal(unitId, 'P2:huu_bat:phuc_duc:1', 'the documented W7 REVISIONS-84 successor');
+      assert.equal(entry.aiVerification.length, 3, `${unitId}: rejection, initial approval, post-release approval`);
+      assert.deepEqual(entry.aiVerification.map(d => d.decision), ['rejected', 'approved', 'approved']);
+      assert.equal(entry.aiVerification[0].reviewedDigest, baseRec.contentDigest, unitId);
+      assert.equal(entry.aiVerification[1].reviewedDigest, rev84ByToken.get(tok).baseDigest, unitId);
+      assert.equal(entry.aiVerification[2].reviewedDigest, eff.contentDigest, unitId);
+    } else if (rev31Tokens.has(tok) && rev32Tokens.has(tok)) {
       assert.equal(entry.aiVerification.length, 3, `${unitId}: Round-1 reject + Round-2 approve + REVISIONS-32 approve`);
       assert.equal(entry.aiVerification[0].decision, 'rejected', unitId);
       assert.equal(entry.aiVerification[0].reviewedDigest, baseRec.contentDigest, unitId);
@@ -316,6 +405,35 @@ test('3-valued authority equivalence on all 40 ENGINE_CAST witness controls and 
     return { text, body: JSON.parse(text) };
   };
 
+  // Later explicit cohorts added independently reviewed cards in the same cells. Keep
+  // the W7 witness oracle independent and require an exact, one-to-one DTO set for
+  // every currently applicable registered sibling; never accept arbitrary extra cards.
+  const laterIds = new Set([...SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS, ...SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS]);
+  const dto = candidate => ({ ...candidate.publicContent, applicability: 'APPLIES', provenance: candidate.provenance });
+  function assertSiblingEvidence(candidate) {
+    const uid = unitIdOf(candidate.candidateId);
+    assert.ok(laterIds.has(uid), `${uid}: only registered later explicit cohort allowed`);
+    const record = packet.records.find(r => r.starId === candidate.candidateId);
+    const entry = ledger.entries.find(e => e.starId === candidate.candidateId);
+    assert.equal(candidate.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[candidate.candidateId], uid);
+    assert.equal(entry.aiVerification.at(-1).decision, 'approved', uid);
+    assert.equal(entry.aiVerification.at(-1).reviewedDigest, candidate.contentDigest, uid);
+    assert.deepEqual(evaluation.records.find(r => r.starId === candidate.candidateId).reasons, [], uid);
+    return record;
+  }
+  const seenControls = new Set();
+  function expectedSiblingDtos(siblings, ids, key) {
+    for (const candidate of siblings) assertSiblingEvidence(candidate);
+    return ids.map(uid => {
+      const candidate = siblings.find(c => c.candidateId === tokenOf(uid));
+      assert.ok(candidate, `${key}: independently expected released sibling ${uid}`);
+      const record = assertSiblingEvidence(candidate);
+      const declared = record.editorialDefinition.servedUnder;
+      if (declared) assert.ok(declared.decisions.every(d => activeOpen.has(d)), `${uid}: required authority active`);
+      return dto(candidate);
+    });
+  }
+
   for (const unitId of IDS) {
     const cell = V3_TOAN_THU_SUPCTX_W7_CELLS[unitId];
     const selection = { starId: cell.starId, palaceId: cell.palace };
@@ -325,22 +443,60 @@ test('3-valued authority equivalence on all 40 ENGINE_CAST witness controls and 
     for (const ctrl of controls) {
       const birthInput = { ...ctrl.input, name: SENTINEL };
       const { text, body } = await post('/v3?approved=1&includeDraft=1&source=1', { input: birthInput, selection });
-      if (ctrl.expected === 'MATCH') {
+      const key = `${unitId}:${ctrl.id}`;
+      assert.ok(Object.hasOwn(EXPECTED_SIBLINGS, key), `${key}: missing independent witness expectation`);
+      assert.ok(!seenControls.has(key), `${key}: duplicate witness`);
+      seenControls.add(key);
+      const siblings = artifact.candidates.filter(c => c.publication === 'released' && c.candidateId !== cand.candidateId
+        && c.publicContent?.starId === cell.starId && c.publicContent?.palace === cell.palace);
+      const expected = expectedSiblingDtos(siblings, EXPECTED_SIBLINGS[key], key);
+      if (ctrl.expected === 'MATCH') expected.push(dto(cand));
+      assertExactDtoSet(body.interpretations, expected, key);
+      if (expected.length) {
         assert.equal(body.availability, 'released', `${unitId}:${ctrl.id}`);
-        assert.deepEqual(body.interpretations, [{ ...cand.publicContent, applicability: 'APPLIES', provenance: cand.provenance }], `${unitId}:${ctrl.id}`);
-        assert.equal(text.split(PROVENANCE_NOTE_VI).length - 1, 1, `${unitId}:${ctrl.id}`);
+        // Later explicit cards may repeat the same mandatory note in sourceDisclosureVi.
+        // Bind occurrences to the exact authorized DTOs, not an obsolete one-card count.
+        const expectedNotes = expected.reduce((n, item) => n + JSON.stringify(item).split(PROVENANCE_NOTE_VI).length - 1, 0);
+        assert.equal(text.split(PROVENANCE_NOTE_VI).length - 1, expectedNotes, `${unitId}:${ctrl.id}`);
+      }
+      if (ctrl.expected === 'MATCH') {
+        assert.equal(JSON.stringify(dto(cand)).split(PROVENANCE_NOTE_VI).length - 1, 1, `${unitId}: W7 provenance note remains singular`);
         // Lane-off & pre-859 runtimes fail closed (never serve MDC-SUPCTX/1)
         const offDto = laneOffRuntime.interpret(birthInput, selection);
         const preDto = priorRuntime.interpret(birthInput, selection);
         assert.equal(offDto.interpretations.some((i) => i.paragraphs[0] === cand.publicContent.paragraphs[0]), false, `${unitId} lane-off fail-closed`);
         assert.equal(preDto.interpretations.some((i) => i.paragraphs[0] === cand.publicContent.paragraphs[0]), false, `${unitId} pre-859 fail-closed`);
-      } else if (ctrl.expected === 'UNRESOLVED') {
+      } else if (ctrl.expected === 'UNRESOLVED' && !expected.length) {
         assert.notEqual(body.availability, 'released', `${unitId}:${ctrl.id}`);
         assert.deepEqual(body.interpretations, [], `${unitId}:${ctrl.id}`);
       } else {
         assert.equal(body.interpretations.some((i) => i.paragraphs[0] === cand.publicContent.paragraphs[0]), false, `${unitId}:${ctrl.id}`);
       }
     }
+  }
+
+  assert.deepEqual([...seenControls].sort(), Object.keys(EXPECTED_SIBLINGS).sort(), 'all and only 40 independent witness keys covered');
+  // Two independently derived synthetic chart facts: Huu Bat + Ta Phu on
+  // Phu Mau (SOLO original unresolved, SUP-JI sibling applicable); Loc Ton +
+  // Hoa Tinh in Dien Trach (favourable alternatives excluded, adverse :4 applies).
+  for (const control of [
+    { input: { day: 13, month: 5, year: 1995, hour: 22, gender: 1 }, original: 'P2:huu_bat:phu_mau:1', expected: 'UNRESOLVED', sibling: 'P2:huu_bat:phu_mau:2' },
+    { input: { day: 1, month: 1, year: 1980, hour: 18, gender: -1 }, original: 'P2:loc_ton:dien_trach:2', expected: 'EXCLUDED', sibling: 'P2:loc_ton:dien_trach:4' },
+  ]) {
+    const input = { ...control.input, name: SENTINEL };
+    const cast = normalizedChartCastOf(input);
+    assert.ok(cast.chart.ok);
+    const cell = V3_TOAN_THU_SUPCTX_W7_CELLS[control.original];
+    const bridge = evaluateSupportingPendingUnit({ p2Unit: P2_UNIT_BY_ID.get(control.original), chart: cast.chart, active: activeOpen });
+    assert.equal(bridge.status, control.expected, control.original);
+    const selection = { starId: cell.starId, palaceId: cell.palace };
+    const { body } = await post('/v3', {input, selection});
+    const cand = artifact.candidates.find(c => c.candidateId === tokenOf(control.sibling));
+    const expected = expectedSiblingDtos([cand], [control.sibling], control.original);
+    assertExactDtoSet(body.interpretations, expected, control.original);
+    assert.equal(body.availability, 'released');
+    const closed = executeClosed(cast.chart, control.sibling, 'COMPUTED', { underDecision: true });
+    assert.ok(!['APPLIES', 'APPLIES_UNDER_CONVENTION'].includes(closed.result), 'invalid authority cannot serve sibling');
   }
 
   // Uncertain calendar control fails closed as not_evaluable

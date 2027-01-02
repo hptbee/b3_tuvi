@@ -39,22 +39,117 @@ export const fileHash = (p) => fileHashes(p)[0];
 const inScope = (file, scope) => scope.some((s) => file === s || file.startsWith(`${s}/`));
 
 // ---------- git access (injectable for tests) ----------
+// Resolve every mutable ref to a commit before reading. A per-adapter immutable tree
+// index avoids a separate ls-tree per blob; batch requests contain only validated object
+// IDs, not paths, and the byte-framed response is checked before any result is returned.
 export function makeGit(cwd = process.cwd()) {
-  const run = (args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: 'pipe' });
+  const MAX_BLOB = 16 * 1024 * 1024, MAX_BATCH = 32 * 1024 * 1024;
+  const redirectKeys = new Set(['GIT_GRAFT_FILE','GIT_DIR','GIT_COMMON_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_REPLACE_REF_BASE']);
+  if (Object.keys(process.env).some(k => redirectKeys.has(k.toUpperCase()) && process.env[k]))
+    throw new Error('Git environment redirects repository, index or graft ancestry');
+  const common = execFileSync('git', ['--no-replace-objects', 'rev-parse', '--path-format=absolute', '--git-common-dir'], {cwd, encoding:'utf8', stdio:'pipe'}).trim();
+  if (!path.isAbsolute(common)) throw new Error('Git common directory unavailable');
+  const rejectGrafts = () => {
+    const redirectKeys = new Set(['GIT_GRAFT_FILE','GIT_DIR','GIT_COMMON_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_REPLACE_REF_BASE']);
+    if (Object.keys(process.env).some(k => redirectKeys.has(k.toUpperCase()) && process.env[k]))
+      throw new Error('Git environment redirects repository, index or graft ancestry');
+    try { fs.lstatSync(path.join(common, 'info', 'grafts')); }
+    catch (e) { if (e.code === 'ENOENT') return; throw e; }
+    throw new Error('Git info/grafts rewrites ancestry');
+  };
+  const git = (args, opts = {}) => {
+    rejectGrafts();
+    return execFileSync('git', ['--no-replace-objects', '-c', 'core.commitGraph=false', ...args], { cwd, stdio: 'pipe', maxBuffer: MAX_BLOB, ...opts });
+  };
+  const run = (args) => git(args, { encoding: 'utf8' });
+  const snapshots = new Map();
+  const utf8 = (buf) => {
+    const s = buf.toString('utf8');
+    if (!Buffer.from(s, 'utf8').equals(buf)) throw new Error('Non-UTF-8 Git tree path');
+    return s;
+  };
+  function treeAt(ref) {
+    rejectGrafts();
+    // An explicit commit SHA is immutable; refs, tags and expressions are re-resolved
+    // every time. Replacement refs must not redirect the trusted snapshot.
+    if (SHA.test(ref) && snapshots.has(ref)) return snapshots.get(ref);
+    const commit = run(['rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`]).trim();
+    if (!SHA.test(commit)) throw new Error('Invalid Git commit identity');
+    if (snapshots.has(commit)) return snapshots.get(commit);
+    const raw = git(['ls-tree', '-r', '-t', '-l', '-z', commit]);
+    const entries = new Map();
+    for (let pos = 0; pos < raw.length;) {
+      const end = raw.indexOf(0, pos);
+      if (end < 0) throw new Error('Unterminated Git tree entry');
+      const tab = raw.indexOf(9, pos);
+      if (tab < 0 || tab >= end) throw new Error('Malformed Git tree entry');
+      const m = /^([0-7]{6}) (blob|tree|commit) ([a-f0-9]{40}) +(-|[0-9]+)$/.exec(raw.subarray(pos, tab).toString('ascii'));
+      if (!m) throw new Error('Malformed Git tree metadata');
+      const file = utf8(raw.subarray(tab + 1, end));
+      if (entries.has(file)) throw new Error('Duplicate Git tree path');
+      const size = m[4] === '-' ? null : Number(m[4]);
+      if (m[2] === 'blob' && (!Number.isSafeInteger(size) || size < 0)) throw new Error('Invalid Git blob size');
+      entries.set(file, { type: m[2], oid: m[3], size });
+      pos = end + 1;
+    }
+    snapshots.set(commit, entries);
+    return entries;
+  }
+  function batch(sha, paths) {
+    const entries = treeAt(sha);
+    const result = new Map();
+    const byOid = new Map();
+    for (const p of new Set(paths)) {
+      if (typeof p !== 'string' || !p || p.includes('\0') || p.split('/').some(segment => !segment || segment === '.' || segment === '..')) throw new Error('Invalid Git blob path');
+      const entry = entries.get(p);
+      if (!entry) { result.set(p, null); continue; }
+      if (entry.type !== 'blob') throw new Error(`Not a Git blob: ${p}`);
+      if (entry.size > MAX_BLOB) throw new Error(`Git blob exceeds limit: ${p}`);
+      if (!byOid.has(entry.oid)) byOid.set(entry.oid, { ...entry, paths: [] });
+      byOid.get(entry.oid).paths.push(p);
+    }
+    let group = [], bytes = 0;
+    const flush = () => {
+      if (!group.length) return;
+      const raw = git(['cat-file', '--batch'], { input: group.map(e => e.oid + '\n').join(''), maxBuffer: MAX_BATCH });
+      let offset = 0;
+      for (const e of group) {
+        const end = raw.indexOf(10, offset);
+        if (end < 0 || raw.subarray(offset, end).toString('ascii') !== `${e.oid} blob ${e.size}`) throw new Error('Unexpected Git batch object header');
+        const first = end + 1, last = first + e.size;
+        if (last >= raw.length || raw[last] !== 10) throw new Error('Truncated Git batch object');
+        const body = raw.subarray(first, last);
+        if (crypto.createHash('sha1').update(`blob ${e.size}\0`).update(body).digest('hex') !== e.oid) throw new Error('Git batch blob hash mismatch');
+        for (const p of e.paths) result.set(p, Buffer.from(body));
+        offset = last + 1;
+      }
+      if (offset !== raw.length) throw new Error('Unexpected trailing Git batch data');
+      group = []; bytes = 0;
+    };
+    for (const entry of byOid.values()) {
+      // Include protocol framing in the bound and leave stderr room.
+      if (bytes + entry.size + 128 > MAX_BATCH - 1024 || group.length >= 256) flush();
+      group.push(entry); bytes += entry.size + 128;
+    }
+    flush();
+    return result;
+  }
+  const show = (sha, p) => batch(sha, [p]).get(p);
   return {
     mergeBase: (a, b) => run(['merge-base', a, b]).trim(),
     diffNames: (a, b) => run(['diff', '--name-only', '-z', a, ...(b ? [b] : []), '--']).split('\0').filter(Boolean),
     untracked: () => run(['ls-files', '--others', '--exclude-standard', '-z']).split('\0').filter(Boolean),
-    lsTree: (sha, prefixes) => run(['ls-tree', '-r', '--name-only', sha, '--', ...prefixes]).split('\n').filter(Boolean),
-    // Returns the blob bytes, or null only when the path does not exist at that commit. Any other error throws.
-    show: (sha, p) => {
-      const exists = run(['ls-tree', '--name-only', sha, '--', p]).trim();
-      if (!exists) return null;
-      // V3 quotation inventory exceeds Node's default 1 MiB child-process buffer. Keep a bounded full-blob read.
-      return execFileSync('git', ['cat-file', 'blob', `${sha}:${p}`], { cwd, stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 });
-    },
+    lsTree: (sha, prefixes) => utf8(git(['ls-tree', '-r', '-z', '--name-only', sha, '--', ...prefixes])).split('\0').filter(Boolean),
+    // Null is only for a path proven absent at a resolved commit. Git errors and
+    // present nonblob entries throw. A test adapter overriding show retains control.
+    show,
+    showMany(sha, paths) { return this.show === show ? batch(sha, paths) : new Map(paths.map(p => [p, this.show(sha, p)])); },
   };
 }
+
+export const readGitBlobs = (git, sha, paths) => typeof git.showMany === 'function'
+  ? git.showMany(sha, paths)
+  : new Map(paths.map(p => [p, git.show(sha, p)]));
 
 // ---------- change range ----------
 // Diffs against the merge-base, so files changed only on the base branch of a stale PR are not reported.
@@ -91,8 +186,10 @@ export function trustFromBase({ base, git, researchRoot, manifestPath }) {
   const problems = [];
   const trust = new Map();
   const add = (f, h) => { if (!trust.has(f)) trust.set(f, new Set()); trust.get(f).add(h); };
-  for (const p of git.lsTree(base, [researchRoot]).filter((f) => f.endsWith('/evidence.json'))) {
-    let e; try { e = JSON.parse(git.show(base, p).toString('utf8')); } catch (err) { problems.push(`Unparseable evidence.json at base: ${p} (${err.message})`); continue; }
+  const evidencePaths = git.lsTree(base, [researchRoot]).filter((f) => f.endsWith('/evidence.json'));
+  const evidence = readGitBlobs(git, base, evidencePaths);
+  for (const p of evidencePaths) {
+    let e; try { e = JSON.parse(evidence.get(p).toString('utf8')); } catch (err) { problems.push(`Unparseable evidence.json at base: ${p} (${err.message})`); continue; }
     const s = e.historicalSnapshots;
     if (!s || typeof s !== 'object' || Array.isArray(s)) continue;
     for (const [f, v] of Object.entries(s)) { const h = typeof v === 'string' ? v : (v?.sha256 ?? v?.sha256LF); if (typeof h === 'string') add(f, h); }
@@ -127,9 +224,11 @@ export function checkManifestChanges({ baseManifest, headManifest, base, git }) 
     if (!(f in headManifest)) problems.push(`Frozen manifest entry removed: ${f}`);
     else if (headManifest[f] !== h) problems.push(`Frozen manifest entry rewritten: ${f}`);
   }
-  for (const [f, h] of Object.entries(headManifest)) {
-    if (f in baseManifest) continue;
-    const atBase = git.show(base, f);
+  const additions = Object.keys(headManifest).filter(f => !(f in baseManifest));
+  const baseBlobs = readGitBlobs(git, base, additions);
+  for (const f of additions) {
+    const h = headManifest[f];
+    const atBase = baseBlobs.get(f);
     if (atBase && !bufferHashes(atBase).includes(h)) problems.push(`Manifest addition does not match base content: ${f}`);
     else accepted.set(f, h);
   }
@@ -422,8 +521,9 @@ export function partitionPacketChecks(packets, git, read = (p) => fs.readFileSyn
   for (const dir of packets) {
     const files = main ? git.lsTree(main, [dir]) : [];
     const actual = list(dir);
-    const exact = files.length > 0 && files.length === actual.length &&
-      files.every((p) => actual.includes(p) && read(p).equals(git.show(main, p)));
+    const sameInventory = files.length > 0 && files.length === actual.length && files.every(p => actual.includes(p));
+    const blobs = sameInventory ? readGitBlobs(git, main, files) : null;
+    const exact = sameInventory && files.every(p => read(p).equals(blobs.get(p)));
     (exact ? historical : current).push(dir);
   }
   return { historical, current, main: main ?? null };

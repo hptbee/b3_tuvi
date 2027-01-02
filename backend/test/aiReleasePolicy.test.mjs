@@ -219,6 +219,7 @@ test('each single decision defect withholds the record with its own reason', () 
         ['invalid time', { reviewedAt: '2026-02-30T00:00:00Z' }, REASONS.AI_TIMESTAMP_INVALID],
         ['before the profile', { reviewedAt: '2025-12-31T00:00:00Z' }, REASONS.AI_TIMESTAMP_BEFORE_PROFILE],
         ['dimension failed', { report: (r) => { r.dimensions.polarity_preservation = { verdict: 'FAIL', findings: [{ severity: 'HIGH', text: 'Softened.' }] }; } }, REASONS.AI_DIMENSION_FAILED],
+        ['domain-only Astra cannot replace the editorial reviewer', { report: (r) => { r.model = 'gpt-6.3-astra'; } }, REASONS.AI_MODEL_MISMATCH],
         ['model mismatch', { report: (r) => { r.model = 'fixture-model-2'; } }, REASONS.AI_MODEL_MISMATCH],
         ['digest mismatch', { report: (r) => { r.reviewedDigest = 'f'.repeat(64); } }, REASONS.AI_DIGEST_MISMATCH],
         ['report path', { decision: (d) => { d.reportPath = 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/other.json'; } }, REASONS.AI_REPORT_PATH_INVALID],
@@ -320,6 +321,38 @@ test('revision 3: a delegated registration under OD-P2-02 is authorized only wit
     assert.deepEqual(reasonsOf({ profiles: [DELEGATED_PROFILE], edit: reviewWith({ profile: DELEGATED_PROFILE, reviewedAt: '2026-10-24T00:30:00Z' }) }), [REASONS.AI_TIMESTAMP_BEFORE_PROFILE]);
 });
 
+// Pending owner authorization is not publication eligibility. These are deliberately
+// synthetic controls, not evidence of any provider, completed task or actual review.
+test('pending Astra editorial activation refuses catalog-only identity and self-asserted report provenance', () => {
+    const models = ['gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6-astra'];
+    for (const base of [FIXTURE_PROFILE, DELEGATED_PROFILE]) {
+        for (const model of models) {
+            // Test every currently allowed provider as well as an invented OpenAI claim.
+            for (const provider of [...REVIEWER_MODEL_POLICY.providers, 'openai']) {
+                for (const tier of ['default', 'escalation']) {
+                    const profile = { ...base, model, provider, tier };
+                    const read = readAiReviewers(aiReviewersText([profile]), new Map());
+                    assert.equal(read.value.get(profile.profileId).authorized, false, `${model} / ${provider} / ${tier}`);
+                }
+            }
+            for (const provider of [null, undefined]) {
+                assert.equal(readAiReviewers(aiReviewersText([{ ...base, model, provider }]), new Map()).reason,
+                    REASONS.AI_REVIEWERS_MALFORMED);
+            }
+        }
+    }
+    const astra = { ...FIXTURE_PROFILE, model: 'gpt-6.3-astra', provider: 'openai' };
+    assert.deepEqual(reasonsOf({
+        profiles: [astra], edit: ({ review }) => review(STAR, { profile: astra,
+            edit: report => { report.provenanceEvidence = 'TEST FIXTURE: claimed completed Dot task, no verified identity'; } })
+    }), [REASONS.AI_PROFILE_NOT_AUTHORIZED]);
+
+    const carbon = { ...FIXTURE_PROFILE, model: 'gemini-4-carbon-high', provider: 'google' };
+    assert.deepEqual(reasonsOf({
+        profiles: [carbon], edit: ({ review }) => review(STAR, { profile: carbon })
+    }), [], 'already allowed Carbon High default fixture remains eligible');
+});
+
 test('revision 3 review: one model policy for every basis, tiers bound to models, kind ai, agent names', () => {
     const authorization = (profile) => readAiReviewers(aiReviewersText([profile]), new Map()).value.get(profile.profileId);
     const owner = (extra) => ({ ...FIXTURE_PROFILE, ...extra });
@@ -333,6 +366,14 @@ test('revision 3 review: one model policy for every basis, tiers bound to models
         assert.equal(bad.authorized, false, label);
         assert.match(bad.authorizationProblem, /provider openai is not covered by the reviewer model policy/, label);
         assert.match(authorization(make({ model: 'claude-haiku-4-5' })).authorizationProblem, /model claude-haiku-4-5 is not on the allowlist of the reviewer model policy/, label);
+        // No Astra slug can enter the official registry through any already eligible editorial provider.
+        for (const model of ['gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6-astra']) {
+            for (const provider of REVIEWER_MODEL_POLICY.providers) {
+                const candidate = authorization(make({ model, provider }));
+                assert.equal(candidate.authorized, false);
+                assert.match(candidate.authorizationProblem, /not on the allowlist|not covered/);
+            }
+        }
         // M2: every bad pairing refused, both good ones accepted.
         for (const [tier, model, ok] of [['default', 'claude-opus-5-5', true], ['default', 'claude-sonnet-5-5', true], ['escalation', 'claude-fable-5-1', true],
             ['default', 'claude-fable-5-1', false], ['escalation', 'claude-opus-5-5', false], ['escalation', 'claude-sonnet-5-5', false]]) {

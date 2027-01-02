@@ -1,5 +1,12 @@
 # AGENTS.md
 
+## Permanent domain delegation from Phase 13 (2026-12-31)
+
+The owner permits ChatGPT Astra or Gemini Carbon High independently for AI_DELEGATED_DOMAIN_DECISION across existing and future scopes, including Scope-009 follow-up and Scope-010 onward. Choose by availability and suitability. Use verified Astra immediately if Carbon is unavailable. No cross-provider approval is required. This rule supersedes earlier provider restrictions only for delegated domain decisions. Retain two independent agents, primary and adversarial evidence, source authentication, rights, human-only checks, separate adoption and base movement, and all editorial publication gates.
+
+Consult the [delegated domain contract](docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md#permanent-extension-from-phase-13) for exact runtime requirements. Astra may use completed ChatGPT Dot task and turn receipts with an admitted model and null provider when unexposed. Independently verify private originals and register only commitments on trusted main before adoption. A catalog or requested model alone cannot identify a reviewer.
+
+
 > **Active Antigravity workflow & reviewer governance migration — 2026-11-18 Asia/Saigon (Owner directive).** All active B3 Tử Vi development, classical research, source verification, coding, independent code review, QA, and agent coordination run natively on **Antigravity** (see [Antigravity Agent Workflow](docs/engineering/ANTIGRAVITY_AGENT_WORKFLOW.md)):
 > - **Main Orchestrator:** **Argon** (`gemini-pro-orchestrator-argon` / `gemini-4-argon-*`).
 > - **Research, source verification, advisory & escalation review:** **Carbon Medium** (`gemini-4-carbon-medium`, provider `google`), replacing Claude Fable Low (`claude-fable-5-2`) for future work ([OD-REV-CARBON-01](docs/planning/adoption/OD-REV-CARBON-01.decision.md)).

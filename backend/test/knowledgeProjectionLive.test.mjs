@@ -15,8 +15,9 @@ const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(repoRoot, rel), '
 const index = readJson('docs/knowledge/research/KNOWLEDGE_RECORD_INDEX.json');
 const claimsDoc = readJson('docs/knowledge/interpretation-claims.json');
 
-const first = buildResearchProjection();
-const second = buildResearchProjection();
+// Exercise the unanchored release refusal independently of the CI environment.
+const first = buildResearchProjection({ trustBase: null });
+const second = buildResearchProjection({ trustBase: null });
 const p = first.projection;
 
 // Deterministic and valid.

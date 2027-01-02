@@ -1,0 +1,122 @@
+{
+  "checkoutCommit": "811f4448a78a145419306e9aa1d34a11c6ddeada",
+  "checkoutTree": "f6c44e3f388ac1cf8b00d722fa7e7cc54c2daaf3",
+  "currentOmittedPathsByteAndBlobVerified": 264,
+  "docker": "NOT_RUN_DOCKER_DEFERRED",
+  "executorNotObserved": 150,
+  "executorObserved": 114,
+  "executorTraceHead": "811f4448a78a145419306e9aa1d34a11c6ddeada",
+  "groups": [
+    {
+      "UNRESOLVED": 125,
+      "bytes": 16106939,
+      "classification": "candidate_or_release_batch",
+      "executorNotObserved": 112,
+      "executorObserved": 13,
+      "minimumUnblockEvidence": "Separate reviewed executable projection from authored/unpublished prose; per-field rights and complete packet/peer parity",
+      "paths": 125,
+      "withheldMarkedSubset": 35
+    },
+    {
+      "NO_EXPLICIT_POSITIVE_RIGHTS": 2,
+      "bytes": 136530,
+      "classification": "controlled_project_general_basis_jsonl",
+      "executorNotObserved": 0,
+      "executorObserved": 2,
+      "minimumUnblockEvidence": "Accepted rights/admission and separately pinned deterministic projection; actual loader without the original path; complete parity",
+      "paths": 2,
+      "withheldMarkedSubset": 0
+    },
+    {
+      "UNRESOLVED": 2,
+      "bytes": 410382,
+      "classification": "explicitly_private_proposals",
+      "executorNotObserved": 0,
+      "executorObserved": 2,
+      "minimumUnblockEvidence": "Keep wholly private; accepted separately reviewed typed minimal projection only if explicitly admitted, with contention/peer controls",
+      "paths": 2,
+      "withheldMarkedSubset": 2
+    },
+    {
+      "NO_EXPLICIT_POSITIVE_RIGHTS": 27,
+      "bytes": 99501,
+      "classification": "governance",
+      "executorNotObserved": 27,
+      "executorObserved": 0,
+      "minimumUnblockEvidence": "Accepted trusted-base contract for the exact decision/pin/ancestry information; separate independent trust anchor",
+      "paths": 27,
+      "withheldMarkedSubset": 0
+    },
+    {
+      "NO_EXPLICIT_POSITIVE_RIGHTS": 3,
+      "bytes": 22999,
+      "classification": "planning",
+      "executorNotObserved": 3,
+      "executorObserved": 0,
+      "minimumUnblockEvidence": "Separate accepted governing decisions from planning evidence; independent trusted anchor with exact policy pins",
+      "paths": 3,
+      "withheldMarkedSubset": 0
+    },
+    {
+      "NO_EXPLICIT_POSITIVE_RIGHTS": 1,
+      "bytes": 51494,
+      "classification": "review",
+      "executorNotObserved": 1,
+      "executorObserved": 0,
+      "minimumUnblockEvidence": "Keep private review contents out; accepted digest-bound review-verification projection and independent trust anchor",
+      "paths": 1,
+      "withheldMarkedSubset": 0
+    },
+    {
+      "NO_EXPLICIT_POSITIVE_RIGHTS": 4,
+      "UNRESOLVED": 2,
+      "bytes": 1164262,
+      "classification": "source_metadata_research",
+      "executorNotObserved": 3,
+      "executorObserved": 3,
+      "minimumUnblockEvidence": "Review metadata field-by-field for rights/provenance; complete source/input binding and parity",
+      "paths": 6,
+      "withheldMarkedSubset": 0
+    },
+    {
+      "NO_EXPLICIT_POSITIVE_RIGHTS": 11,
+      "bytes": 96621,
+      "classification": "source_text",
+      "executorNotObserved": 3,
+      "executorObserved": 8,
+      "minimumUnblockEvidence": "Exact edition/span authentication and explicit human-recorded redistribution/admission basis, or a permitted independently verified replacement",
+      "paths": 11,
+      "withheldMarkedSubset": 0
+    },
+    {
+      "NO_EXPLICIT_POSITIVE_RIGHTS": 52,
+      "UNRESOLVED": 35,
+      "bytes": 10479313,
+      "classification": "source_unit_relation",
+      "executorNotObserved": 1,
+      "executorObserved": 86,
+      "minimumUnblockEvidence": "Rights-admitted typed unit/relation projection and complete graph parity including withheld blockers, peers and negative controls",
+      "paths": 87,
+      "withheldMarkedSubset": 1
+    }
+  ],
+  "historicalCanonicalReads": 471,
+  "historicalInventoryHead": "21edd0171021e6a67820fa440bd96c44f3210c25",
+  "independentRealLoaderAndTrustParity": "BLOCKED_UNACCEPTED_TRUST_OR_RIGHTS_PROJECTION",
+  "missingCopyDeclarations": 264,
+  "newAdmissionsProven": 0,
+  "privateEvidenceSha256": {
+    "intersection": "cbcfa8a67654278a6548c6c12ea11ebe94c1b66d987f1c426d1b5e95be51d460",
+    "inventory": "da4e003eee1f383eda5c977d1afc86582a9feb9bb312b06e0d5805ff32b7e220",
+    "trace": "4cab404557ac78d975c24f41a77a3bd7abf33eb43ef039d03e8f06b07b70f2c8"
+  },
+  "realRuntimePathRemovalsProven": 0,
+  "rightsStatusCounts": {
+    "NO_EXPLICIT_POSITIVE_RIGHTS": 100,
+    "UNRESOLVED": 164
+  },
+  "schema": "b3.r39-dependency-summary/1",
+  "scope": "Historical private read evidence rechecked against exact checkout, not new complete tracing, rights adjudication, package admission or runtime proof. Unobserved does not mean removable.",
+  "staticCopyClosure": "INCOMPLETE",
+  "withheldMarkedSubset": 38
+}

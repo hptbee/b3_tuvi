@@ -202,9 +202,19 @@ test('B3_TEST_PHASE: pooled and serial partition the real registry exactly; all 
  assert.deepEqual(filesForPhase(registry),registry);assert.deepEqual(filesForPhase(registry,'all'),registry);assert.notEqual(filesForPhase(registry),registry,'a copy, never the input');
  assert.deepEqual(sorted([...pooled,...serial]),sorted(registry),'no file added, dropped or duplicated');
  assert.equal(pooled.filter(f=>serial.includes(f)).length,0,'no file in both phases');
- assert.ok(serial.length>0&&serial.every(f=>serialTests.includes(f)),'the serial phase is exactly the wall-clock-sensitive files');
+ assert.ok(serial.length>0&&serial.every(f=>serialTests.includes(f)),'the serial phase contains only explicitly exclusive files');
  assert.ok(serialTests.every(f=>registry.includes(f)),'every serial-only file is registered');
  assert.ok(pooled.every(f=>!serialTests.includes(f)));
+ assert.deepEqual(sorted(serial),sorted(serialTests),'every exclusive file executes exactly once');
+ assert.equal(new Set(registry).size,registry.length,'registry has no duplicate files');
+ assert.equal(new Set(serialTests).size,serialTests.length,'exclusive registry has no duplicate files');
+ assert.equal(pooled.length+serial.length,registry.length,'partition retains total count');
+ for(const file of ['test/anti3Wave14FourLayerAdversarial.test.mjs','test/anti3Wave15SecurityAdversarialQa.test.mjs','test/anti3Wave25IntegrationCacheAndReadiness.test.mjs']){
+  assert.equal(integrationTests.filter(f=>f===file).length,1,`${file} remains mandatory integration`);
+  assert.equal(registry.filter(f=>f===file).length,1);
+  assert.equal(serial.filter(f=>f===file).length,1);
+  assert.equal(pooled.filter(f=>f===file).length,0);
+ }
  assert.throws(()=>filesForPhase(registry,'both'),/Invalid B3_TEST_PHASE/);
 });
 
@@ -249,4 +259,45 @@ test('B3_TEST_PHASE CLI: an invalid phase fails closed before running anything',
   const result=spawnSync(process.execPath,[join(dir,'scripts/runTests.mjs'),'all'],{encoding:'utf8',cwd:dir,env:{...process.env,TEST_JOBS:'1',B3_TEST_PHASE:'everything'},timeout:30000});
   assert.notEqual(result.status,0);assert.match(result.stderr,/Invalid B3_TEST_PHASE/);assert.equal(existsSync(join(dir,'ran.log')),false);
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+// Exercise the actual synchronous CLI with the three real registered external
+// paths, using only synthetic scripts in an isolated repo-shaped directory.
+test('registered ../docs occurrences are accounted exactly; nonregistered final commands never consume a test token', () => {
+ const docs = [
+  '../docs/engineering/major-remaining/five-cell-phu-no/verify.test.mjs',
+  '../docs/engineering/release-preparation/phu-the-d2-source-successor/vx-khong-kiep-reachability.test.mjs',
+  '../docs/knowledge/research/chinhtinh-d1-palace-gate/validate-d1-ready.test.mjs',
+ ];
+ assert.deepEqual(registry.filter(file => file.startsWith('../docs/')), docs);
+ const unit = ['test/ordinary.mjs', ...docs], serial = [docs[2]];
+ for (const jobs of ['1', '2']) {
+  for (const phase of ['all', 'pooled', 'serial']) {
+   const dir = mkdtempSync(join(tmpdir(), 'b3-external-registry-'));
+   try {
+    const backend = join(dir, 'backend');
+    mkdirSync(backend);
+    for (const file of docs) mkdirSync(join(backend, ...file.split('/').slice(0, -1)), { recursive: true });
+    // The single-arg check has a test/ prefix but is not a registered test.
+    syntheticRunner(backend, { unit, serial, checks: [['node', ['test/post-check.mjs']]] });
+    writeFileSync(join(backend, 'test/post-check.mjs'), "import fs from 'node:fs';fs.writeFileSync('checked','yes');");
+    const reportPath = join(dir, 'evidence.json');
+    const result = spawnSync(process.execPath, [join(backend, 'scripts/runTests.mjs'), 'all'], {
+     encoding: 'utf8', cwd: backend, timeout: 30000,
+     env: { ...parentEnvWithoutPhase(), TEST_JOBS: jobs, B3_TEST_PHASE: phase,
+      TEST_CONTINUE_ON_FAILURE: '0', B3_TEST_EXECUTION_REPORT: reportPath, B3_TEST_TIMINGS_REPORT: join(dir, 'timings.json') },
+    });
+    assert.equal(result.error, undefined);
+    assert.equal(result.status, 0, result.stderr);
+    const expected = phase === 'all' ? unit : phase === 'serial' ? serial : unit.filter(file => !serial.includes(file));
+    const report = JSON.parse(readFileSync(reportPath, 'utf8'));
+    assert.equal(validateExecutionEvidence(report, expected, jobs === '1' ? 'serial' : 'concurrent').valid, true);
+    assert.deepEqual(report.summary, { expected: expected.length, completed: expected.length, passed: expected.length, failed: 0, pending: 0, running: 0 });
+    assert.deepEqual(report.registry.map(row => row.file), expected);
+    assert.deepEqual(sorted(readFileSync(join(backend, 'ran.log'), 'utf8').trim().split('\n')), sorted(expected));
+    assert.equal(existsSync(join(backend, 'checked')), phase !== 'pooled');
+    assert.ok(!report.registry.some(row => row.file === 'test/post-check.mjs'));
+   } finally { rmSync(dir, { recursive: true, force: true }); }
+  }
+ }
 });

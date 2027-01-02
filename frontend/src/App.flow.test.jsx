@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -78,7 +78,14 @@ describe('birth input and result flow', () => {
     fillDate(day, month, year);
     fillBirthOptions();
     await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
-    await screen.findByTestId('rendered-chart');
+    // The first successful submission mounts the real lazy workspace before
+    // its existing chart test double can render. Settle that import, not a
+    // preloaded workspace or a longer query deadline.
+    await screen.findByRole('heading', { name: 'Lá số đã sẵn sàng' });
+    await act(async () => { await vi.dynamicImportSettled(); });
+    const chartResults = within(screen.getByRole('region', { name: 'Kết quả lá số' }));
+    expect(chartResults.queryByText('Đang tải…', { selector: 'p[role="status"]' })).not.toBeInTheDocument();
+    await chartResults.findByTestId('rendered-chart');
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({ day, month, year, hour: 1, gender: 1 });
   });
   it('labels Gregorian-only input, keeps lunar/leap input unavailable and allows explicit correction', async () => {
@@ -405,8 +412,12 @@ describe('page navigation focus', () => {
       start('/'); fillDate(1, 1, 1990); fillBirthOptions();
       await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
       expect(screen.getByRole('heading', { name: 'Lá số của bạn' })).toHaveFocus();
-      resolve({ ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) });
-      expect(await screen.findByRole('heading', { name: 'Lá số đã sẵn sàng' })).toHaveFocus();
+      // The result heading is committed before the passive request-focus
+      // effect. Resolve the deferred response in act and wait for that effect,
+      // not merely for the element to exist.
+      await act(async () => { resolve({ ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) }); });
+      const ready = await screen.findByRole('heading', { name: 'Lá số đã sẵn sàng' });
+      await waitFor(() => expect(ready).toHaveFocus());
     } finally { scroll.mockRestore(); }
   });
   it('does not steal focus if the user navigates elsewhere before the chart arrives', async () => {
@@ -418,7 +429,8 @@ describe('page navigation focus', () => {
       await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
       const nav = screen.getByRole('link', { name: 'Kiến thức' });
       nav.focus();
-      resolve({ ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) });
+      // Flush the same request-focus effect before checking the no-steal case.
+      await act(async () => { resolve({ ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) }); });
       await screen.findByRole('heading', { name: 'Lá số đã sẵn sàng' });
       expect(nav).toHaveFocus();
     } finally { scroll.mockRestore(); }

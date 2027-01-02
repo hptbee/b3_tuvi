@@ -211,20 +211,21 @@ test('record scope gate: an L-10 palace unit with a brightness leaf never receiv
 });
 
 // ---- simulated merge to main: the real trusted-base adapter on an isolated synthetic Git history --------------------------------------
-const REG = DELEGATION_INSTRUCTIONS[0];
+const DECISION_NOW = Date.parse('2026-12-31T12:00:00.000Z');
+const REG = DELEGATION_INSTRUCTIONS.find(x => x.id === 'OWNER-DELEGATION-2026-12-31');
 const PRIMARY = 'docs/x/p2-primary.md', ADVERSARIAL = 'docs/x/p2-adversarial.md';
-const FILES = { [PRIMARY]: 'P2 primary analysis\n', [ADVERSARIAL]: 'P2 adversarial review\n' };
+const FILES = { [PRIMARY]: 'B3-DOMAIN/1 PRIMARY_ANALYSIS a1111111111111111 gemini-4-carbon-high google\nP2 primary analysis\n', [ADVERSARIAL]: 'B3-DOMAIN/1 INDEPENDENT_ADVERSARIAL_REVIEW a2222222222222222 gemini-4-carbon-high google\nP2 adversarial review\n' };
 const p2Record = (reviewedCommit, statements, keys) => ({
     id: 'P2-SETS.ai-delegated', schema: DELEGATED_SCHEMA, decisionKind: DELEGATED_KIND, status: 'DELEGATED_DECISION_RECORDED',
     decisionRef: { spec: P2_DECISION_SPEC.path, specSha256: P2_DECISION_SPEC.sha256, decisionId: P2.decisionId, reviewedContract: P2.docPath },
     statementsSelected: statements, scope: { decisionKeys: keys, leftUnresolved: ['GUI'] },
     delegation: { instructionId: REG.id, date: REG.date, channel: REG.channel, ownerLogin: REG.ownerLogin, verbatim: REG.verbatim, signature: null },
     analyses: {
-        primary: { role: 'PRIMARY_ANALYSIS', agentId: 'a1111111111111111', model: 'claude-opus', path: PRIMARY, sha256: sha(FILES[PRIMARY]) },
-        adversarial: { role: 'INDEPENDENT_ADVERSARIAL_REVIEW', agentId: 'a2222222222222222', model: 'claude-opus', path: ADVERSARIAL, sha256: sha(FILES[ADVERSARIAL]) },
+        primary: { role: 'PRIMARY_ANALYSIS', agentId: 'a1111111111111111', model: 'gemini-4-carbon-high', provider: 'google', path: PRIMARY, sha256: sha(FILES[PRIMARY]) },
+        adversarial: { role: 'INDEPENDENT_ADVERSARIAL_REVIEW', agentId: 'a2222222222222222', model: 'gemini-4-carbon-high', provider: 'google', path: ADVERSARIAL, sha256: sha(FILES[ADVERSARIAL]) },
     },
     leadSelection: { by: 'Lead', option: 'RECOMMENDED_DECISIONS', rationale: 'synthetic fixture' },
-    profileApproval: null, reviewedCommit, recordedAt: '2026-11-09T00:00:00.000Z', effectiveness: 'ONLY_AFTER_OWNER_MERGE_TO_MAIN',
+    profileApproval: null, reviewedCommit, recordedAt: '2026-12-31T02:00:00.000Z', effectiveness: 'ONLY_AFTER_OWNER_MERGE_TO_MAIN',
 });
 
 function fixture(t, statements, keys) {
@@ -243,7 +244,7 @@ function fixture(t, statements, keys) {
     put(delegatedPathFor(P2.id), text); put(ADOPTION_PINS_PATH, JSON.stringify([sha(text)]));
     const branchHead = commit(); // feature-branch commit, NOT on origin/main
     const load = async (revision) => (await import(pathToFileURL(join(dir, 'backend/src/knowledge/semantics/domainContracts/loadAuthority.js'))))
-        .loadDomainContractAuthority(dir, NOW, { trustedBase: makeTrustedBase({ repoRoot: dir, revision }) });
+        .loadDomainContractAuthority(dir, DECISION_NOW, { trustedBase: makeTrustedBase({ repoRoot: dir, revision }) });
     return { git, reviewed, branchHead, load };
 }
 
@@ -278,7 +279,7 @@ test('simulated merge to main: JI without KIAN never activates; JI with KIAN act
 
 test('cross-contract: a P2 record naming the M3 spec, S5..S9 on an M3 contract, or an M3-spec record for P2 is refused', async () => {
     const { delegatedRecordProblems } = await import('../src/knowledge/semantics/domainContracts/delegatedDecision.js');
-    const ctx = (text) => ({ readText: (p) => FILES[p] ?? null, docText: readRepo(P2.docPath), specText: readRepo(P2_DECISION_SPEC.path), now: NOW, trusted: [sha(text)] });
+    const ctx = (text) => ({ readText: (p) => FILES[p] ?? null, docText: readRepo(P2.docPath), specText: readRepo(P2_DECISION_SPEC.path), now: DECISION_NOW, trusted: [sha(text)] });
     const ok = JSON.stringify(p2Record('d'.repeat(40), ['S2'], [DK.P2_SISHA]));
     assert.deepEqual(delegatedRecordProblems(P2, ok, ctx(ok)).decisions, ['P2-SISHA']);
     const m3Spec = JSON.stringify({ ...p2Record('d'.repeat(40), ['S2'], [DK.P2_SISHA]), decisionRef: { spec: DECISION_SPEC.path, specSha256: DECISION_SPEC.sha256, decisionId: P2.decisionId, reviewedContract: P2.docPath } });

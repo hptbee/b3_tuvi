@@ -2291,6 +2291,7 @@
   "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp23/explicit-exp23-units.json": "3da67ef4ae0dc390effcab7f3c2d97e286ee5035f9444cc7772aa90661fbacda",
   "docs/knowledge/research/v3-p2-supporting-toan-thu-explicit-exp4/explicit-exp4-units.json": "b1fd22448d53ff5dd8a4d05e95b0bde200e5f03b11341c09371b586ba103fb99",
   "docs/knowledge/research/v3-p2-supporting-toan-thu-tier1-w26/toan-thu-tier1-w26-units.json": "c5195692b5b18455ca58af4acb838f177bf5e993bc555c3b8debb8b1beaf3849",
+<<<<<<< HEAD
   "docs/knowledge/research/v3-p2-major-p13c1-co1-nonnet/packet.test.mjs": "d3ba26feb7c32695af19b9b694eef3caafea98b93b1d08eea31cde583878c80a",
   "docs/knowledge/research/v3-p2-major-p13c1-co1-nonnet/README.md": "bcaa429f4df01011dd5c95cf46cdd58de27e2294b1182ce009602cdcf6870aa4",
   "docs/knowledge/research/v3-p2-major-p13c1-co1-nonnet/units.json": "f19e682aa0544c4059346e0e776f4e7c4cda35228592b4dca071a9aab81aa523",
@@ -2324,5 +2325,34 @@
   "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/qa-assistants-units.json": "bbb81086eb0ba3cfc1694c8d2ebe85c1d74836b2ccd6884bf74adb0c5ced8333",
   "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/README.md": "d34daa3c20dc6b2871de54407d4cb715965c6e1baa4c95b439bed905e86ffbe9",
   "docs/knowledge/research/v3-p2-supporting-p13f-j1-sup/validate.mjs": "2381993d0ee80aa5fe0583afde27f8fc69533e03e68f47bad9a7930fb306cb04"
+=======
+  "docs/knowledge/research/phase6c-menh-phu-the-remaining-palaces/packet.v1.json": "6f0eb07f56b83e18fb7addec33cd6e6499f0565991a560091fb616efddcf6d7d",
+  "docs/knowledge/research/phase6c-menh-phu-the-remaining-palaces/README.md": "52fcd0c363d3c805bd156306674615ebde2450a223b6dab5e628da7bd07ff2f4",
+  "docs/knowledge/research/phase6c-tai-bach-quan-loc/packet.v1.json": "da6b82f426453b3d6f1c6a9e96e7966c60ab80237df0a25d0cf6bba98651711f",
+  "docs/knowledge/research/phase6c-tai-bach-quan-loc/README.md": "c5ac37d8cb5be81b7a64522c45eb9ae8ec1e943144d11e3af519b459320f0533",
+  "docs/knowledge/research/phase6d-a44-temporal/packet.v1.json": "ffcd9fdf56e508947045e7dedd3c9d659e54bf8c4668bf00421ca69464e6056a",
+  "docs/knowledge/research/phase6d-a44-temporal/README.md": "2a6386d738fb7245738833824e2d23b032d75f146eac5d3e708b1083ac66ad89",
+  "docs/knowledge/research/phase6e-tuhoa-sup15-ambody/packet.v1.json": "c86622cd4fe8bfb61bb5ec8bb0d0c1b86846da96e314a08db16d63d162f71711",
+  "docs/knowledge/research/phase6e-tuhoa-sup15-ambody/README.md": "c6b07c8728f09d12c5e48f48bcb68ffb528b4c7c20ff6b2a28719861c5124dff",
+  "docs/knowledge/research/phase7a-classical-casebooks/EXPERT_CHART_PROTOCOL.md": "5a94da0a8f006f35aedd44fde0d5736879fff5c409dbf1d631601e41e7794376",
+  "docs/knowledge/research/phase7a-classical-casebooks/packet.v1.json": "e1d74e837f1b2693573baf58a621f0ba44568471ea0d35f862cfaa7c203ca76c",
+  "docs/knowledge/research/phase7a-classical-casebooks/README.md": "7d60adf4807c91bf5063760d245278cccb1e5721f0cf15aff78456a1882ae51c",
+  "docs/knowledge/research/phase7a-j1-thien-luong/packet.v1.json": "caadcef6cb4b715fb0c788e656a8f4d9e0b2931d7c72c6678202a2d2a0c9559f",
+  "docs/knowledge/research/phase7a-j1-thien-luong/README.md": "4dafb486b1159453fbc351d5696a861605f3ee7c94c59d9da52e267824496495",
+  "docs/knowledge/research/v3-p2-major-p10e-m1/units.json": "136b23bdc9d74b10a1fa57d28f69f9c445590341d582aee6b7868c0d10a355d9",
+  "docs/knowledge/research/v3-p2-major-p10e-m2/units.json": "d84f35e2809bc4396fe6f3876bdb9fd239d5a62d38ae0bc13eec308da5ab76ab",
+  "docs/knowledge/research/v3-p2-major-p11b-p4/units.json": "6957feb9ba1208e6c0794e267d96169b1b9ad49b4f57bf6f264e8779de2ac9d9",
+  "docs/knowledge/research/v3-p2-major-p12b-j2-expansion/units.json": "6cdbf2dc75d8de0f211b09ca9659de91410917d803ec213ee228e2e231cb4c41",
+  "docs/knowledge/research/v3-p2-major-p8b-depth/units.json": "901ef0d07b4bf95ba89aa3a5c5659c9250232a75a200d6b329f3dab489be8677",
+  "docs/knowledge/research/v3-p2-major-p9c-k1/units.json": "d444a3a4a3d4a959f19cc3762cb01f30305ce2d0c0068fff41bfb3d95c1e58f1",
+  "docs/knowledge/research/v3-p2-major-p9c-k2/units.json": "4db1027b0ea64215ad078c22d271cbc7d4f6c48a7bc63680951a891ad8920fcd",
+  "docs/knowledge/research/v3-p2-major-w12-taibach-quanloc/units.json": "959e272f27d517d200808e85b91dc999e3eac3d70dd34f85c761750f14d13a93",
+  "docs/knowledge/research/v3-p2-major-w13-phuthe/units.json": "6ffb0bcba636fde66019570dd21fc313a9eb041ab0714eac8f7736acad53985f",
+  "docs/knowledge/research/v3-p2-supporting-p10e-j2-explicit/units.json": "2d0bc7656846f3813f88436b096a245ccb5bb4bd8fbc4ece31b4fd0633b07829",
+  "docs/knowledge/research/v3-p2-supporting-p11c-j2-explicit/units.json": "df83bc0016200742ce1f8626cbc923df2a42b4ad10c9ae39c4811627b20d9a2e",
+  "docs/knowledge/research/v3-p2-supporting-p12c-j2-tail/units-rem3.json": "bc7a97fae9ed84a55617e372b340a5505bdd034e79912c4a6b273df7dff6b488",
+  "docs/knowledge/research/v3-p2-supporting-p12c-j2-tail/units.json": "7626e365dbf659afbad5cbf3809ec15a87113cb6522fa192a3adad5ae47b2353",
+  "docs/knowledge/research/v3-p2-supporting-p9d-j2-explicit/units.json": "a3dd1465c2a7d1533eb4b963c450f0b9a0164a5f58e55e10e56256d6a49d46ec"
+>>>>>>> origin/main
  }
 }

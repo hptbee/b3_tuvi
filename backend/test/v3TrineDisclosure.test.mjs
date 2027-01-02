@@ -17,35 +17,9 @@ import {readV3Inputs,V3_LIBRARY} from '../scripts/buildV3Release.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const BASELINE_PATH=fileURLToPath(new URL('./fixtures/v3TrineDisclosureBaseline.json',import.meta.url));
-const ADVERSE=new Set(['kinh_duong','da_la','hoa_tinh','linh_tinh','dia_khong','dia_kiep']);
-const HARD_DECISION=/^MDC-P2SETS\/1#P2-(KIAN|SISHA|SHA)$/;
-const OPPOSITE=/đối cung|xung chiếu|cung đối diện/iu;
-const TRINE=/tam hợp|tam phương/iu;
-const NOT_EVALUATED=/không (?:được )?(?:tự động )?(?:xét|đánh giá|tính)|chưa (?:được )?(?:xét|đánh giá|tính)|không loại trừ|không thuộc điều kiện|nằm ngoài phạm vi/iu;
-
-const nodes=n=>!n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[...(typeof n.op==='string'?[n]:[]),...Object.values(n).flatMap(nodes)];
-const sentences=s=>typeof s==='string'?s.split(/(?<=[.;:!?])\s+/u):[];
-
-/** Lint verdict of one packet record: null when out of scope, else {unitId, hard, opposite, trine}. */
-export function trineDisclosureOf(record){
- const d=record.definition;if(!/^P2:/.test(d?.unitId??''))return null;
- const palace=d.anchors?.functionPalaceId,all=nodes([d.condition,d.exclusion]);
- if(!all.some(n=>n.op==='star_present'&&n.target===palace&&ADVERSE.has(n.starId)))return null;
- const subjectStar=d.unitId.split(':')[1]??'';
- const exclAdverse=nodes([d.exclusion]).some(n=>n.op==='star_present'&&n.target===palace&&ADVERSE.has(n.starId));
- const condOtherAdverse=nodes([d.condition]).some(n=>n.op==='star_present'&&n.target===palace&&ADVERSE.has(n.starId)&&n.starId!==subjectStar);
- if(ADVERSE.has(subjectStar)&&!exclAdverse&&!condOtherAdverse)return null; // adverse star is the unit's own primary subject star
- if(all.some(n=>n.op==='tam_phuong_tu_chinh'&&(n.starIds??[]).some(s=>ADVERSE.has(s))))return null; // the zone is named and evaluated
- const text=[record.publicContent?.exclusionVi,record.publicContent?.conditionVi].flatMap(sentences);
- return {unitId:d.unitId,hard:(record.editorialDefinition?.servedUnder?.decisions??[]).some(k=>HARD_DECISION.test(k)),
-  opposite:text.some(s=>OPPOSITE.test(s)),trine:text.some(s=>TRINE.test(s)&&NOT_EVALUATED.test(s))};
-}
-/** {hard: [unitId…] failing the hard rule, offenders: [unitId…] of the baseline class, newOffenders: offenders not in baseline}. */
-export function trineDisclosureFindings(records,baseline){
- const base=new Set(baseline),hard=[],offenders=[];
- for(const r of records){const v=trineDisclosureOf(r);if(!v||(v.opposite&&v.trine))continue;(v.hard?hard:offenders).push(v.unitId);}
- return {hard:hard.sort(),offenders:offenders.sort(),newOffenders:offenders.filter(u=>!base.has(u)).sort()};
-}
+import { trineDisclosureOf, trineDisclosureFindings } from './fixtures/supportingContextualRelease.mjs';
+// Preserve the existing external review-script export without importing tests from the shared helper.
+export { trineDisclosureOf, trineDisclosureFindings };
 
 // ---- synthetic fixtures (structural; not real charts or reviewed text)
 const P='huynh_de';
@@ -92,6 +66,29 @@ test('fixture: verified non-evaluation Vietnamese phrasings pass while genuine o
   assert.deepEqual(trineDisclosureFindings([record({exclusionVi:`${OPP_VI} ${tri}`})],[]),{hard:[],offenders:[],newOffenders:[]},tri);
  }
  assert.deepEqual(trineDisclosureFindings([record({exclusionVi:OPP_VI})],[]).hard,['P2:fixture:huynh_de:1']);
+});
+
+test('fixture: explicitly declining both zones with co-occupancy clarification is a narrow non-hard disclosure',()=>{
+ const exact=record({unitId:'P2:dia_kiep:huynh_de:3',decisions:['MDC-COSTAR/1#OD-COSTAR-PAIRING-01'],exclusion:null,
+  exclusionVi:'Bài ca đứng độc lập và không gộp vế tam phương hay đối cung.'});
+ exact.definition.condition={op:'and',items:[present('dia_kiep'),present('kinh_duong')]};
+ exact.publicContent.relationNoticeVi='Chiếu hay hội từ cung khác không tính là đồng cung.';
+ assert.deepEqual(trineDisclosureFindings([exact],[]),{hard:[],offenders:[],newOffenders:[]});
+ for(const mutate of [
+  r=>{r.publicContent.relationNoticeVi='';},
+  r=>{r.publicContent.exclusionVi='Bài ca đứng độc lập và không gộp vế khác. Xét thêm tam phương hay đối cung.';},
+  r=>{r.publicContent.exclusionVi='Bài ca không gộp vế tam phương.';},
+  r=>{r.publicContent.exclusionVi='Không gộp vế tam phương hay đối cung nhưng vẫn xét ảnh hưởng ngoài cung.';},
+  r=>{r.publicContent.relationNoticeVi='Chiếu hay hội từ cung khác không tính là đồng cung nhưng vẫn xét tác động ngoài cung.';},
+  r=>{r.definition.exclusion=present('hoa_tinh');},
+ ]){
+  const bad=structuredClone(exact);mutate(bad);
+  assert.deepEqual(trineDisclosureFindings([bad],[]).newOffenders,[exact.definition.unitId]);
+ }
+ for(const k of ['MDC-P2SETS/1#P2-KIAN','MDC-P2SETS/1#P2-SISHA','MDC-P2SETS/1#P2-SHA']){
+  const hard=structuredClone(exact);hard.editorialDefinition.servedUnder.decisions=[k];
+  assert.deepEqual(trineDisclosureFindings([hard],[]).hard,[exact.definition.unitId],k);
+ }
 });
 
 test('fixture: other units fail only as NEW offenders against the baseline',()=>{

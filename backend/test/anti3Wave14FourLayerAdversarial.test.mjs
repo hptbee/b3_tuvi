@@ -15,6 +15,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -58,6 +60,7 @@ import {
     verifyRuntimeEngineProfile,
 } from '../src/knowledge/tuHoa/tuHoaProfiles.js';
 import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { V3_COMMITTED_RELEASED_DIGESTS } from './fixtures/v3CommittedRelease.mjs';
 import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
 import { createFortuneTimeContext } from '../src/time/timeContext.js';
 
@@ -138,7 +141,6 @@ import {
     FORBIDDEN_PRIVATE_SCHEMA_PATTERNS,
     SUMMARY_PATH,
     SUMMARY_SCHEMA,
-    buildFourLayerVerificationSummary,
     runStaticImportGraphIsolationScan,
     scanNoScoringNettingOrCertainPrediction,
 } from '../../docs/engineering/research-wave14/four-layer-golden-hardening/build-and-verify.mjs';
@@ -1273,25 +1275,87 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
     assert.equal(typeof locTonGeneralPara === 'string' && locTonGeneralPara.length >= 40, true);
     assert.equal(typeof tuViGeneralPara === 'string' && tuViGeneralPara.length >= 40, true);
 
-    // loc_ton ACTUALLY occupies dien_trach on GC-D01-MENH-BRANCH-03, while P2:loc_ton:dien_trach:1 is WITHHELD in artifact ->
-    // neutral unavailable, zero withheld leak, and zero general-star prose substituted (OD-UX-01 / policy §7)
+    // The original host-positive witness remains a withheld :1 control,
+    // but Phase 11C (ff76641d) added independently approved :3/:4 clauses.
+    // On this exact chart Hỏa Tinh is cohosted with Lộc Tồn (J2:783's
+    // adverse tail), so only :4 may serve; :1 must never leak or substitute
+    // general-star prose. Keep a separate host-positive unresolved control.
     const locTonDienEntry = getGoldenChartCorpus().entriesById['GC-D01-MENH-BRANCH-03'];
     const locTonDienChart = castLocalChart(locTonDienEntry.birthInput).normalizedChart;
     const dienTrachPalace = locTonDienChart.palaces.find((p) => p.functionId === 'dien_trach');
     assert.ok(dienTrachPalace, 'dien_trach palace exists');
-    assert.equal(
-        dienTrachPalace.stars.some((s) => s.starId === 'loc_ton'),
-        true,
-        'GC-D01-MENH-BRANCH-03 must actually place loc_ton in dien_trach'
-    );
-    assert.equal(v3Artifact.candidates.find((c) => c.candidateId === tokenOf('P2:loc_ton:dien_trach:1'))?.publication, 'withheld');
-
-    const heldCellRes = await callHttp('POST', '/api/released-interpretations/v3', {
+    assert.equal(dienTrachPalace.branchId, 6);
+    assert.ok(['loc_ton', 'hoa_tinh'].every(s => dienTrachPalace.stars.some(st => st.starId === s)));
+    const locTonSelection = { starId: 'loc_ton', palaceId: 'dien_trach' };
+    const withheldId = tokenOf('P2:loc_ton:dien_trach:1');
+    const heldCandidate = v3Artifact.candidates.find(c => c.candidateId === withheldId);
+    assert.equal(heldCandidate.publication, 'withheld');
+    assert.equal(heldCandidate.publicContent, undefined);
+    assert.equal(heldCandidate.contentDigest, undefined);
+    const ledger = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'), 'utf8'));
+    const approvedIdentity = (unitId, servedUnder) => {
+        const candidateId = tokenOf(unitId);
+        const candidate = v3Artifact.candidates.find(c => c.candidateId === candidateId);
+        assert.equal(candidate.publication, 'released', unitId);
+        assert.equal(candidate.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[candidateId], unitId);
+        const entry = ledger.entries.find(e => e.starId === candidateId);
+        assert.equal(entry.contentDigest, candidate.contentDigest, unitId);
+        const review = entry.aiVerification.at(-1);
+        assert.equal(review.decision, 'approved', unitId);
+        assert.equal(review.reviewedDigest, candidate.contentDigest, unitId);
+        for (const key of servedUnder) assert.ok(defaultV3Release.activeDecisionIds().includes(key), key);
+        return { unitId, candidateId, contentDigest: candidate.contentDigest, servedUnder };
+    };
+    const adverse = 'P2:loc_ton:dien_trach:4';
+    const adverseCandidate = v3Artifact.candidates.find(c => c.candidateId === tokenOf(adverse));
+    const originalTrace = defaultV3Release.interpretIdentified(locTonDienEntry.birthInput, locTonSelection);
+    assert.equal(originalTrace.traceStatus, 'COMPLETE');
+    assert.equal(originalTrace.response.availability, 'released');
+    assert.equal(originalTrace.response.undetermined, false);
+    assert.deepEqual(originalTrace.served, [approvedIdentity(adverse, ['MDC-SUPCTX/1#SUP-ZONE'])]);
+    assert.deepEqual(originalTrace.undetermined, []);
+    const successorCellRes = await callHttp('POST', '/api/released-interpretations/v3', {
         input: { ...locTonDienEntry.birthInput, name: privatePiiMarker },
-        selection: { starId: 'loc_ton', palaceId: 'dien_trach' },
+        selection: locTonSelection,
+    });
+    assert.equal(successorCellRes.status, 200);
+    assert.deepEqual(successorCellRes.json, originalTrace.response);
+    assert.deepEqual(successorCellRes.json.interpretations, [{ ...adverseCandidate.publicContent, applicability: 'APPLIES', provenance: adverseCandidate.provenance }]);
+    assert.equal(successorCellRes.text.includes(locTonGeneralPara), false, 'never substitute Loc Ton general-star prose');
+    assert.equal(successorCellRes.text.includes(tuViGeneralPara), false, 'never substitute Tu Vi general-star prose');
+    assertZeroPublicLeak(successorCellRes, 'V3 exact approved adverse sibling only; original :1 remains withheld');
+
+    // Independent ENGINE_CAST witness, not an authenticated placement golden:
+    // host Lộc Tồn + Thiên Mã with no host SAT6, Hỏa Tinh only opposite.
+    // :2 baseline, :3 auxiliary and :4 adverse all stay unresolved under
+    // SUP-ZONE/SUP-JI. This retains the original neutral-unavailable HTTP
+    // test on a COMPUTED, host-positive cell without any published sibling.
+    const heldInput = { year: 1984, month: 5, day: 15, hour: 12, gender: 1 };
+    assert.equal(convertB3({ year: heldInput.year, month: heldInput.month, day: heldInput.day }).calendar.certainty, 'COMPUTED');
+    const heldChart = castLocalChart(heldInput).normalizedChart;
+    const heldPalace = heldChart.palaces.find(p => p.functionId === 'dien_trach');
+    const opposite = heldChart.palaces.find(p => p.functionId === 'tu_tuc');
+    assert.equal(heldPalace.branchId, 3);
+    const sat6 = ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'];
+    assert.ok(['loc_ton', 'thien_ma'].every(s => heldPalace.stars.some(st => st.starId === s)));
+    assert.ok(heldPalace.stars.every(st => !sat6.includes(st.starId)));
+    assert.ok(opposite.stars.some(st => st.starId === 'hoa_tinh'));
+    const heldTrace = defaultV3Release.interpretIdentified(heldInput, locTonSelection);
+    assert.equal(heldTrace.traceStatus, 'COMPLETE');
+    assert.equal(heldTrace.response.availability, 'not_evaluable');
+    assert.deepEqual(heldTrace.served, []);
+    assert.deepEqual(heldTrace.undetermined, [
+        approvedIdentity('P2:loc_ton:dien_trach:2', ['MDC-SUPCTX/1#SUP-EX1', 'MDC-SUPCTX/1#SUP-ZONE']),
+        approvedIdentity('P2:loc_ton:dien_trach:3', ['MDC-SUPCTX/1#SUP-EX1', 'MDC-SUPCTX/1#SUP-ZONE', 'MDC-SUPSET/1#SUP-JI']),
+        approvedIdentity(adverse, ['MDC-SUPCTX/1#SUP-ZONE']),
+    ]);
+    const heldCellRes = await callHttp('POST', '/api/released-interpretations/v3', {
+        input: { ...heldInput, name: privatePiiMarker },
+        selection: locTonSelection,
     });
     assert.equal(heldCellRes.status, 200);
-    assert.notEqual(heldCellRes.json.availability, 'released');
+    assert.deepEqual(heldCellRes.json, heldTrace.response);
+    assert.equal(heldCellRes.json.availability, 'not_evaluable');
     assert.deepEqual(heldCellRes.json.interpretations, []);
     assert.equal(heldCellRes.text.includes(locTonGeneralPara), false, 'never substitute Loc Ton general-star prose');
     assert.equal(heldCellRes.text.includes(tuViGeneralPara), false, 'never substitute Tu Vi general-star prose');
@@ -1398,20 +1462,74 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
     assertZeroPublicLeak(ctxRes, 'POST /api/contextual-interpretations');
 });
 
-test('Layer 4.5: Wave 14 four-layer-verification-summary.v1.json matches build-and-verify.mjs deterministically (LF-only)', async () => {
-    const computed = await buildFourLayerVerificationSummary();
-    assert.equal(computed.schema, SUMMARY_SCHEMA);
-    assert.equal(computed.allFourLayersPassed, true);
-    assert.equal(computed.publicV3AuthorityBaseline.passed, true);
-    assert.equal(computed.publicV3AuthorityBaseline.d2d4d5d7ActiveInPublicCount, 6);
-    assert.equal(computed.publicV3AuthorityBaseline.d5AndD4SynInactiveInPublic, true);
-    assert.equal(computed.verificationMatrix.layer1NatalGeometryAndBoundaries.layer1Passed, true);
-    assert.equal(computed.verificationMatrix.layer2TrungChauFormationsAndSchools.layer2Passed, true);
-    assert.equal(computed.verificationMatrix.layer3TuHoaPhiTinhAndTemporalLocks.layer3Passed, true);
-    assert.equal(computed.verificationMatrix.layer4ControlledSynthesisAndIsolation.layer4Passed, true);
-    assert.equal(computed.reusedFixturesInventory.redundantGeneratedFixturesCount, 0);
+// The Wave 14 summary is a frozen historical verification artifact, not a
+// living inventory of every successor release. fd2e436a is the last accepted
+// builder change (the reviewed structural-synthesis static-scan correction),
+// with the exact summary originally produced at ce7ef75b still unchanged.
+const WAVE14_SNAPSHOT = 'fd2e436a4b0a9023782a28e009a58888f9455b1b';
+const WAVE14_ARTIFACT_DIR = 'docs/engineering/research-wave14/four-layer-golden-hardening';
+const WAVE14_BUILDER = WAVE14_ARTIFACT_DIR + '/build-and-verify.mjs';
+const WAVE14_SUMMARY = WAVE14_ARTIFACT_DIR + '/four-layer-verification-summary.v1.json';
+const WAVE14_SNAPSHOT_PINS = {
+    [WAVE14_BUILDER]: '4b563fa0ecb80ba9c1dc98b0e011e0a7c4321d27e81753b41048d1122205a517',
+    [WAVE14_SUMMARY]: '284364e84a2a2ca4bdab0967791df81faece473a5eb54fdba24e090fff1f4598',
+    'backend/src/knowledge/v3Release/v3-release.v1.json': '2af76b79e7bc19d9cba648cf08896d5609eaa2d0eedcbb7afdada0e48f4aa3e2',
+    'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json': '269851831c40b9e730b110567501318500d05f885ecc3613966d7e646589448a',
+    'docs/planning/adoption/v2/AUTHORITY_V2.scope-007.json': '453d81bcdaadcefd46782526f622a330464bb790ca52c8555401905b8878b50d',
+};
 
+test('Layer 4.5: frozen Wave 14 summary matches its unmodified historical builder deterministically (LF-only)', () => {
+    const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+    const git = (...args) => execFileSync('git', ['--no-replace-objects', '-c', 'core.commitGraph=false', ...args], {
+        cwd: REPO_ROOT, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024, timeout: 120000,
+    });
+    assert.equal(git('rev-parse', WAVE14_SNAPSHOT + '^{commit}').toString().trim(), WAVE14_SNAPSHOT);
+    git('merge-base', '--is-ancestor', WAVE14_SNAPSHOT, 'HEAD');
     const rawCommitted = fs.readFileSync(SUMMARY_PATH, 'utf8');
     assert.equal(rawCommitted.includes('\r\n'), false, 'four-layer-verification-summary.v1.json must be LF-only');
-    assert.equal(rawCommitted, `${JSON.stringify(computed, null, 2)}\n`);
+    assert.equal(sha(rawCommitted), WAVE14_SNAPSHOT_PINS[WAVE14_SUMMARY]);
+    assert.equal(sha(fs.readFileSync(path.join(REPO_ROOT, WAVE14_BUILDER), 'utf8').replaceAll('\r\n', '\n')), WAVE14_SNAPSHOT_PINS[WAVE14_BUILDER]);
+
+    const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-wave14-snapshot-'));
+    const snapshot = path.join(parent, 'repo');
+    const dependencyPath = path.join(snapshot, 'backend', 'node_modules');
+    let added = false, linked = false;
+    try {
+        git('-c', 'core.autocrlf=false', 'worktree', 'add', '--detach', '--quiet', snapshot, WAVE14_SNAPSHOT);
+        added = true;
+        for (const [file, digest] of Object.entries(WAVE14_SNAPSHOT_PINS)) {
+            assert.equal(sha(fs.readFileSync(path.join(snapshot, file), 'utf8').replaceAll('\r\n', '\n')), digest, file);
+        }
+        assert.equal(fs.readFileSync(path.join(snapshot, WAVE14_SUMMARY), 'utf8'), rawCommitted);
+        for (const file of ['backend/package.json', 'backend/package-lock.json']) {
+            assert.deepEqual(git('show', WAVE14_SNAPSHOT + ':' + file), git('show', 'HEAD:' + file), file);
+            const lf = root => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
+            assert.equal(lf(snapshot), lf(REPO_ROOT), file);
+        }
+        fs.symlinkSync(path.join(REPO_ROOT, 'backend', 'node_modules'), dependencyPath, 'junction');
+        linked = true;
+        // Real historical HTTP/static/engine checks; --check verifies the
+        // freshly computed serialized summary exactly, never rewrites it.
+        const output = execFileSync(process.execPath, [path.join(snapshot, WAVE14_BUILDER), '--check'], {
+            cwd: snapshot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+            maxBuffer: 16 * 1024 * 1024, timeout: 240000,
+        });
+        assert.match(output, /Wave 14 four-layer verification summary CHECK PASSED \(allFourLayersPassed=true, digest=17656a635977c0d1\.\.\.\)/);
+        assert.equal(fs.readFileSync(path.join(snapshot, WAVE14_SUMMARY), 'utf8'), rawCommitted);
+        const computed = JSON.parse(rawCommitted);
+        assert.equal(computed.schema, SUMMARY_SCHEMA);
+        assert.equal(computed.allFourLayersPassed, true);
+        assert.equal(computed.publicV3AuthorityBaseline.passed, true);
+        assert.equal(computed.publicV3AuthorityBaseline.d2d4d5d7ActiveInPublicCount, 6);
+        assert.equal(computed.publicV3AuthorityBaseline.d5AndD4SynInactiveInPublic, true);
+        assert.equal(computed.verificationMatrix.layer1NatalGeometryAndBoundaries.layer1Passed, true);
+        assert.equal(computed.verificationMatrix.layer2TrungChauFormationsAndSchools.layer2Passed, true);
+        assert.equal(computed.verificationMatrix.layer3TuHoaPhiTinhAndTemporalLocks.layer3Passed, true);
+        assert.equal(computed.verificationMatrix.layer4ControlledSynthesisAndIsolation.layer4Passed, true);
+        assert.equal(computed.reusedFixturesInventory.redundantGeneratedFixturesCount, 0);
+    } finally {
+        if (linked) fs.unlinkSync(dependencyPath);
+        if (added) git('worktree', 'remove', '--force', snapshot);
+        fs.rmSync(parent, { recursive: true, force: true });
+    }
 });

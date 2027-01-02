@@ -22,7 +22,7 @@ afterEach(() => vi.unstubAllGlobals());
 afterAll(async () => {
     if (child && !child.killed && child.connected) {try {const exited = new Promise(resolve => child.once('exit', resolve)); child.send('close'); await exited;} catch { /* IPC already closed */ }}
 });
-function transport(base = host.url) {
+function transport(base = host.url, responses = null) {
     const requests = [];
     vi.stubGlobal('fetch', (url, options = {}) => {
         if (!String(url).endsWith('/api/released-interpretations/v3')) return Promise.resolve(new Response('{}', {status: 404}));
@@ -31,7 +31,11 @@ function transport(base = host.url) {
             const request = http.request(base + '/api/released-interpretations/v3', {method: 'POST', headers: options.headers, signal: options.signal}, response => {
                 const chunks = [];
                 response.on('data', chunk => chunks.push(chunk));
-                response.on('end', () => resolve(new Response(Buffer.concat(chunks).toString(), {status: response.statusCode})));
+                response.on('end', () => {
+                    const text = Buffer.concat(chunks).toString();
+                    if (responses) responses.push({status: response.statusCode, cacheControl: response.headers['cache-control'], text});
+                    resolve(new Response(text, {status: response.statusCode}));
+                });
             });
             request.on('error', reject); request.end(options.body);
         });
@@ -87,10 +91,38 @@ it('an uncertain real nominal-positive chart never displays the released prose',
 });
 
 it('another star of the matching chart does not borrow the Vũ Khúc reading', async () => {
-    transport();
-    const view = render(<TuViChart {...props('positive-that-sat')}/>);
+    const id = 'positive-that-sat', selection = {starId: 'that_sat', palaceId: 'thien_di'};
+    // Match the real source-bound backend M2 DoD control. Phase 12B
+    // (a1db02c5), J2:700, added P2:that_sat:thien_di:7 for Thất Sát +
+    // Vũ Khúc; this COMPUTED chart's opposite Hỏa Tinh leaves its
+    // formation exclusion unresolved. It is not an absent reading,
+    // calendar hold, or permission to borrow the Vũ Khúc prose.
+    expect(fixture(id).input).toEqual({year: 1993, month: 3, day: 10, hour: 12, gender: 1});
+    expect(host.charts[id].calendar.certainty).toBe('COMPUTED');
+    const palaces = host.charts[id].normalizedChart.palaces;
+    const palace = palaces.find(p => p.functionId === 'thien_di');
+    expect(palace.branchId).toBe(4);
+    expect(palace.stars.filter(s => s.list === 'major').map(s => s.starId).sort()).toEqual(['that_sat', 'vu_khuc']);
+    expect(palaces.find(p => p.branchId === 10).stars.some(s => s.starId === 'hoa_tinh')).toBe(true);
+
+    const responses = [], requests = transport(host.url, responses);
+    const view = render(<TuViChart {...props(id)}/>);
     await userEvent.click(view.container.querySelector('[data-star-key*=":that_sat:"]'));
-    await screen.findByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
+    expect(await screen.findByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+    expect(screen.queryByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).not.toBeInTheDocument();
+    expect(screen.queryByText('Chưa tải được diễn giải theo sách cổ cho lá số này.')).not.toBeInTheDocument();
+    expect(requests).toEqual([{input: fixture(id).input, selection}]);
+    expect(responses).toHaveLength(1);
+    expect(responses[0].status).toBe(200);
+    expect(responses[0].cacheControl).toMatch(/no-store/);
+    expect(JSON.parse(responses[0].text)).toEqual({
+        schema: 'b3.v3-public-interpretations/2',
+        availability: 'not_evaluable',
+        selection,
+        interpretations: [],
+        undetermined: false,
+    });
+    expect(responses[0].text).not.toMatch(/M2_PRIVATE_NAME_SENTINEL|P2:|v3u-|contentDigest|sourceRevision|reviewer|docs\//u);
     expect(screen.queryByRole('region', {name: /diễn giải đã phát hành/})).not.toBeInTheDocument();
     expect(view.container.textContent).not.toContain('thân tâm bất đắc tĩnh thủ');
     view.unmount();

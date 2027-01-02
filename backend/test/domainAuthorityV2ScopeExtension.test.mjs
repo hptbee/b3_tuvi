@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import { makeTrustedBaseV2 } from '../../scripts/trust/authority-v2-adapter.mjs';
 import { CONTRACTS, DK, specOf } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { ADOPTION_PINS_PATH, activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { DELEGATION_INSTRUCTIONS, DOMAIN_EXTENSION } from '../src/knowledge/semantics/domainContracts/delegatedDecision.js';
 import { combineDomainAuthority } from '../src/knowledge/semantics/domainContracts/authorityCombined.js';
 import { loadDomainContractAuthority } from '../src/knowledge/semantics/domainContracts/loadAuthority.js';
 import { V2_GENESIS_PATH, V2_GENESIS_SHA256, V2_PINS_PATH, V2_SCOPE_EXTENSIONS, V2_SCOPE_EXTENSION_SCHEMA, V2_SCOPE_EXTENSION_PATH_RE,
@@ -338,17 +339,25 @@ test('synthetic Scope-005 activation on an accepted base unlocks D2P-3 exact all
     // Put all 5 scope extensions + Scope-004 D2 + all 8 Scope-005 delegated records + paired analysis docs + pins onto synthetic origin/main.
     for (const p of [
         EXT_PATH, EXT2_PATH, EXT3_PATH, EXT4_PATH, EXT5_PATH,
-        'docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.primary-analysis.md',
-        'docs/planning/adoption/records-2026-12-06/ULTIMATE-SUPPORTING.adversarial-review.md',
-        'docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.primary-analysis.md',
-        'docs/planning/adoption/records-2026-12-07/PHASE3-SCOPE005.adversarial-review.md',
     ]) f.put(p, readRepo(p));
     const activeContracts = ['MDC-D2/1', 'MDC-D2P3/1', 'MDC-D5/1', 'MDC-SUPCTX-S4/1', 'MDC-CT13/1', 'MDC-LEVELC-MAJOR/1', 'MDC-D4-ENTAIL/1', 'MDC-D3-TUHOA/1', 'MDC-TINHHE-DERIVED/1'];
     const pins = [];
     for (const cid of activeContracts) {
         const p = v2DelegatedPathFor(cid);
         const rec = JSON.parse(readRepo(p));
+        // Isolated synthetic Git history: a changed reviewedCommit is a new record, not a frozen historical decision.
+        // Exercise the current Carbon-only policy rather than re-pinning modified legacy bytes.
+        const reg = DELEGATION_INSTRUCTIONS.find(x => x.id === DOMAIN_EXTENSION);
+        rec.delegation = { instructionId: reg.id, date: reg.date, channel: reg.channel, ownerLogin: reg.ownerLogin, verbatim: reg.verbatim, signature: null };
         rec.reviewedCommit = f.genesisCommit;
+        rec.recordedAt = '2026-12-31T02:00:00.000Z';
+        for (const [key, analysis] of Object.entries(rec.analyses)) {
+            analysis.provider = 'google';
+            analysis.path = `docs/synthetic/${cid.replaceAll('/', '-')}.${key}.md`;
+            const body = `B3-DOMAIN/1 ${analysis.role} ${analysis.agentId} ${analysis.model} ${analysis.provider}\nSynthetic ${key} test evidence for ${cid}; not a production review.\n`;
+            analysis.sha256 = hash(body);
+            f.put(analysis.path, body);
+        }
         const txt = JSON.stringify(rec, null, 2) + '\n';
         f.put(p, txt);
         pins.push(hash(txt));
@@ -357,10 +366,10 @@ test('synthetic Scope-005 activation on an accepted base unlocks D2P-3 exact all
     const rev = f.commit();
     f.accept(rev);
 
-    const v1 = loadDomainContractAuthority(f.dir, Date.now()).capability;
+    const v1 = loadDomainContractAuthority(f.dir, Date.parse('2026-12-31T12:00:00.000Z')).capability;
     const v2 = resolveDomainContractAuthorityV2({
         readText: (p) => { try { return readFileSync(join(f.dir, p), 'utf8'); } catch { return null; } },
-        now: Date.now(),
+        now: Date.parse('2026-12-31T12:00:00.000Z'),
         trustedBase: f.base(),
         v1Capability: v1,
     });

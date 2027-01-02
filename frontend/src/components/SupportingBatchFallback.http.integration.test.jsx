@@ -3,7 +3,7 @@
 // Source applicability uses the production executor; backend suites own full release-policy gates.
 // No source authentication, real editorial approval, new release artifact or private mutation is claimed.
 import {beforeAll,afterAll,afterEach,describe,it,expect,vi} from 'vitest';
-import {cleanup,render,screen,waitFor} from '@testing-library/react';
+import {act,cleanup,render,screen,waitFor} from '@testing-library/react';
 import {fork} from 'node:child_process';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
 import http from 'node:http';
@@ -62,11 +62,18 @@ function start(mode) {
 }
 afterEach(()=>{cleanup();vi.unstubAllGlobals();paths.length=0;});
 const cases=[
- // Updated in Phase 9H: prior 1985-03-10 16h F chart now has legitimate Phase 9 released major readings;
- // 1980-01-13 04h F preserves the exact COMPUTED + canonical not_evaluable batch counterexample.
+ // Phase 9H used 1980-01-13 04h F as a COMPUTED chart with no released main readings.
+ // Later legitimate releases can change the canonical batch. Keep the real ENGINE_CAST
+ // Tướng Quân placement; separately model all-unresolved main readings at the UI boundary.
  ['female Tướng Quân','tuong_quan',{year:1980,month:1,day:13,hour:4,gender:-1},'P2:tuong_quan:menh:1'],
  ['male Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:1},'P2:luu_ha:menh:1'],
  ['female Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:-1},'P2:luu_ha:menh:2']
+];
+// Exact ENGINE_CAST unresolved rows observed with the released Phá Quân on a6a2631e.
+const unresolvedMajorSelections=[
+ {starId:'thien_tuong',palaceId:'menh'},
+ {starId:'thien_phu',palaceId:'tai_bach'},
+ {starId:'tham_lang',palaceId:'phu_the'},
 ];
 // Keep the actual canonical batch available independently of test filtering/order.
 const canonical=start(false);
@@ -77,8 +84,21 @@ it.each(cases)('canonical RELEASED %s displays exactly its committed reading thr
  expect(candidate.publication).toBe('released');
  const props=starId==='tuong_quan'?canonicalTuong:await castAndBatch(host.url,input,starId);transport(host.url);render(<StarQuickView {...props}/>);
  if(starId==='tuong_quan'){
-  // ENGINE_CAST counterexample: natal date is COMPUTED, while all main readings are unresolved; the supporting selection is still served.
-  expect(props.releasedChartResource.availability).toBe('not_evaluable');
+  // At a6a2631e this exact COMPUTED natal chart serves an independently registered
+  // Phá Quân/Thiên Di release while three other main selections remain unresolved.
+  // Aggregate availability is not the supporting selection's own applicability.
+  expect(props.releasedChartResource.availability).toBe('released');
+  const major=v3Candidate('P2:pha_quan:thien_di:2');
+  expect(major.publication).toBe('released');
+  expect(major.contentDigest).toBe('c06a60ae5521d6600da6267070044f7758b162ac9c673267d13f477ec601eba4');
+  const majorReading=props.releasedChartResource.palaces.find(p=>p.palaceId==='thien_di').readings.find(r=>r.selection.starId==='pha_quan');
+  expect(majorReading).toMatchObject({selection:{starId:'pha_quan',palaceId:'thien_di'},availability:'released',undetermined:false});
+  expect(majorReading.interpretations).toHaveLength(1);
+  expect(majorReading.interpretations[0]).toMatchObject({...major.publicContent,applicability:'APPLIES',provenance:major.provenance});
+  for(const selection of unresolvedMajorSelections){
+   const reading=props.releasedChartResource.palaces.find(p=>p.palaceId===selection.palaceId).readings.find(r=>r.selection.starId===selection.starId);
+   expect(reading).toMatchObject({selection,availability:'not_evaluable',interpretations:[],undetermined:false});
+  }
  }
  await waitFor(()=>expect(screen.getByRole('region',{name:/diễn giải đã phát hành/})).toBeVisible(),{timeout:10000});
  for(const paragraph of candidate.publicContent.paragraphs)expect(screen.getByText(paragraph)).toBeVisible();
@@ -130,14 +150,51 @@ it('SYNTHETIC committed opposite-sex Tướng Quân chart clears the former sour
  for(const c of host.syntheticItems.filter(c=>c.starId==='tuong_quan'))for(const p of c.paragraphs)expect(screen.queryByText(p)).not.toBeInTheDocument();
  expect(paths).toHaveLength(2);expect(paths[1].body.input).toEqual(negativeInput);
 });
+// SYNTHETIC_UI_BATCH_ONLY: preserve the original all-unresolved main-star UI
+// counterexample independently of the evolving canonically approved release inventory.
+// Project only the three observed unresolved detail rows; omit all released rows.
+// This is a structural UI test, not an assertion that the real chart has no release.
+function unresolvedMainBatch(includeDetails){
+ const {committedChart, releasedChartResource}=canonicalTuong;
+ const placed=committedChart.normalizedChart.palaces;
+ const withheld={availability:'withheld',interpretation:null,method:'NONE'};
+ const palaces=releasedChartResource.palaces.map(({palaceId,readings})=>({
+  palaceId,readings:includeDetails?readings.filter(r=>unresolvedMajorSelections.some(s=>s.palaceId===palaceId&&s.starId===r.selection.starId)).map(({status,...wire})=>{
+   expect(status).toBe('available');
+   expect(wire).toMatchObject({availability:'not_evaluable',interpretations:[],undetermined:false});
+   expect(placed.find(p=>p.functionId===palaceId).stars.some(s=>s.starId===wire.selection.starId&&s.category==='chinh_tinh')).toBe(true);
+   return wire;
+  }):[],
+  supportingSummary:{releasedCount:0,explicitCount:0,derivedCount:0,favourableCount:0,
+    unfavourableCount:0,mixedOrNeutralCount:0,notEvaluableCount:0,stars:[],explicitStars:[]}
+ }));
+ const batch=normalizeChartReadings({schema:'b3.v3-public-chart-readings/2',availability:'not_evaluable',palaces,formations:withheld,synthesis:withheld});
+ expect(batch.status).toBe('available');
+ expect(batch.availability).toBe('not_evaluable');
+ expect(batch.palaces).toHaveLength(12);
+ const readings=batch.palaces.flatMap(p=>p.readings);
+ expect(readings.map(r=>r.selection)).toEqual(includeDetails?unresolvedMajorSelections:[]);
+ expect(readings.every(r=>r.availability==='not_evaluable'&&r.selection.starId!=='tuong_quan'&&r.interpretations.length===0)).toBe(true);
+ return batch;
+}
 it('SYNTHETIC future female Tướng Quân ignores unrelated unresolved main readings on a COMPUTED natal date',async()=>{
  const host=synthetic.host;
  expect(canonicalTuong.committedChart.calendar.certainty).toBe('COMPUTED');
- expect(canonicalTuong.releasedChartResource.availability).toBe('not_evaluable');
- transport(host.url);render(<StarQuickView {...canonicalTuong}/>);
+ const releasedChartResource=unresolvedMainBatch(true);
+ transport(host.url);render(<StarQuickView {...canonicalTuong} releasedChartResource={releasedChartResource}/>);
  const expected=host.syntheticItems.find(c=>c.starId==='tuong_quan');
  for(const paragraph of expected.paragraphs)expect(await screen.findByText(paragraph)).toBeVisible();
  expect(screen.queryByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).not.toBeInTheDocument();
  expect(paths).toEqual([{path:'/api/released-interpretations/v3',body:{input:cases[0][2],selection:{starId:'tuong_quan',palaceId:'menh'}}}]);
+});
+it('SYNTHETIC empty chart-wide not_evaluable batch suppresses supporting selection fallback',async()=>{
+ const host=synthetic.host;
+ expect(canonicalTuong.committedChart.calendar.certainty).toBe('COMPUTED');
+ transport(host.url);render(<StarQuickView {...canonicalTuong} releasedChartResource={unresolvedMainBatch(false)}/>);
+ await act(async()=>{});
+ expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+ expect(screen.queryByRole('region',{name:/diễn giải đã phát hành/})).not.toBeInTheDocument();
+ for(const paragraph of host.syntheticItems.find(c=>c.starId==='tuong_quan').paragraphs)expect(screen.queryByText(paragraph)).not.toBeInTheDocument();
+ expect(paths).toEqual([]);
 });
 });

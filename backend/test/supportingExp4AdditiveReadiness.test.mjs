@@ -30,6 +30,7 @@ import { combineDomainAuthority } from '../src/knowledge/semantics/domainContrac
 import { makeTrustedBase } from '../../scripts/trust/oa1-adapter.mjs';
 import { makeTrustedBaseV2 } from '../../scripts/trust/authority-v2-adapter.mjs';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import { assertExp4HuuBatFormation } from './fixtures/supportingContextualRelease.mjs';
 import { convertB3 } from '../src/calendar/b3Calendar.js';
 import { DEFAULT_SCHOOL } from '../src/engine/schoolProfile.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
@@ -248,9 +249,9 @@ test('EXP-4 respects explicit_rule > derived_fallback precedence on live Stage-1
     { day: 20, month: 11, year: 1971, hour: 20, gender: 1 },
     { starId: 'huu_bat', palaceId: 'menh' }
   );
-  assert.equal(liveHuuBat.response.availability, 'released');
-  assert.deepEqual(liveHuuBat.served.map((s) => s.unitId), ['P2:huu_bat:menh:2', 'P2:huu_bat:menh:3']);
-  assert.equal(liveHuuBat.served.some((s) => s.unitId === 'P2:huu_bat:menh:1'), false);
+  assertExp4HuuBatFormation(liveHuuBat,
+    normalizedChartCastOf({ day: 20, month: 11, year: 1971, hour: 20, gender: 1 }).chart,
+    v3Rel, readJson('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
 
   const liveHuuBatLimb2 = defaultV3Release.interpretIdentified(
     { day: 8, month: 3, year: 1970, hour: 12, gender: 1 },
@@ -259,6 +260,8 @@ test('EXP-4 respects explicit_rule > derived_fallback precedence on live Stage-1
   assert.equal(liveHuuBatLimb2.response.availability, 'released');
   assert.ok(liveHuuBatLimb2.served.some((s) => s.unitId === 'P2:huu_bat:menh:3'));
   assert.equal(liveHuuBatLimb2.served.some((s) => s.unitId === 'P2:huu_bat:menh:1'), false);
+  // This witness has Hữu Bật but no Tả Phù at Mệnh; no FD-03 peer may appear.
+  assert.equal(liveHuuBatLimb2.served.some((s) => s.unitId === 'P3:formation:ta_huu_dong_cung:1'), false);
 
   const liveTaPhu = defaultV3Release.interpretIdentified(
     { day: 2, month: 1, year: 1970, hour: 6, gender: 1 },

@@ -399,21 +399,26 @@ test('options: invalid profiles or editorial fail closed (ok false, no contexts)
 
 // ---------------------------------------------------------------- isolation
 
-function reachableFiles(entryFile, { skip = new Set() } = {}) {
+function localImportEdges(file) {
+    if (!/\.(m?js)$/.test(file)) return [];
+    const spec = /(?:\bimport|\bexport)\b[^'";]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;
+    return [...readFileSync(file, 'utf8').matchAll(spec)].flatMap((m) => {
+        const s = m[1] ?? m[2] ?? m[3];
+        if (!s.startsWith('.')) return [];
+        const base = path.resolve(path.dirname(file), s);
+        const hit = [base, `${base}.js`, `${base}.mjs`, path.join(base, 'index.js')].find((c) => { try { return statSync(c).isFile(); } catch { return false; } });
+        return hit ? [{ file: hit, statement: m[0] }] : [];
+    });
+}
+function reachableFiles(entryFile, { skip = new Set(), skipEdges = new Map() } = {}) {
     const seen = new Set();
     const stack = [entryFile];
-    const spec = /(?:\bimport|\bexport)\b[^'";]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;
     while (stack.length) {
         const file = stack.pop();
         if (seen.has(file) || skip.has(file)) continue;
         seen.add(file);
-        if (!/\.(m?js)$/.test(file)) continue;
-        for (const m of readFileSync(file, 'utf8').matchAll(spec)) {
-            const s = m[1] ?? m[2] ?? m[3];
-            if (!s.startsWith('.')) continue;
-            const base = path.resolve(path.dirname(file), s);
-            const hit = [base, `${base}.js`, `${base}.mjs`, path.join(base, 'index.js')].find((c) => { try { return statSync(c).isFile(); } catch { return false; } });
-            if (hit) stack.push(hit);
+        for (const edge of localImportEdges(file)) {
+            if (!skipEdges.get(file)?.has(edge.file)) stack.push(edge.file);
         }
     }
     return seen;
@@ -463,6 +468,23 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     // contextual reference remains forbidden outside the canonical V3 publication boundary.
     const V3_ROOT = path.join(SEM, 'interpretationV3');
     const V3_APPLICABILITY = path.join(V3_ROOT, 'applicability.js');
+    const V3_EXECUTION = path.join(BACKEND, 'src', 'knowledge', 'v3Release', 'v3Execution.js');
+    const SYNTHESIS_SECTIONS = path.join(BACKEND, 'src', 'interpretation', 'releasedSynthesisSections.js');
+    const ISOLATED_SUCCESSOR = path.join(V3_ROOT, 'wave2ThatSat19IsolatedSuccessor.js');
+    // Phase 13H/13K (ebeee2c1) imports only canonical P3 formation bindings
+    // for the structural synthesis catalog. This import loads v3Execution's
+    // module graph, but does not provide an executor or an interpretation.
+    // Synthesis still consumes runtime-served identities and D2-gated,
+    // digest-bound formations through the reviewed public synthesis route.
+    // Cut just this resolved import edge: another path to the successor,
+    // even inside structural synthesis, must still fail the isolation check.
+    const synthesisMetadataEdge = new Map([[SYNTHESIS_SECTIONS, new Set([V3_EXECUTION])]]);
+    assert.deepEqual(localImportEdges(SYNTHESIS_SECTIONS)
+        .filter(edge => edge.file === V3_EXECUTION).map(edge => edge.statement),
+    ["import { P3_FORMATION_BINDINGS } from '../knowledge/v3Release/v3Execution.js'"]);
+    const executorImporters = scan(path.join(BACKEND, 'src')).filter(file => localImportEdges(file).some(edge => edge.file === V3_EXECUTION));
+    assert.deepEqual(executorImporters.sort(), [SYNTHESIS_SECTIONS, V3_RUNTIME].sort());
+
     for (const entryFile of entries) for (const file of reachableFiles(entryFile, { skip: new Set([V3_RUNTIME, STRUCTURAL_SYNTHESIS_ROUTE]) })) assert.ok(!file.startsWith(`${V3_ROOT}${path.sep}`), `private V3 module ${file} is reachable from ${entryFile}`);
     // Additive Sprint F contract: reuse only the source-pinned P2 intrinsic evaluator and Rule E, never P3/P4/P5
     // (domainContractBatch.js: the owner-only cross-wave entry of the gateway amendment of 2026-11-05),
@@ -513,23 +535,39 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
         assert.deepEqual(bypass(), []);
         writeFileSync(entry, gatewayImport + `import '${specifier(V3_APPLICABILITY)}';\n`);
         assert.ok(bypass().includes(V3_APPLICABILITY), 'a direct evaluator bypass is detected even beside the legitimate gateway');
+        const synthesisImport = `import '${specifier(STRUCTURAL_SYNTHESIS_ROUTE)}';\n`;
+        const successorWithoutMetadataEdge = () => reachableFiles(entry, {
+            skip: new Set([V3_RUNTIME]), skipEdges: synthesisMetadataEdge,
+        }).has(ISOLATED_SUCCESSOR);
+        writeFileSync(entry, gatewayImport + synthesisImport);
+        assert.ok(reachableFiles(entry, { skip: new Set([V3_RUNTIME]) }).has(ISOLATED_SUCCESSOR), 'the exact synthesis metadata import reaches the successor statically');
+        assert.equal(successorWithoutMetadataEdge(), false, 'the one metadata edge accounts for the reachability');
+        // Even beside both legitimate gateways, direct executor or successor
+        // imports remain forbidden; cutting the metadata edge cannot hide them.
+        for (const forbidden of [V3_EXECUTION, ISOLATED_SUCCESSOR]) {
+            writeFileSync(entry, gatewayImport + synthesisImport + `import '${specifier(forbidden)}';\n`);
+            assert.ok(successorWithoutMetadataEdge(), `direct ${path.basename(forbidden)} bypass must be detected`);
+        }
+
     } finally { rmSync(scratch, { recursive: true, force: true }); }
 
     const allowed = new Set([...OWN, ...SCRIPTS, ...PUBLICATION, RELEASE_POLICY_V2, path.join(BACKEND, 'scripts', 'runTests.mjs')]);
     for (const f of [...scan(path.join(BACKEND, 'src')), ...scan(path.join(BACKEND, 'scripts')), path.join(BACKEND, 'server.js')].filter((x) => /\.(m?js)$/.test(x))) {
         if (allowed.has(f)) continue;
-        if (f === V3_APPLICABILITY || f === path.join(V3_ROOT, 'wave2ThatSat19IsolatedSuccessor.js')) {
+        if (f === V3_APPLICABILITY || f === ISOLATED_SUCCESSOR) {
             const text = readFileSync(f, 'utf8'), statement = "import { makeLeafContext, chartContextOf } from '../contextualLeaves.js';";
             assert.equal(text.split(statement).length, 2, `${path.basename(f)} has exactly its reviewed shared-leaf import`);
             assert.ok(!MARK.test(text.replace(statement, '')), `${path.basename(f)} must not gain any other contextual dependency`);
             for (const token of [/\bfetch\s*\(/, /node:https?/, /anthropic|openai|langchain|@ai-sdk|node:net|child_process/i, /process\.env/, /writeFileSync|appendFileSync/]) assert.ok(!token.test(text), `private V3 matches ${token}`);
             if (f !== V3_APPLICABILITY) {
-                const serverBypassV3 = reachableFiles(path.join(BACKEND, 'server.js'), { skip: new Set([V3_RUNTIME]) });
-                const appBypassV3 = reachableFiles(path.join(BACKEND, 'src/app.js'), { skip: new Set([V3_RUNTIME]) });
-                assert.equal(serverBypassV3.has(f), false, `${path.basename(f)} must never be reachable from server.js bypassing v3Runtime`);
-                assert.equal(appBypassV3.has(f), false, `${path.basename(f)} must never be reachable from src/app.js bypassing v3Runtime`);
+                for (const entryFile of [path.join(BACKEND, 'server.js'), path.join(BACKEND, 'src/app.js')]) {
+                    const skipRuntime = new Set([V3_RUNTIME]);
+                    assert.ok(reachableFiles(entryFile, { skip: skipRuntime }).has(f), `${path.basename(entryFile)} reaches the known synthesis metadata dependency`);
+                    assert.equal(reachableFiles(entryFile, { skip: new Set([V3_RUNTIME, STRUCTURAL_SYNTHESIS_ROUTE]) }).has(f), false, `${path.basename(f)} must never bypass either reviewed route from ${entryFile}`);
+                    assert.equal(reachableFiles(entryFile, { skip: skipRuntime, skipEdges: synthesisMetadataEdge }).has(f), false, `${path.basename(f)} must never bypass the exact synthesis metadata edge from ${entryFile}`);
+                }
                 const directImporters = scan(path.join(BACKEND, 'src'))
-                    .filter((x) => /\.m?js$/.test(x) && /\b(?:from|import\s*\()\s*['"][^'"]*wave2ThatSat19IsolatedSuccessor\.js['"]/.test(readFileSync(x, 'utf8')))
+                    .filter(file => localImportEdges(file).some(edge => edge.file === ISOLATED_SUCCESSOR))
                     .map((x) => path.relative(BACKEND, x).replaceAll('\\', '/'))
                     .sort();
                 assert.deepEqual(directImporters, ['src/knowledge/semantics/interpretationV3/wave2Sources.js']);

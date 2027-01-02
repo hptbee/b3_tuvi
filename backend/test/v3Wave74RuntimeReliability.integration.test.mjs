@@ -4,7 +4,7 @@
 // - Zero duplicate cells/items, full source attribution, zero private/internal/withheld leaks
 // - Three-valued predicates & calendar certainty bounds (released / no_applicable / not_evaluable)
 // - CSI-D-056 remediation intact on P2:thai_duong:quan_loc:1
-// - Explicit verification that the 3 RELEASED not_evaluable units stay legitimately fail-closed
+// - Explicit verification that the 3 historically unresolved RELEASED units remain fail-closed at unit level, including independently released siblings
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,6 +17,7 @@ import { wrapIndex } from '../src/engine/starNames.js';
 import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
 import { releasedChartReadings } from '../src/knowledge/v3Release/v3ChartReadings.js';
 import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { V3_COMMITTED_RELEASED_DIGESTS } from './fixtures/v3CommittedRelease.mjs';
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
 import { defaultV3Release, loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
 import { readV3Inputs } from '../scripts/buildV3Release.mjs';
@@ -288,7 +289,7 @@ test('CSI-D-056 remediation stays intact on P2:thai_duong:quan_loc:1 across arti
     assert.deepEqual(excluded.interpretations, []);
 });
 
-test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positive charts and unadopted contracts stay inert', async (t) => {
+test('historically unresolved RELEASED units stay fail-closed on their witnesses even with approved siblings; unadopted contracts stay inert', async (t) => {
     // Adopted supporting contracts among MDC-SUP* (S1-S3, Tier-1, Scope-004, Scope-005 MDC-SUPCTX-S4/1); legacy deadlocked MDC-SUPCTX/1#SUP-XIANGSHENG and broad D5-VCD stay INERT
     const active = defaultV3Release.activeDecisionIds();
     assert.ok(Array.isArray(active) && active.length > 0);
@@ -332,6 +333,8 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             // while M3:menh:that_sat:02 itself remains CONTESTED and MUST NOT be served.
             expectedAvailability: 'released',
             expectUnitExcludedFromServed: true,
+            expectedServedUnitIds: ['M3:menh:that_sat:19'],
+            expectedUndeterminedUnitIds: ['M3:menh:that_sat:02'],
         },
         {
             unitId: 'M3:menh:thai_duong:02a',
@@ -341,7 +344,15 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             expectedExecResult: 'UNRESOLVED',
             expectedReason: null,
             expectedBranchId: 4, // Mão
-            expectedAvailability: 'not_evaluable',
+            // Phase 9E-04 (45ace637) released a different W1:152 Mệnh
+            // formation: Thái Dương/Thái Âm cùng cung với Không Vong.
+            // Thái Dương + Thiên Lương + Địa Không are present together.
+            // Neither the solo :02a nor dual ambiguity :06a is served.
+            expectedAvailability: 'released',
+            expectUnitExcludedFromServed: true,
+            expectedServedUnitIds: ['P3:formation:nhat_nguyet_tat_ach_menh:1'],
+            expectedUndeterminedUnitIds: ['M3:menh:thai_duong:02a', 'M3:menh:thai_duong:06a'],
+            expectedFormationId: 'nhat-nguyet-tat-ach-menh',
         },
         {
             unitId: 'P2:vu_khuc:tat_ach:1',
@@ -352,6 +363,8 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             expectedReason: 'OVERLAY_PENDING_QBR01A',
             expectedBranchId: 5, // Thìn with hoa_tinh (unmasked OVERLAY_PENDING_QBR01A)
             expectedAvailability: 'not_evaluable',
+            expectedServedUnitIds: [],
+            expectedUndeterminedUnitIds: ['P2:vu_khuc:tat_ach:1'],
         },
         {
             unitId: 'P2:vu_khuc:tat_ach:1',
@@ -362,6 +375,8 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             expectedReason: 'OVERLAY_PENDING_QBR01A',
             expectedBranchId: 11, // Tuất with linh_tinh (unmasked OVERLAY_PENDING_QBR01A)
             expectedAvailability: 'not_evaluable',
+            expectedServedUnitIds: [],
+            expectedUndeterminedUnitIds: ['P2:vu_khuc:tat_ach:1'],
         },
         {
             unitId: 'P2:vu_khuc:tat_ach:1',
@@ -372,6 +387,8 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             expectedReason: null,
             expectedBranchId: 5, // Thìn without 四殺 (OD-QBR01A-01 masked exclusion lifted)
             expectedAvailability: 'released',
+            expectedServedUnitIds: ['P2:vu_khuc:tat_ach:1'],
+            expectedUndeterminedUnitIds: [],
         },
         {
             unitId: 'P2:vu_khuc:tat_ach:1',
@@ -382,9 +399,26 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             expectedReason: null,
             expectedBranchId: 11, // Tuất without 四殺 (OD-QBR01A-01 masked exclusion lifted)
             expectedAvailability: 'released',
+            expectedServedUnitIds: ['P2:vu_khuc:tat_ach:1'],
+            expectedUndeterminedUnitIds: [],
         },
     ];
 
+    const ledger = JSON.parse(fs.readFileSync(new URL('../../docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json', import.meta.url), 'utf8'));
+    const approvedIdentity = unitId => {
+        const candidateId = tokenOf(unitId);
+        const candidate = artifact.candidates.find(c => c.candidateId === candidateId);
+        assert.equal(candidate.publication, 'released', unitId);
+        assert.equal(candidate.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[candidateId], unitId);
+        const entry = ledger.entries.find(e => e.starId === candidateId);
+        assert.equal(entry.contentDigest, candidate.contentDigest, unitId);
+        const review = entry.aiVerification.at(-1);
+        assert.equal(review.decision, 'approved', unitId);
+        assert.equal(review.reviewedDigest, candidate.contentDigest, unitId);
+        return { unitId, candidateId, contentDigest: candidate.contentDigest };
+    };
+    const ids = rows => rows.map(({ unitId, candidateId, contentDigest }) => ({ unitId, candidateId, contentDigest }))
+        .sort((a, b) => a.unitId.localeCompare(b.unitId));
     for (const spec of cases) {
         const cand = artifact.candidates.find((c) => c.candidateId === tokenOf(spec.unitId));
         assert.ok(cand, `${spec.unitId} present in artifact`);
@@ -407,8 +441,26 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             );
         }
 
-        const expectServedCount = spec.expectedAvailability === 'released' ? 1 : 0;
-        const direct = defaultV3Release.interpret(spec.input, spec.selection);
+        const expectServedCount = spec.expectedServedUnitIds.length;
+        const trace = defaultV3Release.interpretIdentified(spec.input, spec.selection);
+        assert.equal(trace.traceStatus, 'COMPLETE', spec.unitId);
+        assert.deepEqual(ids(trace.served), ids(spec.expectedServedUnitIds.map(approvedIdentity)), spec.unitId);
+        assert.deepEqual(ids(trace.undetermined), ids(spec.expectedUndeterminedUnitIds.map(approvedIdentity)), spec.unitId);
+        const direct = trace.response;
+        assert.equal(direct.undetermined, spec.expectedAvailability === 'released' && spec.expectedUndeterminedUnitIds.length > 0, spec.unitId);
+        if (spec.expectedFormationId) {
+            assert.ok(['thai_duong', 'thien_luong', 'dia_khong'].every(s => palace.stars.some(st => st.starId === s)));
+            const formation = direct.interpretations[0];
+            assert.equal(formation.formationId, spec.expectedFormationId);
+            assert.equal(formation.regime, 'formation_peer');
+            assert.equal(formation.applicability, 'APPLIES');
+            assert.deepEqual(formation.peerPolicy, { precedence: 'NONE', netting: false, suppression: false, polarityRead: false });
+            for (const id of ['MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-UNIT', 'MDC-SCOPE006-FORM/2#S6-D2P8-OPS', 'MDC-SCOPE006-FORM/2#S6-SP01-KONG']) {
+                assert.ok(active.includes(id), id);
+                assert.ok(trace.served[0].servedUnder.includes(id), id);
+            }
+            assert.equal(trace.served[0].servedUnder.length, 5);
+        }
         assert.equal(direct.availability, spec.expectedAvailability, `${spec.unitId}: runtime availability ${spec.expectedAvailability}`);
         assert.equal(direct.interpretations.length, expectServedCount, `${spec.unitId}: served count ${expectServedCount}`);
         if (spec.expectUnitExcludedFromServed) {
@@ -416,7 +468,7 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
             assert.equal(
                 direct.interpretations.some((item) => JSON.stringify(item.paragraphs) === excludedParagraphs),
                 false,
-                `${spec.unitId}: contested unit must never be served even when a sibling unit is released`,
+                `${spec.unitId}: unresolved or contested unit must never be served even when a sibling unit is released`,
             );
         }
 
@@ -427,6 +479,7 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
         assert.ok(batchReading, `${spec.unitId}: cell present in chart readings`);
         assert.equal(batchReading.availability, spec.expectedAvailability);
         assert.equal(batchReading.interpretations.length, expectServedCount);
+        assert.deepEqual(batchReading.interpretations, direct.interpretations, spec.unitId);
 
         const httpSingle = await postJson('/released-interpretations/v3', {
             input: { ...spec.input, name: SENTINEL },
@@ -435,6 +488,7 @@ test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positi
         assertNoPrivateLeaks(httpSingle.text, `${spec.unitId} single HTTP`);
         assert.equal(httpSingle.body.availability, spec.expectedAvailability);
         assert.equal(httpSingle.body.interpretations.length, expectServedCount);
+        assert.deepEqual(httpSingle.body, direct, spec.unitId);
 
         const httpChart = await postJson('/released-interpretations/v3/chart', { input: spec.input });
         assertNoPrivateLeaks(httpChart.text, `${spec.unitId} chart HTTP`);
