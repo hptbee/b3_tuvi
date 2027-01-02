@@ -1,7 +1,7 @@
 # B3 Tử Vi — Phase 15 Master Implementation Plan
 
 - plan_id: phase-15-master-implementation-plan
-- version: 4
+- version: 5
 - risk: HIGH
 - size: XL
 
@@ -9,7 +9,9 @@
 - **Accepted Baseline (`origin/main`, verified 2027-01-03):** `867e89335c78a72ca844b313000b419f3871bb85`, tree `23b7057e373983cbd654f61368c5c40fd524bc91` (post-Phase-14B-2 PR `#1217`). Canonical `v3-release.v1.json` LF SHA-256 `86eb59d57183a0bcbcfe68d08afc48e0221a4e7e549e1b03e41020775fadcb2f` (**`1,879`** registered: **`1,655` `released`** / **`224` `withheld`**, `0` `publicContent` leaks); `ai-release-ledger.json` SHA-256 `b7e0dd9850279dc878773bd5fc0e393c66b55ec6227acb956181046378fc6f80`; `V3_DOMAIN_AUTHORITY_V2_BASE = 74af4ae876120e995cf869c94bcddac5d2725d35` (**`86`** active authority keys: `2` V1 + `84` V2).
 - **Reviewed Input Handoff (Dot Draft PR `#1215`):** `https://github.com/hptbee/b3_tuvi/pull/1215`, pinned HEAD `8065536f008db789795be26c662c3104a59b7938`, base `585f53ecf7625bd0a04be4ddea8ce9fc7e72b8a9` (`9` commits, `30` changed files, `+10,966 / -11`). Dot's branch and PR `#1215` remain untouched and open for Owner disposition.
 - **Anti 2 Worktree & Branch:** `D:/Project/wt_anti2_phase15` on `anti2/phase15-knowledge-engine-completion`. B3 run ID: `20270103-0052-anti2-phase15-completion`.
-- **Total Tracked Tasks:** **`157`** = **`57`** preserved historical Dot tasks (`9` original `P15B07-01..P15B14-01` + `48` continuation `P15W01-T01..P15W08-T48`) + **`100`** new Anti 2 execution tasks (`P15A2-T001..P15A2-T100` across `W01–W12`).
+- **Latest Reconciled `origin/main` (Extension W13–W20):** `f101e9be1a8411628ae374db67b0ba899bb579d7` (includes merged Phase 14 PRs `#1219` `REVISIONS-93`, `#1220` Direct `SUP_EXP` Hydration, `#1221` Inert `Scope-010`, and `#1222` `PHASE_14_COMPLETE` Exit Report; `v3-release.v1.json` LF SHA-256 `d631a26264fcd744832bcd557edd06aeadb3c24dbc804e7ef5c85db998c44626`; `1,879` registered / `1,655` `released` / `224` `withheld`, `86` active authority keys).
+- **Total Tracked Tasks:** **`221`** = **`57`** preserved historical Dot tasks (`9` original + `48` continuation) + **`100`** Anti 2 W01–W12 tasks (`P15A2-T001..P15A2-T100`) + **`64`** Anti 2 Option C Extension tasks (`P15A2-T101..P15A2-T164` across `W13–W20`).
+- **Extension Mapping to 8 Original `PARTIAL` Tasks (Zero Double-Counting):** `T033` -> `W14 (T108–T117)`; `T062–T064` -> `W14 (T113–T114)` & `W19 (T152–T156)`; `T072` -> `W14 (T115–T116)` & `W18 (T144–T151)`; `T079` -> `W17 (T136–T143)`; `T089` -> `W14 (T117)` & `W18–W19 (T151, T159)`; `T097` -> `W14 (T117)` & `W20 (T162–T163)`.
 - **Governance Boundaries:** Draft PR only. No merge, Ready for Review, release, publication, deployment, force push, sealed holdout, full repo/backend/frontend/E2E suites, `bench50k`, Docker, fabricated reviewer receipts, `expertVerified`, or new authority keys.
 
 ## Phase 14 Exclusion Matrix (`T003` — Anti 1 Exclusive Ownership)
@@ -2703,6 +2705,1190 @@ All 57 historical Dot tasks (`9` original `P15B07-01..P15B14-01` + `48` continua
 - remaining_blocker: none
 - original_requirement_mapping: REQ3, INV1, INV2
 
+
+---
+
+#### Wave 13 — Main Reconciliation and B3 Integrity (`P15A2-T101`–`P15A2-T107`, `7` tasks)
+
+### P15A2-T101: Verify current repository state
+- depends_on: [P15A2-T100]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/PHASE_15_MASTER_IMPLEMENTATION_PLAN.md
+- file_ownership: Main Agent
+- domain_authority: 0 new keys
+- objective: Verify branch, HEAD, remote, worktree, and latest accepted origin/main (f101e9be, including #1219-#1222).
+- interfaces:
+  - Produces: Verified f101e9be baseline & clean merge into anti2/phase15-knowledge-engine-completion
+  - Consumes: origin/main f101e9be
+- acceptance_criteria:
+  - AC1: Branch merged cleanly with origin/main f101e9be preserving all W01-W12 work.
+- verification: git rev-parse HEAD && git rev-parse origin/main
+- status: VERIFIED
+- evidence: Merged origin/main f101e9be (#1219 REVISIONS-93, #1220 SUP_EXP, #1221 Scope-010, #1222 PHASE_14_COMPLETE) resolving only 3-line append in runTests.mjs.
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T102: Reconcile merged PR #1219
+- depends_on: [P15A2-T101]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: backend/test/phase14cRev93Quality.test.mjs
+- file_ownership: Main Agent
+- domain_authority: 0 new keys
+- objective: Verify REVISIONS-93 (60 Level-C cards, Dice 1,482 -> 1,152) compatibility without repeating REVISIONS-93 editorial work.
+- interfaces:
+  - Produces: Green phase14cRev93Quality.test.mjs compatibility proof
+  - Consumes: PR #1219 (ccdb2785)
+- acceptance_criteria:
+  - AC1: phase14cRev93Quality.test.mjs passes 100% on merged Anti 2 branch.
+- verification: node --test backend/test/phase14cRev93Quality.test.mjs
+- status: IN_PROGRESS
+- evidence: Running in task-200.
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T103: Reconcile merged PR #1220
+- depends_on: [P15A2-T101]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: backend/src/knowledge/v3Release/v3ChartReadings.js, backend/test/v3ChartReadingsParityAndPerf.test.mjs
+- file_ownership: Main Agent
+- domain_authority: 0 new keys
+- objective: Verify runtime compatibility between #1220 direct SUP_EXP hydration and Anti 2 v3Runtime.js prepared-cast binding.
+- interfaces:
+  - Produces: Green v3ChartReadingsParityAndPerf.test.mjs compatibility proof
+  - Consumes: PR #1220 (03f13ed4)
+- acceptance_criteria:
+  - AC1: v3ChartReadingsParityAndPerf.test.mjs passes 100% with zero payload or binding regressions.
+- verification: node --test backend/test/v3ChartReadingsParityAndPerf.test.mjs
+- status: IN_PROGRESS
+- evidence: Running in task-200.
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T104: Reconcile merged PR #1221
+- depends_on: [P15A2-T101]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/dot-28-packages-disposition.md
+- file_ownership: Subagent A + Main Agent
+- domain_authority: 0 new keys
+- objective: Map exact Scope-010 reserved keys (S10-A1..A7, S10-B1..B5, 5 Cat-C formations) and check all 40 Phase 15 packages for semantic overlap.
+- interfaces:
+  - Produces: Verified 40-package vs Scope-010 non-overlap audit
+  - Consumes: docs/planning/adoption/pending/SCOPE-010/scope-010-research-inventory.v1.json
+- acceptance_criteria:
+  - AC1: All overlapping units marked RESERVED_PHASE14 without deleting research evidence.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent A (17aba45d).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T105: Review Ledger verification
+- depends_on: [P15A2-T101]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/CHECKPOINT.md
+- file_ownership: Main Agent
+- domain_authority: 0 new keys
+- objective: Inspect actual native B3 Review Ledger and research-ship run state; complete legitimate native ledger receipts for current reviewed scope.
+- interfaces:
+  - Produces: Verified native B3 review-ledger and evidence receipts
+  - Consumes: b3 guard review-ledger / run-check
+- acceptance_criteria:
+  - AC1: Native B3 review-ledger initialized/reconciled with exact reviewed files and independent reviewer receipts.
+- verification: b3 guard plan-check --plan-path "docs/planning/PHASE_15_MASTER_IMPLEMENTATION_PLAN.md"
+- status: IN_PROGRESS
+- evidence: Run 20270103-0052-anti2-phase15-completion inspected; ledger reconciliation queued for W13/W20.
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T106: Repair PR description
+- depends_on: [P15A2-T101]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/CHECKPOINT.md
+- file_ownership: Main Agent
+- domain_authority: 0 new keys
+- objective: Rewrite truncated PR #1218 description using safe UTF-8 --body-file and verify rendered GitHub content.
+- interfaces:
+  - Produces: Clean, untruncated UTF-8 PR #1218 description verified via gh pr view
+  - Consumes: gh pr edit 1218 --body-file
+- acceptance_criteria:
+  - AC1: PR #1218 body renders cleanly without escaping artifacts or truncation.
+- verification: gh pr view 1218 --json number,state,isDraft
+- status: VERIFIED
+- evidence: Repaired via UTF-8 body-file (bodyLen=3697, verified clean via gh pr view 1218).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T107: Master Plan v5
+- depends_on: [P15A2-T101, P15A2-T106]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/PHASE_15_MASTER_IMPLEMENTATION_PLAN.md
+- file_ownership: Main Agent
+- domain_authority: 0 new keys
+- objective: Upgrade Master Plan to v5 preserving all 157 existing tasks and adding exactly 64 extension tasks P15A2-T101..T164 across W13-W20 (221 total).
+- interfaces:
+  - Produces: Validated Master Plan v5 (221 tasks) committed and pushed
+  - Consumes: P15A2-T101..T106
+- acceptance_criteria:
+  - AC1: b3 guard plan-check exits 0 with 221 tasks; committed and pushed early.
+- verification: b3 guard plan-check --plan-path "docs/planning/PHASE_15_MASTER_IMPLEMENTATION_PLAN.md" && npm run docs:links
+- status: IN_PROGRESS
+- evidence: Generating and validating Master Plan v5.
+- remaining_blocker: none
+- partial_mapping: none
+
+---
+
+#### Wave 14 — Zero-New-Authority Activation (`P15A2-T108`–`P15A2-T117`, `10` tasks — P0 Highest Priority)
+
+### P15A2-T108: Eligibility inventory
+- depends_on: [P15A2-T104]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/dot-28-packages-disposition.md
+- file_ownership: Subagent A + Main Agent
+- domain_authority: 86 active keys
+- objective: Re-classify all 40 knowledge packages on f101e9be across the 7 exact eligibility categories.
+- interfaces:
+  - Produces: Verified 7-category eligibility inventory across all 40 packages
+  - Consumes: phase15-inactive-knowledge-packages.v1.json, f101e9be v3-release.v1.json
+- acceptance_criteria:
+  - AC1: All 40 packages re-classified honestly against f101e9be.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent A (17aba45d).
+- remaining_blocker: none
+- partial_mapping: T033, T089
+
+### P15A2-T109: P15-ED-01 (P2:tham_lang:tu_tuc:2)
+- depends_on: [P15A2-T108]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/knowledge/releases/v3-interpretation-units/, backend/src/knowledge/v3Release/
+- file_ownership: Main Agent + Independent Carbon High QA/Editorial
+- domain_authority: 0 new keys (OD-INTERP-01)
+- objective: Prepare governed field-only edition-discrepancy disclosure revision (DJ2:616 vs preliminary Ming W1 v2_f0008) for P2:tham_lang:tu_tuc:2 with independent QA & editorial review.
+- interfaces:
+  - Produces: Schema-compliant QA finding, REVISIONS-94 entry, and independent Carbon High review for P2:tham_lang:tu_tuc:2
+  - Consumes: live digest 44d1aede...
+- acceptance_criteria:
+  - AC1: Preserves AST unchanged, discloses expertVerified=false, <=599w, 0 hygiene offenders.
+- verification: node backend/scripts/buildV3Release.mjs --check && node scripts/release/check-v3-prose-hygiene.mjs --strict
+- status: PENDING
+- evidence: Pending Subagent A blueprint.
+- remaining_blocker: none
+- partial_mapping: T033, T097
+
+### P15A2-T110: P15-ED-02 (P2:thien_luong:dien_trach:1)
+- depends_on: [P15A2-T108]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/knowledge/releases/v3-interpretation-units/, backend/src/knowledge/v3Release/
+- file_ownership: Main Agent + Independent Carbon High QA/Editorial
+- domain_authority: 0 new keys (OD-INTERP-01)
+- objective: Prepare governed field-only edition-discrepancy disclosure revision (DJ2:778 6-sát vs preliminary Ming W1 v2_f0023 4-sát) for P2:thien_luong:dien_trach:1.
+- interfaces:
+  - Produces: Schema-compliant QA finding, REVISIONS-94 entry, and independent Carbon High review for P2:thien_luong:dien_trach:1
+  - Consumes: live digest a3175dfe...
+- acceptance_criteria:
+  - AC1: Preserves 6-sát AST & live siblings unchanged, discloses expertVerified=false, <=599w, 0 hygiene offenders.
+- verification: node backend/scripts/buildV3Release.mjs --check && node scripts/release/check-v3-prose-hygiene.mjs --strict
+- status: PENDING
+- evidence: Pending Subagent A blueprint.
+- remaining_blocker: none
+- partial_mapping: T033, T097
+
+### P15A2-T111: Địa Không at Phúc Đức (1 -> 2)
+- depends_on: [P15A2-T108]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/knowledge/releases/v3-interpretation-units/, backend/src/knowledge/v3Release/
+- file_ownership: Main Agent + Independent Carbon High QA/Editorial
+- domain_authority: 0 new keys (active MDC-CT13-06-J1-SUP/1)
+- objective: Evaluate and prepare governed :1 complement upgrade + J1_SUP_APPROVED_COMPLEMENT_DIGESTS unlock for P2:dia_khong:phuc_duc:2.
+- interfaces:
+  - Produces: Governed :1 revision + verified :2 unlock candidate for dia_khong:phuc_duc
+  - Consumes: v3Policy.js J1_SUP_APPROVED_COMPLEMENT_DIGESTS
+- acceptance_criteria:
+  - AC1: :1 removes absence claims (<=599w), :2 source-bound & independently reviewed, 0 leaks.
+- verification: node backend/scripts/buildV3Release.mjs --check && node scripts/release/check-star-ledger.mjs
+- status: PENDING
+- evidence: Pending Subagent A blueprint.
+- remaining_blocker: none
+- partial_mapping: T089, T097
+
+### P15A2-T112: Địa Kiếp at Phúc Đức (1 -> 2)
+- depends_on: [P15A2-T108]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/knowledge/releases/v3-interpretation-units/, backend/src/knowledge/v3Release/
+- file_ownership: Main Agent + Independent Carbon High QA/Editorial
+- domain_authority: 0 new keys (active MDC-CT13-06-J1-SUP/1)
+- objective: Evaluate and prepare independent governed :1 complement upgrade + :2 unlock for P2:dia_kiep:phuc_duc:2 without duplicating Địa Không text.
+- interfaces:
+  - Produces: Independent governed :1 revision + verified :2 unlock candidate for dia_kiep:phuc_duc
+  - Consumes: v3Policy.js J1_SUP_APPROVED_COMPLEMENT_DIGESTS
+- acceptance_criteria:
+  - AC1: Distinct independent prose from dia_khong, <=599w, 0 hygiene offenders.
+- verification: node backend/scripts/buildV3Release.mjs --check && node scripts/release/check-star-ledger.mjs
+- status: PENDING
+- evidence: Pending Subagent A blueprint.
+- remaining_blocker: none
+- partial_mapping: T089, T097
+
+### P15A2-T113: Thiên Đồng at Quan Lộc (1 -> 2)
+- depends_on: [P15A2-T108]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/knowledge/releases/v3-interpretation-units/, backend/src/knowledge/v3Release/
+- file_ownership: Main Agent + Independent Carbon High QA/Editorial
+- domain_authority: 0 new keys (P2:thien_dong:quan_loc:2 already Carbon High APPROVED)
+- objective: Determine exact unlock path for P2:thien_dong:quan_loc:2 by upgrading :1 pre-fallback Level-C card without Phase 14 CO1 overlap.
+- interfaces:
+  - Produces: Governed :1 revision unlocking already-approved P2:thien_dong:quan_loc:2
+  - Consumes: v3Policy.js MDC_LEVELC_MAJOR_DERIVED_CELL_HELD_PENDING_BASE_OR_FALLBACK
+- acceptance_criteria:
+  - AC1: :1 revised (<=599w, no absence claim), :2 unlocked with 0 CO1 overlap and green release checks.
+- verification: node backend/scripts/buildV3Release.mjs --check && node scripts/release/check-v3-reachability.mjs --strict
+- status: PENDING
+- evidence: Pending Subagent A blueprint.
+- remaining_blocker: none
+- partial_mapping: T063, T089
+
+### P15A2-T114: Liêm Trinh at Mệnh (M3:menh:liem_trinh:15b)
+- depends_on: [P15A2-T108]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/, backend/src/knowledge/v3Release/
+- file_ownership: Subagent A + Main Agent
+- domain_authority: 0 new keys (verify wave2b registration path)
+- objective: Verify exact predicate, host configuration (Tý/Ngọ), semantic scope, and existing admission authority for M3:menh:liem_trinh:15b.
+- interfaces:
+  - Produces: Verified admission & integration package for M3:menh:liem_trinh:15b
+  - Consumes: wave2b-units.json, v3Inputs.js
+- acceptance_criteria:
+  - AC1: Exact registration/authority status verified; integrated if lawful or exact gate documented.
+- verification: node backend/scripts/buildV3Release.mjs --check
+- status: PENDING
+- evidence: Pending Subagent A blueprint.
+- remaining_blocker: none
+- partial_mapping: T062, T089
+
+### P15A2-T115: Female interpretation W08-F1
+- depends_on: [P15A2-T108]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/, docs/knowledge/releases/
+- file_ownership: Main Agent + Independent Carbon High Editorial
+- domain_authority: 0 new keys (pure J2:803-804, J2:792-793)
+- objective: Verify source scope, female qualification, unsoftened OD-INTERP-02 wording, and existing authority for that_sat:phuc_duc:6 and thai_duong:phuc_duc:10.
+- interfaces:
+  - Produces: Production-quality Vietnamese packages and witnesses for W08-F1
+  - Consumes: phase15-inactive-knowledge-packages.v1.json
+- acceptance_criteria:
+  - AC1: Both female Phúc Đức units verified source-bound, <=599w, 0 hygiene offenders.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending Subagent A blueprint.
+- remaining_blocker: none
+- partial_mapping: T072, T089
+
+### P15A2-T116: W08-PT1 and W08-PT2
+- depends_on: [P15A2-T108]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/, docs/knowledge/releases/
+- file_ownership: Main Agent + Independent Carbon High Editorial
+- domain_authority: 0 new keys (OD-P2BR-DN-TY-NGO-3PAL-01 + P2-BR + CO1-NONNET)
+- objective: Verify both Phu Thê clean-slate opportunities (thai_duong:phu_the:5 J2:579, thai_am:phu_the:6 J2:585) with RD-10/P2-HAO/brightness disclosures.
+- interfaces:
+  - Produces: Production-quality Vietnamese packages and witnesses for W08-PT1/PT2
+  - Consumes: phase15-inactive-knowledge-packages.v1.json
+- acceptance_criteria:
+  - AC1: Both Phu Thê units verified source-bound, <=599w, 0 hygiene offenders, 0 P14 overlap.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending Subagent A blueprint.
+- remaining_blocker: none
+- partial_mapping: T072, T089
+
+### P15A2-T117: Independent review and activation preparation
+- depends_on: [P15A2-T109, P15A2-T110, P15A2-T111, P15A2-T112, P15A2-T113, P15A2-T114, P15A2-T115, P15A2-T116]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/knowledge/releases/v3-interpretation-units/, backend/src/knowledge/v3Release/, docs/planning/phase15/
+- file_ownership: Main Agent + Independent Carbon High QA & Editorial Reviewers
+- domain_authority: Existing 86 keys (b3-release-policy/3)
+- objective: Execute genuine independent Carbon High QA + official editorial reviews, integrate all permitted zero-new-authority units on Draft PR #1218 (keeping PR Draft), and verify live serving behavior.
+- interfaces:
+  - Produces: Independently reviewed, digest-bound W14 candidate activations with green buildV3Release/ledger/hygiene/reachability checks
+  - Consumes: P15A2-T109..T116
+- acceptance_criteria:
+  - AC1: Every W14 candidate has an exact verified outcome (activated on Draft PR or exact technical/governance blocker); 0 fabricated receipts; PR remains Draft.
+- verification: node backend/scripts/buildV3Release.mjs --check && node scripts/release/check-star-ledger.mjs && node scripts/release/check-v3-prose-hygiene.mjs --strict && node scripts/release/check-v3-reachability.mjs --strict
+- status: PENDING
+- evidence: Pending W14 execution.
+- remaining_blocker: none
+- partial_mapping: T033, T062, T063, T072, T089, T097
+
+---
+
+#### Wave 15 — J3 and Advanced Source Adjudication (`P15A2-T118`–`P15A2-T127`, `10` tasks)
+
+### P15A2-T118: J3 source family inventory
+- depends_on: [P15A2-T104]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent B (Gemini Carbon High)
+- domain_authority: Owner §2A delegation
+- objective: Inventory all accepted and unaccepted J3 references and prior source-family decisions across the repo.
+- interfaces:
+  - Produces: Complete J3 source-family inventory
+  - Consumes: p2Encoding.js, contracts.js, adoption/v2/
+- acceptance_criteria:
+  - AC1: All accepted vs unaccepted J3 usages mapped.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent B (e1bd82e6).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T119: J3 provenance
+- depends_on: [P15A2-T118]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent B (Gemini Carbon High)
+- domain_authority: Owner §2A delegation
+- objective: Separate J3 bibliographic identity, edition lineage, authentication/rights (UNRESOLVED) from semantic admissibility.
+- interfaces:
+  - Produces: J3 provenance and admissibility boundary dossier
+  - Consumes: derived-juan3.txt, w1_tongyuan_*.txt
+- acceptance_criteria:
+  - AC1: Zero fabricated authentication or rights; exact lineage documented.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent B (e1bd82e6).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T120: J3:562 textual interpretation
+- depends_on: [P15A2-T119]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent B (Gemini Carbon High)
+- domain_authority: Owner §2B delegation
+- objective: Analyze J3:562 original wording, punctuation, clause boundaries, and surrounding 財宅 block (J3:558-562).
+- interfaces:
+  - Produces: J3:562 textual analysis across DJ3:562/382 and W1 E:17/H:62
+  - Consumes: derived-juan3.txt:558-566, w1_tongyuan_E/H.txt
+- acceptance_criteria:
+  - AC1: Exact clause boundaries and gloss differences documented.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent B (e1bd82e6).
+- remaining_blocker: none
+- partial_mapping: T064
+
+### P15A2-T121: Compound 財宅 semantics
+- depends_on: [P15A2-T120]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent B (Gemini Carbon High)
+- domain_authority: Owner §2B delegation
+- objective: Determine supported treatment of compound 財宅 without silently distributing one statement to multiple palaces.
+- interfaces:
+  - Produces: Primary ruling on compound 財宅 semantics
+  - Consumes: P15A2-T120, OD-SUP-J3-COMPOUND-PALACE-01
+- acceptance_criteria:
+  - AC1: Explicit ruling (non-distributive compound / Tài-only / unresolved) backed by J3:560-562 evidence.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent B (e1bd82e6).
+- remaining_blocker: none
+- partial_mapping: T064
+
+### P15A2-T122: 空亡 identity resolution
+- depends_on: [P15A2-T120]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent B (Gemini Carbon High)
+- domain_authority: Owner §2B delegation
+- objective: Resolve source-specific 空亡 identity at J3:562 without equating distinct void stars without evidence.
+- interfaces:
+  - Produces: Primary ruling on 空亡 at J3:562
+  - Consumes: J2:536, J2:639, w1_juan3_K.txt
+- acceptance_criteria:
+  - AC1: Distinguishes named star vs group term vs composite void guard.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent B (e1bd82e6).
+- remaining_blocker: none
+- partial_mapping: T064
+
+### P15A2-T123: Controlled source comparison
+- depends_on: [P15A2-T120]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent B (Gemini Carbon High)
+- domain_authority: Owner §2A-B delegation
+- objective: Compare J3:562 and J3 major family passages across DJ3, Ming W1, and Quanji 1870.
+- interfaces:
+  - Produces: Cross-edition comparison table
+  - Consumes: DJ3, W1, Quanji 1870 records
+- acceptance_criteria:
+  - AC1: Material agreements and disagreements recorded cleanly.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent B (e1bd82e6).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T124: Primary delegated domain decision
+- depends_on: [P15A2-T121, P15A2-T122, P15A2-T123]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent B (Gemini Carbon High)
+- domain_authority: Owner §2A-B delegation
+- objective: Produce primary Carbon High delegated domain rulings for P15-DEC-J3-FAMILY, P15-DEC-J3-562-CAIZHAI, and P15-DEC-J3-562-KONGWANG.
+- interfaces:
+  - Produces: Primary Carbon High domain decision records for W15
+  - Consumes: P15A2-T118..T123
+- acceptance_criteria:
+  - AC1: Each decision has exact proposition, ruling, reasoning, and predicate consequences.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent B (e1bd82e6).
+- remaining_blocker: none
+- partial_mapping: T064
+
+### P15A2-T125: Adversarial domain review
+- depends_on: [P15A2-T124]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Independent Adversarial Carbon High Reviewer H
+- domain_authority: Owner §2 + §7 independence
+- objective: Challenge W15 primary rulings with a separate independent Carbon High agent across translation, scope, genealogy, counter-evidence, and authority conflicts.
+- interfaces:
+  - Produces: Independent adversarial review verdict for W15
+  - Consumes: P15A2-T124 primary rulings
+- acceptance_criteria:
+  - AC1: Separate independent Carbon High agent challenges and signs verdict without auto-rubber-stamping.
+- verification: npm run docs:links
+- status: PENDING
+- evidence: Queued after Subagent B completion.
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T126: Implementation-ready decision package
+- depends_on: [P15A2-T125]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md, backend/test/phase15InactiveWitnesses.test.mjs
+- file_ownership: Main Agent
+- domain_authority: Owner §2A-B delegation
+- objective: Package exact semantic keys, applicability/exclusion rules, and witness tests for W15 decisions.
+- interfaces:
+  - Produces: Implementation-ready W15 decision package and witnesses
+  - Consumes: P15A2-T124, P15A2-T125
+- acceptance_criteria:
+  - AC1: Exact semantic keys and negative controls verified by tests.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending W15 adversarial review.
+- remaining_blocker: none
+- partial_mapping: T064
+
+### P15A2-T127: Formal adoption readiness
+- depends_on: [P15A2-T126]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Main Agent
+- domain_authority: M3_DOMAIN_CONTRACT_RUNTIME.md
+- objective: Document exact Owner GitHub instruction URL + Adoption PR A / Base-Move PR B prerequisites without fabricating OWNER_INSTRUCTION_URL or combining protected phases.
+- interfaces:
+  - Produces: Exact proposed Owner comment wording, destination URL, and PR A / PR B adoption sequence
+  - Consumes: M3_DOMAIN_CONTRACT_RUNTIME.md, adoption/v2/
+- acceptance_criteria:
+  - AC1: Zero fabricated OWNER_INSTRUCTION_URL; exact PR A / PR B separation preserved.
+- verification: npm run docs:links
+- status: PENDING
+- evidence: Pending W15 package.
+- remaining_blocker: Genuine Owner GitHub instruction URL required for AUTHORITY_V2 adoption.
+- partial_mapping: T064
+
+---
+
+#### Wave 16 — Seven Major-Empty Recovery (`P15A2-T128`–`P15A2-T135`, `8` tasks)
+
+### P15A2-T128: Reconstruct current E01–E07
+- depends_on: [P15A2-T101]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent D (Gemini Carbon High)
+- domain_authority: 0 new keys
+- objective: Map all 7 major-empty reporting groups (E01-E07, 10 raw inputs) on f101e9be and confirm impact of #1219-#1222.
+- interfaces:
+  - Produces: Verified E01-E07 runtime state on f101e9be
+  - Consumes: f101e9be runtime & T096 receipt
+- acceptance_criteria:
+  - AC1: All 7 groups (Patterns A/B/C) verified with exact anonymous keys.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent D (9603c204).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T129: Exact root cause trace
+- depends_on: [P15A2-T128]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent D (Gemini Carbon High)
+- domain_authority: 0 new keys
+- objective: Trace Input -> placement -> palace -> star -> brightness -> source -> predicate -> peer -> selection for every E01-E07 group.
+- interfaces:
+  - Produces: Full per-group end-to-end blocker trace for E01-E07
+  - Consumes: P15A2-T128
+- acceptance_criteria:
+  - AC1: No single-flag oversimplification; all active blockers per group traced.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent D (9603c204).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T130: EX-2 delegated adjudication
+- depends_on: [P15A2-T129]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent D + Independent Adversarial Reviewer H
+- domain_authority: Owner §2C delegation
+- objective: Adjudicate EX-2 (J2:582 P2:thien_dong:phu_the:6 non-host TPTC malefic exclusions affecting E01-E06) via primary + adversarial Carbon High review.
+- interfaces:
+  - Produces: Primary + adversarial Carbon High ruling on EX-2
+  - Consumes: derived-juan2.txt:582, MDC-P2-EX1/1
+- acceptance_criteria:
+  - AC1: Exact EX-2 ruling, predicate consequence, and adoption requirement documented.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent D (9603c204).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T131: J2:674 investigation
+- depends_on: [P15A2-T129]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent D + Independent Adversarial Reviewer H
+- domain_authority: Owner §2C delegation
+- objective: Adjudicate J2:674 (P2:cu_mon:tat_ach:6 local Kình Dương/Hỏa Tinh affecting E07) with positive and negative witnesses.
+- interfaces:
+  - Produces: Primary + adversarial Carbon High ruling on J2:674 + witnesses
+  - Consumes: derived-juan2.txt:674, v3-p2-major-p14b2-co1-nonnet/units.json
+- acceptance_criteria:
+  - AC1: Exact J2:674 wording, ruling, and witnesses verified.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent D (9603c204).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T132: J2:265 investigation
+- depends_on: [P15A2-T129]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent D + Independent Adversarial Reviewer H
+- domain_authority: Owner §2C delegation
+- objective: Adjudicate J2:265 (M3:menh:thai_am:15a/15b female 月會同陽 affecting E02/E04/E06) via primary + adversarial Carbon High review.
+- interfaces:
+  - Produces: Primary + adversarial Carbon High ruling on J2:265
+  - Consumes: derived-juan2.txt:264-266, wave2c-units.json
+- acceptance_criteria:
+  - AC1: Reading A vs B-AND and group scope ruled with exact negative controls.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent D (9603c204).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T133: Alternative legitimate interpretations
+- depends_on: [P15A2-T129]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent D (Gemini Carbon High)
+- domain_authority: 0 new keys
+- objective: Search for any legitimate non-CO1/non-Scope-010 Phase 15 recovery path across E01-E07 without adding unrelated filler.
+- interfaces:
+  - Produces: Complete alternative-path audit across E01-E07
+  - Consumes: P15A2-T129
+- acceptance_criteria:
+  - AC1: Every group checked for lawful combination/contextual/runtime recovery.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent D (9603c204).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T134: Candidate implementation
+- depends_on: [P15A2-T130, P15A2-T131, P15A2-T132, P15A2-T133]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: backend/test/phase15InactiveWitnesses.test.mjs, docs/planning/phase15/
+- file_ownership: Main Agent
+- domain_authority: Owner §2C delegation (isolated candidate if new AUTHORITY_V2 required)
+- objective: Implement every independently eligible recovery and isolated candidate witnesses for E01-E07 without unauthorized production activation.
+- interfaces:
+  - Produces: Verified E01-E07 candidate logic and reproducible witnesses
+  - Consumes: P15A2-T130..T133
+- acceptance_criteria:
+  - AC1: Eligible recoveries implemented; authority-gated recoveries isolated with witnesses.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending W16 primary + adversarial rulings.
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T135: Paired group-level verification
+- depends_on: [P15A2-T134]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/coverage-and-ne-root-causes.md
+- file_ownership: Main Agent
+- domain_authority: 0 new keys
+- objective: Report exact before/after/candidate-only potential/actual gain/remaining blocker for each of E01-E07 without turning UNKNOWN to MATCH without evidence.
+- interfaces:
+  - Produces: Per-group E01-E07 verification table in coverage-and-ne-root-causes.md
+  - Consumes: P15A2-T134, W20 measurement
+- acceptance_criteria:
+  - AC1: All 7 groups reported honestly separating accepted runtime from candidate-only potential.
+- verification: npm run docs:links
+- status: PENDING
+- evidence: Pending W16 candidate verification.
+- remaining_blocker: none
+- partial_mapping: none
+
+---
+
+#### Wave 17 — Tứ Hóa, Contextual D3 and Rule E (`P15A2-T136`–`P15A2-T143`, `8` tasks)
+
+### P15A2-T136: Existing Tứ Hóa representation
+- depends_on: [P15A2-T101]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent E (Gemini Carbon High)
+- domain_authority: 0 new keys
+- objective: Compare exact Tứ Hóa representation across catalogW1Ext.js, d3TuHoa.js, and tuHoaProfiles.js, documenting the Canh divergence.
+- interfaces:
+  - Produces: Exact Tứ Hóa implementation comparison & alignment spec
+  - Consumes: catalogW1Ext.js, d3TuHoa.js, tuHoaProfiles.js
+- acceptance_criteria:
+  - AC1: Semantic difference on Canh year documented cleanly with minimal alignment recommendation.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent E (80b0e56c).
+- remaining_blocker: none
+- partial_mapping: T079
+
+### P15A2-T137: Canh Khoa
+- depends_on: [P15A2-T136]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent E (Gemini Carbon High)
+- domain_authority: Owner §2E delegation
+- objective: Independently adjudicate Canh Khoa across 5 pinned profiles + Quanji 1870 + W1 internal consistency without collapsing valid disagreement.
+- interfaces:
+  - Produces: Primary Carbon High ruling on Canh Khoa
+  - Consumes: tuHoaProfiles.js, w1_juan5b_J.txt, Quanji V3/012a
+- acceptance_criteria:
+  - AC1: Profile-specific evidence and fail-closed/school-attributed boundary established.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent E (80b0e56c).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T138: Canh Kỵ
+- depends_on: [P15A2-T136]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent E (Gemini Carbon High)
+- domain_authority: Owner §2E delegation
+- objective: Independently adjudicate Canh Kỵ preserving legitimate profile disagreement where required.
+- interfaces:
+  - Produces: Primary Carbon High ruling on Canh Kỵ
+  - Consumes: tuHoaProfiles.js, Quanji V3/012a
+- acceptance_criteria:
+  - AC1: Exact profile split and non-collapse ruling documented.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent E (80b0e56c).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T139: Tân Quyền
+- depends_on: [P15A2-T136]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent E (Gemini Carbon High)
+- domain_authority: Owner §2E delegation
+- objective: Independently adjudicate Tân Quyền (T1 Thiên Lương vs 4 profiles Thái Dương) without mutating accepted entries.
+- interfaces:
+  - Produces: Primary Carbon High ruling on Tân Quyền
+  - Consumes: tuHoaProfiles.js, Quanji V3/012a
+- acceptance_criteria:
+  - AC1: Exact school split preserved cleanly.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent E (80b0e56c).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T140: Nhâm Khoa
+- depends_on: [P15A2-T136]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent E (Gemini Carbon High)
+- domain_authority: Owner §2E delegation
+- objective: Independently adjudicate Nhâm Khoa (Ming W1/WS2 Thiên Phủ vs T1/Iztro/Quanji 1870 V3/012a Tả Phù).
+- interfaces:
+  - Produces: Primary Carbon High ruling on Nhâm Khoa
+  - Consumes: tuHoaProfiles.js, Quanji V3/012a
+- acceptance_criteria:
+  - AC1: 1870 Qing corroboration recorded without dropping Ming W1.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent E (80b0e56c).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T141: Contextual D3 for J2:546
+- depends_on: [P15A2-T137, P15A2-T138]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent E (Gemini Carbon High)
+- domain_authority: Owner §2D delegation
+- objective: Advance Thái Âm and Thái Dương Hóa Kỵ J2:546 contextual D3 ruling (natal layer, stem unanimity, host, Ất vs Canh controls, fallen-luminary non-netting).
+- interfaces:
+  - Produces: Primary Carbon High contextual D3 ruling for J2:546
+  - Consumes: derived-juan2.txt:546, OD-D3-TUHOA-AB
+- acceptance_criteria:
+  - AC1: Exact contextual D3 scope, Canh control, and adoption prerequisites defined.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent E (80b0e56c).
+- remaining_blocker: none
+- partial_mapping: T079
+
+### P15A2-T142: D-8 and Rule E (vu_khuc:menh:16a/16b/17)
+- depends_on: [P15A2-T101]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md
+- file_ownership: Subagent E (Gemini Carbon High)
+- domain_authority: Owner §2F delegation
+- objective: Adjudicate D-8 and Rule E boundaries for P2M3:vu_khuc:menh:16a, :16b (DJ2 vs W1/Quanji Lộc Tồn), and :17 (SCOPE-1 dual-major peer closure).
+- interfaces:
+  - Produces: Primary Carbon High D-8/Rule E ruling for vu_khuc:menh:16a/16b/17
+  - Consumes: menh-wave1a-units.json, DECISION_CONTRACT_MENH_RULE_E_NONNET_V1.md
+- acceptance_criteria:
+  - AC1: Peer boundaries, edition distinction, and I3-I4 co-release condition defined.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent E (80b0e56c).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T143: Independent domain verification
+- depends_on: [P15A2-T137, P15A2-T138, P15A2-T139, P15A2-T140, P15A2-T141, P15A2-T142]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/delegated-domain-adjudications.md, backend/test/phase15InactiveWitnesses.test.mjs
+- file_ownership: Independent Adversarial Carbon High Reviewer H + Main Agent
+- domain_authority: Owner §2D-F + §7 independence
+- objective: Run separate independent adversarial review on W17 rulings, implement supported controls, and preserve held status for unsupported cases.
+- interfaces:
+  - Produces: Adversarial review verdict + verified W17 negative controls
+  - Consumes: P15A2-T136..T142
+- acceptance_criteria:
+  - AC1: 0 unintended changes to canonical tuHoaMap.json; adversarial review completed.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Queued after Subagent E completion.
+- remaining_blocker: none
+- partial_mapping: T079
+
+---
+
+#### Wave 18 — Female Interpretation Expansion (`P15A2-T144`–`P15A2-T151`, `8` tasks)
+
+### P15A2-T144: Female interpretation opportunity ranking
+- depends_on: [P15A2-T104]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/female-formations-and-multipalace.md
+- file_ownership: Subagent F (Gemini Carbon High)
+- domain_authority: Owner §2G delegation
+- objective: Rank top pure-J2 non-overlapping female/family opportunities from the 243-unit census by direct source support and existing authority.
+- interfaces:
+  - Produces: Ranked W18 female/family authoring queue
+  - Consumes: female-formations-and-multipalace.md, f101e9be
+- acceptance_criteria:
+  - AC1: Concrete non-CO1/non-Scope-010 targets ranked with exact J2 locators.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent F (78fece9d).
+- remaining_blocker: none
+- partial_mapping: T072
+
+### P15A2-T145: Female major-star combinations
+- depends_on: [P15A2-T144]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json
+- file_ownership: Subagent F + Main Agent
+- domain_authority: Owner §2G delegation
+- objective: Author non-CO1 pure-J2 female major combinations (e.g., M3:menh:thien_co:17 J2:159, M3:menh:thien_dong:17 J2:214, P2M3:pha_quan:menh:23 J2:381).
+- interfaces:
+  - Produces: Validator-clean female major combination packages
+  - Consumes: P15A2-T144
+- acceptance_criteria:
+  - AC1: Unsoftened OD-INTERP-02 with Rule G, <=599w, 0 hygiene offenders.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent F (78fece9d).
+- remaining_blocker: none
+- partial_mapping: T072
+
+### P15A2-T146: Phu Thê interpretation expansion
+- depends_on: [P15A2-T144]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json
+- file_ownership: Subagent F + Main Agent
+- domain_authority: Owner §2G delegation
+- objective: Advance source-supported Phu Thê interpretations beyond W08-PT1/2.
+- interfaces:
+  - Produces: Additional Phu Thê pure-J2 packages/specs
+  - Consumes: P15A2-T144
+- acceptance_criteria:
+  - AC1: Direct J2 citations, RD-10 disclosures, 0 P14 overlap.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent F (78fece9d).
+- remaining_blocker: none
+- partial_mapping: T072
+
+### P15A2-T147: Phúc Đức interpretation expansion
+- depends_on: [P15A2-T144]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json
+- file_ownership: Subagent F + Main Agent
+- domain_authority: Owner §2G delegation
+- objective: Author source-supported Phúc Đức reciprocal-contradiction cohost units (W08-PD1: thai_am:4, cu_mon:9, pha_quan:5).
+- interfaces:
+  - Produces: Validator-clean Phúc Đức reciprocal-contradiction packages
+  - Consumes: P15A2-T144
+- acceptance_criteria:
+  - AC1: Bidirectional reciprocal disclosures preserved, <=599w, 0 hygiene offenders.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent F (78fece9d).
+- remaining_blocker: none
+- partial_mapping: T072
+
+### P15A2-T148: Tử Tức interpretation expansion
+- depends_on: [P15A2-T144]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json
+- file_ownership: Subagent F + Main Agent
+- domain_authority: Owner §2G delegation
+- objective: Author top pure-J2 Tử Tức contextual units (W08-TT2) preserving REVISIONS-92 J2:616 and avoiding deterministic fertility predictions.
+- interfaces:
+  - Produces: Validator-clean Tử Tức packages with mandatory J2:601/604 notices
+  - Consumes: P15A2-T144
+- acceptance_criteria:
+  - AC1: REVISIONS-92 untouched; zero deterministic fertility/child-count claims.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent F (78fece9d).
+- remaining_blocker: none
+- partial_mapping: T072
+
+### P15A2-T149: Thân host contextual meaning
+- depends_on: [P15A2-T144]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/female-formations-and-multipalace.md
+- file_ownership: Subagent F (Gemini Carbon High)
+- domain_authority: 0 new keys
+- objective: Verify standalone palace vs actual Thân-host modification for Thân cư Phu Thê, Tài Bạch, and Quan Lộc on f101e9be.
+- interfaces:
+  - Produces: Confirmed Thân-host boundary record preserving AM-BODY/OD-SRC-TB-01
+  - Consumes: BODY_SEMANTICS_MATRIX.md, natalFactsCondition.js
+- acceptance_criteria:
+  - AC1: No fabricated Thân-host rules where Quanshu is SOURCE_MISSING.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent F (78fece9d).
+- remaining_blocker: none
+- partial_mapping: T072
+
+### P15A2-T150: Gender and editorial correctness
+- depends_on: [P15A2-T145, P15A2-T146, P15A2-T147, P15A2-T148]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json
+- file_ownership: Main Agent + Independent Reviewer H
+- domain_authority: OD-INTERP-01/02
+- objective: Audit all new W18 interpretations against the 6-class gender matrix, <=599w, natural Vietnamese, and mandatory disclosures.
+- interfaces:
+  - Produces: Hygiene-clean W18 package set verified by scanCandidateProse
+  - Consumes: P15A2-T145..T148
+- acceptance_criteria:
+  - AC1: 100% pass scanCandidateProse (0 offenders, <=599w, 0 raw Hán, 0 deterministic claims).
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending W18 authoring.
+- remaining_blocker: none
+- partial_mapping: T072
+
+### P15A2-T151: Knowledge implementation
+- depends_on: [P15A2-T150]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json, backend/test/phase15InactiveWitnesses.test.mjs
+- file_ownership: Main Agent
+- domain_authority: Existing schema / isolated inactive or W14-eligible
+- objective: Integrate all eligible W18 female/family packages with positive, negative, and near-miss witnesses and independent review.
+- interfaces:
+  - Produces: Integrated W18 packages and green witness tests
+  - Consumes: P15A2-T150
+- acceptance_criteria:
+  - AC1: All W18 packages integrated cleanly with witnesses and verified.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending W18 completion.
+- remaining_blocker: none
+- partial_mapping: T072, T089
+
+---
+
+#### Wave 19 — Major Combinations and Multi-Palace (`P15A2-T152`–`P15A2-T159`, `8` tasks)
+
+### P15A2-T152: Reconcile major combination inventory
+- depends_on: [P15A2-T104]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/major-combinations-matrix.md
+- file_ownership: Subagent F (Gemini Carbon High)
+- domain_authority: Owner §2H delegation
+- objective: Reconcile the 24 canonical pairs / 144 directed configs against f101e9be and Scope-010 to identify strongest remaining pure-J2 targets.
+- interfaces:
+  - Produces: Updated post-Scope-010 major combination target queue
+  - Consumes: major-combinations-matrix.md, scope-010-research-inventory.v1.json
+- acceptance_criteria:
+  - AC1: 0 overlap with Scope-010/CO-1; top pure-J2 targets ranked.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent F (78fece9d).
+- remaining_blocker: none
+- partial_mapping: T062, T063, T064
+
+### P15A2-T153: Mệnh activation
+- depends_on: [P15A2-T152, P15A2-T114]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json
+- file_ownership: Main Agent
+- domain_authority: Existing keys + Owner §2H delegation
+- objective: Advance the 4 Mệnh pair interpretations (Liêm–Tướng, Lương–Dương Mão, Dương–Âm Sửu/Mùi, Lương–Cơ Thìn/Tuất) to maximum permitted activation/readiness.
+- interfaces:
+  - Produces: Verified Mệnh combination packages with exact predicates and witnesses
+  - Consumes: P15A2-T114, P15A2-T152
+- acceptance_criteria:
+  - AC1: Exact eligibility/activation outcome verified for all 4 Mệnh pairs.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending W14/W19 execution.
+- remaining_blocker: none
+- partial_mapping: T062
+
+### P15A2-T154: Quan Lộc activation
+- depends_on: [P15A2-T152, P15A2-T113]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json
+- file_ownership: Main Agent
+- domain_authority: Existing keys + Owner §2H delegation
+- objective: Advance the 3 Quan Lộc pair interpretations + Đồng–Cự :2 unlock path.
+- interfaces:
+  - Produces: Verified Quan Lộc combination packages and :2 unlock outcome
+  - Consumes: P15A2-T113, P15A2-T152
+- acceptance_criteria:
+  - AC1: Exact eligibility/activation outcome verified for Quan Lộc pairs.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending W14/W19 execution.
+- remaining_blocker: none
+- partial_mapping: T063
+
+### P15A2-T155: Tài Bạch activation
+- depends_on: [P15A2-T152, P15A2-T126]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json
+- file_ownership: Main Agent
+- domain_authority: Owner §2A-B, §2H delegation
+- objective: Advance Tài Bạch pair interpretations (Liêm–Tham J2:641/W1, Vũ–Tham J3:562) incorporating W15 J3 adjudication.
+- interfaces:
+  - Produces: Updated Tài Bạch combination packages aligned with W15 J3 rulings
+  - Consumes: P15A2-T126, P15A2-T152
+- acceptance_criteria:
+  - AC1: Non-deterministic financial framing; exact W15 J3/W1 gates preserved.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending W15/W19 execution.
+- remaining_blocker: none
+- partial_mapping: T064
+
+### P15A2-T156: Direct combination expansion
+- depends_on: [P15A2-T152]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json
+- file_ownership: Subagent F + Main Agent
+- domain_authority: Owner §2H delegation
+- objective: Author additional high-value pure-J2 direct major combinations across Tử Vi, Vũ Khúc, Thiên Cơ, Thiên Đồng, Liêm Trinh outside Phase 14.
+- interfaces:
+  - Produces: 4-6 additional validator-clean pure-J2 direct combination packages
+  - Consumes: P15A2-T152
+- acceptance_criteria:
+  - AC1: All new combination packages pass scanCandidateProse (0 offenders, <=599w) with exact J2 locators.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent F (78fece9d).
+- remaining_blocker: none
+- partial_mapping: T062, T063, T064
+
+### P15A2-T157: Mệnh / Tài / Quan contextual organization
+- depends_on: [P15A2-T152]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/female-formations-and-multipalace.md
+- file_ownership: Subagent F + Main Agent
+- domain_authority: Existing D4-A (no unauthorized prose)
+- objective: Assess whether Mệnh/Tài/Quan contextual organization needs any minimal improvement under existing D4-A schemas.
+- interfaces:
+  - Produces: Verified Mệnh/Tài/Quan organization assessment (no new synthesis engine)
+  - Consumes: releasedSynthesisSections.js, readingLayers.js
+- acceptance_criteria:
+  - AC1: Zero D4-A violation; existing SYNTH-AX-02 / journeys.menhTaiQuan verified sufficient or minimally improved.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent F (78fece9d).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T158: Family and Thân contextual organization
+- depends_on: [P15A2-T149]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/female-formations-and-multipalace.md
+- file_ownership: Subagent F + Main Agent
+- domain_authority: Existing D4-A (no unauthorized prose)
+- objective: Assess Mệnh/Phu Thê/Phúc Đức/Tử Tức/Thân contextual organization under D4-A without concatenating unsupported conclusions.
+- interfaces:
+  - Produces: Verified Family/Thân organization assessment
+  - Consumes: releasedSynthesisSections.js, readingLayers.js
+- acceptance_criteria:
+  - AC1: Zero D4-A violation; existing 7-axis journeys verified.
+- verification: npm run docs:links
+- status: IN_PROGRESS
+- evidence: Assigned to Subagent F (78fece9d).
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T159: Minimal implementation and verification
+- depends_on: [P15A2-T153, P15A2-T154, P15A2-T155, P15A2-T156, P15A2-T157, P15A2-T158]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/phase15-inactive-knowledge-packages.v1.json, backend/test/phase15InactiveWitnesses.test.mjs
+- file_ownership: Main Agent
+- domain_authority: Existing architecture (no new framework)
+- objective: Integrate all justified W19 combination improvements and verify semantic contribution and runtime safety with targeted tests.
+- interfaces:
+  - Produces: Verified W19 package integration and green witness suite
+  - Consumes: P15A2-T153..T158
+- acceptance_criteria:
+  - AC1: 0 new synthesis/rule frameworks; all targeted tests pass.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending W19 authoring.
+- remaining_blocker: none
+- partial_mapping: T089
+
+---
+
+#### Wave 20 — Integration, Coverage and Final B3 (`P15A2-T160`–`P15A2-T164`, `5` tasks)
+
+### P15A2-T160: Latest main reconciliation
+- depends_on: [P15A2-T117, P15A2-T127, P15A2-T135, P15A2-T143, P15A2-T151, P15A2-T159]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/PHASE_15_MASTER_IMPLEMENTATION_PLAN.md
+- file_ownership: Main Agent
+- domain_authority: 0 new keys
+- objective: Fetch latest accepted origin/main, verify zero conflicts, and finalize all authorized Phase 15 integration.
+- interfaces:
+  - Produces: Cleanly reconciled Anti 2 branch against latest accepted origin/main
+  - Consumes: origin/main
+- acceptance_criteria:
+  - AC1: Zero unresolved conflicts with latest origin/main.
+- verification: git fetch origin && git status --short --branch
+- status: PENDING
+- evidence: Pending W14-W19 completion.
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T161: Actual matched measurement (624+96 / 10,080 slots)
+- depends_on: [P15A2-T160]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/coverage-and-ne-root-causes.md
+- file_ownership: Main Agent
+- domain_authority: 0 new keys
+- objective: Run exact 624 priority + 96 adjacent control (10,080 combined major slots) measurement separating latest accepted main, prior Anti 2, and current Phase 15 candidate.
+- interfaces:
+  - Produces: Exact 10,080-slot matched coverage table with real deltas and 0 runtime errors
+  - Consumes: phase13EvalWorker.mjs, phase10Tet2027Cohort.mjs
+- acceptance_criteria:
+  - AC1: Both 624 priority (8,736 slots) and 96 controls (1,344 slots) measured cleanly with exact deltas.
+- verification: node --test backend/test/phase15InactiveWitnesses.test.mjs
+- status: PENDING
+- evidence: Pending W20 measurement.
+- remaining_blocker: none
+- partial_mapping: none
+
+### P15A2-T162: Independent final domain and engineering review
+- depends_on: [P15A2-T161]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/phase15/dot-pr1215-review-and-disposition.md
+- file_ownership: Independent Reviewer H (Gemini Carbon High)
+- domain_authority: b3-reviewer + independent domain review
+- objective: Execute final independent domain and engineering review over the complete W13-W20 PR #1218 diff.
+- interfaces:
+  - Produces: Final independent review report with zero unresolved blocking findings
+  - Consumes: Complete PR #1218 diff vs origin/main
+- acceptance_criteria:
+  - AC1: Independent Carbon High reviewer verifies source fidelity, authority scope, correctness, regression, and Phase 14 isolation.
+- verification: git diff --stat origin/main
+- status: PENDING
+- evidence: Pending W20 final review.
+- remaining_blocker: none
+- partial_mapping: T097
+
+### P15A2-T163: Remediation and B3 gates
+- depends_on: [P15A2-T162]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/PHASE_15_MASTER_IMPLEMENTATION_PLAN.md
+- file_ownership: Main Agent
+- domain_authority: Native B3 Harness
+- objective: Resolve all actionable findings from W20 final review, re-verify affected checks, and complete native B3 Review Ledger & verification receipts.
+- interfaces:
+  - Produces: Green targeted verification suite, native B3 review-ledger PASS, plan-check PASS, docs:links PASS
+  - Consumes: P15A2-T162
+- acceptance_criteria:
+  - AC1: All confirmed findings closed; native B3 review-ledger and verification gates fresh and passing.
+- verification: b3 guard plan-check --plan-path "docs/planning/PHASE_15_MASTER_IMPLEMENTATION_PLAN.md" && npm run docs:links
+- status: PENDING
+- evidence: Pending W20 final gates.
+- remaining_blocker: none
+- partial_mapping: T097
+
+### P15A2-T164: Final reconciliation
+- depends_on: [P15A2-T163]
+- reqs: REQ1, REQ2, REQ3, INV1, INV2, INV3
+- scope: docs/planning/PHASE_15_MASTER_IMPLEMENTATION_PLAN.md, docs/planning/phase15/CHECKPOINT.md
+- file_ownership: Main Agent
+- domain_authority: 0 new keys
+- objective: Reconcile all 221 task statuses (57 Dot + 100 W01-W12 + 64 W13-W20) and 8 original PARTIAL tasks, update CHECKPOINT.md and PR #1218 UTF-8 body, push and verify remote HEAD while keeping PR Draft.
+- interfaces:
+  - Produces: Final pushed PR #1218 (Draft), updated Master Plan v5 (221 tasks), and CHECKPOINT.md
+  - Consumes: P15A2-T163
+- acceptance_criteria:
+  - AC1: Local HEAD === Remote HEAD; PR #1218 remains Draft; PR #1215 untouched; 0 merge/release/deploy.
+- verification: git rev-parse HEAD && git rev-parse origin/anti2/phase15-knowledge-engine-completion
+- status: PENDING
+- evidence: Pending final push.
+- remaining_blocker: none
+- partial_mapping: none
 ---
 
 ## Historical Batch 7–14 scoped verdict (preserved; not terminal under new Owner directive)
