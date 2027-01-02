@@ -6,6 +6,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { NEW_UNIT_IDS } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,11 +21,12 @@ import {
 import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
 import {
   MAJOR_CT13_EXPLICIT_UNIT_IDS,
+  MAJOR_COMPLETION_COHORTS,
   MAJOR_LEVELC_DERIVED_UNIT_IDS,
   MAJOR_COMPLETION_UNIT_IDS,
   MAJOR_COMPLETION_CONTENT_DIGESTS,
 } from '../src/knowledge/v3Release/majorCompletionCohorts.js';
-import { V3_RECORD_IDS, tokenOf, validPublicContent, servedTexts } from '../src/knowledge/v3Release/v3Content.js';
+import { V3_RECORD_IDS, SUPPORTING_J1_SUP_P13F_UNIT_IDS, tokenOf, validPublicContent, servedTexts } from '../src/knowledge/v3Release/v3Content.js';
 import { textRegressionReasons } from '../src/knowledge/stars/aiReleasePolicy.js';
 import { activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
 import { normalizedChartOf } from '../src/routes/contextualRoutes.js';
@@ -163,10 +166,19 @@ const DERIVED_WITNESSES = Object.freeze([
   },
 ]);
 
+// Accepted main 0f96d3ff contained exactly these historical 292 major
+// completion identities. R52 adds 217 other major records (plus seven J1
+// supporting records); keep old review requirements and new blank holds distinct.
+const PHASE13_MAJOR_IDS = NEW_UNIT_IDS.filter(id => !SUPPORTING_J1_SUP_P13F_UNIT_IDS.includes(id));
+const PHASE13_MAJOR_SET = new Set(PHASE13_MAJOR_IDS);
+const HISTORICAL_MAJOR_IDS = MAJOR_COMPLETION_UNIT_IDS.filter(id => !PHASE13_MAJOR_SET.has(id));
+const rosterHash = ids => createHash('sha256').update(JSON.stringify([...ids].sort())).digest('hex');
+
 test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10E-M2 + P11B + P12B major-completion units have digest-bound carbon-high-editorial receipts, exact withheld holds, and zero host-path leaks', () => {
-  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 284);
+  assert.equal(HISTORICAL_MAJOR_IDS.filter(id => MAJOR_CT13_EXPLICIT_UNIT_IDS.includes(id)).length, 284);
   assert.equal(MAJOR_LEVELC_DERIVED_UNIT_IDS.length, 8);
-  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 292);
+  assert.equal(HISTORICAL_MAJOR_IDS.length, 292);
+  assert.equal(rosterHash(HISTORICAL_MAJOR_IDS), '0b428c3be25397346bf86c9f7bfa02ce054204831a26ae9524f5700bc7e687c2');
 
   const byId = new Map(RAW_RELEASE.candidates.map((c) => [c.candidateId, c]));
   const reviewsDir = path.join(root, 'docs/knowledge/releases/v3-interpretation-units/ai-reviews');
@@ -203,7 +215,7 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10
 
   let releasedCompletionCount = 0;
   let withheldCompletionCount = 0;
-  for (const unitId of MAJOR_COMPLETION_UNIT_IDS) {
+  for (const unitId of HISTORICAL_MAJOR_IDS) {
     const tok = tokenOf(unitId);
     const digest = remediatedReleasedDigests[unitId] ?? MAJOR_COMPLETION_CONTENT_DIGESTS[unitId];
     const cand = byId.get(tok);
@@ -270,6 +282,41 @@ test('all Phase B1-B2 + W12-3 + W13-1 + P8B-14 + P9C-K1 + P9C-K2 + P10E-M1 + P10
   ]) {
     assert.ok(liveActive.has(d), `live authority must activate ${d}`);
     assert.ok(!activeDecisions(CAP_V1_ONLY).has(d), `V1-only authority must NOT activate ${d}`);
+  }
+});
+
+test('Phase 13 major completion registrations are exactly 217 additive blank WITHHELD records with pinned source digests', () => {
+  assert.equal(MAJOR_COMPLETION_UNIT_IDS.length, 509);
+  assert.equal(MAJOR_CT13_EXPLICIT_UNIT_IDS.length, 501);
+  assert.equal(MAJOR_LEVELC_DERIVED_UNIT_IDS.length, 8);
+  assert.equal(PHASE13_MAJOR_IDS.length, 217);
+  assert.equal(PHASE13_MAJOR_SET.size, 217);
+  assert.equal(rosterHash(PHASE13_MAJOR_IDS), 'e95f4f4e938c1635bee3741b9492286cb24ae50099539f0fe5a11dc70680d190');
+  assert.deepEqual(MAJOR_COMPLETION_UNIT_IDS.filter(id => PHASE13_MAJOR_SET.has(id)).sort(), [...PHASE13_MAJOR_IDS].sort());
+  assert.equal(new Set(MAJOR_COMPLETION_UNIT_IDS).size, 509);
+  const cohortCounts = {
+    'major-p13c1-co1-nonnet': 25, 'major-p13c2-co1-nonnet': 20, 'major-p13c3-co1-nonnet': 24,
+    'major-p13e1-menh': 48, 'major-p13e2-4pal': 48, 'major-p13e3-7pal-j2': 48, 'major-p13f-p2br-dn-ext-4': 4,
+  };
+  const cohorts = MAJOR_COMPLETION_COHORTS.filter(c => c.unitIds.some(id => PHASE13_MAJOR_SET.has(id)));
+  assert.deepEqual(Object.fromEntries(cohorts.map(c => [c.cohortId, c.unitIds.length])), cohortCounts);
+  assert.deepEqual(cohorts.flatMap(c => c.unitIds).sort(), [...PHASE13_MAJOR_IDS].sort());
+  const ledger = JSON.parse(read('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'));
+  const entries = new Map(ledger.entries.map(e => [e.starId,e]));
+  const cards = new Map(RAW_RELEASE.candidates.map(c => [c.candidateId,c]));
+  const reports = fs.readdirSync(path.join(root,'docs/knowledge/releases/v3-interpretation-units/ai-reviews'));
+  for (const id of PHASE13_MAJOR_IDS) {
+    const tok = tokenOf(id), entry = entries.get(tok), pkt = PACKET_RECORDS.get(id);
+    assert.deepEqual(cards.get(tok), {candidateId:tok, publication:'withheld'});
+    assert.ok(entry && pkt);
+    assert.equal(pkt.contentDigest, MAJOR_COMPLETION_CONTENT_DIGESTS[id]);
+    assert.equal(entry.contentDigest, pkt.contentDigest);
+    assert.equal(entry.sourceRevision, pkt.sourceRevision);
+    assert.equal(entry.editorialVersion, pkt.editorialVersion);
+    assert.deepEqual(entry.aiVerification, []);
+    assert.deepEqual(entry.sourceAuthentication, {status:'UNRESOLVED'});
+    assert.deepEqual(entry.rights, {status:'UNRESOLVED'});
+    assert.ok(!reports.some(name => name.startsWith(tok+'-')), id+' must not have a review receipt');
   }
 });
 

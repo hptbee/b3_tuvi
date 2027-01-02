@@ -109,23 +109,83 @@ test('fixed input bytes and deterministic --check preserve historical artifacts'
   }
 });
 
-test('live V3 supporting release reconciles post-PR #1044 Tier-1 delta while keeping frozen successor.v1.json and successor.v2.json intact', () => {
+test('live V3 supporting release reconciles the exact Phase13 draft and accepted post-P12C artifact while keeping both frozen successors intact', () => {
   const inputs = readPinnedInputs();
-  const liveRelease = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+  const liveText = fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8');
+  assert.equal(digest(liveText), 'db99224699b9870ed966fb02b439f5267e823c68849a6e7638fc989e989e81a2');
+  const liveRelease = JSON.parse(liveText);
+  const ledgerText = fs.readFileSync(path.join(ROOT, 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json'), 'utf8');
+  assert.equal(digest(ledgerText), '5a3ab98a9c6a46075e5c368b1f79f5c2b87491f3344a16907b133ac774b5afbb');
+  assert.equal(liveRelease.derivedFrom.aiLedgerSha256, digest(ledgerText));
   const reconciled = reconcileLiveSupportingRelease(liveRelease, {
     wave19: inputs.wave19,
     wave20: inputs.wave20,
     grid: inputs.grid,
     histRelease: inputs.release,
   });
-  assert.equal(reconciled.mode, 'RECONCILED_POST_LEVELC_AND_EXP');
+  assert.equal(digest(canonicalJson(liveRelease)), '244c130722fc8319613aa9af4c4e2011d3ff87c40ea2a4e27280965b1299acb0');
+  assert.equal(reconciled.mode, 'RECONCILED_PHASE13_DRAFT_EXACT');
   assert.equal(reconciled.historical.cells.length, 33);
   assert.equal(reconciled.historical.units, 34);
   assert.equal(reconciled.live.cells.length, 926);
-  assert.equal(reconciled.live.units, 1017);
+  assert.equal(reconciled.live.units, 1078);
   assert.equal(reconciled.tier1AddedCells.length, 24);
   assert.equal(reconciled.explicitS004AddedCells.length, 30);
   assert.equal(reconciled.expAddedUnitsCount, 70);
+  assert.equal(reconciled.laterAddedUnitsCount, 61);
+  // The earlier accepted 1017-unit release still reconciles independently.
+  const priorText = execFileSync('git', ['--no-replace-objects', 'show', 'fd2e436a4b0a9023782a28e009a58888f9455b1b:backend/src/knowledge/v3Release/v3-release.v1.json'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  assert.equal(digest(priorText), '2af76b79e7bc19d9cba648cf08896d5609eaa2d0eedcbb7afdada0e48f4aa3e2');
+  const prior = JSON.parse(priorText);
+  const context = { wave19: inputs.wave19, wave20: inputs.wave20, grid: inputs.grid, histRelease: inputs.release };
+  // The accepted main artifact remains a distinct exact reconciliation.
+  const acceptedText = execFileSync('git', ['--no-replace-objects', 'show', '0f96d3ff79fc2c26bf278a2ceb37cdaecead7dbc:backend/src/knowledge/v3Release/v3-release.v1.json'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  assert.equal(digest(acceptedText), '1f1dde39029863b85e0c2e52deff1a43a78d00915bd3d85cd879e8dcc2503840');
+  const accepted = JSON.parse(acceptedText);
+  const acceptedResult = reconcileLiveSupportingRelease(accepted, context);
+  assert.equal(acceptedResult.mode, 'RECONCILED_POST_P12C_EXACT');
+  assert.deepEqual({ ...acceptedResult, mode: 'RECONCILED_PHASE13_DRAFT_EXACT' }, reconciled);
+  const priorCandidateIds = new Set(accepted.candidates.map(c => c.candidateId));
+  const draftAdditions = liveRelease.candidates.filter(c => !priorCandidateIds.has(c.candidateId));
+  assert.equal(draftAdditions.length, 224);
+  assert.equal(liveRelease.candidates.length, 1840);
+  for (const c of draftAdditions) {
+    assert.deepEqual(Object.keys(c).sort(), ['candidateId', 'publication']);
+    assert.equal(c.publication, 'withheld');
+  }
+  const releasedIds = a => a.candidates.filter(c => c.publication === 'released').map(c => c.candidateId).sort();
+  assert.deepEqual(releasedIds(liveRelease), releasedIds(accepted));
+  const earlier = reconcileLiveSupportingRelease(prior, context);
+  assert.equal(earlier.mode, 'RECONCILED_POST_LEVELC_AND_EXP');
+  assert.equal(earlier.live.units, 1017);
+  assert.deepEqual(earlier.live.cells, reconciled.live.cells);
+  const oldIds = new Set(prior.candidates.filter(c => c.publication === 'released').map(c => c.candidateId));
+  const additional = liveRelease.candidates.find(c => c.publication === 'released' && !oldIds.has(c.candidateId) && c.publicContent.starId === 'ta_phu');
+  assert.ok(additional);
+  for (const mutate of [
+    c => { c.contentDigest = 'a'.repeat(64); },
+    c => { c.publicContent.paragraphs[0] += ' forged'; },
+    c => { c.publication = 'withheld'; },
+    c => { c.candidateId = 'v3u-forged'; },
+  ]) {
+    for (const original of [accepted, liveRelease]) {
+      const forged = structuredClone(original);
+      mutate(forged.candidates.find(c => c.candidateId === additional.candidateId));
+      assert.throws(() => reconcileLiveSupportingRelease(forged, context), /explicit reconciliation required/);
+    }
+  }
+  // An unchanged supporting released census is insufficient: the exact draft
+  // pin must reject identity-only additions that were removed, forged, or
+  // decorated with counterfeit public content.
+  for (const mutate of [
+    a => { a.candidates = a.candidates.filter(c => c.candidateId !== draftAdditions[0].candidateId); },
+    a => { a.candidates.find(c => c.candidateId === draftAdditions[0].candidateId).candidateId = 'v3u-forged'; },
+    a => { a.candidates.find(c => c.candidateId === draftAdditions[0].candidateId).publicContent = {}; },
+  ]) {
+    const forged = structuredClone(liveRelease);
+    mutate(forged);
+    assert.throws(() => reconcileLiveSupportingRelease(forged, context), /explicit reconciliation required/);
+  }
 
   // Reject unauthorized promotion of any Wave 20 external-acquisition cell or historical regression
   const w20Rec = inputs.wave20.records[0];

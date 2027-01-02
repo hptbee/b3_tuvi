@@ -2,6 +2,7 @@
 // - Backend/frontend leak-guard regex parity across validPublicContent, validPublicEditorial, and normalizeV3PublicInterpretations
 // - Deterministic idempotent fail-closed warm() contract on createV3Interpreter
 // - Full 218/218 RELEASED real ENGINE_CAST chart serving audit (215 served + exact 3 contract-held not_evaluable; 0/11 WITHHELD served)
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -614,12 +615,12 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 1593/1593 released V3 units serve on real ENGINE_CAST charts (withheld 23/23 unserved; 0/23 WITHHELD served)', () => {
+test('full 1593/1593 released V3 units serve on real ENGINE_CAST charts (withheld 247/247 unserved; 0/247 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.releasedCount(), 1593);
     assert.equal(releasedCandidates.length, 1593);
-    assert.equal(withheldCandidates.length, 23);
+    assert.equal(withheldCandidates.length, LIVE.withheld);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);

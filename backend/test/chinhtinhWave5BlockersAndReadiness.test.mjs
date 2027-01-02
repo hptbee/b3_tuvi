@@ -1,4 +1,5 @@
 // Wave 5 Chính Tinh & Supporting Withheld Blockers, Source-Successor Readiness, and Q-BR-01A Turnkey Package Verification
+import { LIVE, priorCheckpointRows } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -44,14 +45,14 @@ const supportingBundles = JSON.parse(
     readLf('docs/engineering/release-preparation/supporting-withheld-review-bundles/review-bundles.json'),
 );
 
-test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 1616 candidates (1593 RELEASED, 23 WITHHELD)', () => {
-    assert.equal(releaseArtifact.candidates.length, 1616);
-    assert.equal(V3_UNIT_IDS.length, 1616);
+test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 1840 candidates (1593 RELEASED, 247 WITHHELD)', () => {
+    assert.equal(releaseArtifact.candidates.length, LIVE.registered);
+    assert.equal(V3_UNIT_IDS.length, LIVE.registered);
 
     const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
     const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
     assert.equal(released.length, 1593);
-    assert.equal(withheld.length, 23);
+    assert.equal(withheld.length, LIVE.withheld);
 
     assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 215);
     assert.equal(remediationMatrix.totals.v3Released, 204);
@@ -92,7 +93,7 @@ test('Wave 5 remediation matrix accounts for all pre-Tier-1 WITHHELD V3 candidat
             'P2:van_khuc:tai_bach:4',
         ].map((u) => tokenOf(u)),
     );
-    const actualPreTier1WithheldIds = withheld
+    const actualPreTier1WithheldIds = priorCheckpointRows(withheld, 'candidateId')
         .filter((c) => !postWave5StagedTokens.has(c.candidateId))
         .map((c) => c.candidateId)
         .sort();

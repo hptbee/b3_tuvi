@@ -105,7 +105,7 @@ test('static isolation: nothing outside the four modules imports them (except re
             }
             assert.ok(!/p3FormationPilotReadiness(\.js)?['"]/.test(text), `${rel} imports ${P3_PILOT_REL}`);
             assert.deepEqual([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\.\/semantics\/domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
-                [['applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers', 'isScope006CapabilityAuthorized', 'isScope007FormationAuthorized']]);
+                [['SCOPE009_DEFINITION_PROFILES', 'applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers', 'isScope006CapabilityAuthorized', 'isScope007FormationAuthorized', 'isScope009FormationAuthorized']]);
         } else if (rel === 'routes/structuralSynthesisRoutes.js') {
             for (const n of OWN) {
                 if (n !== 'd5VoChinhDieu') assert.ok(!new RegExp(`${n}(\\.js)?['"]`).test(text), `${rel} imports ${n}`);

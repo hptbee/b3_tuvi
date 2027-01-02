@@ -4,9 +4,11 @@
 //   UNAPPLIED    none of the correction is in the config (today's expected state)
 //   APPLIED      exactly the owner application of the patch, nothing more
 //   INCONSISTENT anything else (partial, wrong hash, placeholder, extra override, rewritten pin, misplaced declaration)
+import fs from 'node:fs';
+import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { execFileSync } from 'node:child_process';
-import { authorizationStated } from './validate-research.mjs';
+import { authorizationStated, checkOverrides, resolvePolicy } from './validate-research.mjs';
 
 export const EOL_STATES = Object.freeze({ UNAPPLIED: 'UNAPPLIED', APPLIED: 'APPLIED', INCONSISTENT: 'INCONSISTENT' });
 const ALLOWED_OVERRIDE_FIELDS = new Set(['sha256', 'reason', 'authorizedBy', 'supersedesPin', 'gitBlob']);
@@ -79,15 +81,83 @@ export function eolCorrectionState({ patch, config, baseConfig, manifest, owners
   return done(problems.length ? EOL_STATES.INCONSISTENT : EOL_STATES.APPLIED);
 }
 
-// Read-only git lookup of the config the correction is measured against. If HEAD already holds the correction
-// (merged), the base is the parent of the commit that introduced the first patch file; otherwise it is HEAD itself.
-export function loadBaseConfig({ patch, configPath, cwd = process.cwd() }) {
-  const git = (...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-  try {
-    const head = JSON.parse(git('show', `HEAD:${configPath}`));
-    const first = Object.keys(patch.frozenOverrides)[0];
-    if (!(head.frozenOverrides && first in head.frozenOverrides)) return head;
-    const introducing = git('log', '--format=%H', `-S${first}`, '--', configPath).trim().split('\n').filter(Boolean).pop();
-    return introducing ? JSON.parse(git('show', `${introducing}^:${configPath}`)) : null;
-  } catch { return null; }
+// A later, separately authorized policy change is not part of the original EOL adoption.
+// Verify the exact historical adoption with the strict classifier, then require all its
+// overrides and policy declarations to survive unchanged. Later changes must independently
+// satisfy the normal research policy and override authorization checks.
+export function eolCorrectionHistoryState({ patch, config, baseConfig, appliedConfig, lookupStatus, manifest, owners } = {}) {
+  if (lookupStatus === 'ERROR' || !isObject(baseConfig) || (lookupStatus === 'FOUND' && !isObject(appliedConfig)) || (lookupStatus === 'ABSENT' && appliedConfig)) {
+    return { state: EOL_STATES.INCONSISTENT, problems: ['historical correction lookup failed or is inconsistent'] };
+  }
+  if (!appliedConfig) return eolCorrectionState({ patch, config, baseConfig, manifest, owners });
+  const historical = eolCorrectionState({ patch, config: appliedConfig, baseConfig, manifest, owners });
+  if (historical.state !== EOL_STATES.APPLIED) return { state: EOL_STATES.INCONSISTENT, problems: ['historical adoption was not APPLIED', ...historical.problems] };
+  if (!isObject(config) || !isObject(config.frozenOverrides) || !Array.isArray(config.policyChanges)) {
+    return { state: EOL_STATES.INCONSISTENT, problems: ['live config or policy history malformed'] };
+  }
+  const problems = [];
+  for (const [file, entry] of Object.entries(appliedConfig.frozenOverrides)) {
+    if (!isDeepStrictEqual(config.frozenOverrides?.[file], entry)) problems.push(`historical override changed or removed: ${file}`);
+  }
+  if (!appliedConfig.policyChanges.every((entry, i) => isDeepStrictEqual(config.policyChanges?.[i], entry))) {
+    problems.push('historical policyChanges entries are not an unchanged prefix');
+  }
+  const declarations = (config.policyChanges ?? []).filter(c => c?.key === 'frozenOverrides' && c?.reason === patch.reason);
+  if (declarations.length !== 1) problems.push('historical EOL declaration must remain unique');
+  problems.push(...resolvePolicy(appliedConfig, config, { owners }).problems,
+    ...checkOverrides(config.frozenOverrides, appliedConfig.frozenOverrides, { owners }));
+  return { state: problems.length ? EOL_STATES.INCONSISTENT : EOL_STATES.APPLIED, problems };
 }
+
+// A legacy info/grafts file can hide ancestry even when replacement refs are
+// rejected. Resolve the common Git directory (including linked worktrees) and
+// fail closed on any unreadable/non-absent graft path.
+export function assertNoGrafts(cwd, gitText) {
+  const redirectKeys = new Set(['GIT_GRAFT_FILE','GIT_DIR','GIT_COMMON_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_REPLACE_REF_BASE']);
+  if (Object.keys(process.env).some(k => redirectKeys.has(k.toUpperCase()) && process.env[k]))
+    throw new Error('Git environment redirects repository, index or graft ancestry');
+  const common = gitText('rev-parse', '--path-format=absolute', '--git-common-dir').trim();
+  if (!path.isAbsolute(common)) throw new Error('Git common directory unavailable');
+  try { fs.lstatSync(path.join(common, 'info', 'grafts')); }
+  catch (e) { if (e.code === 'ENOENT') return; throw e; }
+  throw new Error('Git info/grafts rewrites ancestry');
+}
+
+// Read-only Git lookup. The parent and the introducing commit are the exact historical
+// pair; later config additions cannot retroactively become part of that initial application.
+export function loadCorrectionHistory({ patch, configPath, cwd = process.cwd(), headRef = 'HEAD' }) {
+  const git = (...a) => execFileSync('git', ['--no-replace-objects', '-c', 'core.commitGraph=false', ...a], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const failure = () => ({ lookupStatus: 'ERROR', baseConfig: null, appliedConfig: null });
+  try {
+    assertNoGrafts(cwd, git);
+    // A shallow or replaced history cannot prove that the correction was never applied.
+    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false' || git('replace', '-l').trim()) return failure();
+    const head = JSON.parse(git('show', `${headRef}:${configPath}`));
+    const files = Object.keys(patch.frozenOverrides);
+    const hasPatch = cfg => files.some(f => Object.hasOwn(cfg.frozenOverrides ?? {}, f));
+    const revisions = git('log', '--full-history', '--reverse', '--format=%H', headRef, '--', configPath).trim().split('\n').filter(Boolean);
+    let introducing = null, baseConfig = null, appliedConfig = null;
+    for (const revision of revisions) {
+      const snapshot = JSON.parse(git('show', `${revision}:${configPath}`));
+      if (!introducing) {
+        if (!hasPatch(snapshot)) continue;
+        introducing = revision;
+        baseConfig = JSON.parse(git('show', `${revision}^:${configPath}`));
+        appliedConfig = snapshot;
+        continue;
+      }
+      const ancestry = (() => {
+        try { git('merge-base', '--is-ancestor', introducing, revision); return true; }
+        catch (e) { if (e.status === 1) return false; throw e; }
+      })();
+      // A second independent introduction is ambiguous; a change or removal on a
+      // descendant remains a failure even if a subsequent commit restores the bytes.
+      if (!ancestry) { if (hasPatch(snapshot)) return failure(); continue; }
+      if (!Object.entries(appliedConfig.frozenOverrides ?? {}).every(([f, o]) => isDeepStrictEqual(snapshot.frozenOverrides?.[f], o))
+          || !Array.isArray(snapshot.policyChanges) || !appliedConfig.policyChanges?.every((entry, i) => isDeepStrictEqual(snapshot.policyChanges[i], entry))) return failure();
+    }
+    if (!introducing) return hasPatch(head) ? failure() : { lookupStatus: 'ABSENT', baseConfig: head, appliedConfig: null };
+    return { lookupStatus: 'FOUND', baseConfig, appliedConfig };
+  } catch { return failure(); }
+}
+export function loadBaseConfig(args) { return loadCorrectionHistory(args).baseConfig; }

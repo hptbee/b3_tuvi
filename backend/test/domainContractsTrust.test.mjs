@@ -346,7 +346,7 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
         ['../semantics/domainContracts/d2FormationAuthority.js', '../semantics/domainContracts/authority.js', '../semantics/domainContracts/contracts.js', '../semantics/domainContracts/d1Brightness.js'], EXEC);
     assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
-        [['applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers', 'isScope006CapabilityAuthorized', 'isScope007FormationAuthorized']], EXEC);
+        [['SCOPE009_DEFINITION_PROFILES', 'applyD2Policy', 'attachFormationToPalace', 'd2UnitEligibility', 'definitionDigestV1', 'formationStarPeers', 'isScope006CapabilityAuthorized', 'isScope007FormationAuthorized', 'isScope009FormationAuthorized']], EXEC);
     assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authority\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
         [['COMBINED_AUTHORITY_MODE', 'DECISION_LANES', 'activeDecisions', 'decisionLanes', 'inspectAuthority', 'simulationExtras']], EXEC);
     assert.deepEqual([...readFileSync(join(root, EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].split(',').map((s) => s.trim()).sort()),
@@ -419,10 +419,11 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     // or a minter. Exact module list and exact named bindings, so a new authority edge is a test change, not a silent one.
     assert.deepEqual([...readFileSync(join(root, RUNTIME), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
         ['../semantics/domainContracts/loadAuthority.js', '../semantics/domainContracts/authority.js',
-            '../semantics/domainContracts/loadAuthorityV2.js', '../semantics/domainContracts/authorityCombined.js']);
+            '../semantics/domainContracts/contracts.js', '../semantics/domainContracts/loadAuthorityV2.js', '../semantics/domainContracts/authorityCombined.js']);
     assert.deepEqual([...code(join(root, RUNTIME)).matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/([^'"]*)['"]/g)].map((m) => [m[2], m[1].split(',').map((s) => s.trim()).sort()]), [
         ['loadAuthority.js', ['loadDomainContractAuthority']],
-        ['authority.js', ['COMBINED_AUTHORITY_MODE', 'activeDecisions', 'inspectAuthority']],
+        ['authority.js', ['COMBINED_AUTHORITY_MODE', 'DECISION_LANES', 'activeDecisions', 'decisionLanes', 'inspectAuthority']],
+        ['contracts.js', ['DK']],
         ['loadAuthorityV2.js', ['loadDomainContractAuthorityV2']],
         ['authorityCombined.js', ['combineDomainAuthority']],
     ]);

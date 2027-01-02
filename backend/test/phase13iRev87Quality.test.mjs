@@ -1,5 +1,6 @@
 // Phase 13I-2 REVISIONS-87 (60 units: V3-QA-1503..1562): clean-room Tier-C Level-C upgrades
 // (thien_duc, nguyet_duc, phuc_duc, long_tri, phuong_cac x 12 palaces).
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,17 +41,17 @@ const CANONICAL_SOURCE_DISCLOSURE = 'Suy dẫn có kiểm soát từ hồ sơ sa
 const countWords = (text) => (typeof text === 'string' && text.trim() ? text.trim().split(/\s+/u).length : 0);
 const totalServedWords = (pc) => servedTexts(pc).reduce((sum, s) => sum + countWords(s), 0);
 
-test('1: REVISIONS-87 canonical inventory (60 revisions, exact V3-QA-1503..1562) and live release counts (1616/1593/23)', () => {
+test('1: REVISIONS-87 canonical inventory (60 revisions, exact V3-QA-1503..1562) and live release counts (1840/1593/247)', () => {
   assert.equal(REV87_DOC.revisions.length, 60);
   const expectedFindingIds = Array.from({ length: 60 }, (_, i) => `V3-QA-${1503 + i}`);
   const actualFindingIds = REV87_DOC.revisions.map((r) => r.motivatedBy?.findingId);
   assert.deepEqual(actualFindingIds, expectedFindingIds);
 
-  assert.equal(RELEASE_DOC.candidates.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   const released = RELEASE_DOC.candidates.filter((c) => c.publication === 'released');
   const withheld = RELEASE_DOC.candidates.filter((c) => c.publication === 'withheld');
   assert.equal(released.length, 1593);
-  assert.equal(withheld.length, 23);
+  assert.equal(withheld.length, LIVE.withheld);
   for (const c of withheld) {
     assert.equal(Object.hasOwn(c, 'publicContent'), false, `withheld ${c.candidateId} must carry no publicContent`);
   }

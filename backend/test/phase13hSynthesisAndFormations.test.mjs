@@ -1,5 +1,6 @@
 // Phase 13H & 13K — Deep Cross-Palace Synthesis, All 29 Released P3 Formations,
 // Supporting Explicit Metadata, and Backend/Frontend Structural Parity Test Suite.
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -243,10 +244,10 @@ test('P13H-01: evaluateTrustedReleasedFormationsOnChart, getCachedFormationEvalu
     assert.equal(matchTrustedReleasedFormation(mcQuan)?.unitId, 'P3:formation:minh_chau_xuat_hai_quan_loc:1');
 });
 
-test('P13K-01 & zero-leak: /api/released-interpretations/v3/chart stays well below 256 KiB, surfaces supportingSummary.explicitStars, and never leaks any of the 23 withheld units', async (t) => {
+test('P13K-01 & zero-leak: /api/released-interpretations/v3/chart stays well below 256 KiB, surfaces supportingSummary.explicitStars, and never leaks any of the 247 withheld units', async (t) => {
     const baseUrl = await startServer(t);
     const withheldCandidates = V3_ARTIFACT.candidates.filter((c) => c.publication !== 'released');
-    assert.equal(withheldCandidates.length, 23, 'Canonical artifact has 23 withheld units');
+    assert.equal(withheldCandidates.length, LIVE.withheld, 'Canonical artifact has 247 withheld units');
     const withheldDigests = new Set(withheldCandidates.map((c) => c.contentDigest).filter(Boolean));
     const withheldCandidateIds = new Set(withheldCandidates.map((c) => c.candidateId).filter(Boolean));
 

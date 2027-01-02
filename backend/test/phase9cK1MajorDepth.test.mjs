@@ -5,6 +5,7 @@
 //   - Quan Lộc Tier-A (+13): that_sat:3, pha_quan:6, liem_trinh:3..5, thien_phu:2..4, thien_co:3..4, thien_tuong:8..9, vu_khuc:2
 //   - Tài Bạch Liêm Trinh (+2): liem_trinh:2..3 (P2-KONG Thiên Không + P2-HAO)
 //   - Thiên Di 0-hit closure (+1): liem_trinh:2 (OD-CT13-04 P2-SANFANG)
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -65,10 +66,10 @@ const K1_CASES = Object.freeze([
 
 test('1: all 21 major-p9c-k1-priority4-core units are RELEASED with digest-bound carbon-high-editorial approvals and clean hygiene', () => {
   assert.equal(K1_COHORT.unitIds.length, 21);
-  assert.equal(RELEASE_DOC.candidates.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1593);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, 23);
-  assert.equal(LEDGER_DOC.entries.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, LIVE.withheld);
+  assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
 
   for (const sc of K1_CASES) {
     const token = tokenOf(sc.unitId);
@@ -160,7 +161,7 @@ test('3: live HTTP POST /api/released-interpretations/v3 serves lead cases & fai
   const hygiene = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(hygiene.ok, true);
   assert.equal(hygiene.counts.released, 1593);
-  assert.equal(hygiene.counts.withheld, 23);
+  assert.equal(hygiene.counts.withheld, LIVE.withheld);
   assert.equal(hygiene.counts.offendingUnits, 0);
   assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
 

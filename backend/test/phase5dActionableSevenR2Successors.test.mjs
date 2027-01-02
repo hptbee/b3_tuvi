@@ -1,3 +1,4 @@
+import { LIVE } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -7,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { countFrontendTests, verifyEditorialBundles, verifyReconciliation } from '../../docs/engineering/release-preparation/phase5d-autonomous-completion/verify.mjs';
 import { validateRegistry } from '../scripts/runTests.mjs';
-import { sha256Hex } from '../src/knowledge/stars/starContent.js';
+import { canonicalJson, sha256Hex } from '../src/knowledge/stars/starContent.js';
 import { isLegitimatelyPromotedLedgerEntry, isLegitimatelyRevisedFromHistoricalDigest, verifyHistoricalJsonDigest } from '../../scripts/qa/liveReleaseInvariants.mjs';
 import { readV3Inputs, deriveV3Release } from '../scripts/buildV3Release.mjs';
 import { derivePhaQuanMenhR2Records } from '../src/knowledge/v3Release/v3Inputs.js';
@@ -294,10 +295,41 @@ test('Phase 5D reconciliation rejects cross-release substitution of the reported
         rel === phase5aPath ? JSON.stringify(wrongBaseline) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
 });
 
+test('Phase 5D exact accepted Wave12 intermediate lineage cannot be forged or regress its census', () => {
+    const reportPath = 'docs/engineering/research-wave12/m6m7-private-consistency/m6m7-consistency-report.v1.json';
+    const report = JSON.parse(fixtureRead(reportPath));
+    assert.equal(report.reportDigest, '00bfc9d4906e33c87875a06e880ab0f0eae30d699d5dfefee6f9784760f9e78c');
+    assert.equal(report.liveV3Artifact.artifactLfSha256, '1f1dde39029863b85e0c2e52deff1a43a78d00915bd3d85cd879e8dcc2503840');
+    assert.equal(verifyReconciliation(reconciliation, fixtureRead).ok, true);
+    for (const change of [
+        r => r.cohortSummary.distinctServedUnitCount += 1,
+        r => r.liveV3Artifact.artifactLfSha256 = 'f'.repeat(64),
+        r => r.liveV3Artifact.totalRegisteredCandidates += 1,
+    ]) {
+        const forged = structuredClone(report);
+        change(forged);
+        const { reportDigest: _, ...body } = forged;
+        forged.reportDigest = sha256Hex(canonicalJson(body));
+        assert.equal(verifyHistoricalJsonDigest(forged, 'reportDigest').ok, true);
+        assert.throws(() => verifyReconciliation(reconciliation, rel =>
+            rel === reportPath ? JSON.stringify(forged) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
+    }
+    // Still above Phase5D's own historical floor, but below the exact accepted
+    // intermediate: a synthetic census regression must not use this exception.
+    const v3Path = 'backend/src/knowledge/v3Release/v3-release.v1.json';
+    const incomplete = structuredClone(artifact);
+    const released = incomplete.candidates.filter(c => c.publication === 'released');
+    const withheld = incomplete.candidates.filter(c => c.publication === 'withheld');
+    incomplete.candidates = [...released, ...withheld.slice(0, 1615 - released.length)];
+    assert.equal(incomplete.candidates.length, 1615);
+    assert.throws(() => verifyReconciliation(reconciliation, rel =>
+        rel === v3Path ? JSON.stringify(incomplete) : fixtureRead(rel)), /PHASE5D_CENSUS_LINEAGE/u);
+});
+
 test('Phase 5D all 7 actionable r2 successors + 3 EXP-4 Stage-1B units are legitimately RELEASED while 8 historical units stay WITHHELD', () => {
-    assert.equal(artifact.candidates.length, 1616);
+    assert.equal(artifact.candidates.length, LIVE.registered);
     assert.equal(artifact.candidates.filter((c) => c.publication === 'released').length, 1593);
-    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, 23);
+    assert.equal(artifact.candidates.filter((c) => c.publication === 'withheld').length, LIVE.withheld);
 
     const expectedReleased = [
         ...PHA_QUAN_MENH_R2_UNIT_IDS,
@@ -492,9 +524,9 @@ test('AC3 positive & negative controls: decoupled monotonic growth, legitimate p
         registry: { ...baseReg, serialCount: 14 },
     });
     assert.equal(posRes.ok, true);
-    assert.equal(posRes.v3Total, 1616);
+    assert.equal(posRes.v3Total, LIVE.registered);
     assert.equal(posRes.v3Released, 1593);
-    assert.equal(posRes.v3Withheld, 23);
+    assert.equal(posRes.v3Withheld, LIVE.withheld);
 
     // Negative control: unmotivated editorial revision (no motivating rejection on historical digest) must be rejected.
     const huuBat3Bundle = reconciliation.actionableEditorialBundles.find((b) => b.unitId === 'P2:huu_bat:menh:3');

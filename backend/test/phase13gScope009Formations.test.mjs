@@ -1,6 +1,7 @@
 // Phase 13G (`MDC-SCOPE009-FORM/1`) Formation Engine, Candidate Authoring, Witness Matrix,
 // Prose Hygiene, A-CORR-01..06 Safeguards, and SEC-03 VCD Mệnh Non-Occupancy Verification Suite.
 import test from 'node:test';
+import { readHistoricalArtifact } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +16,7 @@ import {
     isScope006CapabilityAuthorized,
     isScope009FormationAuthorized,
 } from '../src/knowledge/semantics/domainContracts/d2FormationAuthority.js';
-import { getCachedPublishedDomainAuthority, grantedAuthorityKeys } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
+import { getCachedPublishedDomainAuthority, grantedAuthorityKeys, loadPublishedDomainAuthority, PUBLISHED_DOMAIN_AUTHORITY_BASE } from '../src/knowledge/semantics/domainContracts/publishedAuthority.js';
 import { TRUSTED_FORMATION_DEFINITIONS } from '../src/knowledge/semantics/formationsV3/catalogV1.js';
 import { FORMATION_DEFINITIONS_W1_PURE_7 } from '../src/knowledge/semantics/formationsV3/catalogW1.js';
 import { FORMATION_DEFINITIONS_W1_EXT_33 } from '../src/knowledge/semantics/formationsV3/catalogW1Ext.js';
@@ -41,15 +42,18 @@ import {
     rightsWordingIn,
     servedTexts,
     tokenOf,
+    unitIdOf,
     validPublicContent,
 } from '../src/knowledge/v3Release/v3Content.js';
 import {
     V3_P3_SCOPE009_FORMATION_CANDIDATES,
     deriveScope009FormationCandidateRecords,
+    deriveP3FormationRecords,
 } from '../src/knowledge/v3Release/v3Inputs.js';
 import {
     P3_FORMATION_BINDINGS,
     createPublishedP2Executor,
+    createScope009TaiLocDraftExecutor,
 } from '../src/knowledge/v3Release/v3Execution.js';
 import {
     createV3Interpreter,
@@ -86,6 +90,24 @@ const MING_W1_UNIT_IDS = new Set([
     'P3:formation:thach_trung_an_ngoc:1',
     'P3:formation:minh_loc_am_loc_w1:1',
 ]);
+
+// Frozen checkpoint witness roster (six per authorised definition). Test every
+// kind and status; an unrecognised fixture row must never silently pass.
+const EXPECTED_WITNESS_KINDS = Object.freeze({
+    'FD-06': ['POSITIVE', 'POSITIVE_VCD_MENH', 'NEAR_MISS', 'NEAR_MISS', 'NEGATIVE', 'UNCERTAIN_CALENDAR'],
+    'W3-PURE-06-DINGFU-03': ['POSITIVE', 'POSITIVE', 'NEAR_MISS_COMPETING_READING', 'NEAR_MISS', 'NEGATIVE', 'UNCERTAIN_CALENDAR'],
+    'W3-GATED-01-COMBO_15': ['POSITIVE', 'NEAR_MISS_STEM_EXCLUDED', 'NEAR_MISS_NON_MENH_ANCHOR', 'UNRESOLVED_L10_STEM', 'NEGATIVE', 'UNCERTAIN_CALENDAR'],
+    'W3-DISP-23-DINGGUI_25': ['POSITIVE_NHI_HOP_LOCTON_MENH', 'POSITIVE_NHI_HOP_HOALOC_MENH', 'POSITIVE_AT_MAO_COHOST', 'NEAR_MISS', 'NEGATIVE', 'UNCERTAIN_CALENDAR'],
+    'FD-V11A': ['POSITIVE', 'POSITIVE', 'NEAR_MISS_NON_MENH_ANCHOR', 'NEGATIVE', 'UNRESOLVED_SP01_MARKERS', 'UNCERTAIN_CALENDAR'],
+    'FD-P3-19': ['POSITIVE', 'POSITIVE_WITH_COMPANION_BREAKER', 'NEAR_MISS_COHOST_SEPARATION', 'NEAR_MISS', 'NEGATIVE', 'UNCERTAIN_CALENDAR'],
+    'FD-V05A': ['POSITIVE_VCD_MENH', 'POSITIVE_VCD_MENH', 'NEAR_MISS_NON_VCD_QUANLOC', 'NEGATIVE', 'UNRESOLVED_SP01_MARKERS', 'UNCERTAIN_CALENDAR'],
+    'FD-V38B': ['POSITIVE_VCD_MENH_MUI', 'POSITIVE_VCD_MENH_SUU', 'NEAR_MISS_NON_VCD_QUANLOC', 'NEGATIVE', 'UNRESOLVED_SP01_MARKERS', 'UNCERTAIN_CALENDAR'],
+});
+const expectedStatusForKind = kind => kind.startsWith('POSITIVE') ? 'APPLIES'
+    : kind.startsWith('NEAR_MISS') || kind === 'NEGATIVE' ? 'DOES_NOT_APPLY'
+    : kind === 'UNCERTAIN_CALENDAR' || kind.startsWith('UNRESOLVED_') ? 'UNRESOLVED' : null;
+const wrapBranch = n => ((n - 1 + 12) % 12) + 1;
+const starAt = (chart, branch, id) => chart.palaces.find(p => p.branchId === branch)?.stars.some(s => s.starId === id) === true;
 
 function countWords(text) {
     return String(text ?? '').trim().split(/\s+/u).filter(Boolean).length;
@@ -137,17 +159,7 @@ test('P13G-01: all 8 Scope-009 candidates compile cleanly, pass structural pinni
         const allText = servedTexts(rec.publicContent).join(' ');
         assert.equal(PRIVATE_PUBLIC_TEXT.test(allText), false, `${pin.unitId} hit PRIVATE_PUBLIC_TEXT`);
         assert.equal(/\p{Script=Han}/u.test(allText), false, `${pin.unitId} leaked raw Han`);
-        const totalWords = countWords([
-            ...rec.publicContent.paragraphs,
-            rec.publicContent.conditionVi,
-            rec.publicContent.exclusionVi,
-            rec.publicContent.cautionVi,
-            rec.publicContent.sourceExplanationVi,
-            rec.publicContent.relationNoticeVi,
-            rec.publicContent.attributionVi,
-            rec.publicContent.sourceDisclosureVi,
-            rec.publicContent.formationName,
-        ].join(' '));
+        const totalWords = countWords(allText); // servedTexts includes mandatory provenance.
         assert.ok(totalWords <= 599, `${pin.unitId} word count ${totalWords} exceeded 599`);
 
         if (MING_W1_UNIT_IDS.has(pin.unitId)) {
@@ -185,13 +197,12 @@ test('P13G-02 (A-CORR-01, A-CORR-05, A-CORR-06): live authority 86 keys, 37 P3_F
         assert.equal(Object.hasOwn(SCOPE009_DEFINITION_PROFILES, heldId), false, `${heldId} must not be in SCOPE009_DEFINITION_PROFILES`);
         assert.equal(boundDefIds.has(heldId), false, `${heldId} must not be in P3_FORMATION_BINDINGS`);
         const def = ALL_DEFS_BY_ID.get(heldId);
-        if (def) {
-            assert.equal(
-                isScope009FormationAuthorized(def, liveAuthority, { anchorPalaceId: 'menh', markersKnown: true, sec03VcdMenhGuardVerified: true }),
-                false,
-                `${heldId} must remain rejected by isScope009FormationAuthorized`,
-            );
-        }
+        assert.ok(def, `Missing held catalog definition ${heldId}`);
+        assert.equal(
+            isScope009FormationAuthorized(def, liveAuthority, { anchorPalaceId: 'menh', markersKnown: true, sec03VcdMenhGuardVerified: true }),
+            false,
+            `${heldId} must remain rejected by isScope009FormationAuthorized`,
+        );
     }
 
     // Additive lifecycle metadata preserves all legacy array lengths & records W3-GATED-04-DINGGUI-01 as WITHHELD
@@ -218,12 +229,47 @@ test('P13G-02 (A-CORR-01, A-CORR-05, A-CORR-06): live authority 86 keys, 37 P3_F
     const releasedDefs = getReleasedP3FormationCatalog();
     assert.equal(Object.keys(releasedUnits).length, 29);
     assert.equal(Object.keys(releasedDefs).length, 26);
+    // Exact approved IDs/digests come from the prior immutable Git artifact,
+    // not from the current runtime or candidate manifest being checked.
+    const historical = readHistoricalArtifact().candidates
+        .filter(c=>c.publication==='released' && unitIdOf(c.candidateId).startsWith('P3:formation:'));
+    assert.equal(historical.length,29);
+    const expected = historical.map(c=>[unitIdOf(c.candidateId),c.contentDigest]).sort();
+    const actual = Object.entries(releasedUnits).map(([id,row])=>[id,row.contentDigest]).sort();
+    assert.deepEqual(actual,expected);
     for (const uid of P3_SCOPE009_ALL_FORMATION_UNIT_IDS) {
         assert.equal(Object.hasOwn(releasedUnits, uid), false, `Unapproved ${uid} must stay excluded from released catalog`);
     }
 });
 
-test('P13G-03: real ENGINE_CAST positive, near-miss, negative, L-10 disputed stem, SP-01 markersKnown=false, and uncertain-calendar witnesses across ALL 8 Scope-009 formations', () => {
+test('R59: real executor warmUnits accepts non-formation selections without changing registration or authority', () => {
+    const authority = getCachedPublishedDomainAuthority();
+    assert.ok(authority);
+    const beforeKeys = [...grantedAuthorityKeys(authority)].sort();
+    const releasePath = 'backend/src/knowledge/v3Release/v3-release.v1.json';
+    const ledgerPath = 'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json';
+    const beforeRelease = readRepo(releasePath);
+    const beforeLedger = readRepo(ledgerPath);
+    const unitId = 'P2:cu_mon:tat_ach:3';
+    const committed = JSON.parse(beforeRelease).candidates.find(c => c.candidateId === tokenOf(unitId));
+    assert.equal(committed?.publication, 'released');
+    assert.equal(P3_FORMATION_UNIT_IDS.includes(unitId), false);
+    assert.equal(P3_SCOPE009_FORMATION_UNIT_IDS.includes(unitId), false);
+
+    const execute = createPublishedP2Executor(ROOT, { capability: authority });
+    assert.doesNotThrow(() => execute.warmUnits([unitId]));
+    assert.doesNotThrow(() => execute.warmUnits([]));
+    assert.doesNotThrow(() => execute.warmUnits([unitId]));
+    const chart = normalizedChartCastOf({ year: 1970, month: 1, day: 15, hour: 12, gender: 1, name: '' }).chart;
+    assert.equal(chart.ok, true);
+    // Nonexistent selections remain fail closed after warming.
+    assert.equal(execute(chart, 'P2:cu_mon:tat_ach:999', 'COMPUTED'), null);
+    assert.deepEqual([...grantedAuthorityKeys(authority)].sort(), beforeKeys);
+    assert.equal(readRepo(releasePath), beforeRelease);
+    assert.equal(readRepo(ledgerPath), beforeLedger);
+});
+
+test('P13G-03: real ENGINE_CAST positive, near-miss, negative, L-10 disputed stem, SP-01 markersKnown=false, and uncertain-calendar witnesses across ALL 8 Scope-009 formations', async () => {
     const liveAuthority = getCachedPublishedDomainAuthority();
     const exec = createPublishedP2Executor(ROOT, { capability: liveAuthority });
     const badExecNull = createPublishedP2Executor(ROOT, { capability: null });
@@ -231,28 +277,101 @@ test('P13G-03: real ENGINE_CAST positive, near-miss, negative, L-10 disputed ste
         capability: createSimulatedAdoption([...grantedAuthorityKeys(liveAuthority)]),
     });
 
+    // Two exact identities of Tài Lộc Giáp Mã at the same unit id. The
+    // private witness executor must bind the new draft's six authority keys,
+    // never silently re-use or replace the historical held A2 record.
+    const taiLocUnit='P3:formation:tai_loc_giap_ma:1';
+    const oldTaiLoc=deriveP3FormationRecords(readRepo).find(r=>r.definition.unitId===taiLocUnit);
+    const draftTaiLoc=deriveScope009FormationCandidateRecords(readRepo).find(r=>r.definition.unitId===taiLocUnit);
+    assert.equal(oldTaiLoc.contentDigest,'04cdbb2649440892720b08fcdf54470faf98d643a3e374c98c6f1d11199a9293');
+    assert.equal(draftTaiLoc.contentDigest,'5bac434b5dee255daad9133703136018b1f1553dfa7701417c63e7d080469917');
+    assert.equal(oldTaiLoc.starId,draftTaiLoc.starId);
+    assert.equal(oldTaiLoc.definition.lineage.candidateId,'RF-P1-W1-dingfu-03');
+    assert.equal(draftTaiLoc.definition.lineage.candidateId,'RF-P13G-W1-dingfu-03');
+    const makeDraft=(candidate,cap=liveAuthority)=>createScope009TaiLocDraftExecutor(ROOT,{capability:cap,draftRecord:candidate});
+    const wrongLineage=structuredClone(draftTaiLoc);
+    wrongLineage.definition.lineage.candidateId=oldTaiLoc.definition.lineage.candidateId;
+    const wrongSource=structuredClone(draftTaiLoc);
+    wrongSource.definition.lineage.sourceRefs=oldTaiLoc.definition.lineage.sourceRefs;
+    const wrongKeys=structuredClone(draftTaiLoc);
+    wrongKeys.editorialDefinition.servedUnder.decisions=oldTaiLoc.editorialDefinition.servedUnder.decisions;
+    const wrongPublic=structuredClone(draftTaiLoc);
+    wrongPublic.publicContent.paragraphs[0]+=' sửa';
+    for(const invalid of [oldTaiLoc,{...draftTaiLoc,contentDigest:'0'.repeat(64)},wrongLineage,wrongSource,wrongKeys,wrongPublic]){
+        assert.equal(await makeDraft(invalid),null,'wrong exact draft identity must fail closed');
+    }
+    assert.equal(await makeDraft(draftTaiLoc,null),null);
+    assert.equal(await makeDraft(draftTaiLoc,createSimulatedAdoption([...grantedAuthorityKeys(liveAuthority)])),null);
+    const preScope009=loadPublishedDomainAuthority(ROOT,Date.now(),PUBLISHED_DOMAIN_AUTHORITY_BASE,'a4d1dd919f99771bd0484d9f01517e79edc9de9e');
+    assert.ok(preScope009);
+    assert.equal(grantedAuthorityKeys(preScope009).size,74);
+    assert.equal(grantedAuthorityKeys(preScope009).has('MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON'),false);
+    assert.equal(await makeDraft(draftTaiLoc,preScope009),null,'genuine older authority is insufficient');
+    const taiLocDraftExec=await makeDraft(draftTaiLoc);
+    assert.equal(typeof taiLocDraftExec,'function');
+    assert.equal(P3_FORMATION_BINDINGS[taiLocUnit].tier,'TIER_2_W1','canonical old binding unchanged');
+    const oldArtifact=JSON.parse(readRepo('backend/src/knowledge/v3Release/v3-release.v1.json')).candidates.find(c=>c.candidateId===oldTaiLoc.starId);
+    assert.deepEqual(oldArtifact,{candidateId:oldTaiLoc.starId,publication:'withheld'});
+    const otherChart=normalizedChartCastOf({year:1970,month:1,day:5,hour:16,gender:1,name:''}).chart;
+    assert.equal(taiLocDraftExec(otherChart,'P3:formation:co_nguyet_dong_luong:1','COMPUTED',{underDecision:true}),null,'private path limited to one exact unit');
+
+    const witnessedIds = new Set();
+    let witnessedCount = 0;
     for (const pin of V3_P3_SCOPE009_FORMATION_CANDIDATES) {
         const witnessPath = path.join(ROOT, path.dirname(pin.cohort), 'witnesses.engine-cast.json');
         const witDoc = JSON.parse(fs.readFileSync(witnessPath, 'utf8'));
         assert.equal(witDoc.unitId, pin.unitId);
         assert.equal(witDoc.definitionId, pin.definitionId);
-        assert.ok(witDoc.witnesses.length >= 6, `${pin.unitId} must have >= 6 witnesses`);
+        assert.equal(witDoc.definitionDigestV1, pin.definitionDigestV1);
+        assert.equal(witDoc.formationId, pin.formationId);
+        assert.equal(witDoc.publication, 'WITHHELD');
+        assert.equal(witDoc.interpretationAllowed, false);
+        assert.deepEqual(witDoc.witnesses.map(w => w.kind), EXPECTED_WITNESS_KINDS[pin.definitionId], pin.unitId);
+        const witnessExec=pin.unitId===taiLocUnit?taiLocDraftExec:exec;
 
         for (const w of witDoc.witnesses) {
+            assert.ok(typeof w.witnessId === 'string' && w.witnessId.length && !witnessedIds.has(w.witnessId));
+            witnessedIds.add(w.witnessId);
+            witnessedCount += 1;
+            assert.ok(expectedStatusForKind(w.kind), w.witnessId);
+            assert.equal(w.expectedStatus, expectedStatusForKind(w.kind), w.witnessId);
+            assert.equal(w.provenance, w.kind === 'UNRESOLVED_SP01_MARKERS' ? 'SYNTHETIC_PARTIAL' : 'ENGINE_CAST', w.witnessId);
             if (w.kind === 'UNCERTAIN_CALENDAR') {
                 const conv = convertB3(w.input);
                 assert.equal(conv.ok, true);
                 assert.notEqual(conv.calendar.certainty, 'COMPUTED');
                 const chart = normalizedChartCastOf({ ...w.input, name: '' }).chart;
                 assert.equal(
-                    exec(chart, pin.unitId, conv.calendar.certainty, { underDecision: true }),
+                    witnessExec(chart, pin.unitId, conv.calendar.certainty, { underDecision: true }),
                     null,
                     `${w.witnessId}: non-COMPUTED calendar must fail closed`,
                 );
                 continue;
             }
 
+            const calendar = convertB3(w.input);
+            assert.equal(calendar.ok, true, w.witnessId);
+            assert.equal(calendar.calendar.certainty, 'COMPUTED', w.witnessId);
             const chart = normalizedChartCastOf({ ...w.input, name: '' }).chart;
+            assert.equal(chart.ok, true, w.witnessId);
+            const menh = chart.palaces.find(p => p.functionId === 'menh');
+            assert.ok(menh, w.witnessId);
+            // Check exact real geometry independently of the formation interpreter.
+            if (pin.definitionId === 'FD-06') {
+                const zone = [0, 4, 6, 8].map(offset => wrapBranch(menh.branchId + offset));
+                const four = ['thien_co', 'thai_am', 'thien_dong', 'thien_luong'];
+                const count = four.filter(id => zone.some(b => starAt(chart, b, id))).length;
+                const idx = witDoc.witnesses.indexOf(w);
+                assert.equal(count, [4, 4, 3, 2, 0][idx], w.witnessId);
+                if (w.kind === 'POSITIVE_VCD_MENH') assert.equal(menh.stars.some(s => s.category === 'chinh_tinh'), false);
+            }
+            if (pin.definitionId === 'W3-PURE-06-DINGFU-03' && w.kind === 'NEAR_MISS_COMPETING_READING') {
+                const flankA = wrapBranch(menh.branchId - 1), flankB = wrapBranch(menh.branchId + 1);
+                assert.ok(starAt(chart, menh.branchId, 'thien_ma'));
+                assert.ok(starAt(chart, flankB, 'vu_khuc') && starAt(chart, flankB, 'loc_ton'));
+                assert.ok(starAt(chart, flankA, 'hoa_loc'));
+                assert.equal(starAt(chart, flankA, 'loc_ton'), false);
+            }
 
             if (w.kind === 'UNRESOLVED_SP01_MARKERS') {
                 // Synthetic partial chart without Tuan/Triet markers cast
@@ -287,12 +406,23 @@ test('P13G-03: real ENGINE_CAST positive, near-miss, negative, L-10 disputed ste
                 continue;
             }
 
-            const res = exec(chart, pin.unitId, 'COMPUTED', { underDecision: true, includeDynamicLifecycle: true });
+            const res = witnessExec(chart, pin.unitId, 'COMPUTED', { underDecision: true, includeDynamicLifecycle: true });
             assert.ok(res, `${w.witnessId}: live executor returned null`);
 
             if (w.expectedStatus === 'APPLIES') {
                 assert.equal(res.result, 'APPLIES_UNDER_CONVENTION', `${w.witnessId}: expected APPLIES_UNDER_CONVENTION, got ${res.result}`);
                 assert.equal(res.formationAttachment.matchedAnchor, 'menh');
+                assert.equal(res.domainContracts.adopted, true, w.witnessId);
+                assert.equal(res.domainContracts.simulated, false, w.witnessId);
+                assert.deepEqual([...res.domainContracts.decisions].sort(), [...pin.requiredDecisions].sort(), `${w.witnessId}: positive must bind every exact Scope-009 and cross-authority key`);
+                assert.equal(witnessExec(chart, pin.unitId, 'COMPUTED', { underDecision: false }), null, w.witnessId);
+                if(pin.unitId===taiLocUnit){
+                    const draftLifecycle=res.formationAttachment.dynamicLifecycle;
+                    if(draftLifecycle) assert.match(draftLifecycle.explainability.authorizationStatus,/^DRAFT_DOMAIN_ELIGIBLE:/);
+                    const legacy=exec(chart,pin.unitId,'COMPUTED',{underDecision:true});
+                    // The old public factory never inherits the private S9 binding.
+                    assert.equal(legacy?.domainContracts?.decisions?.includes('MDC-SCOPE009-FORM/1#S9-BARE-LOC-TON')??false,false);
+                }
                 assert.deepEqual(res.formationAttachment.peerPolicy, {
                     precedence: 'NONE',
                     netting: false,
@@ -314,9 +444,13 @@ test('P13G-03: real ENGINE_CAST positive, near-miss, negative, L-10 disputed ste
                 assert.equal(res.result, 'DOES_NOT_APPLY', `${w.witnessId}: expected DOES_NOT_APPLY, got ${res.result}`);
             } else if (w.expectedStatus === 'UNRESOLVED') {
                 assert.equal(res.result, 'UNRESOLVED', `${w.witnessId}: expected UNRESOLVED, got ${res.result}`);
+            } else {
+                assert.fail(`${w.witnessId}: unknown expected status`);
             }
         }
     }
+    assert.equal(witnessedCount, 48);
+    assert.equal(witnessedIds.size, 48);
 
     // Extra check: dinggui-25 with d3UnanimousLoc=false stays UNRESOLVED in readiness engine
     const dgChart = normalizedChartCastOf({ year: 1970, month: 2, day: 20, hour: 12, gender: 1, name: '' }).chart;
@@ -402,7 +536,8 @@ test('P13G-04 (A-CORR-02, A-CORR-03, A-CORR-04): Minh Lộc Ám Lộc (Toàn Th�
         );
         assert.equal(normalizeV3PublicInterpretations(res, sel).status, 'available');
 
-        const syn = buildReleasedChartSynthesis(tc.input, { v3Runtime: interp });
+        const syn = buildReleasedChartSynthesis(tc.input, { v3Runtime: interp, authority: liveAuthority });
+        assert.equal(syn.ok, true, tc.label);
         const menh = syn.palaces.find((p) => p.functionId === 'menh');
         assert.ok(menh);
         assert.equal(menh.structure.voChinhDieu, true, `${tc.label}: Mệnh must remain VCD`);
@@ -412,21 +547,44 @@ test('P13G-04 (A-CORR-02, A-CORR-03, A-CORR-04): Minh Lộc Ám Lộc (Toàn Th�
             `${tc.label}: Mệnh structure.stars must NEVER contain borrowed chính tinh`,
         );
         assert.deepEqual(menh.groups.majorStarHosted, [], `${tc.label}: menh.groups.majorStarHosted must stay empty []`);
-        assert.ok(
-            syn.evidenceIndex.some((e) => e.unitId === tc.unitId && e.regime === 'formation_peer'),
-            `${tc.label}: synthesis evidenceIndex must include ${tc.unitId}`,
-        );
+        const expectedDigest = byUnitId.get(tc.unitId).contentDigest;
+        const evidenceId = `unit:${tc.unitId}`;
+        const localEntries = menh.evidence.filter(e => e.unitId === tc.unitId);
+        assert.equal(localEntries.length, 1, tc.label);
+        assert.equal(localEntries[0].evidenceId, evidenceId);
+        assert.equal(localEntries[0].contentDigest, expectedDigest);
+        assert.equal(localEntries[0].content.regime, 'formation_peer');
+        const indexEntries = syn.wholeChart.evidenceIndex.filter(e => e.unitId === tc.unitId);
+        assert.equal(indexEntries.length, 1, `${tc.label}: synthesis evidenceIndex must include ${tc.unitId}`);
+        assert.equal(indexEntries[0].evidenceId, evidenceId);
+        assert.equal(indexEntries[0].contentDigest, expectedDigest);
+        assert.equal(indexEntries[0].homeFunctionId, 'menh');
+        assert.equal(indexEntries[0].ruleBasis, 'formation_peer');
         const traceSummary = syn.d4TraceableSummary;
-        if (traceSummary && Array.isArray(traceSummary.supportingEvidence)) {
-            const formEntries = traceSummary.supportingEvidence.filter((e) => e.unitId === tc.unitId);
-            assert.equal(formEntries.length, 1, `${tc.label}: d4TraceableSummary must surface ${tc.unitId}`);
-            assert.ok(
-                formEntries[0].summaryLabelVi.includes('cách cục liên đới'),
-                `${tc.label}: summaryLabelVi must say "cách cục liên đới", got "${formEntries[0].summaryLabelVi}"`,
-            );
-            assert.equal(/tọa thủ/iu.test(formEntries[0].summaryLabelVi), false);
-        }
+        assert.ok(traceSummary && Array.isArray(traceSummary.supportingEvidence), `${tc.label}: missing D4 evidence summary`);
+        const formEntries = traceSummary.supportingEvidence.filter((e) => e.unitId === tc.unitId);
+        assert.equal(formEntries.length, 1, `${tc.label}: d4TraceableSummary must surface ${tc.unitId}`);
+        assert.equal(traceSummary.authorityActive, true);
+        assert.equal(traceSummary.publication, 'WITHHELD');
+        assert.equal(traceSummary.publicSummaryAuthorized, false);
+        assert.equal(formEntries[0].contentDigest, expectedDigest);
+        assert.equal(formEntries[0].ruleBasis, 'formation_peer');
+        assert.equal(formEntries[0].palaceId, 'menh');
+        assert.ok(
+            formEntries[0].summaryLabelVi.includes('cách cục liên đới'),
+            `${tc.label}: summaryLabelVi must say "cách cục liên đới", got "${formEntries[0].summaryLabelVi}"`,
+        );
+        assert.equal(/tọa thủ/iu.test(formEntries[0].summaryLabelVi), false);
     }
+
+    // Genuine domain decisions in the interpreter cannot substitute for the separately
+    // verified D4 capability. Without that explicit authority the summary stays held.
+    const noD4 = buildReleasedChartSynthesis(vcdCases[0].input, { v3Runtime: interp, authority: null });
+    assert.equal(noD4.ok, true);
+    assert.equal(noD4.d4TraceableSummary.authorityActive, false);
+    assert.equal(noD4.d4TraceableSummary.publication, 'WITHHELD');
+    assert.equal(noD4.d4TraceableSummary.publicSummaryAuthorized, false);
+    assert.deepEqual(noD4.d4TraceableSummary.supportingEvidence, []);
 
     // 3. A-CORR-04 negative: non-VCD Mệnh with thai_duong resident (Quan Lộc matches FD-V05A) must NOT release FD-V05A or pollute undetermined!
     const nonVcdTrap = { year: 1970, month: 1, day: 7, hour: 18, gender: 1 };

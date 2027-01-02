@@ -32,7 +32,7 @@ import {applyD2Policy,d2UnitEligibility,definitionDigestV1,attachFormationToPala
 import {inspectAuthority,activeDecisions,decisionLanes,DECISION_LANES,simulationExtras,COMBINED_AUTHORITY_MODE} from '../semantics/domainContracts/authority.js';
 import {DK} from '../semantics/domainContracts/contracts.js';
 import {createD1Hook} from '../semantics/domainContracts/d1Brightness.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PHA_QUAN_MENH_R2_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS,SUPPORTING_J1_SUP_P13F_UNIT_IDS,SUPPORTING_LEVELC_UNIT_IDS,P3_FORMATION_UNIT_IDS,MAJOR_COMPLETION_UNIT_IDS} from './v3Content.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PHA_QUAN_MENH_R2_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,PALACE_FAMILY_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS,SUPPORTING_KIEP_SAT_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS,SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_S004_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP1_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP23_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_EXP4_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_P9D_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_P10E_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_P11C_UNIT_IDS,SUPPORTING_TOAN_THU_EXPLICIT_P12C_UNIT_IDS,SUPPORTING_J1_SUP_P13F_UNIT_IDS,SUPPORTING_LEVELC_UNIT_IDS,P3_FORMATION_UNIT_IDS,P3_SCOPE009_FORMATION_UNIT_IDS,MAJOR_COMPLETION_UNIT_IDS} from './v3Content.js';
 // The withheld base of P2:pha_toai:menh:1 is superseded by its r2 encoding; only the Lưu Hà units execute from the base descriptor.
 const SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS=Object.freeze(['P2:pha_toai:menh:1']);
 const SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS=Object.freeze(SUPPORTING_LUU_PHA_UNIT_IDS.filter(id=>!SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(id)));
@@ -417,6 +417,72 @@ function supportingContextRegistry(root,loader=loadPublishedP2SupportingContext,
  * capability the call returns null (fail closed); a record that does not declare a decision is never evaluated this way.
  */
 export function createPublishedP2Executor(root,{capability=null}={}){
+ return createP2Executor(root,{capability});
+}
+
+// Private draft witness path for the exact Scope-009 successor of the still-held
+// A2 Tài Lộc Giáp Mã record. These are two identities at one unitId, not a
+// publication replacement. The public factory above never selects this path.
+const TAI_LOC_SCOPE009_UNIT='P3:formation:tai_loc_giap_ma:1';
+const TAI_LOC_A2_DIGEST='04cdbb2649440892720b08fcdf54470faf98d643a3e374c98c6f1d11199a9293';
+const TAI_LOC_SCOPE009_DRAFT_DIGEST='5bac434b5dee255daad9133703136018b1f1553dfa7701417c63e7d080469917';
+const TAI_LOC_SCOPE009_DRAFT_KEYS=Object.freeze([
+ ...P3_D2_BASE,DK.S6_D2P3_EXT,DK.S6_D2P8_OPS,DK.S9_BARE_LOC_TON
+]);
+const TAI_LOC_SCOPE009_DRAFT_SPEC=Object.freeze({
+ ...P3_FORMATION_SPECS[TAI_LOC_SCOPE009_UNIT],requiredDecisions:TAI_LOC_SCOPE009_DRAFT_KEYS
+});
+const exactDecisionSet=(a,b)=>Array.isArray(a)&&a.length===b.length&&new Set(a).size===a.length&&b.every(k=>a.includes(k));
+
+/** Build one non-public witness executor, only after proving the exact old held
+ * record, new draft, source/lineage and adopted Scope-009 capability. It never
+ * changes or emits a release record, ledger entry, or editorial decision.
+ */
+export async function createScope009TaiLocDraftExecutor(root,{capability=null,draftRecord=null}={}){
+ try{
+  // Fail closed before loading source derivation or any registry.
+  if(!draftRecord||hasProxyOrAccessorDeep(draftRecord)||draftRecord.contentDigest!==TAI_LOC_SCOPE009_DRAFT_DIGEST)return null;
+  const def=FORMATION_DEFINITIONS_W1_PURE_7.find(d=>d.definitionId===TAI_LOC_SCOPE009_DRAFT_SPEC.definitionId);
+  const profile=SCOPE009_DEFINITION_PROFILES[TAI_LOC_SCOPE009_DRAFT_SPEC.definitionId];
+  const ctx={anchorPalaceId:'menh',usage:'source_bound',conventions:[]};
+  if(!def||profile?.rulingKey!==DK.S9_BARE_LOC_TON||!exactDecisionSet(profile.requiredAuthorityKeys,TAI_LOC_SCOPE009_DRAFT_KEYS)
+   ||!isScope009FormationAuthorized(def,capability,ctx))return null;
+  // Only this private entry point loads the source derivation modules.
+  const {deriveP3FormationRecords,deriveScope009FormationCandidateRecords,V3_P3_FORMATION_REGISTRATIONS,V3_P3_SCOPE009_FORMATION_CANDIDATES}=await import('./v3Inputs.js');
+  const {parseStrictJson}=await import('../stars/starReleaseGates.js');
+  const {equal}=await import('./v3Content.js');
+  const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+  const oldRecords=deriveP3FormationRecords(read).filter(r=>r.definition.unitId===TAI_LOC_SCOPE009_UNIT);
+  const draftRecords=deriveScope009FormationCandidateRecords(read).filter(r=>r.definition.unitId===TAI_LOC_SCOPE009_UNIT);
+  if(oldRecords.length!==1||draftRecords.length!==1)return null;
+  const [old]=oldRecords,[draft]=draftRecords;
+  if(old.contentDigest!==TAI_LOC_A2_DIGEST||draft.contentDigest!==TAI_LOC_SCOPE009_DRAFT_DIGEST||!equal(draft,draftRecord)
+   ||old.definition.lineage.candidateId!=='RF-P1-W1-dingfu-03'||draft.definition.lineage.candidateId!=='RF-P13G-W1-dingfu-03'
+   ||old.starId!==draft.starId||old.definition.definitionDigestV1!==draft.definition.definitionDigestV1
+   ||old.definition.passageDigest!==draft.definition.passageDigest
+   ||!exactDecisionSet(draft.editorialDefinition.servedUnder?.decisions,TAI_LOC_SCOPE009_DRAFT_KEYS))return null;
+  const oldPin=V3_P3_FORMATION_REGISTRATIONS.find(p=>p.unitId===TAI_LOC_SCOPE009_UNIT);
+  const draftPin=V3_P3_SCOPE009_FORMATION_CANDIDATES.find(p=>p.unitId===TAI_LOC_SCOPE009_UNIT);
+  if(oldPin?.candidateId!=='RF-P1-W1-dingfu-03'||draftPin?.candidateId!=='RF-P13G-W1-dingfu-03')return null;
+  const pkg=parseStrictJson(read(draftPin.cohort).replaceAll('\r\n','\n'));
+  if(pkg.publication!=='WITHHELD'||pkg.reviewStatus!=='NOT_REVIEWED'||pkg.interpretationAllowed!==false
+   ||pkg.definitionRef?.supersedesPhaseA2ContentDigest!==TAI_LOC_A2_DIGEST)return null;
+  const release=parseStrictJson(read('backend/src/knowledge/v3Release/v3-release.v1.json').replaceAll('\r\n','\n'));
+  const ledger=parseStrictJson(read('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json').replaceAll('\r\n','\n'));
+  const publicRows=release.candidates.filter(r=>r.candidateId===old.starId);
+  const ledgerRows=ledger.entries.filter(r=>r.starId===old.starId);
+  if(publicRows.length!==1||!equal(publicRows[0],{candidateId:old.starId,publication:'withheld'})||ledgerRows.length!==1)return null;
+  const l=ledgerRows[0];
+  if(l.recordId!==old.recordId||l.contentDigest!==old.contentDigest||l.sourceRevision!==old.sourceRevision
+   ||l.editorialVersion!==old.editorialVersion||!Array.isArray(l.aiVerification)||l.aiVerification.length!==0
+   ||!equal(l.sourceAuthentication,{status:'UNRESOLVED'})||!equal(l.rights,{status:'UNRESOLVED'}))return null;
+  if(fs.readdirSync(path.join(root,'docs/knowledge/releases/v3-interpretation-units/ai-reviews')).some(name=>name.startsWith(old.starId+'-')))return null;
+  const execute=createP2Executor(root,{capability,scope009TaiLocDraft:true});
+  return Object.freeze((chart,unitId,certainty,opts)=>unitId===TAI_LOC_SCOPE009_UNIT?execute(chart,unitId,certainty,opts):null);
+ }catch{return null;}
+}
+
+function createP2Executor(root,{capability=null,scope009TaiLocDraft=false}={}){
  let ref001=null,ref001Cells=null;
  try{const loaded=ref001HandlesAndCells(root);ref001=loaded.handles;ref001Cells=loaded.cells;}catch(e){ref001=null;ref001Cells=null;console.error(`V3 Ref001 registry unavailable: ${e?.message??e}`);}
  let ref001CrossWave=undefined;
@@ -599,11 +665,13 @@ export function createPublishedP2Executor(root,{capability=null}={}){
  }));
  const runFormation=(chart,unitId,calendarCertainty,underDecision,includeDynamicLifecycle=false)=>{
   if(calendarCertainty!=='COMPUTED'||!underDecision||!capability)return null;
-  const spec=Object.hasOwn(P3_FORMATION_SPECS,unitId)?P3_FORMATION_SPECS[unitId]:null;if(!spec)return null;
+  const useTaiLocDraft=scope009TaiLocDraft&&unitId===TAI_LOC_SCOPE009_UNIT;
+  const spec=useTaiLocDraft?TAI_LOC_SCOPE009_DRAFT_SPEC:(Object.hasOwn(P3_FORMATION_SPECS,unitId)?P3_FORMATION_SPECS[unitId]:null);if(!spec)return null;
   const report=capReport,active=capActive,lanes=capLanes;
   if(!(report&&OWNER_MODES.has(report.mode)&&report.adopted===true&&report.simulated===false&&lanes&&spec.requiredDecisions.every(d=>active.has(d)&&(!V2_LANE_PREFIXES.some(p=>d.startsWith(p))||(Object.hasOwn(lanes,d)&&lanes[d]===DECISION_LANES.V2)))))return null;
   const reg=ensureFormationRegistry();if(!reg)return null;
   const def=reg.defs.get(spec.definitionId);
+  if(useTaiLocDraft&&!isScope009FormationAuthorized(def,capability,{anchorPalaceId:spec.anchorPalaceId,usage:'source_bound',conventions:[]}))return null;
   if(spec.tier==='TIER_4_SCOPE009_TB'||spec.tier==='TIER_4_SCOPE009_W1EXT'){
    const profile=Object.hasOwn(SCOPE009_DEFINITION_PROFILES,spec.definitionId)?SCOPE009_DEFINITION_PROFILES[spec.definitionId]:null;
    if(!profile||!def)return null;
@@ -940,7 +1008,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   if(effectiveStatus==='APPLIES'&&d2Res.status==='APPLIES'){
    let dynamicLifecycle=null;
    if(includeDynamicLifecycle===true){
-    const dynLc=evaluateDynamicFormationLifecycle(spec.definitionId,preparedF.handle,{authorizationStatus:`RELEASED:${report.mode}`});
+    const dynLc=evaluateDynamicFormationLifecycle(spec.definitionId,preparedF.handle,{authorizationStatus:useTaiLocDraft?`DRAFT_DOMAIN_ELIGIBLE:${report.mode}`:`RELEASED:${report.mode}`});
     dynamicLifecycle=dynLc.found&&dynLc.ok===true?{
      ok:true,
      primaryLifecycleState:dynLc.canonicalLifecycle.primaryLifecycleState,

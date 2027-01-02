@@ -10,6 +10,7 @@
 // positive/negative/excluded/unresolved/fail-closed controls, live HTTP POST /api/released-interpretations/v3
 // serving, P2:cu_mon:quan_loc:2 Dậu vs Mão branch partition, P2-HAO & L-10 disclosures, J2:601/604 notices,
 // P8B-06 prose hygiene stratum counts, and P8B-07 8/8 WITHHELD reconciliation.
+import { HISTORICAL, LIVE, NEW_UNIT_IDS, assertWithheldOnlySuccessor } from '../scripts/testSupport/phase13ReleaseCheckpoint.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -207,7 +208,8 @@ const P8B_CASES = Object.freeze([
   },
 ]);
 
-const EXPECTED_WITHHELD_8 = Object.freeze([
+// Original P8B eight holds followed by the 15 exact later historical holds.
+const HISTORICAL_WITHHELD_IDS = Object.freeze([
   'P2M3:pha_quan:menh:04a',
   'P2M3:pha_quan:menh:05',
   'P2M3:pha_quan:menh:07',
@@ -236,10 +238,10 @@ const EXPECTED_WITHHELD_8 = Object.freeze([
 test('1: all 14 major-p8b-depth-14 units are RELEASED in v3-release.v1.json & ai-release-ledger.json with digest-bound carbon-high-editorial receipts and clean prose hygiene', () => {
   assert.equal(P8B_COHORT.unitIds.length, 14);
   assert.deepEqual(P8B_CASES.map((c) => c.unitId), [...P8B_COHORT.unitIds]);
-  assert.equal(RELEASE_DOC.candidates.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.length, LIVE.registered);
   assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication === 'released').length, 1593);
-  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, 23);
-  assert.equal(LEDGER_DOC.entries.length, 1616);
+  assert.equal(RELEASE_DOC.candidates.filter((c) => c.publication !== 'released').length, LIVE.withheld);
+  assert.equal(LEDGER_DOC.entries.length, LIVE.registered);
 
   const reviewsDir = path.join(root, 'docs/knowledge/releases/v3-interpretation-units/ai-reviews');
   const HAN_RE = /\p{Script=Han}/u;
@@ -430,11 +432,11 @@ test('4: live HTTP POST /api/released-interpretations/v3 serves all 14 new P8B u
   assert.deepEqual(uncertainBody.interpretations, []);
 });
 
-test('5: prose hygiene stratum counts (MAJ_EXP=353, SUP_EXP=174, LEVEL_C=847, FORMATION=28, offenders=0) and P8B-07 8/8 WITHHELD reconciliation', () => {
+test('5: strict prose hygiene (487/230/847/29; offenders=0), historical P8B-07 and exact 224 new WITHHELD registrations', () => {
   const hygiene = evaluateV3ProseHygiene(RELEASE_DOC, { strict: true });
   assert.equal(hygiene.ok, true);
   assert.equal(hygiene.counts.released, 1593);
-  assert.equal(hygiene.counts.withheld, 23);
+  assert.equal(hygiene.counts.withheld, LIVE.withheld);
   assert.equal(hygiene.counts.offendingUnits, 0);
   assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.MAJ_EXP.count, 487);
   assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.SUP_EXP.count, 230);
@@ -442,10 +444,20 @@ test('5: prose hygiene stratum counts (MAJ_EXP=353, SUP_EXP=174, LEVEL_C=847, FO
   assert.equal(hygiene.metrics.disclosureToBodyRatio.strata.FORMATION.count, 29);
   assert.equal(487 + 230 + 847 + 29, 1593);
 
-  // P8B-07: exact 8 WITHHELD records remain withheld, stripped of publicContent/provenance, and unserved
+  // P8B-07: retain all eight original holds and the 15 later historical
+  // ones (not a count-only assertion); the exact additive source roster is
+  // held by the current draft, not publication-authorized.
+  assertWithheldOnlySuccessor(RELEASE_DOC, LEDGER_DOC);
+  assert.equal(HISTORICAL_WITHHELD_IDS.length, HISTORICAL.withheld);
+  assert.equal(new Set(HISTORICAL_WITHHELD_IDS).size, HISTORICAL.withheld);
+  assert.equal(NEW_UNIT_IDS.length, 224);
+  assert.equal(new Set([...HISTORICAL_WITHHELD_IDS, ...NEW_UNIT_IDS]).size, LIVE.withheld);
   const withheldCandidates = RELEASE_DOC.candidates.filter((c) => c.publication !== 'released');
   const actualWithheldIds = withheldCandidates.map((c) => unitIdOf(c.candidateId)).sort();
-  assert.deepEqual(actualWithheldIds, [...EXPECTED_WITHHELD_8].sort());
+  const newIds = new Set(NEW_UNIT_IDS);
+  assert.deepEqual(actualWithheldIds.filter(id => !newIds.has(id)), [...HISTORICAL_WITHHELD_IDS].sort());
+  assert.deepEqual(actualWithheldIds.filter(id => newIds.has(id)), [...NEW_UNIT_IDS].sort());
+  assert.deepEqual(actualWithheldIds, [...HISTORICAL_WITHHELD_IDS, ...NEW_UNIT_IDS].sort());
   for (const c of withheldCandidates) {
     assert.deepEqual(Object.keys(c).sort(), ['candidateId', 'publication']);
     assert.equal(c.publication, 'withheld');
