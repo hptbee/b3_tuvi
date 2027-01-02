@@ -1,0 +1,97 @@
+{
+  "schema": "b3.phase13l-comparable-matrix/1",
+  "individualHoldoutChartsExposed": false,
+  "phase10H": {
+    "commitSha": "0b0e8a86",
+    "registered": 1474,
+    "released": 1464,
+    "withheld": 10,
+    "formations": 28,
+    "levelCDice": 3792,
+    "dev10kClean": 26566,
+    "dev10kExplicit": 18098,
+    "dev10kNotEvaluable": 39037,
+    "holdout2400Clean": 6484,
+    "holdout2400Explicit": 4381
+  },
+  "phase11": {
+    "commitSha": "402c9274",
+    "registered": 1560,
+    "released": 1539,
+    "withheld": 21,
+    "formations": 28,
+    "levelCDice": 3462,
+    "tet168ReleasedIncludingUndetermined": 449
+  },
+  "phase12": {
+    "commitSha": "280c1bb0",
+    "registered": 1616,
+    "released": 1593,
+    "withheld": 23,
+    "formations": 29,
+    "levelCDice": 3132,
+    "dev10kClean": 28766,
+    "dev10kExplicit": 20298,
+    "dev10kNotEvaluable": 43368,
+    "tet624Clean": 1810,
+    "tet168Clean": 415,
+    "grid1728AltYmClean": 4848,
+    "bench50kClean": 143477,
+    "holdout2400Clean": 7003,
+    "holdout2400Explicit": 4900,
+    "holdout3kClean": 8447,
+    "holdout3kExplicit": 5953
+  },
+  "phase13Final": {
+    "commitSha": "bec1d86d",
+    "registered": 1847,
+    "released": 1655,
+    "withheld": 192,
+    "formations": 37,
+    "levelCDice": 1482,
+    "dev10kClean": 34904,
+    "dev10kExplicit": 26273,
+    "dev10kNotEvaluable": 39670,
+    "tet624Clean": 2248,
+    "tet168Clean": 546,
+    "grid1728AltYmClean": 5889,
+    "bench50kClean": 173523,
+    "holdout2400Clean": 8445,
+    "holdout2400Explicit": 6304,
+    "holdout3kClean": 10281,
+    "holdout3kExplicit": 7718,
+    "holdout3kJointGate": {
+      "jointImprovementClaimAllowed": true,
+      "strictZeroRawCleanToNonClean": false,
+      "contractGovernedFailClosedTransitions": 39,
+      "unexplainedCleanLosses": 0,
+      "subgates": {
+        "explicitLowerCiPositive": true,
+        "priority4LowerCiPositive": true,
+        "tier1LowerCiPositive": true,
+        "tier1ALowerCiPositive": true,
+        "notEvaluableNonRegressing": true,
+        "zeroUnexplainedCleanLossesAll12Palaces": true,
+        "thanHostNonRegressing": true,
+        "zeroErrors": true
+      }
+    },
+    "holdout2400JointGate": {
+      "jointImprovementClaimAllowed": false,
+      "strictZeroRawCleanToNonClean": false,
+      "contractGovernedFailClosedTransitions": 44,
+      "unexplainedCleanLosses": 1,
+      "subgates": {
+        "explicitLowerCiPositive": true,
+        "priority4LowerCiPositive": true,
+        "tier1LowerCiPositive": true,
+        "tier1ALowerCiPositive": true,
+        "notEvaluableNonRegressing": true,
+        "zeroUnexplainedCleanLossesAll12Palaces": false,
+        "thanHostNonRegressing": true,
+        "zeroErrors": true
+      }
+    }
+  },
+  "deterministicDigest": "e361360358f369f46054d084e56ddf711308b5a13933f0b752cfe370763f1c2b"
+}

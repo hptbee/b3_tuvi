@@ -1,0 +1,1121 @@
+{
+  "schema": "b3.phase13l-holdout3k/1",
+  "individualHoldoutChartsExposed": false,
+  "singleFinalReplayExecuted": true,
+  "manifestSha256": "59feb129f761b77119ddea198b602d32ed94d4e9c93911f85e4833e15c7e8285",
+  "holdoutRowsDigest": "57b914151c350200eaf085cc73e45869c9b0b3353f48e556ed33c0f69f8a5b3e",
+  "strictFiveWayZeroOverlapVerified": true,
+  "baselineHeadSha": "280c1bb017c9c2ec137d9926a1696d66f6a03940",
+  "candidateHeadSha": "bec1d86ddd4be20e846f539a0885c6579c3e48ba",
+  "candidateProvenance": {
+    "v3ReleaseSha256Lf": "3dfc3b90b97f11b47cb485e2f9e73eb9670b35dd11f36bef8aa6295ee4ed0a85",
+    "aiLedgerSha256Lf": "f3f91260d31b4161cc8a3f54bfb6817ffaf801712614e5b8f15ce99236e3a422",
+    "authorityV1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "authorityV2Base": "74af4ae876120e995cf869c94bcddac5d2725d35",
+    "activeAuthorityKeys": 86,
+    "registered": 1847,
+    "released": 1655,
+    "withheld": 192
+  },
+  "baselineOutcomeVectorVerifiedBitIdentical": true,
+  "pairedComparison": {
+    "cohort": "holdout3k",
+    "charts": 3000,
+    "slots": 42000,
+    "palaceDriftCount": 0,
+    "baseline": {
+      "clean": 8447,
+      "explicit": 5953,
+      "derivedRule": 1918,
+      "derivedFallback": 0,
+      "formationOnly": 576,
+      "unresolvedPeers": 900,
+      "noApplicable": 19474,
+      "notEvaluable": 13179,
+      "errors": 0,
+      "emptyMajorCharts": 116,
+      "emptyTier1Charts": 2,
+      "tier1MeanPalaces": 4.989,
+      "tier1AMeanPalaces": 1.791,
+      "allFourPriorityTier1": 66,
+      "thanHostTier1": 1335
+    },
+    "candidate": {
+      "clean": 10281,
+      "explicit": 7718,
+      "derivedRule": 1669,
+      "derivedFallback": 208,
+      "formationOnly": 686,
+      "unresolvedPeers": 1116,
+      "noApplicable": 18529,
+      "notEvaluable": 12074,
+      "errors": 0,
+      "emptyMajorCharts": 51,
+      "emptyTier1Charts": 1,
+      "tier1MeanPalaces": 5.345,
+      "tier1AMeanPalaces": 2.343,
+      "allFourPriorityTier1": 100,
+      "thanHostTier1": 1439
+    },
+    "deltas": {
+      "cleanDelta": 1834,
+      "explicitDelta": 1765,
+      "unresolvedPeersDelta": 216,
+      "notEvaluableDelta": -1105,
+      "emptyMajorUnlocked": 65,
+      "emptyMajorRegressed": 0,
+      "emptyTier1Unlocked": 1,
+      "emptyTier1Regressed": 0,
+      "tier1MeanPalacesDelta": 0.356,
+      "tier1AMeanPalacesDelta": 0.552,
+      "allFourPriorityTier1Delta": 34,
+      "thanHostTier1Delta": 104
+    },
+    "transitions": {
+      "unknownToClean": 1429,
+      "unknownToExplicit": 1429,
+      "unknownToDerived": 0,
+      "unknownToFormationOnly": 0,
+      "unknownToNoApplicable": 63,
+      "unknownToUnresolvedPeers": 248,
+      "noApplicableToClean": 399,
+      "noApplicableToExplicit": 271,
+      "noApplicableToDerived": 0,
+      "noApplicableToFormationOnly": 128,
+      "noApplicableToUnknown": 609,
+      "noApplicableToUnresolvedPeers": 0,
+      "peerToClean": 45,
+      "peerToExplicit": 45,
+      "peerToNoApplicable": 0,
+      "peerToUnknown": 0,
+      "derivedToExplicit": 15,
+      "explicitToDerived": 0,
+      "cleanToNonCleanLosses": 39,
+      "cleanExplicitLosses": 2,
+      "contractGovernedCleanToNonClean": 39,
+      "unexplainedCleanLosses": 0,
+      "otherChanges": 215
+    },
+    "palaceLosses": {
+      "menh": 2,
+      "phu_mau": 0,
+      "phuc_duc": 0,
+      "dien_trach": 11,
+      "quan_loc": 0,
+      "no_boc": 0,
+      "thien_di": 0,
+      "tat_ach": 0,
+      "tai_bach": 0,
+      "tu_tuc": 0,
+      "phu_the": 26,
+      "huynh_de": 0
+    },
+    "palaceGains": {
+      "menh": 128,
+      "phu_mau": 145,
+      "phuc_duc": 221,
+      "dien_trach": 82,
+      "quan_loc": 140,
+      "no_boc": 87,
+      "thien_di": 158,
+      "tat_ach": 326,
+      "tai_bach": 172,
+      "tu_tuc": 115,
+      "phu_the": 208,
+      "huynh_de": 91
+    },
+    "palacesWithTier1NetLoss": [],
+    "zeroCleanLosses": false,
+    "zeroUnexplainedCleanLosses": true,
+    "lossSamples": [],
+    "cluster95CIs": {
+      "cleanMajorRate": {
+        "clusters": 2987,
+        "totalDiff": 1834,
+        "denominator": 42000,
+        "rateDeltaPct": 4.3667,
+        "ci95LowerPct": 4.1577,
+        "ci95UpperPct": 4.5757,
+        "sePct": 0.1066
+      },
+      "explicitMajorRate": {
+        "clusters": 2987,
+        "totalDiff": 1765,
+        "denominator": 42000,
+        "rateDeltaPct": 4.2024,
+        "ci95LowerPct": 4.005,
+        "ci95UpperPct": 4.3998,
+        "sePct": 0.1007
+      },
+      "priority4CleanRate": {
+        "clusters": 2987,
+        "totalDiff": 620,
+        "denominator": 13940,
+        "rateDeltaPct": 4.4476,
+        "ci95LowerPct": 4.0795,
+        "ci95UpperPct": 4.8158,
+        "sePct": 0.1878
+      },
+      "notEvaluableRate": {
+        "clusters": 2987,
+        "totalDiff": -1105,
+        "denominator": 42000,
+        "rateDeltaPct": -2.631,
+        "ci95LowerPct": -2.8692,
+        "ci95UpperPct": -2.3927,
+        "sePct": 0.1216
+      },
+      "tier1PalacesPerChart": {
+        "clusters": 2987,
+        "totalDiff": 1068,
+        "charts": 3000,
+        "meanDelta": 0.356,
+        "ci95Lower": 0.3349,
+        "ci95Upper": 0.3771
+      },
+      "tier1APalacesPerChart": {
+        "clusters": 2987,
+        "totalDiff": 1656,
+        "charts": 3000,
+        "meanDelta": 0.552,
+        "ci95Lower": 0.5252,
+        "ci95Upper": 0.5788
+      }
+    },
+    "jointGate": {
+      "jointImprovementClaimAllowed": true,
+      "strictZeroRawCleanToNonClean": false,
+      "contractGovernedFailClosedTransitions": 39,
+      "unexplainedCleanLosses": 0,
+      "subgates": {
+        "explicitLowerCiPositive": true,
+        "priority4LowerCiPositive": true,
+        "tier1LowerCiPositive": true,
+        "tier1ALowerCiPositive": true,
+        "notEvaluableNonRegressing": true,
+        "zeroUnexplainedCleanLossesAll12Palaces": true,
+        "thanHostNonRegressing": true,
+        "zeroErrors": true
+      }
+    }
+  },
+  "candidateSummary": {
+    "charts": 3000,
+    "majorSlots": 42000,
+    "outcomeVectorSha256": "ee05b3173fbf06c736b6651014ba97e5bcf6b52bfe1a67b5455b1e05b26a73d7",
+    "shardDigests": [
+      "ba97d431e3f2b8511ebad0aa699f96b38ab1f4a718eeac9810d7088e9b429584",
+      "b9ed28cee5c8ff2f6f876cca81566595440d91892cfdebae8ecd03063f474da0",
+      "891670e9f1873968bb85a5ac46550c83ac8eeedc31a3239ab67d0edd3eb58417",
+      "0c3738bf389a44e5913d93d40803915381cffebb39c1fbb5cad83a4e66f53db9",
+      "b4a0d865036503c3fd4146dac71d3f388f18a09474174421093fd2aadc743f09",
+      "254ad9c7e9f68a561128a4c59538b938f9bdc7cf6300314d2b4fc89a7303d549"
+    ],
+    "majorOverall": {
+      "attempted": 42000,
+      "clean_released": 10281,
+      "clean_explicit": 7718,
+      "clean_derived_rule": 1669,
+      "clean_derived_fallback": 208,
+      "clean_formation_only": 686,
+      "released_with_undetermined_peers": 1116,
+      "no_applicable": 18529,
+      "not_evaluable": 12074,
+      "none_released": 0,
+      "error": 0,
+      "cleanRatePct": 24.479,
+      "explicitCleanRatePct": 18.376,
+      "undeterminedPeerRatePct": 2.657,
+      "notEvaluableRatePct": 28.748
+    },
+    "majorPriority4Combined": {
+      "attempted": 13940,
+      "clean_released": 4088,
+      "clean_explicit": 2955,
+      "cleanRatePct": 29.326,
+      "explicitCleanRatePct": 21.198
+    },
+    "majorChartsSummary": {
+      "chartsWithAtLeastOneCleanHit": 2949,
+      "chartsWithAtLeastOneCleanHitPct": 98.3,
+      "emptyMajorCharts": 51,
+      "emptyTier1Charts": 1
+    },
+    "majorByPalace": {
+      "menh": {
+        "attempted": 3435,
+        "clean": 1058,
+        "explicit": 623,
+        "derived": 0,
+        "formationOnly": 435,
+        "undeterminedPeers": 918,
+        "noApplicable": 796,
+        "notEvaluable": 663,
+        "error": 0
+      },
+      "phu_mau": {
+        "attempted": 3555,
+        "clean": 438,
+        "explicit": 438,
+        "derived": 0,
+        "formationOnly": 0,
+        "undeterminedPeers": 0,
+        "noApplicable": 2407,
+        "notEvaluable": 710,
+        "error": 0
+      },
+      "phuc_duc": {
+        "attempted": 3474,
+        "clean": 1080,
+        "explicit": 829,
+        "derived": 251,
+        "formationOnly": 0,
+        "undeterminedPeers": 0,
+        "noApplicable": 1435,
+        "notEvaluable": 959,
+        "error": 0
+      },
+      "dien_trach": {
+        "attempted": 3520,
+        "clean": 904,
+        "explicit": 567,
+        "derived": 251,
+        "formationOnly": 86,
+        "undeterminedPeers": 26,
+        "noApplicable": 1626,
+        "notEvaluable": 964,
+        "error": 0
+      },
+      "quan_loc": {
+        "attempted": 3486,
+        "clean": 948,
+        "explicit": 671,
+        "derived": 243,
+        "formationOnly": 34,
+        "undeterminedPeers": 4,
+        "noApplicable": 1689,
+        "notEvaluable": 845,
+        "error": 0
+      },
+      "no_boc": {
+        "attempted": 3487,
+        "clean": 514,
+        "explicit": 514,
+        "derived": 0,
+        "formationOnly": 0,
+        "undeterminedPeers": 28,
+        "noApplicable": 1801,
+        "notEvaluable": 1144,
+        "error": 0
+      },
+      "thien_di": {
+        "attempted": 3528,
+        "clean": 1049,
+        "explicit": 802,
+        "derived": 247,
+        "formationOnly": 0,
+        "undeterminedPeers": 0,
+        "noApplicable": 1527,
+        "notEvaluable": 952,
+        "error": 0
+      },
+      "tat_ach": {
+        "attempted": 3496,
+        "clean": 1359,
+        "explicit": 764,
+        "derived": 464,
+        "formationOnly": 131,
+        "undeterminedPeers": 68,
+        "noApplicable": 1169,
+        "notEvaluable": 900,
+        "error": 0
+      },
+      "tai_bach": {
+        "attempted": 3490,
+        "clean": 1023,
+        "explicit": 810,
+        "derived": 213,
+        "formationOnly": 0,
+        "undeterminedPeers": 42,
+        "noApplicable": 936,
+        "notEvaluable": 1489,
+        "error": 0
+      },
+      "tu_tuc": {
+        "attempted": 3467,
+        "clean": 414,
+        "explicit": 414,
+        "derived": 0,
+        "formationOnly": 0,
+        "undeterminedPeers": 9,
+        "noApplicable": 2053,
+        "notEvaluable": 991,
+        "error": 0
+      },
+      "phu_the": {
+        "attempted": 3529,
+        "clean": 1059,
+        "explicit": 851,
+        "derived": 208,
+        "formationOnly": 0,
+        "undeterminedPeers": 21,
+        "noApplicable": 1259,
+        "notEvaluable": 1190,
+        "error": 0
+      },
+      "huynh_de": {
+        "attempted": 3533,
+        "clean": 435,
+        "explicit": 435,
+        "derived": 0,
+        "formationOnly": 0,
+        "undeterminedPeers": 0,
+        "noApplicable": 1831,
+        "notEvaluable": 1267,
+        "error": 0
+      }
+    },
+    "meaningfulCoverage": {
+      "schema": "b3.phase13-meaningful-coverage/1",
+      "canonicalFunctionPalaceCount": 12,
+      "governsIsNeverOccupies": true,
+      "antiGamingPolicy": "TIER_1_EXPLICIT_SUBSTANTIVE excludes all derived_rule (MDC-LEVELC-MAJOR/1 & LEVEL_C) and derived_fallback (MDC-LEVELC/2); Thân is reported separately via thanHostPalace and never counted as a 13th palace.",
+      "chartsEvaluated": 3000,
+      "tier1MeanPalacesPerChart": 5.345,
+      "tier1MedianPalacesPerChart": 5,
+      "tier1AMeanPalacesPerChart": 2.343,
+      "tier1AMedianPalacesPerChart": 2,
+      "tier1PalaceHistogram": {
+        "0": 1,
+        "1": 9,
+        "2": 74,
+        "3": 255,
+        "4": 554,
+        "5": 739,
+        "6": 691,
+        "7": 438,
+        "8": 173,
+        "9": 55,
+        "10": 10,
+        "11": 1,
+        "12": 0
+      },
+      "tier1APalaceHistogram": {
+        "0": 186,
+        "1": 666,
+        "2": 861,
+        "3": 725,
+        "4": 398,
+        "5": 117,
+        "6": 40,
+        "7": 7,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "tier1Or2PalaceHistogram": {
+        "0": 1,
+        "1": 3,
+        "2": 42,
+        "3": 166,
+        "4": 422,
+        "5": 640,
+        "6": 792,
+        "7": 570,
+        "8": 252,
+        "9": 86,
+        "10": 23,
+        "11": 3,
+        "12": 0
+      },
+      "anyReleasedPalaceHistogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 3000
+      },
+      "coveredPalaceBuckets": {
+        "0": {
+          "charts": 1,
+          "pct": 0.03
+        },
+        "12": {
+          "charts": 0,
+          "pct": 0
+        },
+        "1-3": {
+          "charts": 338,
+          "pct": 11.27
+        },
+        "4-6": {
+          "charts": 1984,
+          "pct": 66.13
+        },
+        "7-9": {
+          "charts": 666,
+          "pct": 22.2
+        },
+        "10-11": {
+          "charts": 11,
+          "pct": 0.37
+        }
+      },
+      "tier1ACoveredPalaceBuckets": {
+        "0": {
+          "charts": 186,
+          "pct": 6.2
+        },
+        "12": {
+          "charts": 0,
+          "pct": 0
+        },
+        "1-3": {
+          "charts": 2252,
+          "pct": 75.07
+        },
+        "4-6": {
+          "charts": 555,
+          "pct": 18.5
+        },
+        "7-9": {
+          "charts": 7,
+          "pct": 0.23
+        },
+        "10-11": {
+          "charts": 0,
+          "pct": 0
+        }
+      },
+      "allFourPriorityPalaces": {
+        "palaces": [
+          "menh",
+          "tai_bach",
+          "quan_loc",
+          "phu_the"
+        ],
+        "tier1Count": 100,
+        "tier1Pct": 3.33,
+        "tier1ACount": 1,
+        "tier1APct": 0.03,
+        "priority4Tier1Histogram": {
+          "0": 170,
+          "1": 820,
+          "2": 1259,
+          "3": 651,
+          "4": 100
+        },
+        "priority4Tier1AHistogram": {
+          "0": 1074,
+          "1": 1282,
+          "2": 556,
+          "3": 87,
+          "4": 1
+        }
+      },
+      "thanHostPalace": {
+        "governsIsNeverOccupies": true,
+        "tier1Count": 1439,
+        "tier1Pct": 47.97,
+        "tier1ACount": 680,
+        "tier1APct": 22.67,
+        "tier2Count": 105,
+        "tier2Pct": 3.5,
+        "tier3Count": 1456,
+        "tier3Pct": 48.53,
+        "tier4Count": 0,
+        "tier4Pct": 0,
+        "coLocatedWithMenhCount": 516,
+        "coLocatedWithMenhTier1Count": 334,
+        "coLocatedWithMenhTier1Pct": 64.73,
+        "nonCoLocatedCount": 2484,
+        "nonCoLocatedTier1Count": 1105,
+        "nonCoLocatedTier1Pct": 44.48,
+        "byHostFunctionId": {
+          "menh": {
+            "charts": 516,
+            "tier1": 334,
+            "tier1A": 104,
+            "tier2": 48,
+            "tier3": 134,
+            "tier4": 0
+          },
+          "phu_mau": {
+            "charts": 0,
+            "tier1": 0,
+            "tier1A": 0,
+            "tier2": 0,
+            "tier3": 0,
+            "tier4": 0
+          },
+          "phuc_duc": {
+            "charts": 492,
+            "tier1": 231,
+            "tier1A": 135,
+            "tier2": 34,
+            "tier3": 227,
+            "tier4": 0
+          },
+          "dien_trach": {
+            "charts": 0,
+            "tier1": 0,
+            "tier1A": 0,
+            "tier2": 0,
+            "tier3": 0,
+            "tier4": 0
+          },
+          "quan_loc": {
+            "charts": 459,
+            "tier1": 226,
+            "tier1A": 75,
+            "tier2": 5,
+            "tier3": 228,
+            "tier4": 0
+          },
+          "no_boc": {
+            "charts": 0,
+            "tier1": 0,
+            "tier1A": 0,
+            "tier2": 0,
+            "tier3": 0,
+            "tier4": 0
+          },
+          "thien_di": {
+            "charts": 480,
+            "tier1": 196,
+            "tier1A": 110,
+            "tier2": 10,
+            "tier3": 274,
+            "tier4": 0
+          },
+          "tat_ach": {
+            "charts": 0,
+            "tier1": 0,
+            "tier1A": 0,
+            "tier2": 0,
+            "tier3": 0,
+            "tier4": 0
+          },
+          "tai_bach": {
+            "charts": 529,
+            "tier1": 260,
+            "tier1A": 131,
+            "tier2": 0,
+            "tier3": 269,
+            "tier4": 0
+          },
+          "tu_tuc": {
+            "charts": 0,
+            "tier1": 0,
+            "tier1A": 0,
+            "tier2": 0,
+            "tier3": 0,
+            "tier4": 0
+          },
+          "phu_the": {
+            "charts": 524,
+            "tier1": 192,
+            "tier1A": 125,
+            "tier2": 8,
+            "tier3": 324,
+            "tier4": 0
+          },
+          "huynh_de": {
+            "charts": 0,
+            "tier1": 0,
+            "tier1A": 0,
+            "tier2": 0,
+            "tier3": 0,
+            "tier4": 0
+          }
+        }
+      },
+      "byPalace": {
+        "menh": {
+          "tier1": 1974,
+          "tier1Pct": 65.8,
+          "tier1A": 623,
+          "tier1APct": 20.77,
+          "tier1B": 1260,
+          "tier1BPct": 42,
+          "tier1C": 863,
+          "tier1CPct": 28.77,
+          "tier2": 304,
+          "tier2Pct": 10.13,
+          "tier3": 722,
+          "tier3Pct": 24.07,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "phu_mau": {
+          "tier1": 1104,
+          "tier1Pct": 36.8,
+          "tier1A": 394,
+          "tier1APct": 13.13,
+          "tier1B": 769,
+          "tier1BPct": 25.63,
+          "tier1C": 0,
+          "tier1CPct": 0,
+          "tier2": 79,
+          "tier2Pct": 2.63,
+          "tier3": 1817,
+          "tier3Pct": 60.57,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "phuc_duc": {
+          "tier1": 1489,
+          "tier1Pct": 49.63,
+          "tier1A": 764,
+          "tier1APct": 25.47,
+          "tier1B": 898,
+          "tier1BPct": 29.93,
+          "tier1C": 0,
+          "tier1CPct": 0,
+          "tier2": 195,
+          "tier2Pct": 6.5,
+          "tier3": 1316,
+          "tier3Pct": 43.87,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "dien_trach": {
+          "tier1": 1395,
+          "tier1Pct": 46.5,
+          "tier1A": 533,
+          "tier1APct": 17.77,
+          "tier1B": 948,
+          "tier1BPct": 31.6,
+          "tier1C": 52,
+          "tier1CPct": 1.73,
+          "tier2": 86,
+          "tier2Pct": 2.87,
+          "tier3": 1519,
+          "tier3Pct": 50.63,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "quan_loc": {
+          "tier1": 1141,
+          "tier1Pct": 38.03,
+          "tier1A": 586,
+          "tier1APct": 19.53,
+          "tier1B": 633,
+          "tier1BPct": 21.1,
+          "tier1C": 56,
+          "tier1CPct": 1.87,
+          "tier2": 53,
+          "tier2Pct": 1.77,
+          "tier3": 1806,
+          "tier3Pct": 60.2,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "no_boc": {
+          "tier1": 1275,
+          "tier1Pct": 42.5,
+          "tier1A": 426,
+          "tier1APct": 14.2,
+          "tier1B": 885,
+          "tier1BPct": 29.5,
+          "tier1C": 0,
+          "tier1CPct": 0,
+          "tier2": 100,
+          "tier2Pct": 3.33,
+          "tier3": 1625,
+          "tier3Pct": 54.17,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "thien_di": {
+          "tier1": 1551,
+          "tier1Pct": 51.7,
+          "tier1A": 740,
+          "tier1APct": 24.67,
+          "tier1B": 995,
+          "tier1BPct": 33.17,
+          "tier1C": 0,
+          "tier1CPct": 0,
+          "tier2": 66,
+          "tier2Pct": 2.2,
+          "tier3": 1383,
+          "tier3Pct": 46.1,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "tat_ach": {
+          "tier1": 1604,
+          "tier1Pct": 53.47,
+          "tier1A": 746,
+          "tier1APct": 24.87,
+          "tier1B": 992,
+          "tier1BPct": 33.07,
+          "tier1C": 117,
+          "tier1CPct": 3.9,
+          "tier2": 100,
+          "tier2Pct": 3.33,
+          "tier3": 1296,
+          "tier3Pct": 43.2,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "tai_bach": {
+          "tier1": 1436,
+          "tier1Pct": 47.87,
+          "tier1A": 706,
+          "tier1APct": 23.53,
+          "tier1B": 922,
+          "tier1BPct": 30.73,
+          "tier1C": 0,
+          "tier1CPct": 0,
+          "tier2": 43,
+          "tier2Pct": 1.43,
+          "tier3": 1521,
+          "tier3Pct": 50.7,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "tu_tuc": {
+          "tier1": 1102,
+          "tier1Pct": 36.73,
+          "tier1A": 388,
+          "tier1APct": 12.93,
+          "tier1B": 783,
+          "tier1BPct": 26.1,
+          "tier1C": 0,
+          "tier1CPct": 0,
+          "tier2": 126,
+          "tier2Pct": 4.2,
+          "tier3": 1772,
+          "tier3Pct": 59.07,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "phu_the": {
+          "tier1": 1140,
+          "tier1Pct": 38,
+          "tier1A": 744,
+          "tier1APct": 24.8,
+          "tier1B": 504,
+          "tier1BPct": 16.8,
+          "tier1C": 0,
+          "tier1CPct": 0,
+          "tier2": 49,
+          "tier2Pct": 1.63,
+          "tier3": 1811,
+          "tier3Pct": 60.37,
+          "tier4": 0,
+          "tier4Pct": 0
+        },
+        "huynh_de": {
+          "tier1": 824,
+          "tier1Pct": 27.47,
+          "tier1A": 379,
+          "tier1APct": 12.63,
+          "tier1B": 472,
+          "tier1BPct": 15.73,
+          "tier1C": 0,
+          "tier1CPct": 0,
+          "tier2": 32,
+          "tier2Pct": 1.07,
+          "tier3": 2144,
+          "tier3Pct": 71.47,
+          "tier4": 0,
+          "tier4Pct": 0
+        }
+      },
+      "interpretationDepthDistribution": {
+        "cleanSubstantiveItemsBuckets": {
+          "0": {
+            "charts": 1,
+            "pct": 0.03
+          },
+          "1-2": {
+            "charts": 29,
+            "pct": 0.97
+          },
+          "3-5": {
+            "charts": 570,
+            "pct": 19
+          },
+          "6-9": {
+            "charts": 1637,
+            "pct": 54.57
+          },
+          "10-14": {
+            "charts": 732,
+            "pct": 24.4
+          },
+          "15+": {
+            "charts": 31,
+            "pct": 1.03
+          }
+        },
+        "meanCleanSubstantivePerChart": 7.808,
+        "meanCleanMajorExplicitPerChart": 2.649,
+        "meanCleanSupportingExplicitPerChart": 4.657,
+        "meanCleanFormationPeerPerChart": 0.502,
+        "meanDerivedPerChart": 70.229,
+        "p10CleanSubstantivePerChart": 4,
+        "medianCleanSubstantivePerChart": 8,
+        "p90CleanSubstantivePerChart": 11,
+        "maxCleanSubstantivePerChart": 20
+      },
+      "repeatedContentDistribution": {
+        "distinctServedUnitsObserved": 1598,
+        "distinctExplicitSubstantiveUnits": 756,
+        "distinctDerivedUnits": 842,
+        "totalServedUnitInstances": 234089,
+        "explicitSubstantiveInstances": 23425,
+        "majorExplicitInstances": 7946,
+        "supportingExplicitInstances": 13972,
+        "formationPeerInstances": 1507,
+        "derivedInstances": 210664,
+        "majorDerivedInstances": 1877,
+        "supportingDerivedInstances": 208787,
+        "derivedShareOfAllServedPct": 89.99,
+        "top10AllUnitsSharePct": 3.55,
+        "top10ExplicitUnitsSharePct": 10.8,
+        "unitFrequencyBucketsExplicit": {
+          "1-9": 323,
+          "10-99": 374,
+          "100-999": 59,
+          "1000-4999": 0,
+          "5000+": 0
+        },
+        "unitFrequencyBucketsDerived": {
+          "1-9": 1,
+          "10-99": 19,
+          "100-999": 820,
+          "1000-4999": 2,
+          "5000+": 0
+        },
+        "topRepeatedExplicitUnits": [
+          {
+            "unitId": "P3:formation:co_nguyet_dong_luong:1",
+            "count": 291
+          },
+          {
+            "unitId": "P2:linh_tinh:phu_mau:1",
+            "count": 270
+          },
+          {
+            "unitId": "P2:giai_than:dien_trach:1",
+            "count": 266
+          },
+          {
+            "unitId": "P2:giai_than:tai_bach:1",
+            "count": 252
+          },
+          {
+            "unitId": "P2:kiep_sat:menh:1",
+            "count": 249
+          },
+          {
+            "unitId": "P2:kinh_duong:tai_bach:1",
+            "count": 243
+          },
+          {
+            "unitId": "P2:kiep_sat:tat_ach:1",
+            "count": 242
+          },
+          {
+            "unitId": "P2:hoa_tinh:phuc_duc:1",
+            "count": 241
+          },
+          {
+            "unitId": "P2:kinh_duong:no_boc:1",
+            "count": 239
+          },
+          {
+            "unitId": "P2:da_la:tat_ach:1",
+            "count": 236
+          },
+          {
+            "unitId": "P2:kinh_duong:quan_loc:1",
+            "count": 232
+          },
+          {
+            "unitId": "P2:da_la:no_boc:1",
+            "count": 186
+          },
+          {
+            "unitId": "P2:linh_tinh:phuc_duc:2",
+            "count": 173
+          },
+          {
+            "unitId": "P2:linh_tinh:quan_loc:2",
+            "count": 158
+          },
+          {
+            "unitId": "P2:van_xuong:tu_tuc:3",
+            "count": 150
+          },
+          {
+            "unitId": "P2:thien_luong:thien_di:4",
+            "count": 148
+          },
+          {
+            "unitId": "M3:menh:thien_luong:02",
+            "count": 143
+          },
+          {
+            "unitId": "P2:ta_phu:no_boc:2",
+            "count": 143
+          },
+          {
+            "unitId": "P2:ta_phu:thien_di:1",
+            "count": 141
+          },
+          {
+            "unitId": "P2:van_xuong:phu_mau:2",
+            "count": 140
+          }
+        ],
+        "topRepeatedDerivedUnits": [
+          {
+            "unitId": "P2:thien_su:tat_ach:1",
+            "count": 3000
+          },
+          {
+            "unitId": "P2:thien_thuong:no_boc:1",
+            "count": 3000
+          },
+          {
+            "unitId": "P2:thien_tai:no_boc:1",
+            "count": 298
+          },
+          {
+            "unitId": "P2:benh_phu:phuc_duc:1",
+            "count": 289
+          },
+          {
+            "unitId": "P2:thanh_long:tai_bach:1",
+            "count": 289
+          },
+          {
+            "unitId": "P2:bac_si:phu_the:1",
+            "count": 287
+          },
+          {
+            "unitId": "P2:duong_phu:dien_trach:1",
+            "count": 287
+          },
+          {
+            "unitId": "P2:kinh_duong:huynh_de:1",
+            "count": 287
+          },
+          {
+            "unitId": "P2:loc_ton:phu_the:1",
+            "count": 287
+          },
+          {
+            "unitId": "P2:phi_liem:quan_loc:1",
+            "count": 287
+          },
+          {
+            "unitId": "P2:quoc_an:thien_di:1",
+            "count": 287
+          },
+          {
+            "unitId": "P2:thien_tru:quan_loc:1",
+            "count": 287
+          },
+          {
+            "unitId": "P2:van_tinh:phu_mau:1",
+            "count": 287
+          },
+          {
+            "unitId": "P2:bach_ho:tai_bach:1",
+            "count": 286
+          },
+          {
+            "unitId": "P2:dieu_khach:phu_the:1",
+            "count": 286
+          },
+          {
+            "unitId": "P2:long_duc:tat_ach:1",
+            "count": 286
+          },
+          {
+            "unitId": "P2:long_tri:quan_loc:1",
+            "count": 286
+          },
+          {
+            "unitId": "P2:nguyet_duc:no_boc:1",
+            "count": 286
+          },
+          {
+            "unitId": "P2:phuc_duc:tu_tuc:1",
+            "count": 286
+          },
+          {
+            "unitId": "P2:quan_phu_f9:quan_loc:1",
+            "count": 286
+          }
+        ]
+      }
+    },
+    "formations": {
+      "totalServedInstances": 0,
+      "chartsWithAtLeastOneFormation": 0,
+      "byUnitId": {
+        "P3:formation:co_nguyet_dong_luong:1": 291,
+        "P3:formation:am_loc:1": 59,
+        "P3:formation:minh_loc_am_loc_w1:1": 80,
+        "P3:formation:nhat_nguyet_tinh_minh:1": 34,
+        "P3:formation:nguyet_lang_thien_mon_quan_loc:1": 34,
+        "P3:formation:xuong_khuc_giap_menh:1": 74,
+        "P3:formation:sinh_bat_phung_thoi:1": 81,
+        "P3:formation:ta_huu_dong_cung:1": 49,
+        "P3:formation:nhat_nguyet_tat_ach:1": 134,
+        "P3:formation:thach_trung_an_ngoc:1": 15,
+        "P3:formation:tham_vu_dong_hanh:1": 26,
+        "P3:formation:khoi_viet_giap_menh:1": 68,
+        "P3:formation:nhat_nguyet_tat_ach_menh:1": 34,
+        "P3:formation:minh_chau_xuat_hai_quan_loc:1": 22,
+        "P3:formation:nhat_nguyet_chieu_bich:1": 56,
+        "P3:formation:quyen_loc_sinh_phung:1": 12,
+        "P3:formation:hoa_linh_giap_menh:1": 22,
+        "P3:formation:phu_bat_giap_menh:1": 85,
+        "P3:formation:luong_trung_hoa_cai:1": 6,
+        "P3:formation:kinh_da_giap_menh:1": 42,
+        "P3:formation:khong_kiep_giap_menh:1": 14,
+        "P3:formation:phu_bat_cung_chu:1": 82,
+        "P3:formation:nguyet_lang_thien_mon:1": 22,
+        "P3:formation:nguyet_sinh_thuong_hai:1": 37,
+        "P3:formation:tai_du_tu_cuu:1": 34,
+        "P3:formation:nhat_nguyet_dong_lam:1": 39,
+        "P3:formation:cu_nhat_dong_cung:1": 12,
+        "P3:formation:tai_loc_giap_ma:1": 6,
+        "P3:formation:de_ngo_hung_do:1": 5,
+        "P3:formation:loc_ma_giao_tri:1": 21,
+        "P3:formation:loc_ma_boi_an:1": 6,
+        "P3:formation:phiem_thuy_dao_hoa:1": 5
+      }
+    },
+    "supporting": {
+      "totalAuthorizedSelections": 0,
+      "cleanExplicitSelections": 0,
+      "cleanDerivedSelections": 0,
+      "undeterminedPeersSelections": 0,
+      "notEvaluableSelections": 5665,
+      "noApplicableSelections": 8963,
+      "errorSelections": 0
+    },
+    "traceStatusCounts": {
+      "COMPLETE": 42000
+    }
+  },
+  "deterministicDigest": "4c3b7f84df47c834b425f217a27a503e01024ddd709a23300709460e47b3ae3c"
+}

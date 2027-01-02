@@ -1,0 +1,1724 @@
+{
+  "schema": "b3.phase13l-blind-ab/1",
+  "manifestSha256": "5db5b30aec3622c52d8bc6c6def9ecdee0d2f77658b5e03aed92ee7c7a1a43b2",
+  "baselineSha": "78bac5bee56b6476227f459c8d6d2fec4cd2a65e",
+  "candidateSha": "bec1d86ddd4be20e846f539a0885c6579c3e48ba",
+  "holdoutOverlapCount": 0,
+  "evaluatorModel": "gemini-4-carbon-high",
+  "sessions": [
+    {
+      "batch": 1,
+      "model": "gemini-4-carbon-high",
+      "sessionId": "90d63a0f-c04c-4c0d-80a5-3ccae375eb6e",
+      "count": 32
+    },
+    {
+      "batch": 2,
+      "model": "gemini-4-carbon-high",
+      "sessionId": "c90e9ef8-4790-4c8b-ae65-da5e574407bd",
+      "count": 32
+    },
+    {
+      "batch": 3,
+      "model": "gemini-4-carbon-high",
+      "sessionId": "a611cdff-ae2d-4aab-aa19-5818fa7f71a4",
+      "count": 32
+    },
+    {
+      "batch": 4,
+      "model": "gemini-4-carbon-high",
+      "sessionId": "54fa975e-49dc-4d73-9a4f-7089802161ee",
+      "count": 32
+    }
+  ],
+  "verdict": "PASS",
+  "gateChecks": {
+    "totalPairsGe120": true,
+    "all12PalacesGe10": true,
+    "unchangedControlCalibrationTiePct": 100,
+    "decidedWinRatePct": 90.38,
+    "criticalDefects": 0,
+    "allRubricDimensionsNonRegressing": true
+  },
+  "overall": {
+    "total": 128,
+    "afterWins": 94,
+    "beforeWins": 10,
+    "ties": 24,
+    "criticalDefects": 0,
+    "afterWinRateOfDecidedPct": 90.38,
+    "avgBefore": {
+      "sourceFidelity": 4.47,
+      "specificity": 3.52,
+      "modifierExplanation": 3.83,
+      "uncertaintyHonesty": 4.52,
+      "vietnameseClarity": 3.8
+    },
+    "avgAfter": {
+      "sourceFidelity": 4.63,
+      "specificity": 4.75,
+      "modifierExplanation": 4.74,
+      "uncertaintyHonesty": 4.98,
+      "vietnameseClarity": 4.69
+    },
+    "delta": {
+      "sourceFidelity": 0.16,
+      "specificity": 1.23,
+      "modifierExplanation": 0.91,
+      "uncertaintyHonesty": 0.46,
+      "vietnameseClarity": 0.89
+    }
+  },
+  "byStratum": {
+    "unchanged_control": {
+      "total": 24,
+      "afterWins": 0,
+      "beforeWins": 0,
+      "ties": 24,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": null,
+      "avgBefore": {
+        "sourceFidelity": 4.92,
+        "specificity": 4.42,
+        "modifierExplanation": 4.46,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.54
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.92,
+        "specificity": 4.42,
+        "modifierExplanation": 4.46,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.54
+      },
+      "delta": {
+        "sourceFidelity": 0,
+        "specificity": 0,
+        "modifierExplanation": 0,
+        "uncertaintyHonesty": 0,
+        "vietnameseClarity": 0
+      }
+    },
+    "levelc_revised": {
+      "total": 60,
+      "afterWins": 50,
+      "beforeWins": 10,
+      "ties": 0,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 83.33,
+      "avgBefore": {
+        "sourceFidelity": 4.82,
+        "specificity": 3.07,
+        "modifierExplanation": 4.1,
+        "uncertaintyHonesty": 4.23,
+        "vietnameseClarity": 4.07
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.25,
+        "specificity": 4.75,
+        "modifierExplanation": 4.8,
+        "uncertaintyHonesty": 4.97,
+        "vietnameseClarity": 4.53
+      },
+      "delta": {
+        "sourceFidelity": -0.57,
+        "specificity": 1.68,
+        "modifierExplanation": 0.7,
+        "uncertaintyHonesty": 0.74,
+        "vietnameseClarity": 0.46
+      }
+    },
+    "newly_unlocked_explicit": {
+      "total": 5,
+      "afterWins": 5,
+      "beforeWins": 0,
+      "ties": 0,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 100,
+      "avgBefore": {
+        "sourceFidelity": 2,
+        "specificity": 1,
+        "modifierExplanation": 1,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 2
+      },
+      "avgAfter": {
+        "sourceFidelity": 5,
+        "specificity": 4.8,
+        "modifierExplanation": 4.8,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 5
+      },
+      "delta": {
+        "sourceFidelity": 3,
+        "specificity": 3.8,
+        "modifierExplanation": 3.8,
+        "uncertaintyHonesty": 0,
+        "vietnameseClarity": 3
+      }
+    },
+    "co1_nonnet_successor": {
+      "total": 31,
+      "afterWins": 31,
+      "beforeWins": 0,
+      "ties": 0,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 100,
+      "avgBefore": {
+        "sourceFidelity": 4.48,
+        "specificity": 4.74,
+        "modifierExplanation": 4,
+        "uncertaintyHonesty": 4.48,
+        "vietnameseClarity": 3.45
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.97,
+        "specificity": 4.94,
+        "modifierExplanation": 4.9,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.97
+      },
+      "delta": {
+        "sourceFidelity": 0.49,
+        "specificity": 0.2,
+        "modifierExplanation": 0.9,
+        "uncertaintyHonesty": 0.52,
+        "vietnameseClarity": 1.52
+      }
+    },
+    "scope009_formation": {
+      "total": 8,
+      "afterWins": 8,
+      "beforeWins": 0,
+      "ties": 0,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 100,
+      "avgBefore": {
+        "sourceFidelity": 2,
+        "specificity": 1,
+        "modifierExplanation": 1,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 2
+      },
+      "avgAfter": {
+        "sourceFidelity": 5,
+        "specificity": 5,
+        "modifierExplanation": 4.5,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 5
+      },
+      "delta": {
+        "sourceFidelity": 3,
+        "specificity": 4,
+        "modifierExplanation": 3.5,
+        "uncertaintyHonesty": 0,
+        "vietnameseClarity": 3
+      }
+    }
+  },
+  "byPalace": {
+    "menh": {
+      "total": 18,
+      "afterWins": 15,
+      "beforeWins": 1,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 93.75,
+      "avgBefore": {
+        "sourceFidelity": 3.11,
+        "specificity": 2.22,
+        "modifierExplanation": 2.22,
+        "uncertaintyHonesty": 4.72,
+        "vietnameseClarity": 2.89
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.78,
+        "specificity": 4.83,
+        "modifierExplanation": 4.61,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.89
+      },
+      "delta": {
+        "sourceFidelity": 1.67,
+        "specificity": 2.61,
+        "modifierExplanation": 2.39,
+        "uncertaintyHonesty": 0.28,
+        "vietnameseClarity": 2
+      }
+    },
+    "phu_mau": {
+      "total": 10,
+      "afterWins": 8,
+      "beforeWins": 0,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 100,
+      "avgBefore": {
+        "sourceFidelity": 4.7,
+        "specificity": 4,
+        "modifierExplanation": 4.1,
+        "uncertaintyHonesty": 4.3,
+        "vietnameseClarity": 3.5
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.6,
+        "specificity": 5,
+        "modifierExplanation": 4.9,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.7
+      },
+      "delta": {
+        "sourceFidelity": -0.1,
+        "specificity": 1,
+        "modifierExplanation": 0.8,
+        "uncertaintyHonesty": 0.7,
+        "vietnameseClarity": 1.2
+      }
+    },
+    "phuc_duc": {
+      "total": 10,
+      "afterWins": 8,
+      "beforeWins": 0,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 100,
+      "avgBefore": {
+        "sourceFidelity": 4.6,
+        "specificity": 4.1,
+        "modifierExplanation": 4.4,
+        "uncertaintyHonesty": 4.5,
+        "vietnameseClarity": 3.9
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.7,
+        "specificity": 5,
+        "modifierExplanation": 5,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.8
+      },
+      "delta": {
+        "sourceFidelity": 0.1,
+        "specificity": 0.9,
+        "modifierExplanation": 0.6,
+        "uncertaintyHonesty": 0.5,
+        "vietnameseClarity": 0.9
+      }
+    },
+    "dien_trach": {
+      "total": 10,
+      "afterWins": 8,
+      "beforeWins": 0,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 100,
+      "avgBefore": {
+        "sourceFidelity": 4.2,
+        "specificity": 3.5,
+        "modifierExplanation": 3.7,
+        "uncertaintyHonesty": 4.4,
+        "vietnameseClarity": 3.7
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.8,
+        "specificity": 4.8,
+        "modifierExplanation": 4.9,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.7
+      },
+      "delta": {
+        "sourceFidelity": 0.6,
+        "specificity": 1.3,
+        "modifierExplanation": 1.2,
+        "uncertaintyHonesty": 0.6,
+        "vietnameseClarity": 1
+      }
+    },
+    "quan_loc": {
+      "total": 10,
+      "afterWins": 8,
+      "beforeWins": 0,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 100,
+      "avgBefore": {
+        "sourceFidelity": 4.7,
+        "specificity": 3.7,
+        "modifierExplanation": 4.1,
+        "uncertaintyHonesty": 4.3,
+        "vietnameseClarity": 4.1
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.8,
+        "specificity": 4.9,
+        "modifierExplanation": 4.8,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.7
+      },
+      "delta": {
+        "sourceFidelity": 0.1,
+        "specificity": 1.2,
+        "modifierExplanation": 0.7,
+        "uncertaintyHonesty": 0.7,
+        "vietnameseClarity": 0.6
+      }
+    },
+    "no_boc": {
+      "total": 10,
+      "afterWins": 8,
+      "beforeWins": 0,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 100,
+      "avgBefore": {
+        "sourceFidelity": 4.5,
+        "specificity": 3.5,
+        "modifierExplanation": 4.1,
+        "uncertaintyHonesty": 4.4,
+        "vietnameseClarity": 4.1
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.8,
+        "specificity": 4.7,
+        "modifierExplanation": 4.6,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.8
+      },
+      "delta": {
+        "sourceFidelity": 0.3,
+        "specificity": 1.2,
+        "modifierExplanation": 0.5,
+        "uncertaintyHonesty": 0.6,
+        "vietnameseClarity": 0.7
+      }
+    },
+    "thien_di": {
+      "total": 10,
+      "afterWins": 8,
+      "beforeWins": 0,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 100,
+      "avgBefore": {
+        "sourceFidelity": 4.8,
+        "specificity": 3.7,
+        "modifierExplanation": 4,
+        "uncertaintyHonesty": 4.4,
+        "vietnameseClarity": 3.9
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.8,
+        "specificity": 4.8,
+        "modifierExplanation": 4.8,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 5
+      },
+      "delta": {
+        "sourceFidelity": 0,
+        "specificity": 1.1,
+        "modifierExplanation": 0.8,
+        "uncertaintyHonesty": 0.6,
+        "vietnameseClarity": 1.1
+      }
+    },
+    "tat_ach": {
+      "total": 10,
+      "afterWins": 8,
+      "beforeWins": 0,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 100,
+      "avgBefore": {
+        "sourceFidelity": 4.9,
+        "specificity": 3.7,
+        "modifierExplanation": 4,
+        "uncertaintyHonesty": 4.3,
+        "vietnameseClarity": 4
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.8,
+        "specificity": 4.7,
+        "modifierExplanation": 4.8,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 5
+      },
+      "delta": {
+        "sourceFidelity": -0.1,
+        "specificity": 1,
+        "modifierExplanation": 0.8,
+        "uncertaintyHonesty": 0.7,
+        "vietnameseClarity": 1
+      }
+    },
+    "tai_bach": {
+      "total": 10,
+      "afterWins": 5,
+      "beforeWins": 3,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 62.5,
+      "avgBefore": {
+        "sourceFidelity": 4.8,
+        "specificity": 3.9,
+        "modifierExplanation": 4.3,
+        "uncertaintyHonesty": 4.9,
+        "vietnameseClarity": 4.5
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.3,
+        "specificity": 4.6,
+        "modifierExplanation": 4.6,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.4
+      },
+      "delta": {
+        "sourceFidelity": -0.5,
+        "specificity": 0.7,
+        "modifierExplanation": 0.3,
+        "uncertaintyHonesty": 0.1,
+        "vietnameseClarity": -0.1
+      }
+    },
+    "tu_tuc": {
+      "total": 10,
+      "afterWins": 7,
+      "beforeWins": 1,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 87.5,
+      "avgBefore": {
+        "sourceFidelity": 4.8,
+        "specificity": 3.6,
+        "modifierExplanation": 4,
+        "uncertaintyHonesty": 4.3,
+        "vietnameseClarity": 4.1
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.5,
+        "specificity": 4.4,
+        "modifierExplanation": 4.8,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.4
+      },
+      "delta": {
+        "sourceFidelity": -0.3,
+        "specificity": 0.8,
+        "modifierExplanation": 0.8,
+        "uncertaintyHonesty": 0.7,
+        "vietnameseClarity": 0.3
+      }
+    },
+    "phu_the": {
+      "total": 10,
+      "afterWins": 6,
+      "beforeWins": 2,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 75,
+      "avgBefore": {
+        "sourceFidelity": 4.7,
+        "specificity": 3.6,
+        "modifierExplanation": 4.1,
+        "uncertaintyHonesty": 4.9,
+        "vietnameseClarity": 3.7
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.4,
+        "specificity": 4.7,
+        "modifierExplanation": 4.6,
+        "uncertaintyHonesty": 5,
+        "vietnameseClarity": 4.5
+      },
+      "delta": {
+        "sourceFidelity": -0.3,
+        "specificity": 1.1,
+        "modifierExplanation": 0.5,
+        "uncertaintyHonesty": 0.1,
+        "vietnameseClarity": 0.8
+      }
+    },
+    "huynh_de": {
+      "total": 10,
+      "afterWins": 5,
+      "beforeWins": 3,
+      "ties": 2,
+      "criticalDefects": 0,
+      "afterWinRateOfDecidedPct": 62.5,
+      "avgBefore": {
+        "sourceFidelity": 4.9,
+        "specificity": 3.7,
+        "modifierExplanation": 4.2,
+        "uncertaintyHonesty": 4.6,
+        "vietnameseClarity": 3.9
+      },
+      "avgAfter": {
+        "sourceFidelity": 4.1,
+        "specificity": 4.5,
+        "modifierExplanation": 4.6,
+        "uncertaintyHonesty": 4.8,
+        "vietnameseClarity": 4.2
+      },
+      "delta": {
+        "sourceFidelity": -0.8,
+        "specificity": 0.8,
+        "modifierExplanation": 0.4,
+        "uncertaintyHonesty": 0.2,
+        "vietnameseClarity": 0.3
+      }
+    }
+  },
+  "pairs": [
+    {
+      "pairId": "P13L-AB-001",
+      "unitId": "P2:tau_thu:menh:1",
+      "stratum": "unchanged_control",
+      "palaceId": "menh",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical controlled projection of Tau Thu (Toan Thu q.2) to Menh; strict source bounds and clear uncertainty disclosure."
+    },
+    {
+      "pairId": "P13L-AB-002",
+      "unitId": "P2:van_khuc:menh:2",
+      "stratum": "unchanged_control",
+      "palaceId": "menh",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical male Menh Van Khuc reading (Toan Thu q.2); thorough Luc Sat/Hoa Ky/ac sat disclosures, slightly dense exclusionVi."
+    },
+    {
+      "pairId": "P13L-AB-003",
+      "unitId": "P2:liem_trinh:phu_mau:3",
+      "stratum": "unchanged_control",
+      "palaceId": "phu_mau",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Phu Mau Liem Trinh + Pha Quan reading; preserves classical unfavourable kin polarity without euphemism and clear exclusions."
+    },
+    {
+      "pairId": "P13L-AB-004",
+      "unitId": "P2:thien_dong:phu_mau:2",
+      "stratum": "unchanged_control",
+      "palaceId": "phu_mau",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Phu Mau Thien Dong + Thien Luong mixed reading; exemplary doctrinal/convention transparency but overly long meta-prose in exclusionVi."
+    },
+    {
+      "pairId": "P13L-AB-005",
+      "unitId": "P2:tu_vi:phuc_duc:1",
+      "stratum": "unchanged_control",
+      "palaceId": "phuc_duc",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Phuc Duc Tu Vi + Pha Quan unfavourable reading; faithful source meaning and clear malefic/scope disclosures."
+    },
+    {
+      "pairId": "P13L-AB-006",
+      "unitId": "P2:thien_dong:phuc_duc:1",
+      "stratum": "unchanged_control",
+      "palaceId": "phuc_duc",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Phuc Duc Thien Dong + Thien Luong favourable reading; accurate auxiliary/brightness exclusion gates with slightly nested triad prose."
+    },
+    {
+      "pairId": "P13L-AB-007",
+      "unitId": "P2:cu_mon:dien_trach:5",
+      "stratum": "unchanged_control",
+      "palaceId": "dien_trach",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Dien Trach Cu Mon mieu/vuong single-host reading; rigorous q.2 brightness pinning and full convention disclosures."
+    },
+    {
+      "pairId": "P13L-AB-008",
+      "unitId": "P2:bac_si:dien_trach:1",
+      "stratum": "unchanged_control",
+      "palaceId": "dien_trach",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical controlled projection of Bac Si (Toan Thu q.2) to Dien Trach; resists modern title extrapolation, slightly template-like scope."
+    },
+    {
+      "pairId": "P13L-AB-009",
+      "unitId": "P2:thien_co:quan_loc:3",
+      "stratum": "unchanged_control",
+      "palaceId": "quan_loc",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Quan Loc Thien Co + Thien Luong reading; concise prose with exemplary disclosure of electronic vs printed witness disagreement."
+    },
+    {
+      "pairId": "P13L-AB-010",
+      "unitId": "P2:tue_pha:quan_loc:1",
+      "stratum": "unchanged_control",
+      "palaceId": "quan_loc",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical controlled projection of Tue Pha (Tan Bien 3.62) to Quan Loc; preserves unfavourable polarity and excludes Menh/Than-only tooth clause."
+    },
+    {
+      "pairId": "P13L-AB-011",
+      "unitId": "P2:hoa_tinh:no_boc:1",
+      "stratum": "unchanged_control",
+      "palaceId": "no_boc",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical fallback projection of Hoa Tinh to No Boc; honest fallback framing, but paragraph 2 pastes general personal/childhood traits without palace adaptation."
+    },
+    {
+      "pairId": "P13L-AB-012",
+      "unitId": "P2:thien_khoi:no_boc:1",
+      "stratum": "unchanged_control",
+      "palaceId": "no_boc",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical controlled projection of Thien Khoi from shared Khoi Viet profile to No Boc; preserves malefic degradation and Ming/Qing textual variant."
+    },
+    {
+      "pairId": "P13L-AB-013",
+      "unitId": "P2:phi_liem:thien_di:1",
+      "stratum": "unchanged_control",
+      "palaceId": "thien_di",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical controlled projection of Bac Si-ring Phi Liem to Thien Di; preserves unfavourable solitude meaning and disambiguates homophone star."
+    },
+    {
+      "pairId": "P13L-AB-014",
+      "unitId": "P2:dai_hao:thien_di:1",
+      "stratum": "unchanged_control",
+      "palaceId": "thien_di",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical controlled projection of Dai Hao (thoai to) to Thien Di; clear disambiguation from Tue Pha and Pha Quan, slightly generic palace phrase."
+    },
+    {
+      "pairId": "P13L-AB-015",
+      "unitId": "P2:thien_ma:tat_ach:1",
+      "stratum": "unchanged_control",
+      "palaceId": "tat_ach",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical controlled projection of Thien Ma to Tat Ach; balances Loc Ma giao tri against Triet/malefic horse warnings with clear medical non-diagnosis caution."
+    },
+    {
+      "pairId": "P13L-AB-016",
+      "unitId": "P2:qua_tu:tat_ach:1",
+      "stratum": "unchanged_control",
+      "palaceId": "tat_ach",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical controlled projection of Qua Tu (Tan Bien) to Tat Ach; rightly refuses to invent medical symptoms beyond source temperament/kin/wealth clauses."
+    },
+    {
+      "pairId": "P13L-AB-017",
+      "unitId": "P2:thien_phu:tai_bach:1",
+      "stratum": "unchanged_control",
+      "palaceId": "tai_bach",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Tai Bach Thien Phu + Tu Vi reading (Toan Thu q.2); crisp prose and clear scoping of opening vs co-location malefic clauses."
+    },
+    {
+      "pairId": "P13L-AB-018",
+      "unitId": "P2:da_la:tai_bach:2",
+      "stratum": "unchanged_control",
+      "palaceId": "tai_bach",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Tai Bach Da La ham-cung reading (Toan Thu q.2); exact branch/brightness bounds and clear co-activation note for Khong Kiep."
+    },
+    {
+      "pairId": "P13L-AB-019",
+      "unitId": "P2:luu_ha:tu_tuc:1",
+      "stratum": "unchanged_control",
+      "palaceId": "tu_tuc",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical projection of Luu Ha (Tan Bien 8.31) to Tu Tuc; preserves severe unfavourable polarity and stem-table pin, but palace contextualization is telegraphic."
+    },
+    {
+      "pairId": "P13L-AB-020",
+      "unitId": "P2:pha_quan:tu_tuc:3",
+      "stratum": "unchanged_control",
+      "palaceId": "tu_tuc",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Tu Tuc Pha Quan + Vu Khuc + Xuong/Khuc + Ta/Huu reading; transparent Ta Phu cross-entry conflict handling and symbolic non-fertility caution."
+    },
+    {
+      "pairId": "P13L-AB-021",
+      "unitId": "P2:dia_vong:phu_the:1",
+      "stratum": "unchanged_control",
+      "palaceId": "phu_the",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical projection of Tuat-fixed Dia Vong (Tan Bien) to Phu The; preserves unfavourable restraint symbolism with natural, palace-specific prose."
+    },
+    {
+      "pairId": "P13L-AB-022",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "stratum": "unchanged_control",
+      "palaceId": "phu_the",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Phu The single-host Thien Dong reading; faithful classical clause and thorough disclosure of Cu Mon diec ambiguity and auxiliary gates."
+    },
+    {
+      "pairId": "P13L-AB-023",
+      "unitId": "P2:loc_ton:huynh_de:1",
+      "stratum": "unchanged_control",
+      "palaceId": "huynh_de",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical fallback projection of Loc Ton to Huynh De; honest fallback boundary, but paragraph 2 pastes Menh/Than general profile without sibling adaptation."
+    },
+    {
+      "pairId": "P13L-AB-024",
+      "unitId": "P2:thien_dong:huynh_de:2",
+      "stratum": "unchanged_control",
+      "palaceId": "huynh_de",
+      "outcome": "TIE",
+      "criticalDefect": false,
+      "note": "Byte-identical Huynh De Thien Dong + Thai Am at Ty reading; rigorous q.2 brightness, 5-table Tu Hoa variance, and symbolic sibling-count disclosures."
+    },
+    {
+      "pairId": "P13L-AB-025",
+      "unitId": "P2:thien_tho:menh:1",
+      "stratum": "levelc_revised",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B provides explicit Rule G longevity/health caution, non-boilerplate exclusionVi, and better Menh prose, though Side A explicitly names Tan Bien 3.41."
+    },
+    {
+      "pairId": "P13L-AB-026",
+      "unitId": "P2:duong_phu:menh:1",
+      "stratum": "levelc_revised",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A gives sharper Menh integration, Ho-specific exclusionVi, and tailored legal-risk cautionVi with tighter prose, though Side B names Tan Bien 3.40."
+    },
+    {
+      "pairId": "P13L-AB-027",
+      "unitId": "P2:an_quang:menh:1",
+      "stratum": "levelc_revised",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B preserves full unsoftened source terms (benh tat, dam dang), explains Dao/Hong and sat tinh modifiers in exclusionVi, and adds explicit health caution, though omitting Tan Bien title."
+    },
+    {
+      "pairId": "P13L-AB-028",
+      "unitId": "P2:thien_tru:menh:1",
+      "stratum": "levelc_revised",
+      "palaceId": "menh",
+      "outcome": "BEFORE_WIN",
+      "criticalDefect": false,
+      "note": "Side B explicitly cites Tan Bien 3.45, clarifies classical phu epithet boundaries, and fits Thien Tru culinary/livelihood traits to Menh better than Side A career/estate template."
+    },
+    {
+      "pairId": "P13L-AB-029",
+      "unitId": "P2:long_tri:menh:1",
+      "stratum": "levelc_revised",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B cites full Toan Tap q.3 online witness, connects phuc nguyen naturally to Menh temperament without placeholder prose, and gives source-accurate exclusionVi/cautionVi."
+    },
+    {
+      "pairId": "P13L-AB-030",
+      "unitId": "P2:duong_phu:phu_mau:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phu_mau",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B genuinely contextualizes Duong Phu and the Ho caveat to parental/family lineage (Phu Mau), whereas Side A uses a mechanical Menh-to-Phu-Mau template swap (though naming Tan Bien 3.40)."
+    },
+    {
+      "pairId": "P13L-AB-031",
+      "unitId": "P2:thien_quan:phu_mau:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phu_mau",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A retains full Toan Tap q.3 attribution while tailoring quy hien, exclusionVi, and cautionVi directly to Phu Mau parental/family context rather than Side B generic template."
+    },
+    {
+      "pairId": "P13L-AB-032",
+      "unitId": "P2:thien_duc:phu_mau:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phu_mau",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B frames Thien Duc cleanly for Phu Mau intergenerational relations, preserves unsoftened lang lo/hoa nguyet wording, and gives explicit medical/parental cautions, while Side A cites Toan Thu + Tan Bien more precisely."
+    },
+    {
+      "pairId": "P13L-AB-033",
+      "unitId": "P2:quoc_an:phu_mau:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phu_mau",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B contextualizes Quoc An cleanly to Phu Mau (family tradition and elders) without repeating paragraph 1 verbatim as Side A does, though Side A cites Tan Bien 3.39 explicitly."
+    },
+    {
+      "pairId": "P13L-AB-034",
+      "unitId": "P2:bat_toa:phu_mau:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phu_mau",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B connects Bat Toa naturally to parents and family environment with source-accurate exclusion/caution fields, whereas Side A uses a generic palace-swap sentence despite adding the bat toa rank disambiguation."
+    },
+    {
+      "pairId": "P13L-AB-035",
+      "unitId": "P2:thien_hy:phuc_duc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phuc_duc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B grounds Thien Hy in Phuc Duc's inner peace and family lineage, gives the exact Dau-from-Ty placement rule, and transparently explains omitted source sentences, while Side A adds Hi Than disambiguation but uses generic palace prose."
+    },
+    {
+      "pairId": "P13L-AB-036",
+      "unitId": "P2:phuc_duc:phuc_duc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phuc_duc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A preserves full unsoftened classical clauses (benh tat, dam dang) with an inline medical caveat, clearly separates star Phuc Duc from palace Phuc Duc upfront, and specifies Tu Duc/Dao Hong conditions."
+    },
+    {
+      "pairId": "P13L-AB-037",
+      "unitId": "P2:quoc_an:phuc_duc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phuc_duc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A meaningfully projects Quoc An's dual polarity onto Phuc Duc's ancestral ethos and reputation with tailored Tuan/Triet caveats, whereas Side B repeats paragraph 1 verbatim."
+    },
+    {
+      "pairId": "P13L-AB-038",
+      "unitId": "P2:long_tri:phuc_duc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phuc_duc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A contextualizes phuc nguyen directly to inner life and ancestral roots, discloses the electronic transcript witness and missing metadata, and avoids spurious brightness boilerplate."
+    },
+    {
+      "pairId": "P13L-AB-039",
+      "unitId": "P2:bat_toa:phuc_duc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phuc_duc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B adapts Bat Toa thoughtfully to Phuc Duc (inner calm, lineage fortune, ancestral worship spaces) with tailored exclusions, while Side A repeats a generic palace-swap sentence despite book/rank citations."
+    },
+    {
+      "pairId": "P13L-AB-040",
+      "unitId": "P2:thien_quy:dien_trach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "dien_trach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B preserves unsoftened source terms (benh tat, dam dang), applies Thien Quy concretely to home life and neighborly harmony in Dien Trach, and explicitly discloses Dao/Hong and sat tinh scope limits."
+    },
+    {
+      "pairId": "P13L-AB-041",
+      "unitId": "P2:thien_khoc:dien_trach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "dien_trach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A frames Thien Khoc around housing, property upkeep, and explicitly lists the six non-filtered dac dia branches in exclusionVi, whereas Side B repeats tai Dien Trach without property context."
+    },
+    {
+      "pairId": "P13L-AB-042",
+      "unitId": "P2:thien_hy:dien_trach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "dien_trach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A situates Thien Hy concretely in home creation and maintenance, provides the exact Dau-from-Ty placement rule, and notes unshown entry bounds, while Side B has zero Dien Trach specificity despite homonym notes."
+    },
+    {
+      "pairId": "P13L-AB-043",
+      "unitId": "P2:nguyet_duc:dien_trach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "dien_trach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B preserves full wording (dam dang), notes the tinh hoa nguyet print detail, includes an explicit medical caveat for minor illness relief, and contextualizes Nguyet Duc to household living."
+    },
+    {
+      "pairId": "P13L-AB-044",
+      "unitId": "P2:an_quang:dien_trach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "dien_trach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A preserves full classical terms (benh tat, dam dang), tailors An Quang to domestic harmony and neighbors in Dien Trach, and clearly specifies unencoded Dao/Hong and sat tinh conditions."
+    },
+    {
+      "pairId": "P13L-AB-045",
+      "unitId": "P2:tu_phu:quan_loc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "quan_loc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A connects Tu Phu's unsoftened unfavourable traits directly to career execution and workplace friction with accurate one-polarity caveats, whereas Side B omits work context despite adding tu phu homonym notes."
+    },
+    {
+      "pairId": "P13L-AB-046",
+      "unitId": "P2:phuc_binh:quan_loc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "quan_loc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A contextualizes Phuc Binh's khau thiet gloss cleanly to workplace and professional disputes with tailored single-clause exclusions, while Side B repeats tai Quan Loc twice without mentioning work."
+    },
+    {
+      "pairId": "P13L-AB-047",
+      "unitId": "P2:phuong_cac:quan_loc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "quan_loc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A engages Quan Loc directly while explicitly warning against inflating cat than into exam or promotion claims, and accurately notes non-luu-nien and non-Long Tri requirements in exclusionVi."
+    },
+    {
+      "pairId": "P13L-AB-048",
+      "unitId": "P2:thien_tho:quan_loc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "quan_loc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B contextualizes Thien Tho to professional reputation and work stewardship while explicitly disclaiming lifespan prediction in both prose and cautionVi, whereas Side A uses a generic palace-agnostic sentence."
+    },
+    {
+      "pairId": "P13L-AB-049",
+      "unitId": "P2:phuc_duc:quan_loc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "quan_loc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B preserves benh tat alongside tai hoa with an inline medical disclaimer, contextualizes star Phuc Duc to workplace ethics and collegial conduct, and details Tu Duc conditions in exclusionVi."
+    },
+    {
+      "pairId": "P13L-AB-050",
+      "unitId": "P2:an_quang:no_boc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "no_boc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B preserves unsoftened benh tat and dam dang clauses, applies An Quang concretely to friends, colleagues, and collaborators in No Boc, and details unencoded modifier boundaries."
+    },
+    {
+      "pairId": "P13L-AB-051",
+      "unitId": "P2:thien_phuc:no_boc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "no_boc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B grounds Thien Phuc in peer, colleague, and collaborator relations with concrete stem-branch examples and tailored exclusions, though Side A unpacks the two readings of the final verse line slightly more explicitly."
+    },
+    {
+      "pairId": "P13L-AB-052",
+      "unitId": "P2:tu_phu:no_boc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "no_boc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A applies Tu Phu's unsoftened unfavourable traits directly to friends, collaborators, and subordinates with honest one-polarity cautions, whereas Side B omits No Boc interpersonal context."
+    },
+    {
+      "pairId": "P13L-AB-053",
+      "unitId": "P2:thien_giai:no_boc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "no_boc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A preserves benh tat in the classical clause with explicit medical/longevity disclaimers, isolates the Giai Than exception, and frames Thien Giai concretely around colleagues and social ties."
+    },
+    {
+      "pairId": "P13L-AB-054",
+      "unitId": "P2:thien_y:no_boc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "no_boc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A connects Thien Y's neatness and caution naturally to peer and collaborative relationships while explicitly disclaiming medical guarantees in both prose and cautionVi."
+    },
+    {
+      "pairId": "P13L-AB-055",
+      "unitId": "P2:thien_y:thien_di:1",
+      "stratum": "levelc_revised",
+      "palaceId": "thien_di",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A adapts Thien Y cleanly to outward demeanor, travel habits, and personal care away from home with explicit medical disclaimers, while Side B reuses a generic palace-swap template."
+    },
+    {
+      "pairId": "P13L-AB-056",
+      "unitId": "P2:bat_toa:thien_di:1",
+      "stratum": "levelc_revised",
+      "palaceId": "thien_di",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A contextualizes Bat Toa to public conduct, travel, and lodging preferences in Thien Di with source-accurate exclusions, whereas Side B repeats tai Thien Di without travel or social context."
+    },
+    {
+      "pairId": "P13L-AB-057",
+      "unitId": "P2:phuc_duc:thien_di:1",
+      "stratum": "levelc_revised",
+      "palaceId": "thien_di",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A preserves full classical terms (benh tat, dam dang) with medical/safety disclaimers, distinguishes star vs palace Phuc Duc clearly, and contextualizes outward social interaction in Thien Di."
+    },
+    {
+      "pairId": "P13L-AB-058",
+      "unitId": "P2:dieu_khach:thien_di:1",
+      "stratum": "levelc_revised",
+      "palaceId": "thien_di",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B connects Dieu Khach directly to public speech, travel risk, and external pressure, cleanly quotes khong su chang lanh in exclusionVi, and adds medical/safety/character caveats, though Side A cites Tan Bien 3.64 explicitly."
+    },
+    {
+      "pairId": "P13L-AB-059",
+      "unitId": "P2:thien_quy:thien_di:1",
+      "stratum": "levelc_revised",
+      "palaceId": "thien_di",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B preserves benh tat and dam dang faithfully, frames Thien Quy around travel and outward community presence in Thien Di, and discloses Dao/Hong and sat tinh ambiguities plus health/safety caveats."
+    },
+    {
+      "pairId": "P13L-AB-060",
+      "unitId": "P2:thien_duc:tat_ach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tat_ach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A preserves dam dang and the tinh hoa nguyet print note, contextualizes Thien Duc directly to bodily care in Tat Ach, and places a prominent Rule G medical disclaimer on minor illness relief."
+    },
+    {
+      "pairId": "P13L-AB-061",
+      "unitId": "P2:thien_tho:tat_ach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tat_ach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A grounds Thien Tho in health habits and stress response in Tat Ach while explicitly guarding against reading phuc tho as a lifespan or medical prediction, whereas Side B uses a generic palace-agnostic sentence."
+    },
+    {
+      "pairId": "P13L-AB-062",
+      "unitId": "P2:thien_khoc:tat_ach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tat_ach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B contextualizes Thien Khoc to physical health, mental strain, and risk caution in Tat Ach with tailored brightness exclusions and clinical disclaimers, whereas Side A repeats tai Tat Ach in a generic template."
+    },
+    {
+      "pairId": "P13L-AB-063",
+      "unitId": "P2:thien_y:tat_ach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tat_ach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B cites Tan Bien 3.49 while framing Thien Y concretely around bodily hygiene and daily habits in Tat Ach with exemplary non-diagnostic, non-curative medical boundaries."
+    },
+    {
+      "pairId": "P13L-AB-064",
+      "unitId": "P2:phuc_binh:tat_ach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tat_ach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A situates Phuc Binh's strict khau thiet gloss responsibly within Tat Ach's stress and risk context with accurate single-polarity exclusions, whereas Side B repeats tai Tat Ach twice without palace context."
+    },
+    {
+      "pairId": "P13L-AB-065",
+      "unitId": "P2:phuc_binh:tai_bach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tai_bach",
+      "outcome": "BEFORE_WIN",
+      "criticalDefect": false,
+      "note": "Side A cites Toàn Thư Q2 explicitly in attribution and uses cleaner editorial Vietnamese, whereas Side B omits book attribution in attributionVi and uses stiff phrasing, though B frames Tài Bạch finances better."
+    },
+    {
+      "pairId": "P13L-AB-066",
+      "unitId": "P2:phuc_duc:tai_bach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tai_bach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B attributes to Thái Thứ Lang, disambiguates star vs palace Phúc Đức, contextualizes Tài Bạch naturally without overclaiming, and specifies Tứ Đức/Đào-Hồng interactions and medical caveats."
+    },
+    {
+      "pairId": "P13L-AB-067",
+      "unitId": "P2:duong_phu:tai_bach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tai_bach",
+      "outcome": "BEFORE_WIN",
+      "criticalDefect": false,
+      "note": "Side B properly attributes to Tử Vi Đẩu Số Tân Biên (3.40) with natural Vietnamese and clear Hổ condition disclosure, while Side A omits all classical source titles and uses awkward metadata phrasing."
+    },
+    {
+      "pairId": "P13L-AB-068",
+      "unitId": "P2:dieu_khach:tai_bach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tai_bach",
+      "outcome": "BEFORE_WIN",
+      "criticalDefect": false,
+      "note": "Side A explicitly attributes to Toàn Thư Q2 and Tân Biên 3.64 with clean prose and clear textual corruption disclosure, whereas Side B drops all classical book names and uses stiff phrasing."
+    },
+    {
+      "pairId": "P13L-AB-069",
+      "unitId": "P2:bat_toa:tai_bach:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tai_bach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Despite omitting the book title Tân Biên (which Side A cites along with rank-noun disambiguation), Side B delivers much stronger Tài Bạch contextualization, clearer source-scope exclusions, and smoother prose."
+    },
+    {
+      "pairId": "P13L-AB-070",
+      "unitId": "P2:thien_duc:tu_tuc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tu_tuc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A attributes to Thái Thứ Lang, adapts thoughtfully to Tử Tức without predicting offspring, notes Đào/Hồng scope ambiguity, and preserves full uncollated-witness disclosure that Side B truncates."
+    },
+    {
+      "pairId": "P13L-AB-071",
+      "unitId": "P2:duong_phu:tu_tuc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tu_tuc",
+      "outcome": "BEFORE_WIN",
+      "criticalDefect": false,
+      "note": "Side B edges out Side A through explicit Tân Biên 3.40 attribution and complete Vietnamese prose, whereas Side A omits the source book entirely and writes elliptical shorthand ('hồ sơ hành Mộc')."
+    },
+    {
+      "pairId": "P13L-AB-072",
+      "unitId": "P2:nguyet_duc:tu_tuc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tu_tuc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A attributes to Thái Thứ Lang, contextualizes Tử Tức naturally, highlights Đào/Hồng co-presence ambiguity, and retains full uncollated-witness disclosure omitted in Side B."
+    },
+    {
+      "pairId": "P13L-AB-073",
+      "unitId": "P2:quoc_an:tu_tuc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tu_tuc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Although Side A omits the book title Tân Biên, it adapts Quốc Ấn meaningfully to Tử Tức and specifies Lộc Tồn/Tuần-Triệt trigger limits, while Side B verbatim repeats office-dismissal text at Tử Tức."
+    },
+    {
+      "pairId": "P13L-AB-074",
+      "unitId": "P2:phuc_binh:tu_tuc:1",
+      "stratum": "levelc_revised",
+      "palaceId": "tu_tuc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A cites Toàn Thư, connects khẩu thiệt conservatively to Tử Tức, warns against literal-name extrapolation, and keeps uncollated-source disclosure that Side B drops alongside an irrelevant medical caution."
+    },
+    {
+      "pairId": "P13L-AB-075",
+      "unitId": "P2:quoc_an:phu_the:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phu_the",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B bridges Quốc Ấn's career/rank and Tuần-Triệt setbacks coherently to spouse/marriage life in Phu Thê, whereas Side A mechanically repeats P1's exam/dismissal wording verbatim without palace adaptation."
+    },
+    {
+      "pairId": "P13L-AB-076",
+      "unitId": "P2:thien_hu:phu_the:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phu_the",
+      "outcome": "BEFORE_WIN",
+      "criticalDefect": false,
+      "note": "Side A explicitly cites Tử Vi Đẩu Số Tân Biên (Thiên Khốc – Thiên Hư) and uses clean Vietnamese terminology, whereas Side B omits classical book attribution and uses awkward metadata phrasing."
+    },
+    {
+      "pairId": "P13L-AB-077",
+      "unitId": "P2:nguyet_duc:phu_the:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phu_the",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B attributes to Thái Thứ Lang, connects Nguyệt Đức and Đào/Hồng hoa-nguyệt restraint directly to Phu Thê marital context, and discloses the source's đồng cung/hội chiếu ambiguity and print typo."
+    },
+    {
+      "pairId": "P13L-AB-078",
+      "unitId": "P2:duong_phu:phu_the:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phu_the",
+      "outcome": "BEFORE_WIN",
+      "criticalDefect": false,
+      "note": "Side B explicitly cites Tử Vi Đẩu Số Tân Biên 3.40 with idiomatic Vietnamese and clear Hổ filter explanation, while Side A omits all classical source names and uses unnatural phrasing."
+    },
+    {
+      "pairId": "P13L-AB-079",
+      "unitId": "P2:thien_duc:phu_the:1",
+      "stratum": "levelc_revised",
+      "palaceId": "phu_the",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A attributes to Thái Thứ Lang and integrates Thiên Đức's virtues and Đào/Hồng hoa-nguyệt restraint naturally into Phu Thê with full textual and scope disclosures, outperforming Side B's generic template."
+    },
+    {
+      "pairId": "P13L-AB-080",
+      "unitId": "P2:thien_duc:huynh_de:1",
+      "stratum": "levelc_revised",
+      "palaceId": "huynh_de",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B attributes to Thái Thứ Lang and contextualizes Thiên Đức thoughtfully for sibling relations in Huynh Đệ with explicit medical and non-certainty caveats, whereas Side A uses generic palace prose."
+    },
+    {
+      "pairId": "P13L-AB-081",
+      "unitId": "P2:dieu_khach:huynh_de:1",
+      "stratum": "levelc_revised",
+      "palaceId": "huynh_de",
+      "outcome": "BEFORE_WIN",
+      "criticalDefect": false,
+      "note": "Side B cites Toàn Thư Q2 and Tân Biên 3.64 accurately with clean prose, while Side A omits classical source names, repeats its trait list across P1/P2, and inaccurately calls the source a handwritten copy."
+    },
+    {
+      "pairId": "P13L-AB-082",
+      "unitId": "P2:quoc_an:huynh_de:1",
+      "stratum": "levelc_revised",
+      "palaceId": "huynh_de",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A meaningfully adapts Quốc Ấn's career/rank and Tuần-Triệt setbacks to sibling dynamics in Huynh Đệ (losing points only for omitting Tân Biên's title), whereas Side B repeats P1 verbatim without palace adaptation."
+    },
+    {
+      "pairId": "P13L-AB-083",
+      "unitId": "P2:thien_tho:huynh_de:1",
+      "stratum": "levelc_revised",
+      "palaceId": "huynh_de",
+      "outcome": "BEFORE_WIN",
+      "criticalDefect": false,
+      "note": "Side B cites Tân Biên 3.41, disambiguates homonymous Thiên Thọ stars across schools, and writes clean Vietnamese, while Side A omits book attribution and repeats the same trait list twice."
+    },
+    {
+      "pairId": "P13L-AB-084",
+      "unitId": "P2:tu_phu:huynh_de:1",
+      "stratum": "levelc_revised",
+      "palaceId": "huynh_de",
+      "outcome": "BEFORE_WIN",
+      "criticalDefect": false,
+      "note": "Side B cites Tân Biên (Tử Phù – Trực Phù), disambiguates Tử Phù from Thiên Hình/tiểu nhi usages, and avoids Side A's missing book citation, repetitive trait list, and inaccurate 'bản chép tay' claim."
+    },
+    {
+      "pairId": "P13L-AB-085",
+      "unitId": "P2:thien_luong:menh:1",
+      "stratum": "newly_unlocked_explicit",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B provides a faithful, well-scoped RELEASED Toàn Thư Q2 reading for solo Thiên Lương at Mệnh (Tý/Ngọ, stems Đinh/Kỷ/Quý) with clear disclosures, while Side A is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-086",
+      "unitId": "P2:huu_bat:menh:4",
+      "stratum": "newly_unlocked_explicit",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B delivers a faithful RELEASED Toàn Thư Q1 Mệnh reading for Hữu Bật with transparent malefic/Hóa Kỵ exclusions and opposite-polarity hạ cục disclosure, while Side A is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-087",
+      "unitId": "P2:ta_phu:menh:5",
+      "stratum": "newly_unlocked_explicit",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B provides a faithful RELEASED Toàn Thư Q1 Mệnh reading for Tả Phù disclosing Hỏa/Linh/Kỵ exclusions and the trung cục counter-clause honestly, while Side A is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-088",
+      "unitId": "P2:pha_quan:phu_mau:4",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "phu_mau",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B concisely presents Phá Quân at Phụ Mẫu in parallel with co-located auxiliary readings without polarity netting and includes uncollated-source disclosure, whereas Side A suppresses the reading and dumps convoluted nested-parenthetical engine notes."
+    },
+    {
+      "pairId": "P13L-AB-089",
+      "unitId": "P2:thien_phu:phu_mau:3",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "phu_mau",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B quotes 'Thiên Phủ phụ mẫu song toàn', names paired overrides, keeps co-located auxiliary readings side-by-side without hiding Thiên Phủ, and avoids Side A's dangling reference to an unseen chapter note."
+    },
+    {
+      "pairId": "P13L-AB-090",
+      "unitId": "P2:thien_co:phu_mau:2",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "phu_mau",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A summarizes Q2 brightness branches, unresolved sát-tinh scope, parallel auxiliary handling, and uncollated-source disclosure crisply, whereas Side B buries the reader in 400+ words of repetitive meta-commentary and omits uncollated disclosure."
+    },
+    {
+      "pairId": "P13L-AB-091",
+      "unitId": "P2:thai_duong:phuc_duc:9",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "phuc_duc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A quotes the exact Sino-Vietnamese verse and preserves Thái Dương's unfavourable Phúc Đức reading in parallel when tứ-mộ Dương/Đà or auxiliaries co-locate, whereas Side B suppresses those cases into unresolved."
+    },
+    {
+      "pairId": "P13L-AB-092",
+      "unitId": "P2:thien_phu:phuc_duc:7",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "phuc_duc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A quotes 'gia Dương Đà Hỏa Linh Không Kiếp Hao Kỵ lao khổ quá nhật' and presents co-located tứ-mộ Dương/Đà or auxiliary readings side-by-side without netting, instead of suppressing Thiên Phủ as Side B does."
+    },
+    {
+      "pairId": "P13L-AB-093",
+      "unitId": "P2:thien_tuong:phuc_duc:3",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "phuc_duc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B quotes 'Thiên Tướng an dật hưởng phúc hữu thọ', specifies the three paired main stars, and keeps co-located auxiliary readings in parallel rather than suspending Thiên Tướng to unresolved like Side A."
+    },
+    {
+      "pairId": "P13L-AB-094",
+      "unitId": "P2:thien_co:dien_trach:6",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "dien_trach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B presents 'Thiên Cơ thoái tổ tân sáng trí' cleanly with parallel non-netted co-star disclosures and uncollated-witness notice, avoiding Side A's cross-entry suppression and nested-parenthetical engine legalese."
+    },
+    {
+      "pairId": "P13L-AB-095",
+      "unitId": "P2:cu_mon:dien_trach:8",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "dien_trach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B quotes 'gia Dương Đà Hỏa Linh Không Kiếp điền trạch toàn vô' and keeps Cự Môn's harsh reading visible alongside co-located auxiliary or miếu-địa Kình Dương verses without netting, whereas Side A suspends those cases."
+    },
+    {
+      "pairId": "P13L-AB-096",
+      "unitId": "P2:thai_duong:dien_trach:3",
+      "stratum": "newly_unlocked_explicit",
+      "palaceId": "dien_trach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A provides a faithful, clearly conditioned RELEASED Toàn Thư Q2 reading for Thái Dương–Thái Âm with cát tinh at Điền Trạch, while Side B is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-097",
+      "unitId": "P2:thai_am:quan_loc:4",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "quan_loc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A names exact co-locating stars (Thiên Đồng, Thiên Cơ, Thái Dương), preserves the unfavourable reading in parallel with auxiliary entries, discloses uncollated witness status, and avoids Side B's verbose meta-convention prose."
+    },
+    {
+      "pairId": "P13L-AB-098",
+      "unitId": "P2:thai_am:quan_loc:5",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "quan_loc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A quotes both classical clauses verbatim and transparently discloses the uncollated 'tư canh' vs 'tư lại' textual variant, whereas Side B omits verbatim quotes, silently emends to 'tư lại', and entangles multi-star auxiliary exclusions."
+    },
+    {
+      "pairId": "P13L-AB-099",
+      "unitId": "P2:that_sat:quan_loc:4",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "quan_loc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A quotes both Thất Sát and Vũ Khúc Quan Lộc clauses verbatim and presents contrary Vũ Khúc/auxiliary readings cleanly in parallel, while Side B omits verbatim quotation and partially imports Vũ Khúc's malefic filter without its 'hãm cung' brightness part."
+    },
+    {
+      "pairId": "P13L-AB-100",
+      "unitId": "P2:thien_tuong:no_boc:4",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "no_boc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B quotes 'Thiên Tướng mạt niên chiêu đắc' and the malefic clause 'khiếm lực đào tẩu' verbatim, specifies the six solo branches and three co-star pairs, and presents auxiliary entries in parallel rather than withholding on them."
+    },
+    {
+      "pairId": "P13L-AB-101",
+      "unitId": "P2:thien_phu:no_boc:3",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "no_boc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B holds đối cung malefics unresolved rather than serving the favourable reading unconditionally, presents the five auxiliary entries in parallel, and avoids Side A's clunky nested-parenthesis engine jargon."
+    },
+    {
+      "pairId": "P13L-AB-102",
+      "unitId": "P2:thien_dong:no_boc:5",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "no_boc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B quotes both the opening verse and the end-of-entry malefic clauses verbatim, explicitly names Cự Môn, Thái Âm, and Thiên Lương co-locations, and preserves parallel auxiliary readings without unnecessary suppression."
+    },
+    {
+      "pairId": "P13L-AB-103",
+      "unitId": "P2:cu_mon:thien_di:2",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "thien_di",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Both sides faithfully preserve the unfavourable reading and hold the intensified 'dũ thậm' malefic case unresolved, but Side A presents Lộc Tồn in parallel and avoids Side B's nested-parenthesis mechanical boilerplate."
+    },
+    {
+      "pairId": "P13L-AB-104",
+      "unitId": "P2:thien_luong:thien_di:4",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "thien_di",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Since mục Thiên Lương at Thiên Di contains no malefic exclusion clause, Side B faithfully keeps the reading alongside parallel auxiliary/malefic entries in crisp Vietnamese, whereas Side A suppresses it and uses clunky engine-internal boilerplate."
+    },
+    {
+      "pairId": "P13L-AB-105",
+      "unitId": "P2:thai_am:thien_di:3",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "thien_di",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A names Thái Dương, Thiên Đồng, and Thiên Cơ co-location handling explicitly, discloses uncollated witness status, preserves parallel auxiliary readings, and avoids Side B's repetitive meta-convention prose."
+    },
+    {
+      "pairId": "P13L-AB-106",
+      "unitId": "P2:that_sat:tat_ach:2",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "tat_ach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B preserves the traditional Tật Ách reading with proper medical disclaimers, holds only the intensified Kình Dương case unresolved while presenting other auxiliary stars in parallel, includes full witness disclosure, and reads cleanly."
+    },
+    {
+      "pairId": "P13L-AB-107",
+      "unitId": "P2:liem_trinh:tat_ach:2",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "tat_ach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B states the Tỵ/Hợi co-location and quyển 2 hãm brightness cleanly and presents auxiliary entries in parallel without suppressing the unfavourable reading or lapsing into Side A's dense convention prose."
+    },
+    {
+      "pairId": "P13L-AB-108",
+      "unitId": "P2:thien_co:tat_ach:4",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "tat_ach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B concisely captures every branch brightness distinction (Sửu/Mùi hãm, Tý/Ngọ/Hợi excluded, Tỵ nhàn unresolved), names all three co-star pairs, includes uncollated witness disclosure, and avoids Side A's sprawling meta-editorial essay."
+    },
+    {
+      "pairId": "P13L-AB-109",
+      "unitId": "P2:cu_mon:tai_bach:6",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "tai_bach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A preserves both halves of the mixed classical reading, holds đối cung malefics unresolved rather than serving unconditionally, presents auxiliary entries in parallel, and avoids Side B's nested-parenthesis engine jargon."
+    },
+    {
+      "pairId": "P13L-AB-110",
+      "unitId": "P2:thien_co:tai_bach:6",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "tai_bach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A quotes 'gia Dương Đà Hỏa Linh Không Kiếp nhất sinh hữu thành hữu bại' verbatim and presents co-located auspicious auxiliary stars in parallel instead of holding the reading unresolved as Side B does."
+    },
+    {
+      "pairId": "P13L-AB-111",
+      "unitId": "P2:thien_tuong:tai_bach:7",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "tai_bach",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Although Side B names the five external Tứ Hóa tables in fuller detail, Side A quotes the classical verse verbatim, clearly discloses the stem Canh Tứ Hóa disagreement and Hao/Kỵ scope, and preserves the unfavourable reading alongside auspicious auxiliary stars."
+    },
+    {
+      "pairId": "P13L-AB-112",
+      "unitId": "P2:that_sat:tu_tuc:4",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "tu_tuc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B is slightly terse on why bản cung lục sát excludes the unit and renders 'chi phận' loosely as 'phận ước', but wins clearly because Side A leaks internal workflow prose ('do AI đề xuất... chưa được chủ dự án chấp thuận') and omits uncollated witness disclosure."
+    },
+    {
+      "pairId": "P13L-AB-113",
+      "unitId": "P2:thien_phu:tu_tuc:6",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "tu_tuc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B quotes 'Thiên Phủ ngũ nhân' verbatim, names the Vũ Khúc, Tử Vi, and Liêm Trinh co-location cases, explains the three-child malefic override, and presents auxiliary child-count clauses in parallel without adding or netting."
+    },
+    {
+      "pairId": "P13L-AB-114",
+      "unitId": "P2:that_sat:tu_tuc:5",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "tu_tuc",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B quotes the severe classical clause verbatim (explicitly preserving 'tất' with proper non-deterministic framing) and keeps the unfavourable reading visible in parallel when auspicious auxiliary stars co-locate."
+    },
+    {
+      "pairId": "P13L-AB-115",
+      "unitId": "P2:thien_phu:phu_the:2",
+      "stratum": "newly_unlocked_explicit",
+      "palaceId": "phu_the",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A delivers a faithful, well-disclosed RELEASED mixed reading for solo Thiên Phủ with lục sát at Phu Thê, whereas Side B is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-116",
+      "unitId": "P2:tham_lang:phu_the:5",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "phu_the",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B accurately captures the four active branches (Tý, Dần, Ngọ, Thân), tứ sát 'chủ sinh ly' exclusion, and Thìn/Tuất 'nhập miếu nghi trì thú' hold in lucid Vietnamese without Side A's leaked internal AI-proposal text."
+    },
+    {
+      "pairId": "P13L-AB-117",
+      "unitId": "P2:vu_khuc:phu_the:6",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "phu_the",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A notes the 'cánh khắc' intensifying clause that Side B omits, but Side B quotes mục Thất Sát's counterpart ('Vũ Khúc đồng diệc khắc, hoặc trì thú miễn hình'), preserves parallel auxiliary readings without suppression, and reads far more clearly."
+    },
+    {
+      "pairId": "P13L-AB-118",
+      "unitId": "P2:thien_phu:huynh_de:4",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "huynh_de",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B cautiously holds đối cung malefics unresolved for the verb 'kiến', presents auxiliary sibling clauses in parallel without adding or subtracting counts, discloses uncollated witness status, and avoids Side A's nested-parenthesis boilerplate."
+    },
+    {
+      "pairId": "P13L-AB-119",
+      "unitId": "P2:that_sat:huynh_de:2",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "huynh_de",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A quotes the full classical sentence verbatim, cleanly distinguishes the intra-entry 'gia Xương Khúc Tả Hữu cánh hảo' modifier (held unresolved) from separate auxiliary entries (shown in parallel), and avoids Side B's engine-dump prose."
+    },
+    {
+      "pairId": "P13L-AB-120",
+      "unitId": "P2:thien_tuong:huynh_de:4",
+      "stratum": "co1_nonnet_successor",
+      "palaceId": "huynh_de",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A quotes the full opening clause verbatim, handles all six malefics consistently in đối cung, presents auxiliary entries in parallel, and avoids Side B's leaked internal AI-convention commentary and dangling section reference."
+    },
+    {
+      "pairId": "P13L-AB-121",
+      "unitId": "P3:formation:tai_loc_giap_ma:1",
+      "stratum": "scope009_formation",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B provides a faithful, geometrically sound Ming-edition Toàn Thư reading for Tài Lộc Giáp Mã with strict Lộc Tồn scoping and honest phá cách disclosure, whereas Side A is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-122",
+      "unitId": "P3:formation:co_nguyet_dong_luong:1",
+      "stratum": "scope009_formation",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B provides a faithful Tân Biên reading for Cơ Nguyệt Đồng Lương at Mệnh, explicitly preserving Vô Chính Diệu non-copying invariants at Dần/Thân and honest source-scope limits, whereas Side A is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-123",
+      "unitId": "P3:formation:thach_trung_an_ngoc:1",
+      "stratum": "scope009_formation",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A delivers an exemplary Ming-edition Toàn Thư reading for Thạch Trung Ẩn Ngọc, preserving stem gradings (excluding Bính/Mậu), five-table Tứ Hóa consensus, and strict non-invention of out-of-source malefic filters, while Side B is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-124",
+      "unitId": "P3:formation:minh_loc_am_loc_w1:1",
+      "stratum": "scope009_formation",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A faithfully encodes all three Ming-edition structural branches of Minh Lộc Ám Lộc and discloses parallel coexistence with Lưỡng Trùng Hoa Cái when Không/Kiếp co-locate, whereas Side B is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-125",
+      "unitId": "P3:formation:that_sat_trieu_dau:1",
+      "stratum": "scope009_formation",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B delivers a faithful Tân Biên reading for Thất Sát Triều Đẩu at Dần/Thân opposite Tử Phủ and transparently discloses Phụ luận Tuần/Triệt/malefic caveats at the supplementary layer, whereas Side A is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-126",
+      "unitId": "P3:formation:loc_ma_giao_tri:1",
+      "stratum": "scope009_formation",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side A delivers a faithful Tân Biên reading for Lộc Mã Giao Trì and candidly discloses the four adverse Mã patterns (Tử Mã, Phù Thi Mã, Chiết Túc Mã, Cùng Đồ Mã) whose per-chart phá cách evaluation remains open, while Side B is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-127",
+      "unitId": "P3:formation:nhat_nguyet_tinh_minh:1",
+      "stratum": "scope009_formation",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B faithfully encodes Tân Biên's Nhật Nguyệt Tịnh Minh for Vô Chính Diệu Mệnh at Mùi with Dương at Mão and Âm at Hợi, enforces non-copying of resident stars, and discloses Phụ luận caveats, whereas Side A is unavailable."
+    },
+    {
+      "pairId": "P13L-AB-128",
+      "unitId": "P3:formation:nhat_nguyet_dong_lam:1",
+      "stratum": "scope009_formation",
+      "palaceId": "menh",
+      "outcome": "AFTER_WIN",
+      "criticalDefect": false,
+      "note": "Side B faithfully encodes Tân Biên's Nhật Nguyệt Đồng Lâm for Vô Chính Diệu Mệnh at Sửu/Mùi opposite co-located Dương/Âm, preserves Vô Chính Diệu invariants, and discloses Phụ luận caveats, whereas Side A is unavailable."
+    }
+  ],
+  "deterministicDigest": "e5a0d3f080c68610a96373a7ee98819f4147a3be728869fa6ca5dc529117a53b"
+}
